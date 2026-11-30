@@ -7,8 +7,8 @@
 --     incidents_last_at  son olayın bildirim zamanı
 --   Olay paylaşıma göre sayılır (behavior_incidents.link_id = paylaşım): "olay: klinik okur" politikasıyla aynı kapsam. Bağı
 --   boşalmış (ailede kalan) olay ve çocuğun başka klinikle paylaşımındaki olay sayılmaz.
---   Var olan 14 alanın adı, sırası, türü ve hesabı DEĞİŞMEDİ (last_family_at dahil: olayı saymaz); eski uygulama sürümü fazla
---   alanı yok sayar. Erişim kuralı aynı: kendi çalışma alanı, etkin paylaşım, clinician_access, clinic_link_visible.
+--   Var olan 14 alanın adı, sırası ve türü DEĞİŞMEDİ; eski uygulama sürümü fazla alanı yok sayar. Tek hesap değişikliği:
+--   last_family_at artık bildirilen olayı da sayar (olay bildiren aile "Sessiz kalanlar"a düşmesin; eski sürümde de düzelir). Erişim kuralı aynı: kendi çalışma alanı, etkin paylaşım, clinician_access, clinic_link_visible.
 --   Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur (PostgreSQL `create or replace` ile sütun ekletmez); izinler aynı.
 -- Önceki tanım: migrations/20261102600000_clinic_attention_summary.sql (gövde aynen; yalnız `bi` birleşimi ve iki alan eklendi).
 -- Sözleşme: sozlesme/veritabani.md 25. Test: supabase/test/test_clinic_attention_summary.sql (4b. bölüm).
@@ -24,7 +24,7 @@ drop function if exists public.clinic_attention_summary();
 create function public.clinic_attention_summary()
 returns table (
   link_id           uuid,
-  last_family_at    timestamptz,   -- ailenin son kaydı (görev "yaptım"/onay, davranış kaydı, program uygulaması, öneri kararı)
+  last_family_at    timestamptz,   -- ailenin son kaydı (görev "yaptım"/onay, davranış kaydı, bildirilen olay, program uygulaması, öneri kararı)
   done_7d           integer,       -- son 7 günde "yaptım" ya da onay alan görev günü
   abc_7d            integer,       -- son 7 günde girilen davranış kaydı
   abc_last_at       timestamptz,
@@ -50,7 +50,8 @@ language sql stable security definer set search_path = '' as $$
   d as (select (now() at time zone 'Europe/Istanbul')::date as today, now() - interval '7 days' as since)
   select ls.id,
          nullif(greatest(coalesce(c.last_at, '-infinity'), coalesce(a.last_at, '-infinity'),
-                         coalesce(g.last_at, '-infinity'), coalesce(s.decided_last_at, '-infinity')), '-infinity'::timestamptz),
+                         coalesce(g.last_at, '-infinity'), coalesce(s.decided_last_at, '-infinity'),
+                         coalesce(bi.last_at, '-infinity')), '-infinity'::timestamptz),
          coalesce(c.n7, 0), coalesce(a.n7, 0), a.last_at, coalesce(g.n7, 0),
          coalesce(s.decided_7d, 0), s.decided_last_at, coalesce(s.pending, 0), coalesce(s.drafts, 0),
          coalesce(pg.n, 0) + coalesce(pm.n, 0), coalesce(gs.active, 0), coalesce(gs.due, 0),

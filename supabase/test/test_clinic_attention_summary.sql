@@ -121,6 +121,8 @@ select tst.check((select abc_7d = 2 and done_7d = 1 and logs_7d = 1 and decided_
 select tst.check((select proargnames from pg_proc where oid = 'public.clinic_attention_summary()'::regprocedure)
                  = '{link_id,last_family_at,done_7d,abc_7d,abc_last_at,logs_7d,decided_7d,decided_last_at,pending,drafts,plan_unsent,goals_active,review_due,plan_published_at,incidents_7d,incidents_last_at}'::text[],
   'eski 14 alan aynı ad ve sırada, yeni iki alan sonda');
+select tst.check((select incidents_last_at is not null and last_family_at >= incidents_last_at from public.clinic_attention_summary()),
+  'ailenin son kaydı bildirilen olayı da sayar');
 reset role;
 select tst.check(has_function_privilege('authenticated', 'public.clinic_attention_summary()', 'execute')
                  and not has_function_privilege('anon', 'public.clinic_attention_summary()', 'execute'), 'yeniden kurulan işlevin izinleri aynı');
