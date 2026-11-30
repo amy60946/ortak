@@ -583,13 +583,13 @@ RLS ve kurallar: `care_module_goals` uzmanın programı görebildiği/yazabildi�
 
 **Uygulamaların yapacağı:** ParentApp ve ClinicApp › Ayarlar › "Yardım ve iletişim" → `https://uhelhxqgpcjemadhsifx.supabase.co/functions/v1/support` (tarayıcıda açılır). GameApp: ebeveyn kapısı › Bilgi › "Destek" aynı adres, Safari'de; adrese çocuk/cihaz kimliği eklenmez (`hukuk/50` §10). App Store Connect Support URL: aynı adres.
 
-## 25. Tüm danışanlar dikkat panosu (`migrations/20261102600000_clinic_attention_summary.sql`, uygulandı 2 Kasım 2026; kullanıcı kararı "liste + neden")
+## 25. Tüm danışanlar dikkat panosu (`migrations/20261102600000_clinic_attention_summary.sql`, uygulandı 2 Kasım 2026; kullanıcı kararı "liste + neden"; ÖNERİ `proposed/20261130110000_attention_incidents.sql`, 30 Kasım 2026, **uygulanmadı**: + `incidents_7d`, `incidents_last_at`; `last_family_at` bildirilen olayı da sayar)
 
 Tablo değişmez. Salt okunur özet işlevi; ClinicApp ana ekranında danışan başına tek satır, yalnız olgu söyleyen nedenler (puan, renkli risk, sıralama yok).
 
 | İşlev | Ne | Çağıran |
 |---|---|---|
-| `clinic_attention_summary()` | `table(link_id, last_family_at, done_7d, abc_7d, abc_last_at, logs_7d, decided_7d, decided_last_at, pending, drafts, plan_unsent, goals_active, review_due, plan_published_at)`. Erişim `clinic_clients` ile aynı (kendi kliniği, etkin paylaşım, `clinician_access`, `clinic_link_visible`). `last_family_at` = ailenin son kaydı (görev "yaptım"/onay, davranış kaydı, program uygulaması, öneri kararı); `drafts` rutin paketini tek sayar; `plan_unsent` = `care_plan_snapshot_hold`'un yazacağı hâlden farklı `pub`; `review_due` = süren hedefte son değerlendirmeden (yoksa eklenişten) 28 gün ya da süre doldu ve son haftasında değerlendirilmedi (ClinicApp `planCore.reviewDue` ile aynı). Yalnız sayı ve zaman döner, metin yok. | K |
+| `clinic_attention_summary()` | `table(link_id, last_family_at, done_7d, abc_7d, abc_last_at, logs_7d, decided_7d, decided_last_at, pending, drafts, plan_unsent, goals_active, review_due, plan_published_at)`. Erişim `clinic_clients` ile aynı (kendi kliniği, etkin paylaşım, `clinician_access`, `clinic_link_visible`). `last_family_at` = ailenin son kaydı (görev "yaptım"/onay, davranış kaydı, program uygulaması, öneri kararı); `drafts` rutin paketini tek sayar; `plan_unsent` = `care_plan_snapshot_hold`'un yazacağı hâlden farklı `pub`; `review_due` = süren hedefte son değerlendirmeden (yoksa eklenişten) 28 gün ya da süre doldu ve son haftasında değerlendirilmedi (ClinicApp `planCore.reviewDue` ile aynı). Yalnız sayı ve zaman döner, metin yok. **ÖNERİ (`proposed/20261130110000_attention_incidents.sql`, uygulanmadı; test `test_clinic_attention_summary.sql` 4b):** yanıtın sonuna iki alan: `incidents_7d` = son 7 günde ebeveynin bildirdiği olay (`behavior_incidents.created_at`, `abc_7d` ile aynı kural), `incidents_last_at` = son olayın bildirim zamanı. Olay paylaşıma göre sayılır (`behavior_incidents.link_id`; "olay: klinik okur" ile aynı kapsam): bağı boşalmış (ailede kalan) olay ve çocuğun başka klinikle paylaşımındaki olay sayılmaz. Eski 14 alanın adı, sırası ve hesabı aynı (`last_family_at` olayı **saymaz**; "Sessiz kalanlar" için uygulama ikisinin büyüğünü alır); eski sürüm fazla alanı yok sayar. Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur, izinler aynı. | K |
 
 ## 26. Davranış kaydı ↔ uzmanın hedefi (`migrations/20261103120000_abc_goal.sql`, uygulandı 3 Kasım 2026; kullanıcı kararı 3 Kasım 2026)
 
@@ -985,3 +985,20 @@ Etkilenmeyen: sunucu işlevleri (KVKK dökümü `data_export_of`, hesap silme, "
 
 Şifre SQL'e gönderilmez (sunucu günlüklerine düşmez); denetim Supabase Auth'un imzaladığı oturum belirtecine dayanır.
 
+## 43. Tamamlama iz kaydı (ÖNERİ `proposed/20261130100000_completion_events.sql`, 30 Kasım 2026; **uygulanmadı**; olay adları `durumlar.md` 1.2; test `test_completion_events.sql`)
+
+Neden: `completions` satırı durum değiştikçe ezilir, çocuğun "Geri al"ı satırı siler; uzman raporu "Yaptım"ı geri çekmeyi, "Yapamam"ı ve "Tekrar dene" sayısını gösteremiyordu. İz, dosyanın uygulandığı andan başlar (geçmiş doldurulmaz).
+
+| Tablo | Ne | Alanlar | Yazar | Okur |
+|---|---|---|---|---|
+| `completion_events` | Tamamlamanın her durum değişimi için bir satır (yalnız eklenir) | `id` (sıra), `family_id`, `child_id` (çocuk ya da aile silinince olay da silinir), `task_id` (adım silinince boşalır, olay kalır), `day` (tamamlamanın günü = `completions.date`), `event`, `actor` (`child` / `parent` / `system`), `old_status` (boş = kayıt yoktu), `new_status` (boş = kayıt silindi), `decline_reason` (yalnız `decline` olayında), `at`. Serbest metin (ebeveyn notu, adım başlığı) ve kişi kimliği (hangi ebeveyn) **yok** | yalnız sunucu (tetikleyici `completions_events`) | P (kendi ailesi); K (`completions` ile aynı koşul: `clinic_sees_child`, yani etkin paylaşım, kendi çalışma alanı, üyelik açık, ekip içi görünürlük); O okumaz |
+
+Kurallar (tetikleyici `completions_events_trigger`, `completions` üzerinde ekleme / `status`, `decline_reason` güncellemesi / silme sonrası):
+- Yalnız **durum değişimi** olay yazar. Not, motivasyon, taş güncellemesi ve aynı durumla yeniden yazım (çocuğun ikinci "Yaptım"ı, ebeveynin aynı kararı yeni notla vermesi) olay yazmaz.
+- Kim (`actor`) oturumdan çıkarılır: çocuğun cihazı (`my_child_id()` = satırın çocuğu) → `child`; ailenin ebeveyni (`my_family_id()` = satırın ailesi) → `parent`; oturumsuz sunucu işi ve yönetim → `system`. Hangi ebeveyn olduğu yazılmaz.
+- "Yapamam" nedeni: oyun önce `child_set_status(…, 'declined')`, sonra `child_set_decline_reason` çağırır; neden o "Yapamam"ın olay satırına işlenir (yeni satır yazılmaz, neden değişirse satır güncellenir). Tablonun tek güncellenen alanı budur.
+- Zincirleme silme (adım, çocuk ya da aile silinince `completions` da silinir) olay yazmaz ve hata vermez. Adım silinince olaylar kalır (`task_id` boş); çocuk ya da aile silinince (hesap silme dahil) olaylar da silinir.
+- Erişim: RLS açık, yalnız okuma politikaları; `authenticated` yalnız `select`, `anon` hiçbir şey. Yazma yetkisi ve politikası yok (ebeveyn, çocuk cihazı, uzman ekleyemez / değiştiremez / silemez).
+- Sıralama `id` ile (aynı işlemdeki olaylarda `at` eşit olabilir).
+
+Uygulamalar: Moyo Mercek rapor ve Ev Rutinleri için `completion_events`'i çocuk + gün aralığıyla okur (`task_id, day, event, actor, old_status, new_status, decline_reason, at`); tablo henüz yoksa bölümü göstermez (öteki önerilerdeki "sunucuda yoksa sessizce düş" kuralı). Moyo Ebeveyn ve oyun değişmez. **Yapılmadı:** KVKK dökümü (`data_export_of`) bu tabloyu içermiyor; ayrı öneri gerekir (`hukuk/46` Ek A notu).

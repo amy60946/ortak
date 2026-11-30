@@ -1,5 +1,6 @@
 -- Dikkat panosu özeti (migrations/20261102600000_clinic_attention_summary.sql, uygulandı 2 Kasım 2026): sayılar, son olay, gönderilmemiş plan,
 -- değerlendirme zamanı; yalnız görebildiği paylaşım (ekip üyesi, başka klinik, ebeveyn görmez).
+-- 4b: bildirilen olaylar (ÖNERİ proposed/20261130110000_attention_incidents.sql): incidents_7d, incidents_last_at; eski 14 alan aynı.
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;
@@ -98,6 +99,35 @@ select tst.check((select abc_7d from public.clinic_attention_summary()) = 2, 'so
 select tst.check((select logs_7d from public.clinic_attention_summary()) = 1, 'son 7 günde program uygulaması');
 select tst.check((select last_family_at > now() - interval '5 minutes' from public.clinic_attention_summary()), 'ailenin son kaydı (program uygulaması az önce)');
 select tst.check((select plan_published_at is not null from public.clinic_attention_summary()), 'plan gönderim zamanı');
+
+-- ------------------------------------------------ 4b. bildirilen olaylar (proposed/20261130110000_attention_incidents.sql)
+select tst.check((select incidents_7d = 0 and incidents_last_at is null from public.clinic_attention_summary()), 'olay yokken 0 ve boş');
+-- ebeveyn uygulamadan bildirir (gerçek yol); ayrıca 3 gün önceki, 20 gün önceki ve bağı boşalmış (ailede kalan) birer olay
+select tst.as_user('00000000-0000-0000-0000-0000000000a1');
+select public.family_incident_report(p_link => '00000000-0000-0000-0000-0000000011a1', p_other_behavior => 'Markette ağladı');
+reset role;
+insert into public.behavior_incidents (link_id, family_id, child_id, other_behavior, occurred_at, created_at, reporter_id, reporter_name)
+  select x.l, p.family_id, '00000000-0000-0000-0000-00000000c0de', x.b, x.t, x.t, p.id, 'Anne'
+  from public.profiles p, (values ('00000000-0000-0000-0000-0000000011a1'::uuid, 'Kardeşine vurdu', now() - interval '3 days'),
+                                  ('00000000-0000-0000-0000-0000000011a1'::uuid, 'Yatmak istemedi', now() - interval '20 days'),
+                                  (null::uuid, 'Eski paylaşımdan kalan', now() - interval '1 day')) as x(l, b, t)
+  where p.id = '00000000-0000-0000-0000-0000000000a1';
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000d1');
+select tst.check((select incidents_7d from public.clinic_attention_summary()) = 2, 'son 7 günde bildirilen olay: 2 (20 günlük ve bağı boş olan sayılmaz)');
+select tst.check((select incidents_last_at > now() - interval '5 minutes' from public.clinic_attention_summary()), 'son olayın bildirim zamanı');
+select tst.check((select abc_7d = 2 and done_7d = 1 and logs_7d = 1 and decided_7d = 1 and pending = 1 and drafts = 2
+                         from public.clinic_attention_summary()), 'eski alanlar olaylardan etkilenmez');
+select tst.check((select proargnames from pg_proc where oid = 'public.clinic_attention_summary()'::regprocedure)
+                 = '{link_id,last_family_at,done_7d,abc_7d,abc_last_at,logs_7d,decided_7d,decided_last_at,pending,drafts,plan_unsent,goals_active,review_due,plan_published_at,incidents_7d,incidents_last_at}'::text[],
+  'eski 14 alan aynı ad ve sırada, yeni iki alan sonda');
+select tst.check((select incidents_last_at is not null and last_family_at >= incidents_last_at from public.clinic_attention_summary()),
+  'ailenin son kaydı bildirilen olayı da sayar');
+reset role;
+select tst.check(has_function_privilege('authenticated', 'public.clinic_attention_summary()', 'execute')
+                 and not has_function_privilege('anon', 'public.clinic_attention_summary()', 'execute'), 'yeniden kurulan işlevin izinleri aynı');
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000d1');
 
 -- ------------------------------------------------ 5. kim görür
 select tst.as_user('00000000-0000-0000-0000-0000000000d2');
