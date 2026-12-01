@@ -243,7 +243,7 @@ Not: Görev oluşunca ParentApp öneriye `task_id` yazar; uzman önerisinin hang
 | 5 | [S] | Bireysel pakette yalnız sahip erişir; ekip üyesinin ekranında "Ekip erişimi kapalı". | `clinician_access()` |
 | 6 | [P] | Etkin kliniğe bağlı aile premium sayılmaya devam eder (deneme dahil). | `family_premium()` |
 
-ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{status}`, `membership.choose{plan}`, `membership.checkout{plan}`, `membership.purchased{plan,source}`, `membership.restore`, `membership.manage`, `membership.team_row{open}` (1 Aralık 2026: üyelik ekranında "Ekibin mi var?" satırı, Moyo Mercek 9.4).
+ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{status}`, `membership.choose{plan}`, `membership.checkout{plan}`, `membership.purchased{plan,source}`, `membership.restore`, `membership.manage`, `membership.team_row{open}` (1 Aralık 2026: üyelik ekranında "Ekibin mi var?" satırı, Moyo Mercek 9.4). Raporlar (1 Aralık 2026, `rapor.md` §9): `report.trend_open{weeks}`, `report.trend_weeks{weeks}`, `report.print{report,view}` (`trend` / `prep`, `u` / `a`), `report.share{v,sections,bytes}`, `report.ai_note{on,edited}`, `prep.open{cards}`, `summary.trend_open` (Özet'teki kısa özetten rapora).
 
 ---
 
@@ -337,6 +337,8 @@ Teslim yolları:
 | 4 | [K] | Uzman çıkarılan çocuğu hemen göremez (RLS `active` bağlantıya bakar). | — |
 
 ## 9. Kullanıcı kaydı ve takip (21 Ekim 2026'da uygulandı, `migrations/20261021100000_clinic_team_tracking.sql`)
+
+> Rapor olayları (1 Aralık 2026): `sozlesme/rapor.md` §9.
 
 > Birinci taraf; üçüncü taraf analitik/reklam SDK'si **yok**. Olaylarda kişisel veri ya da serbest metin (ad, not, zor an içeriği) **yazılmaz**; yalnız ekran/eylem adı ve kimlik dışı küçük alanlar (`tab`, `kind`, sayı).
 
