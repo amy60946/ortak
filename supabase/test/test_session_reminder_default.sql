@@ -1,4 +1,4 @@
--- Aileye seans hatırlatması varsayılanı tek (proposed/20261201150000_session_reminder_default.sql).
+-- Aileye seans hatırlatması varsayılanı tek (migrations/20261201150000_session_reminder_default.sql).
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

@@ -85,7 +85,7 @@ select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 select tst.check(json_array_length(public.family_sessions()) = 4, 'aile kendi 4 randevusunu görür');
 select tst.check(tst.cnt('public.clinic_sessions') = 0, 'aile tabloyu doğrudan okumaz');
 select tst.check((public.family_sessions() -> 0 -> 'reminders' ->> 0)::int = 120 and json_array_length(public.family_sessions() -> 0 -> 'reminders') = 1,
-                 'hatırlatma dakikaları aileye gider (varsayılan tek: 2 saat, proposed/20261201150000)');
+                 'hatırlatma dakikaları aileye gider (varsayılan tek: 2 saat, migrations/20261201150000)');
 select tst.as_user('00000000-0000-0000-0000-0000000000a9');
 select tst.check(json_array_length(public.family_sessions()) = 0, 'diğer aile gizli seansı görmez');
 
