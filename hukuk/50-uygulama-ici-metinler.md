@@ -350,7 +350,7 @@ Gün sayısı metne sabit yazılmaz (`{gün}`); deneme süresi aileye göre değ
 
 | Uygulama | Ekran | Bağlı belge |
 |---|---|---|
-| Moyo Ebeveyn | Ödüller › ilk açılışta 3 kartlık tur, son kart (3 Kasım 2026); "i" düğmesi turu yeniden açar. Ekranda kısaltılmış hâli: "Coin ve Güneş Taşı'nın parasal değeri yoktur: satın alınamaz, paraya çevrilemez. Ödülün sözünü sen verirsin; biz ödüllerin tarafı değiliz." | `kosullar-parentapp` |
+| Moyo Ebeveyn | Ödüller › ilk açılışta 3 kartlık tur, son kart (3 Kasım 2026); "i" düğmesi turu yeniden açar. Ekranda kısaltılmış hâli (30 Kasım 2026, parent-app#47: "Coin" → "İnci", `ekonomi.md` §0): "İnci ve Güneş Taşı'nın parasal değeri yoktur: satın alınamaz, paraya çevrilemez. Ödülün sözünü sen verirsin; biz ödüllerin tarafı değiliz." | `kosullar-parentapp` |
 
 > **İnci ve Güneş Taşı nedir?**
 > **İnci**, çocuğunun senin onayladığın adımlarla kazandığı oyun içi puandır. Yalnız Moyo Oyun'daki eşyalara harcanır. Satın alınamaz, gerçek paraya çevrilemez, başkasına aktarılamaz; hesap silinince kaybolur.

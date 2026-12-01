@@ -139,6 +139,8 @@ Kurallar: kod "O" + 5 karakter (aile kodlarının alfabesinde O, I, L, 0, 1 yok,
 
 ---
 
+**Oyunda görevi veren ebeveyn (ÖNERİ `proposed/20261201130000_child_tasks_from.sql`, 1 Aralık 2026; Moyo Oyun 10):** macera kartında ve ayrıntısında adımı ekleyen ebeveynin adı ve Okti yüzü (`child_tasks` `from_name`, `from_avatar`; `veritabani.md` 47). Boşsa oyun ad ve yüz göstermez (varsayılan Okti yüzü ya da "Ailen": Oyun penceresinin kararı). Tanınmayan avatar değeri mesaj ve hediyedeki gibi varsayılan Okti yüzüne düşer.
+
 ## 4. Posta (mesajlar)
 
 | # | Uygulama | Adım | Veritabanı |
@@ -245,6 +247,22 @@ ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{stat
 
 ---
 
+### 5.8a Moyo Mercek ücretsiz plan ve Premium; Moyo Ebeveyn ücretsiz (ÖNERİ `proposed/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcı kararları 30 Kasım 2026: Moyo Mercek 17, 20, Moyo Ebeveyn 7; `ekonomi.md` 9, `veritabani.md` 46, `durumlar.md` P24; test `test_free_plans.sql`; 5.8'deki deneme adımının yerine geçer)
+
+**Moyo Mercek:**
+1. Yeni hesap ücretsiz planla açılır (`clinics.plan = 'free'`); deneme yok, ödeme duvarı yok (`clinician_me().access` açık). Panel durum alanları: `status` `free`, `tier` `free` / `premium`, `family_limit` (5; Premium'da boş), `family_count`, `locked_count`. Hesap seçicide `clinician_workspaces()[].tier`.
+2. **Aile sayımı:** klinikte paylaşımı süren (`clinic_links.status = 'active'`) farklı aile sayısı; bir ailenin iki çocuğu bir aile. Ekip hesabında bütün kliniğin toplamı.
+3. **6. aile:** ücretsiz planda 5 aile varken "Aileyi davet et" sunucuda `family_limit` (hint `premium_required`) ile reddedilir → Mercek üyelik ekranını açar ("6. aileyi eklemek için Premium"). Ekranda `clinic_plan_status().can_invite` false iken düğme doğrudan üyelik ekranına gider. Ekip daveti etkilenmez.
+4. **Kilitli aile:** bekleyen bir davet ya da ailenin "Uzman bağla" koduyla 5'i aşan aile bağlanabilir (aileye hata gösterilmez). İlk bağlanma sırasıyla ilk 5 aile açık, ötekiler kilitli: uzman tablolardan ve işlevlerden o ailenin verisini göremez (`clinic_link_visible` false), aileden gelen olaylar uzmana bildirim olarak gitmez. Kilitli aileler `clinic_plan_status().locked` (`link_id`, `child_id`, `child`, `since`) ile panoda en altta "Kilitli · Premium'la açılır" satırı olarak görünür; dokununca üyelik ekranı. Bir aile ayrılırsa sıradaki kendiliğinden açılır.
+5. **Premium** (Bireysel ya da Klinik, App Store / RevenueCat, değişmedi): bütün aileler açık, sınır yok. Premium bitince ücretsiz plana düşer (4. madde); veri silinmez. Bireysel paketin koltuğu 1 olduğundan ekip üyesi erişimi eskisi gibi pakete bağlı.
+6. Süren eski denemeler bitene kadar sınırsız (`status` `trial`); "deneme bitiyor" hatırlatmaları kapandı (`nudge_rules`). Mercek'teki cihaz içi deneme hatırlatması da kalkar (`nudgeCore.ts` deneme kuralı).
+7. Metin önerisi: üyelik ekranı "Ücretsiz plan · 5 aileye kadar" / "Premium · sınırsız aile"; kilitli satır "Premium'la açılır"; 6. davet "Ücretsiz planda 5 aileye kadar çalışabilirsin. 6. aile için Premium'a geç." Fiyat ve paket metinleri `ekonomi.md` 9.
+
+**Moyo Ebeveyn:**
+1. Ücretsiz; bayrak `parent_paywall` (yoksa kapalı, `admin.md`) kapalıyken Üyelik ekranı, deneme bandı, kilitler, "Aile davet et" ve davet kodu ödül metinleri görünmez (döküm `parent-app/docs/UYELIK_ENVANTERI.md`). Kod silinmez.
+2. Sunucu: `family_access()` aynı biçimde döner, `full` her zaman true (`billing.enforce = false`); yeni davet kartı ve kod kullanımı `referral_off` ile reddedilir. Moyo bayrak kapalıyken `family_access`'i kısıt için kullanmaz.
+3. App Store'da iki Moyo ürünü satıştan kaldırılır (kullanıcı, App Store Connect › Abonelikler › ürün › "Satışa sun" kapalı); mevcut abone yoksa başka iş yok.
+
 ## 6. Hesap silme
 
 | # | Uygulama | Adım | Veritabanı |
@@ -286,6 +304,26 @@ Teslim yolları:
 - **GameApp (Unity):** uygulama içi liste + Realtime/yoklama; push için iOS cihaz anahtarını `app='child'` ile kaydetmesi yeterli.
 - **ClinicApp (iPad/iPhone + web):** uygulama içi liste + Realtime; danışan listesinde çocuk başına okunmamış rozeti; dokununca ilgili danışan sekmesi (`abc_event` → Zor anlar, `suggestion_decided` → Öneriler, `clinic_shared` → danışan, `team_joined` → Ekip). iOS push: `register_push_token(token, 'clinic', 'ios')`, konu `com.clinicapp.uzman` (`push-apns` güncellemesi 21 Ekim 2026 — Edge Function yeniden yayınlanmalı). Web push sonra.
 - `data` alanı: ilgili kimlikler (`task_id`, `child_id`, `date`, `message_id`, `suggestion_id`, `links` …) + push'ta `kind`, `notification_id`. Uygulama dokununca ekranı buna göre açar.
+
+### 7.1 Toplu öneri bildirimi ve "bir daha denedi" (ÖNERİ `proposed/20261201110000_grouped_notifications.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Mercek 4, Moyo Ebeveyn 3; `veritabani.md` 45, `durumlar.md` 8; test `test_grouped_notifications.sql`)
+
+1. **Uzman → ebeveyn (rutin ya da çoklu adım önerisi):** tek eklemede (Mercek bütün adımları bir istekte ekler, `clinic.ts` `addSuggestions`) çocuk başına **tek** `clinic_suggestion`:
+   - rutin paketi: "Uzmanın <ad> için rutin önerdi" · "<rutin adı> · n adım" (`data.routine_group`);
+   - karışık adımlar: "Uzmanın <ad> için n adım önerdi" · ilk iki adım + "ve k öneri daha";
+   - tek öneri eskisi gibi. `data.suggestion_ids` hepsini, `data.suggestion_id` ilkini taşır (eski Moyo sürümleri ilkini açar).
+   - Taslak (`draft`) bildirim üretmez; "Aileye gönder" (`care_plan_publish`) zaten tek bildirim gönderir (değişmedi).
+   - **Moyo:** bildirime dokununca `routine_group` varsa paket kartı, yoksa öneri listesi açılır.
+2. **Ebeveyn → uzman (kararlar):** her karar önce kısa bir sıraya (`suggestion_decision_queue`) girer; aynı danışan ve aynı öneren uzman için **tek** `suggestion_decided`:
+   - rutin: "Rutin kararı: <rutin adı>" · "<ad> · a eklendi, b eklenmedi"; karışık: "Ebeveyn n öneriye karar verdi" · aynı gövde; tek karar eskisi gibi ("Öneri kabul edildi: …").
+   - **Moyo** bir öneriye ya da paketin bütün adımlarına karar verdikten sonra **bir kez** `family_suggestions_decided()` çağırır → bildirim hemen gider. Çağırmayan (eski) sürümde sıra en geç ~2 dakikada boşalır (`pg_cron` `suggestion-decisions-flush` her dakika; `pg_cron` yoksa sonraki karar anında).
+   - Paylaşım bittiyse bildirim yok (eskisi gibi). Alıcı kuralı değişmedi (öneriyi yazan uzman danışanı görüyorsa o, değilse danışanın alıcıları).
+   - **Mercek:** bildirime dokununca danışanın Ev Rutinleri › Gönderilenler açılır (eskisi gibi); `routine_group` varsa o paket.
+3. **"Bir daha denedi" (Moyo Ebeveyn 3, kullanıcı kararı 30 Kasım):** ebeveynin "Tekrar dene" dediği adımı (`completions.status = 'retry'`) çocuk yeniden "Yaptım" deyince (`pending`) ayrı bildirim `retry_done`: "<ad> bir daha denedi: <adım>" · "Onayını bekliyor."
+   - Aynı adım ve gün için en çok bir; bu durumda ayrıca "adımı tamamladı" (`task_done`) gitmez.
+   - O işaret günün son adımıysa yalnız bu gider (`day_complete` gitmez; gün yine "tamamlandı" sayılır, ikinci gün bildirimi de çıkmaz).
+   - Anlık bildirim ayarı `retry_done` (Moyo › Bildirimler; varsayılan **açık**, `parent_notification_prefs_set('retry_done', …)`); kapalıyken yalnız uygulama içi listede.
+   - **Moyo:** dokununca o adımın inceleme ayrıntısı (`data.task_id`, `data.date`) açılır; ayarlar ekranına "Tekrar denenen adım yapılınca" anahtarı.
+4. **Metin:** ebeveynin ve çocuğun "+n coin kazandı(n)" bildirimi "+n tane inci kazandı(n)." oldu (`ekonomi.md` §0).
 
 ## 8. Uzmanla birden çok çocuk paylaşma (19 Ekim 2026'da uygulandı)
 
@@ -659,6 +697,36 @@ ClinicApp olayları: `screen.calendar`, `session.create` (`repeat`, `n`, `visibl
 **E · dış takvim**: abonelik (ClinicApp → uzmanın takvimi) tek yönlü ve adsız (tür + isteğe bağlı baş harf); dış takvimi okuma uzmanın gizli iCal adresiyle, −14 … +60 gün, tekrarlar açılır; seansa çevrilmeyen etkinlik yalnız uzmana görünür.
 
 **Bu öneride yok (karar ve hesap bekliyor):** seans ücreti tahsilatı ve e-fatura (Apple 3.1.3(e): uygulama dışında alınan hizmetin ödemesi App Store dışı yöntemle; ödeme ve e-fatura sağlayıcısı kullanıcı kararı), yeni ailelere açık herkese açık randevu sayfası (alan adı ve barındırma, ClinicApp açık soru 3), SMS / WhatsApp hatırlatması (İYS ve maliyet).
+
+### 20.1 Seans değişikliği, iptal, aileye not, geçmişe seans yok (ÖNERİ `proposed/20261201100000_session_changes.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Mercek 2.a, 11, 15; Moyo Ebeveyn 5, 5.a, 5.a.i; `veritabani.md` 44, `durumlar.md` P18; test `test_session_changes.sql`)
+
+**Moyo Ebeveyn (aile) — Uzmanım › Randevular, gelecekteki planlı kartta "İptal / değiştir":**
+1. **Yeni gün / saat öner:** en çok 3 farklı gün (bugünden 60 gün ileriye kadar); her gün için günün bölümü (Sabah · Öğleden sonra · Akşam) **ya da** tam saat (`HH:MM`); isteğe bağlı not (≤ 300). → `family_session_change_request(p_id, p_options, p_note)` → `{id, expires_at}`. `p_options` = `[{"date":"2026-12-05","part":"morning"}, {"date":"2026-12-06","time":"15:00"}]`.
+   - Öneri beklerken **eski seans geçerli**; kartta "Önerin uzmanda" + günler + "Öneriyi geri al" (`family_session_change_withdraw(p_request)`).
+   - Seansa **3 saatten az** kala öneri yapılamaz (`request_too_late`); ekranda yalnız "İptal et" kalır. Son 24 saatte uyarı metni ekranda (sunucu kuralı değil).
+   - Öneri **48 saatte** (seans daha yakınsa seans saatine kadar) yanıtlanmazsa düşer; aileye `session_change_expired` ("Önerine yanıt gelmedi · Randevu eski saatinde: …").
+   - Bir seansta aynı anda tek bekleyen öneri (`request_pending`); 24 saatte en çok 3 öneri (`too_many_requests`). Tam saatli seçenek en az 3 saat sonrası olmalı; aynı gün iki kez seçilmez (`bad_options`).
+2. **İptal et:** seans başlamadan önce, isteğe bağlı not → `family_session_cancel(p_id, p_note)`. Seans "İptal" olur (`cancelled_by = 'family'`), bekleyen öneri kapanır, uzmana `session_family_cancelled`. Geç iptal ayrımı yok (Mercek 23 Kasım kararıyla geç iptal kalktı); uzman ne zaman iptal edildiğini `status_at`'ten görür.
+3. **Okuma:** `family_sessions()` her randevuda ek olarak `cancelled_by`, `clinician_note`, `clinician_note_at` ve `request` (son öneri: `id`, `status` — süresi geçmiş bekleyen öneri `expired` döner —, `options`, `note`, `created_at`, `expires_at`, `answer_note`, `answered_at`, `new_starts_at`) döndürür. Uzmanın yanıt notu (`answer_note`) ve aileye not (`clinician_note`) kartta görünür; bildirimde metin yok.
+4. **Bildirimler** (dokununca Uzmanım › Randevular, o seans): `session_changed` ("Önerdiğin saat kabul edildi" / "Randevu saati değişti"), `session_change_kept` ("Randevu saati aynı kaldı"), `session_cancelled`, `session_change_expired`, `session_note` ("Seans notu · Uzmanın 05.12 seansı için not bıraktı.").
+
+**Moyo Mercek (uzman):**
+1. **Bekleyen öneri:** `clinic_session_requests` tablosu (RLS: seansı gören uzman okur; `status = 'pending' and expires_at > now()` bekleyenlerdir). Takvimde ve seans ayrıntısında "Aile yeni saat öneriyor" kartı: ailenin günleri, notu, kalan süre. Bildirim `session_change_requested` o seansı açar.
+2. **Yanıt** → `clinic_session_request_answer(p_request, p_action, p_starts_at, p_note)` → `{status, conflicts}`:
+   - `accept` **Kabul et**: ailenin önerdiği günlerden birinde saat seçilir (`option_mismatch`); seans taşınır, aile "Geleceğiz" sayılır.
+   - `reschedule` **Saati güncelle**: başka bir gün / saat; seans taşınır, ailenin yanıtı sıfırlanır (aile yeniden öneri yapabilir).
+   - `keep` **Eski saat kalsın**: seans değişmez.
+   - `cancel` **Seansı iptal et**: seans "İptal" (`cancelled_by = 'clinic'`, neden = not).
+   - `p_note` (≤ 300) aileye gider (uygulamada, bildirimde değil). Çakışma uyarısı kaydı engellemez (eskisi gibi).
+   - Uzman seansı takvimden kendisi taşır ya da iptal ederse bekleyen öneri `superseded` olur; aile o durumda yalnız takvim değişikliği bildirimini alır.
+3. **Aileye not** (Moyo Mercek 11, kullanıcı kararı 30 Kasım): Seans notlarının altında ayrı "Aileye not" alanı ve "Aileye gönder" → `clinic_session_family_note(p_session, p_note)` → `{saved, notified}`. Yalnız bu alan aileye gider; gözlem, çalışılan, sonraki adım, gündem klinikte kalır. Kendiliğinden kaydedilen seans notları (`clinic_session_record_save`) bu alana dokunmaz. Boş gönderim notu kaldırır. Aileye gösterilmeyen seansta alan kapalı (`session_not_visible_to_family`). En çok 1000 karakter. Bildirim aynı seansta 10 dakikada en çok bir kez (düzeltmeler yeni bildirim göndermez).
+4. **Geçmişe seans yok** (Moyo Mercek 15): `clinic_session_create` ve saati değiştiren `clinic_session_update` geçmiş zamanı reddeder (`session_in_past`, 5 dakika pay); saati değişmeyen düzeltme (tür, ücret, oda) geçmiş seansta yapılır.
+5. **Silme:** planlı ya da teklif edilmiş seans notu olsa da silinir (not da silinir); yapılmış ya da kapanmış seans kaydı varsa silinmez (`session_has_record`).
+6. Olaylar (öneri): `session.request_answer` (`action`), `session.family_note` (`notified`).
+
+**Moyo Ebeveyn olayları (öneri):** `session.change_request` (`n` gün sayısı, `has_time`), `session.change_withdraw`, `session.family_cancel`.
+
+**Sunucuda yoksa:** işlevler yoksa (PostgREST 404 / `42883`) "İptal / değiştir" ve "Aileye not" görünmez; `family_sessions` eski biçimde döner (yeni alanlar yok). Süre işi `pg_cron` ile 15 dakikada bir (`session-requests-expire`); `pg_cron` yoksa öneri ilgili işlev çağrıldıkça kapanır, aile kartında yine "düştü" görünür.
 
 ## 21. Çalışma alanları: uzman birden çok klinikte ve kendi danışanlarıyla (uygulandı 5 Kasım 2026; `migrations/20261105090000_workspaces.sql`, `veritabani.md` 30, `durumlar.md` P19)
 

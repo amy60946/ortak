@@ -48,6 +48,24 @@ Ek kurallar:
 | D4 | ParentApp `toggleCompletion` | `store.tsx`'te ebeveynin kendi adına `pending`/`approved` yazdığı bir fonksiyon var ama hiçbir ekranda kullanılmıyor (Görevler'deki tamamla yuvarlağı kaldırıldı, `DURUM.md`). |
 | D5 | Ret sonrası coin | `rejected` coin vermez; daha önce `approved` olan bir kayıt `rejected`'a çekilirse tetikleyici coini geri düşer (`task_undo`). |
 
+### 1.2 Tamamlama olayları (`completion_events.event`; ÖNERİ `proposed/20261130100000_completion_events.sql`, 30 Kasım 2026, **uygulanmadı**; `veritabani.md` 43)
+
+Tamamlamanın her durum değişimi bir olay satırıdır; yalnız sunucu yazar. `old_status` / `new_status` = `completions.status`; boş = kayıt yok (`assigned`).
+
+| `event` | Geçiş (`old_status` → `new_status`) | `actor` | Anlamı |
+|---|---|---|---|
+| `done` | kayıt yok / `declined` → `pending`; incelemesiz adımda çocuk: → `approved` | `child` (ebeveyn çocuk adına işaretlerse `parent`) | "Yaptım" |
+| `redo` | `retry` → `pending` (incelemesiz adımda çocuk: `retry` → `approved`) | `child` | "Tekrar dene"den sonra yeniden "Yaptım" |
+| `undo` | `pending` / `declined` / `retry` → kayıt yok (satır silinir) | `child` (ebeveyn doğrudan silerse `parent`) | "Geri al"; neyin geri alındığını `old_status` söyler ("Yaptım"ı geri çekme = `pending`, "Yapamam"dan vazgeçme = `declined`) |
+| `decline` | kayıt yok / `pending` / `retry` → `declined` | `child` | "Yapamam"; nedeni `decline_reason` (`hard`, `no_time`, `did_not_want`, `other`; oyun sonradan yazar, boş kalabilir) |
+| `approve` | herhangi → `approved` (çocuk dışında biri yazdıysa) | `parent` | Onay |
+| `reject` | herhangi → `rejected` | `parent` | Ret |
+| `retry` | herhangi → `retry` | `parent` | "Tekrar dene" |
+| `reopen` | `approved` / `rejected` → `pending` | `parent` | Ebeveyn kararını geri aldı (yeniden onay bekliyor) |
+| `other` | bilinmeyen yeni durum | — | Bugün üretilmez; ileride durum eklenirse tamamlama yazımı bozulmasın diye |
+
+`actor`: `child` (çocuğun cihazı), `parent` (ailenin bir ebeveyni; hangisi olduğu yazılmaz), `system` (oturumsuz sunucu işi, yönetim). Durumu değiştirmeyen güncelleme ve zincirleme silme (adım / çocuk / aile silme) olay yazmaz.
+
 ---
 
 ## 2. Görev alanları
@@ -228,8 +246,9 @@ Eski hayvan kimlikleri (veri değiştirilmez, gösterirken eşlenir): sıra `mar
 |---|---|
 | `notifications.app` | `parent` / `child` / `clinic` |
 | `notifications.kind` | `task_done`, `task_declined`, `task_approved`, `task_rejected`, `task_retry` (27 Ekim 2026), `gift` (çocuğa: hediye geldi; `20261027140000`, uygulandı), `task_assigned`, `message`, `device_linked`, `parent_joined`, `clinic_shared`, `clinic_revoked`, `clinic_suggestion`, `suggestion_decided`, `abc_event`, `team_joined`, `client_assigned`, `admin_message`; `20261026100000` (uygulandı): `invite_claimed` (uzmana: aile daveti kabul etti), `invite_expired` (uzmana: 48 saatte kullanılmadı), `care_plan_shared` (ebeveyne: takip planı paylaşıldı/güncellendi), `invite_child_updated` (uzmana: ebeveyn önerilen çocuk bilgisini düzeltti; `child_id` dolu), `invite_declined` (uzmana: aile daveti kabul etmedi); `20261026050000` (uygulandı): `verification_approved`, `verification_rejected` (`data.reason`), `verification_suspended` (uzmana); `migrations/20261028120000_guest_pass.sql` (uygulandı 3 Kasım 2026): `guest_pass_used` (kodu veren ailenin ebeveynlerine: davetin kullanıldı; `data.code`, kullananın kimliği yok), `referral_reward` (davet edene: davet ettiğin aile abone oldu, 1 ay; `data.status` `applied` / `code_pending`); uygulandı 22 Kasım 2026, `migrations/20261120210000_parent_notification_prefs.sql`: `day_complete` (ebeveynlere: çocuğun bugün planlı bütün adımları işaretlendi, günde en çok bir; `data` `{child_id, date, steps, pending}`); `migrations/20261123100000_mercek_updates.sql`, uygulandı 23 Kasım 2026: `report_shared` (ebeveynlere: uzman sistem içinden rapor gönderdi; "Uzmanınızdan yeni rapor" · "Uzmanınız bir rapor paylaştı. Moyo'da açabilirsiniz."; `data` `{report_id, link_id}`, `child_id` dolu; olağan anlık bildirim sınırına tabi) (anlamları: `akislar.md` 7, 10, 12, 14, 19, 25, 27) |
+| Toplu ve yeni bildirimler (ÖNERİ `20261201110000`, uygulanmadı; `akislar.md` 7.1) | `retry_done` (ebeveyne: "<ad> bir daha denedi: <adım>"; "Tekrar dene" denen adım yeniden yapıldı; `data` = `task_done` alanları + `retry: true`) · `clinic_suggestion` artık eklemede çocuk başına tek satır: `data.suggestion_ids` (hepsi), `data.suggestion_id` (ilki, eski sürümler için), rutin paketinde `data.routine_group` · `suggestion_decided` artık danışan + öneren uzman başına tek satır: `data.suggestion_ids`, `accepted`, `declined`, rutinde `routine_group`. ÖNERİ `20261201100000` seans türleri `durumlar.md` P18'de |
 | `notifications.push` (uygulandı 22 Kasım 2026, `20261120210000`) | `true` telefona da gider (varsayılan) / `false` yalnız uygulama içi (ebeveynin tercihi) |
-| Ebeveyn bildirim anahtarı (`parent_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120210000`) | `step_done` (adım bildirimi: `task_done`, `task_declined`; varsayılan kapalı) · `day_complete` (gün bildirimi; varsayılan açık) · `tips` ("Hatırlatmalar ve ipuçları": sunucu motorunun ipuçları; varsayılan açık; uygulandı 22 Kasım 2026, `20261120230000`) |
+| Ebeveyn bildirim anahtarı (`parent_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120210000`) | `step_done` (adım bildirimi: `task_done`, `task_declined`; varsayılan kapalı) · `day_complete` (gün bildirimi; varsayılan açık) · `tips` ("Hatırlatmalar ve ipuçları": sunucu motorunun ipuçları; varsayılan açık; uygulandı 22 Kasım 2026, `20261120230000`) · ÖNERİ `20261201110000`: `retry_done` ("bir daha denedi"; varsayılan açık) |
 | Uzman bildirim anahtarı (`clinician_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120230000`) | `tips` ("Hatırlatmalar ve ipuçları"; varsayılan açık) |
 | `notifications.kind` `nudge` (uygulandı 22 Kasım 2026, `20261120230000`) | Sunucu motorunun hatırlatması (Moyo ve Moyo Mercek); `data.nudge` açılacak yer: Moyo `child_none`, `game_link`, `routine_none`, `done_none`, `review_waiting`, `trial_ending`, `inactive`; Moyo Mercek `invite_none`, `invite_expiring`, `training_none`, `training_draft`, `trial_ending` (cihaz içi türlerle aynı); `data.rule` kural anahtarı, `data.ref`, `data.id` (`nudge.<tür>[.<ref>]`) |
 | `nudge_log.result` (uygulandı 22 Kasım 2026, `20261120230000`) | `sent` (gönderildi) · `holdout` (karşılaştırma grubu; gönderilmedi, ölçülür) · `skipped_quiet` (sessiz saat) · `skipped_limit` (`detail`: `opened_today` o gün açtı · `daily` günde 1 · `weekly` 7 günde 2 · `pause` 14 günlük ara) · `skipped_pref` (tercih kapalı) |
@@ -412,10 +431,13 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 | `clinic_sessions.family_response` | `ok`, `unavailable` | Geleceğiz, Uygun değil |
 | `clinic_sessions.booked_by` | `clinic`, `family` | uzman açtı, aile uygun saatten aldı |
 | `clinic_waitlist.status` | `waiting`, `offered`, `booked`, `removed` | Bekliyor, Teklif gönderildi, Randevu aldı, Listeden çıktı |
-| Bildirim (ebeveyn, `app='parent'`) | `session_scheduled`, `session_changed`, `session_cancelled`, `session_offer` | `data.session_id`; dokununca Uzmanım › Randevular |
-| Bildirim (uzman, `app='clinic'`) | `session_family_response`, `session_booked`, `session_offer_answered` | `data.session_id`, `data.link_id`; dokununca Takvim'de o seans |
+| Bildirim (ebeveyn, `app='parent'`) | `session_scheduled`, `session_changed`, `session_cancelled`, `session_offer`; ÖNERİ `20261201100000` (uygulanmadı): `session_change_kept` (uzman eski saati korudu), `session_change_expired` (önerine 48 saatte yanıt gelmedi, eski saat geçerli), `session_note` (uzman seans notu bıraktı; not metni bildirimde yok) | `data.session_id`; dokununca Uzmanım › Randevular |
+| Bildirim (uzman, `app='clinic'`) | `session_family_response`, `session_booked`, `session_offer_answered`; ÖNERİ `20261201100000` (uygulanmadı): `session_change_requested` (aile yeni saat öneriyor; metinde günler ve ailenin notu), `session_family_cancelled` (aile iptal etti) | `data.session_id`, `data.link_id`; dokununca Takvim'de o seans |
+| `clinic_sessions.cancelled_by` (ÖNERİ `20261201100000`) | `clinic`, `family`, boş | iptal eden: uzman (iptal, geç iptal, ertele, öneriye "iptal" yanıtı) · aile ("İptal / değiştir" › iptal); boş = eski kayıt ya da paylaşım bittiği için sistem. Mercek'te aile iptali "Aile iptal etti" diye ayrı görünür |
+| `clinic_session_requests.status` (ÖNERİ `20261201100000`) | `pending`, `accepted`, `rescheduled`, `kept`, `cancelled`, `withdrawn`, `expired`, `superseded` | Yanıt bekliyor · Kabul edildi (ailenin günlerinden birinde) · Uzman başka saat verdi · Eski saat kaldı · Uzman seansı iptal etti · Aile geri aldı (ya da seansı iptal etti) · Yanıt gelmedi, düştü (48 saat ya da seans saati) · Seans başka yoldan değişti (uzman takvimden taşıdı / iptal etti, paylaşım bitti) |
+| `clinic_session_requests.options[].part` | `morning`, `afternoon`, `evening` | Sabah, Öğleden sonra, Akşam (ya da `time` `HH:MM`; ikisinden tam olarak biri) |
 | `clinic_sessions.fee` (`20261123100000`, uygulandı) | `numeric(10,2)`, boş ya da 0–1.000.000 TL | Seans ücreti (uzman elle yazar; aile yalnız aileye gösterilen randevuda `family_sessions` ile görür, `20261123200000`, uygulandı; `veritabani.md` 40.1) |
-| Hatalar | `session_not_found`, `session_not_started`, `session_has_record`, `session_closed`, `slot_not_available`, `too_many_bookings`, `offer_expired`, `offer_not_found`, `link_not_visible`, `link_not_active`, `only_owner`, `only_owner_assigns`, `room_not_in_clinic`, `package_link_mismatch`, `calendar_url_not_allowed`, `too_many_sources`; `fee_invalid` (`20261123100000` (uygulandı): ücret sayı değil, eksi, ikiden çok ondalık ya da 1.000.000 üstü) | uygulama metinleri `clinic-app/src/lib/sessions.ts` ve ParentApp'te |
+| Hatalar | `session_not_found`, `session_not_started`, `session_has_record`, `session_closed`, `slot_not_available`, `too_many_bookings`, `offer_expired`, `offer_not_found`, `link_not_visible`, `link_not_active`, `only_owner`, `only_owner_assigns`, `room_not_in_clinic`, `package_link_mismatch`, `calendar_url_not_allowed`, `too_many_sources`; `fee_invalid` (`20261123100000` (uygulandı): ücret sayı değil, eksi, ikiden çok ondalık ya da 1.000.000 üstü); ÖNERİ `20261201100000`: `session_in_past` (geçmiş zamana seans açılmaz / taşınmaz), `bad_options`, `request_too_late` (seansa 3 saatten az), `request_pending`, `too_many_requests` (seans başına 24 saatte 3 öneri), `request_not_found`, `request_not_pending`, `request_expired`, `option_mismatch` (kabul ailenin önerdiği bir günde olmalı), `bad_action`, `session_not_visible_to_family`, `note_too_long` | uygulama metinleri `clinic-app/src/lib/sessions.ts` ve ParentApp'te |
 
 ## P19. Çalışma alanları (`migrations/20261105090000_workspaces.sql`, uygulandı 5 Kasım 2026; `akislar.md` 21)
 
@@ -472,3 +494,16 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 | `clinic_shared_reports.seen_at` | boş / zaman | Moyo'da açılmadı / ilk açılış (Moyo Mercek listesinde "Açıldı"; paylaşım bittikten sonraki açılış gösterilmez) |
 | Bildirim (app `parent`) | `report_shared` | "Uzmanınızdan yeni rapor" → Moyo'da rapor sayfası (`data.report_id`) |
 | Hatalar (`hint`) | `no_access`, `link_not_visible`, `title_invalid`, `period_invalid`, `content_invalid` (`detail`: alan), `content_too_large`, `too_many_reports`, `report_not_found` | İleti Türkçe; uygulama gösterebilir |
+
+## P24. Ücretsiz planlar (ÖNERİ `proposed/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulanmadı**; `akislar.md` 5.8a)
+
+| Alan | Değerler | Türkçe |
+|---|---|---|
+| `clinics.plan` | + `free` (yeni kliniklerin varsayılanı; önce `trial`) | Ücretsiz plan |
+| `clinician_me().status` | `trial`, `active`, + `free`, `expired` (yalnız elle kapatılan `inactive` klinik) | Deneme · Premium · Ücretsiz · Kapalı |
+| `clinician_me().tier`, `clinician_workspaces()[].tier`, `clinic_plan_status().tier` | `free`, `premium` | Ücretsiz plan, Premium |
+| `clinic_billing_state()` (yönetim) | `paid`, `manual`, `trial`, + `free`, `expired` | — |
+| Hatalar | `family_limit` (hint `premium_required`: ücretsiz planda 5 aile varken aile daveti) · `referral_off` (hint; ileti "Aile davet programı şu an kapalı") | Mercek üyelik ekranını açar · Moyo davet ekranını göstermez |
+| Ayarlar | `app_config.clinic_free.max_families` = 5 · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
+| Bayrak | `parent_paywall` (yoksa kapalı) | Moyo üyelik ve kilitleri gizli |
+

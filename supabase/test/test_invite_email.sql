@@ -1,5 +1,7 @@
 -- Aile daveti e-postayla, 3 gün (migrations/20261027000000_invite_email.sql)
 \set ON_ERROR_STOP on
+-- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
+alter table public.clinics alter column plan set default 'trial';
 
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
 begin
@@ -115,9 +117,9 @@ select tst.check(tst.take(tst.v('c4'), '00000000-0000-0000-0000-0000000000d1') -
 update public.clinic_invites set revoked_at = null, expires_at = now() - interval '1 minute' where code = tst.v('c4');
 select tst.check(tst.take(tst.v('c4'), '00000000-0000-0000-0000-0000000000d1') ->> 'error' = 'expired', 'süresi dolan davete e-posta gitmez');
 update public.clinic_invites set expires_at = now() + interval '1 day' where code = tst.v('c4');
-update public.clinics set trial_ends_at = now() - interval '1 day' where id = (select clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000d1');
-select tst.check(tst.take(tst.v('c4'), '00000000-0000-0000-0000-0000000000d1') ->> 'error' = 'no_access', 'üyeliği biten klinik gönderemez');
-update public.clinics set trial_ends_at = now() + interval '7 days' where id = (select clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000d1');
+update public.clinics set plan = 'inactive' where id = (select clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000d1');
+select tst.check(tst.take(tst.v('c4'), '00000000-0000-0000-0000-0000000000d1') ->> 'error' = 'no_access', 'kapatılan klinik gönderemez (deneme bitince ücretsiz plan gönderir)');
+update public.clinics set plan = 'trial', trial_ends_at = now() + interval '7 days' where id = (select clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000d1');
 reset role;
 
 -- ---------------------------------------------------------------- 4. liste

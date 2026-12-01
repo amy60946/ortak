@@ -3,6 +3,10 @@
 -- %10 karşılaştırma grubu (Mercek'in cihaz içi özetiyle aynı); tercih (tips); hesap bilgisi sınır dışı; açılma, dönüşüm,
 -- panel istatistiği, kural aç / kapat, metinde ad / yer tutucu yok, yetki.
 \set ON_ERROR_STOP on
+-- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
+alter table public.clinics alter column plan set default 'trial';
+-- Deneme hatırlatmaları 1 Aralık 2026 önerisinde (proposed/20261201120000_free_plans.sql) kapatıldı; motor testi için açılır
+update public.nudge_rules set enabled = true where key in ('parent_trial_ending', 'clinic_trial_ending');
 
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
@@ -129,7 +133,7 @@ update public.clinics set trial_ends_at = tst.at(3, '15:00') where created_by = 
 -- a5 ipuçlarını kapatır (RPC yeni anahtarı kabul eder)
 set role authenticated;
 select tst.as_user(tst.u('a5'));
-select tst.check(public.parent_notification_prefs_set('tips', false)::jsonb = '{"step_done": false, "day_complete": true, "tips": false}',
+select tst.check(public.parent_notification_prefs_set('tips', false)::jsonb = '{"step_done": false, "day_complete": true, "tips": false, "retry_done": true}',
                  'Moyo tercihi: tips anahtarı (varsayılan açık)');
 select tst.as_user(tst.u('a1'));
 select tst.check(public.parent_notification_prefs()::jsonb ->> 'tips' = 'true', 'tips varsayılan açık');
