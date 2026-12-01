@@ -1,4 +1,4 @@
--- KVKK dökümünde tamamlama iz kaydı (proposed/20261201140000_kvkk_completion_events.sql).
+-- KVKK dökümünde tamamlama iz kaydı (migrations/20261201140000_kvkk_completion_events.sql).
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
