@@ -139,6 +139,8 @@ Kurallar: kod "O" + 5 karakter (aile kodlarının alfabesinde O, I, L, 0, 1 yok,
 
 ---
 
+**Oyunda görevi veren ebeveyn (ÖNERİ `proposed/20261201130000_child_tasks_from.sql`, 1 Aralık 2026; Moyo Oyun 10):** macera kartında ve ayrıntısında adımı ekleyen ebeveynin adı ve Okti yüzü (`child_tasks` `from_name`, `from_avatar`; `veritabani.md` 47). Boşsa oyun ad ve yüz göstermez (varsayılan Okti yüzü ya da "Ailen": Oyun penceresinin kararı). Tanınmayan avatar değeri mesaj ve hediyedeki gibi varsayılan Okti yüzüne düşer.
+
 ## 4. Posta (mesajlar)
 
 | # | Uygulama | Adım | Veritabanı |

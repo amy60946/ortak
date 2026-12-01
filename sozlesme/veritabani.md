@@ -1062,3 +1062,7 @@ Yeni tablo yok. `clinic_active()` anlamını korur: **sınırsız** erişim (üc
 
 Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim ifadesi (`clinic_active` → `clinic_usable`) değiştirilerek yeniden kurulur (önceki tanım `migrations/20261121110000_support_invite_limits.sql`; biçim beklenmezse göç durur).
 
+## 47. Oyunda görevi veren ebeveyn (ÖNERİ `proposed/20261201130000_child_tasks_from.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Oyun 10; test `test_child_tasks_from.sql`)
+
+`child_tasks(p_from, p_to)` her satıra iki alan ekler: `from_name` (adımı ekleyen ebeveynin Moyo'daki adı, `profiles.nickname`) ve `from_avatar` (Okti avatar kimliği, `profiles.avatar`; `durumlar.md` §6a). Kaynak `tasks.created_by` (Moyo adım eklerken yazar; uzman önerisini kabul eden ebeveyn de "veren"dir). Ekleyen artık o ailede değilse ya da bilinmiyorsa ikisi de `null`. Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur; eski oyun sürümü fazla alanı yok sayar. Tablo değişmez.
+
