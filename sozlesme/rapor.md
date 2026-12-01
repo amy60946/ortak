@@ -770,3 +770,21 @@ Kişisel veri, metin ve sayı değeri kaydedilmez.
 3. Aşama 3 yapay zekâ etiketinin metni ve hukuk ön koşulları (§6.4).
 4. Ebeveyn işlem günü tanımı yeterli mi? Uygulama açılışı sayılmıyor; "bugün olmadı" gelene kadar sakin hafta eksik görünebilir.
 5. Pencere seçenekleri (4–26 hafta) ve 26 haftada telefon görünümü.
+
+## 11. Aşama 1 uygulama kararları (1 Aralık 2026; Moyo Mercek penceresinin soruları, Koordinatör kararı; bu bölüm yukarıdaki şablonların önüne geçer)
+
+**Onaylanan uyarlamalar (Moyo Mercek, dal 74a26dd):**
+- **a.** R2a olumlu ve seyir aynı yönde, müdahale işareti yokken (Aşama 1): "Bugünkü yaklaşımı sürdürün." Aşama 2'de müdahale işareti varsa "Müdahaleyi sürdürün."
+- **b.** Ö2, R2 yokken rutin cümlesi: "{rutin}in onay oranı ilk 4 haftadan son 4 haftaya {d} yüzde puan arttı / azaldı (bölüm 2)." ("puan" yerine "yüzde puan": oran farkı.)
+- **c.** Ö3 (b), R2a olumsuz: "{davranış} son haftalarda daha sık kaydedildi / daha uzun sürdü (bölüm 1)." Bütün davranışlarda kayıt azsa Ö3: "{n} hedef davranışta karşılaştırma için kayıt az; dikkat gereken alan için erken."
+- **d.** Aile strateji cümlesinin paydası tepkisi işaretlenmiş olaylardır (yüzdeyle aynı taban): "{strateji} uyguladığınız ve tepki işaretlediğiniz {n} olayın {k}'sinde {çocuk}'un tepkisi "iyi" ya da "çok iyi" oldu."
+- **e.** R4 tek başına olumsuzsa (ortanca farkı eşiğin altında) etiket: "↑ Başlangıç aralığının üstünde · olumsuz". Aynı kartta "Arttı" ile "belirgin değişim yok" birlikte yazılmaz.
+- **f.** Pencere 1 Aralık 2026'dan önce bitiyorsa rozet: "Geri alma kaydı bu dönemde yok (1 Aralık 2026'dan beri tutuluyor)."
+
+**Kararlar:**
+1. **"Değerlendirme" başlığı → "Bulgu"** (birden çok cümlede "Bulgular"). Alt bilgideki yasal cümle ("…tanı ya da değerlendirme değildir", `hukuk_notlari.md` M) değişmez; başlık onunla çelişmesin diye değişir. Bu belgede "Değerlendirme" bölüm adı olarak geçen her yer "Bulgu" okunur; "Öneri" aynı kalır.
+2. **"Kısaca"da sayı kuralı:** ölçüm sayısı, oran ve yüzde yazılmaz; dönem uzunluğu yazılabilir ("son 12 haftada"). A2'deki "{N} haftada" geçerlidir.
+3. **R2'de tekrar:** ailenin seans isteği (yeni saat önerisi, iptal, yanıt) yalnız **Hatırlatıcılar**'da görünür; özet satırlarından (S3) ve durum tablosundan çıkar. Özette yer kalırsa sıradaki madde gelir.
+4. **R10 eşiği:** "30 gün" pencere uzunluğu değildir. Koşul: pencere içindeki ilk ve son olay arası **en az 28 gün (4 hafta)** ve **en az 15 olay**. 4 haftalık en kısa pencereyle uyumlu olsun diye 30 yerine 28 gün. §3.4 ve §8'deki "30 gün" bu anlamda okunur.
+5. **§10 soru 1** öneriyle uygulandı: R1 bugünkü "Ev rutini gözlem raporu"nun yerine geçti; ilerleme notu R1'in altında "Not oluştur".
+
