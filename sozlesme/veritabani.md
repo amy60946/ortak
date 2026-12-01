@@ -1041,3 +1041,24 @@ Tetikleyici `clinic_session_requests_on_change` (`clinic_sessions` durum ya da s
 | `suggestion_decisions_flush(p_family uuid default null, p_min_age interval default '2 minutes') → int` | sunucu (`pg_cron` `suggestion-decisions-flush`, her dakika) | sırayı gruplar ve gönderir |
 | `completions_notify`, `completions_notify_day`, `notifications_push_pref`, `parent_notification_prefs_of` / `_set` | sunucu / ebeveyn | `retry_done` türü ve ayarı; "inci" metni |
 
+## 46. Ücretsiz planlar (ÖNERİ `proposed/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 5.8a, durumlar `durumlar.md` P24, fiyat `ekonomi.md` 9; test `test_free_plans.sql`)
+
+Yeni tablo yok. `clinic_active()` anlamını korur: **sınırsız** erişim (ücretli paket, süren eski deneme, elle verilen plan); ücretli aile durumu (`family_access_of` `clinic`), yönetim KPI'ları ona bakmaya devam eder.
+
+| İşlev | Kim | Ne |
+|---|---|---|
+| `clinic_usable(p_clinic) → boolean` | sunucu | klinik kullanılabilir mi (yalnız `inactive` değil); `clinician_access`, `clinic_sees_child_any`, davet e-postası artık buna bakar |
+| `clinic_free_max_families() → int` | sunucu | `app_config.clinic_free.max_families` (5) |
+| `clinic_family_count(p_clinic) → int` | sunucu | paylaşımı süren farklı aile |
+| `clinic_open_families(p_clinic) → setof uuid` | sunucu | açık aileler (sınırsızda hepsi; ücretsizde ilk bağlanan 5) |
+| `clinic_link_unlocked(p_link) → boolean` | sunucu | bağlantı kilitsiz mi (bitmiş paylaşım kilitlenmez) |
+| `clinic_link_visible(p_link)` | sunucu | + kilitsiz olma şartı (bütün uzman politikaları bunu kullanır) |
+| `clinic_link_recipients(p_link)` | sunucu | kilitli bağlantıda boş (bildirim yok) |
+| `clinician_me()`, `clinician_workspaces()` | uzman | `access` ücretsiz planda açık; `status` `free`; `tier`, `family_limit`, `family_count`, `locked_count` |
+| `clinic_plan_status() → {tier, family_limit, family_count, can_invite, locked[]}` | uzman | plan durumu ve kilitli aileler (yalnız uzmanın normalde göreceği bağlantılar) |
+| tetikleyici `clinic_invites_family_limit` (`clinic_invites` ekleme öncesi) | sunucu | ücretsizde 5 aileyle aile daveti `family_limit` |
+| tetikleyici `guest_passes_program_gate` (`guest_passes` ekleme / kullanma öncesi) | sunucu | `billing.referral` kapalıyken `referral_off` |
+| `clinic_billing_state(p_clinic)` | yönetim | ücretsiz plandaki klinik `free` |
+
+Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim ifadesi (`clinic_active` → `clinic_usable`) değiştirilerek yeniden kurulur (önceki tanım `migrations/20261121110000_support_invite_limits.sql`; biçim beklenmezse göç durur).
+

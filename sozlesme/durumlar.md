@@ -494,3 +494,16 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 | `clinic_shared_reports.seen_at` | boş / zaman | Moyo'da açılmadı / ilk açılış (Moyo Mercek listesinde "Açıldı"; paylaşım bittikten sonraki açılış gösterilmez) |
 | Bildirim (app `parent`) | `report_shared` | "Uzmanınızdan yeni rapor" → Moyo'da rapor sayfası (`data.report_id`) |
 | Hatalar (`hint`) | `no_access`, `link_not_visible`, `title_invalid`, `period_invalid`, `content_invalid` (`detail`: alan), `content_too_large`, `too_many_reports`, `report_not_found` | İleti Türkçe; uygulama gösterebilir |
+
+## P24. Ücretsiz planlar (ÖNERİ `proposed/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulanmadı**; `akislar.md` 5.8a)
+
+| Alan | Değerler | Türkçe |
+|---|---|---|
+| `clinics.plan` | + `free` (yeni kliniklerin varsayılanı; önce `trial`) | Ücretsiz plan |
+| `clinician_me().status` | `trial`, `active`, + `free`, `expired` (yalnız elle kapatılan `inactive` klinik) | Deneme · Premium · Ücretsiz · Kapalı |
+| `clinician_me().tier`, `clinician_workspaces()[].tier`, `clinic_plan_status().tier` | `free`, `premium` | Ücretsiz plan, Premium |
+| `clinic_billing_state()` (yönetim) | `paid`, `manual`, `trial`, + `free`, `expired` | — |
+| Hatalar | `family_limit` (hint `premium_required`: ücretsiz planda 5 aile varken aile daveti) · `referral_off` (hint; ileti "Aile davet programı şu an kapalı") | Mercek üyelik ekranını açar · Moyo davet ekranını göstermez |
+| Ayarlar | `app_config.clinic_free.max_families` = 5 · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
+| Bayrak | `parent_paywall` (yoksa kapalı) | Moyo üyelik ve kilitleri gizli |
+
