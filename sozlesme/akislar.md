@@ -338,6 +338,8 @@ Teslim yolları:
 
 ## 9. Kullanıcı kaydı ve takip (21 Ekim 2026'da uygulandı, `migrations/20261021100000_clinic_team_tracking.sql`)
 
+> Rapor olayları (1 Aralık 2026): `sozlesme/rapor.md` §9.
+
 > Birinci taraf; üçüncü taraf analitik/reklam SDK'si **yok**. Olaylarda kişisel veri ya da serbest metin (ad, not, zor an içeriği) **yazılmaz**; yalnız ekran/eylem adı ve kimlik dışı küçük alanlar (`tab`, `kind`, sayı).
 
 | # | Uygulama | Adım | Veritabanı |
