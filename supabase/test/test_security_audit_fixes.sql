@@ -90,7 +90,7 @@ select tst.check((select count(*) from public.clinic_task_suggestions) = 2, '1: 
 -- ebeveyn birini karara bağlar: uzmana bildirim gider
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 update public.clinic_task_suggestions set status = 'declined', decided_at = now() where id = '00000000-0000-0000-0000-0000000005b2';
-select public.family_suggestions_decided();   -- karar bildirimi sırada (proposed/20261201110000)
+select public.family_suggestions_decided();   -- karar bildirimi sırada (migrations/20261201110000)
 reset role;
 select tst.check((select count(*) from public.notifications where user_id = '00000000-0000-0000-0000-0000000000d1' and kind = 'suggestion_decided') = 1,
   '1: etkin paylaşımda öneri kararı uzmana bildirilir');

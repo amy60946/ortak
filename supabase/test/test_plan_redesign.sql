@@ -124,7 +124,7 @@ select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 update public.clinic_task_suggestions set status = 'accepted', decided_at = now(),
   task_id = case title when 'Yatağını topla' then '00000000-0000-0000-0000-0000000088a1'::uuid else '00000000-0000-0000-0000-0000000088a2'::uuid end
   where link_id = '00000000-0000-0000-0000-0000000011a1';
-select public.family_suggestions_decided();   -- paket kararı tek bildirim (proposed/20261201110000)
+select public.family_suggestions_decided();   -- paket kararı tek bildirim (migrations/20261201110000)
 select tst.check((public.family_care_plan('00000000-0000-0000-0000-0000000011a1') -> 'routines' -> 0 ->> 'goal_id') = '00000000-0000-0000-0000-0000000060a1'
   and json_array_length(public.family_care_plan('00000000-0000-0000-0000-0000000011a1') -> 'routines' -> 0 -> 'task_ids') = 2
   and (public.family_care_plan('00000000-0000-0000-0000-0000000011a1') -> 'routines' -> 0 ->> 'title') = 'Güne hazır sabah',
@@ -174,7 +174,7 @@ select tst.check((select kind = 'change' and target_task_id = '00000000-0000-000
 -- ebeveyn uygular: ParentApp görevi günceller (bitiş tarihi), öneriyi kabul eder
 update public.tasks set end_date = current_date where id = '00000000-0000-0000-0000-0000000088a1';
 update public.clinic_task_suggestions set status = 'accepted', decided_at = now() where kind = 'change';
-select public.family_suggestions_decided();   -- karar bildirimi sırada (proposed/20261201110000)
+select public.family_suggestions_decided();   -- karar bildirimi sırada (migrations/20261201110000)
 reset role;
 select tst.check((select count(*) from public.notifications where kind = 'suggestion_decided' and title like 'Değişiklik uygulandı:%') = 1,
   'uzmana "Değişiklik uygulandı" bildirimi');

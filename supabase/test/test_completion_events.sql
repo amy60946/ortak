@@ -1,4 +1,4 @@
--- Tamamlama iz kaydı (proposed/20261130100000_completion_events.sql): her durum değişimi bir olay; "Geri al" satırı siler ama iz kalır;
+-- Tamamlama iz kaydı (migrations/20261130100000_completion_events.sql): her durum değişimi bir olay; "Geri al" satırı siler ama iz kalır;
 -- not güncellemesi olay yazmaz; silme zinciri (adım, çocuk, aile) hatasız ve olaysız; yalnız aile ve bağlı uzman okur, kimse yazamaz.
 \set ON_ERROR_STOP on
 

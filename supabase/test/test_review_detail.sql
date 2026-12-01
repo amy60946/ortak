@@ -89,7 +89,7 @@ select tst.check(tst.stones() = 5 and tst.coins() = 10, 'tekrar dene coin/taş v
 select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a52', current_date, 'pending') = 'pending', 'çocuk yeniden "Yaptım" diyebilir');
 
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select tst.check((select count(*) from public.notifications where kind = 'retry_done') >= 1, 'yeniden yapınca ebeveyne "bir daha denedi" bildirimi (proposed/20261201110000)');
+select tst.check((select count(*) from public.notifications where kind = 'retry_done') >= 1, 'yeniden yapınca ebeveyne "bir daha denedi" bildirimi (migrations/20261201110000)');
 select public.review_completion('00000000-0000-0000-0000-000000007a52', '00000000-0000-0000-0000-00000000c0de', current_date, 'approved');
 select tst.check((select motivation is null and stones is null from public.completions
                    where task_id = '00000000-0000-0000-0000-000000007a52'), 'eski biçim çağrı (5 parametre): motivasyon/taş boş');

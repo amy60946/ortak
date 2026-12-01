@@ -1,4 +1,4 @@
--- Oyunda görevi veren ebeveyn: child_tasks from_name / from_avatar (proposed/20261201130000_child_tasks_from.sql).
+-- Oyunda görevi veren ebeveyn: child_tasks from_name / from_avatar (migrations/20261201130000_child_tasks_from.sql).
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;
