@@ -321,3 +321,14 @@ Metinler sunucu önerisi uygulanmadan önce değişmez (yayındaki metin canlı 
 - **Uygulama içi metinler (`hukuk/50`) ve olgu dosyası (`hukuk/00`):** deneme ve üyelik satırları.
 - **Avukata soru:** kilitli ailenin verisini uzman göremezken aile paylaşımı açık görmeye devam ediyor; aile bilgilendirilmeli mi ("uzmanınız şu an verinizi görmüyor")? Koordinatör önerisi: Moyo'da kilitli bağlantı için ayrı uyarı yok (uzman ödeme yapınca görür; rıza zaten verilmiş), Mercek'te kilitli satır.
 
+### V. Uzman raporunda aile için yapay zekâ yorumu (1 Aralık 2026; kullanıcı kararı: "yapay zekâ çıktısı benzetimi ebeveyne gidecek format için kullanılabilir; uzman göndermek isterse açılır kapanır biçimde; ürüne koyarız, kullanıcılara kullandırırım, duruma göre kaldırırız")
+
+Karar: Moyo Mercek raporunun (Rapor 1 "Davranış trendi") ailenin göreceği sürümünde isteğe bağlı "Aile için yorum · yapay zekâ taslağı". Uzman okur, düzeltir, "Aileye gönderirken ekle" ile kendisi ekler (varsayılan kapalı); uzman onayı olmadan aileye gitmez. Uzmanın kendi görünümündeki değerlendirme ve öneri cümleleri kuralla üretilmeye devam eder (yapay zekâsız). Ürün denemesi: uzaktan ayar bayrağı arkasında, kullanım ve geri bildirime göre kaldırılabilir. Örnek ve ayrıntı: https://claude.ai/artifact/Pa2k7oHWLEJyppGyhUqPtd (Yapay zekâ bölümü, karar 10).
+
+Açılmadan önce (kontrol edilecek, avukata):
+1. **Veri türü:** çocuğun davranış kayıtları sağlık verisi sayılabilir (KVKK m.6, özel nitelikli); çocuk verisi. Sağlayıcıya yalnız kimliksiz toplu sayılar gönderilmesi (ad, serbest metin, ses, tarih ayrıntısı yok) bu verinin kişisel veri sayılıp sayılmadığını değiştirir mi?
+2. **Yurt dışı aktarım (m.9, 2024 değişikliği):** sağlayıcı yurt dışındaysa dayanak (standart sözleşme bildirimi ya da açık rıza); ailenin açık rızası ve aydınlatma metni (Moyo ve Uzman Aydınlatma Metni ekleri), alt işleyenler listesi (`hukuk/41`).
+3. **Sağlayıcı koşulları:** verinin saklanmaması ya da eğitimde kullanılmaması; çıktıların kurum içi bir sistemi eğitmek için kullanılmasına izin verilip verilmediği (kullanıcının hibrit fikri; şimdilik önerilmiyor).
+4. **Sorumluluk:** metni gönderen uzmandır; ürün "taslak" der, metinde tanı, neden-sonuç ve sonuç iddiası olmaz; metindeki her sayı rapor verisiyle kuralla denetlenir, uymayan sayı uzmana işaretlenir.
+5. **Apple:** Private Cloud Compute ya da cihaz üstü model seçeneği (açık soru, ilk sürümden sonra "Moyo AI").
+
