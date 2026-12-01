@@ -26,6 +26,7 @@ Claude'da bütün pencereler **Island Game** projesinin altında açılır (GitH
 | `sozlesme/ekonomi.md` | Coin, XP, seviye, gösterge düşüşü ve fiyatlar. |
 | `sozlesme/akislar.md` | Uygulamalar arası akışlar (bağlama kodu, görev → onay → coin, posta, uzman rızası). |
 | `sozlesme/admin.md` | Admin paneli (roller, işlemler, güvenlik) ve KPI tanımları. |
+| `sozlesme/rapor.md` | Moyo Mercek raporları: Davranış trendi (R1) ve Seans öncesi hazırlık (R2): veri, hesap, kural cümleleri, PDF, aile sürümü, aşamalar. |
 | `sozlesme/paylasim.md` | Sosyal medya paylaşımı: Marketing paketi → panelde owner onayı → paylaşım servisi (Zernio). |
 | `DURUM.md` | Ortak karar ve değişiklik günlüğü (en yeni üstte). |
 
