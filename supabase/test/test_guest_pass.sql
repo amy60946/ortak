@@ -1,5 +1,7 @@
 -- Aile davet et: davet kodu (+7 gün) ve ödemeye bağlı davet ödülü (migrations/20261028120000_guest_pass.sql)
 \set ON_ERROR_STOP on
+-- Aile davet programı 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) beri kapalı; bu test programı açıp dener
+update public.app_config set value = value || '{"referral": true}' where key = 'billing';
 
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

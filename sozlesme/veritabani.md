@@ -789,7 +789,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 - **Push:** satır her durumda yazılır (uygulama içi liste ve rozet aynı). `notifications_push` `push = false` satırda pg_net'i hiç çağırmaz (Apple da Expo da). Edge Function `push-apns` da `push = false` satırı atlar (elle çağrıya karşı; sütun yokken eskisi gibi çalışır).
 - **`day_complete`:** `completions` tetikleyicisi `completions_notify_day` (`completions_notify`'dan sonra). Koşullar: durum `pending` ya da `approved` oldu (önceden işaretli değildi), işareti çocuğun cihazı yaptı (`children.user_id = auth.uid()`), gün Türkiye günü bugün (`tr_today()`; dünün geç işareti tetiklemez), çocuğun o gün planlı bütün adımları (`task_assignments` + `task_occurs_on`, `child_tasks` ile aynı) `pending` ya da `approved`, `children.day_complete_on` bu gün değil. Çocuk satırı kilitlenerek sayılır (eşzamanlı son işaretlerden biri bildirimi üretir, ikisi birden üretmez). Alıcı ailenin ebeveynleri (`notify_parents`); başlık "<ad> bugünün adımlarını tamamladı", metin onay bekleyen varsa "Onayını bekleyen n adım var.", yoksa boş; `data` `{child_id, date, steps, pending}`.
 - **`tips` ("Hatırlatmalar ve ipuçları"):** üçüncü anahtar `migrations/20261120230000_nudge_engine.sql`'de (bölüm 36; varsayılan **true**); `parent_notification_prefs()` ve `_set` o öneriyle `{step_done, day_complete, tips}` döner, `_set` `tips`'i de kabul eder (son tanım orada).
-- KVKK dökümüne (`data_export_of`) eklenmedi: aynı işlevi `migrations/20261120200000_family_keeps_records.sql` de yeniden tanımlıyor; ikisi uygulandıktan sonra küçük bir ekle (`children.day_complete_on` çocuk satırıyla zaten gelir).
+- KVKK dökümü: ÖNERİ `proposed/20261201140000_kvkk_completion_events.sql` (1 Aralık 2026, uygulanmadı) ebeveynin dökümüne `adim_gecmisi` bölümünü ekler (ailenin çocuklarının olayları, `family_id` çıkarılır; tablo yoksa bölüm yazılmaz; test `test_kvkk_completion_events.sql`). Saklama süresi notu (`hukuk/42`) açık.
 
 ## 35. Huni analitiği, abonelik sağlığı, kıyas (uygulandı 22 Kasım 2026, `migrations/20261120220000_funnel_analytics.sql`, 20 Kasım 2026; panel `admin.md` "Huni, abonelik sağlığı ve kıyas"; test `test_funnel_analytics.sql`)
 
@@ -1002,3 +1002,67 @@ Kurallar (tetikleyici `completions_events_trigger`, `completions` üzerinde ekle
 - Sıralama `id` ile (aynı işlemdeki olaylarda `at` eşit olabilir).
 
 Uygulamalar: Moyo Mercek rapor ve Ev Rutinleri için `completion_events`'i çocuk + gün aralığıyla okur (`task_id, day, event, actor, old_status, new_status, decline_reason, at`); tablo henüz yoksa bölümü göstermez (öteki önerilerdeki "sunucuda yoksa sessizce düş" kuralı). Moyo Ebeveyn ve oyun değişmez. **Yapılmadı:** KVKK dökümü (`data_export_of`) bu tabloyu içermiyor; ayrı öneri gerekir (`hukuk/46` Ek A notu).
+
+## 44. Seans değişikliği, iptal, aileye not (ÖNERİ `proposed/20261201100000_session_changes.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 20.1, durumlar `durumlar.md` P18; test `test_session_changes.sql`)
+
+| Tablo / alan | Ne | Yazar | Okur |
+|---|---|---|---|
+| `clinic_session_requests` | Ebeveynin seans için yeni gün / saat önerisi: `session_id`, `clinic_id`, `family_id`, `options` (1–3 gün, `{date, part, time}`), `note` ≤ 300, `status`, `expires_at` (48 saat ya da seans saati), `created_by`, `answered_by`, `answered_at`, `answer_note` ≤ 300, `new_starts_at`, `closed_at`. Seans başına tek `pending` (benzersiz kısmi dizin). Seans silinince silinir. | yalnız işlevler | uzman (RLS `clinic_session_visible`); aile `family_sessions` ile son öneriyi |
+| `clinic_sessions.cancelled_by` | `clinic` / `family` / boş | işlevler | uzman (tablo), aile (`family_sessions`) |
+| `clinic_session_records.note_to_family`, `note_to_family_at`, `note_to_family_notified_at` | Uzmanın aileye ayrı seans notu (≤ 1000) | `clinic_session_family_note` | uzman (tablo), aile yalnız not ve tarihi (`family_sessions` `clinician_note`, `clinician_note_at`) |
+
+| İşlev | Kim | Ne |
+|---|---|---|
+| `family_session_change_request(p_id uuid, p_options jsonb, p_note text default null) → {id, expires_at}` | ebeveyn | yeni gün / saat önerisi; uzmana `session_change_requested` |
+| `family_session_change_withdraw(p_request uuid)` | ebeveyn | bekleyen öneriyi geri al |
+| `family_session_cancel(p_id uuid, p_note text default null)` | ebeveyn | seansı iptal et; uzmana `session_family_cancelled` |
+| `clinic_session_request_answer(p_request uuid, p_action text, p_starts_at timestamptz default null, p_note text default null) → {status, conflicts}` | uzman | `accept` · `reschedule` · `keep` · `cancel`; aileye tek bildirim |
+| `clinic_session_family_note(p_session uuid, p_note text) → {saved, notified}` | uzman | aileye not; `session_note` (10 dakikada bir) |
+| `family_sessions(...)` | ebeveyn | + `cancelled_by`, `clinician_note`, `clinician_note_at`, `request` |
+| `clinic_session_create`, `clinic_session_update` | uzman | + geçmiş zaman reddi (`session_in_past`) |
+| `clinic_session_set_status` | uzman | + `cancelled_by = 'clinic'` (iptal / geç iptal / ertele) |
+| `clinic_session_delete` | uzman | planlı / teklif edilmiş seans kaydı (notu) olsa da silinir |
+| `session_requests_expire(p_session uuid default null) → int` | sunucu (`pg_cron` `session-requests-expire`, 15 dk) | süresi geçen öneriyi kapatır, aileye `session_change_expired` |
+
+Tetikleyici `clinic_session_requests_on_change` (`clinic_sessions` durum ya da saat değişince): bekleyen öneri `superseded`. Bütün yeni işlevlerde `revoke … from public, anon`; ailenin ve uzmanın işlevleri `authenticated`'a açık, yardımcılar (`session_options_norm`, `session_options_text`, `session_requests_expire`) kimseye açık değil.
+
+## 45. Toplu öneri bildirimi ve "bir daha denedi" (ÖNERİ `proposed/20261201110000_grouped_notifications.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 7.1, durumlar `durumlar.md` 8; test `test_grouped_notifications.sql`)
+
+| Tablo / alan | Ne | Yazar | Okur |
+|---|---|---|---|
+| `suggestion_decision_queue` | Ebeveyn kararlarının uzmana toplu bildirimi için kısa sıra: `suggestion_id` (birincil, öneri silinince silinir), `link_id`, `family_id`, `child_id`, `created_by`, `status` (`accepted` / `declined`), `kind`, `title`, `routine_group`, `routine_title`, `queued_at`. Bildirim gidince satır silinir. | tetikleyici `suggestions_notify` | kimse (RLS açık, politika yok) |
+| `parent_notification_prefs.retry_done` | "bir daha denedi" anlık bildirimi, varsayılan `true` | `parent_notification_prefs_set` | ebeveyn (`parent_notification_prefs()`) |
+
+| İşlev / tetikleyici | Kim | Ne |
+|---|---|---|
+| `suggestions_notify_insert` (deyim düzeyi, `after insert … referencing new table`) | sunucu | eklemede çocuk başına tek `clinic_suggestion` |
+| `suggestions_notify` (satır düzeyi, yalnız `after update of status`) | sunucu | kararı sıraya yazar; eski sıraları boşaltır |
+| `family_suggestions_decided() → int` | ebeveyn | kendi ailesinin sırasını hemen boşaltır (gönderilen bildirim sayısı) |
+| `suggestion_decisions_flush(p_family uuid default null, p_min_age interval default '2 minutes') → int` | sunucu (`pg_cron` `suggestion-decisions-flush`, her dakika) | sırayı gruplar ve gönderir |
+| `completions_notify`, `completions_notify_day`, `notifications_push_pref`, `parent_notification_prefs_of` / `_set` | sunucu / ebeveyn | `retry_done` türü ve ayarı; "inci" metni |
+
+## 46. Ücretsiz planlar (ÖNERİ `proposed/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 5.8a, durumlar `durumlar.md` P24, fiyat `ekonomi.md` 9; test `test_free_plans.sql`)
+
+Yeni tablo yok. `clinic_active()` anlamını korur: **sınırsız** erişim (ücretli paket, süren eski deneme, elle verilen plan); ücretli aile durumu (`family_access_of` `clinic`), yönetim KPI'ları ona bakmaya devam eder.
+
+| İşlev | Kim | Ne |
+|---|---|---|
+| `clinic_usable(p_clinic) → boolean` | sunucu | klinik kullanılabilir mi (yalnız `inactive` değil); `clinician_access`, `clinic_sees_child_any`, davet e-postası artık buna bakar |
+| `clinic_free_max_families() → int` | sunucu | `app_config.clinic_free.max_families` (5) |
+| `clinic_family_count(p_clinic) → int` | sunucu | paylaşımı süren farklı aile |
+| `clinic_open_families(p_clinic) → setof uuid` | sunucu | açık aileler (sınırsızda hepsi; ücretsizde ilk bağlanan 5) |
+| `clinic_link_unlocked(p_link) → boolean` | sunucu | bağlantı kilitsiz mi (bitmiş paylaşım kilitlenmez) |
+| `clinic_link_visible(p_link)` | sunucu | + kilitsiz olma şartı (bütün uzman politikaları bunu kullanır) |
+| `clinic_link_recipients(p_link)` | sunucu | kilitli bağlantıda boş (bildirim yok) |
+| `clinician_me()`, `clinician_workspaces()` | uzman | `access` ücretsiz planda açık; `status` `free`; `tier`, `family_limit`, `family_count`, `locked_count` |
+| `clinic_plan_status() → {tier, family_limit, family_count, can_invite, locked[]}` | uzman | plan durumu ve kilitli aileler (yalnız uzmanın normalde göreceği bağlantılar) |
+| tetikleyici `clinic_invites_family_limit` (`clinic_invites` ekleme öncesi) | sunucu | ücretsizde 5 aileyle aile daveti `family_limit` |
+| tetikleyici `guest_passes_program_gate` (`guest_passes` ekleme / kullanma öncesi) | sunucu | `billing.referral` kapalıyken `referral_off` |
+| `clinic_billing_state(p_clinic)` | yönetim | ücretsiz plandaki klinik `free` |
+
+Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim ifadesi (`clinic_active` → `clinic_usable`) değiştirilerek yeniden kurulur (önceki tanım `migrations/20261121110000_support_invite_limits.sql`; biçim beklenmezse göç durur).
+
+## 47. Oyunda görevi veren ebeveyn (ÖNERİ `proposed/20261201130000_child_tasks_from.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Oyun 10; test `test_child_tasks_from.sql`)
+
+`child_tasks(p_from, p_to)` her satıra iki alan ekler: `from_name` (adımı ekleyen ebeveynin Moyo'daki adı, `profiles.nickname`) ve `from_avatar` (Okti avatar kimliği, `profiles.avatar`; `durumlar.md` §6a). Kaynak `tasks.created_by` (Moyo adım eklerken yazar; uzman önerisini kabul eden ebeveyn de "veren"dir). Ekleyen artık o ailede değilse ya da bilinmiyorsa ikisi de `null`. Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur; eski oyun sürümü fazla alanı yok sayar. Tablo değişmez.
+

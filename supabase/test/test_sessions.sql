@@ -217,7 +217,10 @@ select tst.check((select count(*) from public.notifications where user_id = '000
 -- ---------------------------------------------------------------------
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000d1');
-select tst.fails($$select public.clinic_session_delete((select v::uuid from tst.kv where k = 's1'))$$, 'kaydı olan seans silinmez');
+-- 1 Aralık 2026 önerisinden (proposed/20261201100000_session_changes.sql) beri: kapanmış seans kaydıyla silinmez, planlı seans notuyla silinir
+select public.clinic_session_record_save((select v::uuid from tst.kv where k = 'soon'), jsonb_build_object('observation', 'İptal notu'));
+select tst.fails($$select public.clinic_session_delete((select v::uuid from tst.kv where k = 'soon'))$$, 'kaydı olan kapanmış seans silinmez');
+select tst.check(public.clinic_session_delete((select v::uuid from tst.kv where k = 's1')) = 1, 'kaydı olan planlı seans silinir');
 select tst.check(public.clinic_session_delete((select v::json -> 'ids' ->> 1 from tst.kv where k = 'series')::uuid, 'following') = 3,
                  'serinin kalan 3 seansı silindi');
 
