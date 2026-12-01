@@ -1026,3 +1026,18 @@ Uygulamalar: Moyo Mercek rapor ve Ev Rutinleri için `completion_events`'i çocu
 
 Tetikleyici `clinic_session_requests_on_change` (`clinic_sessions` durum ya da saat değişince): bekleyen öneri `superseded`. Bütün yeni işlevlerde `revoke … from public, anon`; ailenin ve uzmanın işlevleri `authenticated`'a açık, yardımcılar (`session_options_norm`, `session_options_text`, `session_requests_expire`) kimseye açık değil.
 
+## 45. Toplu öneri bildirimi ve "bir daha denedi" (ÖNERİ `proposed/20261201110000_grouped_notifications.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 7.1, durumlar `durumlar.md` 8; test `test_grouped_notifications.sql`)
+
+| Tablo / alan | Ne | Yazar | Okur |
+|---|---|---|---|
+| `suggestion_decision_queue` | Ebeveyn kararlarının uzmana toplu bildirimi için kısa sıra: `suggestion_id` (birincil, öneri silinince silinir), `link_id`, `family_id`, `child_id`, `created_by`, `status` (`accepted` / `declined`), `kind`, `title`, `routine_group`, `routine_title`, `queued_at`. Bildirim gidince satır silinir. | tetikleyici `suggestions_notify` | kimse (RLS açık, politika yok) |
+| `parent_notification_prefs.retry_done` | "bir daha denedi" anlık bildirimi, varsayılan `true` | `parent_notification_prefs_set` | ebeveyn (`parent_notification_prefs()`) |
+
+| İşlev / tetikleyici | Kim | Ne |
+|---|---|---|
+| `suggestions_notify_insert` (deyim düzeyi, `after insert … referencing new table`) | sunucu | eklemede çocuk başına tek `clinic_suggestion` |
+| `suggestions_notify` (satır düzeyi, yalnız `after update of status`) | sunucu | kararı sıraya yazar; eski sıraları boşaltır |
+| `family_suggestions_decided() → int` | ebeveyn | kendi ailesinin sırasını hemen boşaltır (gönderilen bildirim sayısı) |
+| `suggestion_decisions_flush(p_family uuid default null, p_min_age interval default '2 minutes') → int` | sunucu (`pg_cron` `suggestion-decisions-flush`, her dakika) | sırayı gruplar ve gönderir |
+| `completions_notify`, `completions_notify_day`, `notifications_push_pref`, `parent_notification_prefs_of` / `_set` | sunucu / ebeveyn | `retry_done` türü ve ayarı; "inci" metni |
+

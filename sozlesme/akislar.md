@@ -287,6 +287,26 @@ Teslim yolları:
 - **ClinicApp (iPad/iPhone + web):** uygulama içi liste + Realtime; danışan listesinde çocuk başına okunmamış rozeti; dokununca ilgili danışan sekmesi (`abc_event` → Zor anlar, `suggestion_decided` → Öneriler, `clinic_shared` → danışan, `team_joined` → Ekip). iOS push: `register_push_token(token, 'clinic', 'ios')`, konu `com.clinicapp.uzman` (`push-apns` güncellemesi 21 Ekim 2026 — Edge Function yeniden yayınlanmalı). Web push sonra.
 - `data` alanı: ilgili kimlikler (`task_id`, `child_id`, `date`, `message_id`, `suggestion_id`, `links` …) + push'ta `kind`, `notification_id`. Uygulama dokununca ekranı buna göre açar.
 
+### 7.1 Toplu öneri bildirimi ve "bir daha denedi" (ÖNERİ `proposed/20261201110000_grouped_notifications.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Mercek 4, Moyo Ebeveyn 3; `veritabani.md` 45, `durumlar.md` 8; test `test_grouped_notifications.sql`)
+
+1. **Uzman → ebeveyn (rutin ya da çoklu adım önerisi):** tek eklemede (Mercek bütün adımları bir istekte ekler, `clinic.ts` `addSuggestions`) çocuk başına **tek** `clinic_suggestion`:
+   - rutin paketi: "Uzmanın <ad> için rutin önerdi" · "<rutin adı> · n adım" (`data.routine_group`);
+   - karışık adımlar: "Uzmanın <ad> için n adım önerdi" · ilk iki adım + "ve k öneri daha";
+   - tek öneri eskisi gibi. `data.suggestion_ids` hepsini, `data.suggestion_id` ilkini taşır (eski Moyo sürümleri ilkini açar).
+   - Taslak (`draft`) bildirim üretmez; "Aileye gönder" (`care_plan_publish`) zaten tek bildirim gönderir (değişmedi).
+   - **Moyo:** bildirime dokununca `routine_group` varsa paket kartı, yoksa öneri listesi açılır.
+2. **Ebeveyn → uzman (kararlar):** her karar önce kısa bir sıraya (`suggestion_decision_queue`) girer; aynı danışan ve aynı öneren uzman için **tek** `suggestion_decided`:
+   - rutin: "Rutin kararı: <rutin adı>" · "<ad> · a eklendi, b eklenmedi"; karışık: "Ebeveyn n öneriye karar verdi" · aynı gövde; tek karar eskisi gibi ("Öneri kabul edildi: …").
+   - **Moyo** bir öneriye ya da paketin bütün adımlarına karar verdikten sonra **bir kez** `family_suggestions_decided()` çağırır → bildirim hemen gider. Çağırmayan (eski) sürümde sıra en geç ~2 dakikada boşalır (`pg_cron` `suggestion-decisions-flush` her dakika; `pg_cron` yoksa sonraki karar anında).
+   - Paylaşım bittiyse bildirim yok (eskisi gibi). Alıcı kuralı değişmedi (öneriyi yazan uzman danışanı görüyorsa o, değilse danışanın alıcıları).
+   - **Mercek:** bildirime dokununca danışanın Ev Rutinleri › Gönderilenler açılır (eskisi gibi); `routine_group` varsa o paket.
+3. **"Bir daha denedi" (Moyo Ebeveyn 3, kullanıcı kararı 30 Kasım):** ebeveynin "Tekrar dene" dediği adımı (`completions.status = 'retry'`) çocuk yeniden "Yaptım" deyince (`pending`) ayrı bildirim `retry_done`: "<ad> bir daha denedi: <adım>" · "Onayını bekliyor."
+   - Aynı adım ve gün için en çok bir; bu durumda ayrıca "adımı tamamladı" (`task_done`) gitmez.
+   - O işaret günün son adımıysa yalnız bu gider (`day_complete` gitmez; gün yine "tamamlandı" sayılır, ikinci gün bildirimi de çıkmaz).
+   - Anlık bildirim ayarı `retry_done` (Moyo › Bildirimler; varsayılan **açık**, `parent_notification_prefs_set('retry_done', …)`); kapalıyken yalnız uygulama içi listede.
+   - **Moyo:** dokununca o adımın inceleme ayrıntısı (`data.task_id`, `data.date`) açılır; ayarlar ekranına "Tekrar denenen adım yapılınca" anahtarı.
+4. **Metin:** ebeveynin ve çocuğun "+n coin kazandı(n)" bildirimi "+n tane inci kazandı(n)." oldu (`ekonomi.md` §0).
+
 ## 8. Uzmanla birden çok çocuk paylaşma (19 Ekim 2026'da uygulandı)
 
 > SQL: `supabase/migrations/20261019120000_clinic_children.sql`.
