@@ -501,7 +501,7 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 |---|---|---|
 | `clinics.plan` | + `free` (yeni kliniklerin varsayılanı; önce `trial`) | Ücretsiz plan |
 | `clinician_me().status` | `trial`, `active`, + `free`, `expired` (yalnız elle kapatılan `inactive` klinik) | Deneme · Premium · Ücretsiz · Kapalı |
-| `clinician_me().tier`, `clinician_workspaces()[].tier`, `clinic_plan_status().tier` | `free`, `premium` | Ücretsiz plan, Premium |
+| `clinician_me().tier`, `clinician_workspaces()[].tier`, `clinic_plan_status().tier` | `free`, `premium` | Ücretsiz plan, ücretli paket (görünen ad Pro ya da Klinik; 1 Aralık 2026 kararı) |
 | `clinic_billing_state()` (yönetim) | `paid`, `manual`, `trial`, + `free`, `expired` | — |
 | Hatalar | `family_limit` (hint `premium_required`: ücretsiz planda 5 aile varken aile daveti) · `referral_off` (hint; ileti "Aile davet programı şu an kapalı") | Mercek üyelik ekranını açar · Moyo davet ekranını göstermez |
 | Ayarlar | `app_config.clinic_free.max_families` = 5 · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
