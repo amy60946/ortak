@@ -1,6 +1,6 @@
 -- Dikkat panosu özeti (migrations/20261102600000_clinic_attention_summary.sql, uygulandı 2 Kasım 2026): sayılar, son olay, gönderilmemiş plan,
 -- değerlendirme zamanı; yalnız görebildiği paylaşım (ekip üyesi, başka klinik, ebeveyn görmez).
--- 4b: bildirilen olaylar (ÖNERİ proposed/20261130110000_attention_incidents.sql): incidents_7d, incidents_last_at; eski 14 alan aynı.
+-- 4b: bildirilen olaylar (ÖNERİ migrations/20261130110000_attention_incidents.sql): incidents_7d, incidents_last_at; eski 14 alan aynı.
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;
@@ -100,7 +100,7 @@ select tst.check((select logs_7d from public.clinic_attention_summary()) = 1, 's
 select tst.check((select last_family_at > now() - interval '5 minutes' from public.clinic_attention_summary()), 'ailenin son kaydı (program uygulaması az önce)');
 select tst.check((select plan_published_at is not null from public.clinic_attention_summary()), 'plan gönderim zamanı');
 
--- ------------------------------------------------ 4b. bildirilen olaylar (proposed/20261130110000_attention_incidents.sql)
+-- ------------------------------------------------ 4b. bildirilen olaylar (migrations/20261130110000_attention_incidents.sql)
 select tst.check((select incidents_7d = 0 and incidents_last_at is null from public.clinic_attention_summary()), 'olay yokken 0 ve boş');
 -- ebeveyn uygulamadan bildirir (gerçek yol); ayrıca 3 gün önceki, 20 gün önceki ve bağı boşalmış (ailede kalan) birer olay
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');

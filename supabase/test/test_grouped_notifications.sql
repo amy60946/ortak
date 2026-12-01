@@ -1,4 +1,4 @@
--- Toplu öneri bildirimi ve "bir daha denedi" bildirimi (proposed/20261201110000_grouped_notifications.sql).
+-- Toplu öneri bildirimi ve "bir daha denedi" bildirimi (migrations/20261201110000_grouped_notifications.sql).
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;

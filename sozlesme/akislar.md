@@ -139,7 +139,7 @@ Kurallar: kod "O" + 5 karakter (aile kodlarının alfabesinde O, I, L, 0, 1 yok,
 
 ---
 
-**Oyunda görevi veren ebeveyn (ÖNERİ `proposed/20261201130000_child_tasks_from.sql`, 1 Aralık 2026; Moyo Oyun 10):** macera kartında ve ayrıntısında adımı ekleyen ebeveynin adı ve Okti yüzü (`child_tasks` `from_name`, `from_avatar`; `veritabani.md` 47). Boşsa oyun ad ve yüz göstermez (varsayılan Okti yüzü ya da "Ailen": Oyun penceresinin kararı). Tanınmayan avatar değeri mesaj ve hediyedeki gibi varsayılan Okti yüzüne düşer.
+**Oyunda görevi veren ebeveyn (`migrations/20261201130000_child_tasks_from.sql`, 1 Aralık 2026; Moyo Oyun 10):** macera kartında ve ayrıntısında adımı ekleyen ebeveynin adı ve Okti yüzü (`child_tasks` `from_name`, `from_avatar`; `veritabani.md` 47). Boşsa oyun ad ve yüz göstermez (varsayılan Okti yüzü ya da "Ailen": Oyun penceresinin kararı). Tanınmayan avatar değeri mesaj ve hediyedeki gibi varsayılan Okti yüzüne düşer.
 
 ## 4. Posta (mesajlar)
 
@@ -305,7 +305,7 @@ Teslim yolları:
 - **ClinicApp (iPad/iPhone + web):** uygulama içi liste + Realtime; danışan listesinde çocuk başına okunmamış rozeti; dokununca ilgili danışan sekmesi (`abc_event` → Zor anlar, `suggestion_decided` → Öneriler, `clinic_shared` → danışan, `team_joined` → Ekip). iOS push: `register_push_token(token, 'clinic', 'ios')`, konu `com.clinicapp.uzman` (`push-apns` güncellemesi 21 Ekim 2026 — Edge Function yeniden yayınlanmalı). Web push sonra.
 - `data` alanı: ilgili kimlikler (`task_id`, `child_id`, `date`, `message_id`, `suggestion_id`, `links` …) + push'ta `kind`, `notification_id`. Uygulama dokununca ekranı buna göre açar.
 
-### 7.1 Toplu öneri bildirimi ve "bir daha denedi" (ÖNERİ `proposed/20261201110000_grouped_notifications.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Mercek 4, Moyo Ebeveyn 3; `veritabani.md` 45, `durumlar.md` 8; test `test_grouped_notifications.sql`)
+### 7.1 Toplu öneri bildirimi ve "bir daha denedi" (`migrations/20261201110000_grouped_notifications.sql`, 1 Aralık 2026; uygulandı 1 Aralık 2026; kullanıcının 30 Kasım listesi: Moyo Mercek 4, Moyo Ebeveyn 3; `veritabani.md` 45, `durumlar.md` 8; test `test_grouped_notifications.sql`)
 
 1. **Uzman → ebeveyn (rutin ya da çoklu adım önerisi):** tek eklemede (Mercek bütün adımları bir istekte ekler, `clinic.ts` `addSuggestions`) çocuk başına **tek** `clinic_suggestion`:
    - rutin paketi: "Uzmanın <ad> için rutin önerdi" · "<rutin adı> · n adım" (`data.routine_group`);
@@ -354,7 +354,7 @@ GameApp olayları (`track_events('child', …)`, 2 Kasım 2026; çocuk oyunu, an
 
 ClinicApp olayları (18 Kasım 2026; yüzen alt menü, iptal öncesi akış ve cihazda hatırlatmalar; bölüm 25–26 aşama 1): `tabbar.switch` (`to`: clients/calendar/library/settings); `membership.cancel_open`, `membership.cancel_reason` (`reason`: few_clients/expensive/team_small/families/pause/feature/switching/problem/other), `membership.cancel_alt` (`reason`, `action`: solo/monthly/yearly/help/support), `membership.cancel_exit` (`step`: reason/alt, `reason`; soru atlandıysa boş), `membership.resume`, `membership.billing_fix`; `nudge.plan` (`n`), `nudge.open` (`type`: invite_none/invite_expiring/training_none/training_draft/trial_ending), `nudge.pause`, `nudge.holdout`. Serbest metin toplanmaz; neden yalnız listedeki anahtardır.
 
-ClinicApp olayları (24–30 Kasım 2026): `help.tour` (`step`, `end`), `help.sees` ("Nasıl kullanılır?" görsel turu; `help.open`, `help.show`, `onboarding.*` artık yok); `start.fold` (`open`: Başlarken kartı açıldı / kapandı); `calendar.swipe` (`dir`: 1 sonraki, -1 önceki gün / hafta). `client.label` artık yok (etiket kalktı, 30 Kasım 2026).
+ClinicApp olayları (24–30 Kasım 2026): `help.tour` (`step`, `end`), `help.sees` ("Nasıl kullanılır?" görsel turu; `help.open`, `help.show`, `onboarding.*` artık yok); `start.fold` (`open`: Başlarken kartı açıldı / kapandı); `calendar.swipe` (`dir`: 1 sonraki, -1 önceki gün / hafta). `client.label` artık yok (etiket kalktı, 30 Kasım 2026). 30112026 listesi (1 Aralık 2026): `client.bar` (`to`: telefon / iPad danışan sayfasının alt çubuğunda bölüm), `invite.header` ("Danışanlar" başlığındaki yuvarlak davet düğmesi); `plan.family_limit` `from` artık `card` / `header` / `invite`.
 
 ## 10. Uzman başlatır: aile davet bağlantısı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
@@ -698,7 +698,7 @@ ClinicApp olayları: `screen.calendar`, `session.create` (`repeat`, `n`, `visibl
 
 **Bu öneride yok (karar ve hesap bekliyor):** seans ücreti tahsilatı ve e-fatura (Apple 3.1.3(e): uygulama dışında alınan hizmetin ödemesi App Store dışı yöntemle; ödeme ve e-fatura sağlayıcısı kullanıcı kararı), yeni ailelere açık herkese açık randevu sayfası (alan adı ve barındırma, ClinicApp açık soru 3), SMS / WhatsApp hatırlatması (İYS ve maliyet).
 
-### 20.1 Seans değişikliği, iptal, aileye not, geçmişe seans yok (ÖNERİ `proposed/20261201100000_session_changes.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Mercek 2.a, 11, 15; Moyo Ebeveyn 5, 5.a, 5.a.i; `veritabani.md` 44, `durumlar.md` P18; test `test_session_changes.sql`)
+### 20.1 Seans değişikliği, iptal, aileye not, geçmişe seans yok (`migrations/20261201100000_session_changes.sql`, 1 Aralık 2026; uygulandı 1 Aralık 2026; kullanıcının 30 Kasım listesi: Moyo Mercek 2.a, 11, 15; Moyo Ebeveyn 5, 5.a, 5.a.i; `veritabani.md` 44, `durumlar.md` P18; test `test_session_changes.sql`)
 
 **Moyo Ebeveyn (aile) — Uzmanım › Randevular, gelecekteki planlı kartta "İptal / değiştir":**
 1. **Yeni gün / saat öner:** en çok 3 farklı gün (bugünden 60 gün ileriye kadar); her gün için günün bölümü (Sabah · Öğleden sonra · Akşam) **ya da** tam saat (`HH:MM`); isteğe bağlı not (≤ 300). → `family_session_change_request(p_id, p_options, p_note)` → `{id, expires_at}`. `p_options` = `[{"date":"2026-12-05","part":"morning"}, {"date":"2026-12-06","time":"15:00"}]`.

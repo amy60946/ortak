@@ -1,4 +1,4 @@
--- Seans değişikliği ve iptali, aileye seans notu, geçmişe seans yok (proposed/20261201100000_session_changes.sql).
+-- Seans değişikliği ve iptali, aileye seans notu, geçmişe seans yok (migrations/20261201100000_session_changes.sql).
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;

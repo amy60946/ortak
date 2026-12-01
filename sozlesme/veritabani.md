@@ -583,13 +583,13 @@ RLS ve kurallar: `care_module_goals` uzmanın programı görebildiği/yazabildi�
 
 **Uygulamaların yapacağı:** ParentApp ve ClinicApp › Ayarlar › "Yardım ve iletişim" → `https://uhelhxqgpcjemadhsifx.supabase.co/functions/v1/support` (tarayıcıda açılır). GameApp: ebeveyn kapısı › Bilgi › "Destek" aynı adres, Safari'de; adrese çocuk/cihaz kimliği eklenmez (`hukuk/50` §10). App Store Connect Support URL: aynı adres.
 
-## 25. Tüm danışanlar dikkat panosu (`migrations/20261102600000_clinic_attention_summary.sql`, uygulandı 2 Kasım 2026; kullanıcı kararı "liste + neden"; ÖNERİ `proposed/20261130110000_attention_incidents.sql`, 30 Kasım 2026, **uygulanmadı**: + `incidents_7d`, `incidents_last_at`; `last_family_at` bildirilen olayı da sayar)
+## 25. Tüm danışanlar dikkat panosu (`migrations/20261102600000_clinic_attention_summary.sql`, uygulandı 2 Kasım 2026; kullanıcı kararı "liste + neden"; `migrations/20261130110000_attention_incidents.sql`, 30 Kasım 2026, uygulandı 1 Aralık 2026: + `incidents_7d`, `incidents_last_at`; `last_family_at` bildirilen olayı da sayar)
 
 Tablo değişmez. Salt okunur özet işlevi; ClinicApp ana ekranında danışan başına tek satır, yalnız olgu söyleyen nedenler (puan, renkli risk, sıralama yok).
 
 | İşlev | Ne | Çağıran |
 |---|---|---|
-| `clinic_attention_summary()` | `table(link_id, last_family_at, done_7d, abc_7d, abc_last_at, logs_7d, decided_7d, decided_last_at, pending, drafts, plan_unsent, goals_active, review_due, plan_published_at)`. Erişim `clinic_clients` ile aynı (kendi kliniği, etkin paylaşım, `clinician_access`, `clinic_link_visible`). `last_family_at` = ailenin son kaydı (görev "yaptım"/onay, davranış kaydı, program uygulaması, öneri kararı); `drafts` rutin paketini tek sayar; `plan_unsent` = `care_plan_snapshot_hold`'un yazacağı hâlden farklı `pub`; `review_due` = süren hedefte son değerlendirmeden (yoksa eklenişten) 28 gün ya da süre doldu ve son haftasında değerlendirilmedi (ClinicApp `planCore.reviewDue` ile aynı). Yalnız sayı ve zaman döner, metin yok. **ÖNERİ (`proposed/20261130110000_attention_incidents.sql`, uygulanmadı; test `test_clinic_attention_summary.sql` 4b):** yanıtın sonuna iki alan: `incidents_7d` = son 7 günde ebeveynin bildirdiği olay (`behavior_incidents.created_at`, `abc_7d` ile aynı kural), `incidents_last_at` = son olayın bildirim zamanı. Olay paylaşıma göre sayılır (`behavior_incidents.link_id`; "olay: klinik okur" ile aynı kapsam): bağı boşalmış (ailede kalan) olay ve çocuğun başka klinikle paylaşımındaki olay sayılmaz. Eski 14 alanın adı, sırası ve hesabı aynı (`last_family_at` olayı **saymaz**; "Sessiz kalanlar" için uygulama ikisinin büyüğünü alır); eski sürüm fazla alanı yok sayar. Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur, izinler aynı. | K |
+| `clinic_attention_summary()` | `table(link_id, last_family_at, done_7d, abc_7d, abc_last_at, logs_7d, decided_7d, decided_last_at, pending, drafts, plan_unsent, goals_active, review_due, plan_published_at)`. Erişim `clinic_clients` ile aynı (kendi kliniği, etkin paylaşım, `clinician_access`, `clinic_link_visible`). `last_family_at` = ailenin son kaydı (görev "yaptım"/onay, davranış kaydı, program uygulaması, öneri kararı); `drafts` rutin paketini tek sayar; `plan_unsent` = `care_plan_snapshot_hold`'un yazacağı hâlden farklı `pub`; `review_due` = süren hedefte son değerlendirmeden (yoksa eklenişten) 28 gün ya da süre doldu ve son haftasında değerlendirilmedi (ClinicApp `planCore.reviewDue` ile aynı). Yalnız sayı ve zaman döner, metin yok. **(`migrations/20261130110000_attention_incidents.sql`, uygulandı 1 Aralık 2026; test `test_clinic_attention_summary.sql` 4b):** yanıtın sonuna iki alan: `incidents_7d` = son 7 günde ebeveynin bildirdiği olay (`behavior_incidents.created_at`, `abc_7d` ile aynı kural), `incidents_last_at` = son olayın bildirim zamanı. Olay paylaşıma göre sayılır (`behavior_incidents.link_id`; "olay: klinik okur" ile aynı kapsam): bağı boşalmış (ailede kalan) olay ve çocuğun başka klinikle paylaşımındaki olay sayılmaz. Eski 14 alanın adı, sırası ve hesabı aynı (`last_family_at` olayı **saymaz**; "Sessiz kalanlar" için uygulama ikisinin büyüğünü alır); eski sürüm fazla alanı yok sayar. Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur, izinler aynı. | K |
 
 ## 26. Davranış kaydı ↔ uzmanın hedefi (`migrations/20261103120000_abc_goal.sql`, uygulandı 3 Kasım 2026; kullanıcı kararı 3 Kasım 2026)
 
@@ -789,7 +789,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 - **Push:** satır her durumda yazılır (uygulama içi liste ve rozet aynı). `notifications_push` `push = false` satırda pg_net'i hiç çağırmaz (Apple da Expo da). Edge Function `push-apns` da `push = false` satırı atlar (elle çağrıya karşı; sütun yokken eskisi gibi çalışır).
 - **`day_complete`:** `completions` tetikleyicisi `completions_notify_day` (`completions_notify`'dan sonra). Koşullar: durum `pending` ya da `approved` oldu (önceden işaretli değildi), işareti çocuğun cihazı yaptı (`children.user_id = auth.uid()`), gün Türkiye günü bugün (`tr_today()`; dünün geç işareti tetiklemez), çocuğun o gün planlı bütün adımları (`task_assignments` + `task_occurs_on`, `child_tasks` ile aynı) `pending` ya da `approved`, `children.day_complete_on` bu gün değil. Çocuk satırı kilitlenerek sayılır (eşzamanlı son işaretlerden biri bildirimi üretir, ikisi birden üretmez). Alıcı ailenin ebeveynleri (`notify_parents`); başlık "<ad> bugünün adımlarını tamamladı", metin onay bekleyen varsa "Onayını bekleyen n adım var.", yoksa boş; `data` `{child_id, date, steps, pending}`.
 - **`tips` ("Hatırlatmalar ve ipuçları"):** üçüncü anahtar `migrations/20261120230000_nudge_engine.sql`'de (bölüm 36; varsayılan **true**); `parent_notification_prefs()` ve `_set` o öneriyle `{step_done, day_complete, tips}` döner, `_set` `tips`'i de kabul eder (son tanım orada).
-- KVKK dökümü: ÖNERİ `proposed/20261201140000_kvkk_completion_events.sql` (1 Aralık 2026, uygulanmadı) ebeveynin dökümüne `adim_gecmisi` bölümünü ekler (ailenin çocuklarının olayları, `family_id` çıkarılır; tablo yoksa bölüm yazılmaz; test `test_kvkk_completion_events.sql`). Saklama süresi notu (`hukuk/42`) açık.
+- KVKK dökümü: `migrations/20261201140000_kvkk_completion_events.sql` (1 Aralık 2026, uygulandı 1 Aralık 2026) ebeveynin dökümüne `adim_gecmisi` bölümünü ekler (ailenin çocuklarının olayları, `family_id` çıkarılır; tablo yoksa bölüm yazılmaz; test `test_kvkk_completion_events.sql`). Saklama süresi notu (`hukuk/42`) açık.
 
 ## 35. Huni analitiği, abonelik sağlığı, kıyas (uygulandı 22 Kasım 2026, `migrations/20261120220000_funnel_analytics.sql`, 20 Kasım 2026; panel `admin.md` "Huni, abonelik sağlığı ve kıyas"; test `test_funnel_analytics.sql`)
 
@@ -985,7 +985,7 @@ Etkilenmeyen: sunucu işlevleri (KVKK dökümü `data_export_of`, hesap silme, "
 
 Şifre SQL'e gönderilmez (sunucu günlüklerine düşmez); denetim Supabase Auth'un imzaladığı oturum belirtecine dayanır.
 
-## 43. Tamamlama iz kaydı (ÖNERİ `proposed/20261130100000_completion_events.sql`, 30 Kasım 2026; **uygulanmadı**; olay adları `durumlar.md` 1.2; test `test_completion_events.sql`)
+## 43. Tamamlama iz kaydı (`migrations/20261130100000_completion_events.sql`, 30 Kasım 2026; uygulandı 1 Aralık 2026; olay adları `durumlar.md` 1.2; test `test_completion_events.sql`)
 
 Neden: `completions` satırı durum değiştikçe ezilir, çocuğun "Geri al"ı satırı siler; uzman raporu "Yaptım"ı geri çekmeyi, "Yapamam"ı ve "Tekrar dene" sayısını gösteremiyordu. İz, dosyanın uygulandığı andan başlar (geçmiş doldurulmaz).
 
@@ -1003,7 +1003,7 @@ Kurallar (tetikleyici `completions_events_trigger`, `completions` üzerinde ekle
 
 Uygulamalar: Moyo Mercek rapor ve Ev Rutinleri için `completion_events`'i çocuk + gün aralığıyla okur (`task_id, day, event, actor, old_status, new_status, decline_reason, at`); tablo henüz yoksa bölümü göstermez (öteki önerilerdeki "sunucuda yoksa sessizce düş" kuralı). Moyo Ebeveyn ve oyun değişmez. **Yapılmadı:** KVKK dökümü (`data_export_of`) bu tabloyu içermiyor; ayrı öneri gerekir (`hukuk/46` Ek A notu).
 
-## 44. Seans değişikliği, iptal, aileye not (ÖNERİ `proposed/20261201100000_session_changes.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 20.1, durumlar `durumlar.md` P18; test `test_session_changes.sql`)
+## 44. Seans değişikliği, iptal, aileye not (`migrations/20261201100000_session_changes.sql`, 1 Aralık 2026; uygulandı 1 Aralık 2026; akış `akislar.md` 20.1, durumlar `durumlar.md` P18; test `test_session_changes.sql`)
 
 | Tablo / alan | Ne | Yazar | Okur |
 |---|---|---|---|
@@ -1026,7 +1026,7 @@ Uygulamalar: Moyo Mercek rapor ve Ev Rutinleri için `completion_events`'i çocu
 
 Tetikleyici `clinic_session_requests_on_change` (`clinic_sessions` durum ya da saat değişince): bekleyen öneri `superseded`. Bütün yeni işlevlerde `revoke … from public, anon`; ailenin ve uzmanın işlevleri `authenticated`'a açık, yardımcılar (`session_options_norm`, `session_options_text`, `session_requests_expire`) kimseye açık değil.
 
-## 45. Toplu öneri bildirimi ve "bir daha denedi" (ÖNERİ `proposed/20261201110000_grouped_notifications.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 7.1, durumlar `durumlar.md` 8; test `test_grouped_notifications.sql`)
+## 45. Toplu öneri bildirimi ve "bir daha denedi" (`migrations/20261201110000_grouped_notifications.sql`, 1 Aralık 2026; uygulandı 1 Aralık 2026; akış `akislar.md` 7.1, durumlar `durumlar.md` 8; test `test_grouped_notifications.sql`)
 
 | Tablo / alan | Ne | Yazar | Okur |
 |---|---|---|---|
@@ -1062,7 +1062,7 @@ Yeni tablo yok. `clinic_active()` anlamını korur: **sınırsız** erişim (üc
 
 Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim ifadesi (`clinic_active` → `clinic_usable`) değiştirilerek yeniden kurulur (önceki tanım `migrations/20261121110000_support_invite_limits.sql`; biçim beklenmezse göç durur).
 
-## 47. Oyunda görevi veren ebeveyn (ÖNERİ `proposed/20261201130000_child_tasks_from.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Oyun 10; test `test_child_tasks_from.sql`)
+## 47. Oyunda görevi veren ebeveyn (`migrations/20261201130000_child_tasks_from.sql`, 1 Aralık 2026; uygulandı 1 Aralık 2026; kullanıcının 30 Kasım listesi: Moyo Oyun 10; test `test_child_tasks_from.sql`)
 
 `child_tasks(p_from, p_to)` her satıra iki alan ekler: `from_name` (adımı ekleyen ebeveynin Moyo'daki adı, `profiles.nickname`) ve `from_avatar` (Okti avatar kimliği, `profiles.avatar`; `durumlar.md` §6a). Kaynak `tasks.created_by` (Moyo adım eklerken yazar; uzman önerisini kabul eden ebeveyn de "veren"dir). Ekleyen artık o ailede değilse ya da bilinmiyorsa ikisi de `null`. Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur; eski oyun sürümü fazla alanı yok sayar. Tablo değişmez.
 
