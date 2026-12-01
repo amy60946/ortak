@@ -656,6 +656,36 @@ ClinicApp olayları: `screen.calendar`, `session.create` (`repeat`, `n`, `visibl
 
 **Bu öneride yok (karar ve hesap bekliyor):** seans ücreti tahsilatı ve e-fatura (Apple 3.1.3(e): uygulama dışında alınan hizmetin ödemesi App Store dışı yöntemle; ödeme ve e-fatura sağlayıcısı kullanıcı kararı), yeni ailelere açık herkese açık randevu sayfası (alan adı ve barındırma, ClinicApp açık soru 3), SMS / WhatsApp hatırlatması (İYS ve maliyet).
 
+### 20.1 Seans değişikliği, iptal, aileye not, geçmişe seans yok (ÖNERİ `proposed/20261201100000_session_changes.sql`, 1 Aralık 2026; **uygulanmadı**; kullanıcının 30 Kasım listesi: Moyo Mercek 2.a, 11, 15; Moyo Ebeveyn 5, 5.a, 5.a.i; `veritabani.md` 44, `durumlar.md` P18; test `test_session_changes.sql`)
+
+**Moyo Ebeveyn (aile) — Uzmanım › Randevular, gelecekteki planlı kartta "İptal / değiştir":**
+1. **Yeni gün / saat öner:** en çok 3 farklı gün (bugünden 60 gün ileriye kadar); her gün için günün bölümü (Sabah · Öğleden sonra · Akşam) **ya da** tam saat (`HH:MM`); isteğe bağlı not (≤ 300). → `family_session_change_request(p_id, p_options, p_note)` → `{id, expires_at}`. `p_options` = `[{"date":"2026-12-05","part":"morning"}, {"date":"2026-12-06","time":"15:00"}]`.
+   - Öneri beklerken **eski seans geçerli**; kartta "Önerin uzmanda" + günler + "Öneriyi geri al" (`family_session_change_withdraw(p_request)`).
+   - Seansa **3 saatten az** kala öneri yapılamaz (`request_too_late`); ekranda yalnız "İptal et" kalır. Son 24 saatte uyarı metni ekranda (sunucu kuralı değil).
+   - Öneri **48 saatte** (seans daha yakınsa seans saatine kadar) yanıtlanmazsa düşer; aileye `session_change_expired` ("Önerine yanıt gelmedi · Randevu eski saatinde: …").
+   - Bir seansta aynı anda tek bekleyen öneri (`request_pending`); 24 saatte en çok 3 öneri (`too_many_requests`). Tam saatli seçenek en az 3 saat sonrası olmalı; aynı gün iki kez seçilmez (`bad_options`).
+2. **İptal et:** seans başlamadan önce, isteğe bağlı not → `family_session_cancel(p_id, p_note)`. Seans "İptal" olur (`cancelled_by = 'family'`), bekleyen öneri kapanır, uzmana `session_family_cancelled`. Geç iptal ayrımı yok (Mercek 23 Kasım kararıyla geç iptal kalktı); uzman ne zaman iptal edildiğini `status_at`'ten görür.
+3. **Okuma:** `family_sessions()` her randevuda ek olarak `cancelled_by`, `clinician_note`, `clinician_note_at` ve `request` (son öneri: `id`, `status` — süresi geçmiş bekleyen öneri `expired` döner —, `options`, `note`, `created_at`, `expires_at`, `answer_note`, `answered_at`, `new_starts_at`) döndürür. Uzmanın yanıt notu (`answer_note`) ve aileye not (`clinician_note`) kartta görünür; bildirimde metin yok.
+4. **Bildirimler** (dokununca Uzmanım › Randevular, o seans): `session_changed` ("Önerdiğin saat kabul edildi" / "Randevu saati değişti"), `session_change_kept` ("Randevu saati aynı kaldı"), `session_cancelled`, `session_change_expired`, `session_note` ("Seans notu · Uzmanın 05.12 seansı için not bıraktı.").
+
+**Moyo Mercek (uzman):**
+1. **Bekleyen öneri:** `clinic_session_requests` tablosu (RLS: seansı gören uzman okur; `status = 'pending' and expires_at > now()` bekleyenlerdir). Takvimde ve seans ayrıntısında "Aile yeni saat öneriyor" kartı: ailenin günleri, notu, kalan süre. Bildirim `session_change_requested` o seansı açar.
+2. **Yanıt** → `clinic_session_request_answer(p_request, p_action, p_starts_at, p_note)` → `{status, conflicts}`:
+   - `accept` **Kabul et**: ailenin önerdiği günlerden birinde saat seçilir (`option_mismatch`); seans taşınır, aile "Geleceğiz" sayılır.
+   - `reschedule` **Saati güncelle**: başka bir gün / saat; seans taşınır, ailenin yanıtı sıfırlanır (aile yeniden öneri yapabilir).
+   - `keep` **Eski saat kalsın**: seans değişmez.
+   - `cancel` **Seansı iptal et**: seans "İptal" (`cancelled_by = 'clinic'`, neden = not).
+   - `p_note` (≤ 300) aileye gider (uygulamada, bildirimde değil). Çakışma uyarısı kaydı engellemez (eskisi gibi).
+   - Uzman seansı takvimden kendisi taşır ya da iptal ederse bekleyen öneri `superseded` olur; aile o durumda yalnız takvim değişikliği bildirimini alır.
+3. **Aileye not** (Moyo Mercek 11, kullanıcı kararı 30 Kasım): Seans notlarının altında ayrı "Aileye not" alanı ve "Aileye gönder" → `clinic_session_family_note(p_session, p_note)` → `{saved, notified}`. Yalnız bu alan aileye gider; gözlem, çalışılan, sonraki adım, gündem klinikte kalır. Kendiliğinden kaydedilen seans notları (`clinic_session_record_save`) bu alana dokunmaz. Boş gönderim notu kaldırır. Aileye gösterilmeyen seansta alan kapalı (`session_not_visible_to_family`). En çok 1000 karakter. Bildirim aynı seansta 10 dakikada en çok bir kez (düzeltmeler yeni bildirim göndermez).
+4. **Geçmişe seans yok** (Moyo Mercek 15): `clinic_session_create` ve saati değiştiren `clinic_session_update` geçmiş zamanı reddeder (`session_in_past`, 5 dakika pay); saati değişmeyen düzeltme (tür, ücret, oda) geçmiş seansta yapılır.
+5. **Silme:** planlı ya da teklif edilmiş seans notu olsa da silinir (not da silinir); yapılmış ya da kapanmış seans kaydı varsa silinmez (`session_has_record`).
+6. Olaylar (öneri): `session.request_answer` (`action`), `session.family_note` (`notified`).
+
+**Moyo Ebeveyn olayları (öneri):** `session.change_request` (`n` gün sayısı, `has_time`), `session.change_withdraw`, `session.family_cancel`.
+
+**Sunucuda yoksa:** işlevler yoksa (PostgREST 404 / `42883`) "İptal / değiştir" ve "Aileye not" görünmez; `family_sessions` eski biçimde döner (yeni alanlar yok). Süre işi `pg_cron` ile 15 dakikada bir (`session-requests-expire`); `pg_cron` yoksa öneri ilgili işlev çağrıldıkça kapanır, aile kartında yine "düştü" görünür.
+
 ## 21. Çalışma alanları: uzman birden çok klinikte ve kendi danışanlarıyla (uygulandı 5 Kasım 2026; `migrations/20261105090000_workspaces.sql`, `veritabani.md` 30, `durumlar.md` P19)
 
 Kullanıcı kararı (5 Kasım 2026): klinik uzmanı kendi kodunu paylaşarak davet etmez; her uzmanın tek kişisel kodu var, klinik bu kodu ister ve uzmanı ekibine ekler; Türkiye'de uzmanların çoğu birden çok yerde ya da kendi adına çalıştığı için uzman birden çok klinikte ve kendi bireysel alanında çalışır. Klinikteki uzmanlar aile davet edebilir (varsayılan açık, sahip kapatabilir). Benchmark: SimplePractice, Jane, Cliniko, TherapyNotes (bir hesap = bir muayenehane; ikinci e-posta / ayrı hesap), Practice Better (bireysel hesabı ekibe taşıma), Sessions Health, Allia, Fresha, GitHub (tek kimlik + alan seçici, iki taraflı onay); Joon (uzman başına koltuk, aile ücretsiz; çoklu klinik görünmüyor).

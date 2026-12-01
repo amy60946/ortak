@@ -1002,3 +1002,27 @@ Kurallar (tetikleyici `completions_events_trigger`, `completions` üzerinde ekle
 - Sıralama `id` ile (aynı işlemdeki olaylarda `at` eşit olabilir).
 
 Uygulamalar: Moyo Mercek rapor ve Ev Rutinleri için `completion_events`'i çocuk + gün aralığıyla okur (`task_id, day, event, actor, old_status, new_status, decline_reason, at`); tablo henüz yoksa bölümü göstermez (öteki önerilerdeki "sunucuda yoksa sessizce düş" kuralı). Moyo Ebeveyn ve oyun değişmez. **Yapılmadı:** KVKK dökümü (`data_export_of`) bu tabloyu içermiyor; ayrı öneri gerekir (`hukuk/46` Ek A notu).
+
+## 44. Seans değişikliği, iptal, aileye not (ÖNERİ `proposed/20261201100000_session_changes.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 20.1, durumlar `durumlar.md` P18; test `test_session_changes.sql`)
+
+| Tablo / alan | Ne | Yazar | Okur |
+|---|---|---|---|
+| `clinic_session_requests` | Ebeveynin seans için yeni gün / saat önerisi: `session_id`, `clinic_id`, `family_id`, `options` (1–3 gün, `{date, part, time}`), `note` ≤ 300, `status`, `expires_at` (48 saat ya da seans saati), `created_by`, `answered_by`, `answered_at`, `answer_note` ≤ 300, `new_starts_at`, `closed_at`. Seans başına tek `pending` (benzersiz kısmi dizin). Seans silinince silinir. | yalnız işlevler | uzman (RLS `clinic_session_visible`); aile `family_sessions` ile son öneriyi |
+| `clinic_sessions.cancelled_by` | `clinic` / `family` / boş | işlevler | uzman (tablo), aile (`family_sessions`) |
+| `clinic_session_records.note_to_family`, `note_to_family_at`, `note_to_family_notified_at` | Uzmanın aileye ayrı seans notu (≤ 1000) | `clinic_session_family_note` | uzman (tablo), aile yalnız not ve tarihi (`family_sessions` `clinician_note`, `clinician_note_at`) |
+
+| İşlev | Kim | Ne |
+|---|---|---|
+| `family_session_change_request(p_id uuid, p_options jsonb, p_note text default null) → {id, expires_at}` | ebeveyn | yeni gün / saat önerisi; uzmana `session_change_requested` |
+| `family_session_change_withdraw(p_request uuid)` | ebeveyn | bekleyen öneriyi geri al |
+| `family_session_cancel(p_id uuid, p_note text default null)` | ebeveyn | seansı iptal et; uzmana `session_family_cancelled` |
+| `clinic_session_request_answer(p_request uuid, p_action text, p_starts_at timestamptz default null, p_note text default null) → {status, conflicts}` | uzman | `accept` · `reschedule` · `keep` · `cancel`; aileye tek bildirim |
+| `clinic_session_family_note(p_session uuid, p_note text) → {saved, notified}` | uzman | aileye not; `session_note` (10 dakikada bir) |
+| `family_sessions(...)` | ebeveyn | + `cancelled_by`, `clinician_note`, `clinician_note_at`, `request` |
+| `clinic_session_create`, `clinic_session_update` | uzman | + geçmiş zaman reddi (`session_in_past`) |
+| `clinic_session_set_status` | uzman | + `cancelled_by = 'clinic'` (iptal / geç iptal / ertele) |
+| `clinic_session_delete` | uzman | planlı / teklif edilmiş seans kaydı (notu) olsa da silinir |
+| `session_requests_expire(p_session uuid default null) → int` | sunucu (`pg_cron` `session-requests-expire`, 15 dk) | süresi geçen öneriyi kapatır, aileye `session_change_expired` |
+
+Tetikleyici `clinic_session_requests_on_change` (`clinic_sessions` durum ya da saat değişince): bekleyen öneri `superseded`. Bütün yeni işlevlerde `revoke … from public, anon`; ailenin ve uzmanın işlevleri `authenticated`'a açık, yardımcılar (`session_options_norm`, `session_options_text`, `session_requests_expire`) kimseye açık değil.
+

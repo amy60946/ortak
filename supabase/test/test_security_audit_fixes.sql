@@ -272,7 +272,7 @@ set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000e2');
 insert into tst.kv select 'feed', public.clinic_calendar_feed('set', true) ->> 'token';
 insert into tst.kv select 'src', public.clinic_calendar_source_save('https://outlook.office365.com/owa/calendar/abc/reachcalendar.ics', 'o')::text;
-select public.clinic_session_create(jsonb_build_object('link_id', '00000000-0000-0000-0000-0000000022b1', 'starts_at', date_trunc('hour', now()) - interval '3 days'));
+select public.clinic_session_create(jsonb_build_object('link_id', '00000000-0000-0000-0000-0000000022b1', 'starts_at', date_trunc('hour', now()) + interval '3 days'));
 select tst.as_user('00000000-0000-0000-0000-0000000000e3');
 insert into tst.kv select 'feed3', public.clinic_calendar_feed('set', false) ->> 'token';
 insert into tst.kv select 'src3', public.clinic_calendar_source_save('https://outlook.office365.com/owa/calendar/def/reachcalendar.ics', 'o')::text;
