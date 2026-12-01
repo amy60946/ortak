@@ -146,6 +146,7 @@ insert into public.clinic_task_suggestions (id, link_id, clinic_id, family_id, c
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'clinic_suggestion') = 1 and tst.n('00000000-0000-0000-0000-0000000000a2', 'clinic_suggestion') = 1, 'öneri iki ebeveyne');
 select tst.as_user('00000000-0000-0000-0000-0000000000a2');
 update public.clinic_task_suggestions set status = 'accepted', decided_at = now();
+select public.family_suggestions_decided();   -- karar bildirimi sırada (proposed/20261201110000); Moyo bunu çağırır
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000d1', 'suggestion_decided') = 1, 'karar öneriyi yapan uzmana');
 
 -- zor an kaydı → bağlı uzmana; posta/coin uzmana gitmez

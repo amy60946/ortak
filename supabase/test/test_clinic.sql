@@ -1,5 +1,7 @@
 -- Klinik SaaS önerisinin testi (yerel PostgreSQL). Çalıştırma: bash supabase/test/run.sh
 \set ON_ERROR_STOP on
+-- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
+alter table public.clinics alter column plan set default 'trial';
 
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

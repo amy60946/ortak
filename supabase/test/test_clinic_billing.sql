@@ -1,5 +1,7 @@
 -- ClinicApp üyeliği (proposed/20261022200000_clinic_billing.sql)
 \set ON_ERROR_STOP on
+-- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
+alter table public.clinics alter column plan set default 'trial';
 
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
@@ -87,8 +89,13 @@ select tst.fails($$select * from public.billing_plans$$, 'girişsiz paketleri ok
 select tst.fails($$select public.clinician_access()$$, 'girişsiz erişim soramaz');
 reset role;
 
--- ---------------------------------------------------------------- deneme biter → erişim kapanır
+-- ---------------------------------------------------------------- deneme biter → ücretsiz plan (1 Aralık 2026 önerisi); elle kapatılan klinikte erişim kapanır
 update public.clinics set trial_ends_at = now() - interval '1 minute' where id = (select v::uuid from tst.kv where k = 'k1');
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000d1');
+select tst.check(public.clinician_me() ->> 'status' = 'free' and (public.clinician_me() ->> 'access')::boolean, 'deneme bitince ücretsiz plan, erişim açık');
+reset role;
+update public.clinics set plan = 'inactive' where id = (select v::uuid from tst.kv where k = 'k1');
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000d1');
 select tst.check(public.clinician_me() ->> 'status' = 'expired', 'durum: süresi doldu');
@@ -155,8 +162,9 @@ reset role;
 select tst.check((select plan = 'solo' and period_end <= now() and not auto_renew from public.clinics where id = (select v::uuid from tst.kv where k = 'k1')), 'hepsi bitti: süresi geçmiş Bireysel');
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000d1');
-select tst.check(public.clinician_me() ->> 'status' = 'expired', 'abonelik bitince erişim kapanır');
-select tst.check(tst.cnt('public.abc_events') = 0, 'abonelik bitince zor an görünmez');
+select tst.check(public.clinician_me() ->> 'status' = 'free' and (public.clinician_me() ->> 'access')::boolean,
+  'abonelik bitince ücretsiz plana düşer (1 Aralık 2026 önerisi; önce erişim kapanıyordu)');
+select tst.check(tst.cnt('public.abc_events') > 0, 'abonelik bitince ilk 5 ailenin kaydı görünür');
 reset role;
 
 -- aile premium'u da klinik üyeliğine bağlı

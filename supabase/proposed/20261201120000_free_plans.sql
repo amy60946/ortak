@@ -299,3 +299,26 @@ revoke execute on function public.guest_passes_program_gate() from public, anon,
 drop trigger if exists guest_passes_program_gate on public.guest_passes;
 create trigger guest_passes_program_gate before insert or update on public.guest_passes
   for each row execute function public.guest_passes_program_gate();
+
+-- ---------------------------------------------------------------------
+-- 5. Yönetim: ücretsiz plandaki kliniğe süreli sınırsız erişim (önceki tanım: migrations/20261023000000_admin.sql; "deneme uzat"
+--    artık free plandaki kliniğe de verilir: plan 'trial' olur, süre bugünden başlar; süre bitince yine ücretsiz plan)
+-- ---------------------------------------------------------------------
+create or replace function public.admin_clinic_extend_trial(p_clinic uuid, p_days integer, p_reason text)
+returns json language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.admin_require(array['support', 'finance']);
+  k public.clinics%rowtype;
+  v_from timestamptz;
+begin
+  if p_days is null or p_days not between 1 and 90 then raise exception 'Gün 1–90 arası olmalı'; end if;
+  select * into k from public.clinics where id = p_clinic for update;
+  if not found then raise exception 'Klinik bulunamadı'; end if;
+  if k.plan not in ('trial', 'free') then raise exception 'Klinik denemede değil (%)', k.plan; end if;
+  v_from := case when k.plan = 'trial' then greatest(k.trial_ends_at, now()) else now() end;
+  update public.clinics set plan = 'trial', trial_ends_at = v_from + make_interval(days => p_days) where id = p_clinic;
+  perform public.admin_log(me, 'clinic.trial_extend', 'clinic', p_clinic::text, p_reason,
+                           jsonb_build_object('plan', k.plan, 'trial_ends_at', k.trial_ends_at),
+                           jsonb_build_object('plan', 'trial', 'trial_ends_at', v_from + make_interval(days => p_days)));
+  return json_build_object('active', public.clinic_active(p_clinic));
+end $$;

@@ -2,6 +2,8 @@
 -- meşru kullanım çalışıyor. Bulgular: paylaşım bitince eski uzman, mail kovasında kardeş çocuk, sonsuz zaman damgası, ücretsiz plan
 -- güncelleme açığı, üyelik bitince takvim, anonim KVKK başvurusu, Gmail özeti, sağlamlaştırma, bildirim seli.
 \set ON_ERROR_STOP on
+-- Aile davet programı 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) beri kapalı; bu test programı açıp dener
+update public.app_config set value = value || '{"referral": true}' where key = 'billing';
 
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
@@ -88,6 +90,7 @@ select tst.check((select count(*) from public.clinic_task_suggestions) = 2, '1: 
 -- ebeveyn birini karara bağlar: uzmana bildirim gider
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 update public.clinic_task_suggestions set status = 'declined', decided_at = now() where id = '00000000-0000-0000-0000-0000000005b2';
+select public.family_suggestions_decided();   -- karar bildirimi sırada (proposed/20261201110000)
 reset role;
 select tst.check((select count(*) from public.notifications where user_id = '00000000-0000-0000-0000-0000000000d1' and kind = 'suggestion_decided') = 1,
   '1: etkin paylaşımda öneri kararı uzmana bildirilir');
@@ -107,6 +110,7 @@ select tst.check(tst.rows($$delete from public.clinic_task_suggestions where id 
 select tst.check((select count(*) from public.clinic_notes) = 1, '1: uzmanın kendi notu klinikte kalır (ürün kararı)');
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 update public.clinic_task_suggestions set status = 'declined', decided_at = now() where id = '00000000-0000-0000-0000-0000000005b1';
+select public.family_suggestions_decided();
 reset role;
 select tst.check((select count(*) from public.care_module_logs where family_id = tst.u('F')) = 1, '1: ailenin uygulama kaydı duruyor');
 select tst.check((select count(*) from public.care_modules where link_id = tst.u('L')) = 2, '1: programlar klinikte duruyor (önceki uzman kaydı)');
