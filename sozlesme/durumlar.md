@@ -48,6 +48,24 @@ Ek kurallar:
 | D4 | ParentApp `toggleCompletion` | `store.tsx`'te ebeveynin kendi adına `pending`/`approved` yazdığı bir fonksiyon var ama hiçbir ekranda kullanılmıyor (Görevler'deki tamamla yuvarlağı kaldırıldı, `DURUM.md`). |
 | D5 | Ret sonrası coin | `rejected` coin vermez; daha önce `approved` olan bir kayıt `rejected`'a çekilirse tetikleyici coini geri düşer (`task_undo`). |
 
+### 1.2 Tamamlama olayları (`completion_events.event`; ÖNERİ `proposed/20261130100000_completion_events.sql`, 30 Kasım 2026, **uygulanmadı**; `veritabani.md` 43)
+
+Tamamlamanın her durum değişimi bir olay satırıdır; yalnız sunucu yazar. `old_status` / `new_status` = `completions.status`; boş = kayıt yok (`assigned`).
+
+| `event` | Geçiş (`old_status` → `new_status`) | `actor` | Anlamı |
+|---|---|---|---|
+| `done` | kayıt yok / `declined` → `pending`; incelemesiz adımda çocuk: → `approved` | `child` (ebeveyn çocuk adına işaretlerse `parent`) | "Yaptım" |
+| `redo` | `retry` → `pending` (incelemesiz adımda çocuk: `retry` → `approved`) | `child` | "Tekrar dene"den sonra yeniden "Yaptım" |
+| `undo` | `pending` / `declined` / `retry` → kayıt yok (satır silinir) | `child` (ebeveyn doğrudan silerse `parent`) | "Geri al"; neyin geri alındığını `old_status` söyler ("Yaptım"ı geri çekme = `pending`, "Yapamam"dan vazgeçme = `declined`) |
+| `decline` | kayıt yok / `pending` / `retry` → `declined` | `child` | "Yapamam"; nedeni `decline_reason` (`hard`, `no_time`, `did_not_want`, `other`; oyun sonradan yazar, boş kalabilir) |
+| `approve` | herhangi → `approved` (çocuk dışında biri yazdıysa) | `parent` | Onay |
+| `reject` | herhangi → `rejected` | `parent` | Ret |
+| `retry` | herhangi → `retry` | `parent` | "Tekrar dene" |
+| `reopen` | `approved` / `rejected` → `pending` | `parent` | Ebeveyn kararını geri aldı (yeniden onay bekliyor) |
+| `other` | bilinmeyen yeni durum | — | Bugün üretilmez; ileride durum eklenirse tamamlama yazımı bozulmasın diye |
+
+`actor`: `child` (çocuğun cihazı), `parent` (ailenin bir ebeveyni; hangisi olduğu yazılmaz), `system` (oturumsuz sunucu işi, yönetim). Durumu değiştirmeyen güncelleme ve zincirleme silme (adım / çocuk / aile silme) olay yazmaz.
+
 ---
 
 ## 2. Görev alanları

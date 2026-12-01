@@ -63,6 +63,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `task_assignments` | K3 | |
 | `task_boosts` | K3 | |
 | `completions` | K3 | ebeveyn notu ve ret nedeni |
+| `completion_events` | K3 | tamamlama iz kaydı (ÖNERİ `proposed/20261130100000_completion_events.sql`, uygulanmadı): durum değişimi (olay adı, eski / yeni durum), kimin yaptığı yalnız rol olarak (çocuk / ebeveyn / sistem; kişi kimliği yok), "Yapamam" nedeni (dört sabit seçenek), gün ve zaman; serbest metin yok. Rızayla bağlı uzman okur (`completions` ile aynı koşul). Saklama `42` satır 2 (aile ya da çocuk silinince zincirleme silinir); fark: adım silinince tamamlamalar silinir, olay izi adım bağı boşalarak kalır. KVKK dökümüne (`data_export_of`) eklenmedi: ayrı öneri gerekir |
 | `weekly_goal_claims` | K3 | |
 | `rewards` | K3 | |
 | `reward_requests` | K3 | |
