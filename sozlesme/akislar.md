@@ -243,7 +243,7 @@ Not: Görev oluşunca ParentApp öneriye `task_id` yazar; uzman önerisinin hang
 | 5 | [S] | Bireysel pakette yalnız sahip erişir; ekip üyesinin ekranında "Ekip erişimi kapalı". | `clinician_access()` |
 | 6 | [P] | Etkin kliniğe bağlı aile premium sayılmaya devam eder (deneme dahil). | `family_premium()` |
 
-ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{status}`, `membership.choose{plan}`, `membership.checkout{plan}`, `membership.purchased{plan,source}`, `membership.restore`, `membership.manage`, `membership.team_row{open}` (1 Aralık 2026: üyelik ekranında "Ekibin mi var?" satırı, Moyo Mercek 9.4). Raporlar (1 Aralık 2026, `rapor.md` §9): `report.trend_open{weeks}`, `report.trend_weeks{weeks}`, `report.print{report,view}` (`trend` / `prep`, `u` / `a`), `report.share{v,sections,bytes}`, `report.ai_note{on,edited}`, `prep.open{cards}`, `summary.trend_open` (Özet'teki kısa özetten rapora).
+ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{status}`, `membership.choose{plan}`, `membership.checkout{plan}`, `membership.purchased{plan,source}`, `membership.restore`, `membership.manage`, `membership.team_row{open}` (1 Aralık 2026: üyelik ekranında "Ekibin mi var?" satırı, Moyo Mercek 9.4). Raporlar (1 Aralık 2026, `rapor.md` §9): `report.trend_open{weeks}`, `report.trend_weeks{weeks}`, `report.print{report,view}` (`trend` / `prep`, `u` / `a`), `report.share{v,sections,bytes}`, `report.ai_note{on,edited}`, `prep.open{cards}`, `summary.trend_open` (Özet'teki kısa özetten rapora). Rapor Aşama 2 (2 Aralık 2026): `behavior.phase{kind,task}`, `behavior.phase_update{kind,task}`, `behavior.phase_delete` (müdahale işareti; `kind` = `intervention` / `change`, `task` = adıma bağlı mı), `behavior.create` / `behavior.update` ek alanları `direction`, `antecedents`, `consequences` (liste uzunlukları); `report.share`'de `v` = 1 (grafiksiz) ya da 2 (grafikli, bayrak `report_content_v2`).
 
 ---
 
@@ -828,6 +828,8 @@ Kurallar: aile tabloya yazamaz, yalnız `family_incident_report`; olay zamanı i
 | 8 | [K] | Rapor: müdahale çizgisi ve önce / sonra, tetikleyici / sonuç dağılımı, "bugün olmadı" işlem günü sayılır, yön `increase` ise artış olumlu | okuma: `clinic_behavior_phases`, `behavior_incidents.*_choice`, `behavior_none_days` |
 
 Uygulama sırası: SQL canlıya → Moyo Mercek (4, 5, 8) ve Moyo (6, 7) aynı anda geliştirebilir; alan ya da işlev yoksa (eski sunucu) ekranlar gizlenir. Bayrak yok: yeni alanlar boşken eski davranış sürer.
+
+**Moyo Mercek tarafı (4, 5, 8) geliştirildi (2 Aralık 2026; clinic-app dalında, ana dala kullanıcı onayıyla):** sütun ya da tablo yoksa form alanları, müdahale işaretleri ve raporun Aşama 2 parçaları görünmez. 5'te "Yeni bir dönem mi başlıyor?" formun içinde bir anahtar (kaydetmeden önce; açılırsa bugün `change` işareti, adı değiştirilebilir; bugün işaret varsa sorulmaz). İşaret kartta listelenir ("Müdahale başlat" kartta; grafikte değil). Raporun bölüm 4b'si ("Veri kiti") yalnız uzman görünümünde.
 
 ## 25. Bildirim ve e-posta sistemi (ÖNERİ, 17–18 Kasım 2026; kullanıcı isteği "kişiselleştirilmiş bildirim sistemi kur, rahatsız etmesin, benchmark al"; karar bekleyen maddeler aşağıda; SQL yazılmadı)
 
