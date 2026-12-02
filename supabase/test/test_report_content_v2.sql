@@ -1,4 +1,4 @@
--- Aileye giden raporda grafik: içerik biçimi v2 (proposed/20261202100000_report_content_v2.sql; rapor.md §6.3):
+-- Aileye giden raporda grafik: içerik biçimi v2 (migrations/20261202100000_report_content_v2.sql; rapor.md §6.3):
 --   1 geçerli v2 (series, bars, dumbbell + v1 türleri), sınırdaki değerler, v1 aynen
 --   2 ret örnekleri (her kural: anahtar, tür, sayı aralığı, hafta, çizgi, evre, indeks, zorunlu alt, boyut)
 --   3 uçtan uca: uzman v2 raporu gönderir, aile içeriği aynen açar; yardımcı işlevler istemciye kapalı

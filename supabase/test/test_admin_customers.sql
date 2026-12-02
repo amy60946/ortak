@@ -1,5 +1,5 @@
 -- Yönetim paneli müşteri listeleri (migrations/20261026600000_admin_customers.sql; ücretsiz plan ve ekip üyeliği:
--- proposed/20261202120000_admin_customers_free.sql)
+-- migrations/20261202120000_admin_customers_free.sql)
 \set ON_ERROR_STOP on
 -- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
 alter table public.clinics alter column plan set default 'trial';
@@ -87,7 +87,7 @@ select tst.check((tst.c('clinic') -> 'rows' -> 0 ->> 'families')::int = 0 and (t
                  and tst.c('clinic') -> 'rows' -> 0 ->> 'family_limit' is null, 'denemedeki klinikte aile sınırı yok');
 reset role;
 
--- Ücretsiz plan (proposed/20261202120000_admin_customers_free.sql; durum clinic_billing_state'ten, ücretsiz plan SQL'i uygulanmış)
+-- Ücretsiz plan (migrations/20261202120000_admin_customers_free.sql; durum clinic_billing_state'ten, ücretsiz plan SQL'i uygulanmış)
 insert into auth.users (id, is_anonymous, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000e1', false, 'yesil@example.com', '{"account":"clinician","clinic_name":"Yeşil Klinik","name":"Dr. Can"}'),
   ('00000000-0000-0000-0000-0000000000e2', false, 'ekip@example.com', '{"account":"clinician","clinic_name":"Ada","name":"Dr. Ada"}');

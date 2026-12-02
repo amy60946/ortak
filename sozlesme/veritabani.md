@@ -770,7 +770,7 @@ Tetikleyiciler: `parent_trainings_notify` (Etkin → `training_assigned`, Ustala
 
 Kayıt türü çoklu seçim (`log_types`; `migrations/20261123100000_mercek_updates.sql`, uygulandı 23 Kasım 2026): 40.3.
 
-Müdahale işareti, tetikleyici / sonuç listesi, "bugün olmadı" ve yön (`direction`; ÖNERİ `proposed/20261202110000_report_phase2.sql`, 2 Aralık 2026, uygulanmadı): 48.
+Müdahale işareti, tetikleyici / sonuç listesi, "bugün olmadı" ve yön (`direction`; `migrations/20261202110000_report_phase2.sql`, uygulandı 2 Aralık 2026): 48.
 
 Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanlarına `behavior_incident`. uygulandı 22 Kasım 2026, `migrations/20261120200000`: `behavior_incidents_fill` (yeni olayda `behavior_title`), `clinic_target_behaviors_title_sync` (ad değişince olaylarda da). Paylaşım kaydı ya da klinik silinince olay silinmez, `link_id` boşalır; hedef davranış (uzmanın kaydı) silinir, adı olayda kalır; aile okur, uzman okuyamaz; aile ya da çocuk silinince olay da silinir (32'deki not).
 
@@ -925,7 +925,7 @@ Rapor ailede kalır: paylaşım bitince, paylaşım kaydı ya da klinik silininc
   ] }
 ```
 
-**İçerik biçimi v2** (ÖNERİ `proposed/20261202100000_report_content_v2.sql`, 2 Aralık 2026, **uygulanmadı**; rapor Aşama 1b, tanım ve alan kuralları `rapor.md` §6.3; test `test_report_content_v2.sql`): `"v": 2`; v1'in dört türü aynen, üç grafik türü eklenir: `series` (haftalık çizgi: 2–26 ardışık Pazartesi, ≤ 4 çizgi, ≤ 3 evre çizgisi, seans ve eksik kayıt haftaları, zorunlu metin karşılığı `alt`), `bars` (pay çubukları, ≤ 20 satır, isteğe bağlı başvuru çizgisi), `dumbbell` (ilk → son dönem, ≤ 20 satır, 0–100 ya da boş). Sayı yalnız bu türlerin tanımlı alanlarında; başlangıç aralığı bandı ve ısı haritası alanı yok (gizlilik). Hata anahtarları aynı. Mercek v2'yi yalnız `report_content_v2` bayrağı açıkken gönderir (`admin.md`); eski Moyo v2 bölümünü göstermez. Yeni iç yardımcılar `report_num_ok`, `report_int_ok`, `report_label_ok`, `report_enum_ok`, `report_arr_ok`, `report_idx_ok`, `report_chart_check` istemciye kapalı.
+**İçerik biçimi v2** (`migrations/20261202100000_report_content_v2.sql`, **uygulandı 2 Aralık 2026**; rapor Aşama 1b, tanım ve alan kuralları `rapor.md` §6.3; test `test_report_content_v2.sql`): `"v": 2`; v1'in dört türü aynen, üç grafik türü eklenir: `series` (haftalık çizgi: 2–26 ardışık Pazartesi, ≤ 4 çizgi, ≤ 3 evre çizgisi, seans ve eksik kayıt haftaları, zorunlu metin karşılığı `alt`), `bars` (pay çubukları, ≤ 20 satır, isteğe bağlı başvuru çizgisi), `dumbbell` (ilk → son dönem, ≤ 20 satır, 0–100 ya da boş). Sayı yalnız bu türlerin tanımlı alanlarında; başlangıç aralığı bandı ve ısı haritası alanı yok (gizlilik). Hata anahtarları aynı. Mercek v2'yi yalnız `report_content_v2` bayrağı açıkken gönderir (`admin.md`); eski Moyo v2 bölümünü göstermez. Yeni iç yardımcılar `report_num_ok`, `report_int_ok`, `report_label_ok`, `report_enum_ok`, `report_arr_ok`, `report_idx_ok`, `report_chart_check` istemciye kapalı.
 
 Bütün içerik (jsonb metni) ≤ 256 KB (`content_too_large`). Biçim hatası `content_invalid` (hata ayrıntısında `detail`: hangi alan, ör. `sections[3].rows`). Moyo içerikteki metni düz metin olarak gösterir (HTML yorumlamaz).
 
@@ -1070,7 +1070,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 
 `child_tasks(p_from, p_to)` her satıra iki alan ekler: `from_name` (adımı ekleyen ebeveynin Moyo'daki adı, `profiles.nickname`) ve `from_avatar` (Okti avatar kimliği, `profiles.avatar`; `durumlar.md` §6a). Kaynak `tasks.created_by` (Moyo adım eklerken yazar; uzman önerisini kabul eden ebeveyn de "veren"dir). Ekleyen artık o ailede değilse ya da bilinmiyorsa ikisi de `null`. Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur; eski oyun sürümü fazla alanı yok sayar. Tablo değişmez.
 
-## 48. Rapor Aşama 2: müdahale işareti, tetikleyici ve sonuç listesi, "bugün olmadı", yön (ÖNERİ `proposed/20261202110000_report_phase2.sql`, 2 Aralık 2026; **uygulanmadı**; `rapor.md` §7 Aşama 2, kullanıcı kararları 1 Aralık 2026 "Karar 5, 7, 11" ve 2 Aralık 2026 yön "evet, varsayılan azalt"; durumlar `durumlar.md` P22; akış `akislar.md` 24; test `test_report_phase2.sql`)
+## 48. Rapor Aşama 2: müdahale işareti, tetikleyici ve sonuç listesi, "bugün olmadı", yön (`migrations/20261202110000_report_phase2.sql`, **uygulandı 2 Aralık 2026**; `rapor.md` §7 Aşama 2, kullanıcı kararları 1 Aralık 2026 "Karar 5, 7, 11" ve 2 Aralık 2026 yön "evet, varsayılan azalt"; durumlar `durumlar.md` P22; akış `akislar.md` 24; test `test_report_phase2.sql`)
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
