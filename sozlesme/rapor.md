@@ -605,7 +605,7 @@ Aşama 1 için yeterlidir; ancak aile sürümü grafiksiz gider. `clinic_report_
 
 ### 6.3 v2 (Aşama 1b): aileye grafik
 
-Karar 4 için yeni bölüm türleri gerekir (sunucu değişikliğini Koordinatör yazar):
+Karar 4 için yeni bölüm türleri gerekir. Sunucu: ÖNERİ `proposed/20261202100000_report_content_v2.sql` (2 Aralık 2026, **uygulanmadı**; test `test_report_content_v2.sql`).
 
 ```json
 { "v": 2,
@@ -627,6 +627,11 @@ Karar 4 için yeni bölüm türleri gerekir (sunucu değişikliğini Koordinatö
 ```
 
 - **v1 türleri v2'de aynen geçerlidir.** Sayı (`number`) yalnız yeni türlerin tanımlı alanlarında kabul edilir; her sayı sonlu ve |x| ≤ 100 000 olmalı. Bilinmeyen anahtar v1'deki gibi reddedilir.
+- **Alan kuralları (sunucu denetler, 2 Aralık 2026):**
+  - `series`: zorunlu `unit` (`olay` · `dk` · `%`), `weeks`, `lines`, `alt` (boş olamaz); öteki alanlar isteğe bağlı. `weeks` YYYY-MM-DD Pazartesi ve **ardışık** (her biri öncekinden 7 gün sonra; kayıtsız hafta `null` değerle durur, atlanmaz). Çizgide `name` (1–60, boş olamaz), `kind` ve `values` zorunlu; `values` hafta sayısı kadar, her biri 0–100 000 ya da `null`, birim `%` ise 0–100. `hollow` ve `sessions` hafta indeksleri (0'dan; tam sayı, kesin artan). `phases` indeksi kesin artan: aynı haftada iki evre çizgisi olmaz, Mercek adları birleştirir ("A · B", ≤ 60). `medians` true / false.
+  - `bars`: `rows` 1–20; satırda `label` (1–80) ve `pct` (0–100 ya da `null`; anahtar her satırda yazılır) zorunlu. `columns` ≤ 4 başlık (≤ 40); varsa her satırda `values` aynı sayıda metin (≤ 40), yoksa `values` yazılmaz. `ref` 0–100; `ref_label` yalnız `ref` ile. `dim` true / false.
+  - `dumbbell`: `rows` 1–20; satırda `label`, `from`, `to` zorunlu; `from` / `to` 0–100 ya da `null` (az veri: "{adım} eklendi" ya da < 10 planlı gün). `columns` varsa tam iki başlık.
+  - Hata ayrıntısı (`detail`) alanı söyler, ör. `sections[2].lines[0].values[3]` (bölüm 1'den, içindekiler 0'dan sayılır).
 - **Sınırlar:** `lines` ≤ 4, `weeks` ≤ 26, `phases` ≤ 3; toplam boyut yine 256 KB.
 - **Gizlilik:** v2'de başlangıç aralığı bandı ve ısı haritası yoktur.
 - **Sunucu:** `report_content_check` v1 ve v2'yi kabul eder; hata anahtarları aynıdır (`content_invalid`, `detail`). Test: ortak `supabase/test`.
@@ -646,7 +651,7 @@ Karar 4 için yeni bölüm türleri gerekir (sunucu değişikliğini Koordinatö
   - Açık rıza ve aydınlatma metni.
   - Alt işleyenler listesi (`hukuk/41`).
   - Sağlayıcının veriyi saklamama ve eğitimde kullanmama koşulu, yazılı.
-- **Aşama 3 etiketi:** Moyo'da yorumun altında "Yapay zekâ yardımıyla taslak hazırlandı; uzmanınız okudu ve onayladı" yazar (metin hukuk onayına bağlıdır). Bunun için `text` bölümüne v2'de `origin: "ai_draft_reviewed"` alanı eklenir.
+- **Aşama 3 etiketi:** Moyo'da yorumun altında "Yapay zekâ yardımıyla taslak hazırlandı; uzmanınız okudu ve onayladı" yazar (metin hukuk onayına bağlıdır). Bunun için `text` bölümüne v2'de `origin: "ai_draft_reviewed"` alanı eklenir; alan Aşama 1b önerisinde **yok** (hukuk ön koşulları kapanınca ayrı sunucu değişikliğiyle gelir, o güne kadar reddedilir).
 - **Değişmeyen:** uzman metni kural tabanlıdır; onaylı çıktılarla iç model eğitilmez.
 
 ---
@@ -683,7 +688,7 @@ Aşama 1'de yeni veri gerektiren hiçbir şey yoktur. Aşağıdakiler bugünkü 
 
 | Öge | Pencere | Ortak |
 |---|---|---|
-| İçerik biçimi v2 (`series`, `bars`, `dumbbell`), `report_content_check`, test | Koordinatör | SQL önerisi + test + `veritabani.md` 40.2 + `durumlar.md` P23 |
+| İçerik biçimi v2 (`series`, `bars`, `dumbbell`), `report_content_check`, test | Koordinatör (ÖNERİ `proposed/20261202100000_report_content_v2.sql`, 2 Aralık 2026) | SQL önerisi + test + `veritabani.md` 40.2 + `durumlar.md` P23 |
 | v2 çizimi (rapor sayfası) | Moyo | — |
 | v2 gönderimi, `report_content_v2` bayrağı | Moyo Mercek; bayrağı Koordinatör açar | `admin.md` satırı |
 

@@ -489,8 +489,10 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 
 | Alan | Değerler | Ekranda |
 |---|---|---|
-| `clinic_shared_reports.content.v` | `1` | İçerik biçimi sürümü |
-| Bölüm türü (`content.sections[].type`) | `text`, `kv`, `table`, `list` | Metin, etiket–değer satırları, tablo, madde listesi |
+| `clinic_shared_reports.content.v` | `1`; `2` (ÖNERİ `proposed/20261202100000_report_content_v2.sql`, uygulanmadı) | İçerik biçimi sürümü |
+| Bölüm türü (`content.sections[].type`) | `text`, `kv`, `table`, `list`; v2'de ayrıca `series`, `bars`, `dumbbell` | Metin, etiket–değer satırları, tablo, madde listesi; haftalık çizgi, pay çubukları, ilk → son dönem (dambıl) |
+| `series.unit` · `series.direction` (v2) | `olay`, `dk`, `%` · `down_good`, `up_good` | Eksen birimi · hangi yön olumlu (Moyo renk vermez, yalnız okur) |
+| `series.lines[].kind` · `style` (v2) | `frequency`, `abc`, `duration`, `rate` · `solid`, `dash`, `dot` | Kayıt türü rengi ve şekli (`rapor.md` §2.5; `rate` nötr) · rutin çizgi deseni |
 | `clinic_shared_reports.seen_at` | boş / zaman | Moyo'da açılmadı / ilk açılış (Moyo Mercek listesinde "Açıldı"; paylaşım bittikten sonraki açılış gösterilmez) |
 | Bildirim (app `parent`) | `report_shared` | "Uzmanınızdan yeni rapor" → Moyo'da rapor sayfası (`data.report_id`) |
 | Hatalar (`hint`) | `no_access`, `link_not_visible`, `title_invalid`, `period_invalid`, `content_invalid` (`detail`: alan), `content_too_large`, `too_many_reports`, `report_not_found` | İleti Türkçe; uygulama gösterebilir |

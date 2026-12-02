@@ -923,6 +923,8 @@ Rapor ailede kalır: paylaşım bitince, paylaşım kaydı ya da klinik silininc
   ] }
 ```
 
+**İçerik biçimi v2** (ÖNERİ `proposed/20261202100000_report_content_v2.sql`, 2 Aralık 2026, **uygulanmadı**; rapor Aşama 1b, tanım ve alan kuralları `rapor.md` §6.3; test `test_report_content_v2.sql`): `"v": 2`; v1'in dört türü aynen, üç grafik türü eklenir: `series` (haftalık çizgi: 2–26 ardışık Pazartesi, ≤ 4 çizgi, ≤ 3 evre çizgisi, seans ve eksik kayıt haftaları, zorunlu metin karşılığı `alt`), `bars` (pay çubukları, ≤ 20 satır, isteğe bağlı başvuru çizgisi), `dumbbell` (ilk → son dönem, ≤ 20 satır, 0–100 ya da boş). Sayı yalnız bu türlerin tanımlı alanlarında; başlangıç aralığı bandı ve ısı haritası alanı yok (gizlilik). Hata anahtarları aynı. Mercek v2'yi yalnız `report_content_v2` bayrağı açıkken gönderir (`admin.md`); eski Moyo v2 bölümünü göstermez. Yeni iç yardımcılar `report_num_ok`, `report_int_ok`, `report_label_ok`, `report_enum_ok`, `report_arr_ok`, `report_idx_ok`, `report_chart_check` istemciye kapalı.
+
 Bütün içerik (jsonb metni) ≤ 256 KB (`content_too_large`). Biçim hatası `content_invalid` (hata ayrıntısında `detail`: hangi alan, ör. `sections[3].rows`). Moyo içerikteki metni düz metin olarak gösterir (HTML yorumlamaz).
 
 | İşlev | Kim | Ne |
