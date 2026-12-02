@@ -817,6 +817,18 @@ Kurallar: aile tabloya yazamaz, yalnız `family_incident_report`; olay zamanı i
 
 **Paylaşım kaydı ya da klinik silinince ailede kalır (uygulandı 22 Kasım 2026, `migrations/20261120200000_family_keeps_records.sql`; kullanıcı kararı 20 Kasım 2026, hukuk kararı 3A; `veritabani.md` 33):** olaylar silinmez, `link_id` boşalır; hedef davranış (uzmanın kaydı) silinir, adı olayda `behavior_title` olarak kalır (uzman adı değiştirince olaylarda da güncellenir). Aile olaylarını okur (`behavior_incidents`, RLS kendi ailesi; görünen ad `behavior_title`, boşsa `other_behavior`), uzman tarafı okuyamaz; silinen paylaşıma yeni olay bildirilemez. Aile ya da çocuk silinince olaylar da silinir. **ParentApp:** bugün olay listesi yok; gösterilecekse "Bildirdiğin olaylar" (çocuk başına, salt okunur) `link_id` boş olanları "Önceki uzmanın" diye ayırır.
 
+**Rapor Aşama 2 (ÖNERİ `proposed/20261202110000_report_phase2.sql`, 2 Aralık 2026, uygulanmadı; `veritabani.md` 48, `rapor.md` §7):**
+
+| # | Kim | Adım | Veritabanı |
+|---|---|---|---|
+| 4 | [K] | Hedef davranış formu: "Yön" (Azaltılacak · Artırılacak; varsayılan Azaltılacak), "Tetikleyiciler" ve "Sonuçlar" listeleri (her biri en çok 10 kısa seçenek, "Diğer" yazılmaz, ebeveyne kendiliğinden sunulur) | `clinic_target_behaviors.direction`, `antecedent_options`, `consequence_options` (tabloya doğrudan) |
+| 5 | [K] | Davranış grafiğinde ya da kartta "Müdahale başlat": gün, kısa ad (1–60), isteğe bağlı bağlı rutin adımı; strateji listesi değişince "Yeni bir dönem mi başlıyor?" sorusu (evet → `change` işareti). Düzelt / sil. Aile görmez | `clinic_behavior_phases` (tabloya doğrudan) |
+| 6 | [P] | Olay formunda öncül ve sonuç: listede seçenek varsa çipler + "Diğer" (Diğer seçilince serbest metin); liste boşsa bugünkü serbest metin. Eski Moyo sürümü seçim göndermez, aynen çalışır | `family_incident_report(…, p_antecedent_choice, p_consequence_choice)`; listeler `family_target_behaviors()` |
+| 7 | [P] | "Bugün olmadı": ebeveyn kaydı açık her hedef davranış için günün sonunda tek dokunuş (bugün ve son 7 gün, geri alınabilir); o gün olay bildirilirse işaret kendiliğinden kalkar | `family_behavior_none(p_link, p_behavior, p_day, p_on)`; okuma `behavior_none_days` (aile kendi satırları) |
+| 8 | [K] | Rapor: müdahale çizgisi ve önce / sonra, tetikleyici / sonuç dağılımı, "bugün olmadı" işlem günü sayılır, yön `increase` ise artış olumlu | okuma: `clinic_behavior_phases`, `behavior_incidents.*_choice`, `behavior_none_days` |
+
+Uygulama sırası: SQL canlıya → Moyo Mercek (4, 5, 8) ve Moyo (6, 7) aynı anda geliştirebilir; alan ya da işlev yoksa (eski sunucu) ekranlar gizlenir. Bayrak yok: yeni alanlar boşken eski davranış sürer.
+
 ## 25. Bildirim ve e-posta sistemi (ÖNERİ, 17–18 Kasım 2026; kullanıcı isteği "kişiselleştirilmiş bildirim sistemi kur, rahatsız etmesin, benchmark al"; karar bekleyen maddeler aşağıda; SQL yazılmadı)
 
 Belge (benchmark, iki ürünün mesaj tabloları, sınırlar, hukuk, plan): https://claude.ai/artifact/HxWKqZ6dG8k3wF9jNjfeda · kaynaklı tam rapor `clinic-app/docs/arastirma/bildirim-benchmark.md`.
