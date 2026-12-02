@@ -817,7 +817,7 @@ Kurallar: aile tabloya yazamaz, yalnız `family_incident_report`; olay zamanı i
 
 **Paylaşım kaydı ya da klinik silinince ailede kalır (uygulandı 22 Kasım 2026, `migrations/20261120200000_family_keeps_records.sql`; kullanıcı kararı 20 Kasım 2026, hukuk kararı 3A; `veritabani.md` 33):** olaylar silinmez, `link_id` boşalır; hedef davranış (uzmanın kaydı) silinir, adı olayda `behavior_title` olarak kalır (uzman adı değiştirince olaylarda da güncellenir). Aile olaylarını okur (`behavior_incidents`, RLS kendi ailesi; görünen ad `behavior_title`, boşsa `other_behavior`), uzman tarafı okuyamaz; silinen paylaşıma yeni olay bildirilemez. Aile ya da çocuk silinince olaylar da silinir. **ParentApp:** bugün olay listesi yok; gösterilecekse "Bildirdiğin olaylar" (çocuk başına, salt okunur) `link_id` boş olanları "Önceki uzmanın" diye ayırır.
 
-**Rapor Aşama 2 (ÖNERİ `proposed/20261202110000_report_phase2.sql`, 2 Aralık 2026, uygulanmadı; `veritabani.md` 48, `rapor.md` §7):**
+**Rapor Aşama 2 (`migrations/20261202110000_report_phase2.sql`, uygulandı 2 Aralık 2026; `veritabani.md` 48, `rapor.md` §7):**
 
 | # | Kim | Adım | Veritabanı |
 |---|---|---|---|
