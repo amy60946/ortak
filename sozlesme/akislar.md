@@ -358,6 +358,8 @@ ClinicApp olayları (18 Kasım 2026; yüzen alt menü, iptal öncesi akış ve c
 
 ClinicApp olayları (24–30 Kasım 2026): `help.tour` (`step`, `end`), `help.sees` ("Nasıl kullanılır?" görsel turu; `help.open`, `help.show`, `onboarding.*` artık yok); `start.fold` (`open`: Başlarken kartı açıldı / kapandı); `calendar.swipe` (`dir`: 1 sonraki, -1 önceki gün / hafta). `client.label` artık yok (etiket kalktı, 30 Kasım 2026). 30112026 listesi (1 Aralık 2026): `client.bar` (`to`: telefon / iPad danışan sayfasının alt çubuğunda bölüm), `invite.header` ("Danışanlar" başlığındaki yuvarlak davet düğmesi); `client.sessions_strip` (danışan sayfasındaki "Sıradaki seans" şeridinden seans listesi); `plan.family_limit` `from` artık `card` / `header` / `invite`.
 
+ClinicApp olayları (2 Aralık 2026; `rapor.md` §9, §12): `client.info` (dar düzende çocuğun adından Danışan Bilgileri), `prep.agenda_add` (`n`: Hazırlık'taki kaçıncı soru seans gündemine eklendi; metin kaydedilmez), `routine.card` (`open`: Ev Rutinleri'nde rutin kartı açıldı / kapandı), `routine.support` (dikkat satırından adım açıldı).
+
 ## 10. Uzman başlatır: aile davet bağlantısı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
 Karar (kullanıcı isteği 26 Ekim): akışı uzman başlatır. Uzman isterse önce takip planını (hedefler + aile programı) kurar, sonra aileye **bağlantı** gönderir (WhatsApp / e-posta / SMS / kopyala). Aile bağlantıdan ParentApp'i yükler, kayıt olur; uzman kendiliğinden tanımlıdır. Çocuk verisi yine **ebeveynin çocuk seçip onay vermesiyle** paylaşılır (rıza kuralı değişmedi).
