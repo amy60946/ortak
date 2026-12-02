@@ -1,4 +1,4 @@
--- Rapor Aşama 2 (proposed/20261202110000_report_phase2.sql; rapor.md §7):
+-- Rapor Aşama 2 (migrations/20261202110000_report_phase2.sql; rapor.md §7):
 --   0 yetki ve RLS (tablolar, işlevler; aile müdahale işaretini okumaz)
 --   1 müdahale başlangıcı (clinic_behavior_phases): sunucu doldurur, gün aralığı, adım, tek gün tek işaret, sınır, başka klinik, paylaşım biter
 --   2 tetikleyici / sonuç listesi ve yön (clinic_target_behaviors): liste kuralları, aile listeleri görür, yön varsayılanı

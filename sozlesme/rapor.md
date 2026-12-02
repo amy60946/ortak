@@ -125,7 +125,7 @@ Yer:
 
 - Hedef davranışta azalma olumludur.
   - Aşama 1 varsayımı: Mercek'te hedef davranış azaltılacak davranıştır.
-  - **Yön alanı (kullanıcı kararı 2 Aralık 2026: "evet, varsayılan azalt"; ÖNERİ `proposed/20261202110000_report_phase2.sql`):** `clinic_target_behaviors.direction` = `decrease` (varsayılan, var olan bütün hedef davranışlar) ya da `increase`. `increase`'te artış olumlu, azalma olumsuz yazılır; etiket metni aynı ("↑ Arttı · olumlu"). Sürede de aynı yön geçerli. Alan yoksa (eski sunucu) `decrease` sayılır.
+  - **Yön alanı (kullanıcı kararı 2 Aralık 2026: "evet, varsayılan azalt"; `migrations/20261202110000_report_phase2.sql`, uygulandı 2 Aralık 2026):** `clinic_target_behaviors.direction` = `decrease` (varsayılan, var olan bütün hedef davranışlar) ya da `increase`. `increase`'te artış olumlu, azalma olumsuz yazılır; etiket metni aynı ("↑ Arttı · olumlu"). Sürede de aynı yön geçerli. Alan yoksa (eski sunucu) `decrease` sayılır.
 - Sürede kısalma olumludur. Rutin ve adım onay oranında artış olumludur.
 - Etiketler: "↓ Azaldı · olumlu", "↑ Arttı · olumsuz", "= Değişmedi", "az veri". Renk yalnız etiket zemininde: olumlu yeşil, olumsuz bej, değişmedi gri.
 - **Eşikler:**
@@ -606,7 +606,7 @@ Aşama 1 için yeterlidir; ancak aile sürümü grafiksiz gider. `clinic_report_
 
 ### 6.3 v2 (Aşama 1b): aileye grafik
 
-Karar 4 için yeni bölüm türleri gerekir. Sunucu: ÖNERİ `proposed/20261202100000_report_content_v2.sql` (2 Aralık 2026, **uygulanmadı**; test `test_report_content_v2.sql`).
+Karar 4 için yeni bölüm türleri gerekir. Sunucu: `migrations/20261202100000_report_content_v2.sql` (**uygulandı 2 Aralık 2026**; test `test_report_content_v2.sql`).
 
 ```json
 { "v": 2,
@@ -689,13 +689,13 @@ Aşama 1'de yeni veri gerektiren hiçbir şey yoktur. Aşağıdakiler bugünkü 
 
 | Öge | Pencere | Ortak |
 |---|---|---|
-| İçerik biçimi v2 (`series`, `bars`, `dumbbell`), `report_content_check`, test | Koordinatör (ÖNERİ `proposed/20261202100000_report_content_v2.sql`, 2 Aralık 2026) | SQL önerisi + test + `veritabani.md` 40.2 + `durumlar.md` P23 |
+| İçerik biçimi v2 (`series`, `bars`, `dumbbell`), `report_content_check`, test | Koordinatör (`migrations/20261202100000_report_content_v2.sql`, uygulandı 2 Aralık 2026) | SQL önerisi + test + `veritabani.md` 40.2 + `durumlar.md` P23 |
 | v2 çizimi (rapor sayfası) | Moyo | — |
 | v2 gönderimi, `report_content_v2` bayrağı | Moyo Mercek; bayrağı Koordinatör açar | `admin.md` satırı |
 
 ### Aşama 2: yeni veri
 
-**Sunucu: ÖNERİ `proposed/20261202110000_report_phase2.sql`** (2 Aralık 2026, **uygulanmadı**; test `test_report_phase2.sql`; ayrıntı `veritabani.md` 48). İş 1, 2, 3 ve 5 bu dosyada; iş 4'ün sunucusu zaten canlıda. Tablodaki "ör." adları kesinleşti; iş 3 tablosu ailenin kaydı olduğu için `child_id` ile birlikte `family_id`, `link_id` (paylaşım silinince boşalır) ve `behavior_title` (davranış silinince adı kalır) taşır.
+**Sunucu: `migrations/20261202110000_report_phase2.sql`** (**uygulandı 2 Aralık 2026**; test `test_report_phase2.sql`; ayrıntı `veritabani.md` 48). İş 1, 2, 3 ve 5 bu dosyada; iş 4'ün sunucusu zaten canlıda. Tablodaki "ör." adları kesinleşti; iş 3 tablosu ailenin kaydı olduğu için `child_id` ile birlikte `family_id`, `link_id` (paylaşım silinince boşalır) ve `behavior_title` (davranış silinince adı kalır) taşır.
 
 | # | Öge (karar) | Gereken | Rapora katkısı | Pencere | Ortak |
 |---|---|---|---|---|---|
