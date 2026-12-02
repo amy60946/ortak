@@ -1,4 +1,5 @@
--- Yönetim paneli müşteri listeleri (proposed/20261026600000_admin_customers.sql)
+-- Yönetim paneli müşteri listeleri (migrations/20261026600000_admin_customers.sql; ücretsiz plan ve ekip üyeliği:
+-- proposed/20261202120000_admin_customers_free.sql)
 \set ON_ERROR_STOP on
 -- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
 alter table public.clinics alter column plan set default 'trial';
@@ -82,5 +83,81 @@ select tst.check((tst.c('clinic') ->> 'total')::int = 1, 'bütün klinikler');
 select tst.check((tst.c('clinic') -> 'rows' -> 0 -> 'owner' ->> 'email') = 'uzman@example.com', 'sahip e-postası');
 select tst.check((tst.c('clinic', 'no_clients') ->> 'total')::int = 1, 'danışanı olmayan klinik');
 select tst.check((tst.c('clinic', 'trial') ->> 'total')::int = 1, 'denemedeki klinik');
+select tst.check((tst.c('clinic') -> 'rows' -> 0 ->> 'families')::int = 0 and (tst.c('clinic') -> 'rows' -> 0 ->> 'locked')::int = 0
+                 and tst.c('clinic') -> 'rows' -> 0 ->> 'family_limit' is null, 'denemedeki klinikte aile sınırı yok');
+reset role;
+
+-- Ücretsiz plan (proposed/20261202120000_admin_customers_free.sql; durum clinic_billing_state'ten, ücretsiz plan SQL'i uygulanmış)
+insert into auth.users (id, is_anonymous, email, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000e1', false, 'yesil@example.com', '{"account":"clinician","clinic_name":"Yeşil Klinik","name":"Dr. Can"}'),
+  ('00000000-0000-0000-0000-0000000000e2', false, 'ekip@example.com', '{"account":"clinician","clinic_name":"Ada","name":"Dr. Ada"}');
+update public.clinics set plan = 'free', trial_ends_at = now() - interval '1 day'
+ where id = (select clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000e1');
+update public.clinics set plan = 'inactive'
+ where id = (select clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000e2');
+-- Dr. Ada Yeşil Klinik'e kodla katılır (varsayılan kliniği kendi alanı kalır: clinicians.clinic_id değişmez)
+insert into public.clinic_members (clinic_id, clinician_id, role)
+select clinic_id, '00000000-0000-0000-0000-0000000000e2', 'member' from public.clinicians where id = '00000000-0000-0000-0000-0000000000e1';
+insert into public.user_activity (user_id, app, last_seen_at) values ('00000000-0000-0000-0000-0000000000e2', 'clinic', now());
+-- Yeşil Klinik'e 7 aile (bir ailenin iki çocuğu)
+do $$
+declare u uuid; c uuid; k uuid := (select clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000e1');
+begin
+  for n in 1..7 loop
+    u := ('00000000-0000-0000-0000-0000000001' || lpad(n::text, 2, '0'))::uuid;
+    insert into auth.users (id, is_anonymous, raw_user_meta_data) values (u, false, jsonb_build_object('nickname', 'Veli ' || n));
+    c := gen_random_uuid();
+    insert into public.children (id, family_id, name, avatar) values (c, (select family_id from public.profiles where id = u), 'Çocuk ' || n, 'kedi');
+    insert into public.clinic_links (clinic_id, clinician_id, family_id, child_id, consent_by, created_at)
+    values (k, '00000000-0000-0000-0000-0000000000e1', (select family_id from public.profiles where id = u), c, u, now() - make_interval(mins => 100 - n));
+    if n = 1 then
+      c := gen_random_uuid();
+      insert into public.children (id, family_id, name, avatar) values (c, (select family_id from public.profiles where id = u), 'Kardeş', 'kedi');
+      insert into public.clinic_links (clinic_id, clinician_id, family_id, child_id, consent_by)
+      values (k, '00000000-0000-0000-0000-0000000000e1', (select family_id from public.profiles where id = u), c, u);
+    end if;
+  end loop;
+end $$;
+
+create table tst.k (who text primary key, id uuid);
+insert into tst.k select 'yesil', clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000e1';
+insert into tst.k select 'mavi', clinic_id from public.clinicians where id = '00000000-0000-0000-0000-0000000000d1';
+grant select on tst.k to authenticated;
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000f1', 'aal2');
+select tst.check((tst.c('clinic') ->> 'total')::int = 3, 'üç klinik');
+select tst.check((tst.c('clinic', 'free') ->> 'total')::int = 1 and tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'name' = 'Yeşil Klinik'
+                 and tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'state' = 'free', 'ücretsiz plandaki klinik "free" (expired değil)');
+select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'families')::int = 7
+                 and (tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'clients')::int = 8, 'aile 7, danışan (çocuk) 8');
+select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'family_limit')::int = 5
+                 and (tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'locked')::int = 2, 'sınır 5, kilitli 2 aile');
+select tst.check((tst.c('clinic', 'over_limit') ->> 'total')::int = 1 and (tst.c('clinic') -> 'segments' ->> 'over_limit')::int = 1,
+  'sınırı aşan kesimi');
+select tst.check((tst.c('clinic', 'expired') ->> 'total')::int = 1 and tst.c('clinic', 'expired') -> 'rows' -> 0 ->> 'name' = 'Ada',
+  'elle kapatılan klinik "expired"');
+select tst.check((tst.c('clinic', 'all', '', 'locked') -> 'rows' -> 0 ->> 'name') = 'Yeşil Klinik', 'kilitli aileye göre sıralama');
+select tst.check((tst.c('clinic', 'all', '', 'families', false) -> 'rows' -> 2 ->> 'name') = 'Yeşil Klinik', 'aile sayısına göre artan');
+-- Ekip üyeliği clinic_members'tan
+select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'members')::int = 2, 'kodla katılan uzman sayılır');
+select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 -> 'owner' ->> 'email') = 'yesil@example.com', 'sahip üyelik rolünden');
+select tst.check((tst.c('clinic', 'all', 'ekip@example') ->> 'total')::int = 2, 'üyenin e-postası iki klinikte de bulunur');
+select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'last_seen') is not null, 'son görülme üyelerden');
+select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'active_days_30')::int = 0, 'aktif gün (kayıt yok)');
+-- Klinik kartı
+select tst.check(public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'state' = 'free'
+  and (public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'locked')::int = 2
+  and (public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'families')::int = 7
+  and (public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'family_limit')::int = 5,
+  'klinik kartında durum, aile, sınır, kilitli');
+select tst.check(json_array_length(public.admin_clinic((select id from tst.k where who = 'yesil')) -> 'members') = 2
+  and public.admin_clinic((select id from tst.k where who = 'yesil')) -> 'members' -> 0 ->> 'role' = 'owner'
+  and public.admin_clinic((select id from tst.k where who = 'yesil')) -> 'members' -> 1 ->> 'role' = 'member',
+  'klinik kartında üyeler (sahip önce, kodla katılan üye)');
+select tst.check(public.admin_clinic((select id from tst.k where who = 'mavi')) ->> 'state' = 'trial'
+  and (public.admin_clinic((select id from tst.k where who = 'mavi')) ->> 'locked')::int = 0,
+  'denemedeki klinikte kilit yok');
+select tst.as_user('00000000-0000-0000-0000-0000000000a1', 'aal2');
+select tst.fails($$select public.admin_clinic((select id from tst.k where who = 'mavi'))$$, 'admin olmayan klinik kartını göremez');
 reset role;
 select 'MÜŞTERİ LİSTESİ TESTLERİ GEÇTİ' as sonuc;

@@ -100,6 +100,7 @@ Yer:
   - `abc_events.created_at`
   - `completions.reviewed_at`
   - `completion_events` satırı (`actor = 'parent'`, `at`)
+  - Aşama 2'den sonra: `behavior_none_days.day` ("bugün olmadı"; işaretlenen gün sayılır, işaretin yapıldığı gün değil)
   Uygulamayı açmak sayılmaz; açılış kaydı yok.
 - **Eksik kayıt haftası (R1 kuralı):** ebeveyn işlem günü 4'ten az olan hafta. Grafikte içi boş nokta, tabloda `*`. Aşama 2'de "bugün olmadı" da işlem günü sayılır; o zamana kadar sakin bir hafta da eksik görünebilir.
 
@@ -124,7 +125,7 @@ Yer:
 
 - Hedef davranışta azalma olumludur.
   - Aşama 1 varsayımı: Mercek'te hedef davranış azaltılacak davranıştır.
-  - Artırılacak davranış için yön alanı Aşama 2'dedir (§7, karar gerekir).
+  - **Yön alanı (kullanıcı kararı 2 Aralık 2026: "evet, varsayılan azalt"; ÖNERİ `proposed/20261202110000_report_phase2.sql`):** `clinic_target_behaviors.direction` = `decrease` (varsayılan, var olan bütün hedef davranışlar) ya da `increase`. `increase`'te artış olumlu, azalma olumsuz yazılır; etiket metni aynı ("↑ Arttı · olumlu"). Sürede de aynı yön geçerli. Alan yoksa (eski sunucu) `decrease` sayılır.
 - Sürede kısalma olumludur. Rutin ve adım onay oranında artış olumludur.
 - Etiketler: "↓ Azaldı · olumlu", "↑ Arttı · olumsuz", "= Değişmedi", "az veri". Renk yalnız etiket zemininde: olumlu yeşil, olumsuz bej, değişmedi gri.
 - **Eşikler:**
@@ -605,7 +606,7 @@ Aşama 1 için yeterlidir; ancak aile sürümü grafiksiz gider. `clinic_report_
 
 ### 6.3 v2 (Aşama 1b): aileye grafik
 
-Karar 4 için yeni bölüm türleri gerekir (sunucu değişikliğini Koordinatör yazar):
+Karar 4 için yeni bölüm türleri gerekir. Sunucu: ÖNERİ `proposed/20261202100000_report_content_v2.sql` (2 Aralık 2026, **uygulanmadı**; test `test_report_content_v2.sql`).
 
 ```json
 { "v": 2,
@@ -627,6 +628,11 @@ Karar 4 için yeni bölüm türleri gerekir (sunucu değişikliğini Koordinatö
 ```
 
 - **v1 türleri v2'de aynen geçerlidir.** Sayı (`number`) yalnız yeni türlerin tanımlı alanlarında kabul edilir; her sayı sonlu ve |x| ≤ 100 000 olmalı. Bilinmeyen anahtar v1'deki gibi reddedilir.
+- **Alan kuralları (sunucu denetler, 2 Aralık 2026):**
+  - `series`: zorunlu `unit` (`olay` · `dk` · `%`), `weeks`, `lines`, `alt` (boş olamaz); öteki alanlar isteğe bağlı. `weeks` YYYY-MM-DD Pazartesi ve **ardışık** (her biri öncekinden 7 gün sonra; kayıtsız hafta `null` değerle durur, atlanmaz). Çizgide `name` (1–60, boş olamaz), `kind` ve `values` zorunlu; `values` hafta sayısı kadar, her biri 0–100 000 ya da `null`, birim `%` ise 0–100. `hollow` ve `sessions` hafta indeksleri (0'dan; tam sayı, kesin artan). `phases` indeksi kesin artan: aynı haftada iki evre çizgisi olmaz, Mercek adları birleştirir ("A · B", ≤ 60). `medians` true / false.
+  - `bars`: `rows` 1–20; satırda `label` (1–80) ve `pct` (0–100 ya da `null`; anahtar her satırda yazılır) zorunlu. `columns` ≤ 4 başlık (≤ 40); varsa her satırda `values` aynı sayıda metin (≤ 40), yoksa `values` yazılmaz. `ref` 0–100; `ref_label` yalnız `ref` ile. `dim` true / false.
+  - `dumbbell`: `rows` 1–20; satırda `label`, `from`, `to` zorunlu; `from` / `to` 0–100 ya da `null` (az veri: "{adım} eklendi" ya da < 10 planlı gün). `columns` varsa tam iki başlık.
+  - Hata ayrıntısı (`detail`) alanı söyler, ör. `sections[2].lines[0].values[3]` (bölüm 1'den, içindekiler 0'dan sayılır).
 - **Sınırlar:** `lines` ≤ 4, `weeks` ≤ 26, `phases` ≤ 3; toplam boyut yine 256 KB.
 - **Gizlilik:** v2'de başlangıç aralığı bandı ve ısı haritası yoktur.
 - **Sunucu:** `report_content_check` v1 ve v2'yi kabul eder; hata anahtarları aynıdır (`content_invalid`, `detail`). Test: ortak `supabase/test`.
@@ -646,7 +652,7 @@ Karar 4 için yeni bölüm türleri gerekir (sunucu değişikliğini Koordinatö
   - Açık rıza ve aydınlatma metni.
   - Alt işleyenler listesi (`hukuk/41`).
   - Sağlayıcının veriyi saklamama ve eğitimde kullanmama koşulu, yazılı.
-- **Aşama 3 etiketi:** Moyo'da yorumun altında "Yapay zekâ yardımıyla taslak hazırlandı; uzmanınız okudu ve onayladı" yazar (metin hukuk onayına bağlıdır). Bunun için `text` bölümüne v2'de `origin: "ai_draft_reviewed"` alanı eklenir.
+- **Aşama 3 etiketi:** Moyo'da yorumun altında "Yapay zekâ yardımıyla taslak hazırlandı; uzmanınız okudu ve onayladı" yazar (metin hukuk onayına bağlıdır). Bunun için `text` bölümüne v2'de `origin: "ai_draft_reviewed"` alanı eklenir; alan Aşama 1b önerisinde **yok** (hukuk ön koşulları kapanınca ayrı sunucu değişikliğiyle gelir, o güne kadar reddedilir).
 - **Değişmeyen:** uzman metni kural tabanlıdır; onaylı çıktılarla iç model eğitilmez.
 
 ---
@@ -683,11 +689,13 @@ Aşama 1'de yeni veri gerektiren hiçbir şey yoktur. Aşağıdakiler bugünkü 
 
 | Öge | Pencere | Ortak |
 |---|---|---|
-| İçerik biçimi v2 (`series`, `bars`, `dumbbell`), `report_content_check`, test | Koordinatör | SQL önerisi + test + `veritabani.md` 40.2 + `durumlar.md` P23 |
+| İçerik biçimi v2 (`series`, `bars`, `dumbbell`), `report_content_check`, test | Koordinatör (ÖNERİ `proposed/20261202100000_report_content_v2.sql`, 2 Aralık 2026) | SQL önerisi + test + `veritabani.md` 40.2 + `durumlar.md` P23 |
 | v2 çizimi (rapor sayfası) | Moyo | — |
 | v2 gönderimi, `report_content_v2` bayrağı | Moyo Mercek; bayrağı Koordinatör açar | `admin.md` satırı |
 
 ### Aşama 2: yeni veri
+
+**Sunucu: ÖNERİ `proposed/20261202110000_report_phase2.sql`** (2 Aralık 2026, **uygulanmadı**; test `test_report_phase2.sql`; ayrıntı `veritabani.md` 48). İş 1, 2, 3 ve 5 bu dosyada; iş 4'ün sunucusu zaten canlıda. Tablodaki "ör." adları kesinleşti; iş 3 tablosu ailenin kaydı olduğu için `child_id` ile birlikte `family_id`, `link_id` (paylaşım silinince boşalır) ve `behavior_title` (davranış silinince adı kalır) taşır.
 
 | # | Öge (karar) | Gereken | Rapora katkısı | Pencere | Ortak |
 |---|---|---|---|---|---|
@@ -695,7 +703,7 @@ Aşama 1'de yeni veri gerektiren hiçbir şey yoktur. Aşağıdakiler bugünkü 
 | 2 | Tetikleyici ve sonuç listesi (7) | `clinic_target_behaviors.antecedent_options`, `consequence_options` (jsonb, ≤ 10, 1–80); `behavior_incidents.antecedent_choice`, `consequence_choice` (listedeki metin ya da "Diğer"); `family_incident_report` yeni isteğe bağlı parametreler; `family_target_behaviors` listeleri döndürür. Serbest metin alanları kalır. | Bölüm 4b (R12, R14, durum × strateji), R2 kart türü 3 | Koordinatör, Moyo Mercek (form), Moyo (olay formu) | Evet |
 | 3 | "Bugün olmadı" (11) | Yeni tablo, ör. `behavior_none_days`: `child_id`, `behavior_id`, `day`, `created_by`, `created_at`; tekil (`behavior_id`, `day`); `family_behavior_none(p_link, p_behavior, p_day)`; Moyo'da günün sonunda tek dokunuş | Eksik kayıt ile sıfır ayrılır (R1 kuralı: "bugün olmadı" işlem günü sayılır); olay ÷ gün oranı | Koordinatör, Moyo, Moyo Mercek | Evet |
 | 4 | "Yapamam" nedeni (12) | Sunucu hazır (`child_set_decline_reason`, `completion_events.decline_reason`); oyun "Yapamam"dan sonra sorar: Zor · Vaktim yok · İstemedim · Başka; geçilebilir | Ayrıntı'da neden dağılımı; R8 önerisi nedene göre | Oyun | Hayır |
-| 5 | Hedef davranış yönü (yeni; karar gerekir) | `clinic_target_behaviors.direction` (`decrease` varsayılan / `increase`) | Artırılacak davranışta "olumlu" doğru yöne bakar | Koordinatör, Moyo Mercek | Evet |
+| 5 | Hedef davranış yönü (karar: kullanıcı 2 Aralık 2026, "evet, varsayılan azalt") | `clinic_target_behaviors.direction` (`decrease` varsayılan / `increase`) | Artırılacak davranışta "olumlu" doğru yöne bakar | Koordinatör, Moyo Mercek | Evet |
 
 ### Aşama 3: yapay zekâ sağlayıcısı
 
@@ -766,7 +774,7 @@ Kişisel veri, metin ve sayı değeri kaydedilmez.
 ## 10. Açık sorular
 
 1. R1, danışan › Rapor'daki bugünkü "Ev rutini gözlem raporu"nun yerine mi geçer, yanına mı eklenir? İlerleme notu nerede kalır? Öneri: yerine geçer; ilerleme notu R1'in altında "Not oluştur" olarak kalır.
-2. Hedef davranış yönü (azalt / artır): Aşama 2 iş 5 için kullanıcı kararı gerekir.
+2. ~~Hedef davranış yönü (azalt / artır)~~ Karar (kullanıcı, 2 Aralık 2026): evet, varsayılan azalt (§2.4, §7 Aşama 2 iş 5).
 3. Aşama 3 yapay zekâ etiketinin metni ve hukuk ön koşulları (§6.4).
 4. Ebeveyn işlem günü tanımı yeterli mi? Uygulama açılışı sayılmıyor; "bugün olmadı" gelene kadar sakin hafta eksik görünebilir.
 5. Pencere seçenekleri (4–26 hafta) ve 26 haftada telefon görünümü.

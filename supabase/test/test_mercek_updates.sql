@@ -382,7 +382,7 @@ select tst.expect(tst.share_sql(c), 'content_invalid', 'biçimsiz içerik: ' || 
     ('[]'::jsonb, 'nesne değil'),
     ('"rapor"', 'metin'),
     (tst.content() - 'v', 'v yok'),
-    (jsonb_set(tst.content(), '{v}', '2'), 'v = 2'),
+    (jsonb_set(tst.content(), '{v}', '3'), 'v = 3 (v1 ve v2 geçerli: test_report_content_v2.sql)'),
     (jsonb_set(tst.content(), '{v}', '"1"'), 'v metin'),
     (tst.content() || '{"html": "<b>x</b>"}', 'bilinmeyen üst anahtar'),
     (jsonb_set(tst.content(), '{sections}', '[]'), 'bölüm yok'),
