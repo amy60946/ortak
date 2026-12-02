@@ -100,6 +100,7 @@ Yer:
   - `abc_events.created_at`
   - `completions.reviewed_at`
   - `completion_events` satırı (`actor = 'parent'`, `at`)
+  - Aşama 2'den sonra: `behavior_none_days.day` ("bugün olmadı"; işaretlenen gün sayılır, işaretin yapıldığı gün değil)
   Uygulamayı açmak sayılmaz; açılış kaydı yok.
 - **Eksik kayıt haftası (R1 kuralı):** ebeveyn işlem günü 4'ten az olan hafta. Grafikte içi boş nokta, tabloda `*`. Aşama 2'de "bugün olmadı" da işlem günü sayılır; o zamana kadar sakin bir hafta da eksik görünebilir.
 
@@ -124,7 +125,7 @@ Yer:
 
 - Hedef davranışta azalma olumludur.
   - Aşama 1 varsayımı: Mercek'te hedef davranış azaltılacak davranıştır.
-  - Artırılacak davranış için yön alanı Aşama 2'dedir (§7, karar gerekir).
+  - **Yön alanı (kullanıcı kararı 2 Aralık 2026: "evet, varsayılan azalt"; ÖNERİ `proposed/20261202110000_report_phase2.sql`):** `clinic_target_behaviors.direction` = `decrease` (varsayılan, var olan bütün hedef davranışlar) ya da `increase`. `increase`'te artış olumlu, azalma olumsuz yazılır; etiket metni aynı ("↑ Arttı · olumlu"). Sürede de aynı yön geçerli. Alan yoksa (eski sunucu) `decrease` sayılır.
 - Sürede kısalma olumludur. Rutin ve adım onay oranında artış olumludur.
 - Etiketler: "↓ Azaldı · olumlu", "↑ Arttı · olumsuz", "= Değişmedi", "az veri". Renk yalnız etiket zemininde: olumlu yeşil, olumsuz bej, değişmedi gri.
 - **Eşikler:**
@@ -694,13 +695,15 @@ Aşama 1'de yeni veri gerektiren hiçbir şey yoktur. Aşağıdakiler bugünkü 
 
 ### Aşama 2: yeni veri
 
+**Sunucu: ÖNERİ `proposed/20261202110000_report_phase2.sql`** (2 Aralık 2026, **uygulanmadı**; test `test_report_phase2.sql`; ayrıntı `veritabani.md` 48). İş 1, 2, 3 ve 5 bu dosyada; iş 4'ün sunucusu zaten canlıda. Tablodaki "ör." adları kesinleşti; iş 3 tablosu ailenin kaydı olduğu için `child_id` ile birlikte `family_id`, `link_id` (paylaşım silinince boşalır) ve `behavior_title` (davranış silinince adı kalır) taşır.
+
 | # | Öge (karar) | Gereken | Rapora katkısı | Pencere | Ortak |
 |---|---|---|---|---|---|
 | 1 | Müdahale başlangıcı (5) | Yeni tablo, ör. `clinic_behavior_phases`: `link_id`, `behavior_id`, `starts_on` (date), `label` (1–60), `kind` (`intervention` / `change`), isteğe bağlı `task_id` (müdahale bir rutin adımıysa), `created_by`, `created_at`; RLS klinik (`clinic_link_visible`); Mercek grafikte "Müdahale başlat" ve strateji listesi değişince soru | R2, R6, örtüşmeyen hafta, müdahale çizgisi; `task_id` ile R15 | Koordinatör, Moyo Mercek | Evet |
 | 2 | Tetikleyici ve sonuç listesi (7) | `clinic_target_behaviors.antecedent_options`, `consequence_options` (jsonb, ≤ 10, 1–80); `behavior_incidents.antecedent_choice`, `consequence_choice` (listedeki metin ya da "Diğer"); `family_incident_report` yeni isteğe bağlı parametreler; `family_target_behaviors` listeleri döndürür. Serbest metin alanları kalır. | Bölüm 4b (R12, R14, durum × strateji), R2 kart türü 3 | Koordinatör, Moyo Mercek (form), Moyo (olay formu) | Evet |
 | 3 | "Bugün olmadı" (11) | Yeni tablo, ör. `behavior_none_days`: `child_id`, `behavior_id`, `day`, `created_by`, `created_at`; tekil (`behavior_id`, `day`); `family_behavior_none(p_link, p_behavior, p_day)`; Moyo'da günün sonunda tek dokunuş | Eksik kayıt ile sıfır ayrılır (R1 kuralı: "bugün olmadı" işlem günü sayılır); olay ÷ gün oranı | Koordinatör, Moyo, Moyo Mercek | Evet |
 | 4 | "Yapamam" nedeni (12) | Sunucu hazır (`child_set_decline_reason`, `completion_events.decline_reason`); oyun "Yapamam"dan sonra sorar: Zor · Vaktim yok · İstemedim · Başka; geçilebilir | Ayrıntı'da neden dağılımı; R8 önerisi nedene göre | Oyun | Hayır |
-| 5 | Hedef davranış yönü (yeni; karar gerekir) | `clinic_target_behaviors.direction` (`decrease` varsayılan / `increase`) | Artırılacak davranışta "olumlu" doğru yöne bakar | Koordinatör, Moyo Mercek | Evet |
+| 5 | Hedef davranış yönü (karar: kullanıcı 2 Aralık 2026, "evet, varsayılan azalt") | `clinic_target_behaviors.direction` (`decrease` varsayılan / `increase`) | Artırılacak davranışta "olumlu" doğru yöne bakar | Koordinatör, Moyo Mercek | Evet |
 
 ### Aşama 3: yapay zekâ sağlayıcısı
 
@@ -771,7 +774,7 @@ Kişisel veri, metin ve sayı değeri kaydedilmez.
 ## 10. Açık sorular
 
 1. R1, danışan › Rapor'daki bugünkü "Ev rutini gözlem raporu"nun yerine mi geçer, yanına mı eklenir? İlerleme notu nerede kalır? Öneri: yerine geçer; ilerleme notu R1'in altında "Not oluştur" olarak kalır.
-2. Hedef davranış yönü (azalt / artır): Aşama 2 iş 5 için kullanıcı kararı gerekir.
+2. ~~Hedef davranış yönü (azalt / artır)~~ Karar (kullanıcı, 2 Aralık 2026): evet, varsayılan azalt (§2.4, §7 Aşama 2 iş 5).
 3. Aşama 3 yapay zekâ etiketinin metni ve hukuk ön koşulları (§6.4).
 4. Ebeveyn işlem günü tanımı yeterli mi? Uygulama açılışı sayılmıyor; "bugün olmadı" gelene kadar sakin hafta eksik görünebilir.
 5. Pencere seçenekleri (4–26 hafta) ve 26 haftada telefon görünümü.

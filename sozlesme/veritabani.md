@@ -770,6 +770,8 @@ Tetikleyiciler: `parent_trainings_notify` (Etkin → `training_assigned`, Ustala
 
 Kayıt türü çoklu seçim (`log_types`; `migrations/20261123100000_mercek_updates.sql`, uygulandı 23 Kasım 2026): 40.3.
 
+Müdahale işareti, tetikleyici / sonuç listesi, "bugün olmadı" ve yön (`direction`; ÖNERİ `proposed/20261202110000_report_phase2.sql`, 2 Aralık 2026, uygulanmadı): 48.
+
 Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanlarına `behavior_incident`. uygulandı 22 Kasım 2026, `migrations/20261120200000`: `behavior_incidents_fill` (yeni olayda `behavior_title`), `clinic_target_behaviors_title_sync` (ad değişince olaylarda da). Paylaşım kaydı ya da klinik silinince olay silinmez, `link_id` boşalır; hedef davranış (uzmanın kaydı) silinir, adı olayda kalır; aile okur, uzman okuyamaz; aile ya da çocuk silinince olay da silinir (32'deki not).
 
 ## 34. Ebeveyn bildirim tercihleri ve "günün adımları tamamlandı" (uygulandı 22 Kasım 2026, `migrations/20261120210000_parent_notification_prefs.sql`, 20 Kasım 2026; kullanıcı kararı bildirim sınırı 5a; akış `akislar.md` 7 ve 25, durumlar `durumlar.md` 8; test `test_parent_notification_prefs.sql`)
@@ -1068,3 +1070,28 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 
 `child_tasks(p_from, p_to)` her satıra iki alan ekler: `from_name` (adımı ekleyen ebeveynin Moyo'daki adı, `profiles.nickname`) ve `from_avatar` (Okti avatar kimliği, `profiles.avatar`; `durumlar.md` §6a). Kaynak `tasks.created_by` (Moyo adım eklerken yazar; uzman önerisini kabul eden ebeveyn de "veren"dir). Ekleyen artık o ailede değilse ya da bilinmiyorsa ikisi de `null`. Dönüş tipi değiştiği için işlev düşürülüp yeniden kurulur; eski oyun sürümü fazla alanı yok sayar. Tablo değişmez.
 
+## 48. Rapor Aşama 2: müdahale işareti, tetikleyici ve sonuç listesi, "bugün olmadı", yön (ÖNERİ `proposed/20261202110000_report_phase2.sql`, 2 Aralık 2026; **uygulanmadı**; `rapor.md` §7 Aşama 2, kullanıcı kararları 1 Aralık 2026 "Karar 5, 7, 11" ve 2 Aralık 2026 yön "evet, varsayılan azalt"; durumlar `durumlar.md` P22; akış `akislar.md` 24; test `test_report_phase2.sql`)
+
+| Tablo / alan | Ne | Alanlar | Yazar | Okur |
+|---|---|---|---|---|
+| `clinic_behavior_phases` | Müdahale başlangıcı ya da değişiklik işareti (raporda kesikli dikey çizgi, önce / sonra) | `id`, `clinic_id`, `link_id` (paylaşım silinince silinir), `behavior_id` (hedef davranış silinince silinir), `starts_on` (date; bugün − 730 … bugün + 30), `label` (1–60, kırpılır), `kind` (`intervention` varsayılan / `change`), `task_id` (isteğe bağlı; o çocuğa atanmış adım, adım silinince boşalır), `created_by`, `created_at`, `updated_at`; tekil (`behavior_id`, `starts_on`); bir davranışta en çok 20 | klinik (tabloya doğrudan; `link_id` / `clinic_id` davranıştan dolar, işaret başka davranışa taşınamaz) | klinik (`clinic_target_behaviors` ile aynı kural). **Aile görmez**; adı aileye yalnız gönderilen raporla gider |
+| `clinic_target_behaviors.antecedent_options`, `consequence_options` | Uzmanın yazdığı tetikleyici (öncül) ve sonuç seçenekleri | jsonb dizi, en çok 10, her biri 1–80 (kırpılır), tekrar yok, "Diğer" yazılmaz (ebeveyne her zaman sunulur); varsayılan `[]` | klinik (tablo) | klinik; aile `family_target_behaviors()` ile |
+| `clinic_target_behaviors.direction` | Hedef davranışın yönü | `decrease` (varsayılan; var olan bütün satırlar) / `increase` | klinik | klinik (aileye dönmez; aile raporu metni yön uygulanmış gelir) |
+| `behavior_incidents.antecedent_choice`, `consequence_choice` | Ebeveynin olayda seçtiği seçenek | listedeki metin (tam eşleşme) ya da `Diğer`, en çok 80; boş olabilir. Serbest metin alanları (`antecedent`, `consequence`) kalır | aile (`family_incident_report`) | klinik, aile (olaylarla aynı) |
+| `behavior_none_days` | "Bugün olmadı": ebeveyn bir hedef davranışın o gün hiç olmadığını işaretler | `id`, `behavior_id` (davranış silinince boşalır), `behavior_title` (≤ 80, davranışın adı), `day` (date, Türkiye günü), `link_id` (paylaşım / klinik silinince boşalır), `family_id`, `child_id` (aile / çocuk silinince silinir), `created_by`, `created_at`; tekil (`behavior_id`, `day`) | aile (`family_behavior_none`); tabloya doğrudan yazma yok | aile (kendi ailesi), klinik (etkin, görünür paylaşım) |
+
+**İşlevler (hepsi `revoke … from public, anon`):**
+
+| İşlev | Kim | Ne |
+|---|---|---|
+| `family_target_behaviors()` | aile (`authenticated`) | önceki alanlara ek her davranışta `antecedent_options`, `consequence_options` |
+| `family_incident_report(p_link, p_behavior, p_occurred_at, p_count, p_duration_min, p_antecedent, p_consequence, p_strategy, p_response, p_other_behavior, p_antecedent_choice, p_consequence_choice)` | aile | son iki parametre yeni ve isteğe bağlı (varsayılan boş). Eski 10 parametreli imza kaldırılır; eski çağrılar (adlı ya da sıralı) aynen çalışır. Seçim listede yoksa, liste boşsa ya da "Diğer bildirilen olay"da seçim gelirse `antecedent_choice_invalid` / `consequence_choice_invalid`. ABC türünde öncül ve sonucun her biri için "Diğer" dışında bir seçim **ya da** serbest metin yeter (`abc_required`). Seçim yapıldıysa serbest metin, davranışın türü ne olursa olsun yazılır |
+| `family_behavior_none(p_link, p_behavior, p_day default bugün, p_on default true) → boolean` | aile | `p_on` true: işaretler (zaten varsa değişmez), true döner; false: kaldırır, false döner. Gün bugün ya da son 7 gün, davranışın başlangıcından önce değil (`date_out_of_range`); o gün o davranış için olay varsa `incident_exists`; arşivli ya da ebeveyn kaydı kapalı davranış `behavior_not_found`; etkin olmayan / başka ailenin paylaşımı `link_not_found` |
+| iç yardımcılar `behavior_options_norm`, `behavior_choice_of`, tetikleyiciler `clinic_behavior_phases_guard`, `clinic_target_behaviors_options`, `behavior_incidents_clear_none` | yalnız sunucu | `authenticated`'a da kapalı |
+
+**Kurallar:**
+- Olay bildirilince aynı davranışın o Türkiye günündeki "bugün olmadı" işareti kendiliğinden kalkar (olay doğrudur).
+- Raporda "bugün olmadı" ebeveyn işlem günüdür: eksik kayıt ile sıfır ayrılır (`rapor.md` §2.3).
+- Hata ipuçları (Türkçe metinle, `hint`): `phase_behavior_fixed`, `behavior_not_found`, `phase_date_invalid`, `task_not_found`, `too_many_phases`, `options_invalid`. Aile işlevleri eski düzende ham anahtar döndürür (`link_not_found`, `behavior_not_found`, `date_out_of_range`, `incident_exists`, `antecedent_choice_invalid`, `consequence_choice_invalid`, `abc_required`, …).
+- Ailenin kaydı (hukuk kararı 3A): "bugün olmadı" günleri paylaşım, klinik ya da hedef davranış silinse de ailede kalır; KVKK dökümünde (`data_export_of`) `davranis_olmayan_gunler` bölümü (`child_id`, `behavior_id`, `behavior_title`, `day`, `created_at`). Müdahale işaretleri uzmanın kaydıdır, davranışla birlikte silinir. Saklama `hukuk/42` satır 9, envanter `hukuk/46` Ek A.
+- Eski uygulama sürümleri etkilenmez: yeni alanlar varsayılanlı, yeni parametreler isteğe bağlı, eski Moyo seçim göndermez.

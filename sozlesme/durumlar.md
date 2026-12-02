@@ -484,6 +484,11 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 | `behavior_incidents.response` | 1–5 | Çocuğun tepkisi: 1 Kötü … 5 Çok iyi |
 | `behavior_incidents.behavior_id` | boş | "Diğer bildirilen olaylar" (davranışın adı `other_behavior`) |
 | Bildirim (app `clinic`) | `behavior_incident` | "Yeni davranış olayı: <davranış>" → danışan › Davranışlar ve Olaylar |
+| `clinic_target_behaviors.direction` (ÖNERİ `20261202110000`, uygulanmadı; kullanıcı kararı 2 Aralık 2026) | `decrease` (varsayılan), `increase` | Azaltılacak davranış · Artırılacak davranış (raporda artış olumlu yazılır; `rapor.md` §2.4) |
+| `clinic_behavior_phases.kind` (ÖNERİ `20261202110000`) | `intervention` (varsayılan), `change` | Müdahale başladı · Değişiklik (grafikte kesikli dikey çizgi + etiket; `veritabani.md` 48) |
+| `behavior_incidents.antecedent_choice`, `consequence_choice` (ÖNERİ `20261202110000`) | uzmanın listesindeki metin ya da `Diğer`; boş | Olay formunda seçenek çipleri + "Diğer" (Diğer seçilince serbest metin) |
+| `behavior_none_days` (ÖNERİ `20261202110000`) | tekil (`behavior_id`, `day`) | "Bugün olmadı" (bugün ve son 7 gün; o gün olay bildirilirse kalkar) |
+| Hata ipuçları (ÖNERİ `20261202110000`) | `phase_behavior_fixed`, `phase_date_invalid`, `task_not_found`, `too_many_phases`, `options_invalid`; aile işlevlerinde `antecedent_choice_invalid`, `consequence_choice_invalid`, `incident_exists`, `date_out_of_range` | Uygulama Türkçe metne çevirir (`errorText`) |
 
 ## P23. Aileye gönderilen rapor (`migrations/20261123100000_mercek_updates.sql`, uygulandı 23 Kasım 2026, 23 Kasım 2026; `akislar.md` 27, `veritabani.md` 40.2)
 
