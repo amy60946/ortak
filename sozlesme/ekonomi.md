@@ -337,6 +337,16 @@ Not: `PLAN.md` gösterge düşüşünde sunucu saatinin referans alınacağını
 
 Taş kazanma canlıda (GameApp, `migrations/20261019030000_sun_stones.sql`). İki sayı: **kazanılan** (`child_me.sun_stones`, adaya yerleştirme; ödül/ceza değiştirmez) ve **harcanabilir** (`sun_stones_spendable`, `child_me.sun_stones_spendable`; ödüller ve taş düşme bununla).
 
+**Hangi ekranda hangi sayı (kullanıcı kararı 2 Aralık 2026, "Yeni liste, Moyo Oyun 4" A; önceki durum: oyunun üst sayacı yerleştirilebilir taşı gösteriyordu, Moyo'dakiyle tutmuyordu):**
+
+| Ekran | Gösterilen | Kaynak |
+|---|---|---|
+| Moyo › Ödüller (çocuğun bakiyesi) | harcanabilir | `sun_stones_spendable(p_child_id)` |
+| Oyun › adadaki üst sayaç, Maceralar başlığı, Dükkân › Gerçek ödüller | **harcanabilir** (üçü aynı sayı, Moyo ile de aynı) | `child_me.sun_stones_spendable` (her eşitlemede; sunucudan henüz gelmediyse kazanılan toplam) |
+| Oyun › adaya koyma: sisli yerin rozeti, "Taşı koy" düğmesi, "Adaya götür" düğmesi | **adaya konabilecek** = kazanılan + hediye − yerleştirilen (§5A) | oyun kaydı |
+
+Tek istisna §5A'daki hediye taş: adaya konana kadar oyunun sayacı 1 fazla görünür (Moyo'da görünmez). Adaya koymak harcamak değildir (sayaç değişmez); ödül almak adaya konabilecek taşı azaltmaz. Sunucu değişmedi. Oyunda kural `Logic/Island/SunStones.cs` `SunStoneBook.Counter` (testli).
+
 İkinci para; coin'den ayrı defter (`sun_stone_ledger`). Coin oyun içi dükkân için, Güneş Taşı **gerçek hayat ödülleri** için.
 
 | Kural | Değer |
