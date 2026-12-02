@@ -508,7 +508,7 @@ Hedef: bir dakikada okunması. (Önceki düzen: Özet S1–S3, kartlar, durum ta
 
 ### 4.2 Bak
 
-Başlık "BAK · son {N} gün", sağında "önceki {N} güne göre". Her satır: **ad · son dönemin değeri · değişim**.
+Başlık "BAK · son {N} gün", sağında "önceki {N} güne göre". Her satır: **ad · son dönemin değeri · değişim**. Telefonda (dar ekran) satır iki satırdır: üstte ad, altında "değer · değişim" (ad dar sütunda bölünmesin).
 
 - **Önce konular** (§4.3'ün seçtiği kartlar, aynı sırayla; ad kalın), sonra öteki hedef davranışlar ve rutinler (değişenler önce, olumsuz olan olumludan önce).
 - **Değer:** hedef davranışta "{n} olay" ya da "{x} dk" (ana ölçü), rutinde ve adımda "%{oran}", kayıt tutmada "{i} / {N} gün".
