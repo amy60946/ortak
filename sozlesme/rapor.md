@@ -261,7 +261,7 @@ Kurallar:
 - **Uzunluk:** bir satırda en çok 5 ad; fazlası "ve {n} konu daha".
 - **Bağlantı:** ekranda hedef davranış adı bölüm 1'e, rutin ve adım adı bölüm 2'ye, zaman kümesi bölüm 3'e, strateji adı bölüm 4'e götürür (web'de ve iPhone / iPad'de o bölüme kaydırır). Kâğıtta bağlantı olmadan okunur; "bölüm n" yazısı yoktur.
 - **Dil:** §2.7 geçerlidir. Etiketler kaydın yönünü söyler ("Olumlu" = kayıt hedeflenen yönde değişti); çocuk ya da aile için hüküm değildir.
-- **Kısa özet (danışan › Gelişim):** aynı özetin Olumlu, Olumsuz, Değişmedi ve Seansta satırları + "Raporun tamamı ›". Örüntü ve Kayıt az yalnız raporda.
+- **Kısa özet (danışan › Gelişim):** aynı özetin Olumlu, Olumsuz, Değişmedi ve Seansta satırları + "Raporun tamamı ›". Örüntü ve Kayıt az yalnız raporda. Bölümün **en üstünde** durur; Dönem seçici (4 / 8 hafta) ve onun göstergeleri altındadır.
 
 Örnek (örnek aile, 12 hafta): Olumlu "Ekranı kapatırken ağlama (%40 azaldı), Yatma saati direnci, Sabah rutini, Akşam rutini" · Olumsuz "Kardeşine vurma (8. haftadan beri artıyor)" · Değişmedi "Çanta hazırlama adımı" · Seansta ""Kardeşine vurma" için artışın başladığı dönemde evde neyin değiştiğini sorun. "Çanta hazırlama" adımını küçültmeyi ya da saatini değiştirmeyi konuşun."
 
@@ -394,10 +394,10 @@ Danışan › Ev Rutinleri raporun bölüm 2'siyle **aynı veriyi ve aynı kural
   - Başlık: rutinin adı · "{n} adım, {her gün / hafta içi / hafta sonu / haftada k gün}" (adımların tekrarı aynı değilse yalnız "{n} adım").
   - **Son 7 gün:** kartın büyük yüzdesi = son 7 tam günde (dün dahil, **bugün sayılmaz**) onaylanan adım-gün ÷ planlanan adım-gün.
   - **{N} hafta çizgisi:** raporun varsayılan penceresindeki (12 hafta) haftalık onay oranı, ölçeksiz küçük çizgi; yanında "%{ilk 4 hafta} → %{son 4 hafta}" (R7 dönem karşılaştırması; karşılaştırma yapılamıyorsa "kayıt az").
-  - **Adım satırları** (kart açıkken): Adım (+ sınıf: Yerleşen · Gelişen · Desteğe ihtiyaç duyan; "Değişmedi" ve sınıfsız adımda etiket yok) · **Son 7 gün** (gün başına bir kutu) · **4 hafta** (raporun son 4 haftası: onaylanan ÷ planlanan gün).
+  - **Adım satırları** (kart açıkken): Adım (+ etiket: Yerleşen · Gelişen · Desteğe ihtiyaç duyan renkli; "Değişmedi" ve sınıf için kaydı yetmeyen adımda "Az veri" nötr gri; her satırda bir etiket) · **Son 7 gün** (gün başına bir kutu) · **4 hafta** (raporun son 4 haftası: onaylanan ÷ planlanan gün).
   - Kutular: dolu = onaylandı · açık dolu = onay bekliyor ("Yaptım" dedi) · kesikli çerçeve = işaretlenmedi · kırmızı çerçeve = "Yapamam", ret ya da tekrar dene · alt çizgi = planlı değil. Ayrım yalnız renkle değil biçimledir; altta açıklaması yazar.
   - Kartta yalnız **süren** adımlar görünür (son 4 haftada, bugün dahil, en az bir planlı günü olan). Biten adım raporda kalır.
-- İlk kart açık, ötekiler kapalı gelir (web'de kartlar iki sütun, ilk ikisi açık); kapalı kartta başlık, yüzde ve çizgi görünür.
+- İlk kart açık, ötekiler kapalı gelir (web'de birden çok kart varsa iki sütun, ilk ikisi açık; tek kart satırı tek başına doldurur); kapalı kartta başlık, yüzde ve çizgi görünür.
 - Adıma dokununca adım ayrıntısı (son 12 hafta gün gün: durum, "Yapamam" nedeni, ebeveynin notu, motive etmek).
 - Sayfanın altında: "Raporda aç ›" ve kapalı gelen "Beceri alanı, "Yapamam" nedenleri, ebeveyn notları · son 12 hafta" (eski Oranlar sekmesinin kalanı). "Zaman içinde"deki süzgeçler (ekleyen, günün bölümü, beceri) ve dönem seçici (4 / 8 hafta) bu ekranda yoktur.
 - "+ Aileye öner", "Gönderilenler (n)" ve "İndir (CSV)" (son 12 hafta) durur.
@@ -543,7 +543,7 @@ Ekranda ayrı kart yoktur (2 Aralık 2026): konunun adı, değeri ve yönü **Ba
 Sütunlar: Ölçüm · Son {N} gün · Önceki {N} gün · Yön.
 
 İki grup vardır:
-- **Bakılacak konular:** kartların satırları, numaralı. Adım kartında üç satır: onay oranı, "Yaptım" geri alındı, "Yapamam".
+- **Bakılacak konular:** kartların satırları, numaralı. Adım kartında üç satır: onay oranı, "Yaptım" geri alındı, "Yapamam". Hedef davranış yalnız R4 ile konu olduysa (iki dönem arasında fark yok, değer başlangıç aralığının dışında) satırın yönü de "↑ Başlangıç aralığının üstünde" / "↓ … altında" yazılır; Bak "aralığın üstünde" derken tablo "Değişmedi" demez (§11 e).
 - **Öteki hedef davranışlar ve rutinler:** her etkin hedef davranışın ana ölçüsü ve her rutinin onay oranı.
 
 **H1 yön kuralı:**
