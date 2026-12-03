@@ -360,6 +360,8 @@ ClinicApp olayları (24–30 Kasım 2026): `help.tour` (`step`, `end`), `help.se
 
 ClinicApp olayları (2 Aralık 2026; `rapor.md` §9, §12): `client.info` (dar düzende çocuğun adından Danışan Bilgileri), `prep.agenda_add` (`n`: Hazırlık'taki kaçıncı soru seans gündemine eklendi; metin kaydedilmez), `routine.card` (`open`: Ev Rutinleri'nde rutin kartı açıldı / kapandı), `routine.support` (dikkat satırından adım açıldı).
 
+ClinicApp olayları (3 Aralık 2026; Davranışlar ve Olaylar yeni düzeni ve sekmelerde parmakla geçiş, önizlemede): `behavior.tab` (`to`: targets / other / archive; `via`: tap / swipe), `behavior.open` (`archived`: hedef davranışın ayrıntısı açıldı), `behavior.fold` (`part`: strategies / phases / incidents; `open`), `behavior.add_open` (`from`: fab), `tabs.swipe` (`screen`: behaviors / progress / session; `to`: parmakla geçilen sekme). Metin ve kimlik kaydedilmez.
+
 ## 10. Uzman başlatır: aile davet bağlantısı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
 Karar (kullanıcı isteği 26 Ekim): akışı uzman başlatır. Uzman isterse önce takip planını (hedefler + aile programı) kurar, sonra aileye **bağlantı** gönderir (WhatsApp / e-posta / SMS / kopyala). Aile bağlantıdan ParentApp'i yükler, kayıt olur; uzman kendiliğinden tanımlıdır. Çocuk verisi yine **ebeveynin çocuk seçip onay vermesiyle** paylaşılır (rıza kuralı değişmedi).
