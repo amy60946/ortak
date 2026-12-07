@@ -238,7 +238,7 @@ Uzman ve aile görünümü aynı ekranda bir anahtarla değişir. **7 Aralık 20
   - Uyarı rozetleri:
     - "Tetikleyici serbest metin" (Aşama 1'de her zaman)
     - "'Yapamam' nedeni boş" (pencerede `decline_reason` dolu "Yapamam" yoksa)
-    - "Durum izi {tarih}'ten beri" (pencere 1 Aralık 2026'dan önce başlıyorsa)
+    - "Geri alma kaydı {tarih}'ten beri tutuluyor" (pencere 1 Aralık 2026'dan önce başlıyorsa; 7 Aralık 2026'ya kadar "Durum izi {tarih}'ten beri")
     - "Haftaların yarısından çoğunda kayıt az" (eksik kayıt haftası ≥ N/2)
 
 ### 3.1 Özet ve öneriler
@@ -285,7 +285,7 @@ Kurallar:
 Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı kartla** gösterilir: Gelişim › Özet (izleme listesi), Ev Rutinleri (kapalı rutin kartı), Seans › Hazırlık › Bak, Davranış › Hedef davranışlar (çizgisiz). Yeni hesap yoktur; sayılar raporun (§3.2, §3.3) ve rutin kartının (§3.3a) sayılarıdır. Hesap `clinic-app/src/lib/topics.ts` (saf, testli). Aileye gitmez.
 
 - **Kart:** solda ad, altında kısa satır (hedef davranış: "{kayıt türü} · {azaltılacak / artırılacak}"; rutin: "{n} adım, {tekrar}"); sağda **tek büyük değer** + küçük açıklaması (hedef davranış: son tam haftanın değeri, "{n} olay" ya da "{x} dk", "son hafta"; rutin: "%{oran}", "son 7 gün"). Altında ölçeksiz küçük çizgi ({N} hafta) ve "{N} hafta  {değişim}": hedef davranışta dönem ortancaları "{a} → {b}" (R2 / R2a), rutinde "%{ilk 4 hafta} → %{son 4 hafta}" (R7); yanında raporun etiketi (renk yalnız etikette; "Değişmedi" ve "Az veri" nötr). Karşılaştırma yapılamıyorsa "kayıt az".
-- **Çizgi çizilemiyorsa** (üç haftalık değerden az): çizginin yerinde kapalı "Örnek gösterim" (§8a). Hedef davranışlar listesinde çizgi hiç yoktur; etiket adın altındadır.
+- **Çizgi çizilemiyorsa** (üç haftalık değerden az): çizgi yeri boş kalır (7 Aralık 2026 ikinci tur: "Örnek gösterim" kalktı, §8a). Hedef davranışlar listesinde çizgi hiç yoktur; etiket adın altındadır.
 - **İzleme listesi** (Gelişim › "Özet" sekmesi; sekmenin önceki adı "Gelişim", menü adı "Gelişim" aynı): en üstte açık lacivert **"Seansta"** kutusu (§3.1'in "Seansta" satırı; kullanıcı kararı: Olumlu / Olumsuz / Değişmedi satırları kartların etiketleriyle verildiği için kalktı, "Seansta" kaldı), "Hedef davranışlar · son {N} hafta" ve "Rutinler" başlıkları altında konu kartları (sıra raporun sırası; puanla sıralama yok), "Raporun tamamı ›". Altında dönem seçici ve eski göstergeler durur.
 - **Konuya dokununca** (telefon ve iPad görünümü): alttan pencere; başlıkta ad ve **"İğnele" / "İğneli"**; içerik raporun o bölümü (hedef davranış: grafik, Bulgu, Öneri, Ayrıntı; rutin: o rutinin çizgisi, o rutine ait Bulgu / Öneri cümleleri ve adım karşılaştırması). Yana kaydırma ya da alttaki "‹ i / N ›" sıradaki konuya geçer. **İçerik rapordakinin aynısıdır; grafik zorunlu değildir** (çizilemeyen konuda metin kalır).
 - **İğne:** danışan başına bir konu; **cihazda saklanır** (`clinic.pin.v1.<bağ>`), sunucuya ve aileye gitmez. İğnelenen konu danışanın bütün bölümlerinde alt çubuğun üstünde **hap** olur (iğne simgesi, ad, değer, küçük çizgi); dokununca aynı pencere açılır. Konu arşivlenir ya da kaybolursa hap görünmez.
@@ -409,12 +409,12 @@ Danışan › Ev Rutinleri raporun bölüm 2'siyle **aynı veriyi ve aynı kural
   - **Son 7 gün:** kartın büyük yüzdesi = son 7 tam günde (dün dahil, **bugün sayılmaz**) onaylanan adım-gün ÷ planlanan adım-gün.
   - **{N} hafta çizgisi:** raporun varsayılan penceresindeki (12 hafta) haftalık onay oranı, ölçeksiz küçük çizgi; yanında "%{ilk 4 hafta} → %{son 4 hafta}" (R7 dönem karşılaştırması; karşılaştırma yapılamıyorsa "kayıt az").
   - **Adım satırları** (kart açıkken): Adım (+ etiket: Yerleşen · Gelişen · Desteğe ihtiyaç duyan renkli; "Değişmedi" ve sınıf için kaydı yetmeyen adımda "Az veri" nötr gri; her satırda bir etiket) · **Son 7 gün** (gün başına bir kutu) · **4 hafta** (raporun son 4 haftası: onaylanan ÷ planlanan gün).
-  - Kutular: dolu = onaylandı · açık dolu = onay bekliyor ("Yaptım" dedi) · kesikli çerçeve = işaretlenmedi · kırmızı çerçeve = "Yapamam", ret ya da tekrar dene · alt çizgi = planlı değil. Ayrım yalnız renkle değil biçimledir; altta açıklaması yazar.
+  - Kutular: dolu = onaylandı · açık dolu = onay bekliyor ("Yaptım" dedi) · kesikli çerçeve = işaretlenmedi · kırmızı çerçeve = "Yapamam", ret ya da tekrar dene · alt çizgi = planlı değil. Ayrım yalnız renkle değil biçimledir; açıklaması açık kartın altında gösterge satırındadır, satırın sonunda "Bugün sayılmaz" yazar (7 Aralık 2026 ikinci tur: "Kutular {gün} – {gün} …" paragrafı kalktı).
   - Kartta yalnız **süren** adımlar görünür (son 4 haftada, bugün dahil, en az bir planlı günü olan). Biten adım raporda kalır.
 - İlk kart açık, ötekiler kapalı gelir (web'de birden çok kart varsa iki sütun, ilk ikisi açık; tek kart satırı tek başına doldurur); kapalı kartta başlık, yüzde ve çizgi görünür.
 - Adıma dokununca adım ayrıntısı (son 12 hafta gün gün: durum, "Yapamam" nedeni, ebeveynin notu, motive etmek).
-- Sayfanın altında: "Raporda aç ›" ve **"Rutin analizi · son 12 hafta"** (§3.3b; 7 Aralık 2026'ya kadar kapalı gelen ham listeler). "Zaman içinde"deki süzgeçler (ekleyen, günün bölümü, beceri) ve dönem seçici (4 / 8 hafta) bu ekranda yoktur.
-- Üstte tek satır "{n} rutin · {m} adım", altında "+ Aileye öner" ve "Önerdiklerin (n)" (7 Aralık 2026'ya kadar "Gönderilenler"). "İndir (CSV)" kalktı (kullanıcı kararı 7 Aralık 2026).
+- Sayfanın altında: **"Rutin analizi · son 12 hafta"** ("Raporda aç ›" kalktı, kullanıcı kararı 7 Aralık 2026 ikinci tur) (§3.3b; 7 Aralık 2026'ya kadar kapalı gelen ham listeler). "Zaman içinde"deki süzgeçler (ekleyen, günün bölümü, beceri) ve dönem seçici (4 / 8 hafta) bu ekranda yoktur.
+- Üstte tek satır "{n} rutin · {m} adım" (sağ ucunda küçük **"Örnek veri"** düğmesi, §8a), altında "+ Aileye öner" ve "Önerdiklerin (n)" (7 Aralık 2026'ya kadar "Gönderilenler"). "İndir (CSV)" kalktı (kullanıcı kararı 7 Aralık 2026).
 - **7 Aralık 2026:** kapalı rutin kartı **konu kartı**dır (§3.1a). Gün kutuları yalnız kart açıkken görünür; açıklaması (dolu, açık dolu, kesikli, kırmızı, alt çizgi) açık kartın altında tek satırdır ve adım ayrıntısındaki gün gün listede **aynı kutular** kullanılır.
 
 ### 3.3b Ev Rutinleri alt analizi (7 Aralık 2026)
@@ -424,7 +424,7 @@ Kullanıcı isteği (madde 16): Ev Rutinleri sayfasının altındaki kapalı "Be
 - **Pencere:** raporun varsayılan penceresi (`trendWindow(bugün, 12)`: geçen pazara kadar 12 tam hafta). İlk 4 hafta / son 4 hafta = pencerenin ilk ve son 28 günü; ilk 6 hafta / son 6 hafta = pencerenin iki yarısı. Pencere dışındaki kayıt sayılmaz.
 - **Satır (kapalı):** solda başlık, altında renkli etiket (olumlu yeşil · olumsuz koyu sarı · değişmedi / az veri nötr); sağda tek sayı (kalın) + kısa açıklama (gri); en sağda ok. Aynı anda bir satır açık; hepsi kapalı gelir. Dokunma alanı en az 48.
 - **Satır (açık):** "Bulgu(lar)" ve "Öneri(ler)" (raporun bölüm kartlarıyla aynı görünüm), altında birkaç kısa satır (ad · değer · küçük not); ret bölümünde "Ebeveynin notları".
-- **Kayıt az:** etiket ve sayı görünmez; açılınca yalnız neyin gerektiği yazar ve "Örnek gösterim" (uydurma, kesikli çerçeveli örnek; sayılar örnektir).
+- **Kayıt az:** etiket ve sayı görünmez; açılınca yalnız neyin gerektiği yazar (örnek için sayfadaki "Örnek veri" düğmesi, §8a).
 - Cümlelerde çocuğun adı geçmez; adım adları tırnak içinde; sayılar tamsayı, oranlar "%{tamsayı}".
 - **Ortak küme kuralı** (C ve D): bir adımda / bir gün bölümünde **en az 3 kayıt ve toplamın ≥ %40'ı** varsa küme sayılır. Gün bölümü adımın hatırlatma saatinden (sabah < 12, öğle < 17, akşam < 21, gece; saat yoksa gün bölümü yok). Hafta sonu (Cmt–Paz) en az 3 ve ≥ %40 ise "Çoğu hafta sonunda."; hafta içi yalnız en az 3 ve ≥ %80 ise "Çoğu hafta içinde.".
 
@@ -825,7 +825,7 @@ Sonraya bırakılanlar (karar verilmedi): olayda birden çok strateji, ortam ola
 | Adımda < 10 planlı gün | Dambılda "az veri", sınıf yok. |
 | < 15 olay ya da < 30 gün | Isı haritası yok: "Zaman dağılımı için kayıt az ({n} olay)." |
 | Strateji alanı dolu < 10 olay | Bölüm 4 yerine satır; satır < 5 olay ise "—". |
-| Pencere 1 Aralık 2026'dan önce başlıyor | "Geri aldı" önceki günler için "—"; dipnot: "durum izi 1 Aralık 2026'dan beri". |
+| Pencere 1 Aralık 2026'dan önce başlıyor | "Geri aldı" önceki günler için "—"; dipnot: "Geri aldı: kayıt 1 Aralık 2026'dan beri tutuluyor". |
 | Eksik kayıt haftası ≥ N/2 | Kayıt yeterliliğinde uyarı; özetin "Kayıt az" satırına "Haftaların yarısından çoğunda kayıt az; değerlendirmeler temkinli okunmalı." |
 | R2: dönemde hiç kayıt yok | Özet: "Son seanstan bu yana kayıt yok." Kartlar yok; hatırlatıcılar durur. |
 | Örnek aile (Mercek `sample.ts`) | Rapor örnek veriden üretilir; aileye gönderme yok (mevcut kural). |
@@ -848,9 +848,14 @@ Sonraya bırakılanlar (karar verilmedi): olayda birden çok strateji, ortam ola
 
 ---
 
-### 8a. Örnek gösterim (kullanıcı isteği 7 Aralık 2026, madde 15)
+### 8a. Örnek veri (kullanıcı kararı 7 Aralık 2026 ikinci tur; önceki "Örnek gösterim"in yerine)
 
-Bir analiz ya da grafik kayıt azlığından çizilemiyorsa yerinde tek satır durur: neyin gerektiği + **"Örnek gösterim ⌄"**. Açılınca kesikli çerçeveli, "ÖRNEK" rozetli, dokunulamayan bir örnek görünür; altında "Yeterli kayıt olunca böyle görünür. Sayılar örnektir." Örnek sayılar uydurmadır, danışanın verisi değildir ve **baskıya, aileye gönderilen içeriğe ve ilerleme notuna girmez**. Kapalı gelir. Kullanıldığı yerler: konu kartının çizgisi, Gelişim › Özet göstergeleri, raporun bölümleri (hedef davranış, rutin, zaman dağılımı, strateji; yalnız uzman görünümü), Rutin analizi satırları (§3.3b).
+Kullanıcı: "Rapor ekranında 'Örnek veri' diye bir tuş koy; açıldığında örnek danışan Deniz'in içeriğini göster. Mevcuttaki örnek veri gösterimlerini kaldır, daha minimal bir ekran olsun. Benzerini Rutin menüsü için de yap."
+
+- **Düğme:** Rapor'da (başlıkta, "Yazdır / PDF"in yanında) ve Ev Rutinleri'nde ("{n} rutin · {m} adım" satırının sağ ucunda; adım yokken boş durum metninin altında) küçük, ikincil **"Örnek veri"** düğmesi. Örnek ailenin kendi sayfasında görünmez.
+- **Pencere:** alttan açılır; başlık "Örnek veri · Deniz", tek satır not: "Örnek danışan Deniz'in verisi; sayılar örnektir. Yeterli kayıt toplanınca rapor böyle görünür." (Rutin'de "… rutinler böyle görünür."). İçerik örnek ailenin aynı ekranı, salt okunur: Rapor'da Davranış trendi (uzman görünümü, 12 hafta; gönderme, yazdırma, yorum taslağı ve gönderilenler listesi yok), Rutin'de rutin kartları (ilki açık) ve Rutin analizi (öneri düğmeleri, adım ayrıntısı yok).
+- Örnek sayılar danışanın verisi değildir; **baskıya, aileye gönderilen içeriğe ve ilerleme notuna girmez** (pencere ayrı; danışanın ekranına hiçbir örnek karışmaz).
+- **Kalkanlar:** kayıt azken bloğun yerinde açılan "Örnek gösterim ⌄" satırları (konu kartının çizgisi, Gelişim › Özet göstergeleri, rapor bölümleri, Rutin analizi satırları). Kayıt az olan blok yalnız neyin gerektiğini yazar.
 
 ## 9. Kullanım kaydı (öneri; ortak `akislar.md` 9'a eklenir)
 
@@ -867,7 +872,7 @@ Bir analiz ya da grafik kayıt azlığından çizilemiyorsa yerinde tek satır d
 | `routine.support` | — (dikkat satırından adım açıldı) |
 | `topic.open` | `kind` (`behavior` / `routine`), `wide`, `session` (konu açıldı; 7 Aralık 2026) |
 | `topic.pin` | `on`, `kind`, `session` |
-| `sample.fold` | `where` (örnek gösterim açıldı) |
+| `sample.data_open` | `where` (`report` / `routines`; "Örnek veri" penceresi açıldı; önceki `sample.fold` kalktı) |
 | `routine.insight` | `key`, `open` (Rutin analizi satırı) |
 
 Kişisel veri, metin ve sayı değeri kaydedilmez.
