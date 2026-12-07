@@ -362,6 +362,8 @@ ClinicApp olayları (2 Aralık 2026; `rapor.md` §9, §12): `client.info` (dar d
 
 ClinicApp olayları (3 Aralık 2026; Davranışlar ve Olaylar yeni düzeni ve sekmelerde parmakla geçiş, önizlemede): `behavior.tab` (`to`: targets / other / archive; `via`: tap / swipe), `behavior.open` (`archived`: hedef davranışın ayrıntısı açıldı), `behavior.fold` (`part`: strategies / phases / incidents; `open`), `behavior.add_open` (`from`: fab), `tabs.swipe` (`screen`: behaviors / progress / session; `to`: parmakla geçilen sekme). Metin ve kimlik kaydedilmez.
 
+ClinicApp olayları (7 Aralık 2026; kullanıcının 03&06-12 listesi, önizlemede): `topic.open` (`kind`: behavior / routine; `wide`, `session`), `topic.pin` (`on`, `kind`, `session`), `sample.fold` (`where`), `routine.insight` (`key`, `open`), `settings.page` (`page`: Hesap alt sayfası), `behavior.suggest` (`key`, `score`, `habit`), `behavior.suggest_apply` (`field`), `behavior.suggest_routine` (`n`). Kalkan: `export.routine` (Ev Rutinleri'nde CSV yok). Ad, yazılan metin ve sayı değeri kaydedilmez.
+
 ## 10. Uzman başlatır: aile davet bağlantısı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
 Karar (kullanıcı isteği 26 Ekim): akışı uzman başlatır. Uzman isterse önce takip planını (hedefler + aile programı) kurar, sonra aileye **bağlantı** gönderir (WhatsApp / e-posta / SMS / kopyala). Aile bağlantıdan ParentApp'i yükler, kayıt olur; uzman kendiliğinden tanımlıdır. Çocuk verisi yine **ebeveynin çocuk seçip onay vermesiyle** paylaşılır (rıza kuralı değişmedi).
@@ -834,6 +836,15 @@ Kurallar: aile tabloya yazamaz, yalnız `family_incident_report`; olay zamanı i
 Uygulama sırası: SQL canlıya → Moyo Mercek (4, 5, 8) ve Moyo (6, 7) aynı anda geliştirebilir; alan ya da işlev yoksa (eski sunucu) ekranlar gizlenir. Bayrak yok: yeni alanlar boşken eski davranış sürer.
 
 **Moyo Mercek tarafı (4, 5, 8) geliştirildi (2 Aralık 2026; clinic-app dalında, ana dala kullanıcı onayıyla):** sütun ya da tablo yoksa form alanları, müdahale işaretleri ve raporun Aşama 2 parçaları görünmez. 5'te "Yeni bir dönem mi başlıyor?" formun içinde bir anahtar (kaydetmeden önce; açılırsa bugün `change` işareti, adı değiştirilebilir; bugün işaret varsa sorulmaz). İşaret kartta listelenir ("Müdahale başlat" kartta; grafikte değil). Raporun bölüm 4b'si ("Veri kiti") yalnız uzman görünümünde.
+
+### 24.1 Hedef davranış öneri kütüphanesi (7 Aralık 2026)
+
+Kullanıcı isteği: uzman hedef davranışı yazarken form öneri sunsun (gözlenebilir ad, yön, açıklama, strateji, kayıt türü, tetikleyici / sonuç); alışkanlık gibi görünen ad için rutin önerisi. Yapay zekâ yok, ağ yok.
+
+- **Kütüphane:** `veri/hedef_davranis_kutuphanesi.json` (sürüm 1, 40 kayıt; `kind` `behavior` ya da `habit`; ad, kökler, yön, kayıt türü ve gerekçesi, işlemsel tanım, 3–5 strateji, 4–6 tetikleyici ve sonuç; alışkanlıkta hazır adım arama kökleri). Metinler özgün; istatistik, araştırma iddiası, tanı adı, ceza yok. Yazım yardımıdır, klinik yönerge değildir. Moyo Mercek kopyası `src/data/behaviorLibrary.json` (`node tools/sync-behavior-library.mjs <ortak>/veri/hedef_davranis_kutuphanesi.json`).
+- **Eşleme cihazda** (`src/lib/behaviorSuggest.ts`): ad yazıldıktan 350 ms sonra sözcük başıyla kök eşleşmesi (güçlü kök +3, zayıf +1; 3 aday, 4 ve üstü emin); "kazandırmak", "azaltmak", "alışkanlığı" gibi hedef sözcükleri ayıklanır. Yazılan ad ve öneriler sunucuya gönderilmez; yalnız uzman kaydederse bugünkü gibi hedef davranış olarak yazılır.
+- **Form (adım 1):** öneriler ilgili alanın altında, "Öneri" etiketli kutuda; "Kullan" / "Ekle" ile gelir, hiçbiri kendiliğinden uygulanmaz. Yön ve kayıt türünde "önerilen" rozeti (seçim değişmez). Alışkanlıkta "Rutin önerisi hazırla": hazır adım kataloğundan (`veri/gorev_sablonlari.json`) çocuğun yaş grubuna uyan en çok 4 adım, "Aileye öner (n)" ile her gün tekrarlı **tek adım önerileri** (`clinic_task_suggestions`, bugünkü öneri akışı 5.4; veritabanı değişmedi). Örnek ailede gönderilmez.
+- **Olaylar (9):** `behavior.suggest {key, score, habit}` (pencere başına anahtar başına bir kez), `behavior.suggest_apply {field: name | description | strategy | strategies | antecedents | consequences}`, `behavior.suggest_routine {n}`.
 
 ## 25. Bildirim ve e-posta sistemi (ÖNERİ, 17–18 Kasım 2026; kullanıcı isteği "kişiselleştirilmiş bildirim sistemi kur, rahatsız etmesin, benchmark al"; karar bekleyen maddeler aşağıda; SQL yazılmadı)
 
