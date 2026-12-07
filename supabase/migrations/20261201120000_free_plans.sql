@@ -1,16 +1,19 @@
 -- =====================================================================
 -- Ücret kuralları (ÖNERİ, 1 Aralık 2026; kullanıcı kararları 30 Kasım 2026: Moyo Mercek 17, 20; Moyo Ebeveyn 7). Tekrar çalıştırılabilir.
+-- 7 Aralık 2026 (kullanıcı kararı): ücretsiz plan sınırı 5 → 3 AİLE; deneme düzeni tümüyle kalkar (süren denemeler de ücretsiz plana geçer).
 --   A. Moyo Mercek ücretsiz plan, deneme yok:
---      1. Yeni klinik "free" planla açılır (14 günlük deneme kalkar). Ücretsiz planda her özellik açık, sınır 5 AİLE (çocuk sayısı
+--      1. Yeni klinik "free" planla açılır (14 günlük deneme kalkar). Ücretsiz planda her özellik açık, sınır 3 AİLE (çocuk sayısı
 --         fark etmez; aynı ailenin iki çocuğu bir aile). Ekip hesabında sınır kliniğin toplamıdır (uzman başına değil).
---      2. 6. aile için doğrudan Premium (Bireysel ya da Klinik paketi): ücretsiz planda 5 aile varken yeni aile daveti açılmaz
---         (family_limit). Dışarıda bekleyen davetlerle ya da ailenin kendi "Uzman bağla" koduyla 5'i aşan aile bağlanabilir ama kilitli olur.
---      3. "Açık 5 aile" = klinikte paylaşımı süren aileler, ilk bağlanma sırasıyla ilk 5'i. Ötekiler KİLİTLİ: uzman verisini göremez
+--      2. 4. aile için doğrudan ücretli paket (Pro ya da Klinik): ücretsiz planda 3 aile varken yeni aile daveti açılmaz
+--         (family_limit). Dışarıda bekleyen davetlerle ya da ailenin kendi "Uzman bağla" koduyla 3'ü aşan aile bağlanabilir ama kilitli olur.
+--      3. "Açık 3 aile" = klinikte paylaşımı süren aileler, ilk bağlanma sırasıyla ilk 3'ü. Ötekiler KİLİTLİ: uzman verisini göremez
 --         (clinic_link_visible), aileden uzmana bildirim gitmez; adları ve sayıları clinic_plan_status() ile görünür (kilitli satır).
 --         Veri silinmez; Premium alınınca hepsi hemen açılır.
---      4. Premium (solo / clinic) biterse klinik ücretsiz plana düşer: ilk 5 aile açık kalır, ötekiler kilitlenir. Bireysel paketin
+--      4. Premium (solo / clinic) biterse klinik ücretsiz plana düşer: ilk 3 aile açık kalır, ötekiler kilitlenir. Bireysel paketin
 --         koltuğu 1 olduğundan ekip üyesi erişimi eskisi gibi pakete bağlı (seat_limit).
---      5. Süren denemeler bitene kadar sınırsız kalır, sonra ücretsiz plana düşer. "Deneme bitiyor" otomatik hatırlatmaları kapanır.
+--      5. Deneme yok: bu göç uygulanınca süren ve bitmiş denemeler (plan 'trial') ücretsiz plana geçer (bir kez). "Deneme bitiyor"
+--         otomatik hatırlatmaları kapanır. Plan değeri 'trial' yalnız yönetim panelinden verilen SÜRELİ SINIRSIZ ERİŞİM için kalır
+--         (admin_clinic_extend_trial; destek aracı, uygulamada sayaç gösterilmez).
 --   B. Moyo Ebeveyn ücretsiz: sunucu kısıtı zaten kapalı (billing.enforce = false) ve öyle kalır; aile davet ödülü kapanır
 --      (billing.referral = false: yeni davet kartı ve kod kullanımı reddedilir, hint referral_off). Üyelik ekranı, deneme bandı ve
 --      kilitler Moyo'da uzaktan ayar bayrağı parent_paywall ile gizlenir (yoksa KAPALI; admin.md). App Store abonelikleri satıştan
@@ -37,7 +40,7 @@ alter table public.clinics add constraint clinics_plan_check
   check (plan in ('free', 'trial', 'solo', 'clinic', 'small', 'business', 'custom', 'inactive'));
 alter table public.clinics alter column plan set default 'free';
 
-insert into public.app_config (key, value) values ('clinic_free', '{"max_families": 5}') on conflict (key) do nothing;
+insert into public.app_config (key, value) values ('clinic_free', '{"max_families": 3}') on conflict (key) do nothing;
 update public.app_config set value = value || '{"referral": false}', updated_at = now()
  where key = 'billing' and not (value ? 'referral');
 
@@ -45,17 +48,26 @@ update public.app_config set value = value || '{"referral": false}', updated_at 
 update public.nudge_rules set enabled = false, updated_at = now()
  where key in ('parent_trial_ending', 'clinic_trial_ending') and enabled;
 
+-- Süren ve bitmiş denemeler ücretsiz plana geçer (kullanıcı kararı 7 Aralık 2026: deneme düzeni kalkar). BİR KEZ yapılır:
+-- sonradan panelden verilen süreli sınırsız erişim (plan 'trial') göç yeniden çalıştırılınca geri alınmasın.
+do $$ begin
+  if not coalesce((select (value ->> 'trials_converted')::boolean from public.app_config where key = 'clinic_free'), false) then
+    update public.clinics set plan = 'free' where plan = 'trial';
+    update public.app_config set value = value || '{"trials_converted": true}', updated_at = now() where key = 'clinic_free';
+  end if;
+end $$;
+
 -- ---------------------------------------------------------------------
 -- 1. Yardımcılar
 -- ---------------------------------------------------------------------
 create or replace function public.clinic_free_max_families()
 returns int language sql stable security definer set search_path = '' as $$
-  select coalesce((select (value ->> 'max_families')::int from public.app_config where key = 'clinic_free'), 5)
+  select coalesce((select (value ->> 'max_families')::int from public.app_config where key = 'clinic_free'), 3)
 $$;
 revoke execute on function public.clinic_free_max_families() from public, anon, authenticated;
 
 -- Klinik kullanılabilir mi (ücretsiz plan dahil). Yalnız elle kapatılan (inactive) klinik kullanılamaz.
--- clinic_active() anlamını korur: sınırsız erişim (ücretli paket, süren eski deneme, elle verilen plan).
+-- clinic_active() anlamını korur: sınırsız erişim (ücretli paket, panelden verilen süreli sınırsız erişim, elle verilen plan).
 create or replace function public.clinic_usable(p_clinic_id uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.clinics c where c.id = p_clinic_id and c.plan <> 'inactive')
@@ -142,7 +154,7 @@ returns setof uuid language sql stable security definer set search_path = '' as 
   select a.clinician_id from act a where a.role = 'owner' and not exists (select 1 from r)
 $$;
 
--- Ücretsiz planda 5 aile varken yeni aile daveti açılmaz (6. aile için Premium)
+-- Ücretsiz planda 3 aile varken yeni aile daveti açılmaz (4. aile için ücretli paket)
 create or replace function public.clinic_invites_family_limit() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin

@@ -1,6 +1,6 @@
 -- ClinicApp üyeliği (proposed/20261022200000_clinic_billing.sql)
 \set ON_ERROR_STOP on
--- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
+-- Bu test 1 Aralık 2026 göçünden (migrations/20261201120000_free_plans.sql, uygulandı 7 Aralık 2026) önceki deneme düzenini dener: yeni klinik denemeyle açılır
 alter table public.clinics alter column plan set default 'trial';
 
 create schema if not exists tst;

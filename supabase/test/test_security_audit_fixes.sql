@@ -2,7 +2,7 @@
 -- meşru kullanım çalışıyor. Bulgular: paylaşım bitince eski uzman, mail kovasında kardeş çocuk, sonsuz zaman damgası, ücretsiz plan
 -- güncelleme açığı, üyelik bitince takvim, anonim KVKK başvurusu, Gmail özeti, sağlamlaştırma, bildirim seli.
 \set ON_ERROR_STOP on
--- Aile davet programı 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) beri kapalı; bu test programı açıp dener
+-- Aile davet programı 1 Aralık 2026 göçünden (migrations/20261201120000_free_plans.sql, uygulandı 7 Aralık 2026) beri kapalı; bu test programı açıp dener
 update public.app_config set value = value || '{"referral": true}' where key = 'billing';
 
 create schema if not exists tst;

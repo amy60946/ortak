@@ -1,7 +1,7 @@
 -- Yönetim paneli müşteri listeleri (migrations/20261026600000_admin_customers.sql; ücretsiz plan ve ekip üyeliği:
 -- migrations/20261202120000_admin_customers_free.sql)
 \set ON_ERROR_STOP on
--- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
+-- Bu test 1 Aralık 2026 göçünden (migrations/20261201120000_free_plans.sql, uygulandı 7 Aralık 2026) önceki deneme düzenini dener: yeni klinik denemeyle açılır
 alter table public.clinics alter column plan set default 'trial';
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid, aal text default 'aal1') returns void language plpgsql as $$
@@ -130,8 +130,8 @@ select tst.check((tst.c('clinic', 'free') ->> 'total')::int = 1 and tst.c('clini
                  and tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'state' = 'free', 'ücretsiz plandaki klinik "free" (expired değil)');
 select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'families')::int = 7
                  and (tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'clients')::int = 8, 'aile 7, danışan (çocuk) 8');
-select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'family_limit')::int = 5
-                 and (tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'locked')::int = 2, 'sınır 5, kilitli 2 aile');
+select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'family_limit')::int = 3
+                 and (tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'locked')::int = 4, 'sınır 3, kilitli 4 aile');
 select tst.check((tst.c('clinic', 'over_limit') ->> 'total')::int = 1 and (tst.c('clinic') -> 'segments' ->> 'over_limit')::int = 1,
   'sınırı aşan kesimi');
 select tst.check((tst.c('clinic', 'expired') ->> 'total')::int = 1 and tst.c('clinic', 'expired') -> 'rows' -> 0 ->> 'name' = 'Ada',
@@ -146,9 +146,9 @@ select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'last_seen') is not
 select tst.check((tst.c('clinic', 'free') -> 'rows' -> 0 ->> 'active_days_30')::int = 0, 'aktif gün (kayıt yok)');
 -- Klinik kartı
 select tst.check(public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'state' = 'free'
-  and (public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'locked')::int = 2
+  and (public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'locked')::int = 4
   and (public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'families')::int = 7
-  and (public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'family_limit')::int = 5,
+  and (public.admin_clinic((select id from tst.k where who = 'yesil')) ->> 'family_limit')::int = 3,
   'klinik kartında durum, aile, sınır, kilitli');
 select tst.check(json_array_length(public.admin_clinic((select id from tst.k where who = 'yesil')) -> 'members') = 2
   and public.admin_clinic((select id from tst.k where who = 'yesil')) -> 'members' -> 0 ->> 'role' = 'owner'

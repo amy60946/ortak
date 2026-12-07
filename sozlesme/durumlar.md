@@ -270,7 +270,7 @@ Eski hayvan kimlikleri (veri değiştirilmez, gösterirken eşlenir): sıra `mar
 | `saved_templates.category` (ve şablon kategorisi) | `home` / `mind` / `learn` / `health` / `focus` / `relation` (`self` → `health` taşındı) | Ev İşleri / Ruh Sağlığı / Öğrenme ve Eğitim / Sağlık ve Spor / Odak ve Öz Denetim / İlişki Kurma |
 | Kategori → beceri (`tasks.skill`, 23 Ekim 2026) | `home`→`teamwork`, `mind`→`stamina`, `learn`→`knowledge`, `health`→`strength`, `focus`→`focus`, `relation`→`kindness` | Takım Çalışması / Dayanıklılık / Bilgi / Güç / Odak / Nezaket (`ekonomi.md` 5B) |
 | Şablon yaş grubu | `K` (5 ve altı) / `A` (6–8) / `B` (9–12) / `C` (13 ve üstü) — oyunun yaş grubuyla aynı (§4) | ParentApp süzgeci; bir şablon birden çok grupta olabilir (`gorev_sablonlari.md`) |
-| `tasks.day_part` | `morning` / `noon` / `evening` / `null` | Sabah / Öğlen / Akşam / Herhangi (Anytime) |
+| `tasks.day_part` | `morning` / `noon` / `evening` / `null` | Sabah / Öğlen / Akşam / Serbest (Anytime; ebeveyn ekranındaki adı 7 Aralık 2026'dan beri "Serbest", önceki "Herhangi"; Rutinler süzgecinde yalnız o gün böyle bir adım varken görünür) |
 | `abc_events.day_part` | `morning` / `noon` / `evening` / `night` | Sabah / Öğlen / Akşam / Gece |
 | `abc_events.occurred_at` | seçilen gün + gün bölümünün temsil saati: 08:00 / 13:00 / 19:00 / 22:00 (yerel) | — |
 | Gün bölümü saat aralığı (eski kayıtlar ve hatırlatma saatinden öneri) | sabah 05–11, öğle 11–16, akşam 16–21, gece 21–05 | — |
@@ -502,15 +502,15 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 | Bildirim (app `parent`) | `report_shared` | "Uzmanınızdan yeni rapor" → Moyo'da rapor sayfası (`data.report_id`) |
 | Hatalar (`hint`) | `no_access`, `link_not_visible`, `title_invalid`, `period_invalid`, `content_invalid` (`detail`: alan), `content_too_large`, `too_many_reports`, `report_not_found` | İleti Türkçe; uygulama gösterebilir |
 
-## P24. Ücretsiz planlar (ÖNERİ `proposed/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulanmadı**; `akislar.md` 5.8a)
+## P24. Ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulandı 7 Aralık 2026**; `akislar.md` 5.8a)
 
 | Alan | Değerler | Türkçe |
 |---|---|---|
 | `clinics.plan` | + `free` (yeni kliniklerin varsayılanı; önce `trial`) | Ücretsiz plan |
-| `clinician_me().status` | `trial`, `active`, + `free`, `expired` (yalnız elle kapatılan `inactive` klinik) | Deneme · Premium · Ücretsiz · Kapalı |
+| `clinician_me().status` | `trial` (7 Aralık 2026'dan beri yalnız panelden verilen süreli sınırsız erişim; deneme yok), `active`, + `free`, `expired` (yalnız elle kapatılan `inactive` klinik) | Sınırsız erişim (süreli) · Pro / Klinik · Ücretsiz · Kapalı |
 | `clinician_me().tier`, `clinician_workspaces()[].tier`, `clinic_plan_status().tier` | `free`, `premium` | Ücretsiz plan, ücretli paket (görünen ad Pro ya da Klinik; 1 Aralık 2026 kararı) |
 | `clinic_billing_state()` (yönetim) | `paid`, `manual`, `trial`, + `free`, `expired` | — |
-| Hatalar | `family_limit` (hint `premium_required`: ücretsiz planda 5 aile varken aile daveti) · `referral_off` (hint; ileti "Aile davet programı şu an kapalı") | Mercek üyelik ekranını açar · Moyo davet ekranını göstermez |
-| Ayarlar | `app_config.clinic_free.max_families` = 5 · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
+| Hatalar | `family_limit` (hint `premium_required`: ücretsiz planda 3 aile varken aile daveti) · `referral_off` (hint; ileti "Aile davet programı şu an kapalı") | Mercek üyelik ekranını açar · Moyo davet ekranını göstermez |
+| Ayarlar | `app_config.clinic_free.max_families` = 3 (7 Aralık 2026; önceki 5) · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
 | Bayrak | `parent_paywall` (yoksa kapalı) | Moyo üyelik ve kilitleri gizli |
 

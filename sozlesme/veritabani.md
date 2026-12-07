@@ -1045,22 +1045,22 @@ Tetikleyici `clinic_session_requests_on_change` (`clinic_sessions` durum ya da s
 | `suggestion_decisions_flush(p_family uuid default null, p_min_age interval default '2 minutes') → int` | sunucu (`pg_cron` `suggestion-decisions-flush`, her dakika) | sırayı gruplar ve gönderir |
 | `completions_notify`, `completions_notify_day`, `notifications_push_pref`, `parent_notification_prefs_of` / `_set` | sunucu / ebeveyn | `retry_done` türü ve ayarı; "inci" metni |
 
-## 46. Ücretsiz planlar (ÖNERİ `proposed/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulanmadı**; akış `akislar.md` 5.8a, durumlar `durumlar.md` P24, fiyat `ekonomi.md` 9; test `test_free_plans.sql`)
+## 46. Ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulandı 7 Aralık 2026**; akış `akislar.md` 5.8a, durumlar `durumlar.md` P24, fiyat `ekonomi.md` 9; test `test_free_plans.sql`)
 
-Yeni tablo yok. `clinic_active()` anlamını korur: **sınırsız** erişim (ücretli paket, süren eski deneme, elle verilen plan); ücretli aile durumu (`family_access_of` `clinic`), yönetim KPI'ları ona bakmaya devam eder.
+Yeni tablo yok. `clinic_active()` anlamını korur: **sınırsız** erişim (ücretli paket, panelden verilen süreli sınırsız erişim, elle verilen plan). Göç uygulanınca `plan = 'trial'` satırları bir kez `free` olur (7 Aralık 2026; `app_config.clinic_free.trials_converted`); ücretli aile durumu (`family_access_of` `clinic`), yönetim KPI'ları ona bakmaya devam eder.
 
 | İşlev | Kim | Ne |
 |---|---|---|
 | `clinic_usable(p_clinic) → boolean` | sunucu | klinik kullanılabilir mi (yalnız `inactive` değil); `clinician_access`, `clinic_sees_child_any`, davet e-postası artık buna bakar |
-| `clinic_free_max_families() → int` | sunucu | `app_config.clinic_free.max_families` (5) |
+| `clinic_free_max_families() → int` | sunucu | `app_config.clinic_free.max_families` (3) |
 | `clinic_family_count(p_clinic) → int` | sunucu | paylaşımı süren farklı aile |
-| `clinic_open_families(p_clinic) → setof uuid` | sunucu | açık aileler (sınırsızda hepsi; ücretsizde ilk bağlanan 5) |
+| `clinic_open_families(p_clinic) → setof uuid` | sunucu | açık aileler (sınırsızda hepsi; ücretsizde ilk bağlanan 3) |
 | `clinic_link_unlocked(p_link) → boolean` | sunucu | bağlantı kilitsiz mi (bitmiş paylaşım kilitlenmez) |
 | `clinic_link_visible(p_link)` | sunucu | + kilitsiz olma şartı (bütün uzman politikaları bunu kullanır) |
 | `clinic_link_recipients(p_link)` | sunucu | kilitli bağlantıda boş (bildirim yok) |
 | `clinician_me()`, `clinician_workspaces()` | uzman | `access` ücretsiz planda açık; `status` `free`; `tier`, `family_limit`, `family_count`, `locked_count` |
 | `clinic_plan_status() → {tier, family_limit, family_count, can_invite, locked[]}` | uzman | plan durumu ve kilitli aileler (yalnız uzmanın normalde göreceği bağlantılar) |
-| tetikleyici `clinic_invites_family_limit` (`clinic_invites` ekleme öncesi) | sunucu | ücretsizde 5 aileyle aile daveti `family_limit` |
+| tetikleyici `clinic_invites_family_limit` (`clinic_invites` ekleme öncesi) | sunucu | ücretsizde 3 aileyle aile daveti `family_limit` |
 | tetikleyici `guest_passes_program_gate` (`guest_passes` ekleme / kullanma öncesi) | sunucu | `billing.referral` kapalıyken `referral_off` |
 | `clinic_billing_state(p_clinic)` | yönetim | ücretsiz plandaki klinik `free` |
 
@@ -1074,7 +1074,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
-| `clinic_behavior_phases` | Müdahale başlangıcı ya da değişiklik işareti (raporda kesikli dikey çizgi, önce / sonra) | `id`, `clinic_id`, `link_id` (paylaşım silinince silinir), `behavior_id` (hedef davranış silinince silinir), `starts_on` (date; bugün − 730 … bugün + 30), `label` (1–60, kırpılır), `kind` (`intervention` varsayılan / `change`), `task_id` (isteğe bağlı; o çocuğa atanmış adım, adım silinince boşalır), `created_by`, `created_at`, `updated_at`; tekil (`behavior_id`, `starts_on`); bir davranışta en çok 20 | klinik (tabloya doğrudan; `link_id` / `clinic_id` davranıştan dolar, işaret başka davranışa taşınamaz) | klinik (`clinic_target_behaviors` ile aynı kural). **Aile görmez**; adı aileye yalnız gönderilen raporla gider |
+| `clinic_behavior_phases` | Müdahale başlangıcı ya da değişiklik işareti (raporda kesikli dikey çizgi, önce / sonra) | `id`, `clinic_id`, `link_id` (paylaşım silinince silinir), `behavior_id` (hedef davranış silinince silinir), `starts_on` (date; bugün − 730 … bugün + 30), `label` (1–60, kırpılır), `kind` (`intervention` varsayılan / `change`), `task_id` (isteğe bağlı; o çocuğa atanmış adım, adım silinince boşalır), **`task_ids uuid[]`** (`migrations/20261207100000_phase_task_ids.sql`, uygulandı 7 Aralık 2026: döneme bağlı adımlar, en çok 12, sıra korunur; sunucu eş tutar: `task_id` = ilk adım, yalnız `task_id` yazan eski sürümde liste = {`task_id`}; yalnız yeni eklenen adımın ataması denetlenir, silinmiş adım listeden düşer; gün yalnız eklemede ya da değişince denetlenir), `created_by`, `created_at`, `updated_at`; tekil (`behavior_id`, `starts_on`); bir davranışta en çok 20 | klinik (tabloya doğrudan; `link_id` / `clinic_id` davranıştan dolar, işaret başka davranışa taşınamaz) | klinik (`clinic_target_behaviors` ile aynı kural). **Aile görmez**; adı aileye yalnız gönderilen raporla gider |
 | `clinic_target_behaviors.antecedent_options`, `consequence_options` | Uzmanın yazdığı tetikleyici (öncül) ve sonuç seçenekleri | jsonb dizi, en çok 10, her biri 1–80 (kırpılır), tekrar yok, "Diğer" yazılmaz (ebeveyne her zaman sunulur); varsayılan `[]` | klinik (tablo) | klinik; aile `family_target_behaviors()` ile |
 | `clinic_target_behaviors.direction` | Hedef davranışın yönü | `decrease` (varsayılan; var olan bütün satırlar) / `increase` | klinik | klinik (aileye dönmez; aile raporu metni yön uygulanmış gelir) |
 | `behavior_incidents.antecedent_choice`, `consequence_choice` | Ebeveynin olayda seçtiği seçenek | listedeki metin (tam eşleşme) ya da `Diğer`, en çok 80; boş olabilir. Serbest metin alanları (`antecedent`, `consequence`) kalır | aile (`family_incident_report`) | klinik, aile (olaylarla aynı) |

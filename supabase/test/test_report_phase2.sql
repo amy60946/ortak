@@ -68,7 +68,8 @@ insert into tst.kv values
   ('deniz', '00000000-0000-0000-0000-00000000c003'),
   ('L1', '00000000-0000-0000-0000-0000000011a1'), ('L2', '00000000-0000-0000-0000-0000000011a2'),
   ('L3', '00000000-0000-0000-0000-0000000011b1'),
-  ('tMira', '00000000-0000-0000-0000-000000007a51'), ('tEfe', '00000000-0000-0000-0000-000000007a52');
+  ('tMira', '00000000-0000-0000-0000-000000007a51'), ('tEfe', '00000000-0000-0000-0000-000000007a52'),
+  ('tMira2', '00000000-0000-0000-0000-000000007a53'), ('tMira3', '00000000-0000-0000-0000-000000007a54');
 insert into public.children (id, family_id, name, avatar) values
   (tst.id('mira'), tst.id('famA'), 'Mira', 'tavşan'), (tst.id('efe'), tst.id('famA'), 'Efe', 'kedi'),
   (tst.id('deniz'), tst.id('famB'), 'Deniz', 'kedi');
@@ -80,9 +81,12 @@ select x.link, m.clinic_id, m.id, x.fam, x.child, x.by
  where m.id = tst.u('d1');
 insert into public.tasks (id, family_id, title, start_date, recurring, repeat_kind, requires_review) values
   (tst.id('tMira'), tst.id('famA'), 'Sayaç kur', current_date - 3, true, 'daily', false),
+  (tst.id('tMira2'), tst.id('famA'), 'Dişini fırçala', current_date - 3, true, 'daily', false),
+  (tst.id('tMira3'), tst.id('famA'), 'Pijamanı giy', current_date - 3, true, 'daily', false),
   (tst.id('tEfe'), tst.id('famA'), 'Kitap oku', current_date - 3, true, 'daily', false);
 insert into public.task_assignments (task_id, child_id, family_id, difficulty) values
-  (tst.id('tMira'), tst.id('mira'), tst.id('famA'), 'easy'), (tst.id('tEfe'), tst.id('efe'), tst.id('famA'), 'easy');
+  (tst.id('tMira'), tst.id('mira'), tst.id('famA'), 'easy'), (tst.id('tMira2'), tst.id('mira'), tst.id('famA'), 'easy'),
+  (tst.id('tMira3'), tst.id('mira'), tst.id('famA'), 'easy'), (tst.id('tEfe'), tst.id('efe'), tst.id('famA'), 'easy');
 -- hedef davranışlar (Mira): b1 sıklık + ABC, b2 sıklık, b3 arşivli, b4 ebeveyn kaydı kapalı, b5 iki gün önce başladı; Efe: b6
 set role authenticated;
 select tst.as_user(tst.u('d1'));
@@ -148,6 +152,54 @@ select tst.check((select (label, clinic_id, created_by) from public.clinic_behav
                  = ('Geçiş uyarısı'::text, public.my_clinic_id(), tst.u('d1')), 'düzeltmede ad değişir; klinik ve oluşturan değişmez');
 select tst.expect(format('update public.clinic_behavior_phases set behavior_id = %L where id = %L', tst.b('b2'), tst.id('p1')),
                   'phase_behavior_fixed', 'işaret başka davranışa taşınamaz');
+-- birden çok adım (20261207100000_phase_task_ids): task_ids ile task_id eş tutulur
+select tst.check((select task_ids from public.clinic_behavior_phases where behavior_id = tst.b('b1') and kind = 'change') = array[tst.id('tMira')],
+                 'yalnız task_id yazan (eski sürüm) eklemede liste = {task_id}');
+insert into public.clinic_behavior_phases (behavior_id, starts_on, label, task_ids)
+  values (tst.b('b1'), public.tr_today() - 5, 'Akşam rutini', array[tst.id('tMira2'), tst.id('tMira'), tst.id('tMira2'), tst.id('tMira3')]) returning id \gset pm_
+insert into tst.kv values ('pm', :'pm_id');
+select tst.check((select (task_ids, task_id) from public.clinic_behavior_phases where id = tst.id('pm'))
+                 = (array[tst.id('tMira2'), tst.id('tMira'), tst.id('tMira3')], tst.id('tMira2')),
+                 'üç adım bağlanır: yinelenen düşer, sıra korunur, task_id = ilk adım');
+select tst.expect(format('update public.clinic_behavior_phases set task_ids = %L where id = %L',
+                         array[tst.id('tMira'), tst.id('tEfe')], tst.id('pm')), 'task_not_found', 'listede başka çocuğun adımı olamaz');
+select tst.expect(format('update public.clinic_behavior_phases set task_ids = (select array_agg(gen_random_uuid()) from generate_series(1, 13)) where id = %L',
+                         tst.id('pm')), 'too_many_phase_tasks', 'bir döneme en çok 12 adım');
+update public.clinic_behavior_phases set task_ids = array[tst.id('tMira3'), tst.id('tMira2')], task_id = tst.id('tMira3') where id = tst.id('pm');
+select tst.check((select (task_ids, task_id) from public.clinic_behavior_phases where id = tst.id('pm'))
+                 = (array[tst.id('tMira3'), tst.id('tMira2')], tst.id('tMira3')), 'liste değişir, task_id ilk adımı izler');
+update public.clinic_behavior_phases set task_id = tst.id('tMira') where id = tst.id('pm');
+select tst.check((select task_ids from public.clinic_behavior_phases where id = tst.id('pm')) = array[tst.id('tMira')],
+                 'eski sürüm yalnız task_id değiştirirse liste ona göre kurulur');
+update public.clinic_behavior_phases set task_ids = array[tst.id('tMira2'), tst.id('tMira3')] where id = tst.id('pm');
+update public.clinic_behavior_phases set label = 'Akşam rutini 2' where id = tst.id('pm');
+select tst.check((select (task_ids, task_id, label) from public.clinic_behavior_phases where id = tst.id('pm'))
+                 = (array[tst.id('tMira2'), tst.id('tMira3')], tst.id('tMira2'), 'Akşam rutini 2'::text), 'ad düzeltmesi adımlara dokunmaz');
+update public.clinic_behavior_phases set task_id = null where id = tst.id('pm');
+select tst.check((select (task_ids, task_id) from public.clinic_behavior_phases where id = tst.id('pm'))
+                 = (array[tst.id('tMira3')], tst.id('tMira3')), 'eski sürüm bağı kaldırırsa yalnız o adım düşer');
+update public.clinic_behavior_phases set task_ids = '{}' where id = tst.id('pm');
+select tst.check((select (task_ids, task_id) from public.clinic_behavior_phases where id = tst.id('pm')) = ('{}'::uuid[], null::uuid),
+                 'liste boşalınca task_id de boşalır');
+update public.clinic_behavior_phases set task_ids = array[tst.id('tMira2'), tst.id('tMira3'), tst.id('tMira')] where id = tst.id('pm');
+-- adım silinince (aile siler; RLS dışı, sunucu rolüyle): dönem kalır, silinen adımlar listeden düşer, silme hata vermez
+reset role;
+delete from public.tasks where id = tst.id('tMira3');   -- ilk olmayan adım: dönem satırı güncellenmez, kimlik bir sonraki yazımda düşer
+delete from public.tasks where id = tst.id('tMira2');
+select tst.check((select (task_ids, task_id) from public.clinic_behavior_phases where id = tst.id('pm'))
+                 = (array[tst.id('tMira')], tst.id('tMira')), 'ilk adım silinince: silinen iki adım da düşer, task_id kalan adım');
+-- 2 yıldan eski dönemde adım silmek hata vermez (gün yalnız eklemede ya da değişince denetlenir)
+alter table public.clinic_behavior_phases disable trigger user;
+update public.clinic_behavior_phases set starts_on = public.tr_today() - 800 where id = tst.id('pm');
+alter table public.clinic_behavior_phases enable trigger user;
+delete from public.tasks where id = tst.id('tMira');
+select tst.check((select (task_ids, task_id) from public.clinic_behavior_phases where id = tst.id('pm')) = ('{}'::uuid[], null::uuid),
+                 'eski dönemde son adım silinir, dönem adımsız kalır');
+select tst.check((select count(*) from public.clinic_behavior_phases where behavior_id = tst.b('b1') and kind = 'change' and task_id is null and task_ids = '{}') = 1,
+                 'tek adımlı dönemin adımı silinince liste de boşalır');
+delete from public.clinic_behavior_phases where id = tst.id('pm');
+set role authenticated;
+select tst.as_user(tst.u('d1'));
 select tst.expect(format('insert into public.clinic_behavior_phases (behavior_id, starts_on, label) select %L, public.tr_today() - g, %L from generate_series(20, 40) g',
                          tst.b('b2'), 'Çok'), 'too_many_phases', 'davranış başına en çok 20 işaret');
 insert into public.clinic_behavior_phases (behavior_id, starts_on, label) select tst.b('b2'), public.tr_today() - g, 'Çok ' || g from generate_series(21, 40) g;
