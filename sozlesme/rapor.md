@@ -333,7 +333,7 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
 5. Eksik kayıt haftaları.
 6. Müdahale adı, tarihi ve kaynağı (Aşama 2).
 7. Strateji tablosu, bu davranış bölüm 4'te değilse: Ebeveynin uyguladığı strateji · Olay · Olumlu tepki payı · En sık zaman.
-8. R15 tablosu (Aşama 2): Akşam · Olay · Akşam başına olay; satırlar adım onaylandı / onaylanmadı ya da işaretlenmedi / bütün.
+8. R15 tablosu (Aşama 2): Akşam · Olay · Akşam başına olay; satırlar adım onaylandı / onaylanmadı ya da işaretlenmedi / bütün. **Döneme birden çok adım bağlıysa (7 Aralık 2026; `clinic_behavior_phases.task_ids`, `akislar.md` 24.1):** her adım ayrı hesaplanır (koşul adım başına aynı: son 4 haftada 10 olay ve adımın 20 planlı günü), tablolar bağlama sırasıyla ve en çok üç tane yazılır, başlık "Rutinle aynı gün · {adım}" olur (tek adımda başlık "Rutinle aynı gün" kalır); "{adım}ı sürdürün" önerisi eşleşen ilk adım için bir kez yazılır. Adımlar birleştirilip tek sayı yapılmaz (payda adımın kendi planlı günleridir). Aynı haftaya düşen işaretlerin adımları birleşir.
 9. (Kalktı, 2 Aralık 2026) "n ve kaynak" notu ve yöntem satırı yazılmaz; tablolar durur. Müdahale varsa şu not kalır: "'Müdahale işe yaradı' denmez: tekrarlanan bir karşılaştırma yok."
 
 **Aile "Bu dönemde":**
