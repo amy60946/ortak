@@ -1,5 +1,5 @@
 -- Ücret kuralları: Moyo Mercek ücretsiz plan (3 aile), deneme yok; Moyo Ebeveyn davet ödülü kapalı
--- (proposed/20261201120000_free_plans.sql).
+-- (migrations/20261201120000_free_plans.sql, uygulandı 7 Aralık 2026).
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;

@@ -3,9 +3,9 @@
 -- %10 karşılaştırma grubu (Mercek'in cihaz içi özetiyle aynı); tercih (tips); hesap bilgisi sınır dışı; açılma, dönüşüm,
 -- panel istatistiği, kural aç / kapat, metinde ad / yer tutucu yok, yetki.
 \set ON_ERROR_STOP on
--- Bu test 1 Aralık 2026 önerisinden (proposed/20261201120000_free_plans.sql) önceki deneme düzenini dener: yeni klinik denemeyle açılır
+-- Bu test 1 Aralık 2026 göçünden (migrations/20261201120000_free_plans.sql, uygulandı 7 Aralık 2026) önceki deneme düzenini dener: yeni klinik denemeyle açılır
 alter table public.clinics alter column plan set default 'trial';
--- Deneme hatırlatmaları 1 Aralık 2026 önerisinde (proposed/20261201120000_free_plans.sql) kapatıldı; motor testi için açılır
+-- Deneme hatırlatmaları 1 Aralık 2026 göçünde (migrations/20261201120000_free_plans.sql, uygulandı 7 Aralık 2026) kapatıldı; motor testi için açılır
 update public.nudge_rules set enabled = true where key in ('parent_trial_ending', 'clinic_trial_ending');
 
 create schema if not exists tst;

@@ -502,7 +502,7 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 | Bildirim (app `parent`) | `report_shared` | "Uzmanınızdan yeni rapor" → Moyo'da rapor sayfası (`data.report_id`) |
 | Hatalar (`hint`) | `no_access`, `link_not_visible`, `title_invalid`, `period_invalid`, `content_invalid` (`detail`: alan), `content_too_large`, `too_many_reports`, `report_not_found` | İleti Türkçe; uygulama gösterebilir |
 
-## P24. Ücretsiz planlar (ÖNERİ `proposed/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulanmadı**; `akislar.md` 5.8a)
+## P24. Ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulandı 7 Aralık 2026**; `akislar.md` 5.8a)
 
 | Alan | Değerler | Türkçe |
 |---|---|---|
