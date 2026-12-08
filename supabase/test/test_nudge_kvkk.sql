@@ -33,11 +33,12 @@ update public.app_config set value = '{"live": true, "nudge_log_days": 5}' where
 select tst.check((public.nudge_log_prune() ->> 'days')::int = 30, 'süre en az 30 gün');
 
 -- kıyas seed'i
-select tst.check((select count(*) from public.kpi_benchmarks) >= 28, 'kıyas satırları yüklendi');
+select tst.check((select count(*) from public.kpi_benchmarks) >= 26, 'kıyas satırları yüklendi (deneme → ücretli satırları 20261208120000 ile silindi)');
 select tst.check((select better from public.kpi_benchmarks where key = 'monthly_churn' and product = 'parent') = 'low',
                  'kayıpta düşük olan iyi (yön anahtardan)');
-select tst.check((select better from public.kpi_benchmarks where key = 'trial_to_paid' and product = 'clinic') = 'high',
-                 'dönüşümde yüksek olan iyi');
+select tst.check((select better from public.kpi_benchmarks where key = 'signup_to_activation' and product = 'clinic') = 'high'
+             and not exists (select 1 from public.kpi_benchmarks where key = 'trial_to_paid'),
+                 'dönüşümde yüksek olan iyi; deneme → ücretli kıyası yok');
 select tst.check(not exists (select 1 from public.kpi_benchmarks where note not like 'Arama özetinden%'),
                  'her satırın notu doğrulanmadığını yazar');
 

@@ -1,4 +1,6 @@
--- Huni analitiği, abonelik sağlığı, kıyas tabloları (migrations/20261120220000_funnel_analytics.sql)
+-- Huni analitiği, abonelik sağlığı, kıyas tabloları (migrations/20261120220000_funnel_analytics.sql; ücretsiz planlara göre
+-- proposed/20261208120000_funnel_free_plans.sql: deneme adımı yok, Mercek'te ilk rutin önerisi, Moyo'da ücretli adımlar
+-- yalnız ödeme kısıtı açıkken, kıyasta "Kayıt → ücretli")
 -- Yetki (her admin okur; kişi listesi yalnız owner / support; yazma yalnız owner), RLS, adım sayıları ve yüzdeler (kümülatif),
 -- medyan süre, çıkış ekranları, iptal nedenleri, kpis {value, n}, abonelik sağlığı, kıyas ve App Store verisi.
 \set ON_ERROR_STOP on
@@ -141,6 +143,12 @@ insert into public.clinic_invites (code, clinic_id, clinician_id, kind, created_
 insert into public.clinic_links (id, clinic_id, clinician_id, family_id, child_id, consent_by, created_at)
   values ('00000000-0000-0000-0000-0000000011f1', tst.v('k1'), '00000000-0000-0000-0000-0000000000d1', tst.v('f1'),
           '00000000-0000-0000-0000-00000000c0a1', '00000000-0000-0000-0000-0000000000a1', tst.n() - interval '18 days');
+-- d1'in önerileri: önce yazılan taslak (aile görmez, sayılmaz), sonra aileye giden öneri
+insert into public.clinic_task_suggestions (link_id, clinic_id, family_id, child_id, title, status, created_by, created_at) values
+  ('00000000-0000-0000-0000-0000000011f1', tst.v('k1'), tst.v('f1'), '00000000-0000-0000-0000-00000000c0a1', 'Taslak öneri', 'draft',
+   '00000000-0000-0000-0000-0000000000d1', tst.n() - interval '17 days' - interval '12 hours'),
+  ('00000000-0000-0000-0000-0000000011f1', tst.v('k1'), tst.v('f1'), '00000000-0000-0000-0000-00000000c0a1', 'Dişlerini fırçala', 'pending',
+   '00000000-0000-0000-0000-0000000000d1', tst.n() - interval '17 days');
 insert into public.parent_trainings (id, clinic_id, link_id, title, status, activated_at, created_by, created_at)
   values ('00000000-0000-0000-0000-0000000070f1', tst.v('k1'), '00000000-0000-0000-0000-0000000011f1', 'Rutin eğitimi', 'active',
           tst.n() - interval '17 days', '00000000-0000-0000-0000-0000000000d1', tst.n() - interval '17 days');
@@ -189,15 +197,15 @@ select tst.check((tst.r('p0') ->> 'cohort_size')::int = 4, 'kohort: son 30 günd
 select tst.check(tst.r('p0') -> 'store' = 'null'::jsonb, 'App Store verisi yokken store null');
 select tst.check(tst.step('p0', 'store_impression') -> 'count' = 'null'::jsonb and tst.step('p0', 'store_impression') ? 'note',
                  'verisi olmayan adım: count null + not');
-select tst.check(jsonb_array_length(tst.r('p0') -> 'steps') = 14
+select tst.check(jsonb_array_length(tst.r('p0') -> 'steps') = 11
              and (select string_agg(s ->> 'key', ',') from jsonb_array_elements(tst.r('p0') -> 'steps') s)
-                 = 'store_impression,store_page_view,store_download,signup,email_verified,child_added,game_linked,first_routine,first_done,first_approved,active_d7,trial_end,paid,renewed',
-                 'Moyo adım anahtarları sözleşmedeki sırayla');
+                 = 'store_impression,store_page_view,store_download,signup,email_verified,child_added,game_linked,first_routine,first_done,first_approved,active_d7',
+                 'Moyo adım anahtarları sözleşmedeki sırayla (deneme adımı yok; Moyo ücretsizken ücretli adımlar yok)');
 select tst.check((select string_agg(s ->> 'count', ',') from jsonb_array_elements(tst.r('p0') -> 'steps') s where (s ->> 'count') is not null)
-                 = '4,3,2,1,1,1,1,1,1,1,0', 'kümülatif sayılar: 4 → 3 → 2 → 1 … ücretli 1, yenileme 0 (B''nin denemesi bitti ama sayılmaz)');
+                 = '4,3,2,1,1,1,1,1', 'kümülatif sayılar: 4 → 3 → 2 → 1 … ikinci haftada etkin 1');
 select tst.check((tst.step('p0', 'signup') ->> 'pct_of_first')::numeric = 100 and (tst.step('p0', 'email_verified') ->> 'pct_of_first')::numeric = 75.0
              and (tst.step('p0', 'child_added') ->> 'pct_of_prev')::numeric = 66.7 and (tst.step('p0', 'game_linked') ->> 'pct_of_prev')::numeric = 50.0
-             and (tst.step('p0', 'renewed') ->> 'pct_of_prev')::numeric = 0, 'yüzdeler 0–100 (ilk adıma ve öncekine göre)');
+             and (tst.step('p0', 'active_d7') ->> 'pct_of_prev')::numeric = 100.0, 'yüzdeler 0–100 (ilk adıma ve öncekine göre)');
 select tst.check((tst.step('p0', 'email_verified') ->> 'median_hours_from_prev')::numeric = 4.0
              and (tst.step('p0', 'child_added') ->> 'median_hours_from_prev')::numeric = 10.5
              and tst.step('p0', 'signup') -> 'median_hours_from_prev' = 'null'::jsonb, 'medyan süre (saat): 2/4/6 → 4; 1 ve 20 → 10,5');
@@ -205,9 +213,8 @@ select tst.check((tst.drop_('p0', 'signup') ->> 'lost')::int = 1 and tst.drop_('
                  'kayıtta kalan D: olayı yok');
 select tst.check((tst.drop_('p0', 'child_added') ->> 'lost')::int = 1 and tst.drop_('p0', 'child_added') -> 'top_exits' = '[{"screen": "screen.family", "count": 1}]',
                  'çocuk ekleyip bağlamayan B: son ekran screen.family (app.open sayılmaz)');
-select tst.check((tst.drop_('p0', 'paid') ->> 'lost')::int = 1 and tst.drop_('p0', 'paid') -> 'top_exits' -> 0 ->> 'screen' = 'screen.paywall',
-                 'ücretli olup yenilemeyen A');
-select tst.check((tst.drop_('p0', 'game_linked') ->> 'lost')::int = 0 and tst.drop_('p0', 'renewed') is null, 'son adımda düşüş yok');
+select tst.check((tst.drop_('p0', 'first_approved') ->> 'lost')::int = 0 and tst.drop_('p0', 'active_d7') is null
+             and tst.drop_('p0', 'trial_end') is null, 'son adımda (ikinci haftada etkin) düşüş yok; deneme adımında düşüş yok');
 select tst.check(tst.r('p0') -> 'kpis' -> 'signup_to_activation' = '{"value": 33.3, "n": 3}'::jsonb,
                  'kayıt → etkinleşme: 7 günü dolan 3 aileden 1''i 7 günde onayladı (küçük örnek: n = 3)');
 select tst.check(tst.r('p0') -> 'kpis' -> 'store_tap_through' = '{"value": null, "n": 0}'::jsonb, 'App Store verisi yokken kpi değeri null, n 0');
@@ -240,17 +247,21 @@ select public.admin_store_funnel_set('parent', current_date - 1, 1000, 200, 40, 
 insert into tst.res values ('c0', public.admin_funnel('clinic', current_date - 30, current_date)::jsonb);
 select tst.check((tst.r('c0') ->> 'cohort_size')::int = 2
              and (select string_agg(s ->> 'key' || '=' || coalesce(s ->> 'count', '-'), ',') from jsonb_array_elements(tst.r('c0') -> 'steps') s)
-                 = 'store_impression=-,store_page_view=-,store_download=-,signup=2,survey_done=1,first_invite=1,family_linked=1,active_w2=1,trial_end=1,paid=1,renewed=0',
-                 'Mercek adımları ve kümülatif sayılar (ebeveyn eğitimi bayrağı kapalı: "İlk Etkin eğitim" adımı yok, zincir kırılmaz)');
+                 = 'store_impression=-,store_page_view=-,store_download=-,signup=2,survey_done=1,first_invite=1,family_linked=1,first_suggestion=1,active_w2=1,paid=1,renewed=0',
+                 'Mercek adımları ve kümülatif sayılar (ilk rutin önerisi; deneme adımı yok)');
 reset role;
 insert into public.feature_flags (key, enabled, rollout_pct) values ('parent_training', true, 100)
   on conflict (key) do update set enabled = true, rollout_pct = 100;
 set role authenticated;
 select tst.check((select string_agg(s ->> 'key' || '=' || coalesce(s ->> 'count', '-'), ',')
                     from jsonb_array_elements(public.admin_funnel('clinic', current_date - 30, current_date)::jsonb -> 'steps') s)
-                 = 'store_impression=-,store_page_view=-,store_download=-,signup=2,survey_done=1,first_invite=1,family_linked=1,first_training=1,active_w2=1,trial_end=1,paid=1,renewed=0',
-                 'bayrak genelde açılınca "İlk Etkin eğitim" adımı geri gelir');
+                 = 'store_impression=-,store_page_view=-,store_download=-,signup=2,survey_done=1,first_invite=1,family_linked=1,first_suggestion=1,active_w2=1,paid=1,renewed=0',
+                 'ebeveyn eğitimi bayrağı açılsa da adımlar aynı ("İlk Etkin eğitim" yerine ilk rutin önerisi)');
 reset role;
+select tst.check((public.funnel_clinic_steps('00000000-0000-0000-0000-0000000000d1') ->> 'first_suggestion')::timestamptz = tst.n() - interval '17 days'
+             and not (public.funnel_clinic_steps('00000000-0000-0000-0000-0000000000d1') ?| array['trial_end', 'first_training'])
+             and not (public.funnel_parent_steps(tst.v('f1')) ? 'trial_end'),
+                 'ilk rutin önerisi: önce yazılan taslak sayılmaz; adım haritasında deneme sonu ve eğitim yok');
 delete from public.feature_flags where key = 'parent_training';
 set role authenticated;
 select tst.check(tst.r('c0') -> 'cancel_reasons' = '[{"reason": "expensive", "count": 2}, {"reason": "few_clients", "count": 1}]'::jsonb,
@@ -273,8 +284,24 @@ select tst.check(not (tst.r('pp') -> 0 ?| array['email', 'name', 'nickname', 'ch
              and tst.r('pp')::text not like '%example.com%' and tst.r('pp')::text not like '%Efe%' and tst.r('pp')::text not like '%Anne%',
                  'kişi listesinde e-posta, ad, çocuk adı yok');
 select tst.check(public.admin_funnel_people('parent', 'store_download', current_date - 30, current_date)::jsonb = '[]'::jsonb, 'App Store adımı kişi bazında değil');
+select tst.fails($$select public.admin_funnel_people('parent', 'paid', current_date - 30, current_date)$$, 'Moyo ücretsizken ücretli adım yok');
+select tst.fails($$select public.admin_funnel_people('parent', 'trial_end', current_date - 30, current_date)$$, 'deneme adımı yok');
+-- ödeme kısıtı açılırsa (ileride ücretli özellik) Moyo'nun ücretli adımları geri gelir
+reset role;
+update public.app_config set value = value || '{"enforce": true}' where key = 'billing';
+set role authenticated;
+insert into tst.res values ('p2', public.admin_funnel('parent', current_date - 30, current_date)::jsonb);
+select tst.check((select string_agg(s ->> 'key', ',') from jsonb_array_elements(tst.r('p2') -> 'steps') s)
+                 = 'store_impression,store_page_view,store_download,signup,email_verified,child_added,game_linked,first_routine,first_done,first_approved,active_d7,paid,renewed'
+             and (tst.step('p2', 'paid') ->> 'count')::int = 1 and (tst.step('p2', 'renewed') ->> 'count')::int = 0
+             and (tst.step('p2', 'renewed') ->> 'pct_of_prev')::numeric = 0, 'ödeme kısıtı açıkken: ücretli 1, yenileme 0');
+select tst.check((tst.drop_('p2', 'paid') ->> 'lost')::int = 1 and tst.drop_('p2', 'paid') -> 'top_exits' -> 0 ->> 'screen' = 'screen.paywall'
+             and tst.drop_('p2', 'renewed') is null, 'ücretli olup yenilemeyen A; son adımda düşüş yok');
 select tst.check(jsonb_array_length(public.admin_funnel_people('parent', 'paid', current_date - 30, current_date)::jsonb) = 1
              and jsonb_array_length(public.admin_funnel_people('parent', 'renewed', current_date - 30, current_date)::jsonb) = 0, 'ücretli kalan A, yenileyen yok');
+reset role;
+update public.app_config set value = value || '{"enforce": false}' where key = 'billing';
+set role authenticated;
 select tst.fails($$select public.admin_funnel_people('parent', 'survey_done', current_date - 30, current_date)$$, 'öteki ürünün adımı reddedilir');
 select tst.check(public.admin_funnel_people('clinic', 'signup', current_date - 30, current_date)::jsonb -> 0 ->> 'kind' = 'user'
              and public.admin_funnel_people('clinic', 'signup', current_date - 30, current_date)::jsonb -> 0 ->> 'id' = '00000000-0000-0000-0000-0000000000d2'
@@ -293,18 +320,18 @@ select tst.check((tst.r('h') ->> 'new_paid')::int = 2 and (tst.r('h') ->> 'churn
 select tst.check((tst.r('h') ->> 'mrr_try')::numeric = 641.66 and (tst.r('h') ->> 'arpu_try')::numeric = 320.83
              and tst.r('h') -> 'by_plan' = '[{"plan": "premium_monthly", "active": 1, "mrr_try": 349.99}, {"plan": "premium_yearly", "active": 1, "mrr_try": 291.67}]'::jsonb,
                  'MRR aylık eşdeğer: 349,99 + 3.499,99 / 12');
-select tst.check(tst.r('h') -> 'kpis' = '{"trial_to_paid": {"value": 50.0, "n": 2}, "monthly_churn": {"value": 50.0, "n": 2},
+select tst.check(tst.r('h') -> 'kpis' = '{"monthly_churn": {"value": 50.0, "n": 2},
                    "monthly_renewal_m1": {"value": 0.0, "n": 1}, "annual_renewal": {"value": 100.0, "n": 1}, "annual_share": {"value": 50.0, "n": 2},
-                   "refund_rate": {"value": 33.3, "n": 3}, "billing_issue_rate": {"value": 50.0, "n": 2}}'::jsonb, 'abonelik kpi''ları {value, n}');
+                   "refund_rate": {"value": 33.3, "n": 3}, "billing_issue_rate": {"value": 50.0, "n": 2}}'::jsonb, 'abonelik kpi''ları {value, n}; Moyo''da deneme → ücretli yok');
 select tst.check((select bool_and(extract(isodow from (w ->> 'week')::date) = 1 and (w ->> 'week') ~ '^\d{4}-\d{2}-\d{2}$')
                     from jsonb_array_elements(tst.r('h') -> 'weekly') w)
              and (select sum((w ->> 'paid')::int) from jsonb_array_elements(tst.r('h') -> 'weekly') w) = 2
              and (select sum((w ->> 'churned')::int) from jsonb_array_elements(tst.r('h') -> 'weekly') w) = 2, 'haftalar pazartesi (YYYY-MM-DD), toplamlar tutarlı');
 insert into tst.res values ('hc', public.admin_subscription_health('clinic', current_date - 30, current_date)::jsonb);
 select tst.check((tst.r('hc') ->> 'active_paid')::int = 1 and (tst.r('hc') ->> 'mrr_try')::numeric = 1199.99 and (tst.r('hc') ->> 'in_trial')::int = 1
-             and tst.r('hc') -> 'kpis' -> 'trial_to_paid' = '{"value": 100.0, "n": 1}'::jsonb
+             and tst.r('hc') -> 'kpis' -> 'signup_to_paid' = '{"value": 50.0, "n": 2}'::jsonb and not (tst.r('hc') -> 'kpis' ? 'trial_to_paid')
              and (select (p ->> 'active')::int from jsonb_array_elements(tst.r('hc') -> 'by_plan') p where p ->> 'plan' = 'solo_monthly') = 1,
-                 'Mercek: Bireysel aylık 1.199,99, d2 denemede, d1 denemeden ücretliye');
+                 'Mercek: Pro aylık 1.199,99, d2 süreli erişimde, kayıt olan 2 uzmandan 1''i ücretli');
 
 -- ---------------------------------------------------------------- kıyas (owner yazar, herkes okur)
 select tst.fails($$select public.admin_benchmark_set('monthly_churn', 'parent', 5, 3, 8, 'Kaynak', 'https://example.com/a', '2025', 'kıyas')$$, 'izleyici kıyas yazamaz');
@@ -312,6 +339,7 @@ select tst.as_mfa('00000000-0000-0000-0000-0000000000f4');
 select tst.fails($$select public.admin_benchmark_set('monthly_churn', 'parent', 5, 3, 8, 'Kaynak', 'https://example.com/a', '2025', 'kıyas')$$, 'finans kıyas yazamaz');
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f1');
 select tst.fails($$select public.admin_benchmark_set('made_up', 'parent', 5, 3, 8, 'Kaynak', null, '2025', 'kıyas')$$, 'bilinmeyen anahtar');
+select tst.fails($$select public.admin_benchmark_set('trial_to_paid', 'clinic', 20, 10, 30, 'Kaynak', null, '2025', 'kıyas')$$, 'deneme → ücretli kıyası kalktı');
 select tst.fails($$select public.admin_benchmark_set('monthly_churn', 'parent', 150, 3, 8, 'Kaynak', null, '2025', 'kıyas')$$, 'yüzde 100''ü aşamaz');
 select tst.fails($$select public.admin_benchmark_set('monthly_churn', 'parent', 5, 9, 8, 'Kaynak', null, '2025', 'kıyas')$$, 'alt sınır üst sınırdan büyük olamaz');
 select tst.fails($$select public.admin_benchmark_set('monthly_churn', 'parent', 5, 3, 8, 'Kaynak', 'http://example.com', '2025', 'kıyas')$$, 'bağlantı https');
@@ -320,7 +348,7 @@ insert into tst.res values ('b1', public.admin_benchmark_set('monthly_churn', 'p
 select tst.check(tst.r('b1') ->> 'label' = 'Aylık kayıp (30 gün)' and tst.r('b1') ->> 'better' = 'low' and tst.r('b1') ->> 'unit' = '%'
              and tst.r('b1') ->> 'note' = 'aylık plan', 'ad, birim ve yön anahtardan (kayıpta küçük iyi)');
 select public.admin_benchmark_set('monthly_churn', 'parent', 6, 3, 9, 'Örnek rapor', 'https://example.com/a', '2025', 'düzeltme');
-select public.admin_benchmark_set('trial_to_paid', 'clinic', 20, 10, 30, 'Örnek', null, '2025-Q3', 'kıyas girişi');
+select public.admin_benchmark_set('signup_to_paid', 'clinic', 4, 2, 6, 'Örnek', null, '2025-Q3', 'kıyas girişi');
 reset role;
 insert into public.kpi_benchmarks (key, product, value, low, high) values ('refund_rate', 'parent', 2, 1, 4);   -- seed gibi: ad ve yön verilmeden
 set role authenticated;
@@ -330,12 +358,13 @@ select tst.check(jsonb_array_length(tst.r('bl')) = 3
              and (select b ->> 'value' from jsonb_array_elements(tst.r('bl')) b where b ->> 'key' = 'monthly_churn') = '6'
              and (select b ->> 'better' from jsonb_array_elements(tst.r('bl')) b where b ->> 'key' = 'refund_rate') = 'low'
              and (select b ->> 'label' from jsonb_array_elements(tst.r('bl')) b where b ->> 'key' = 'refund_rate') = 'İade oranı'
-             and (select b ->> 'better' from jsonb_array_elements(tst.r('bl')) b where b ->> 'key' = 'trial_to_paid') = 'high'
+             and (select b ->> 'better' from jsonb_array_elements(tst.r('bl')) b where b ->> 'key' = 'signup_to_paid') = 'high'
+             and (select b ->> 'label' from jsonb_array_elements(tst.r('bl')) b where b ->> 'key' = 'signup_to_paid') = 'Kayıt → ücretli'
              and (select bool_and(b ?& array['key', 'product', 'label', 'value', 'unit', 'better', 'low', 'high', 'source', 'source_url', 'as_of'])
                     from jsonb_array_elements(tst.r('bl')) b), 'izleyici kıyasları okur; seed satırında ad ve yön eşlemeden');
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f1');
 select tst.check((select count(*) from public.admin_audit_list('config', 'benchmark:parent:monthly_churn', 10)) = 2, 'kıyas yazımları denetim kaydında');
-select public.admin_benchmark_set('trial_to_paid', 'clinic', null, null, null, null, null, null, 'kaldır');
+select public.admin_benchmark_set('signup_to_paid', 'clinic', null, null, null, null, null, null, 'kaldır');
 select tst.check(jsonb_array_length(public.admin_benchmarks()::jsonb) = 2, 'üç değer boşsa satır silinir');
 reset role;
 
