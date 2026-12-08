@@ -1,5 +1,5 @@
 -- =====================================================================
--- Moyo Mercek hunisi: karşılama anketini atlayan uzman da "anketi geçti" sayılır (ÖNERİ, 8 Aralık 2026). Tekrar çalıştırılabilir.
+-- Moyo Mercek hunisi: karşılama anketini atlayan uzman da "anketi geçti" sayılır (uygulandı 8 Aralık 2026). Tekrar çalıştırılabilir.
 --   Kullanıcı kararı 8 Aralık 2026 (Koordinatör 5, seçenek A). 20 Kasım 2026'dan beri anketin her adımı atlanabiliyor
 --   ("Geç"); hepsini atlayan uzman için satır skipped = true yazılır. Huni kümülatif olduğu için survey_done adımı yalnız
 --   atlanmamış anketi saydığında anketi atlayan uzman kayıttan sonra huniden düşüyor, sonraki adımlar (davet, aile,
