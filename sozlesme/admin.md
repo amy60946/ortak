@@ -201,7 +201,7 @@ Kullanıcı isteği (20 Kasım 2026): App Store'u görmekten ödemeye kadar nere
 | parent | `paid` | `family_subscriptions.started_at` (kaynak `store` / `web`; elle verilen sayılmaz). Yalnız ödeme kısıtı açıkken adım olarak görünür |
 | parent | `renewed` | yalnız ödeme kısıtı açıkken; **tahmin**: aile aboneliğinin geçmişi tutulmuyor; dönem sonu başlangıç + 2 dönem − 3 günü aştıysa yenilenmiş (zaman = başlangıç + 1 dönem) |
 | clinic | `signup` | `clinicians.created_at` |
-| clinic | `survey_done` | atlanmamış `clinician_surveys` satırı. **ÖNERİ `proposed/20261208130000_funnel_survey_seen.sql` (kullanıcı kararı 8 Aralık 2026, Koordinatör 5 A; uygulanmadı):** anketi atlayanın satırı da sayılır (adım = anket ekranı geçildi), adı "Karşılama anketi geçildi"; 20 Kasım'dan beri anket atlanabildiği için atlayan uzman kayıttan sonra huniden düşüyordu |
+| clinic | `survey_done` | atlanmamış `clinician_surveys` satırı. **`migrations/20261208130000_funnel_survey_seen.sql` (kullanıcı kararı 8 Aralık 2026, Koordinatör 5 A; uygulandı 8 Aralık 2026):** anketi atlayanın satırı da sayılır (adım = anket ekranı geçildi), adı "Karşılama anketi geçildi"; 20 Kasım'dan beri anket atlanabildiği için atlayan uzman kayıttan sonra huniden düşüyordu |
 | clinic | `first_invite` | ilk aile daveti (`clinic_invites`, `kind = family`, `clinician_id`) |
 | clinic | `family_linked` | sorumlusu olduğu ya da kendi açtığı klinikteki ilk paylaşım (`clinic_links.created_at`) |
 | clinic | `first_suggestion` | kendisinin ya da kendi açtığı kliniğin aileye giden ilk önerisi (`clinic_task_suggestions`, taslak sayılmaz; zaman = satırın yazıldığı an, taslaktan gönderilende taslağın yazıldığı an; geri çekilip silinen sayılmaz) |
