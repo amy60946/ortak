@@ -1,5 +1,5 @@
 -- Huni analitiği, abonelik sağlığı, kıyas tabloları (migrations/20261120220000_funnel_analytics.sql; ücretsiz planlara göre
--- proposed/20261208120000_funnel_free_plans.sql: deneme adımı yok, Mercek'te ilk rutin önerisi, Moyo'da ücretli adımlar
+-- migrations/20261208120000_funnel_free_plans.sql: deneme adımı yok, Mercek'te ilk rutin önerisi, Moyo'da ücretli adımlar
 -- yalnız ödeme kısıtı açıkken, kıyasta "Kayıt → ücretli")
 -- Yetki (her admin okur; kişi listesi yalnız owner / support; yazma yalnız owner), RLS, adım sayıları ve yüzdeler (kümülatif),
 -- medyan süre, çıkış ekranları, iptal nedenleri, kpis {value, n}, abonelik sağlığı, kıyas ve App Store verisi.
@@ -263,6 +263,20 @@ select tst.check((public.funnel_clinic_steps('00000000-0000-0000-0000-0000000000
              and not (public.funnel_parent_steps(tst.v('f1')) ? 'trial_end'),
                  'ilk rutin önerisi: önce yazılan taslak sayılmaz; adım haritasında deneme sonu ve eğitim yok');
 delete from public.feature_flags where key = 'parent_training';
+-- 20261208130000_funnel_survey_seen.sql: anketi atlayan uzman da "anketi geçti" sayılır (Koordinatör 5, A)
+insert into public.clinician_surveys (clinician_id, skipped, created_at)
+  values ('00000000-0000-0000-0000-0000000000d2', true, tst.n() - interval '10 days' + interval '1 hour');
+select tst.check((public.funnel_clinic_steps('00000000-0000-0000-0000-0000000000d2') ->> 'survey_done')::timestamptz
+                   = tst.n() - interval '10 days' + interval '1 hour'
+             and (select f.label from public.funnel_step_defs('clinic') f where f.key = 'survey_done') = 'Karşılama anketi geçildi',
+                 'atlanan anket: adım yazılır, adı "Karşılama anketi geçildi"');
+set role authenticated;
+select tst.check((select string_agg(s ->> 'key' || '=' || coalesce(s ->> 'count', '-'), ',')
+                    from jsonb_array_elements(public.admin_funnel('clinic', current_date - 30, current_date)::jsonb -> 'steps') s)
+                 = 'store_impression=-,store_page_view=-,store_download=-,signup=2,survey_done=2,first_invite=1,family_linked=1,first_suggestion=1,active_w2=1,paid=1,renewed=0',
+                 'anketi atlayan uzman huniden kayıtta düşmez, davette kalır');
+reset role;
+delete from public.clinician_surveys where clinician_id = '00000000-0000-0000-0000-0000000000d2';
 set role authenticated;
 select tst.check(tst.r('c0') -> 'cancel_reasons' = '[{"reason": "expensive", "count": 2}, {"reason": "few_clients", "count": 1}]'::jsonb,
                  'iptal nedeni: membership.cancel_reason, kişi başına');

@@ -112,7 +112,7 @@ update public.family_subscriptions set period_end = now() - interval '1 minute';
 set role authenticated;
 select tst.check(public.family_access() ->> 'state' = 'expired', 'dönem bitince ücretsiz plan');
 
--- Deneme geçmişi tutulmaz (proposed/20261208100000_trial_history_stop.sql): e-posta özeti yazılmaz, eski tarih aranmaz
+-- Deneme geçmişi tutulmaz (migrations/20261208100000_trial_history_stop.sql): e-posta özeti yazılmaz, eski tarih aranmaz
 reset role;
 select tst.check((select count(*) from public.trial_history) = 0, 'e-posta özeti yazılmadı (deneme geçmişi tutulmaz)');
 update public.families set trial_started_at = now() - interval '30 days' where id = tst.v('fid')::uuid;

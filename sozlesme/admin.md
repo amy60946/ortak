@@ -153,7 +153,7 @@ Kaynak: `activity_days` (her gün `track_session` bir satır yazar; geçmiş ser
 | Yeni | Son N günde açılan aile, ilk kez oyunu açan çocuk, klinik, uzman | `new` |
 | Aktif abonelik | Mağaza premium aileler (aylık / yıllık), elle premium, ücretli klinik, elle klinik, denemedeki klinik | `revenue` |
 | MRR (aylık tekrarlayan gelir) | Brüt: aylık × fiyat + yıllık × fiyat / 12 (aile fiyatları `app_config.kpi`, klinik `billing_plans.price_try`). Net: brüt × (1 − mağaza %15) × (1 − RevenueCat %1). Tahmindir; gerçek tahsilat App Store Connect raporlarındadır | `revenue.mrr_*` |
-| Deneme → ücretli | Denemesi son N günde biten ailelerden bugün mağaza premium olanların oranı. Moyo Ebeveyn 7 Aralık 2026'dan beri ücretsiz (deneme yok): yalnız eski kayıtları sayar. Huni ve kıyas ekranında yerine Moyo Mercek için "Kayıt → ücretli" (`signup_to_paid`, aşağıda; öneri 8 Aralık 2026) | `trial` |
+| Deneme → ücretli | Denemesi son N günde biten ailelerden bugün mağaza premium olanların oranı. Moyo Ebeveyn 7 Aralık 2026'dan beri ücretsiz (deneme yok): yalnız eski kayıtları sayar. Huni ve kıyas ekranında yerine Moyo Mercek için "Kayıt → ücretli" (`signup_to_paid`, aşağıda; 8 Aralık 2026) | `trial` |
 | Kayıp (churn) | Son N günde süresi biten/iade edilen aile abonelikleri; üyeliği biten klinikler | `churn` |
 | Etkileşim | Oluşturulan görev, tamamlanan, onaylanan, onay oranı, onay süresi ortancası (dk), aktif çocuk, bildirim okunma oranı, bildirim açık kullanıcı | `engagement` |
 | Klinik | Etkin paylaşım, danışanı olan klinik, öneri, not, rızası geri alınan | `clinic` |
@@ -172,7 +172,7 @@ Klinik sınırı: KPI'lar ürün kullanımını ölçer; hiçbir gösterge çocu
 
 ## Huni, abonelik sağlığı ve kıyas (uygulandı 22 Kasım 2026, `migrations/20261120220000_funnel_analytics.sql`, 20 Kasım 2026; test `test_funnel_analytics.sql`)
 
-**Ücretsiz planlara göre (ÖNERİ `proposed/20261208120000_funnel_free_plans.sql`, uygulanmadı; kullanıcı kararı 8 Aralık 2026, Koordinatör 4):** deneme adımı (`trial_end`) iki üründe de kalkar; Moyo Mercek'te `first_training` yerine `first_suggestion` ("İlk rutin önerisi gönderildi"); Moyo'da `paid` ve `renewed` adımları yalnız ödeme kısıtı açıkken (`app_config.billing.enforce`; bugün kapalı, Moyo Ebeveyn ücretsiz); kıyas göstergesi `trial_to_paid` kalkar, Mercek'te yerine `signup_to_paid`. Aşağıdaki tablolar öneri uygulanınca geçerli olan düzeni yazar; uygulanana kadar canlıda eski adımlar (`trial_end`, bayrak açıkken `first_training`) ve `trial_to_paid` durur.
+**Ücretsiz planlara göre (`migrations/20261208120000_funnel_free_plans.sql`, uygulandı 8 Aralık 2026; kullanıcı kararı 8 Aralık 2026, Koordinatör 4):** deneme adımı (`trial_end`) iki üründe de kalkar; Moyo Mercek'te `first_training` yerine `first_suggestion` ("İlk rutin önerisi gönderildi"); Moyo'da `paid` ve `renewed` adımları yalnız ödeme kısıtı açıkken (`app_config.billing.enforce`; bugün kapalı, Moyo Ebeveyn ücretsiz); kıyas göstergesi `trial_to_paid` kalkar, Mercek'te yerine `signup_to_paid`. Aşağıdaki tablolar bu düzeni yazar.
 
 Kullanıcı isteği (20 Kasım 2026): App Store'u görmekten ödemeye kadar nerede düşüldüğü, kim hangi ekranda kaldı, abonelik sağlığı, global kıyaslar. Bütün yüzdeler **0–100**. Her `kpis` alanı `{"value", "n"}` (`n` payda; `n` = 0 ise `value` null; panel küçük örneği `n`'den anlar). Eski `admin_kpi_funnel` kalır.
 
@@ -201,7 +201,7 @@ Kullanıcı isteği (20 Kasım 2026): App Store'u görmekten ödemeye kadar nere
 | parent | `paid` | `family_subscriptions.started_at` (kaynak `store` / `web`; elle verilen sayılmaz). Yalnız ödeme kısıtı açıkken adım olarak görünür |
 | parent | `renewed` | yalnız ödeme kısıtı açıkken; **tahmin**: aile aboneliğinin geçmişi tutulmuyor; dönem sonu başlangıç + 2 dönem − 3 günü aştıysa yenilenmiş (zaman = başlangıç + 1 dönem) |
 | clinic | `signup` | `clinicians.created_at` |
-| clinic | `survey_done` | atlanmamış `clinician_surveys` satırı |
+| clinic | `survey_done` | atlanmamış `clinician_surveys` satırı. **ÖNERİ `proposed/20261208130000_funnel_survey_seen.sql` (kullanıcı kararı 8 Aralık 2026, Koordinatör 5 A; uygulanmadı):** anketi atlayanın satırı da sayılır (adım = anket ekranı geçildi), adı "Karşılama anketi geçildi"; 20 Kasım'dan beri anket atlanabildiği için atlayan uzman kayıttan sonra huniden düşüyordu |
 | clinic | `first_invite` | ilk aile daveti (`clinic_invites`, `kind = family`, `clinician_id`) |
 | clinic | `family_linked` | sorumlusu olduğu ya da kendi açtığı klinikteki ilk paylaşım (`clinic_links.created_at`) |
 | clinic | `first_suggestion` | kendisinin ya da kendi açtığı kliniğin aileye giden ilk önerisi (`clinic_task_suggestions`, taslak sayılmaz; zaman = satırın yazıldığı an, taslaktan gönderilende taslağın yazıldığı an; geri çekilip silinen sayılmaz) |

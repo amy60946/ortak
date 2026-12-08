@@ -8,7 +8,7 @@
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo/Platform tanımı (2), genel ilke (1.4), konum cümlesi (Kısaca, 3), bildirim ayarları (4 satır 14), uzmanın gördükleri listesi `uzman-paylasim-v1` ile eşitlendi (5.3), belge rozeti çıktı (5.3), aktarım amacı (5.6), saklama süreleri dolduruldu ve ailenin kendi kayıtları (3A) yazıldı (7).
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); 3 (Ebeveyn eğitimi satırı), 4. tablonun 3. ve 8. satırı (satır numaraları değişmedi), 5.1, 5.3, 5.6 ve 7'den çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): Moyo Ebeveyn ücretsiz, deneme ve davet ödülü kalktı. 2. bölüm (hesap güvenliği, abonelik satırı), 4. bölüm amaç 12–13, 5. bölüm Apple paragrafı, 7. bölüm e-posta özeti satırı. Sürüm v1 kaldı.
-> 8 Aralık 2026: deneme geçmişi (e-posta özeti, `trial_history`) kaydı kalktı (kullanıcı kararı, Koordinatör 3: "Durdur ve sil"; `supabase/proposed/20261208100000_trial_history_stop.sql`, uygulanmadı; uygulanınca sunucu özeti yazmaz, eski satırlar silinir). Bu metinden e-posta özeti satırları çıkarıldı; yasal tohum bu SQL'den SONRA çalıştırılır.
+> 8 Aralık 2026: deneme geçmişi (e-posta özeti, `trial_history`) kaydı kalktı (kullanıcı kararı, Koordinatör 3: "Durdur ve sil"; `supabase/migrations/20261208100000_trial_history_stop.sql`, uygulandı 8 Aralık 2026: sunucu özeti yazmaz, eski satırlar silindi). Bu metinden e-posta özeti satırları çıkarıldı; yasal tohum `migrations/20261208110000_legal_seed.sql` aynı gün, ondan sonra uygulandı.
 
 ## Kısaca
 
