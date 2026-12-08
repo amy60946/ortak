@@ -4,7 +4,7 @@
 
 > İç not — 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur): kullanıcı saklama sürelerini "uygun" buldu (avukat dosyası D.15); 4. bölümdeki öneriler süre olarak yazıldı (sistemin `retention_run` ayarlarıyla karşılaştırıldı, avukata not 1). İstisna satır 9a: süresiz (kullanıcı kararı 5l). Belge yükleme özelliği kullanılmıyor (satır 11–12). Tek iletişim adresi `destek@`. Ürün adları: Moyo Ebeveyn (ParentApp), Moyo Oyun (GameApp / Pofi Adası), Moyo Mercek (ClinicApp). İşletmeci gerçek kişidir (`00-olgular.md` §1).
-> 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026): satır 9a ve 16. 8 Aralık 2026: satır 16 (deneme geçmişi, e-posta özeti) kullanılmıyor; kullanıcı kararı "Durdur ve sil" (`proposed/20261208100000_trial_history_stop.sql`, uygulanmadı).
+> 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026): satır 9a ve 16. 8 Aralık 2026: satır 16 (deneme geçmişi, e-posta özeti) kullanılmıyor; kullanıcı kararı "Durdur ve sil" (`migrations/20261208100000_trial_history_stop.sql`, uygulandı 8 Aralık 2026).
 
 ## Kısaca
 
@@ -66,7 +66,7 @@ Temel ilke: Veri, işlendiği amaç için gereken süre kadar saklanır (KVKK md
 | 13 | Uzman karşılama anketi | anket tablosu (öneri `20261027100000`) | Hesap silinene kadar; toplam raporlar kimliksizdir | Silme | Hesap silinince | ⚠️ |
 | 14 | Abonelik durumu | `family_subscriptions`, `billing_subscriptions` | Hesap/aile/klinik süresince | Silme | Hesapla birlikte | ✅ |
 | 15 | Abonelik ve ödeme olayları | ödeme olay tabloları | 10 yıl (vergi ve ticaret mevzuatı) | Hesap silinince kişiyi tanıtan alanlar çıkarılır (takma ad); süre dolunca silme | ❌ takma adlaştırma yok | ❌ |
-| 16 | (Kullanılmıyor, 8 Aralık 2026) Deneme geçmişi (e-posta SHA-256 özeti) | `trial_history` | Kayıt tutulmaz: sunucu özeti yazmaz, eski satırlar silinir (`proposed/20261208100000_trial_history_stop.sql`). İmha işinin 16. adımı durur, boş tabloda iş yapmaz | — | — | ✅ |
+| 16 | (Kullanılmıyor, 8 Aralık 2026) Deneme geçmişi (e-posta SHA-256 özeti) | `trial_history` | Kayıt tutulmaz: sunucu özeti yazmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`). İmha işinin 16. adımı durur, boş tabloda iş yapmaz | — | — | ✅ |
 | 17 | Giriş kodu deneme kayıtları (IP dahil) | `code_attempts` | 15 dakika – 1 gün | Silme | Gece imha işi (ayrıca giriş kodu işlevi) | ⚙️ |
 | 18 | Bildirim anahtarları | `push_tokens` | Çıkışta, anahtar geçersiz olunca ya da hesap silinince | Silme | Otomatik | ✅ |
 | 19 | Uygulama içi bildirimler | `notifications` | 12 ay; kullanıcı istediği an siler | Silme | Gece imha işi | ⚙️ |

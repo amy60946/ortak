@@ -366,7 +366,7 @@ insert into auth.users (id, is_anonymous, email, email_confirmed_at, raw_user_me
   ('00000000-0000-0000-0000-000000000071', false, 'a.b@googlemail.com', now(), '{"nickname":"Tekrar"}'),
   ('00000000-0000-0000-0000-000000000072', false, 'Eski.Ad+x@example.com', now(), '{"nickname":"Eski"}'),
   ('00000000-0000-0000-0000-000000000073', false, 'yeni@gmail.com', now(), '{"nickname":"Yeni"}');
--- 8 Aralık 2026 (proposed/20261208100000_trial_history_stop.sql): deneme geçmişi aranmaz ve yazılmaz; özet işlevleri durur.
+-- 8 Aralık 2026 (migrations/20261208100000_trial_history_stop.sql): deneme geçmişi aranmaz ve yazılmaz; özet işlevleri durur.
 -- Elle eklenen iki eski satır hiçbir kaydı etkilemez, yeni satır da oluşmaz.
 select tst.check((select count(*) = 3 and bool_and(f.trial_started_at > now() - interval '1 hour')
                     from public.families f join public.profiles p on p.family_id = f.id
@@ -509,7 +509,7 @@ alter table public.parent_trainings disable trigger parent_trainings_client_time
 update public.parent_trainings set activated_at = '-infinity' where id = '00000000-0000-0000-0000-0000000077a1';
 alter table public.parent_trainings enable trigger finite_time_guard;
 alter table public.parent_trainings enable trigger parent_trainings_client_time;
--- aynı bozukluk aileye giden öneride (huni adımı "İlk rutin önerisi", proposed/20261208120000_funnel_free_plans.sql)
+-- aynı bozukluk aileye giden öneride (huni adımı "İlk rutin önerisi", migrations/20261208120000_funnel_free_plans.sql)
 alter table public.clinic_task_suggestions disable trigger finite_time_guard;
 alter table public.clinic_task_suggestions disable trigger clinic_task_suggestions_client_time;
 insert into public.clinic_task_suggestions (link_id, clinic_id, family_id, child_id, title, status, created_by, created_at)

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Deneme geçmişi (e-posta özeti) kaydı durur ve silinir (ÖNERİ, 8 Aralık 2026). Tekrar çalıştırılabilir.
+-- Deneme geçmişi (e-posta özeti) kaydı durur ve silinir (uygulandı 8 Aralık 2026). Tekrar çalıştırılabilir.
 -- Kullanıcı kararı 8 Aralık 2026 (Koordinatör 3: "Durdur ve sil").
 -- Neden: deneme düzeni 7 Aralık 2026'da iki üründe de kalktı (migrations/20261201120000_free_plans.sql). trial_history yalnız
 --   "aynı e-posta ikinci kez deneme almasın" diye vardı; amacı kalmadığı için kayıt tutulmaz (KVKK md. 4, md. 7).

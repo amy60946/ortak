@@ -1,5 +1,5 @@
 -- =====================================================================
--- Huni ve abonelik sağlığı ücretsiz planlara göre (ÖNERİ, 8 Aralık 2026; uygulanmadı). Tekrar çalıştırılabilir.
+-- Huni ve abonelik sağlığı ücretsiz planlara göre (uygulandı 8 Aralık 2026). Tekrar çalıştırılabilir.
 --   Kullanıcı kararı 8 Aralık 2026 (Koordinatör 4: "Önerini 3 madde içinde uygun buldum uygula"). Deneme düzeni
 --   7 Aralık 2026'da kalktı (migrations/20261201120000_free_plans.sql); huni hâlâ deneme adımıyla sayıyordu.
 --   1) "Deneme bitti" (trial_end) adımı iki üründe de kalkar (huni kümülatif: bu adım sonrakileri kesiyordu).

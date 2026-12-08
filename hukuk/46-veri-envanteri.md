@@ -133,7 +133,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `billing_subscriptions` | K11 | |
 | `billing_events` | K11 | |
 | `billing_checkouts` | K11 | |
-| `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`proposed/20261208100000_trial_history_stop.sql`) |
+| `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`) |
 | `app_events` | K12 | |
 | `activity_days` | K12 | |
 | `user_activity` | K12 | |
