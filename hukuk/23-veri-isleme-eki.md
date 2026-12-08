@@ -6,6 +6,7 @@
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): roller kesinleşti (Kısaca, 1.2, 2.1; "öneri" kalktı), Moyo/Platform tanımı (1.2-b), uzmanın beyanı ve sorumluluğu (2.1), konum cümlesi (4.3), belge incelemesi çıktı (2.2-a, Ek-A), 3A (6.1-e), üyelik bitince süresiz saklama (6.1-g, 13.2), yedek süresi (13.2), genel ilke (14).
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); Kısaca, 2.2-b, 4.2 (Ebeveyn eğitimi satırı), 6.1-b ve 6.1-e'den çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
+> 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme kalktı; ücretli paket bitince ücretsiz plan ve kilitli aile. Kısaca "Sona erince", 6.1-g, 13.2. Sürüm v1 kaldı.
 
 ## Kısaca
 
@@ -17,7 +18,7 @@
 - **Alt işleyenler:** güncel liste yayımlanır; değişiklikten önce bildirilir, itiraz edebilirsiniz.
 - **Yurt dışı:** KVKK md. 9'a uygun standart sözleşme ve Kurul'a bildirim.
 - **İhlal:** öğrendiğimizde gecikmeksizin, en geç `[SÜRE]` saat içinde size bildiririz; Kurul'a 72 saat içindeki bildiriminizde size yardım ederiz.
-- **Sona erince:** kayıtlarınızın çıktısını Moyo Mercek'in araçlarıyla alabilirsiniz; hesabınız ya da sözleşme sona erince kayıtlar silinir. Üyelik ya da deneme bitince kayıtlar silinmez, erişim kapanır. Moyo arşiv ya da dışa aktarma hizmeti taahhüt etmez.
+- **Sona erince:** kayıtlarınızın çıktısını Moyo Mercek'in araçlarıyla alabilirsiniz; hesabınız ya da sözleşme sona erince kayıtlar silinir. Ücretli paket bitince kayıtlar silinmez; klinik ücretsiz plana döner, ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına erişim kapanır. Moyo arşiv ya da dışa aktarma hizmeti taahhüt etmez.
 
 ---
 
@@ -99,7 +100,7 @@
    - d) **Ebeveynin kararlarına uyum:** Ebeveyn paylaşımı durdurduğunda Uzmanın o çocuğun aile verisine erişimini derhal kapatmak; ebeveyn hesabını ya da çocuğun profilini sildiğinde o çocuğa bağlı paylaşımı ve uzman kayıtlarını silmek.
    - e) **Hesap silme ve ekipten ayrılma:** Uzman hesabını sildiğinde tek kişilik klinikte bütün uzman kayıtlarını silmek; ekipte başka uzman varsa kayıtları klinikte bırakmak, klinik sahibi hesabını siliyorsa sahipliği en eski üyeye devretmek, ekip üyesi hesabını siliyorsa onun sorumlu olduğu aileleri klinik sahibine bırakmak. Klinik silindiğinde ailenin bildirdiği davranış olaylarını ailede salt okunur bırakmak; hedef davranış tanımını silmek (olayda yalnız davranışın adı kalır). Bir ekip üyesi klinikten ayrıldığında ya da çıkarıldığında kayıtları klinikte bırakmak ve onun o klinikteki erişimini derhal kapatmak.
    - f) **Destek:** Uzmanın talebi üzerine, yalnız o talebi çözmek için ve kayıt altında hesap ve klinik bilgilerine bakmak. Not metinleri yönetim ekranlarında gösterilmez.
-   - g) **Üyelik bitince:** Sözleşme md. 10.7 ve 14.4'e göre erişimi kapatmak; kayıtları silmeden, klinik ya da Uzmanın hesabı silinene kadar tutmak; üyelik yenilenince erişimi yeniden açmak.
+   - g) **Üyelik bitince:** Sözleşme md. 10.7, 10.12 ve 14.4'e göre kliniği ücretsiz plana döndürmek ve kilitli ailelerin kayıtlarına erişimi kapatmak; kayıtları silmeden, klinik ya da Uzmanın hesabı silinene kadar tutmak; ücretli paket alınınca erişimi yeniden açmak.
    - ğ) **Takvim aboneliği:** Uzman takvim aboneliği bağlantısı oluşturursa, seanslarının zamanını ve türünü (Uzman seçerse ailenin baş harfini de) bu bağlantıyı kullanan takvim hizmetine iletmek; Uzman bağlantıyı yenilediğinde ya da kapattığında eski bağlantıdan iletimi durdurmak. Ailenin adı bu bağlantıdan iletilmez.
 
 6.2. **Ek talimatlar.** Uzman ek talimatlarını Moyo Mercek'teki ayarlar ve araçlarla ya da yazılı olarak (`destek@moyoapp.com.tr`) verir. Platform, bir talimatın mevzuata aykırı olduğunu düşünürse bunu Uzmana derhal bildirir ve aykırılık giderilene kadar o talimatı uygulamayabilir.
@@ -181,7 +182,7 @@ Apple (App Store) ve RevenueCat yalnız üyelik bilgisini işler; uzman kayıtla
 13.2. Platform uzman kayıtlarını:
    - a) Uzman hesabını sildiğinde Sözleşme md. 4.5'e ve madde 6.1-e'ye göre derhal;
    - b) Sözleşme feshedildiğinde, fesih bildirim süresinin sonunda (derhal fesihte fesihten sonra `[SÜRE]` içinde)
-   siler. Üyelik ya da deneme sona erdiğinde kayıtlar silinmez; klinik ya da Uzmanın hesabı silinene kadar saklanır (Sözleşme md. 14.4). Yedeklerdeki kopyalar en geç 30 gün içinde, yedekleme döngüsüyle silinir; bu sürede yedekler yalnız felaket kurtarma için kullanılır.
+   siler. Üyelik sona erdiğinde kayıtlar silinmez; klinik ya da Uzmanın hesabı silinene kadar saklanır (Sözleşme md. 14.4). Yedeklerdeki kopyalar en geç 30 gün içinde, yedekleme döngüsüyle silinir; bu sürede yedekler yalnız felaket kurtarma için kullanılır.
 
 13.3. Silme, yok etme ya da anonim hâle getirme, Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik'e uygun yapılır. Uzmanın yazılı talebi üzerine Platform silmenin yapıldığını yazılı olarak teyit eder. Kanunen saklanması gerekenler dışında Platform uzman kayıtlarının kopyasını tutmaz.
 
@@ -257,7 +258,7 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 13. **Kayıtların çıktısı ve fesih sonrası silme (13.1, 13.2-b, eski 13.2-c; 20 Kasım 2026):** Sözleşme 14.5 daraltıldığı için (Moyo arşiv ya da dışa aktarma hizmeti taahhüt etmez; uzmanın elinde rapor, ilerleme notu ve CSV var) eski "dışa aktarma süresinin sonunda" ölçütü kalktı. Derhal fesihte uzmanın erişimi hemen kapanır ve çıktı alamaz; bu nedenle fesihten sonra `[SÜRE]` içinde silme önerildi. Veri işleyenin sözleşme sonunda iade yükümlülüğü bakımından yeterli mi; derhal fesihte kısa bir salt okunur çıktı süresi mi tanınmalı?
 14. **Takvim aboneliği (6.1-ğ):** Bağlantıyı bilen herkes o takvimi açabilir (belirteçli adres; uzman yenileyip kapatabilir); ailenin adı gitmez, baş harf isteğe bağlı (`akislar.md` 20, `veritabani.md` 29). Uzmanın seçtiği takvim hizmeti (Google, Apple, Microsoft) alt işleyen değil, uzmanın talimatıyla verinin iletildiği alıcı sayıldı. Uygun mu?
 15. **Cloudflare (8.1):** 6 Kasım 2026'dan beri Moyo Mercek web sürümü de Cloudflare'da (Worker `moyo-uzman`); sayfa dosyaları oradan gelir, kayıtlar tarayıcı ile Supabase arasında gider. `41-alt-isleyenler.md`'deki satır da buna göre güncellenmeli (başka pencere).
-16. **Üyelik bitince süresiz saklama (6.1-g, 13.2; kullanıcı kararı 20 Kasım 2026):** üyeliği ya da denemesi biten kliniğin kayıtları silinmez (`42` satır 9a); eski 13.2-b (saklama süresi dolunca silme) kalktı, eski 13.2-c b oldu. Derhal fesihten sonraki silme süresi için `42`'de öneri yok: `[SÜRE]` kaldı. Veri işleyenin süresiz saklaması KVKK md. 4/2-d bakımından uygun mu?
+16. **Üyelik bitince süresiz saklama (6.1-g, 13.2; kullanıcı kararı 20 Kasım 2026):** ücretli paketi biten kliniğin kayıtları silinmez (`42` satır 9a; 7 Aralık 2026'dan beri deneme yok, klinik ücretsiz plana döner, kilitli ailelerin kayıtlarına erişim kapanır); eski 13.2-b (saklama süresi dolunca silme) kalktı, eski 13.2-c b oldu. Derhal fesihten sonraki silme süresi için `42`'de öneri yok: `[SÜRE]` kaldı. Veri işleyenin süresiz saklaması KVKK md. 4/2-d bakımından uygun mu?
 17. **Konum cümlesi (4.3; kullanıcı, A.2):** kayıtları niteleyen "özel nitelikli veri içerebilir" cümlesi konum cümlesine çevrildi; koruma düzeyi (özel nitelikli veri düzeyinde koruma, serbest metne tanı/ilaç yazılmaması) aynen kaldı. Konumumuz bu; md. 6 kapsamının teyidi avukatta (not 3).
 18. **3A (6.1-e):** uzman hesabı silinince aileye açılmış eğitimin içeriği ailenin yanıtlarıyla ailede kalır; bu, uzmanın yazdığı içeriğin (uzman kaydı) Uzmanın silme talimatından sonra ailede kalması demektir ve önceden verilmiş talimat olarak yazıldı. Sunucu önerisi `supabase/migrations/20261120200000_family_keeps_records.sql` uygulanmadı; uygulanmazsa cümle çıkar.
 19. **Genel ilke (14)** ve belge incelemesinin kaldırılması (2.2-a, Ek-A; kullanıcı, B.7): `clinician_verifications` tablosu ve `verify` kovası durur, metinden çıktı.

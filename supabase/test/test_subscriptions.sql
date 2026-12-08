@@ -112,21 +112,25 @@ update public.family_subscriptions set period_end = now() - interval '1 minute';
 set role authenticated;
 select tst.check(public.family_access() ->> 'state' = 'expired', 'dönem bitince ücretsiz plan');
 
--- aynı e-postayla (etiketle) silip yeniden kayıt: yeni deneme yok
+-- Deneme geçmişi tutulmaz (migrations/20261208100000_trial_history_stop.sql): e-posta özeti yazılmaz, eski tarih aranmaz
 reset role;
+select tst.check((select count(*) from public.trial_history) = 0, 'e-posta özeti yazılmadı (deneme geçmişi tutulmaz)');
 update public.families set trial_started_at = now() - interval '30 days' where id = tst.v('fid')::uuid;
 insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000a9', 'Anne+yeni@example.com', now(), '{}');
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000a9');
-select tst.check(public.family_access() ->> 'state' = 'trial', 'ilk deneme tarihi korunur (anne ilk kayıt bugün: hâlâ deneme)');
+select tst.check(public.family_access() ->> 'state' = 'trial', 'etiketli e-postayla kayıt: doğrulama tarihi bugün');
 reset role;
-update public.trial_history set started_at = now() - interval '20 days';
 insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000aa', 'anne@example.com', now(), '{}');
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000aa');
-select tst.check(public.family_access() ->> 'state' = 'expired', 'aynı e-postayla yeniden kayıt yeni deneme almaz');
+select tst.check(public.family_access() ->> 'state' = 'trial', 'aynı e-postayla yeniden kayıt: eski tarih aranmaz, doğrulama tarihi bugün');
+reset role;
+select tst.check((select count(*) from public.trial_history) = 0, 'yeniden kayıtta da e-posta özeti yazılmadı');
+select tst.check(not has_function_privilege('authenticated', 'public.start_family_trial(uuid, text, timestamptz)', 'execute'),
+  'start_family_trial kullanıcıya kapalı');
 
 -- anon erişemez
 set role anon;
