@@ -4,6 +4,7 @@
 
 > İç not — 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Ürün adları: Moyo Ebeveyn (ParentApp), Moyo Oyun (GameApp / Pofi Adası), Moyo Mercek (ClinicApp). Veri sorumlusu gerçek kişi `[AD SOYAD]` (`00-olgular.md` §1). Terim: "özel nitelikli veri içerebilecek kayıtlar" (`hukuk_notlari.md` M.2); kesin "sağlık verisi" nitelendirmesi yapılmaz.
 > 20 Kasım 2026 (ikinci tur): kullanıcının konumu (A.2): kayıtlar ebeveynin uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır, Moyo özel nitelikli veri toplamaz; K6/K7 başlıklarındaki terim koruma ağını (ek koruma, uzmanla paylaşımda açık rıza) gösterdiği için kaldı. K7 veri sorumlusu kararı (A.4) ve K9 (belge yükleme kullanılmıyor, B.7) işlendi; saklama süreleri `42`'de dolduruldu. Tablo listesi değişmedi.
+> 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`): K11 ve `guest_passes`, `referral_rewards`, `trial_history` satırları. 8 Aralık 2026: K11'den e-posta özeti çıktı (kayıt tutulmuyor).
 
 ## Kısaca
 
@@ -30,7 +31,7 @@ Yurt dışı: Supabase Frankfurt, Almanya (AB; Türkiye dışı); A, X, R, M ABD
 | K8 | Klinik, ekip ve davet | U, D | klinik adı, ekip rolü, koltuk; davette ebeveyn adı/e-postası, çocuğun adı ve yaş grubu, davet kanalı; uzmanın rutin ve şablon kütüphanesi | Klinik hesabı ve aile daveti | md. 5/2-c (uzman); D için uzmanın beyanı + md. 5/2-f — avukat | M (davet e-postası) | 8, 10 |
 | K9 | Mesleki belge incelemesi (**özellik kullanılmıyor**, kullanıcı 20 Kasım 2026; `clinician_verifications` tablosu durur, yeniden açılırsa önce metinler) | U | belge dosyası (karar anında silinir), özet (üniversite, bölüm, derece, yıl), barkod, BACB no, karar | Rozet: ailelere "Uzman diploma belgesini yükledi", uzmana "Belge yüklendi: <meslek>" (Moyo doğrulama ya da yetki beyanı vermez; özellik lansmanda kapalı, bayrak `clinician_verification`) | md. 5/2-c (uzmanın talebi); T.C. kimlik no saklanmaz | — | 11, 12 |
 | K10 | Uzman karşılama anketi | U | meslek, zorluklar, yararlı özellikler, geliş nedeni | Ürün geliştirme | md. 5/2-f meşru menfaat (28 Ekim 2026'dan beri atlanamaz; ölçülülük sorusu `README.md` sorun 16) | — | 13 |
-| K11 | Abonelik ve ödeme | E, U | plan, durum, bitiş, mağaza işlem kimliği, ödeme olayları, deneme geçmişi (e-posta özeti SHA-256) | Aboneliğin yürütülmesi, deneme suistimalini önleme | md. 5/2-c; vergi kaydı md. 5/2-ç; deneme geçmişi md. 5/2-f | A, R | 14, 15, 16 |
+| K11 | Abonelik ve ödeme | E, U | plan, durum, bitiş, mağaza işlem kimliği, ödeme olayları | Aboneliğin yürütülmesi | md. 5/2-c; vergi kaydı md. 5/2-ç | A, R | 14, 15 |
 | K12 | Kullanım, cihaz ve bildirim | E, Ç, U | uygulama açma günleri, oturum sayısı, sürüm, platform, ekran/olay adları (içerik yok), bildirim jetonu, uygulama içi bildirimler | Hizmetin işletilmesi, ürün ölçümü, bildirim gönderimi | md. 5/2-f meşru menfaat (üçüncü taraf analiz yok); bildirim md. 5/2-c | A, X (bildirim metni) | 18, 19, 20 |
 | K13 | Güvenlik ve ekip işlemleri | E, Ç, U, T | kod denemeleri, ekip rolü, ekip işlemleri denetim kaydı (gerekçe, önce/sonra), kişiye özel ayar istisnaları | Kötüye kullanımı önleme, hesap verebilirlik | md. 5/2-f; md. 12 (güvenlik) | C | 17, 22 |
 | K14 | Hukuki işlemler | E, U, (Ç veli eliyle) | yasal metin onay kaydı (rastgele kimlikle), KVKK başvuruları (yanıt e-postası dahil) | İspat, başvuruların yanıtlanması | md. 5/2-ç hukuki yükümlülük; md. 5/2-e hakkın tesisi | C | 23, 24 |
@@ -83,8 +84,8 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `parent_lesson_assignments` | K7 | uzmanın aileye önerdiği ders ve kısa notu |
 | `child_gifts` | K3 | ebeveynin çocuğa hediyesi (eşya, kısa not, gönderenin adı) |
 | `gift_items` | — | hediye kataloğu (fiyat, sıra) |
-| `guest_passes` | K11 | aile davet kodu (önce hediye kartı): kod, davet eden ve kullanan aile, tarihler, ödül işareti |
-| `referral_rewards` | K11 | davet ödülü: davet eden aile, kod, durum, ücretsiz süre sonu, Apple teklif kodu (davet edilenin kimliği yok) |
+| `guest_passes` | K11 | aile davet kodu (önce hediye kartı): kod, davet eden ve kullanan aile, tarihler, ödül işareti (program 7 Aralık 2026'da kapandı, `billing.referral = false`; yeni kayıt oluşmaz, var olanlar durur) |
+| `referral_rewards` | K11 | davet ödülü: davet eden aile, kod, durum, ücretsiz süre sonu, Apple teklif kodu (davet edilenin kimliği yok; program 7 Aralık 2026'da kapandı) |
 | `clinic_links` | K7 | rıza sürümü ve zamanı |
 | `clinic_link_access` | K7 | |
 | `clinic_link_history` | K7 | |
@@ -132,7 +133,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `billing_subscriptions` | K11 | |
 | `billing_events` | K11 | |
 | `billing_checkouts` | K11 | |
-| `trial_history` | K11 | yalnız e-posta özeti |
+| `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`proposed/20261208100000_trial_history_stop.sql`) |
 | `app_events` | K12 | |
 | `activity_days` | K12 | |
 | `user_activity` | K12 | |

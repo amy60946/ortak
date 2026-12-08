@@ -5,6 +5,8 @@
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo/Platform tanımı, tıbbi cihaz cümlesi, genel ilke (1. bölüm), konum cümlesi (3. bölüm), uzman kayıtlarında veri işleyen rolü (4. bölüm; A/B kapandı), belge yükleme çıktı, uzman–aile ilişkisi (8. bölüm), aktarım amacı (10. bölüm), saklama süreleri dolduruldu (12. bölüm), kampanya izni (15. bölüm).
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); 3, 4 ve 8. bölümden çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
+> 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): Moyo Ebeveyn ücretsiz (satış yok), deneme kalktı; Moyo Mercek ücretsiz plan (3 aile) + Pro / Klinik. 3. bölüm (Moyo Ebeveyn ücret, Moyo Mercek üyelik), 5 (amaç tablosu), 10 (saklama: e-posta özeti). Sürüm v1 kaldı.
+> 8 Aralık 2026: deneme geçmişi (e-posta özeti, `trial_history`) kaydı kalktı (kullanıcı kararı, Koordinatör 3: "Durdur ve sil"; `supabase/proposed/20261208100000_trial_history_stop.sql`, uygulanmadı; uygulanınca sunucu özeti yazmaz, eski satırlar silinir). Bu metinden e-posta özeti satırları çıkarıldı; yasal tohum bu SQL'den SONRA çalıştırılır.
 
 ## Kısaca
 
@@ -99,7 +101,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 
 **Uzman paylaşımı ve takip planı:** Uzmanla paylaşım onaylarınız (hangi metnin hangi sürümünü, ne zaman onayladığınız); uzmanın gönderdiği takip planını uygulama kayıtlarınız ("bugün uyguladım", zorluk derecesi, uygulayamama nedeni). Ayrıntı 8. bölümde.
 
-**Abonelik:** Aile aboneliği App Store üzerinden satılır; satıcı Apple'dır. Kart bilgileriniz bize gelmez. Biz yalnız aboneliğin durumunu (ürün, dönem sonu, işlem kimliği) görürüz. Ücretsiz deneme hakkının tekrar tekrar kullanılmasını önlemek için e-posta adresinizin geri çevrilemez özetini (SHA-256) saklarız; bu özet hesabınızı silseniz de denemenin başladığı tarihten 2 yıl boyunca kalır.
+**Ücret:** Moyo Ebeveyn ücretsizdir; uygulamada satın alma ya da abonelik yoktur. Daha önce App Store'dan bir abonelik satın alındıysa satıcı Apple'dır; kart bilgileriniz bize gelmez, biz yalnız aboneliğin durumunu (ürün, dönem sonu, işlem kimliği) görürüz.
 
 **İzinler:** Mikrofon (sesli mesaj ve davranış kaydındaki ses kaydı için, yalnız siz kayda bastığınızda), fotoğraflar (mesaja fotoğraf eklemek için), bildirimler. İzinleri telefonunuzun ayarlarından istediğiniz an kapatabilirsiniz.
 
@@ -115,7 +117,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 
 **Davet bilgileri:** Uzman bir aileyi davet ederken ebeveynin adını ve e-postasını, çocuğun adını ya da takma adını ve yaş grubunu girer. Bu bilgi yalnız daveti iletmek ve ebeveynin onayına sunmak için tutulur. Kullanılmayan davet 3 günde, bağlanmış ama onaylanmamış davet en geç 30 günde silinir. Davet 3 gün geçerlidir; davet başına ebeveyne en çok 3 e-posta (ilk gönderim ve yeniden gönderimler) gider. Bu e-postalar reklam içermez; çocuğun adı ve sağlık bilgisi e-postaya yazılmaz.
 
-**Abonelik:** Klinik üyeliği App Store üzerinden satılır; kart bilgisi bize gelmez.
+**Üyelik:** Moyo Mercek 3 aileye kadar ücretsizdir; daha fazla aile için ücretli paket (Pro ya da Klinik) App Store üzerinden satılır; kart bilgisi bize gelmez. Paket bitince klinik ücretsiz plana döner; ilk bağlanan 3 aile dışındaki ailelerin verisi silinmez ama uzman o aileleri ücretli paket alınana kadar göremez.
 
 **Web:** Moyo Mercek'in web sürümü yalnız oturumu açık tutmak ve seçimlerinizi hatırlamak için zorunlu tarayıcı depolaması kullanır; analiz ya da reklam çerezi yoktur. Ayrıntı: Web Çerez Politikası (`cerez-clinicapp-web`).
 
@@ -135,8 +137,8 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 | Amaç | Hukuki sebep (KVKK) |
 |---|---|
 | Hesap açmak, aileyi ve çocuk profilini kurmak, çocuğun cihazını bağlamak, adım–onay–ödül akışını, mesajlaşmayı ve oyunu çalıştırmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
-| Aboneliği ve deneme süresini yönetmek | Sözleşmenin ifası (md. 5/2-c) |
-| Deneme hakkının kötüye kullanımını önlemek, kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
+| Üyeliği ve ücretsiz plan sınırını yönetmek | Sözleşmenin ifası (md. 5/2-c) |
+| Kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
 | İçeriksiz kullanım ölçümü, kimliksiz toplamlarla ürün geliştirme | Meşru menfaat (md. 5/2-f) |
 | Ödeme kayıtlarını saklamak, resmî makamların usulüne uygun taleplerini yanıtlamak, KVKK başvurularını yanıtlamak | Hukuki yükümlülük (md. 5/2-ç) |
 | Onay kayıtlarını ve ekip işlemleri kaydını hak ve savunmalarımız için saklamak | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e) |
@@ -213,10 +215,9 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Veri | Süre |
 |---|---|
 | Hesap, aile ve klinik verisi | Hesap silinene kadar; silince gecikmeden silinir |
-| Uzmanın aile kayıtları | Klinik ya da (tek kişilik klinikte) uzman hesabı silinene kadar. Ebeveyn paylaşımı geri alınca uzmanın erişimi biter; uzman o andan sonraki kayıtları göremez. Aile ya da çocuk profili silinince o çocuğa ait uzman kayıtları da silinir. Kliniğin denemesi ya da üyeliği bitince kayıtlar silinmez; uzmanın erişimi kapanır, üyelik yenilenince açılır |
+| Uzmanın aile kayıtları | Klinik ya da (tek kişilik klinikte) uzman hesabı silinene kadar. Ebeveyn paylaşımı geri alınca uzmanın erişimi biter; uzman o andan sonraki kayıtları göremez. Aile ya da çocuk profili silinince o çocuğa ait uzman kayıtları da silinir. Kliniğin ücretli paketi bitince kayıtlar silinmez; ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına uzmanın erişimi kapanır, ücretli paket alınınca açılır |
 | Kullanılmayan davet bilgisi | 3 gün; bağlanmış ama onaylanmamış davet en geç 30 gün |
 | Giriş kodu deneme kayıtları | 15 dakika ile 1 gün arası |
-| Deneme hakkı kaydı (e-posta özeti) | Denemenin başladığı tarihten 2 yıl |
 | Ekip işlemleri kaydı | 5 yıl; silinen kullanıcının e-postası bu kayda yazılmaz |
 | Abonelik ve ödeme kayıtları | 10 yıl (vergi ve ticaret mevzuatının istediği süre) |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
@@ -266,7 +267,7 @@ E-posta: `destek@moyoapp.com.tr` (kişisel veri başvurularında konu: "KVKK ba�
 1. **Uzman notlarında veri sorumlusu (4. bölüm):** kullanıcı kararı (20 Kasım 2026, avukat dosyası A.4): eski seçenek A seçildi, B silindi: uzmanın girdiği kayıtlarda uzman (klinik) veri sorumlusu, Moyo veri işleyen; uzman kaydı kendi beyanıyla ve sorumluluğunda girer, Moyo içeriği denetlemez ve doğrulamaz. Uzman Hizmet Sözleşmesi, Veri İşleme Eki, KVKK başvuru usulü (klinik yönlendirmesi) ve ihlal prosedürü buna göre eşitlendi (`hukuk_notlari.md` 5/1). Avukat teyidi.
 2. **Davranış kayıtları, davranış olayları, serbest metin:** kullanıcının konumu (20 Kasım 2026, A.2): kayıtlar ebeveynin uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır, özel nitelikli veri toplanmaz; 3. bölümde bu konum cümlesi yazıldı. Koruma ağı kaldı: serbest metne tanı, ilaç ya da sağlık bilgisi yazılmaması istenir, yazılırsa güvenlik önlemleri ve uzmanla paylaşımda açık rıza (`uzman-paylasim-v1`) yerinde. Konumumuz bu; md. 6 kapsamının teyidi avukatta. Ailenin kendi kullanımı için (paylaşım olmadan) ayrı açık rıza akışı yok (`00-olgular` §3); bu kayıtların aile içinde tutulmasının md. 6 karşısındaki dayanağı ve ayrı onay gerekip gerekmediği karara bağlanmalı. `02-ornekler` "davranış kayıtları: açık rıza" diyor; bu metin onları açık rıza tablosuna yalnız uzmanla paylaşım üzerinden koydu.
 3. **Özel nitelikli veri içerebilecek kayıtların yurt dışına aktarımı (10. bölüm köşeli parantez):** 2024 sonrası md. 9 + md. 6 birlikte; standart sözleşme yeterli mi, ayrıca açık rıza gerekir mi. Supabase bölgesi: Frankfurt, Almanya; AB bölgesi (10 Kasım 2026'da dolduruldu). 10. bölümün başına aktarımın amacı (hizmeti çalıştırmak: veritabanı, depolama, e-posta, ödeme, bildirim) yazıldı (20 Kasım 2026, C.13). Kullanıcı görüşü: Kurul bildirimi gerekmez; KVKK md. 9 standart sözleşme bildirimi yasal yükümlülük olabilir, teyit avukatta (metindeki bildirim cümlesi olduğu gibi bırakıldı).
-4. **Deneme hakkı e-posta özeti:** SHA-256 özeti tahmin edilebilir (e-posta adresleri sınırlı küme) olduğundan takma adlı kişisel veri sayılabilir; hesap silindikten sonra meşru menfaatle saklanması onaylanmalı. Süre: denemenin başladığı tarihten 2 yıl (kullanıcı 20 Kasım 2026'da `42` önerilerini uygun buldu; sistem `retention_run` `trial_history_days` 730).
+4. **(Kapandı, 8 Aralık 2026.) Deneme hakkı e-posta özeti:** deneme düzeni kalktığı için kayıt tutulmuyor; sunucu özeti yazmaz, eski satırlar silinir (`proposed/20261208100000_trial_history_stop.sql`). Metinden çıkarıldı.
 4a. **Saklama süreleri (12. bölüm, 20 Kasım 2026):** `[SÜRE]`'ler `42` §4 önerileriyle dolduruldu (kullanıcı: "uygun"); sistemdeki `retention_run` ayarlarıyla aynı (bildirim 365 gün, kullanım 760 gün ≈ 25 ay, denetim 1825 gün, KVKK 1095 gün, destek 730 gün). Ödeme olaylarının 10 yılı ve yedeklerin en çok 30 günü sistemde zamanlanmış iş değildir (ödeme olaylarında takma adlaştırma ve silme işi yok; yedek süresi Supabase planına bağlı). Bildirim kayıtları ve destek talepleri satırları tabloya eklendi. Üyeliği biten kliniğin kayıtları süresiz kalır (kullanıcı kararı; `42` satır 9a). Paylaşım bittikten sonra uzman kayıtları için `42` satır 9'daki "12 ay" önerisi sistemde yok; metne sistemin davranışı yazıldı (klinik silinene kadar).
 5. **Bildirim yolu ve planlanan araçlar:** (a) Expo yedek bildirim yolu (`00-olgular.md` §5) bildirim başlığını ve metnini (çocuk adı geçebilir) ABD'ye taşıyor; canlıda kapatılması ya da alt işleyen olarak kalması kararı; bildirim metnini en aza indirmek (ör. "Yeni bir bildirimin var") tercih edilebilir. (b) `CANLIYA_ALMA.md` 4. bölümde ParentApp ve ClinicApp için **Sentry + PostHog** planlanmış; eklenirse "üçüncü taraf analiz/izleme yok" cümlesi ve "Bir bakışta" kutusu değişmeli, ClinicApp web'de çerez onayı gerekir.
 6. **Aile ya da çocuk silinince uzman kayıtlarının silinmesi (12–13. bölüm):** Bugünkü sistemde uzmanın o çocuk için tuttuğu notlar, hedefler ve takip planı da siliniyor; metin bunu açıkça yazıyor. Kullanıcı kararı (20 Kasım 2026, B.8): sorun değil; uzmana kayıtta en baştan söylenir, uzmanın yasal kayıt ve saklama yükümlülüğü uzmandadır (Uzman Hizmet Sözleşmesi 6.4–6.4-a).

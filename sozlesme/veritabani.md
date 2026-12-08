@@ -302,8 +302,8 @@ SQL: `supabase/migrations/20261022100000_codes_15min.sql`, `20261022110000_subsc
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
 | `code_attempts` (+alan) | `ip` eklendi (IP başına sınır) | — | Yalnız fonksiyonlar | Kimse (istemci) |
-| `families.trial_started_at` | Deneme başlangıcı (e-posta doğrulama anı) | — | Sunucu tetikleyicisi | P (`family_access`) |
-| `trial_history` | Deneme almış e-postaların SHA-256 özeti (yeniden kayıtla yeni deneme alınmasın) | `email_hash`, `started_at` | Sunucu | Kimse. Hesap silinince kalır → gizlilik metnine yazılmalı |
+| `families.trial_started_at` | E-posta doğrulama anı (önce deneme başlangıcı; deneme 7 Aralık 2026'da kalktı, alan `pending` durumu ve panelin "e-posta doğrulandı" adımı için durur; `start_family_trial` yalnız bu alanı doldurur) | — | Sunucu tetikleyicisi | P (`family_access`) |
+| `trial_history` | **Kullanılmıyor (ÖNERİ `proposed/20261208100000_trial_history_stop.sql`, kullanıcı kararı 8 Aralık 2026):** deneme kalktığı için e-posta özeti yazılmaz ve okunmaz, var olan satırlar silinir; tablo, imha adımı 16 ve `email_hash` işlevleri durur. Önce: deneme almış e-postaların SHA-256 özeti (yeniden kayıtla yeni deneme alınmasın) | `email_hash`, `started_at` | Kimse (öneri uygulanınca) | Kimse |
 | `family_subscriptions` (+alan) | `billing`, `status`, `product_id`, `store_transaction_id`, `auto_renew`, `started_at` | — | Yalnız service role (`set_family_subscription`) | P (kendi ailesi) |
 | `app_config` | Uygulama ayarı (`billing`) | `key`, `value` (jsonb) | Yalnız SQL Editor | Giriş yapmış herkes (`billing`) |
 | `messages` (+alan) | `read_at`; `kind` += `sticker` | — | P/O INSERT (politika), `read_at` yalnız RPC | P (aile), O (kendi sohbeti) |

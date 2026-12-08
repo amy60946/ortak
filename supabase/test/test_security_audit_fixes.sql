@@ -366,12 +366,14 @@ insert into auth.users (id, is_anonymous, email, email_confirmed_at, raw_user_me
   ('00000000-0000-0000-0000-000000000071', false, 'a.b@googlemail.com', now(), '{"nickname":"Tekrar"}'),
   ('00000000-0000-0000-0000-000000000072', false, 'Eski.Ad+x@example.com', now(), '{"nickname":"Eski"}'),
   ('00000000-0000-0000-0000-000000000073', false, 'yeni@gmail.com', now(), '{"nickname":"Yeni"}');
-select tst.check((select f.trial_started_at < now() - interval '19 days' from public.families f join public.profiles p on p.family_id = f.id
-                  where p.id = '00000000-0000-0000-0000-000000000071'), '7: nokta / googlemail biçimi yeni deneme almaz');
-select tst.check((select f.trial_started_at < now() - interval '29 days' from public.families f join public.profiles p on p.family_id = f.id
-                  where p.id = '00000000-0000-0000-0000-000000000072'), '7: eski özetli kayıt yine eşleşir');
-select tst.check((select f.trial_started_at > now() - interval '1 hour' from public.families f join public.profiles p on p.family_id = f.id
-                  where p.id = '00000000-0000-0000-0000-000000000073'), '7: yeni adres yeni deneme alır');
+-- 8 Aralık 2026 (proposed/20261208100000_trial_history_stop.sql): deneme geçmişi aranmaz ve yazılmaz; özet işlevleri durur.
+-- Elle eklenen iki eski satır hiçbir kaydı etkilemez, yeni satır da oluşmaz.
+select tst.check((select count(*) = 3 and bool_and(f.trial_started_at > now() - interval '1 hour')
+                    from public.families f join public.profiles p on p.family_id = f.id
+                   where p.id in ('00000000-0000-0000-0000-000000000071', '00000000-0000-0000-0000-000000000072',
+                                  '00000000-0000-0000-0000-000000000073')),
+  '7: eski özet aranmaz; üç kayıt da doğrulama tarihinden başlar');
+select tst.check((select count(*) from public.trial_history) = 2, '7: kayıtta yeni e-posta özeti yazılmadı');
 
 -- =====================================================================
 -- 8. Sağlamlaştırma

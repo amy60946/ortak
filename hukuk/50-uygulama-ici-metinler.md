@@ -5,6 +5,7 @@
 > İç not — 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Ekran metinlerinde ad kuralı: aile uygulaması kendinden "Moyo" diye söz eder, başka uygulamadan anılırken "Moyo Ebeveyn"; çocuğun oyunu "Moyo Oyun"; uzman ürünü uzmana dönük metinde "Moyo Mercek", aileye dönük metinde "Moyo Uzman". Tablolardaki uygulama adları yeni adlarla; "… penceresi" iç addır. Avukat dosyasının kısa metin önerileri §15'te (kullanıcı kararı bekler).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo Mercek kayıtta aile bağı bilgisi (§1.2, B.8), belge yükleme kullanılmıyor (§12, §14), Moyo Ebeveyn bildirim ayarları ve tanıtım izni (§14.1, yeni; kullanıcı kararı 5a, D.16), tek iletişim adresi `destek@`.
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`): her zaman görünen hesap silme metinlerinden (§5.1, §5.2) eğitim ve ders sözleri çıktı; yalnız eğitime ve derslere ait metinler (§13 ebeveyn dersleri ve kaynak kütüphanesi, §15 satır 2'deki eğitim yanıtı) bayrak açıkken gösterilir. Özgün metin `hukuk/ek-ebeveyn-egitimi.md`.
+> 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme düzeni iki üründe kalktı. §5.1 alt kısım (e-posta özeti cümlesi; 8 Aralık 2026'da tümüyle çıktı, kayıt tutulmuyor: `proposed/20261208100000_trial_history_stop.sql`), §6.1 (Moyo Ebeveyn ücretsiz, üyelik ekranı yok), §6.2 (ücretsiz plan, Pro, Klinik), §7 (deneme bitişi bildirimi yerine Moyo Mercek ücretsiz plan metinleri).
 
 ## Kısaca
 
@@ -32,7 +33,7 @@
 
 | Anahtar | Belge | Uygulama | Onay ister |
 |---|---|---|---|
-| `kosullar-parentapp` | Moyo Ebeveyn Kullanım Koşulları (abonelik dahil) | parent | Evet |
+| `kosullar-parentapp` | Moyo Ebeveyn Kullanım Koşulları | parent | Evet |
 | `kosullar-gameapp` | Moyo Oyun Koşulları (veli çocuk adına onaylar) | child (onay Moyo Ebeveyn'de) | Evet |
 | `sozlesme-uzman` | Moyo Mercek Uzman Hizmet Sözleşmesi | clinic | Evet |
 | `veri-isleme-eki` | Veri İşleme Eki (sözleşmenin Ek-1'i) | clinic | Evet |
@@ -251,7 +252,7 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 > Ailende {diğer_ebeveyn} da var. Aile, çocuklar ve kayıtlar onda kalır.
 
 **Her iki durumda alt kısım:**
-> Kanunen saklamamız gereken ödeme kayıtları ve ekip işlem kaydı, e-posta adresin çıkarılarak süresi dolana kadar tutulur. Ücretsiz deneme hakkının tekrar kullanılmaması için e-posta adresinin geri çevrilemez bir özeti saklanır. <u>Ayrıntı</u>
+> Kanunen saklamamız gereken ödeme kayıtları ve ekip işlem kaydı, e-posta adresin çıkarılarak süresi dolana kadar tutulur. <u>Ayrıntı</u>
 >
 > **Bu işlem geri alınamaz.** Onaylamak için **SİL** yaz: [ ______ ]
 >
@@ -284,31 +285,13 @@ Alt kısım, onay ve düğme 5.1 ile aynı.
 
 Hesap silme ekranı yoktur (çocuğun hesabı yok). Ebeveyn kapısı › Bilgi ekranında cihaz bağlantısının kaldırılması ve silme yolu anlatılır (bkz. 10). Moyo Ebeveyn'de tek çocuk profilini silme ekranı bugün yok (`README.md` sorun 5); yapılınca metin "Moyo Ebeveyn › Aile › çocuk › Profili sil" olur.
 
-## 6. Abonelik ekranı (Apple 3.1.2)
+## 6. Üyelik ekranı (Apple 3.1.2)
 
 ### 6.1 Moyo Ebeveyn
 
-| Uygulama | Ekran | Bağlı belge |
-|---|---|---|
-| Moyo Ebeveyn | Aile › Hesap › Üyelik; deneme bitince açılışta | `kosullar-parentapp`, `gizlilik` |
+Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üyelik ekranı, ücret bantları ve kilitler gösterilmez (uzaktan ayar bayrağı `parent_paywall` kapalı; `sozlesme/akislar.md` 5.8a). Ücretli bir özellik gelirse önce bu bölüm ve `kosullar-parentapp` 8.1 yeniden yazılır; ebeveynden ayrıca onay istenir.
 
-> **[PLAN ADI]**
-> Bütün aile için: birden çok çocuk, sınırsız rutin ve adım, ödüller ve Güneş Taşı, mesajlar, davranış kayıtları.
->
-> ○ **Aylık** — {fiyat_aylık} / ay (KDV dahil)
-> ○ **Yıllık** — {fiyat_yıllık} / yıl (aylık {aylık_karşılık})
->
-> [ {seçilen_fiyat} ile abone ol ]
->
-> Ödeme, satın almayı onayladığında Apple hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir; yenileme ücreti dönemin son 24 saati içinde alınır. Aboneliğini iPhone Ayarlar › [adın] › Abonelikler'den ya da aşağıdaki "Aboneliği yönet" ile istediğin an iptal edebilirsin; iptal, ödenmiş dönemin sonunda geçerli olur. İade talepleri Apple'ın kurallarına göre Apple'a yapılır.
->
-> <u>Kullanım Koşulları</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
->
-> <small>Şimdilik ücretsiz devam et</small>
-
-- Fiyatlar mağazanın yerel fiyatından okunur; ekranda sabit fiyat yazılmaz.
-- Plan adı, süre ve fiyat düğmeden önce ve en az düğme kadar görünür olmalı.
-- "Şimdilik ücretsiz devam et" altındaki not: "Ücretsiz planda 1 çocuk ve 3 etkin adımla devam edersin; ödüller, mesajlar ve davranış kayıtları kapalıdır."
+Önceden satın alınmış bir aboneliği olan ebeveyn için hesap silme ekranındaki kutu (§5.1, "Aktif mağaza aboneliği varsa") yerinde kalır.
 
 ### 6.2 Moyo Mercek
 
@@ -316,35 +299,34 @@ Hesap silme ekranı yoktur (çocuğun hesabı yok). Ebeveyn kapısı › Bilgi e
 |---|---|---|
 | Moyo Mercek (iPad/iPhone) | Üyelik (yalnız klinik sahibi) | `sozlesme-uzman`, `gizlilik` |
 
-6.1 ile aynı yapı; paketler "Bireysel" ve "Klinik", her biri aylık ve yıllık, içerik listesi `billing_plans`'tan.
+> **Ücretsiz plan** · 3 aileye kadar (bütün özellikler açık; ekip hesabında kliniğin toplamı)
+> **Pro** · sınırsız aile · 1 uzman
+> **Klinik** · sınırsız aile · 10 uzmana kadar
+>
+> ○ **Aylık** — {fiyat_aylık} / ay (KDV dahil)
+> ○ **Yıllık** — {fiyat_yıllık} / yıl (aylık {aylık_karşılık})
+>
+> [ {seçilen_fiyat} ile {paket} al ]
+>
+> Ödeme, satın almayı onayladığında Apple hesabından alınır. Üyelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir; yenileme ücreti dönemin son 24 saati içinde alınır. Üyeliğini iPhone/iPad Ayarlar › [adın] › Abonelikler'den ya da aşağıdaki "Aboneliği yönet" ile istediğin an iptal edebilirsin; iptal, ödenmiş dönemin sonunda geçerli olur. İade talepleri Apple'ın kurallarına göre Apple'a yapılır. Üyelik bitince ücretsiz plana dönersin: ilk bağlanan 3 aile açık kalır, öteki aileler kilitlenir; verilerin silinmez.
+>
+> <u>Uzman Hizmet Sözleşmesi</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
 
+- Paketler "Pro" (1 Aralık 2026'ya kadar adı "Bireysel") ve "Klinik", her biri aylık ve yıllık; içerik listesi `billing_plans`'tan. Fiyatlar mağazanın yerel fiyatından okunur; ekranda sabit fiyat yazılmaz.
+- Paket adı, süre ve fiyat düğmeden önce ve en az düğme kadar görünür olmalı.
 - **Ekip üyesine:** fiyat gösterilmez. Metin: "Klinik üyeliğini klinik sahibi ({ad}) yönetir."
 - **Web:** satın alma yok. Metin: "Üyeliği iPhone ya da iPad'deki Moyo Mercek'ten alabilirsin. Üyelik hesabına bağlıdır; web'de de açılır."
 
-## 7. Deneme bitişi bildirimi
+## 7. Ücretsiz plan metinleri (Moyo Mercek)
 
-Deneme App Store denemesi değildir: kart istenmez, süre bitince **kendiliğinden ücret alınmaz**. Metinler buna göre yazıldı.
+7 Aralık 2026'ya kadar bu bölüm deneme bitişi bildirimini anlatıyordu; deneme düzeni iki üründe kalktı ve hatırlatmaları kapandı (`sozlesme/akislar.md` 5.8a). Sayı metne sabit yazılmaz; sunucunun döndürdüğü `family_limit` kullanılır (bugün 3).
 
-| Uygulama | Ne zaman | Kanal |
-|---|---|---|
-| Moyo Ebeveyn (deneme 14 gün; başka bir ailenin davet koduyla 21 gün) | Bitimden **3 gün önce**, tek ve tarafsız hatırlatma (kullanıcı kararı 18 Kasım 2026, `sozlesme/akislar.md` 25); bitince açılışta aşağıdaki not | Anlık bildirim + uygulama içi bildirim; e-posta "deneme bitiyor" sonraki aşamada (`akislar.md` 25 aşama 3; `CANLIYA_ALMA.md` 1.3) |
-| Moyo Mercek (deneme 14 gün) | Bitimden 3 gün önce, tek hatırlatma (aynı karar; cihazda planlanır, hafta sonuna denk gelirse önceki cuma; bayrak `lifecycle_nudges`) | Aynı |
-
-Gün sayısı metne sabit yazılmaz (`{gün}`); deneme süresi aileye göre değişir (14 ya da 21 gün).
-
-**Moyo Ebeveyn — bitmeden:**
-- Başlık: Denemenin bitmesine {gün} gün kaldı
-- Metin: Bittiğinde ücretsiz planla devam edersin; senden kendiliğinden ücret alınmaz. Premium'u sürdürmek istersen üyelik ekranına bak.
-
-**Moyo Ebeveyn — bitince (açılışta, 6.1 ekranının üstünde):**
-> **Deneme süren bitti.** Ücretsiz planda 1 çocuk ve 3 etkin adımla devam edebilirsin; ödüller, mesajlar ve davranış kayıtları kapanır. Verilerin silinmez.
-
-**Moyo Mercek — bitmeden:**
-- Başlık: Denemenin bitmesine {gün} gün kaldı
-- Metin: Deneme bitince danışan kayıtlarına erişim, üyelik alınana kadar kapanır. Verilerin silinmez; kendiliğinden ücret alınmaz.
-
-**Moyo Mercek — bitince:**
-> **Deneme süren bitti.** Üyelik alana kadar danışanlar, notlar, hedefler, öneriler ve davetler kapalı. Verilerin silinmedi; üyelik alınca kaldığın yerden devam edersin.
+| Yer | Metin |
+|---|---|
+| Üyelik durum satırı | "Ücretsiz plan · 3 aileye kadar" / "Pro · sınırsız aile" |
+| 4. aile daveti | "Ücretsiz planda 3 aileye kadar çalışabilirsin. 4. aile için Pro'ya geç." |
+| Panoda kilitli aile satırı | "Kilitli · Pro'yla açılır" (dokununca Üyelik ekranı) |
+| Yönetim panelinden verilen süreli ek erişim | "Sınırsız erişim açık · {tarih} tarihine kadar" (sayaç yok; süre bitince ücretsiz plan) |
 
 ## 8. İnci ve Güneş Taşı bilgi notu (görünen ad İnci: 3 Kasım 2026; teknik ad coin)
 
@@ -549,9 +531,9 @@ Kaynak: avukat dosyası ("takip platformu" konumu; `sozlesme/hukuk_notlari.md` M
 ## Avukata notlar
 
 1. **Kayıt ekranında aydınlatma (karar önerisi uygulandı 27 Ekim 2026: kutusuz satır + "gösterildi" kaydı; avukat teyit etsin):** "Aydınlatma Metni'ni okudum" kutusu onay (rıza) gibi algılanabilir. Kutu yerine yalnız bağlantı + "gösterildi" kaydı mı yeterli, yoksa kutu ispat için mi tutulmalı? `tools/legal_seed.py` aydınlatmaları "onay ister" (okundu) olarak yüklüyor; `22-uzman-hizmet-sozlesmesi.md` Ek-3 ise Moyo Mercek'te aydınlatmayı kutusuz bir satır olarak öneriyor. İkisinden biri seçilip iki belge eşitlenmeli.
-2. **Abonelik ekranı (6):** Apple'ın yenileme ve iptal bilgisi kendi cümlelerimizle yazıldı; 6502 s. Kanun ve Abonelik Sözleşmeleri Yönetmeliği açısından ekranda ayrıca bulunması gereken bir bilgi (ör. cayma hakkı istisnası, satıcının Apple olduğu) var mı? Deneme sunucu tarafında, kartsız ve ücretsiz bitiyor; ileride App Store "ücretsiz deneme" teklifine geçilirse 6–7. bölüm metinleri değişmeli.
+2. **Abonelik ekranı (6):** Apple'ın yenileme ve iptal bilgisi kendi cümlelerimizle yazıldı; 6502 s. Kanun ve Abonelik Sözleşmeleri Yönetmeliği açısından ekranda ayrıca bulunması gereken bir bilgi (ör. cayma hakkı istisnası, satıcının Apple olduğu) var mı? 7 Aralık 2026'dan beri deneme yok; Moyo Ebeveyn'de satış yok, Moyo Mercek'te ücretsiz plan + Pro / Klinik. Satın alma ekranının son cümlesi ("Üyelik bitince ücretsiz plana dönersin …") 8 Aralık 2026'da eklendi; Moyo Mercek üyelik ekranına bir sonraki sürümde işlenir (`DURUM.md`).
 3. **Moyo Oyun koşulları güncellenince oyun kilitlensin mi (2):** Veli yeni sürümü Moyo Ebeveyn'de onaylayana kadar çocuğun oyunu kilitlenmiyor (öneri: çocuğu cezalandırmamak). Bu, eski sürümle kullanımın sürmesi demek; hukuken kabul edilebilir mi?
-4. **Hesap silmede kalanlar (5):** "Ödeme kayıtları, ekip işlem kaydı ve deneme e-posta özeti kalır" cümlesi `42-saklama-imha-politikasi.md` süreleriyle birlikte onaylanmalı.
+4. **Hesap silmede kalanlar (5):** "Ödeme kayıtları ve ekip işlem kaydı kalır" cümlesi (8 Aralık 2026: e-posta özeti cümleden çıktı, kayıt tutulmuyor) `42-saklama-imha-politikasi.md` süreleriyle birlikte onaylanmalı.
 5. **Ürün kararı / teyit gerekenler (yazılım):** Ekip sahibi silinince "kliniğe ait kayıtlar klinikte kalır" cümlesi sunucu davranışıyla teyit edilmeli. `kvkk_requests`'te çocuk alanı yok; "Kimin için?" seçimi bugün açıklamaya yazılıyor (ayrı sütun önerisi). Moyo Ebeveyn'de tek çocuk profilini silme ekranı yok (`README.md` sorun 5); 5.3 ve 10. bölüm buna göre yazıldı.
 6. **Hesap silmede uzman kayıtları (5.1):** Ebeveyne "uzmanın bu çocuklar için tuttuğu notlar da silinir" deniyor (bugünkü sistem). Kullanıcı kararı (20 Kasım 2026, B.8): sorun değil; uzmana kayıtta en baştan söylenir (§1.2).
 7. **Karşılama anketi zorunlu oldu (Moyo Mercek, 28 Ekim 2026):** "Şimdilik geç" kaldırıldı. Aydınlatma metni ankete "isteğe bağlı" diyor ve dayanağı meşru menfaat (ürün geliştirme). Ürün araştırması için zorunlu veri toplamak ölçülülük ilkesiyle (KVKK md. 4) çelişebilir. Öneri: ekran kalsın ama her soruda "söylemek istemiyorum / diğer" seçeneği olsun (Joon'daki gibi, `03` J2); yoksa aydınlatma "zorunlu" olarak düzeltilip amacı (ör. meslek → şablon önerisi) somut yazılmalı.
