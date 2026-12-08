@@ -509,8 +509,17 @@ alter table public.parent_trainings disable trigger parent_trainings_client_time
 update public.parent_trainings set activated_at = '-infinity' where id = '00000000-0000-0000-0000-0000000077a1';
 alter table public.parent_trainings enable trigger finite_time_guard;
 alter table public.parent_trainings enable trigger parent_trainings_client_time;
+-- aynı bozukluk aileye giden öneride (huni adımı "İlk rutin önerisi", proposed/20261208120000_funnel_free_plans.sql)
+alter table public.clinic_task_suggestions disable trigger finite_time_guard;
+alter table public.clinic_task_suggestions disable trigger clinic_task_suggestions_client_time;
+insert into public.clinic_task_suggestions (link_id, clinic_id, family_id, child_id, title, status, created_by, created_at)
+  select l.id, l.clinic_id, l.family_id, l.child_id, 'Bozuk öneri', 'pending', '00000000-0000-0000-0000-000000000089', '-infinity'
+    from public.clinic_links l where l.id = '00000000-0000-0000-0000-0000000033a1';
+alter table public.clinic_task_suggestions enable trigger finite_time_guard;
+alter table public.clinic_task_suggestions enable trigger clinic_task_suggestions_client_time;
 select tst.check(public.funnel_clinic_steps('00000000-0000-0000-0000-000000000089') ? 'signup'
-             and not (public.funnel_clinic_steps('00000000-0000-0000-0000-000000000089') ? 'first_training'), '10b: huni adımı sonsuz zamanı almaz');
+             and not (public.funnel_clinic_steps('00000000-0000-0000-0000-000000000089') ?| array['first_training', 'first_suggestion']),
+                 '10b: huni adımı sonsuz zamanı almaz');
 set role authenticated;
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f1');
 select tst.check(public.admin_funnel('clinic', current_date - 30, current_date) is not null, '10b: admin_funnel(clinic) sonsuz değerle çalışır');
