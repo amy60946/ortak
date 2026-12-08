@@ -97,7 +97,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 
 **Uzman paylaşımı ve takip planı:** Uzmanla paylaşım onaylarınız (hangi metnin hangi sürümünü, ne zaman onayladığınız); uzmanın gönderdiği takip planını uygulama kayıtlarınız ("bugün uyguladım", zorluk derecesi, uygulayamama nedeni). Ayrıntı 8. bölümde.
 
-**Ücret:** Moyo Ebeveyn ücretsizdir; uygulamada satın alma ya da abonelik yoktur. Daha önce App Store'dan bir abonelik satın alındıysa satıcı Apple'dır; kart bilgileriniz bize gelmez, biz yalnız aboneliğin durumunu (ürün, dönem sonu, işlem kimliği) görürüz. E-posta adresinizi doğruladığınızda, aynı adresle daha önce hesap açılıp açılmadığını ayırt etmek için adresin geri çevrilemez özetini (SHA-256) saklarız; bu özet hesabınızı silseniz de doğrulama tarihinden 2 yıl boyunca kalır.
+**Ücret:** Moyo Ebeveyn ücretsizdir; uygulamada satın alma ya da abonelik yoktur. Daha önce App Store'dan bir abonelik satın alındıysa satıcı Apple'dır; kart bilgileriniz bize gelmez, biz yalnız aboneliğin durumunu (ürün, dönem sonu, işlem kimliği) görürüz.
 
 **İzinler:** Mikrofon (sesli mesaj ve davranış kaydındaki ses kaydı için, yalnız siz kayda bastığınızda), fotoğraflar (mesaja fotoğraf eklemek için), bildirimler. İzinleri telefonunuzun ayarlarından istediğiniz an kapatabilirsiniz.
 
@@ -134,7 +134,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 |---|---|
 | Hesap açmak, aileyi ve çocuk profilini kurmak, çocuğun cihazını bağlamak, adım–onay–ödül akışını, mesajlaşmayı ve oyunu çalıştırmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
 | Üyeliği ve ücretsiz plan sınırını yönetmek | Sözleşmenin ifası (md. 5/2-c) |
-| Bir e-posta adresiyle daha önce hesap açılıp açılmadığını ayırt etmek, kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
+| Kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
 | İçeriksiz kullanım ölçümü, kimliksiz toplamlarla ürün geliştirme | Meşru menfaat (md. 5/2-f) |
 | Ödeme kayıtlarını saklamak, resmî makamların usulüne uygun taleplerini yanıtlamak, KVKK başvurularını yanıtlamak | Hukuki yükümlülük (md. 5/2-ç) |
 | Onay kayıtlarını ve ekip işlemleri kaydını hak ve savunmalarımız için saklamak | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e) |
@@ -214,7 +214,6 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Uzmanın aile kayıtları | Klinik ya da (tek kişilik klinikte) uzman hesabı silinene kadar. Ebeveyn paylaşımı geri alınca uzmanın erişimi biter; uzman o andan sonraki kayıtları göremez. Aile ya da çocuk profili silinince o çocuğa ait uzman kayıtları da silinir. Kliniğin ücretli paketi bitince kayıtlar silinmez; ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına uzmanın erişimi kapanır, ücretli paket alınınca açılır |
 | Kullanılmayan davet bilgisi | 3 gün; bağlanmış ama onaylanmamış davet en geç 30 gün |
 | Giriş kodu deneme kayıtları | 15 dakika ile 1 gün arası |
-| E-posta özeti kaydı | E-posta adresinin doğrulandığı tarihten 2 yıl (hesap silinse de) |
 | Ekip işlemleri kaydı | 5 yıl; silinen kullanıcının e-postası bu kayda yazılmaz |
 | Abonelik ve ödeme kayıtları | 10 yıl (vergi ve ticaret mevzuatının istediği süre) |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
@@ -305,7 +304,7 @@ values ('aydinlatma-ebeveyn', 'v1', 'Moyo Ebeveyn Aydınlatma Metni', '{parent}'
 | Kategori | Veriler |
 |---|---|
 | **Kimlik ve iletişim** | Adınız, takma adınız, seçtiğiniz simge, e-posta adresiniz |
-| **Hesap güvenliği** | Şifreniz (yalnız kimlik doğrulama hizmetinde, geri çevrilemez biçimde özetlenmiş olarak; biz göremeyiz), oturum bilgisi, kod giriş denemeleri (IP adresi dahil), e-posta özeti kaydı (e-posta adresinizin geri çevrilemez özeti) |
+| **Hesap güvenliği** | Şifreniz (yalnız kimlik doğrulama hizmetinde, geri çevrilemez biçimde özetlenmiş olarak; biz göremeyiz), oturum bilgisi, kod giriş denemeleri (IP adresi dahil) |
 | **Aile ve çocuk profili** | Aile adı; çocuğun adı ya da takma adı, simgesi, yaş grubu; isteğe bağlı cinsiyet ve doğum günü |
 | **Rutin ve ödül kayıtları** | Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri; onay ya da ret kararınız ve isteğe bağlı notunuz; coin hareketleri; Güneş Taşı hareketleri (taş düşürürken yazdığınız neden dahil); ödülleriniz ve çocuğun ödül istekleri; kendi adımlarınız, Güneş Taşlarınız ve çocuğunuza oyunda gönderdiğiniz hediyeler |
 | **Mesajlar** | Siz ve çocuğunuz arasındaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar; okundu bilgisi |
@@ -338,7 +337,7 @@ Her işlemin dayanağı KVKK'daki şu şartlardır: **md. 5/2-c** sözleşmenin 
 | 10 | Önceki uzmanın kayıtlarını yeni uzmana açmak | Önceki uzman kayıtları | md. 6/3-a açık rıza (`uzman-gecis-v1`) |
 | 11 | Uzman davetini size iletmek ve hesabınızla eşleştirmek | Uzmanın davetle getirdiği bilgiler | md. 5/2-f * |
 | 12 | Önceden satın alınmış aboneliğin durumunu yönetmek | Abonelik | md. 5/2-c; kayıtların saklanması md. 5/2-ç |
-| 13 | Bir e-posta adresiyle daha önce hesap açılıp açılmadığını ayırt etmek | E-posta özeti | md. 5/2-f |
+| 13 | Bu satır kaldırılmıştır (deneme hakkı kaydı artık tutulmuyor) | — | — |
 | 14 | Bildirim göndermek (cihazınızda izin verdiyseniz; hangi bildirimlerin geleceğini, ör. çocuğun oyunda işaretlediği adım bildirimlerini, Moyo Ebeveyn'in ayarlarından siz açıp kapatırsınız; tanıtım ve kampanya bildirimleri yalnız ayrı izninizle gelir, bu izin kapalı başlar) | Bildirim jetonu | md. 5/2-c |
 | 15 | Hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek | Kullanım kayıtları | md. 5/2-f |
 | 16 | Güvenlik: kod deneme sınırı, kötüye kullanım incelemesi, denetim kaydı | Hesap güvenliği, destek ve denetim | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) ve md. 5/2-f |
@@ -411,7 +410,6 @@ Hukuki sebepler 4. maddededir.
 | Uzmanla paylaşım | Paylaşımı durdurana kadar. Uzmanın kendi notları: klinik ya da tek kişilik klinikte uzman hesabı silinene kadar |
 | Uzman davetindeki bilgiler (e-posta, çocuk adı) | 3 gün (ailenize bağlanmamış davet) / en geç 30 gün (bağlanmış ama onaylanmamış davet) |
 | Kod deneme kayıtları (IP dahil) | 15 dakika – 1 gün |
-| E-posta özeti kaydı | E-posta adresinizin doğrulandığı tarihten 2 yıl — hesap silinse de bu süre boyunca kalır |
 | Denetim kaydı | 5 yıl — silinen kullanıcının e-postası yazılmaz |
 | Abonelik ve ödeme olayları | 10 yıl (vergi ve ticaret mevzuatı) |
 | Bildirimler | 12 ay; isterseniz daha önce silersiniz |
@@ -887,25 +885,11 @@ values ('kosullar-parentapp', 'v1', 'Moyo Ebeveyn Kullanım Koşulları', '{pare
 
 8.1. **Moyo Ebeveyn ücretsizdir.** Moyo Ebeveyn'in bütün özellikleri ücretsizdir; uygulamada satın alma ya da abonelik yoktur. İleride ücretli bir özellik ya da abonelik sunarsak bunu önceden bildiririz ve o özellik için ayrıca onayınızı isteriz; onayınız olmadan sizden ücret alınmaz.
 
-8.2. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.3. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.4. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.5. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.6. Bu madde 7 Aralık 2026'da kaldırılmıştır.
+8.2–8.6. Bu maddeler 7 Aralık 2026'da kaldırılmıştır (deneme, ücretsiz plan sınırları, klinik üzerinden tam özellik, satın alma ve otomatik yenileme).
 
 8.7. **Önceden satın alınmış abonelik.** Daha önce App Store'dan bir Moyo aboneliği satın aldıysanız satıcı Apple'dır ve abonelik siz kapatana kadar Apple'ın kurallarına göre kendiliğinden yenilenebilir. Yenilemeyi iPhone'da **Ayarlar › [adınız] › Abonelikler › Moyo › Aboneliği İptal Et** yoluyla kapatabilirsiniz. **Uygulamayı ya da hesabınızı silmek aboneliği iptal etmez.** İade talepleri Apple'ın iade politikasına göre Apple'a yapılır (reportaproblem.apple.com); başvurunuzda `destek@moyoapp.com.tr` üzerinden yardımcı oluruz. Kanundan doğan haklarınız saklıdır.
 
-8.8. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.9. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.10. Bu madde 7 Aralık 2026'da kaldırılmıştır. Aile davet et programı kapanmıştır; yeni aile davet kodu üretilemez ve kullanılamaz.
-
-8.11. Bu madde 7 Aralık 2026'da kaldırılmıştır.
+8.8–8.11. Bu maddeler 7 Aralık 2026'da kaldırılmıştır (cayma ve iade, satın alımları geri yükleme, aile davet et, indirim teklifleri). Aile davet et programı kapanmıştır; yeni aile davet kodu üretilemez ve kullanılamaz.
 
 ### 9. Coin, Güneş Taşı ve ödüller
 
@@ -1327,7 +1311,7 @@ values ('sozlesme-uzman', 'v1', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clini
 
 10.5. **Otomatik yenileme ve iptal.** App Store üyelikleri, iptal edilmedikçe her dönem sonunda aynı süre için otomatik yenilenir ve ücret Apple hesabına yansıtılır. Klinik sahibi üyeliğini her zaman Apple hesabının abonelik ayarlarından (iPhone/iPad: Ayarlar › Apple hesabı › Abonelikler) iptal edebilir; yenilemenin durması için iptalin Apple'ın belirlediği süre içinde (bugün dönem bitiminden en az 24 saat önce) yapılması gerekir. İptal, ödenmiş dönemin sonunda geçerli olur. Moyo Mercek hesabını silmek üyeliği kendiliğinden iptal etmez.
 
-10.6. **Elle tanımlanan üyelik ve ek erişim.** Platform; pilot çalışma, kurumsal anlaşma ya da benzeri durumlarda kliniğe yönetim paneli üzerinden süreli üyelik tanımlayabilir. Bu üyeliğin koşulları ve süresi uzmana ayrıca yazılı olarak bildirilir. Moyo dilediğinde bir kliniğe süreli ek erişim de tanıyabilir. Süre sonunda ücretli pakete geçilmezse klinik madde 10.7'ye göre ücretsiz plana döner.
+10.6. **Elle tanımlanan üyelik ve ek erişim.** Platform; pilot çalışma, kurumsal anlaşma ya da benzeri durumlarda kliniğe yönetim paneli üzerinden süreli üyelik tanımlayabilir. Bu üyeliğin koşulları ve süresi uzmana ayrıca yazılı olarak bildirilir. Platform, kendi takdiriyle bir kliniğe süreli ek erişim de tanıyabilir; bu sürede kliniğin bütün aileleri açıktır. Süre sonunda ücretli pakete geçilmezse klinik madde 10.7'ye göre ücretsiz plana döner.
 
 10.7. **Üyelik bitince.** Bir klinikte ücretli paketin ya da elle tanımlanan üyeliğin süresi biterse klinik ücretsiz plana döner. Paylaşımı süren aileler arasından klinikle ilk bağlanan 3 aile açık kalır; öteki aileler kilitlenir (madde 10.12). Veriler silinmez; madde 14.4'e göre saklanır ve ücretli paket alınınca bütün aileler kaldığı yerden yeniden açılır. Pro paketi biten klinikte ekip üyelerinin erişimi kapalıdır.
 

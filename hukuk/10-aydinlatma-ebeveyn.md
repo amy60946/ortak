@@ -8,6 +8,7 @@
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo/Platform tanımı (2), genel ilke (1.4), konum cümlesi (Kısaca, 3), bildirim ayarları (4 satır 14), uzmanın gördükleri listesi `uzman-paylasim-v1` ile eşitlendi (5.3), belge rozeti çıktı (5.3), aktarım amacı (5.6), saklama süreleri dolduruldu ve ailenin kendi kayıtları (3A) yazıldı (7).
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); 3 (Ebeveyn eğitimi satırı), 4. tablonun 3. ve 8. satırı (satır numaraları değişmedi), 5.1, 5.3, 5.6 ve 7'den çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): Moyo Ebeveyn ücretsiz, deneme ve davet ödülü kalktı. 2. bölüm (hesap güvenliği, abonelik satırı), 4. bölüm amaç 12–13, 5. bölüm Apple paragrafı, 7. bölüm e-posta özeti satırı. Sürüm v1 kaldı.
+> 8 Aralık 2026: deneme geçmişi (e-posta özeti, `trial_history`) kaydı kalktı (kullanıcı kararı, Koordinatör 3: "Durdur ve sil"; `supabase/proposed/20261208100000_trial_history_stop.sql`, uygulanmadı; uygulanınca sunucu özeti yazmaz, eski satırlar silinir). Bu metinden e-posta özeti satırları çıkarıldı; yasal tohum bu SQL'den SONRA çalıştırılır.
 
 ## Kısaca
 
@@ -48,7 +49,7 @@
 | Kategori | Veriler |
 |---|---|
 | **Kimlik ve iletişim** | Adınız, takma adınız, seçtiğiniz simge, e-posta adresiniz |
-| **Hesap güvenliği** | Şifreniz (yalnız kimlik doğrulama hizmetinde, geri çevrilemez biçimde özetlenmiş olarak; biz göremeyiz), oturum bilgisi, kod giriş denemeleri (IP adresi dahil), e-posta özeti kaydı (e-posta adresinizin geri çevrilemez özeti) |
+| **Hesap güvenliği** | Şifreniz (yalnız kimlik doğrulama hizmetinde, geri çevrilemez biçimde özetlenmiş olarak; biz göremeyiz), oturum bilgisi, kod giriş denemeleri (IP adresi dahil) |
 | **Aile ve çocuk profili** | Aile adı; çocuğun adı ya da takma adı, simgesi, yaş grubu; isteğe bağlı cinsiyet ve doğum günü |
 | **Rutin ve ödül kayıtları** | Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri; onay ya da ret kararınız ve isteğe bağlı notunuz; coin hareketleri; Güneş Taşı hareketleri (taş düşürürken yazdığınız neden dahil); ödülleriniz ve çocuğun ödül istekleri; kendi adımlarınız, Güneş Taşlarınız ve çocuğunuza oyunda gönderdiğiniz hediyeler |
 | **Mesajlar** | Siz ve çocuğunuz arasındaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar; okundu bilgisi |
@@ -81,7 +82,7 @@ Her işlemin dayanağı KVKK'daki şu şartlardır: **md. 5/2-c** sözleşmenin 
 | 10 | Önceki uzmanın kayıtlarını yeni uzmana açmak | Önceki uzman kayıtları | md. 6/3-a açık rıza (`uzman-gecis-v1`) |
 | 11 | Uzman davetini size iletmek ve hesabınızla eşleştirmek | Uzmanın davetle getirdiği bilgiler | md. 5/2-f * |
 | 12 | Önceden satın alınmış aboneliğin durumunu yönetmek | Abonelik | md. 5/2-c; kayıtların saklanması md. 5/2-ç |
-| 13 | Bir e-posta adresiyle daha önce hesap açılıp açılmadığını ayırt etmek | E-posta özeti | md. 5/2-f |
+| 13 | Bu satır kaldırılmıştır (deneme hakkı kaydı artık tutulmuyor) | — | — |
 | 14 | Bildirim göndermek (cihazınızda izin verdiyseniz; hangi bildirimlerin geleceğini, ör. çocuğun oyunda işaretlediği adım bildirimlerini, Moyo Ebeveyn'in ayarlarından siz açıp kapatırsınız; tanıtım ve kampanya bildirimleri yalnız ayrı izninizle gelir, bu izin kapalı başlar) | Bildirim jetonu | md. 5/2-c |
 | 15 | Hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek | Kullanım kayıtları | md. 5/2-f |
 | 16 | Güvenlik: kod deneme sınırı, kötüye kullanım incelemesi, denetim kaydı | Hesap güvenliği, destek ve denetim | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) ve md. 5/2-f |
@@ -154,7 +155,6 @@ Hukuki sebepler 4. maddededir.
 | Uzmanla paylaşım | Paylaşımı durdurana kadar. Uzmanın kendi notları: klinik ya da tek kişilik klinikte uzman hesabı silinene kadar |
 | Uzman davetindeki bilgiler (e-posta, çocuk adı) | 3 gün (ailenize bağlanmamış davet) / en geç 30 gün (bağlanmış ama onaylanmamış davet) |
 | Kod deneme kayıtları (IP dahil) | 15 dakika – 1 gün |
-| E-posta özeti kaydı | E-posta adresinizin doğrulandığı tarihten 2 yıl — hesap silinse de bu süre boyunca kalır |
 | Denetim kaydı | 5 yıl — silinen kullanıcının e-postası yazılmaz |
 | Abonelik ve ödeme olayları | 10 yıl (vergi ve ticaret mevzuatı) |
 | Bildirimler | 12 ay; isterseniz daha önce silersiniz |
@@ -216,7 +216,7 @@ Yürürlük tarihi: `[YÜRÜRLÜK TARİHİ]`
 5. **Yurt dışı aktarım:** Supabase bölgesi (Frankfurt, Almanya; AB bölgesi); 2024 sonrası md. 9'da standart sözleşme + 5 iş günü bildirim özel nitelikli veri içerebilecek kayıtlar için de yeterli mi; Apple (bildirim) ve RevenueCat'in rolü (veri işleyen mi, bağımsız veri sorumlusu mu). `hukuk_notlari.md` I2'deki "sağlık verisi için ayrıca açık rıza" cümlesi yeni md. 9 düzeninde gerekli mi?
 6. **Uygulama içi KVKK başvurusu henüz yok** (yönetim paneli "KVKK talepleri" Faz 2; `kvkk_requests` tablosu yok). Canlıdan önce yapılmalı ya da 10.1'den çıkarılmalı. KEP adresi gerekli mi?
 7. **Üçüncü taraf analiz çelişkisi:** `CANLIYA_ALMA.md` 4. bölümde ParentApp için Sentry + PostHog planı var; olgular "üçüncü taraf analiz yok" diyor. Eklenirse "Kısaca"daki "izlemeyiz" cümlesi, 5.5 tablosu ve yurt dışı aktarım değişir; yeni sürüm gerekir.
-8. **Saklama süreleri:** 20 Kasım 2026'da `42` §4 önerileriyle dolduruldu (kullanıcı: "uygun"; sistemin `retention_run` ayarlarıyla aynı: e-posta özeti (`trial_history`, eski adı deneme geçmişi; 7 Aralık 2026'dan beri deneme yok ama sunucu yazmaya devam ediyor, toplamanın durması kullanıcı / avukat kararı) 730 gün, bildirim 365, kullanım 760, denetim 1825, KVKK 1095, destek 730). Ödeme olaylarının 10 yılı ve yedeklerin en çok 30 günü sistemde zamanlanmış iş değildir; yedek süresi Supabase planıyla teyit edilmeli. Bildirim, KVKK ve destek satırları tabloya eklendi. Periyodik imha işi kuru çalıştırmayla çalışıyor (`CANLIYA_ALMA.md` 1.6). Deneme geçmişindeki e-posta özeti kişisel veri sayılır; hesap silindikten sonra tutulması md. 5/2-f ile yeterli mi?
+8. **Saklama süreleri:** 20 Kasım 2026'da `42` §4 önerileriyle dolduruldu (kullanıcı: "uygun"; sistemin `retention_run` ayarlarıyla aynı: bildirim 365, kullanım 760, denetim 1825, KVKK 1095, destek 730). Ödeme olaylarının 10 yılı ve yedeklerin en çok 30 günü sistemde zamanlanmış iş değildir; yedek süresi Supabase planıyla teyit edilmeli. Bildirim, KVKK ve destek satırları tabloya eklendi. Periyodik imha işi kuru çalıştırmayla çalışıyor (`CANLIYA_ALMA.md` 1.6). Deneme geçmişi (e-posta özeti) kaydı 8 Aralık 2026 kararıyla tutulmuyor; bu soru kapandı.
 9. **Uzman daveti** (`hukuk_notlari.md` A13): ebeveynin e-posta adresi uzmandan geliyor; aydınlatmanın ilk e-postada yapılması yeterli mi, dayanak (md. 5/2-f) uygun mu?
 10. **VERBİS** gerekliliği ve veri ihlali prosedürü (72 saat). Kullanıcı görüşü (20 Kasım 2026, A.5): VERBİS gerekmez (veri sorumlusu gerçek kişi; ana faaliyet özel nitelikli veri işleme değil); avukat teyidi. Metinde VERBİS kaydı anlatımı yok.
 11. Canlıdan önce test e-posta yolu (Google Gmail SMTP) kaldırılmazsa 5.5 tablosuna eklenmeli. Expo yedek bildirim yolu canlıda kapatılırsa 5.5'ten çıkar (`41-alt-isleyenler.md` not 3).

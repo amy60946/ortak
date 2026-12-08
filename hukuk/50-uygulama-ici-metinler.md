@@ -5,7 +5,7 @@
 > İç not — 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Ekran metinlerinde ad kuralı: aile uygulaması kendinden "Moyo" diye söz eder, başka uygulamadan anılırken "Moyo Ebeveyn"; çocuğun oyunu "Moyo Oyun"; uzman ürünü uzmana dönük metinde "Moyo Mercek", aileye dönük metinde "Moyo Uzman". Tablolardaki uygulama adları yeni adlarla; "… penceresi" iç addır. Avukat dosyasının kısa metin önerileri §15'te (kullanıcı kararı bekler).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo Mercek kayıtta aile bağı bilgisi (§1.2, B.8), belge yükleme kullanılmıyor (§12, §14), Moyo Ebeveyn bildirim ayarları ve tanıtım izni (§14.1, yeni; kullanıcı kararı 5a, D.16), tek iletişim adresi `destek@`.
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`): her zaman görünen hesap silme metinlerinden (§5.1, §5.2) eğitim ve ders sözleri çıktı; yalnız eğitime ve derslere ait metinler (§13 ebeveyn dersleri ve kaynak kütüphanesi, §15 satır 2'deki eğitim yanıtı) bayrak açıkken gösterilir. Özgün metin `hukuk/ek-ebeveyn-egitimi.md`.
-> 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme düzeni iki üründe kalktı. §5.1 alt kısım (e-posta özeti cümlesi), §6.1 (Moyo Ebeveyn ücretsiz, üyelik ekranı yok), §6.2 (ücretsiz plan, Pro, Klinik), §7 (deneme bitişi bildirimi yerine Moyo Mercek ücretsiz plan metinleri).
+> 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme düzeni iki üründe kalktı. §5.1 alt kısım (e-posta özeti cümlesi; 8 Aralık 2026'da tümüyle çıktı, kayıt tutulmuyor: `proposed/20261208100000_trial_history_stop.sql`), §6.1 (Moyo Ebeveyn ücretsiz, üyelik ekranı yok), §6.2 (ücretsiz plan, Pro, Klinik), §7 (deneme bitişi bildirimi yerine Moyo Mercek ücretsiz plan metinleri).
 
 ## Kısaca
 
@@ -252,7 +252,7 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 > Ailende {diğer_ebeveyn} da var. Aile, çocuklar ve kayıtlar onda kalır.
 
 **Her iki durumda alt kısım:**
-> Kanunen saklamamız gereken ödeme kayıtları ve ekip işlem kaydı, e-posta adresin çıkarılarak süresi dolana kadar tutulur. E-posta adresinin geri çevrilemez bir özeti, adresin doğrulandığı tarihten 2 yıl sonra silinir. <u>Ayrıntı</u>
+> Kanunen saklamamız gereken ödeme kayıtları ve ekip işlem kaydı, e-posta adresin çıkarılarak süresi dolana kadar tutulur. <u>Ayrıntı</u>
 >
 > **Bu işlem geri alınamaz.** Onaylamak için **SİL** yaz: [ ______ ]
 >
@@ -308,7 +308,7 @@ Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üye
 >
 > [ {seçilen_fiyat} ile {paket} al ]
 >
-> Ödeme, satın almayı onayladığında Apple hesabından alınır. Üyelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir; yenileme ücreti dönemin son 24 saati içinde alınır. Üyeliğini iPhone/iPad Ayarlar › Apple hesabı › Abonelikler'den istediğin an iptal edebilirsin; iptal, ödenmiş dönemin sonunda geçerli olur. Üyelik bitince ücretsiz plana dönersin: ilk bağlanan 3 aile açık kalır, öteki aileler kilitlenir; verilerin silinmez.
+> Ödeme, satın almayı onayladığında Apple hesabından alınır. Üyelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir; yenileme ücreti dönemin son 24 saati içinde alınır. Üyeliğini iPhone/iPad Ayarlar › [adın] › Abonelikler'den ya da aşağıdaki "Aboneliği yönet" ile istediğin an iptal edebilirsin; iptal, ödenmiş dönemin sonunda geçerli olur. İade talepleri Apple'ın kurallarına göre Apple'a yapılır. Üyelik bitince ücretsiz plana dönersin: ilk bağlanan 3 aile açık kalır, öteki aileler kilitlenir; verilerin silinmez.
 >
 > <u>Uzman Hizmet Sözleşmesi</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
 
@@ -531,9 +531,9 @@ Kaynak: avukat dosyası ("takip platformu" konumu; `sozlesme/hukuk_notlari.md` M
 ## Avukata notlar
 
 1. **Kayıt ekranında aydınlatma (karar önerisi uygulandı 27 Ekim 2026: kutusuz satır + "gösterildi" kaydı; avukat teyit etsin):** "Aydınlatma Metni'ni okudum" kutusu onay (rıza) gibi algılanabilir. Kutu yerine yalnız bağlantı + "gösterildi" kaydı mı yeterli, yoksa kutu ispat için mi tutulmalı? `tools/legal_seed.py` aydınlatmaları "onay ister" (okundu) olarak yüklüyor; `22-uzman-hizmet-sozlesmesi.md` Ek-3 ise Moyo Mercek'te aydınlatmayı kutusuz bir satır olarak öneriyor. İkisinden biri seçilip iki belge eşitlenmeli.
-2. **Abonelik ekranı (6):** Apple'ın yenileme ve iptal bilgisi kendi cümlelerimizle yazıldı; 6502 s. Kanun ve Abonelik Sözleşmeleri Yönetmeliği açısından ekranda ayrıca bulunması gereken bir bilgi (ör. cayma hakkı istisnası, satıcının Apple olduğu) var mı? 7 Aralık 2026'dan beri deneme yok; Moyo Ebeveyn'de satış yok, Moyo Mercek'te ücretsiz plan + Pro / Klinik. bölüm metinleri değişmeli.
+2. **Abonelik ekranı (6):** Apple'ın yenileme ve iptal bilgisi kendi cümlelerimizle yazıldı; 6502 s. Kanun ve Abonelik Sözleşmeleri Yönetmeliği açısından ekranda ayrıca bulunması gereken bir bilgi (ör. cayma hakkı istisnası, satıcının Apple olduğu) var mı? 7 Aralık 2026'dan beri deneme yok; Moyo Ebeveyn'de satış yok, Moyo Mercek'te ücretsiz plan + Pro / Klinik. Satın alma ekranının son cümlesi ("Üyelik bitince ücretsiz plana dönersin …") 8 Aralık 2026'da eklendi; Moyo Mercek üyelik ekranına bir sonraki sürümde işlenir (`DURUM.md`).
 3. **Moyo Oyun koşulları güncellenince oyun kilitlensin mi (2):** Veli yeni sürümü Moyo Ebeveyn'de onaylayana kadar çocuğun oyunu kilitlenmiyor (öneri: çocuğu cezalandırmamak). Bu, eski sürümle kullanımın sürmesi demek; hukuken kabul edilebilir mi?
-4. **Hesap silmede kalanlar (5):** "Ödeme kayıtları, ekip işlem kaydı ve e-posta özeti kalır" cümlesi (7 Aralık 2026: deneme kalktı ama sunucu e-posta doğrulanınca özeti yazmaya devam ediyor, `trial_history`; toplamanın durması kararı kullanıcıda / avukatta, `hukuk_notlari.md` U) `42-saklama-imha-politikasi.md` süreleriyle birlikte onaylanmalı.
+4. **Hesap silmede kalanlar (5):** "Ödeme kayıtları ve ekip işlem kaydı kalır" cümlesi (8 Aralık 2026: e-posta özeti cümleden çıktı, kayıt tutulmuyor) `42-saklama-imha-politikasi.md` süreleriyle birlikte onaylanmalı.
 5. **Ürün kararı / teyit gerekenler (yazılım):** Ekip sahibi silinince "kliniğe ait kayıtlar klinikte kalır" cümlesi sunucu davranışıyla teyit edilmeli. `kvkk_requests`'te çocuk alanı yok; "Kimin için?" seçimi bugün açıklamaya yazılıyor (ayrı sütun önerisi). Moyo Ebeveyn'de tek çocuk profilini silme ekranı yok (`README.md` sorun 5); 5.3 ve 10. bölüm buna göre yazıldı.
 6. **Hesap silmede uzman kayıtları (5.1):** Ebeveyne "uzmanın bu çocuklar için tuttuğu notlar da silinir" deniyor (bugünkü sistem). Kullanıcı kararı (20 Kasım 2026, B.8): sorun değil; uzmana kayıtta en baştan söylenir (§1.2).
 7. **Karşılama anketi zorunlu oldu (Moyo Mercek, 28 Ekim 2026):** "Şimdilik geç" kaldırıldı. Aydınlatma metni ankete "isteğe bağlı" diyor ve dayanağı meşru menfaat (ürün geliştirme). Ürün araştırması için zorunlu veri toplamak ölçülülük ilkesiyle (KVKK md. 4) çelişebilir. Öneri: ekran kalsın ama her soruda "söylemek istemiyorum / diğer" seçeneği olsun (Joon'daki gibi, `03` J2); yoksa aydınlatma "zorunlu" olarak düzeltilip amacı (ör. meslek → şablon önerisi) somut yazılmalı.

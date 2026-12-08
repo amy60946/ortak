@@ -118,25 +118,11 @@
 
 8.1. **Moyo Ebeveyn ücretsizdir.** Moyo Ebeveyn'in bütün özellikleri ücretsizdir; uygulamada satın alma ya da abonelik yoktur. İleride ücretli bir özellik ya da abonelik sunarsak bunu önceden bildiririz ve o özellik için ayrıca onayınızı isteriz; onayınız olmadan sizden ücret alınmaz.
 
-8.2. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.3. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.4. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.5. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.6. Bu madde 7 Aralık 2026'da kaldırılmıştır.
+8.2–8.6. Bu maddeler 7 Aralık 2026'da kaldırılmıştır (deneme, ücretsiz plan sınırları, klinik üzerinden tam özellik, satın alma ve otomatik yenileme).
 
 8.7. **Önceden satın alınmış abonelik.** Daha önce App Store'dan bir Moyo aboneliği satın aldıysanız satıcı Apple'dır ve abonelik siz kapatana kadar Apple'ın kurallarına göre kendiliğinden yenilenebilir. Yenilemeyi iPhone'da **Ayarlar › [adınız] › Abonelikler › Moyo › Aboneliği İptal Et** yoluyla kapatabilirsiniz. **Uygulamayı ya da hesabınızı silmek aboneliği iptal etmez.** İade talepleri Apple'ın iade politikasına göre Apple'a yapılır (reportaproblem.apple.com); başvurunuzda `destek@moyoapp.com.tr` üzerinden yardımcı oluruz. Kanundan doğan haklarınız saklıdır.
 
-8.8. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.9. Bu madde 7 Aralık 2026'da kaldırılmıştır.
-
-8.10. Bu madde 7 Aralık 2026'da kaldırılmıştır. Aile davet et programı kapanmıştır; yeni aile davet kodu üretilemez ve kullanılamaz.
-
-8.11. Bu madde 7 Aralık 2026'da kaldırılmıştır.
+8.8–8.11. Bu maddeler 7 Aralık 2026'da kaldırılmıştır (cayma ve iade, satın alımları geri yükleme, aile davet et, indirim teklifleri). Aile davet et programı kapanmıştır; yeni aile davet kodu üretilemez ve kullanılamaz.
 
 ### 9. Coin, Güneş Taşı ve ödüller
 
