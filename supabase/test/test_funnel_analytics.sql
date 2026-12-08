@@ -263,7 +263,7 @@ select tst.check((public.funnel_clinic_steps('00000000-0000-0000-0000-0000000000
              and not (public.funnel_parent_steps(tst.v('f1')) ? 'trial_end'),
                  'ilk rutin önerisi: önce yazılan taslak sayılmaz; adım haritasında deneme sonu ve eğitim yok');
 delete from public.feature_flags where key = 'parent_training';
--- 20261208130000_funnel_survey_seen.sql: anketi atlayan uzman da "anketi geçti" sayılır (Koordinatör 5, A)
+-- migrations/20261208130000_funnel_survey_seen.sql: anketi atlayan uzman da "anketi geçti" sayılır (Koordinatör 5, A)
 insert into public.clinician_surveys (clinician_id, skipped, created_at)
   values ('00000000-0000-0000-0000-0000000000d2', true, tst.n() - interval '10 days' + interval '1 hour');
 select tst.check((public.funnel_clinic_steps('00000000-0000-0000-0000-0000000000d2') ->> 'survey_done')::timestamptz
