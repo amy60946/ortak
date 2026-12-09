@@ -167,6 +167,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `store_funnel_daily` | — | App Store Connect günlük toplamları (gösterim, ürün sayfası, indirme; kişi yok); uygulandı 22 Kasım 2026, `migrations/20261120220000` |
 | `kpi_benchmarks` | — | iç karşılaştırma için kıyas değerleri ve kaynakları; uygulandı 22 Kasım 2026, `migrations/20261120220000` |
 | `legal_documents` | — | yasal metinler |
+| `legal_identity` | — | işletenin (veri sorumlusu) adı ve tebligat adresi; kullanıcı verisi değil, yasal metinlerde herkese açık yayımlanır (9 Aralık 2026) |
 | `billing_plans` | — | |
 | `task_templates` | — | |
 | `game_items` | — | |
