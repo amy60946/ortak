@@ -1,5 +1,5 @@
 -- =====================================================================
--- Yasal metinlerde işletenin kimliği sunucuda doldurulur (ÖNERİ, 9 Aralık 2026). Tekrar çalıştırılabilir.
+-- Yasal metinlerde işletenin kimliği sunucuda doldurulur (uygulandı 9 Aralık 2026). Tekrar çalıştırılabilir.
 --   Kullanıcı kararı 9 Aralık 2026 (Koordinatör 6, seçenek A): TestFlight dış testi için Apple incelemesinden önce
 --   Gizlilik Politikası'ndaki yer tutucular dolmalı (sozlesme/hukuk_notlari.md 29). İşletenin adı ve tebligat adresi
 --   herkese açık depoya yazılmaz: bu kapalı tabloda tutulur (yalnız SQL Editor), yasal metin kaydedilirken yerine konur.
