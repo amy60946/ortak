@@ -166,9 +166,21 @@ Kaynak: `activity_days` (her gün `track_session` bir satır yazar; geçmiş ser
 | Abonelik sağlığı (uygulandı 22 Kasım 2026, `20261120220000`) | Aktif ücretli, denemede, deneme → ücretli, yeni, kayıp, 30 günlük kayıp, yenileme, iade, ödeme sorunu, MRR (aylık eşdeğer), ARPU, plan ve hafta kırılımı | `admin_subscription_health(ürün, from, to)` |
 | Kıyas (uygulandı 22 Kasım 2026, `20261120220000`) | Anahtar başına dış kaynaklı değer ve aralık (`low`–`high`), iyi yönü (`better`); yalnız iç karşılaştırma | `admin_benchmarks()` |
 | Otomatik bildirim (uygulandı 22 Kasım 2026, `20261120230000`) | Kural başına gönderilen, açılan, 72 saatte hedefe geçen; karşılaştırma grubu ve fark (yüzde puanı) | `admin_nudge_stats(ürün, from, to)` |
+| Tanıtım siteleri (öneri 11 Aralık 2026, `20261211100000`) | Gün başına sayfa görüntüleme, giriş (ziyaret yaklaşığı), düğme tıklaması; en çok görülen sayfalar, kaynak siteler, kampanyalar (utm), cihaz türü; önceki eşit dönemle fark. Çerezsiz, kişi sayılmaz | `admin_site_stats(gün, site)` |
 | Özellik kullanımı | En sık olaylar ve kullanıcı sayısı (`track_events`) | `admin_kpi_events(app, gün, limit)` |
 
 Klinik sınırı: KPI'lar ürün kullanımını ölçer; hiçbir gösterge çocuk için tanı, zekâ ya da dikkat puanı değildir ve panelde çocuk bazında puan gösterilmez.
+
+## Tanıtım siteleri: çerezsiz ziyaret sayımı (öneri `proposed/20261211100000_site_analytics.sql`, 11 Aralık 2026, **uygulanmadı**; test `test_site_analytics.sql`; Edge Function `site-beacon`, Verify JWT kapalı)
+
+Kullanıcı isteği 11 Aralık 2026: moyoapp.com.tr (Moyo Ekosistemi, Moyo Ebeveyn, blog) ve mercek.moyoapp.com.tr ziyaretleri panelde ölçülsün. Seçim: **kendi sunucumuzda, çerezsiz, toplu günlük sayım** (Plausible / Cloudflare Web Analytics yaklaşımı). Google Analytics ve reklam pikselleri yok: `hukuk/45` izlemeyi çerez onayına bağlar, `hukuk/40` "analiz çerezi kullanmayız" der, ürün çocuk ve aile odaklı. GA4 ya da piksel gerekirse önce onay bandı + politika güncellemesi + avukat (`hukuk_notlari.md` W).
+
+- **Ne sayılır:** sayfa görüntüleme (`view`: yol, cihaz türü), siteye giriş (`entry`: dışarıdan ya da kaynaksız gelen ilk sayfa; yönlendiren alan adı, `utm_source` / `utm_medium` / `utm_campaign`), düğme tıklaması (`cta`: `appstore`, `googleplay`, `mercek-kayit`, `mercek-kod`, `mercek-giris`, `mercek`, `ebeveyn`, `eposta`). Her biri gün × site × yol × tür × … satırında `n` sayacını artırır (`site_daily`).
+- **Ne sayılmaz / tutulmaz:** ziyaretçi kimliği, çerez, yerel depolama, IP, tarayıcı bilgisi, tam adres (yalnız yol; sorgu ve # atılır), davet sayfası (`/davet/`, `/d/`; içinde davet anahtarı var), "Do Not Track" ya da "Global Privacy Control" açık tarayıcı, otomatik tarayıcı (`navigator.webdriver`) ve bilinen botlar. Tekil ziyaretçi sayılamaz; "giriş" ziyaret sayısının yaklaşığıdır.
+- **Yazma:** yalnız `site-beacon` (service role) → `site_track(...)`; site istemcinin yazdığından değil isteğin `Origin` başlığından. Gün başına en çok 20 000 farklı satır (dolunca yalnız var olan satırlar artar). Yol 80 karakter, `^/[a-z0-9/_.-]*$` dışı `/(diğer)`.
+- **Okuma:** `admin_site_stats(gün = 30, site = null | 'moyo' | 'mercek')` → `{from, to, days_count, site, totals {views, entries, cta}, prev {…önceki eşit dönem}, days [{day, views, entries, cta}] (boşluksuz), pages (ilk 15), referrers (ilk 10), campaigns (ilk 10), cta (ilk 15), devices}`; `admin_require()` (her rol, aal2). Panel: "Siteler" sayfası.
+- **Siteler:** `olcum.js` (clinic-app `site/assets/olcum.js`; parent-app `site/moyo` için aynı dosya), `navigator.sendBeacon` ile `…/functions/v1/site-beacon`. Mercek CSP `connect-src`'ye Supabase adresi eklenir.
+- **Sınır:** Cloudflare Access kilidi açıkken yalnız kilidi geçenler (ekip) sayılır; gerçek veri kilit kalkınca başlar.
 
 ## Huni, abonelik sağlığı ve kıyas (uygulandı 22 Kasım 2026, `migrations/20261120220000_funnel_analytics.sql`, 20 Kasım 2026; test `test_funnel_analytics.sql`)
 
