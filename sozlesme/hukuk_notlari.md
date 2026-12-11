@@ -341,7 +341,7 @@ Açılmadan önce (kontrol edilecek, avukata):
 4. **Sorumluluk:** metni gönderen uzmandır; ürün "taslak" der, metinde tanı, neden-sonuç ve sonuç iddiası olmaz; metindeki her sayı rapor verisiyle kuralla denetlenir, uymayan sayı uzmana işaretlenir.
 5. **Apple:** Private Cloud Compute ya da cihaz üstü model seçeneği (açık soru, ilk sürümden sonra "Moyo AI").
 
-### W. Tanıtım sitelerinde çerezsiz ziyaret sayımı (11 Aralık 2026; kullanıcı isteği "cookie, Google Analytics gibi … ölçümlemek için"; öneri `proposed/20261211100000_site_analytics.sql`)
+### W. Tanıtım sitelerinde çerezsiz ziyaret sayımı (11 Aralık 2026; kullanıcı isteği "cookie, Google Analytics gibi … ölçümlemek için"; `migrations/20261211100000_site_analytics.sql`, uygulandı 11 Aralık 2026)
 
 1. **Seçilen yol:** kendi sunucumuzda toplu günlük sayaç; çerez, yerel depolama, ziyaretçi kimliği, IP, tarayıcı izi yok; DNT / GPC açık tarayıcı sayılmaz; davet sayfası sayılmaz. `hukuk/40` 2. bölümdeki "kullanımı ölçmek için tuttuğumuz kayıtlar sunucumuzda … izleme çerezi yerleştirilmez" cümlesiyle uyumlu; `hukuk/45` "izleme yalnız onayla" kuralı çerez / piksel içindir, bu sayım kişiyi tanımadığı için onay bandı gerekmediği varsayılır.
 2. **Avukata soru:** (a) kişiyi tanımayan, cihaza bir şey yazmayan toplu sayım için çerez onayı ya da aydınlatma gerekir mi; (b) gizlilik ve çerez politikasına "tanıtım sitelerinde anonim, toplu ziyaret sayımı yapılır (sayfa, kaynak site, kampanya etiketi, cihaz türü; kişi, IP ve çerez tutulmaz)" cümlesi eklensin mi (öneri: evet, yasal metinler v2 ile birlikte).

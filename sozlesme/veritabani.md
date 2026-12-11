@@ -1098,7 +1098,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 - Ailenin kaydı (hukuk kararı 3A): "bugün olmadı" günleri paylaşım, klinik ya da hedef davranış silinse de ailede kalır; KVKK dökümünde (`data_export_of`) `davranis_olmayan_gunler` bölümü (`child_id`, `behavior_id`, `behavior_title`, `day`, `created_at`). Müdahale işaretleri uzmanın kaydıdır, davranışla birlikte silinir. Saklama `hukuk/42` satır 9, envanter `hukuk/46` Ek A.
 - Eski uygulama sürümleri etkilenmez: yeni alanlar varsayılanlı, yeni parametreler isteğe bağlı, eski Moyo seçim göndermez.
 
-## 49. Tanıtım siteleri ziyaret sayımı (`proposed/20261211100000_site_analytics.sql`, 11 Aralık 2026; **uygulanmadı**; `admin.md` "Tanıtım siteleri"; test `test_site_analytics.sql`)
+## 49. Tanıtım siteleri ziyaret sayımı (`migrations/20261211100000_site_analytics.sql`, 11 Aralık 2026; **uygulandı 11 Aralık 2026**; `admin.md` "Tanıtım siteleri"; test `test_site_analytics.sql`)
 
 - Tablo `site_daily` (gün, site `moyo`/`mercek`, yol, tür `view`/`entry`/`cta`, düğme adı, yönlendiren alan adı, utm üçlüsü, cihaz türü → `n`): RLS açık, politika yok, istemcilere hiçbir yetki yok. Kişisel veri yok (hukuk/46 Ek A).
 - `site_track(p_site, p_path, p_kind, p_name, p_ref_host, p_utm_source, p_utm_medium, p_utm_campaign, p_device)`: yalnız `service_role` (Edge Function `site-beacon`). Okuma `admin_site_stats(p_days, p_site)` (yönetici).

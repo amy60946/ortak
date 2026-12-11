@@ -171,7 +171,7 @@ Kaynak: `activity_days` (her gün `track_session` bir satır yazar; geçmiş ser
 
 Klinik sınırı: KPI'lar ürün kullanımını ölçer; hiçbir gösterge çocuk için tanı, zekâ ya da dikkat puanı değildir ve panelde çocuk bazında puan gösterilmez.
 
-## Tanıtım siteleri: çerezsiz ziyaret sayımı (öneri `proposed/20261211100000_site_analytics.sql`, 11 Aralık 2026, **uygulanmadı**; test `test_site_analytics.sql`; Edge Function `site-beacon`, Verify JWT kapalı)
+## Tanıtım siteleri: çerezsiz ziyaret sayımı (öneri `migrations/20261211100000_site_analytics.sql`, 11 Aralık 2026, **uygulandı 11 Aralık 2026** (kullanıcı); test `test_site_analytics.sql`; Edge Function `site-beacon`, Verify JWT kapalı)
 
 Kullanıcı isteği 11 Aralık 2026: moyoapp.com.tr (Moyo Ekosistemi, Moyo Ebeveyn, blog) ve mercek.moyoapp.com.tr ziyaretleri panelde ölçülsün. Seçim: **kendi sunucumuzda, çerezsiz, toplu günlük sayım** (Plausible / Cloudflare Web Analytics yaklaşımı). Google Analytics ve reklam pikselleri yok: `hukuk/45` izlemeyi çerez onayına bağlar, `hukuk/40` "analiz çerezi kullanmayız" der, ürün çocuk ve aile odaklı. GA4 ya da piksel gerekirse önce onay bandı + politika güncellemesi + avukat (`hukuk_notlari.md` W).
 
