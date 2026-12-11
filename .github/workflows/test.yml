@@ -37,6 +37,8 @@ jobs:
           node-version: 22
       - name: Paylaşım takvimi testleri
         run: node --test tools/paylasim/*.test.mjs
+      - name: Edge Function testleri (destek, paylaşım, CORS)
+        run: node --experimental-strip-types --test supabase/functions/support/*.test.ts supabase/functions/social/*.test.ts supabase/functions/cors.test.ts
       - name: Ödeme webhook'u testleri; panel için tek dosya güncel mi
         run: |
           node --experimental-strip-types --test supabase/functions/billing-webhook/state.test.ts
