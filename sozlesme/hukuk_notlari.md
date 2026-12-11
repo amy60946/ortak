@@ -341,3 +341,16 @@ Açılmadan önce (kontrol edilecek, avukata):
 4. **Sorumluluk:** metni gönderen uzmandır; ürün "taslak" der, metinde tanı, neden-sonuç ve sonuç iddiası olmaz; metindeki her sayı rapor verisiyle kuralla denetlenir, uymayan sayı uzmana işaretlenir.
 5. **Apple:** Private Cloud Compute ya da cihaz üstü model seçeneği (açık soru, ilk sürümden sonra "Moyo AI").
 
+### W. Tanıtım sitelerinde çerezsiz ziyaret sayımı (11 Aralık 2026; kullanıcı isteği "cookie, Google Analytics gibi … ölçümlemek için"; `migrations/20261211100000_site_analytics.sql`, uygulandı 11 Aralık 2026)
+
+1. **Seçilen yol:** kendi sunucumuzda toplu günlük sayaç; çerez, yerel depolama, ziyaretçi kimliği, IP, tarayıcı izi yok; DNT / GPC açık tarayıcı sayılmaz; davet sayfası sayılmaz. `hukuk/40` 2. bölümdeki "kullanımı ölçmek için tuttuğumuz kayıtlar sunucumuzda … izleme çerezi yerleştirilmez" cümlesiyle uyumlu; `hukuk/45` "izleme yalnız onayla" kuralı çerez / piksel içindir, bu sayım kişiyi tanımadığı için onay bandı gerekmediği varsayılır.
+2. **Avukata soru:** (a) kişiyi tanımayan, cihaza bir şey yazmayan toplu sayım için çerez onayı ya da aydınlatma gerekir mi; (b) gizlilik ve çerez politikasına "tanıtım sitelerinde anonim, toplu ziyaret sayımı yapılır (sayfa, kaynak site, kampanya etiketi, cihaz türü; kişi, IP ve çerez tutulmaz)" cümlesi eklensin mi (öneri: evet, yasal metinler v2 ile birlikte).
+3. **Google Analytics 4 / Meta pikseli:** yapılmadı. Gerekirse önce çerez onay bandı (reddet düğmesi eşit), Consent Mode, `hukuk/40` ve `hukuk/41` (alt işleyen, yurt dışı aktarım) güncellemesi, avukat onayı.
+
+### X. Tanıtım sitelerinde çerez onayı, Google Analytics ve Meta pikseli (11 Aralık 2026; kullanıcı kararı: "çerezleri her site kullanıyor … hizalanmış çerez politikası oluştur ve sitelere koy, optimal veri toplamayı imkân sağlayacak çerez konumlanmalarını yap"; W'nin üstüne)
+
+1. **Karar:** iki tanıtım sitesinde (moyoapp.com.tr, mercek.moyoapp.com.tr) çerez bandı; Google Analytics (analiz) ve Meta pikseli (pazarlama) yalnız onayla yüklenir; çerezsiz toplu sayım (W) onaysız sürer. Uygulamalarda ve web sürümlerinde değişiklik yok. Siteler yetişkinlere yöneliktir.
+2. **Metin:** `hukuk/47-cerez-politikasi-tanitim-siteleri.md` (`cerez-tanitim`, v1 taslak); sitede `https://moyoapp.com.tr/cerez-politikasi/`.
+3. **Avukata sorular** ve **başka metinlere eklenecekler**: 47 numaralı dosyanın başında (yurt dışı aktarım dayanağı, Meta pikselinin sayfa sınırı, bant düzeni, çerezsiz sayım, erişim kilidi çerezi; 01, 40, 41, 00, 46'ya eklenecekler).
+4. **Çizgiler:** "Kabul et" ve "Reddet" eşit; kategoriler kapalı başlar; çerez duvarı yok; geri almada çerezler silinir; Google sinyalleri ve reklam kişiselleştirmesi kapalı; Meta pikseli blog ve kurumsal sayfalarda yok; formlar, e-posta ve çocuğa ait bilgi gönderilmez; davet sayfasında hiçbir ölçüm yok.
+

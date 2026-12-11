@@ -1,14 +1,14 @@
-// CORS bloğu: sekiz işlevde aynı mı ve doğru mu çalışıyor (ISO/IEC 27001 Ek A 8.26; 11 Aralık 2026).
+// CORS bloğu: her işlevde aynı mı ve doğru mu çalışıyor (ISO/IEC 27001 Ek A 8.26; 11 Aralık 2026). site-beacon 11 Aralık 2026 eklendi; bloktaki "sekiz" yazısı değişmesin diye yeniden yayın gerekmesin.
 // node --experimental-strip-types --test supabase/functions/cors.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { corsAllowList, withCors } from './support/index.ts';
 
-const FNS = ['calendar-import', 'clinician-verify', 'invite-email', 'invite-info', 'legal', 'social', 'support', 'verify-doc'];
+const FNS = ['calendar-import', 'clinician-verify', 'invite-email', 'invite-info', 'legal', 'site-beacon', 'social', 'support', 'verify-doc'];
 const block = (s: string) => s.slice(s.indexOf('// CORS-BAŞ'), s.indexOf('// CORS-SON'));
 
-test('blok sekiz işlevde birebir aynı, joker (*) yok', () => {
+test('blok her işlevde birebir aynı, joker (*) yok', () => {
   const files = FNS.map((f) => readFileSync(new URL(`./${f}/index.ts`, import.meta.url), 'utf8'));
   const first = block(files[0]);
   assert.ok(first.length > 200);
