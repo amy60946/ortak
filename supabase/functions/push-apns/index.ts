@@ -1,4 +1,5 @@
-// push-apns: bir bildirimi (notifications satırı) alıcının iPhone'larına Apple Push (APNs) ile gönderir.
+// push-apns: bir bildirimi (notifications satırı) alıcının iPhone'larına Apple Push (APNs) ile, Android telefonlarına
+// Firebase (FCM, fcm.ts; FCM_SERVICE_ACCOUNT secret'ı varsa) ile gönderir. Ad tarihî: tetikleyici bu adı çağırıyor.
 // Çağıran: veritabanı tetikleyicisi notifications_push (pg_net) → body {"notification_id": 123}.
 // Aynı bildirim iki kez gönderilmez (apns_sent_at). "Verify JWT" kapalı çalışır; çağrı yalnız henüz gönderilmemiş
 // gerçek bir bildirimi gönderebilir (yalnız son 10 dakikada oluşmuş olanı), başka bir şey yapamaz; yanıt cihaz
@@ -9,6 +10,7 @@
 // ({"skipped":true}, 200): dışarıdan anahtarın tanımlı olup olmadığı anlaşılmaz.
 // İsteğe bağlı: APNS_SANDBOX=1 (yalnız Xcode'dan kurulan geliştirme sürümleri için; TestFlight/App Store üretimdir).
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { fcmConfigured, sendFcm } from './fcm.ts';
 
 const TOPIC: Record<string, string> = { parent: 'com.parentapp.ios', child: 'com.gameapp.ios', clinic: 'com.clinicapp.uzman' };
 const PROD = 'api.push.apple.com';
@@ -112,6 +114,16 @@ Deno.serve(async (req) => {
       await db.from('push_tokens').delete().eq('token', token);
     }
     results.push({ ok: r.ok, reason: r.reason });
+  }
+  // Android (FCM): çocuk uygulaması (Unity) henüz Android anahtarı kaydetmiyor; yalnız ebeveyn ve uzman
+  if (!child && fcmConfigured()) {
+    const { data: android } = await db.from('push_tokens').select('token')
+      .eq('user_id', n.user_id).eq('app', n.app).eq('platform', 'android');
+    for (const { token } of android ?? []) {
+      const r = await sendFcm(token, alert, data, count ?? 0);
+      if (r.unregistered) await db.from('push_tokens').delete().eq('token', token);
+      results.push({ ok: r.ok, reason: r.reason });
+    }
   }
   // Ayrıntılar (cihaz anahtarının geçerli olup olmadığı) yalnız sunucu günlüğünde
   console.log(JSON.stringify({ notification_id, results }));

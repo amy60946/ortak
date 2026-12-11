@@ -1001,3 +1001,11 @@ Veri silinmez: kayıtlar durur, KVKK dökümü ve hesap silme eskisi gibi. Kadem
 
 Sıra: önce uygulamaların şifre soran sürümleri yayınlanır, sonra SQL uygulanır ve bayrak önce tek hesapta, sonra herkese açılır. Bayrak kapalıyken eski sürümler eskisi gibi siler. Çocuk cihazının anonim hesabında şifre yoktur; denetim uygulanmaz.
 
+## 29. Android (ÖNERİ, 11 Aralık 2026; kod dallarda, plan https://claude.ai/artifact/XWnAEzZGqA27AVp35LCQ8y)
+
+- **Uygulamalar:** Moyo (parent-app) ve Moyo Mercek (clinic-app) aynı Expo koduyla Android'e derlenir; Moyo Oyun (game-app) aynı Unity projesiyle. Ayrıntı her depoda `docs/ANDROID.md`.
+- **Paket adları (karar bekliyor):** öneri `com.moyoapp.ebeveyn`, `com.moyoapp.mercek`, `com.moyoapp.oyun`. iOS kimlikleri (`com.parentapp.ios`, `com.clinicapp.uzman`, `com.gameapp.ios`) değişmez.
+- **Bildirim:** uygulama Android'de `register_push_token(p_token: <FCM jetonu>, p_app, p_platform: 'android')` çağırır (şema değişmedi). `push-apns` işlevi `platform = 'android'` satırlarına FCM HTTP v1 ile gönderir (`fcm.ts`; secret `FCM_SERVICE_ACCOUNT` yoksa göndermez). Kanal `default`; metin kuralları iOS ile aynı (bildirimde çocuk / ebeveyn adı ve davranış ayrıntısı yok). FCM `UNREGISTERED` dönerse jeton silinir. Veri alanı yalnız metin taşır: iç içe değerler JSON metni, bütün veri ayrıca `body` alanında. Çocuk uygulaması Android jetonu kaydetmez (K7 B iOS'ta; Android'de ayrı karar).
+- **Ödeme (yalnız Moyo Mercek):** Play abonelik kimlikleri Apple ürün kimlikleriyle aynı (`com.clinicapp.uzman.solo.monthly` …), her birinde tek temel plan; RevenueCat'in `abonelik:temel plan` adının `:` öncesi `billing_plans.apple_product_id` ile eşleşir (`billing-webhook`). Moyo ücretsiz, ödeme yok.
+- **Google Play kuralları:** Moyo Oyun Aileler programında (üçüncü taraf reklam / analitik SDK'si yok); her uygulamada Veri güvenliği formu (kaynak `hukuk/00-olgular.md`); Android uygulamasında başka ödeme yoluna yönlendiren metin olmaz.
+
