@@ -1,6 +1,6 @@
 # Moyo Ebeveyn Kullanım Koşulları
-| Anahtar | kosullar-parentapp | Sürüm | v1 | Durum | TASLAK — avukat onayı bekler |
-| Nerede | ParentApp › kayıt ekranı (önceden işaretli olmayan kabul kutusu + metin bağlantısı), Ayarlar › Yasal metinler; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı; herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5, 48, 68, 73, 73/A; Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ğ; Abonelik Sözleşmeleri Yönetmeliği; KVKK md. 5, 6, 9, 12; TMK md. 335 vd. |
+| Anahtar | kosullar-parentapp | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Nerede | ParentApp › kayıt ekranı (önceden işaretli olmayan kabul kutusu + metin bağlantısı), Aile › Hesap › Yasal ve gizlilik; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı; herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5, 48, 68, 73, 73/A; Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ğ; Abonelik Sözleşmeleri Yönetmeliği; KVKK md. 5, 6, 9, 12; TMK md. 335 vd. |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` D, F, G, I (bu metne "siz" diliyle yerleştirildi). Sürüm adları korunmuştur: `uzman-paylasim-v1`, `uzman-gecis-v1` (`saglik-yanit-v1` 14 Kasım 2026'da kalktı). Hukuki görüş değildir.
 >
@@ -8,6 +8,7 @@
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo/Platform tanımı 1.1; tıbbi cihaz cümlesi 3.2; konum cümlesi 3.3; içerik sorumluluğu 3.4; genel ilke 3.6 (yeni); çocuğun hak ve yükümlülükleri 5.2; açık rıza ekranı 6.3 (eski rozet maddesinin yerine; belge yükleme kaldırıldı); uzman–aile ilişkisi 6.7; indirim teklifleri 8.11 (yeni); hesap silmede uzman kayıtları 14.1; tanıtım iletisi izni 16.10 (yeni).
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); 2 (tanım), 3.1, 3.3, 3.4, 5.6, 6.6, 9.2 ve 11.2'den çıkarıldı (12. madde fikri mülkiyet: "içerik kütüphanesi" kaldı, uygulama paketinde duruyor), özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
 > 7 Aralık 2026: ücretsiz planlar (kullanıcı kararları 30 Kasım ve 7 Aralık 2026; `migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U). Moyo Ebeveyn ücretsiz; deneme, ücretsiz plan sınırları, klinik üzerinden tam özellik ve aile davet ödülü kalktı. Kısaca, 4.2, 4.5, 8. bölüm (8.1 yeniden yazıldı, 8.7 önceden satın alınmış abonelik için kaldı, öteki alt maddeler "kaldırılmıştır"; numaralar korundu), 10, 13.1, 14.1, 17.2. Metin yayımlanmadığı için sürüm v1 kaldı.
+> 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 
 ## Kısaca
 
@@ -15,8 +16,8 @@
 - Eklediğiniz ve paylaştığınız çocukların velisi ya da yasal temsilcisi olduğunuzu beyan edersiniz. Çocuğunuzun hesabından, girdiğiniz kayıtlardan ve onlara dayanarak verdiğiniz kararlardan siz sorumlusunuz.
 - **Uzmanlar doğrulanmaz.** Çocuğunuzu yalnız gerçek hayatta tanıdığınız bir uzmanla paylaşın. Paylaşımı istediğiniz an durdurursunuz.
 - **Moyo Ebeveyn ücretsizdir.** Satın alma ya da abonelik yoktur. İleride ücretli bir özellik gelirse bunu önceden bildiririz ve ayrıca onayınızı isteriz.
-- **Coin ve Güneş Taşı para değildir.** Ödülleri siz belirler ve siz verirsiniz; biz bu ödüllerin tarafı değiliz.
-- Hesabınızı istediğiniz an uygulamanın içinden silebilirsiniz.
+- **İnci (oyun içi puan) ve Güneş Taşı para değildir.** Ödülleri siz belirler ve siz verirsiniz; biz bu ödüllerin tarafı değiliz.
+- Hesabınızı istediğiniz an uygulamanın içinden silebilirsiniz. Uygulamayı açamıyorsanız silmeyi e-postayla ya da destek formuyla da isteyebilirsiniz (14.1).
 - **Moyo ilişkilerinizin tarafı değildir:** uzmanla aranızdaki ilişki ve girdiğiniz kayıtlar size aittir; Moyo bunlar için sorumluluk üstlenmez (kanunun saklı tuttuğu haklarınız dışında).
 - Tanıtım ve kampanya iletileri yalnız ayrı izninizle gelir; izin kapalı başlar.
 - Koşullar değişirse size bildiririz; esaslı değişiklikte yeniden onayınızı isteriz.
@@ -37,11 +38,11 @@
 
 - **Moyo Ebeveyn:** ebeveynler için iOS uygulaması (telefonda görünen adı "Moyo").
 - **Moyo Oyun:** çocuklar için iOS oyunu.
-- **Moyo Uzman:** uzmanların kullandığı uygulama (iPad ve web).
+- **Moyo Uzman:** uzmanların kullandığı uygulama (iPhone, iPad ve web).
 - **Uzman:** Moyo Uzman'ı kullanan psikolog, terapist, özel eğitim uzmanı gibi meslek mensubu. Uzman bizim çalışanımız değildir.
 - **Aile:** Moyo Ebeveyn'de sizin, varsa diğer ebeveynin ve çocuk profillerinin bulunduğu ortak alan.
 - **Rutin ve adım:** çocuğunuza verdiğiniz sorumluluklar. Adım tek bir iştir; rutin birkaç adımdan oluşur. Verdiğiniz her adım, Moyo Oyun'da çocuğunuz için bir macera olur.
-- **Coin:** Moyo Oyun'da oyun içi eşyalar için kullanılan sanal değer.
+- **İnci:** Moyo Oyun'da oyun içi eşyalar için kullanılan oyun içi puan.
 - **Güneş Taşı:** çocuğunuza vereceğiniz gerçek hayat ödüllerinin sayacı.
 
 ### 3. Hizmetin ne olduğu, ne olmadığı
@@ -124,9 +125,9 @@
 
 8.8–8.11. Bu maddeler 7 Aralık 2026'da kaldırılmıştır (cayma ve iade, satın alımları geri yükleme, aile davet et, indirim teklifleri). Aile davet et programı kapanmıştır; yeni aile davet kodu üretilemez ve kullanılamaz.
 
-### 9. Coin, Güneş Taşı ve ödüller
+### 9. İnci, Güneş Taşı ve ödüller
 
-9.1. **Coin para değildir.** Coin yalnız sizin onayladığınız adımlarla (ve çocuk başına bir kez verilen hoş geldin hediyesiyle) kazanılır ve yalnız Moyo Oyun'daki oyun içi eşyalara harcanır. Satın alınamaz, paraya çevrilemez, başkasına devredilemez. Bir onayı geri alırsanız o adımın coini düşer. Hesap silinince coinler kaybolur.
+9.1. **İnci para değildir.** İnci yalnız sizin onayladığınız adımlarla (ve çocuk başına bir kez verilen hoş geldin hediyesiyle) kazanılır ve yalnız Moyo Oyun'daki oyun içi eşyalara harcanır. Satın alınamaz, paraya çevrilemez, başkasına devredilemez. Bir onayı geri alırsanız o adımın İnci'si düşer. Hesap silinince İnci'ler kaybolur.
 
 9.2. **Güneş Taşı para değildir.** Güneş Taşı, onayladığınız adımlarla kazanılır ve çocuğunuza vereceğiniz ödüllerin sayacıdır. Para ya da ödeme aracı değildir; satın alınamaz, paraya çevrilemez. Kendi adımlarınızla kazandığınız Güneş Taşlarını yalnız çocuğunuza oyunda hediye göndermek için kullanırsınız.
 
@@ -134,7 +135,7 @@
 
 9.4. **Taş düşürme** sizin kararınızdır; çocuğunuza bildirim gider. Önceden birlikte konuştuğunuz kurallar için ve seyrek kullanmanızı öneririz.
 
-9.5. Teknik bir hata yüzünden yanlış yazılan coin ya da taşı düzeltebiliriz; düzeltmeyi size bildiririz.
+9.5. Teknik bir hata yüzünden yanlış yazılan İnci'yi ya da taşı düzeltebiliriz; düzeltmeyi size bildiririz.
 
 ### 10. Kabul edilemez kullanım
 
@@ -142,7 +143,7 @@ Moyo Ebeveyn'i şu amaçlarla kullanamazsınız:
 - velisi ya da yasal temsilcisi olmadığınız bir çocuğu eklemek ya da paylaşmak;
 - başkasının hesabına, ailesine ya da çocuk profiline erişmeye çalışmak; giriş ya da davet kodlarını yabancılarla paylaşmak;
 - çocuğa zarar verebilecek, şiddet, taciz, nefret ya da cinsellik içeren, hukuka aykırı içerik göndermek;
-- coin ya da Güneş Taşı kurallarını aşmaya çalışmak (ör. coin ya da taş kazanmak için sahte hesap ya da çocuk profili açmak);
+- İnci ya da Güneş Taşı kurallarını aşmaya çalışmak (ör. İnci ya da taş kazanmak için sahte hesap ya da çocuk profili açmak);
 - uygulamayı tersine mühendislikle çözmek, güvenliğini sınamak ya da otomatik araçlarla erişmek (izinli güvenlik bildirimleri için bize yazın);
 - Moyo Ebeveyn'i ticari bir hizmet sunmak için kullanmak (uzmanlar Moyo Uzman'ı kullanır).
 
@@ -176,11 +177,13 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Uzman'ın yazılımı, tasarımı, karakterleri,
 
 ### 14. Hesabın kapatılması ve silinmesi
 
-14.1. **Sizin silmeniz.** Hesabınızı istediğiniz an Moyo Ebeveyn içinden (`[EKRAN YOLU: Aile › Hesap › Hesabımı sil]`) silebilirsiniz. Silme geri alınamaz:
-- Ailede başka ebeveyn yoksa aile ve ona bağlı her şey (çocuk profilleri, rutinler, mesajlar, coin ve Güneş Taşı hareketleri, oyun yedekleri, uzman paylaşımları ve uzmanın bu çocuklar için tuttuğu kayıtlar) silinir. Çocuğunuzun oyunu bağlantının kapandığını görür.
+14.1. **Sizin silmeniz.** Hesabınızı istediğiniz an Moyo Ebeveyn içinden (Aile › Hesap › Hesabımı sil) silebilirsiniz. Silme geri alınamaz:
+- Ailede başka ebeveyn yoksa aile ve ona bağlı her şey (çocuk profilleri, rutinler, mesajlar, İnci ve Güneş Taşı hareketleri, oyun yedekleri, uzman paylaşımları ve uzmanın bu çocuklar için tuttuğu kayıtlar) silinir. Çocuğunuzun oyunu bağlantının kapandığını görür.
 - Ailede başka ebeveyn varsa aile ve veriler onun hesabında kalır; yalnız sizin hesabınız silinir.
 - Önceden satın alınmış bir App Store aboneliğiniz varsa kendiliğinden iptal olmaz; Apple'dan ayrıca kapatın (8.7).
 - Kanunen saklamamız gereken kayıtlar Aydınlatma Metni 7. maddedeki sürelerle tutulur.
+- **Uygulamayı açmadan:** Uygulamaya giremiyorsanız ya da uygulamayı sildiyseniz hesabınızın ve verinizin silinmesini uygulamayı açmadan da isteyebilirsiniz: kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://moyoapp.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Kimliğinizi kayıtlı e-posta adresiniz üzerinden doğrularız; hesabınızı ve verinizi en geç 30 gün içinde siler, sonucu e-postayla bildiririz.
+- Tek bir çocuk profilinin ya da oyun yedeğinin silinmesi için uygulamada ayrı bir ekran yoktur; bunu KVKK başvurusuyla (Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu) ya da aynı e-posta ve form yoluyla isteyebilirsiniz.
 
 14.2. **Bizim kapatmamız.** Bu koşulları ağır biçimde ihlal ederseniz (ör. veli olmadığınız bir çocuğu eklemek, çocuğa zarar verecek içerik göndermek, sistemi kötüye kullanmak) önce uyarır ya da hesabı geçici olarak askıya alırız; çocuk güvenliğini tehlikeye atan durumlarda hesabı derhal kapatabiliriz. Nedenini size bildiririz. İtiraz için `destek@moyoapp.com.tr` adresine yazabilirsiniz. Haksız bir kapatmaya karşı kanuni haklarınız saklıdır.
 
@@ -205,13 +208,13 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Uzman'ın yazılımı, tasarımı, karakterleri,
 
 Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin uygulanmasının parçasıdır; ayrıntıları ve her birinin hukuki sebebi Aydınlatma Metni'ndedir. **Bu madde açık rıza değildir.** Açık rıza gereken işlemler ayrı ekranlarda sorulur ve reddetmeniz hizmeti engellemez.
 
-16.1. **Hizmet sağlayıcılar.** Verileriniz, hizmet için gereken ölçüde, bizim adımıza ve talimatımızla çalışan sağlayıcılarda işlenir: veritabanı ve barındırma (Supabase), e-posta gönderimi (Resend), bildirim (Apple; yedek yolda Expo), abonelik doğrulama (Apple, RevenueCat), yönetim paneli barındırma (Cloudflare). Sağlayıcılar veriyi kendi amaçlarıyla kullanmaz.
+16.1. **Hizmet sağlayıcılar.** Verileriniz, hizmet için gereken ölçüde, bizim adımıza ve talimatımızla çalışan sağlayıcılarda işlenir: veritabanı ve barındırma (Supabase), e-posta gönderimi (Resend), bildirim (Apple; yedek yolda Expo), abonelik doğrulama (Apple, RevenueCat), yönetim paneli barındırma (Cloudflare). Sağlayıcılar veriyi kendi amaçlarıyla kullanmaz. Bu sağlayıcılar verinizi bu koşullarda ve Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür; bunu her biriyle yaptığımız sözleşme (veri işleme ve gizlilik şartları) güvence altına alır.
 
-16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Aktarımı KVKK md. 9'daki usule (standart sözleşme ve Kurul'a bildirim) uygun yaparız.
+16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Aktarımı KVKK md. 9'daki usule uygun yaparız: aktarılan ülke için Kurul'un yeterlilik kararı yoksa Kurul'un ilan ettiği standart sözleşmeyi imzalar ve imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
 16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Mesaj içerikleri, fotoğraflar, ses kayıtları ve uzman notlarının metni ekip ekranlarında gösterilmez.
 
-16.4. **Tanışma yanıtları.** İlk kurulumda verdiğiniz yanıtlar uygulamayı ailenize göre düzenlemek, destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanılır. Tanı ya da ilaç sorulmaz. Yanıtlarınızı kişi bazında ekip ekranında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür. Yanıtlar uzmanla paylaşılmaz. Yanıtlarınızı istediğiniz an değiştirebilir ya da silebilirsiniz.
+16.4. **Tanışma yanıtları.** İlk kurulumda verdiğiniz yanıtlar uygulamayı ailenize göre düzenlemek, destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanılır. Tanı ya da ilaç sorulmaz. Yanıtlarınızı kişi bazında ekip ekranında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür. Yanıtlar uzmanla paylaşılmaz. Yanıtlarınızı değiştirmek ya da silmek için uygulamada ayrı bir ekran yoktur; düzeltilmesini ya da silinmesini KVKK başvurusuyla isteyebilirsiniz (14.1).
 
 16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim-v1`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
 
@@ -227,7 +230,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 ### 17. Onay kaydı, koşulların değişmesi ve yeniden onay
 
-17.1. Bu koşulları kayıt ekranında, önceden işaretlenmemiş kutuyu işaretleyerek kabul edersiniz. Hangi metni (Kullanım Koşulları, aydınlatma okundu bilgisi, açık rızalar) hangi sürümle ve ne zaman onayladığınız kaydedilir.
+17.1. Bu koşulları kayıt ekranında, önceden işaretlenmemiş kutuyu işaretleyerek kabul edersiniz. Hangi metni (Kullanım Koşulları, açık rızalar) hangi sürümle ve ne zaman onayladığınız kaydedilir. Aydınlatma Metni için onay istenmez; yalnız hangi sürümün size ne zaman gösterildiği kaydedilir.
 
 17.2. Koşulları değiştirmemiz gerekirse:
 - **Esaslı değişiklikleri** (haklarınızı, ücretleri ya da verilerinizin kullanımını etkileyenler) yürürlükten en az `[SÜRE]` önce uygulamada bildiririz ve uygulama açılışında yeni sürümü onaylamanızı isteriz. Onaylamazsanız hesabınızı silebilirsiniz.
@@ -278,3 +281,8 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 16. **Çocuğun hak ve yükümlülükleri (5.2; kullanıcı, C.12b):** veli yasal temsilci olarak kullanır ve üstlenir (TMK md. 342); çocuğun kendi KVKK hakları veli eliyle kullanılır. Çocuğun haksız fiilinden velinin sorumluluğu (TMK md. 369, TBK md. 66) bu maddeyle karışmamalı mı?
 17. 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı; metinden çıkarıldı, açılırken `hukuk/ek-ebeveyn-egitimi.md`'den geri eklenir (yeni sürüm). Not 10 o zaman yeniden geçerli olur.
 18. **Ücretsiz plan ve ileride ücretli özellik (8.1; 7 Aralık 2026):** Moyo Ebeveyn ücretsiz; App Store'daki iki ürün satıştan kaldırılır (kullanıcı). 8.7, kapanmadan önce satın alınmış bir abonelik olabileceği için kaldı (canlıda gerçek abone olup olmadığı doğrulanmadı). "İleride ücretli özellik gelirse önceden bildirilir ve ayrıca onay istenir" sözü TBK md. 24 ve 17.2 ile uyumlu mu; yeni ücretli özellik için ayrı sürüm ve yeniden onay yeterli mi? 15.4'teki "son 12 ayda ödenen ücret" sınırı ücretsiz hizmette sıfıra iner (not 1).
+19. **10 Aralık 2026 (v2) — tek taraflı değişiklik ve "olduğu gibi" (13.1, 13.2):** 13.1 özellik ekleme, değiştirme ve kaldırmayı bize bırakıyor (esaslı özellikte yalnız önceden bildirim); 13.2 hizmeti "olduğu gibi" sunuyor. Ücretsiz hizmette bu iki madde TKHK md. 5 ve Haksız Şartlar Yönetmeliği (Ek liste: tek taraflı değişiklik, hizmetin niteliğinde haklı sebepsiz değişiklik) ve TBK md. 24 karşısında geçerli mi? Metne dokunulmadı.
+20. **10 Aralık 2026 (v2) — ücretsiz hizmette tüketici işlemi ve uyuşmazlık yolu (18):** Moyo Ebeveyn ücretsiz olduğu için parasal değer sıfır; Tüketici Hakem Heyeti ve Tüketici Mahkemesi yolunun ücretsiz hizmette de aynı yazılması yerinde mi; 18.2'deki "arabulucuya başvurmak kanunen gerekebilir" ifadesi yeterli mi? Metne dokunulmadı.
+21. **10 Aralık 2026 (v2) — esaslı değişiklik bildirimi (17.2):** `[SÜRE]` hâlâ boş; "onaylamazsanız hesabınızı silebilirsiniz" seçeneği, onay vermeyen kullanıcının eski sürümle sürdürememesi bakımından TBK md. 24 ve Haksız Şartlar Yönetmeliği'ne uygun mu; bildirimin e-postayla da yapılması gerekir mi? Metne dokunulmadı.
+22. **10 Aralık 2026 (v2) — uygulamayı açmadan silme (14.1):** Apple 5.1.1(v) ve Google Play web silme şartı için kayıtlı e-postadan yazma ya da destek formu, kayıtlı e-postayla kimlik doğrulama ve 30 günlük süre yeterli mi (Gizlilik Politikası not 18 ile birlikte)? Tek çocuk profili ve oyun yedeğinin yalnız başvuruyla silinmesi yeterli mi?
+23. **10 Aralık 2026 (v2) — tanışma yanıtları (16.4):** "istediğiniz an değiştirebilir ya da silebilirsiniz" sözü uygulamada karşılığı olmadığı için "başvuruyla" olarak düzeltildi (Aydınlatma Metni v2 ile aynı). Uygulama içi bir düzeltme ekranı gerekir mi?
