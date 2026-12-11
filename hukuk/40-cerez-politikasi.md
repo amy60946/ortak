@@ -1,10 +1,11 @@
 # Moyo Mercek Web Çerez Politikası
-| Anahtar | cerez-clinicapp-web | Sürüm | v1 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | cerez-clinicapp-web | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
 | Nerede | Moyo Mercek (eski ClinicApp) web sürümü ve (4 Kasım 2026'dan beri) Moyo Ebeveyn (eski ParentApp) web sürümü (`/app/`; tanıtım sayfası çerez kullanmaz): giriş sayfasının alt bilgisinde bağlantı; ilk açılışta bilgilendirme bandı (aşağıda öneri); giriş yapıldıktan sonra Ayarlar › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 10, 12; KVKK Kurumu "Çerez Uygulamaları Hakkında Rehber" (2022); Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Hukuki görüş değildir.
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur): Moyo/Platform tanımı (1.1); iletişim adresi `destek@` (tek adres).
+> 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 
 ## Kısaca
 
@@ -38,7 +39,7 @@
 | E-posta bağlantısı doğrulama kodu (`sb-<proje>-auth-token-code-verifier`) | Yerel depolama | Şifre yenileme ya da e-posta doğrulama bağlantısının yalnız onu isteyen tarayıcıda açılabilmesi (güvenlik) | Bağlantı kullanılınca silinir | Birinci taraf | Zorunlu |
 | İlk kullanım rehberinin gösterildiği (`clinic.onboarding.v1.<hesap kimliği>`) | Yerel depolama | Rehberi her açılışta yeniden göstermemek | Siz silene kadar | Birinci taraf | Zorunlu (sizin kapattığınız rehberin hatırlanması) |
 | Bu bilgilendirme bandının kapatıldığı (`clinicapp.cookie-notice.v1`) | Yerel depolama | Bandı bir daha göstermemek | Siz silene kadar | Birinci taraf | Zorunlu |
-| Arayüz seçimleri ve tek seferlik işaretler: seçili hesap (`clinic.workspace.v1.<hesap kimliği>`), görünüm ve menü (`clinic.layout.v2`, `clinic.menu.v1`), kaynak kütüphanesi favorileri (`clinic.library.fav.v1.<hesap kimliği>`), hatırlatma ayarı ve sayaçları (`clinic.nudge.v1`, `clinic.nudge.on.v1`, `clinic.nudge.primer.v1` + hesap kimliği), gösterilen ipuçları, örnek aile ve başlangıç adımları (`clinic.hint.v1…`, `clinic.explain.v1…`, `clinic.sample…`, `clinic.start…`), "Gördüm" işaretleri (`clinic.attention.seen.v1.<hesap kimliği>`: paylaşım kimliği ve zaman) | Yerel depolama | Ekranı sizin bıraktığınız gibi açmak; kapattığınız ipucunu ya da gördüğünüz bildirimi yeniden göstermemek | Siz silene kadar | Birinci taraf | Zorunlu (sizin yaptığınız seçimin hatırlanması) |
+| Arayüz seçimleri ve tek seferlik işaretler: seçili hesap (`clinic.workspace.v1.<hesap kimliği>`), görünüm ve menü (`clinic.layout.v2`, `clinic.menu.v1`), renk görünümü (`clinic.appearance.v1`: Sistem, Açık ya da Koyu), takvim görünümü (`clinic.calendar.view.v1`, `clinic.calendar.view.web.v1`), yan panel ve menüdeki Hızlı erişim (`clinic.sidepanel.v1`, `clinic.drawer.quick.v1`), son açılan ve Hızlı erişimdeki danışanlar (`clinic.last.v1…`, `clinic.recent.v1…` + hesap ve klinik kimliği: yalnız paylaşım kimlikleri, ad yok), iğnelenen konular (`clinic.pin.v1.<paylaşım kimliği>`), kaynak kütüphanesi favorileri (`clinic.library.fav.v1.<hesap kimliği>`), hatırlatma ayarı, eşitleme işareti ve sayaçları (`clinic.nudge.v1`, `clinic.nudge.on.v1`, `clinic.nudge.primer.v1`, `clinic.nudge.sync.v1` + hesap kimliği), gösterilen ipuçları, örnek aile ve başlangıç adımları (`clinic.hint.v1…`, `clinic.explain.v1…`, `clinic.sample…`, `clinic.start…`), "Gördüm" işaretleri (`clinic.attention.seen.v1.<hesap kimliği>`: paylaşım kimliği ve zaman) | Yerel depolama | Ekranı sizin bıraktığınız gibi açmak; kapattığınız ipucunu ya da gördüğünüz bildirimi yeniden göstermemek | Siz silene kadar | Birinci taraf | Zorunlu (sizin yaptığınız seçimin hatırlanması) |
 
 Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işaretler yalnız rastgele kimlikler ve zaman bilgisi içerir. Uzman kayıtları ve aile verisi tarayıcınızda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır. Kullanım ölçümünün oturum kimliği yalnız sayfa açıkken bellekte tutulur, tarayıcıya yazılmaz.
 
@@ -94,7 +95,7 @@ Moyo Mercek web'in ilk açılışında ekranın altında, içeriği kapatmayan i
 
 > Moyo Mercek web yalnız oturumunu açık tutmak ve seçimlerini hatırlamak için zorunlu tarayıcı depolaması kullanır. Analiz ya da reklam çerezi yok. **[Çerez Politikası]** · **[Anladım]**
 
-Giriş yaptıktan sonra Ayarlar › Yasal ve gizlilik › Çerez Politikası'ndan her zaman ulaşılır.
+Giriş yaptıktan sonra Hesap (eski sürümlerde Ayarlar) › Yasal ve gizlilik › Çerez Politikası'ndan her zaman ulaşılır.
 
 ---
 
@@ -105,3 +106,5 @@ Giriş yaptıktan sonra Ayarlar › Yasal ve gizlilik › Çerez Politikası'nda
 3. **Arayüz tercihlerinin "zorunlu" sayılması (3; son satır 20 Kasım 2026'da genişledi):** Kurul rehberi, kullanıcının açıkça yaptığı seçimi hatırlayan depolamayı hangi koşulda zorunlu kabul ediyor? İşlevsel sayılırsa bu satır için onay gerekir ya da tercihler sunucuda (hesaba bağlı) tutulmalı.
 4. **Rehberin güncel sürümü:** Dayanak satırında KVKK Kurumu'nun 2022 tarihli çerez rehberi anıldı; güncel sürüm ve varsa yeni Kurul kararları kontrol edilmeli.
 5. **Bant gerekliliği:** Yalnız zorunlu depolama varken bant gösterilmesi zorunlu mu, yoksa alt bilgideki bağlantı yeterli mi? Öneri, şeffaflık için tek düğmeli bant.
+6. **10 Aralık 2026 taraması (v2):** `clinic-app/src` yeniden tarandı; 20 Kasım'dan sonra eklenen anahtarlar (renk görünümü, takvim görünümü, yan panel, Hızlı erişim, son açılan ve Hızlı erişimdeki danışanların paylaşım kimlikleri, iğnelenen konular, hatırlatma eşitleme işareti) 3. bölümün son satırına eklendi. Bunların bir kısmı çalışma dallarında, ana dala alınınca canlıya girer. Son açılan danışan listesi ad değil, rastgele paylaşım kimliği tutar. Renk görünümü ve takvim görünümü gibi tercihlerin "zorunlu" sayılması not 3'teki soruya bağlıdır.
+7. **Moyo Ebeveyn web (künye):** künye bu politikayı Moyo Ebeveyn'in web sürümüne de bağlıyor, ama 3. bölüm yalnız Moyo Mercek web'in depolamasını sayıyor. Moyo Ebeveyn web yayında olacaksa onun anahtarları taranıp ayrı satır ya da ayrı politika olarak eklenmeli; olmayacaksa künyeden çıkarılmalı. v2'de değiştirilmedi.

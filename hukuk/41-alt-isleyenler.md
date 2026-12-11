@@ -1,16 +1,17 @@
 # Hizmet Sağlayıcılar (Alt İşleyenler) Listesi
-| Anahtar | alt-isleyenler | Sürüm | v1 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | alt-isleyenler | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
 | Nerede | Herkese açık adres (`legal` sunucu işlevi, alan adı: `https://moyoapp.com.tr/yasal/alt-isleyenler`); Gizlilik Politikası 10. bölümden ve aydınlatma metinlerinden bağlantı; Uzman Hizmet Sözleşmesi Veri İşleme Eki'nden atıf; üç uygulamada Ayarlar › Yasal metinler | Dayanak | KVKK md. 9 (7499 s. Kanun ile 2024 değişikliği), md. 10, md. 11/1-ç, md. 12/2; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik (2024) |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): aktarım amacı başa yazıldı (Kısaca), Moyo/Platform tanımı (1), Supabase satırında belge ve "özel nitelikli" nitelendirmesi çıktı (3.1), tek iletişim adresi `destek@`.
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); Supabase satırından "ebeveyn eğitimi yanıtları" çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
+> 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 
 ## Kısaca
 
 Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman) çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve yurt dışı aktarımı hangi güvenceyle yaptığımızı gösterir. Reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
 
-**Aktarımın amacı:** Verinin bu sağlayıcılara ve yurt dışına aktarılmasının amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Sağlayıcılar veriyi kendi amaçları için kullanamaz.
+**Aktarımın amacı:** Verinin bu sağlayıcılara ve yurt dışına aktarılmasının amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Sağlayıcılar veriyi kendi amaçları için kullanamaz. Her sağlayıcı verinizi Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür (5. bölüm).
 
 ## 1. Tanımlar
 
@@ -134,6 +135,7 @@ Her alt işleyenle yazılı bir veri işleme sözleşmesi yapar ya da sağlayıc
 4. Sağlayıcı kendi alt işleyenlerini bize bildirir.
 5. Sözleşme bitince veri silinir ya da bize iade edilir.
 6. Yurt dışı aktarımda Kurul'un ilan ettiği standart sözleşme değiştirilmeden kullanılır ve imzadan sonra 5 iş günü içinde Kurul'a bildirilir.
+7. Sağlayıcı veriyi, Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korur.
 
 ## 6. Değişiklik bildirimi kuralı
 
@@ -146,7 +148,7 @@ Her alt işleyenle yazılı bir veri işleme sözleşmesi yapar ya da sağlayıc
 
 Her güncellemede bu sayfanın sürümü (v1, v2 …) ve tarihi değişir; eski sürümler saklanır. Liste yılda en az bir kez gözden geçirilir.
 
-Yürürlük: [TARİH] · Sürüm: v1 · İletişim: `destek@moyoapp.com.tr`
+Yürürlük: [TARİH] · Sürüm: v2 · İletişim: `destek@moyoapp.com.tr`
 
 ## Avukata notlar
 
@@ -161,3 +163,5 @@ Yürürlük: [TARİH] · Sürüm: v1 · İletişim: `destek@moyoapp.com.tr`
 9. **Yurt dışı aktarım ve Kurul bildirimi (kullanıcı, C.13; 20 Kasım 2026):** aktarımın amacının hizmeti çalıştırmak olduğu Kısaca'da başa yazıldı. Kullanıcı görüşü: Kurul bildirimi gerekmez; KVKK md. 9 standart sözleşme bildirimi (imzadan sonra 5 iş günü) yasal yükümlülük olabilir, teyit avukatta. Metindeki bildirim cümleleri olduğu gibi bırakıldı.
 10. **Konum (3.1; kullanıcı, A.2):** Supabase satırında kayıtlar "özel nitelikli veri içerebilecek kayıtlar" diye nitelenmiyor, "kullanıcıların kendi girdiği takip kayıtları" deniyor; 6. bölümdeki "özel nitelikli veri içerebilecek kayıtları kapsıyorsa yeniden onay" kuralı koruma ağı olarak kaldı. md. 6 kapsamının teyidi avukatta.
 11. 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı; metinden çıkarıldı, açılırken `hukuk/ek-ebeveyn-egitimi.md`'den geri eklenir (yeni sürüm).
+12. **Eşdeğer koruma (Kısaca ve 5. bölüm madde 7, v2; Apple 5.1.1(i)):** Apple, veri paylaşılan üçüncü tarafların gizlilik politikasıyla aynı ya da eşdeğer koruma sağladığının teyit edilmesini istiyor. Cümle eklendi; dayanağı her sağlayıcının kabul edilen veri işleme şartları. 3. bölümdeki aktarım güvencesi satırları hâlâ "[standart sözleşme imzalanacak]"; canlıdan önce her sağlayıcı için hangi belgenin (DPA, Kurul standart sözleşmesi) kabul edildiği ya da imzalandığı yazılmalı.
+13. **RevenueCat ve Moyo Ebeveyn (olgu, v2'de değiştirilmedi):** Moyo Ebeveyn 7 ve 8 Aralık 2026'dan beri ücretsiz, uygulamada satın alma ekranı yok; RevenueCat satırı hâlâ "Moyo Ebeveyn, Moyo Mercek" diyor. Moyo Ebeveyn'de RevenueCat'e hâlâ kullanıcı kimliği gidiyor mu, olgu dosyasıyla doğrulanıp satır daraltılmalı.

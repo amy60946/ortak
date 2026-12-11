@@ -1,16 +1,17 @@
 # KVKK Başvuru Usulü
-| Anahtar | kvkk-basvuru | Sürüm | v1 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | kvkk-basvuru | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
 | Nerede | Herkese açık adres (`legal` sunucu işlevi, alan adı: `https://moyoapp.com.tr/yasal/kvkk-basvuru`); Gizlilik Politikası 14. bölümden ve aydınlatma metinlerinden bağlantı; ParentApp ve ClinicApp'te Ayarlar › KVKK başvurusu ekranındaki "Başvuru usulü" bağlantısı; Pofi Adası'nda ebeveyn kapısının arkasındaki Bilgi ekranı | Dayanak | KVKK md. 11, 13, 14, 28/2; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur): tek iletişim adresi `destek@` (KVKK başvurusunda konu "KVKK başvurusu"), Moyo/Platform tanımı, uzman kayıtlarında veri sorumlusu uzman (8. bölüm; A/B kapandı), başvuru kaydı 3 yıl (11), belge satırı sadeleşti.
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); 8. bölümün tablosundan çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
+> 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 
 ## Kısaca
 
 - Kişisel verilerinizle ilgili her talebi bize iletebilirsiniz: bilgi almak, kopyasını istemek, düzeltmek, silmek, itiraz etmek, kimlere aktarıldığını öğrenmek, zararın giderilmesini istemek.
-- **En kolay yol:** uygulamanın içinden **KVKK başvurusu**: Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik, Moyo Mercek (ailelere dönük ekranlarda Moyo Uzman) uygulamasında Ayarlar › Yasal ve gizlilik. Hesabınıza bağlıdır; kimliğinizi ayrıca kanıtlamanız gerekmez.
-- Diğer yollar: `destek@moyoapp.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın), [ADRES] adresine imzalı dilekçe, KEP.
+- **En kolay yol:** uygulamanın içinden **KVKK başvurusu**: Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik, Moyo Mercek (ailelere dönük ekranlarda Moyo Uzman) uygulamasında Hesap (eski sürümlerde Ayarlar) › Yasal ve gizlilik. Hesabınıza bağlıdır; kimliğinizi ayrıca kanıtlamanız gerekmez.
+- Diğer yollar: `destek@moyoapp.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın), `https://moyoapp.com.tr/destek` sayfasındaki destek formu (konu: "Kişisel veriler (KVKK)"), [ADRES] adresine imzalı dilekçe, KEP. Bu yollar uygulamayı açmadan da çalışır; hesabınızın silinmesini de bu yollarla isteyebilirsiniz.
 - En geç **30 gün** içinde, **ücretsiz** yanıt veririz.
 - Çocuğunuz adına veli olarak başvurabilirsiniz.
 - Uzmanın aileyle ilgili notları gibi kayıtlarda başvurunuzu uzmanın kliniğine yönlendirebiliriz (8. bölüm).
@@ -31,12 +32,15 @@ Başkası adına başvuru için noter onaylı vekâletname gerekir (velinin çoc
 
 | Yol | Nasıl | Kimlik |
 |---|---|---|
-| **Uygulama içi** (önerilen) | Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu; Moyo Mercek'te Ayarlar › Yasal ve gizlilik › KVKK başvurusu. Başvurunuzun durumunu aynı ekranda "Başvurularım" altında görürsünüz | Hesabınızla giriş yapmış olmanız yeterlidir |
+| **Uygulama içi** (önerilen) | Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu; Moyo Mercek'te Hesap (eski sürümlerde Ayarlar) › Yasal ve gizlilik › KVKK başvurusu. Başvurunuzun durumunu aynı ekranda "Başvurularım" altında görürsünüz | Hesabınızla giriş yapmış olmanız yeterlidir |
 | **E-posta** | `destek@moyoapp.com.tr` (bütün konular için tek adresimiz; konu satırına "KVKK başvurusu" yazmanızı rica ederiz) | Sistemimizde kayıtlı e-posta adresinizden göndermeniz ya da güvenli elektronik imza veya mobil imza kullanmanız gerekir |
+| **Destek formu** | `https://moyoapp.com.tr/destek` sayfasında konu olarak "Kişisel veriler (KVKK)" seçin; formda sistemimizde kayıtlı e-posta adresinizi yazın | Yanıtı ve gerekirse doğrulama kodunu kayıtlı e-posta adresinize göndeririz (4. bölüm) |
 | **Yazılı** | [ADRES] adresine ıslak imzalı dilekçe; elden, posta ya da noter aracılığıyla | İmza ve 3. bölümdeki bilgiler |
 | **KEP** | [KEP ADRESİ] adresine kendi KEP adresinizden | KEP |
 
-Moyo Oyun'da başvuru formu yoktur; çocuk adına başvuruyu veli Moyo Ebeveyn'den yapar.
+Moyo Oyun'da başvuru formu yoktur; çocuk adına başvuruyu veli Moyo Ebeveyn'den ya da bu tablodaki öteki yollarla yapar.
+
+Uygulamaya giremiyorsanız ya da uygulamayı sildiyseniz e-posta, destek formu, yazılı başvuru ya da KEP yolunu kullanın. Hesabınızın ve verinizin silinmesini de bu yollarla isteyebilirsiniz; kimliğinizi doğruladıktan sonra en geç 30 gün içinde siler ve sonucu bildiririz.
 
 ## 3. Başvuruda bulunması gerekenler
 
@@ -55,6 +59,7 @@ Amacımız verinizi başkasına vermemektir.
 
 - **Uygulama içi:** Hesabınızla giriş yapmış olmanız yeterlidir. Verilerinizin kopyası ya da silinmesi gibi taleplerde ayrıca kayıtlı e-posta adresinize bir doğrulama bağlantısı gönderebiliriz.
 - **E-posta:** Kayıtlı adresinizden geldiyse yanıtı da o adrese göndeririz. Başka bir adresten geldiyse uygulamaya giriş yapıp başvurunuzu oradan yinelemenizi ya da kayıtlı adresinize gönderdiğimiz kodu bize iletmenizi isteriz.
+- **Destek formu:** Formda yazdığınız e-posta adresi sistemimizde kayıtlıysa yanıtı oraya göndeririz. Kopya ya da silme gibi taleplerde o adrese bir doğrulama kodu gönderip yanıtınızı bekleyebiliriz. Kayıtlı değilse e-postadaki gibi doğrularız.
 - **Yazılı ve KEP:** İmzanız ve verdiğiniz bilgiler; gerekirse kayıtlı e-posta adresinizden teyit.
 - Kimlik belgesi fotokopisini yalnız başka yolla doğrulayamazsak isteriz; doğrulamadan sonra imha ederiz.
 - Kimliğinizi doğrulayamazsak veri vermeyiz ve bunu gerekçesiyle size bildiririz.
@@ -64,9 +69,9 @@ Amacımız verinizi başkasına vermemektir.
 | Talep (KVKK md. 11) | Ne yaparız | Uygulamada kendiniz hemen yapabilecekleriniz |
 |---|---|---|
 | Verinizin işlenip işlenmediğini öğrenmek; işlenmişse bilgi istemek; amacını ve amaca uygun kullanılıp kullanılmadığını öğrenmek | Hangi verinizi, hangi amaçla, hangi hukuki sebeple işlediğimizi ve ne kadar sakladığımızı yazarız | Gizlilik Politikası ve aydınlatma metinleri |
-| Verinizin bir kopyasını almak | Hesabınıza ait verilerin okunabilir bir dökümünü güvenli bir bağlantıyla göndeririz. Başka kişilere ait veriler (ör. diğer ebeveynin yazdıkları) ayıklanabilir | Moyo Ebeveyn / Moyo Mercek › Yasal ve gizlilik › "Verimi indir" (sunucu hazır: `my_data_export`; uygulama ekranı eklenince) |
+| Verinizin bir kopyasını almak | Hesabınıza ait verilerin okunabilir bir dökümünü güvenli bir bağlantıyla göndeririz. Başka kişilere ait veriler (ör. diğer ebeveynin yazdıkları) ayıklanabilir | Bugün uygulamada indirme ekranı yoktur; kopyayı bu sayfadaki yollarla başvurarak istersiniz |
 | Eksik ya da yanlış verinin düzeltilmesi | Düzeltir, sonucunu bildiririz | Profil ve çocuk bilgilerini düzenlemek |
-| Verinin silinmesi ya da yok edilmesi | Şartlar oluşmuşsa siler, sonucunu bildiririz. Kanunen saklamak zorunda olduğumuz kayıtları (ör. ödeme kayıtları) yalnız o amaçla ve süresi kadar tutarız | Hesabımı sil; mesaj ve kayıtları silmek; [çocuk profilini sil — Moyo Ebeveyn'e eklenecek] |
+| Verinin silinmesi ya da yok edilmesi | Şartlar oluşmuşsa siler, sonucunu bildiririz. Kanunen saklamak zorunda olduğumuz kayıtları (ör. ödeme kayıtları) yalnız o amaçla ve süresi kadar tutarız | Hesabımı sil (Moyo Ebeveyn'de Aile › Hesap, Moyo Mercek'te Hesap (eski sürümlerde Ayarlar)); mesaj ve kayıtları silmek. Tek bir çocuk profilinin silinmesini ve uygulamayı açamadığınızda hesabınızın silinmesini başvuruyla istersiniz |
 | Verinin yurt içinde ya da yurt dışında aktarıldığı kişileri öğrenmek | Alıcıları ve ülkelerini yazarız | Hizmet Sağlayıcılar Listesi (`alt-isleyenler`) |
 | Düzeltme ve silmenin, verinin aktarıldığı kişilere bildirilmesi | Verinin aktarıldığı hizmet sağlayıcılara ve gerekiyorsa uzmana bildiririz | — |
 | Yalnız otomatik sistemlerle yapılan bir analizin aleyhinize sonucuna itiraz | İtirazınızı inceleriz. Bugün sizin hakkınızda yalnız otomatik sistemlerle sonuç doğuran bir karar vermiyoruz | — |
@@ -115,7 +120,7 @@ Başvurunuz reddedilirse, yanıtımızı yetersiz bulursanız ya da 30 gün içi
 
 Başvurunuzu, kanalını, türünü, açıklamanızı, durumunu, tarihlerini ve yanıt özetini kayıt altına alırız. Bu kaydı yalnız yetkili ekip üyeleri görür; her işlem denetim kaydına geçer. Başvuru kapandıktan sonra 3 yıl saklanır.
 
-Yürürlük: [TARİH] · Sürüm: v1 · [AD SOYAD], [ADRES] · `destek@moyoapp.com.tr`
+Yürürlük: [TARİH] · Sürüm: v2 · [AD SOYAD], [ADRES] · `destek@moyoapp.com.tr`
 
 ## Avukata notlar
 
@@ -130,6 +135,9 @@ Yürürlük: [TARİH] · Sürüm: v1 · [AD SOYAD], [ADRES] · `destek@moyoapp.c
 
 9. **Tek iletişim adresi (kullanıcı kararı 20 Kasım 2026):** her konu için yalnız `destek@moyoapp.com.tr`; KVKK başvurusunda konu satırına "KVKK başvurusu" yazılması istenir (zorunlu değil). Tebliğ'in kayıtlı e-posta / güvenli elektronik imza şartı ve ayrı bir KVKK adresi gerekip gerekmediği avukatta. **Saklama:** başvuru kaydı 3 yıl, yedekler en geç 30 gün (`42` satır 24 ve 29; sistem `kvkk_closed_days` 1095). Şablon Ş3'teki indirme bağlantısı süresi ve Ş5'teki kanunen saklanan kayıt süresi (örneğe göre değişir) `[SÜRE]` olarak kaldı.
 10. 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı; metinden çıkarıldı, açılırken `hukuk/ek-ebeveyn-egitimi.md`'den geri eklenir (yeni sürüm). Not 7'deki eğitim sözleri tarihçedir.
+11. **Destek formu bir başvuru yolu mu (2. bölüm, v2):** form herkese açık, hesaba bağlı değil; "Kişisel veriler (KVKK)" konusu sistemde 30 günlük KVKK süresini başlatıyor. Başvuru Usul Tebliği md. 5 "başvuru amaçlı geliştirilmiş yazılım" ya da "sisteme kayıtlı e-posta" kanalı sayılır mı; kimlik doğrulamasının kayıtlı e-posta adresine giden yanıt ve kodla yapılması yeterli mi. Google Play'in uygulamayı açmadan hesap silme şartı için bu yol ve e-posta yolu metne yazıldı.
+12. **"Verimi indir" satırı (5. bölüm, v2):** not 8'deki seçenek uygulandı: ekran iki uygulamada da hâlâ yok, satır "başvuruyla" diye değişti. Ekran gelince satır yeniden yazılır. Silme satırındaki köşeli parantezli yer tutucu da (çocuk profilini silme ekranı yok, not 6) aynı mantıkla kaldırıldı.
+13. **Moyo Mercek menü adı (v2):** Mercek'te "Ayarlar" sayfasının adı 7 Aralık 2026'da "Hesap" oldu; bu sürüm henüz her kullanıcıda olmayabileceği için metin "Hesap (eski sürümlerde Ayarlar)" diyor. Yayımlanırken yeni ad yerleşmişse parantez kaldırılır.
 
 ### Yanıt şablonları (iç kullanım; avukat gözden geçirir, yayımlanmaz)
 
@@ -139,7 +147,7 @@ Yürürlük: [TARİH] · Sürüm: v1 · [AD SOYAD], [ADRES] · `destek@moyoapp.c
 > Başvurunuz [ALINIŞ TARİHİ] tarihinde bize ulaştı. Başvuru no: [NO]. En geç [SON TARİH] tarihine kadar yanıtlayacağız.
 
 **Ş2 — Kimlik doğrulama**
-> Başvurunuz sistemimizde kayıtlı olmayan bir adresten geldi. Verinizi korumak için kimliğinizi doğrulamamız gerekiyor: lütfen uygulamaya giriş yapıp Ayarlar › KVKK başvurusu'ndan başvurunuzu yineleyin ya da kayıtlı e-posta adresinize gönderdiğimiz kodu bu e-postaya yanıt olarak yazın.
+> Başvurunuz sistemimizde kayıtlı olmayan bir adresten geldi. Verinizi korumak için kimliğinizi doğrulamamız gerekiyor: lütfen uygulamaya giriş yapıp Yasal ve gizlilik › KVKK başvurusu'ndan başvurunuzu yineleyin ya da kayıtlı e-posta adresinize gönderdiğimiz kodu bu e-postaya yanıt olarak yazın.
 
 **Ş3 — Bilgi ya da kopya**
 > Başvurunuz ([NO]) sonuçlandı. Hakkınızda işlediğimiz veriler, amaçları, hukuki sebepleri ve saklama süreleri ektedir. [Verilerinizin kopyasını [SÜRE] geçerli bu bağlantıdan indirebilirsiniz: [BAĞLANTI].]
