@@ -52,7 +52,7 @@ async function accessToken(sa: ServiceAccount): Promise<string> {
 }
 
 // FCM veri alanı yalnız metin taşır: iç içe değerler JSON metni olur. iOS'taki gibi bütün veri "body" alanında da
-// (expo-notifications veriyi oradan okur); uygulama tarafında Android'de denenecek (parent-app docs/ANDROID.md).
+// (expo-notifications veriyi oradan okur); uygulama tarafında Android'de denenecek (parent-app docs/android/README.md).
 export function fcmData(data: Record<string, unknown>): Record<string, string> {
   const out: Record<string, string> = { body: JSON.stringify(data) };
   for (const [k, v] of Object.entries(data)) {
