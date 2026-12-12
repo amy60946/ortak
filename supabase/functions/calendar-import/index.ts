@@ -175,7 +175,6 @@ export const allowedUrl = (u: string) =>
 // İşlev
 // ---------------------------------------------------------------------
 const headers = {
-  'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Cache-Control': 'no-store',
@@ -221,7 +220,37 @@ async function readLimited(res: Response): Promise<string> {
 
 // Deno'da yayın; Node testleri (ics_test.ts) yalnız okuyucuyu kullanır
 declare const Deno: { serve: (h: (r: Request) => Promise<Response>) => void; env: { get: (k: string) => string | undefined } } | undefined;
-if (typeof Deno !== 'undefined') Deno.serve(async (req) => {
+// CORS-BAŞ (aynı blok sekiz işlevde; supabase/functions/cors.test.ts karşılaştırır, birini değiştirirsen hepsini değiştir)
+// CORS (ISO/IEC 27001 Ek A 8.26, 11 Aralık 2026): tarayıcıda yanıtı yalnız kendi adreslerimiz okuyabilir. Origin göndermeyen
+// çağrılar (iOS uygulamaları, sunucular, GitHub, zamanlanmış işler) etkilenmez; yetki yine işlevin içinde denetlenir.
+// Ek adres gerekirse secret CORS_EXTRA_ORIGINS (virgülle ayrılmış https:// kökleri). Yönetim paneli: ADMIN_PANEL_URL'nin kökü.
+const SITE_ORIGINS = ['https://moyoapp.com.tr', 'https://www.moyoapp.com.tr', 'https://ebeveyn.moyoapp.com.tr',
+  'https://mercek.moyoapp.com.tr', 'https://uzman.moyoapp.com.tr'];
+const PANEL_ORIGINS = ['https://admin-panel.amy60946.workers.dev'];
+export function corsAllowList(kinds: string[], env: (k: string) => string): string[] {
+  const out: string[] = [];
+  if (kinds.includes('site')) out.push(...SITE_ORIGINS);
+  if (kinds.includes('uzman')) out.push('https://uzman.moyoapp.com.tr');
+  const extra = (env('CORS_EXTRA_ORIGINS') ?? '').split(',');
+  if (kinds.includes('panel')) { out.push(...PANEL_ORIGINS); extra.push(env('ADMIN_PANEL_URL') ?? ''); }
+  for (const s of extra) {
+    try { const u = new URL(s.trim()); if (u.protocol === 'https:') out.push(u.origin); } catch { /* boş ya da geçersiz */ }
+  }
+  return out;
+}
+export async function withCors(req: Request, res: Response | Promise<Response>, allow: string[]): Promise<Response> {
+  const r = await res;
+  const out = new Response(r.body, r);
+  out.headers.delete('Access-Control-Allow-Origin');
+  const o = req.headers.get('origin');
+  if (o && allow.includes(o)) out.headers.set('Access-Control-Allow-Origin', o);
+  if (!/\borigin\b/i.test(out.headers.get('Vary') ?? '')) out.headers.append('Vary', 'Origin');
+  return out;
+}
+// CORS-SON
+
+if (typeof Deno !== 'undefined') {
+const serveRaw = async (req: Request): Promise<Response> => {
   const env = (k: string) => Deno!.env.get(k) ?? '';
   const { createClient } = await import('jsr:@supabase/supabase-js@2');
   const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
@@ -252,4 +281,6 @@ if (typeof Deno !== 'undefined') Deno.serve(async (req) => {
     }
   }
   return Response.json({ sources: (sources ?? []).length, events, failed }, { headers });
-});
+};
+Deno.serve((req) => withCors(req, serveRaw(req), corsAllowList(['uzman'], (k) => Deno!.env.get(k) ?? '')));
+}

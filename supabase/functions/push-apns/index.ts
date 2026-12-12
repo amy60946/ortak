@@ -5,8 +5,10 @@
 // gerçek bir bildirimi gönderebilir (yalnız son 10 dakikada oluşmuş olanı), başka bir şey yapamaz; yanıt cihaz
 // bilgisi içermez.
 // Secret'lar (Supabase → Edge Functions → Secrets): APNS_KEY_P8 (.p8 dosyasının tüm metni), APNS_KEY_ID, APNS_TEAM_ID.
-// İsteğe bağlı: PUSH_SECRET (Vault'taki `push_secret` ile aynı değer) tanımlıysa çağrı `x-push-secret` başlığını taşımalı
-// (sabit sürede karşılaştırılır). Yanlış/eksik başlık, geçersiz gövde ve gönderilecek bildirim olmaması aynı yanıtı alır
+// Zorunlu (11 Aralık 2026, ISO/IEC 27001 Ek A 8.5): PUSH_SECRET (Vault'taki `push_secret` ile aynı değer, en az 16
+// karakter); çağrı `x-push-secret` başlığını taşımalı (sabit sürede karşılaştırılır). PUSH_SECRET yoksa ya da kısaysa hiçbir
+// bildirim gönderilmez (günlüğe "PUSH_SECRET tanımlı değil" yazılır): yayından önce iki yerde de adın var olduğuna bakılır.
+// Yanlış/eksik başlık, geçersiz gövde ve gönderilecek bildirim olmaması aynı yanıtı alır
 // ({"skipped":true}, 200): dışarıdan anahtarın tanımlı olup olmadığı anlaşılmaz.
 // İsteğe bağlı: APNS_SANDBOX=1 (yalnız Xcode'dan kurulan geliştirme sürümleri için; TestFlight/App Store üretimdir).
 import { createClient } from 'jsr:@supabase/supabase-js@2';
@@ -156,8 +158,12 @@ function same(a: string, b: string): boolean {
 
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('POST', { status: 405 });
-  const secret = Deno.env.get('PUSH_SECRET');
-  if (secret && !same(secret, req.headers.get('x-push-secret') ?? '')) {
+  const secret = Deno.env.get('PUSH_SECRET') ?? '';
+  if (secret.length < 16) {
+    console.error('push-apns: PUSH_SECRET tanımlı değil ya da kısa; bildirim gönderilmedi');   // yalnız günlükte
+    return Response.json({ skipped: true });
+  }
+  if (!same(secret, req.headers.get('x-push-secret') ?? '')) {
     console.warn('push-apns: x-push-secret eşleşmedi (Vault push_secret ile PUSH_SECRET aynı mı?)');   // yalnız günlükte
     return Response.json({ skipped: true });
   }
