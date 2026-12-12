@@ -10,17 +10,18 @@
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): Moyo Ebeveyn ücretsiz, deneme ve davet ödülü kalktı. 2. bölüm (hesap güvenliği, abonelik satırı), 4. bölüm amaç 12–13, 5. bölüm Apple paragrafı, 7. bölüm e-posta özeti satırı. Sürüm v1 kaldı.
 > 8 Aralık 2026: deneme geçmişi (e-posta özeti, `trial_history`) kaydı kalktı (kullanıcı kararı, Koordinatör 3: "Durdur ve sil"; `supabase/migrations/20261208100000_trial_history_stop.sql`, uygulandı 8 Aralık 2026: sunucu özeti yazmaz, eski satırlar silindi). Bu metinden e-posta özeti satırları çıkarıldı; yasal tohum `migrations/20261208110000_legal_seed.sql` aynı gün, ondan sonra uygulandı.
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
+> 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; 4. tablonun çok sebepli satırları ayrıştırıldı, açmadan silme, Android, RevenueCat olgusu; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 
 ## Kısaca
 
 - Veri sorumlusu, Moyo'yu işleten `[AD SOYAD]`. Sorularınız için: `destek@moyoapp.com.tr`.
 - Hesabınızı, ailenizi, çocuklarınızın profilini, rutinleri, ödülleri ve mesajları yalnız uygulamayı çalıştırmak için işleriz.
-- **Reklam yok. Verinizi satmayız. Sizi izlemeyiz:** reklam ağı, üçüncü taraf analiz ya da izleme aracı kullanmayız.
+- **Reklam yok. Verinizi satmayız. Sizi izlemeyiz:** uygulamada reklam ağı, üçüncü taraf analiz ya da izleme aracı kullanmayız.
 - Tanı ya da ilaç sormayız. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Not alanlarına tanı, ilaç ya da sağlık bilgisi yazmamanızı isteriz; bütün kayıtlarınızı ek önlemlerle koruruz.
 - Çocuğunuzun kayıtları bir uzmanla yalnız siz seçerseniz ve ayrıca onay verirseniz paylaşılır. Paylaşılanlar uygulamada bıraktığınız kayıtlardır. Paylaşımı istediğiniz an durdurursunuz.
 - Veriler hizmet sağlayıcılarımızın yurt dışındaki sunucularında da tutulabilir. Bunu KVKK'nın öngördüğü güvencelerle yaparız.
 - Bu metin sizi bilgilendirmek içindir. Sizden onay ya da kabul istemez. Açık rızanız gereken işlemler için ayrı bir ekranda ayrı onay isteriz (Açık Rıza Metinleri).
-- Hesabınızı uygulamanın içinden silebilirsiniz. Ailede başka ebeveyn yoksa ailenin bütün verisi de silinir.
+- Hesabınızı uygulamanın içinden silebilirsiniz. Ailede başka ebeveyn yoksa ailenin bütün verisi de silinir. Uygulamayı telefonunuzdan kaldırmak hesabınızı ve kayıtlarınızı silmez.
 - Haklarınız için uygulama içinden ya da `destek@moyoapp.com.tr` adresine (konu: "KVKK başvurusu") yazın. 30 gün içinde ücretsiz yanıt veririz.
 
 ## Tam metin
@@ -59,7 +60,7 @@
 | **Tanışma yanıtları** | İlk kurulumdaki sorular: hedefleriniz, bizi nereden duyduğunuz, rutin ve hatırlatma yüzünden tartışma sıklığı, çocuğun günlük düzeni, geçen hafta bazı günlük davranışların sıklığı (ör. sırasını beklemekte ya da bir işten ötekine geçerken zorlanma), çocuğun bir uzmanla çalışıp çalışmadığı, çocuk için hedefleriniz, ilgi alanları, onu motive eden şeyler. Yanıtlar hazır seçeneklerdir; tanı ya da ilaç sorulmaz. |
 | **Uzmanla ilgili kayıtlar** | Hangi çocuğu hangi uzmanla paylaştığınız; onaylarınızın metin sürümü ve zamanı; önceki uzman kayıtlarının aktarım izni; uzmanın rutin ve adım önerilerine verdiğiniz kararlar; uzmanın açtığı randevulara verdiğiniz yanıt ("Geleceğiz" / "Uygun değil") ve notunuz; takip planında "Bugün uyguladım" kayıtlarınız, bildirdiğiniz zorluk (1–5) ve uygulayamama nedeni. Zorluk bildirimi puan değildir. |
 | **Uzmanın davetle getirdiği bilgiler** | Uzman sizi davet ederken e-posta adresinizi ve çocuğunuzun adını ve yaş grubunu girmiş olabilir (bkz. 5.4) |
-| **Abonelik** | Moyo Ebeveyn ücretsizdir; yalnız daha önce App Store'dan satın alınmış bir abonelik varsa: plan, dönem sonu, abonelik durumu, mağaza işlem kimliği. **Kart bilgileriniz bize gelmez; Apple'da kalır.** |
+| **Abonelik** | Moyo Ebeveyn ücretsizdir; yalnız daha önce App Store'dan satın alınmış bir abonelik varsa: plan, dönem sonu, abonelik durumu, mağaza işlem kimliği. **Kart bilgileriniz bize gelmez; Apple'da kalır.** iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliği abonelik hizmetine (RevenueCat) iletilir (bkz. 5.5). |
 | **Cihaz ve kullanım** | Bildirim jetonu; size giden bildirimler ve okunup okunmadığı; uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform, kullandığınız ekran ve özelliklerin adları. Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur. |
 | **Destek ve denetim** | Bize yazdığınız destek e-postaları; yetkili ekip üyelerinin hesabınızda yaptığı işlemlerin gerekçeli kaydı |
 | **Onay kayıtları** | Kullanım Koşulları'nı ve açık rızaları hangi sürümle ve ne zaman onayladığınız; bu aydınlatma metninin hangi sürümünün size ne zaman gösterildiği (aydınlatma için onay istenmez, yalnız gösterildiği kaydedilir) |
@@ -83,14 +84,20 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim-v1`) |
 | 10 | Önceki uzmanın kayıtlarını yeni uzmana açmak | Önceki uzman kayıtları | md. 6/3-a açık rıza (`uzman-gecis-v1`) |
 | 11 | Uzman davetini size iletmek ve hesabınızla eşleştirmek | Uzmanın davetle getirdiği bilgiler | md. 5/2-f * |
-| 12 | Önceden satın alınmış aboneliğin durumunu yönetmek | Abonelik | md. 5/2-c; kayıtların saklanması md. 5/2-ç |
-| 13 | Bu satır kaldırılmıştır (deneme hakkı kaydı artık tutulmuyor) | — | — |
-| 14 | Bildirim göndermek (cihazınızda izin verdiyseniz; hangi bildirimlerin geleceğini, ör. çocuğun oyunda işaretlediği adım bildirimlerini, Moyo Ebeveyn'in ayarlarından siz açıp kapatırsınız; tanıtım ve kampanya bildirimleri yalnız ayrı izninizle gelir, bu izin kapalı başlar) | Bildirim jetonu | md. 5/2-c |
+| 12a | Önceden satın alınmış aboneliğin durumunu yönetmek | Abonelik | md. 5/2-c |
+| 12b | Satın alma kayıtlarını kanunda yazan süre boyunca saklamak | Abonelik | md. 5/2-ç |
+| 13 | Bu satır kaldırılmıştır (deneme hakkı kaydı artık tutulmuyor) | Yok | Yok |
+| 14 | Bildirim göndermek (cihazınızda izin verdiyseniz; hangi bildirimlerin geleceğini, ör. çocuğun oyunda işaretlediği adım bildirimlerini, Moyo Ebeveyn'in ayarlarından siz açıp kapatırsınız. Şu an tanıtım iletisi göndermiyoruz; başlarsak önce ayrıca izninizi isteriz) | Bildirim jetonu | md. 5/2-c |
 | 15 | Hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek | Kullanım kayıtları | md. 5/2-f |
-| 16 | Güvenlik: kod deneme sınırı, kötüye kullanım incelemesi, denetim kaydı | Hesap güvenliği, destek ve denetim | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) ve md. 5/2-f |
-| 17 | Destek taleplerinizi yanıtlamak | Talebe göre gereken veriler | md. 5/2-c ve md. 5/2-f |
-| 18 | Hangi metni onayladığınızı ve aydınlatmanın size gösterildiğini ispat etmek | Onay kayıtları | md. 5/2-ç ve md. 5/2-e |
-| 19 | Mahkeme ya da yetkili kurumların usulüne uygun talepleri | Talep kapsamındaki veriler | md. 5/2-a ve md. 5/2-ç |
+| 16a | Güvenlik: kod deneme sınırı ve hesap güvenliği önlemleri | Hesap güvenliği | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) |
+| 16b | Güvenlik: ekibimizin hesaplarda yaptığı işlemlerin denetim kaydı | Destek ve denetim | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) |
+| 16c | Güvenlik: kötüye kullanım incelemesi | Hesap güvenliği, destek ve denetim | md. 5/2-f |
+| 17a | Hesabınızın kullanımıyla ilgili destek taleplerinizi yanıtlamak | Talebe göre gereken veriler | md. 5/2-c |
+| 17b | Hesabınızın kullanımı dışındaki talepleri yanıtlamak (ör. hesabı olmayan birinin sorusu, genel geri bildirim) | Talebe göre gereken veriler | md. 5/2-f |
+| 18a | Onay kayıtlarını ve aydınlatmanın size gösterildiğini kaydetmek | Onay kayıtları | md. 5/2-ç |
+| 18b | Bir uyuşmazlıkta hangi metni onayladığınızı ispat etmek | Onay kayıtları | md. 5/2-e |
+| 19a | Kanunda açıkça öngörülen talepleri karşılamak | Talep kapsamındaki veriler | md. 5/2-a |
+| 19b | Mahkeme ya da yetkili kurumların usulüne uygun taleplerine uymak | Talep kapsamındaki veriler | md. 5/2-ç |
 | 20 | Hukuki uyuşmazlıklarda hakkımızı korumak | Uyuşmazlıkla ilgili veriler | md. 5/2-e |
 
 \* Avukatın teyit edeceği dayanaklar.
@@ -122,8 +129,9 @@ Uzman e-posta adresinizi de girmiş olabilir. Bu adresi yalnız tek bir davet e-
 |---|---|---|---|
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Bu metindeki bütün veriler | Frankfurt, Almanya; AB bölgesi |
 | Apple | Bildirim gönderimi (APNs) | Bildirim jetonu, bildirim içeriği | ABD / AB |
+| Google (Firebase Cloud Messaging) | Android sürümünde bildirim gönderimi | Bildirim jetonu, bildirim içeriği | Küresel |
 | Expo | Yedek bildirim yolu: cihaz Expo bildirim anahtarı verirse bildirim Expo üzerinden Apple'a iletilir | Bildirim jetonu, bildirim başlığı ve metni | ABD |
-| RevenueCat | Abonelik durumunu doğrulama | Rastgele uygulama kullanıcı kimliği, satın alma kayıtları | ABD |
+| RevenueCat | Abonelik durumunu doğrulama. Bugün satış olmasa da iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliği iletilir | Rastgele uygulama kullanıcı kimliği, satın alma kayıtları | ABD |
 | Resend | İşlem e-postaları (doğrulama, şifre sıfırlama, uzman daveti) ve destek yazışmalarına giden yanıtlar | E-posta adresi, e-postanın içeriği | ABD / AB |
 | Cloudflare | Yönetim panelinin barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Yetkili ekip üyesinin ekranında açılan veriler; destek e-postasının gönderen adresi, konusu ve içeriği | Küresel |
 
@@ -143,7 +151,7 @@ Verileri elektronik ortamda, otomatik ya da kısmen otomatik yollarla toplarız:
 - Moyo Ebeveyn'e sizin girdiğiniz bilgilerden;
 - çocuğunuzun Moyo Oyun'da yaptığı işlemlerden ("Yaptım", mesaj, ödül isteği);
 - uzmanın sizi davet ederken girdiği bilgilerden (e-posta adresiniz, çocuğun adı ve yaş grubu);
-- Apple ve RevenueCat'in bize ilettiği abonelik durumundan;
+- Apple'ın ve RevenueCat'in bize ilettiği abonelik durumundan;
 - uygulamayı kullanırken cihazınızdan kendiliğinden gelen bilgilerden (sürüm, platform, bildirim jetonu, kod denemelerinde IP adresi).
 
 Hukuki sebepler 4. maddededir.
@@ -156,8 +164,8 @@ Hukuki sebepler 4. maddededir.
 | Davranış olayları, randevular | Uzmanla paylaşıma bağlıdır: paylaşım durunca size ve uzmana kapanır. Uzmanın hesabı ya da kliniği silinirse sizin bildirdiğiniz davranış olayları sizde salt okunur kalır; uzmanın bunlara erişimi kapanır. Aile ya da çocuk silinince hepsi silinir |
 | Uzmanla paylaşım | Paylaşımı durdurana kadar. Uzmanın kendi notları: klinik ya da tek kişilik klinikte uzman hesabı silinene kadar |
 | Uzman davetindeki bilgiler (e-posta, çocuk adı) | 3 gün (ailenize bağlanmamış davet) / en geç 30 gün (bağlanmış ama onaylanmamış davet) |
-| Kod deneme kayıtları (IP dahil) | 15 dakika – 1 gün |
-| Denetim kaydı | 5 yıl — silinen kullanıcının e-postası yazılmaz |
+| Kod deneme kayıtları (IP dahil) | 15 dakika ile 1 gün arası |
+| Denetim kaydı | 5 yıl; silinen kullanıcının e-postası yazılmaz |
 | Abonelik ve ödeme olayları | 10 yıl (vergi ve ticaret mevzuatı) |
 | Bildirimler | 12 ay; isterseniz daha önce silersiniz |
 | Kullanım kayıtları | 25 ay, sonra yalnız kimliksiz toplamlar |
@@ -168,7 +176,11 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 
 **Hesabınızı sildiğinizde:** kişisel verileriniz silinir. Ailede başka ebeveyn yoksa aile ve ona bağlı her şey (çocuk profilleri, rutinler, mesajlar, İnci ve Güneş Taşı hareketleri, oyun yedekleri) de silinir. Ailede başka ebeveyn varsa aile verisi onun hesabında kalır. Kanunen saklamamız gereken kayıtlar (ör. ödeme kayıtları) ve denetim kaydı, sizi doğrudan tanıtan bilgi (e-posta) çıkarılarak yukarıdaki süreler boyunca tutulur. Daha önce satın alınmış bir aboneliğiniz varsa hesabınızı silmek App Store aboneliğinizi iptal etmez; aboneliği Apple'dan ayrıca kapatmanız gerekir.
 
-**Uygulamayı açmadan silme:** Uygulamaya giremiyorsanız ya da uygulamayı sildiyseniz hesabınızın ve verinizin silinmesini uygulamayı açmadan da isteyebilirsiniz: kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://moyoapp.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Kimliğinizi kayıtlı e-posta adresiniz üzerinden doğrularız; hesabınızı ve yukarıda sayılan verileri en geç 30 gün içinde siler, sonucu e-postayla bildiririz. Tek bir çocuk profilinin silinmesini de aynı yolla isteyebilirsiniz.
+**Uygulamayı kaldırmak silmez:** Uygulamayı telefonunuzdan kaldırmak hesabınızı ve kayıtlarınızı silmez. Silmek için Aile › Hesap › Hesabımı sil yolunu ya da aşağıdaki yolu kullanın.
+
+**Uygulamayı açmadan silme:** Uygulamayı açamıyorsanız hesabınıza kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://moyoapp.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz. Saklamak zorunda olduğumuz kayıtları ve sürelerini yukarıdaki tabloda yazdık. Bir çocuğunuzun profilini ya da yalnız oyun yedeğini silmek isterseniz aynı yoldan başvurabilirsiniz; en geç 30 gün içinde sileriz.
+
+**Cihazınızda kalanlar:** Görünüm tercihleriniz ve bazı ekran ipuçlarının gösterilip gösterilmediği yalnız cihazınızda tutulur. Uygulamayı kaldırınca bunlar da silinir.
 
 ### 8. Verilerinizi nasıl koruyoruz
 
@@ -209,7 +221,7 @@ Birçok işlemi başvuru yapmadan da uygulamada kendiniz yapabilirsiniz: bilgile
 
 Her metnin bir sürümü vardır. Esaslı bir değişiklikte sizi uygulamada bilgilendiririz; açık rızaya dayanan bir işlemin kapsamı değişirse yeniden onayınızı isteriz. Önceki sürümler `moyoapp.com.tr` adresinde arşivlenir.
 
-Yürürlük tarihi: `[YÜRÜRLÜK TARİHİ]`
+Yürürlük tarihi: `[TARİH]`
 
 ## Avukata notlar
 
@@ -230,9 +242,10 @@ Yürürlük tarihi: `[YÜRÜRLÜK TARİHİ]`
 15. **Genel ilke (1.4):** sorumluluğun Moyo'da olmadığı ana fikri (kullanıcı isteği 20 Kasım 2026) bütün metinlerde aynı sözlerle; "yasanın izin verdiği en geniş ölçüde" ve "kast, ağır kusur ve tüketicinin vazgeçilemez hakları saklıdır" sınırı TBK md. 115 ve TKHK md. 5 karşısında maddeyi ayakta tutmak için korundu; KVKK yükümlülükleri saklı tutuldu.
 16. **Uzmanın gördükleri (5.3) ve `uzman-paylasim-v1`:** kullanıcı kararı (C.12): v1 ile devam. 5.3'teki "ne görür / ne görmez" listesi Açık Rıza Metinleri 1.1 ve rıza cümlesiyle aynı tutuldu (20 Kasım 2026'da karşılaştırıldı ve eşitlendi).
 17. **Ailenin kendi kayıtları (7. tablo; kullanıcı kararı 3A, 20 Kasım 2026):** uzmanın hesabı ya da kliniği silinince ailenin girdiği eğitim yanıtları ve davranış olayları ailede salt okunur kalır. Sunucu kuralı `supabase/migrations/20261120200000_family_keeps_records.sql` uygulandı (22 Kasım 2026); metin bugünkü sistemle uyumlu. Paylaşım geri alınınca (satır silinmez) aile bu kayıtları bugün görmüyor (`50` not 9b).
-18. **Bildirim ayarları (4 satır 14; kullanıcı kararı 5a):** adım bildirimlerinin ebeveyn ayarlarından açılıp kapanması ve kampanya izninin ayrı anahtar olması bildirim tercihleri işine bağlı (`akislar.md`, başka pencere); ekranlar yapılmadan yayımlanırsa satır sadeleşmeli.
+18. **Bildirim ayarları (4 satır 14; kullanıcı kararı 5a):** adım bildirimlerinin ebeveyn ayarlarından açılıp kapanması ve kampanya izninin ayrı anahtar olması bildirim tercihleri işine bağlı (`akislar.md`, başka pencere); ekranlar yapılmadan yayımlanırsa satır sadeleşmeli. 12 Aralık 2026: bildirim ayarları ekranı Moyo Ebeveyn'de var; tanıtım iletisi anahtarı yok, satır "Şu an tanıtım iletisi göndermiyoruz; başlarsak önce ayrıca izninizi isteriz." diye yazıldı (öneri uygulandı, Oguz onayına bağlı). Hukuki sebep sorusu Gizlilik Politikası not 19'da (A6).
 19. 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı; metinden çıkarıldı, açılırken `hukuk/ek-ebeveyn-egitimi.md`'den geri eklenir (yeni sürüm). 5.3'teki liste bu yüzden şimdilik Açık Rıza Metinleri 1.1'den dar (not 16; rıza metni `uzman-paylasim-v1` değişmedi, `hukuk_notlari.md` S.7). Not 12 ve 17'deki eğitim soruları o zaman yeniden geçerli olur.
-20. **Aydınlatmada onay istenmemesi (v2; KVKK İlke Kararı 2026/347):** metnin hiçbir yerinde onay ya da kabul istenmiyor; uygulama aydınlatmayı kutusuz gösterip yalnız "gösterildi" kaydı tutuyor (`50` §2, §6). Ancak `tools/legal_seed.py` aydınlatmaları "onay ister (okundu)" diye yüklüyor (`50` not 1). Kayıt adının ve uygulamadaki yeniden gösterim ekranının "onay" izlenimi vermediği teyit edilmeli; gerekirse tohum aracı ayrı iş olarak düzeltilir.
-21. **Hukuki sebebin her amaca ayrı yazılması (v2; Tebliğ md. 5, İlke Kararı 2026/347):** 4. bölümdeki genel liste "tablodaki kısaltmalar" diye yeniden adlandırıldı; her amacın sebebi tablonun kendi satırında. Birden çok sebep yazılan satırlarda (12, 16, 17, 18, 19) hangi işlemin hangi sebebe dayandığının ayrıştırılması gerekir mi?
-22. **Uygulamayı açmadan silme ve tek çocuk profili (v2; 7. bölüm; Google Play web silme yolu):** e-posta ve destek formu yolu Gizlilik Politikası v2 13. bölümle aynı yazıldı. Destek formunun Başvuru Usul Tebliği kanalı sayılıp sayılmadığı ve kayıtlı e-postayla kimlik doğrulamanın yeterliliği Gizlilik Politikası not 18'deki soruyla birlikte cevaplanmalı. Tek çocuk profilini silme ekranı uygulamada yok; başvuruyla yapılıyor.
-23. **Tanışma yanıtları (v2; 9. bölüm):** v1 "tanışma yanıtlarını uygulamada değiştirmek ya da silmek" diyordu; Moyo Ebeveyn'de tanışma soruları yalnız eksikse açılıyor, yanıtları sonradan değiştiren ya da silen ekran yok (`parent-app` `MeScreen`). Cümle başvuru yoluna çevrildi; ekran eklenirse geri yazılır.
+20. **Aydınlatmada onay istenmemesi (v2; KVKK İlke Kararı 2026/347):** metnin hiçbir yerinde onay ya da kabul istenmiyor; uygulama aydınlatmayı kutusuz gösterip yalnız "gösterildi" kaydı tutuyor (`50` §2, §6). Ancak `tools/legal_seed.py` aydınlatmaları "onay ister (okundu)" diye yüklüyor (`50` not 1). Kayıt adının ve uygulamadaki yeniden gösterim ekranının "onay" izlenimi vermediği teyit edilmeli; gerekirse tohum aracı ayrı iş olarak düzeltilir. (12 Aralık 2026: çözüldü; aydınlatmada onay ya da kabul istenmez, metin bunu söylüyor; `legal_seed.py`'nin aydınlatmaları "gösterilir" diye yüklemesi bu metnin dışında ayrı iş; kaynak hukuk/surumler/arastirma-2026-12-12.md)
+21. **Hukuki sebebin her amaca ayrı yazılması (v2; Tebliğ md. 5, İlke Kararı 2026/347):** 4. bölümdeki genel liste "tablodaki kısaltmalar" diye yeniden adlandırıldı; her amacın sebebi tablonun kendi satırında. Birden çok sebep yazılan satırlarda (12, 16, 17, 18, 19) hangi işlemin hangi sebebe dayandığının ayrıştırılması gerekir mi? (12 Aralık 2026: çözüldü, koruyucu seçenek; 12, 16, 17, 18 ve 19. satırlar "işlem, tek sebep" alt satırlarına bölündü, yeni sebep eklenmedi; 16c ve 17b'nin md. 5/2-f'ye, 18a'nın md. 5/2-ç'ye, 19a'nın md. 5/2-a'ya bağlanması avukatın gözünden geçmeli; kaynak hukuk/surumler/arastirma-2026-12-12.md)
+22. **Uygulamayı açmadan silme ve tek çocuk profili (v2; 7. bölüm; Google Play web silme yolu):** e-posta ve destek formu yolu Gizlilik Politikası v2 13. bölümle aynı yazıldı. Destek formunun Başvuru Usul Tebliği kanalı sayılıp sayılmadığı ve kayıtlı e-postayla kimlik doğrulamanın yeterliliği Gizlilik Politikası not 18'deki soruyla birlikte cevaplanmalı. Tek çocuk profilini silme ekranı uygulamada yok; başvuruyla yapılıyor. (12 Aralık 2026: çözüldü, koruyucu seçenek; form başvurusu hesaba kayıtlı adrese gönderilen doğrulama iletisiyle onaylanır, tek profil ya da yalnız oyun yedeği aynı yoldan 30 günde silinir. Doğrulama iletisinin bugün ekipçe elle mi gönderildiği, otomatik bağlantı mı olduğu olgu olarak teyit edilmeli; kaynak hukuk/surumler/arastirma-2026-12-12.md)
+23. **Tanışma yanıtları (v2; 9. bölüm):** v1 "tanışma yanıtlarını uygulamada değiştirmek ya da silmek" diyordu; Moyo Ebeveyn'de tanışma soruları yalnız eksikse açılıyor, yanıtları sonradan değiştiren ya da silen ekran yok (`parent-app` `MeScreen`). Cümle başvuru yoluna çevrildi; ekran eklenirse geri yazılır. 12 Aralık 2026: ürün kararı 8 bekliyor (öneri b: Ayarlar'a "Tanışma yanıtlarım: düzenle / sil"); metin bugünkü ürünü, başvuru yolunu anlatır.
+24. **Android sürümü ve RevenueCat (12 Aralık 2026):** 5.5'e Android sürümü için Google'ın bildirim hizmeti (Firebase Cloud Messaging) eklendi; Android sürümü henüz yayında değil. RevenueCat satırına bugünkü olgu yazıldı: Moyo Ebeveyn ücretsizken de iPhone ve iPad'de hesabın rastgele kimliği gidiyor. Araştırmanın önerisi bu çağrının Moyo Ebeveyn'de kapatılması (ürün kararı 38, b; Moyo penceresi); kapatılınca satır ve 3. tablodaki cümle yeni sürümle çıkar.
