@@ -190,7 +190,9 @@ async function applyClinic(userId: string, body: any, allowSandbox: boolean, e: 
       console.error('klinik aboneliği sahibi olmayan hesapta', userId);
       continue;
     }
-    const { data: plan } = await db.from('billing_plans').select('id').eq('apple_product_id', c.productId).maybeSingle();
+    // Google Play (Android hazırlığı, 11 Aralık 2026): RevenueCat Play ürününü "abonelik:temel plan" diye adlandırır; Play
+    // abonelik kimlikleri Apple'dakilerle aynı seçildiği için ":"den önceki kısım aynı plana düşer (clinic-app docs/android/README.md)
+    const { data: plan } = await db.from('billing_plans').select('id').eq('apple_product_id', c.productId.split(':')[0]).maybeSingle();
     if (!plan) { console.error('bilinmeyen ürün', c.productId); continue; }
     const { error } = await db.rpc('billing_apply', {
       p_source: 'revenuecat', p_external_id: ext, p_clinic_id: known.has(ext) ? null : target, p_plan_id: plan.id,
