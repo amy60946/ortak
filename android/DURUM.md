@@ -2,6 +2,7 @@
 
 Biçim ana `DURUM.md` ile aynı: `tarih · ürün · ne değişti · etkisi / kim ne yapmalı`. En yeni kayıt en üstte. Yerleşim: `android/README.md`.
 
+- 2026-12-12 · Moyo · İlk imzalı AAB derlendi (parent-app iş 48929854318, versionCode 6); kullanıcı Play iç teste elle yükleyecek, sonra Firebase projesini açacak. `push-apns` Android (FCM) bölümü aynı dosyaya alındı (panelden tek dosya yayın); yayın kullanıcı onayıyla, secret `FCM_SERVICE_ACCOUNT`.
 - 2026-12-11 · Paket adları kullanıcı kararıyla: `com.parentapp.ebeveyn` (Moyo), `com.clinicapp.uzman` (Moyo Mercek, iOS ile aynı), `com.gameapp.oyun` (Moyo Oyun; Java paketi de `com.gameapp.pofi`). Play'de ilk yüklemeden sonra değişmez.
 - 2026-12-11 · Moyo · İlk Android deneme APK'sı GitHub'da derlendi (parent-app iş 48741226515; ilk deneme Gradle belleği yüzünden düşmüştü, `tools/android/build.sh` düzeltti). Kullanıcı: Android Studio emülatöründe dener; paket adları onayı ve Play'de uygulama oluşturma bekliyor.
 - 2026-12-11 · Düzen (kullanıcı isteği: "kod ve kayıtlar iOS'tan ayrı ve düzenli") · parent-app ve clinic-app'te Android dosyaları `docs/android/` ve `tools/android/` altına, game-app'te `docs/android/` altına taşındı; Android kayıtları bu dosyada. Kullanıcı Google Play Console hesabını açtı; Android telefonu yok, denemeler emülatörle (Android Studio) ve Play'in ön yayın raporuyla.
