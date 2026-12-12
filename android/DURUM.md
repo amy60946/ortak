@@ -2,6 +2,7 @@
 
 Biçim ana `DURUM.md` ile aynı: `tarih · ürün · ne değişti · etkisi / kim ne yapmalı`. En yeni kayıt en üstte. Yerleşim: `android/README.md`.
 
+- 2026-12-12 · Ortak + Moyo · Kullanıcı: Firebase projesi açıldı (Analytics kapalı), `ANDROID_GOOGLE_SERVICES_JSON` (parent-app) ve `FCM_SERVICE_ACCOUNT` (Supabase) eklendi; `push-apns`'in Android (FCM) bölümlü sürümü (ana daldaki #325 güvenlik düzeltmesiyle birleştirilmiş, dal `claude/project-thread-9d5lym`) **yayına alındı (12 Aralık 2026, kullanıcı)**. Play hesap doğrulaması birkaç gün sürecek; ilk AAB yüklemesi onu bekliyor. Koordinatör: ortak dalı ana dala alınırken `push-apns` ana daldaki hâli bu sürümle aynı olmalı (yayındaki kod dalda).
 - 2026-12-12 · Moyo · İlk imzalı AAB derlendi (parent-app iş 48929854318, versionCode 6); kullanıcı Play iç teste elle yükleyecek, sonra Firebase projesini açacak. `push-apns` Android (FCM) bölümü aynı dosyaya alındı (panelden tek dosya yayın); yayın kullanıcı onayıyla, secret `FCM_SERVICE_ACCOUNT`.
 - 2026-12-11 · Paket adları kullanıcı kararıyla: `com.parentapp.ebeveyn` (Moyo), `com.clinicapp.uzman` (Moyo Mercek, iOS ile aynı), `com.gameapp.oyun` (Moyo Oyun; Java paketi de `com.gameapp.pofi`). Play'de ilk yüklemeden sonra değişmez.
 - 2026-12-11 · Moyo · İlk Android deneme APK'sı GitHub'da derlendi (parent-app iş 48741226515; ilk deneme Gradle belleği yüzünden düşmüştü, `tools/android/build.sh` düzeltti). Kullanıcı: Android Studio emülatöründe dener; paket adları onayı ve Play'de uygulama oluşturma bekliyor.
