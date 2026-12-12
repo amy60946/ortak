@@ -35,6 +35,7 @@
 | `41-alt-isleyenler.md` | `alt-isleyenler` | herkes | — | taslak |
 | `42-saklama-imha-politikasi.md` | — | iç politika | — | taslak |
 | `43-veri-ihlali-proseduru.md` | — | iç prosedür | — | taslak |
+| `47-cerez-politikasi-tanitim-siteleri.md` | `cerez-tanitim` | Tanıtım siteleri (moyoapp.com.tr, mercek.moyoapp.com.tr) çerez politikası: zorunlu çerez, çerezsiz sayım, onayla Google Analytics ve Meta pikseli (11 Aralık 2026, taslak) | v1 | sitede `/cerez-politikasi/` |
 | `46-veri-envanteri.md` | — | Kişisel veri envanteri (VERBİS biçimi: kategori, kişi, amaç, hukuki sebep, alıcı, yurt dışı, süre) + tablo → kategori eki; `tools/veri_envanteri_kontrol.py` her yeni tabloyu denetler | — | iç |
 | `45-pazarlama-kurallari.md` | — | Marketing penceresi: sağlık iddiası, fiyat ve ücretsiz kullanım, ürün adları, çocuklar, izleme, İYS, etkileyici, uzman tanıklığı kuralları | — | iç |
 | `44-kvkk-basvuru-usulu.md` | `kvkk-basvuru` | herkes | — | taslak |

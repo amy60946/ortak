@@ -641,7 +641,6 @@ export async function handle(auth: string, body: Any, d: Deps): Promise<Out> {
 // 3. Deno sunucusu
 // =============================================================================================
 const headers = {
-  'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
@@ -674,8 +673,37 @@ export function notifyGithub(token: string, repo: string) {
   };
 }
 
+// CORS-BAŞ (aynı blok sekiz işlevde; supabase/functions/cors.test.ts karşılaştırır, birini değiştirirsen hepsini değiştir)
+// CORS (ISO/IEC 27001 Ek A 8.26, 11 Aralık 2026): tarayıcıda yanıtı yalnız kendi adreslerimiz okuyabilir. Origin göndermeyen
+// çağrılar (iOS uygulamaları, sunucular, GitHub, zamanlanmış işler) etkilenmez; yetki yine işlevin içinde denetlenir.
+// Ek adres gerekirse secret CORS_EXTRA_ORIGINS (virgülle ayrılmış https:// kökleri). Yönetim paneli: ADMIN_PANEL_URL'nin kökü.
+const SITE_ORIGINS = ['https://moyoapp.com.tr', 'https://www.moyoapp.com.tr', 'https://ebeveyn.moyoapp.com.tr',
+  'https://mercek.moyoapp.com.tr', 'https://uzman.moyoapp.com.tr'];
+const PANEL_ORIGINS = ['https://admin-panel.amy60946.workers.dev'];
+export function corsAllowList(kinds: string[], env: (k: string) => string): string[] {
+  const out: string[] = [];
+  if (kinds.includes('site')) out.push(...SITE_ORIGINS);
+  if (kinds.includes('uzman')) out.push('https://uzman.moyoapp.com.tr');
+  const extra = (env('CORS_EXTRA_ORIGINS') ?? '').split(',');
+  if (kinds.includes('panel')) { out.push(...PANEL_ORIGINS); extra.push(env('ADMIN_PANEL_URL') ?? ''); }
+  for (const s of extra) {
+    try { const u = new URL(s.trim()); if (u.protocol === 'https:') out.push(u.origin); } catch { /* boş ya da geçersiz */ }
+  }
+  return out;
+}
+export async function withCors(req: Request, res: Response | Promise<Response>, allow: string[]): Promise<Response> {
+  const r = await res;
+  const out = new Response(r.body, r);
+  out.headers.delete('Access-Control-Allow-Origin');
+  const o = req.headers.get('origin');
+  if (o && allow.includes(o)) out.headers.set('Access-Control-Allow-Origin', o);
+  if (!/\borigin\b/i.test(out.headers.get('Vary') ?? '')) out.headers.append('Vary', 'Origin');
+  return out;
+}
+// CORS-SON
+
 if (typeof Deno !== 'undefined') {
-  Deno.serve(async (req) => {
+  const serveRaw = async (req: Request): Promise<Response> => {
     if (req.method === 'OPTIONS') return new Response(null, { headers });
     if (req.method !== 'POST') return reply({ error: 'method' }, 405);
     const env = (k: string) => Deno!.env.get(k) ?? '';
@@ -711,5 +739,6 @@ if (typeof Deno !== 'undefined') {
     };
     const out = await handle(auth, body, deps);
     return reply(out.body, out.status);
-  });
+  };
+  Deno.serve((req) => withCors(req, serveRaw(req), corsAllowList(['panel'], (k) => Deno!.env.get(k) ?? '')));
 }

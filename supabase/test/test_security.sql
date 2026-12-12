@@ -82,4 +82,25 @@ select tst.check(not exists (select 1 from information_schema.role_table_grants 
 select tst.check(not exists (select 1 from pg_sequences q where q.schemaname = 'public'
                                and has_sequence_privilege('anon', format('%I.%I', q.schemaname, q.sequencename), 'usage,select,update')),
   'anon hiçbir public diziye yetkili değil');
+-- ISO/IEC 27001 A.8.3 / A.8.26 (güvenlik incelemesi 10 Aralık 2026): her public tabloda satır düzeyi güvenlik açık,
+-- tanımlayıcı haklarıyla çalışan (security definer) her işlevde search_path sabit, istemciye açık görünüm RLS'yi aşmaz
+select tst.check(not exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+                               where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity),
+  'her public tabloda RLS açık: ' || coalesce((select string_agg(c.relname, ', ') from pg_class c join pg_namespace n on n.oid = c.relnamespace
+                                               where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity), ''));
+select tst.check(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                               where n.nspname = 'public' and p.prosecdef
+                                 and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) cfg where cfg like 'search_path=%')
+                                 and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')),
+  'security definer işlevlerde search_path sabit: ' || coalesce((select string_agg(p.proname, ', ') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+                                               where n.nspname = 'public' and p.prosecdef
+                                                 and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) cfg where cfg like 'search_path=%')), ''));
+select tst.check(not exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+                               where n.nspname = 'public' and c.relkind = 'v'
+                                 and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('authenticated', c.oid, 'select'))
+                                 and not coalesce('security_invoker=true' = any(c.reloptions) or 'security_invoker=on' = any(c.reloptions), false)),
+  'istemciye açık görünümler security_invoker: ' || coalesce((select string_agg(c.relname, ', ') from pg_class c join pg_namespace n on n.oid = c.relnamespace
+                                               where n.nspname = 'public' and c.relkind = 'v'
+                                                 and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('authenticated', c.oid, 'select'))
+                                                 and not coalesce('security_invoker=true' = any(c.reloptions) or 'security_invoker=on' = any(c.reloptions), false)), ''));
 select 'TÜM GÜVENLİK TESTLERİ GEÇTİ' as sonuc;
