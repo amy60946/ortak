@@ -11,6 +11,7 @@
 
 1. **Yurt dışı aktarım (md. 9, 2024 değişikliği):** Google Analytics (Google, ABD/İrlanda) ve Meta pikseli (Meta Platforms Ireland, ABD) için dayanak: Kurul'un standart sözleşmesi imzalanıp 5 iş günü içinde bildirilmesi mi, yoksa çerez onayının "arızi aktarım" kapsamında açık rıza sayılması mı? Pratikte Google ve Meta Türkçe standart sözleşmeyi imzalamıyor (`hukuk/41` Sorular 1).
 2. **Meta pikseli ve özel nitelikli veri çıkarımı:** piksel yalnız genel sayfalarda (iki ana sayfa, Moyo Ebeveyn, Mercek fiyat) çalışır; blog, Hakkımızda ve Güvenlik sayfalarında çalışmaz (çocuğun davranışı ve sağlığı hakkında ilgi çıkarılmasın). Yeterli mi?
+1b. 14 Aralık 2026: çözüldü (asıl kaynak, Yargı PRO): KVKK md. 9/4-c ve 9/5 (standart sözleşme, 5 iş günü bildirim), md. 9/6-a ve Yurt Dışına Aktarım Yönetmeliği (RG 10.07.2024) md. 16/1: "Düzenli olmayan, tek veya birkaç sefer gerçekleşen, süreklilik arz etmeyen ve olağan faaliyet akışı içinde bulunmayan aktarımlar arızi niteliktedir." Her ziyarette çalışan piksel arızi değildir; çerez onayı dayanak olmaz. Çerez Uygulamaları Rehberi de çerezle yurt dışı aktarımı md. 9 ve Yönetmeliğe bağlıyor. Google'ın veri aktarım çerçeveleri sayfasında Türkiye standart sözleşmesi yok (policies.google.com/privacy/frameworks, 14 Aralık 2026). Karar: standart sözleşme imzalanıp bildirilmeden GA ve Meta yüklenmez (4.3). Avukata soru olarak kalmadı; iş kalemi: Google ve Meta'nın Türkçe standart sözleşmeyi imzalayıp imzalamayacağını sorup belgelemek.
 1a. 12 Aralık 2026: açık (A2, en yüksek öncelik). Koruyucu ara çözüm bugün zaten geçerli: Google Analytics ve Meta pikselinin kimlikleri girilmediği için ikisi de yüklenmiyor; 4.3 buna göre yazıldı. Kimlikler girilmeden önce avukat görüşü alınmalı.
 2a. 12 Aralık 2026: açık (A5); araç yüklenmediği sürece lansman için soru düşer.
 3. **Bant:** "Kabul et" ve "Reddet" aynı boyut ve renkte, kategoriler kapalı başlar, tercih 12 ay saklanır, sürüm değişince yeniden sorulur, çerez duvarı yok. Rehberle uyumlu mu? Aydınlatma bu politikanın içinde; ayrı aydınlatma metni gerekir mi? (12 Aralık 2026: çözüldü; Rehber aktif onay, eşit belirginlik, çerez duvarı olmamasını, ilk ziyarette bildirimi, her an değiştirilebilmeyi ve çerez başına ad, amaç ve süreyi ister; düzen ve 3. bölümdeki tablo buna uyuyor, 5.2'de "Çerez ayarları" bağlantısı var; kaynak hukuk/surumler/arastirma-2026-12-12.md)
@@ -78,7 +79,7 @@
 
 4.2. Analiz ve pazarlama çerezleri yalnız **açık rızanıza** dayanır (KVKK md. 5/1). Rıza vermemeniz siteyi kullanmanızı etkilemez.
 
-4.3. Google ve Meta verileri Türkiye dışında (Avrupa Birliği ve ABD) işler. Bu araçlar şu an yüklenmiyor. Yüklenmeye başlamadan önce aktarımın KVKK md. 9'daki dayanağı bu metne yazılır.
+4.3. Google ve Meta verileri Türkiye dışında (Avrupa Birliği ve ABD) işler. KVKK md. 9'a göre süreklilik gösteren bir yurt dışı aktarım çerez onayına dayanamaz; açık rıza yalnız arızi (tek ya da birkaç seferlik) aktarımlar için bir istisnadır. Bu yüzden bu araçları, ilgili sağlayıcıyla Kurul'un ilan ettiği standart sözleşme imzalanıp imzadan sonra 5 iş günü içinde Kurul'a bildirilmeden yüklemiyoruz. Bugün ikisi de yüklenmiyor; ziyaretleri yalnız çerezsiz sayımla ölçüyoruz.
 
 ## 5. Seçiminizi nasıl yönetirsiniz
 

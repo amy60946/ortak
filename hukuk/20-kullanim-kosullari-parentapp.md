@@ -168,13 +168,13 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Uzman'ın yazılımı, tasarımı, karakterleri,
 
 ### 13. Hizmet değişikliği ve kesinti
 
-13.1. Moyo Ebeveyn'i geliştirmeye devam ederiz; özellikler eklenebilir, değişebilir ya da kaldırılabilir. Esaslı bir özelliği kaldırırsak bunu önceden bildiririz.
+13.1. Moyo Ebeveyn'i geliştirmeye devam ederiz; özellikler eklenebilir, değişebilir ya da kaldırılabilir. Bir özelliği yalnız şu haklı sebeplerle değiştirir ya da kaldırırız: mevzuat ya da yetkili makam kararı, güvenlik ve veri koruma gereği, uygulama mağazası ya da hizmet sağlayıcı kuralının değişmesi, teknik zorunluluk ya da hizmetin iyileştirilmesi. Esaslı bir özelliği kaldırırsak bunu en az 30 gün önce bildiririz; değişikliği kabul etmezseniz hesabınızı dilediğiniz an silebilirsiniz.
 
 13.2. **Hizmetin sunumu.** Hizmet olduğu gibi sunulur; kesintisiz ya da hatasız olacağı taahhüt edilmez. Bakım çalışmalarını mümkün olduğunca önceden duyururuz. İnternet, cihaz, Apple ya da hizmet sağlayıcı kaynaklı kesintiler olabilir.
 
 13.3. Hatırlatmalar ve bildirimler gecikebilir ya da ulaşmayabilir. Önemli işleri yalnız uygulamanın hatırlatmasına bağlamayın.
 
-13.4. Hizmeti tamamen sonlandırırsak bunu en az `[SÜRE]` önce bildiririz. Bu sürede verilerinizle ilgili taleplerinizi karşılarız.
+13.4. Hizmeti tamamen sonlandırırsak bunu en az 30 gün önce bildiririz. Bu sürede verilerinizle ilgili taleplerinizi karşılarız.
 
 ### 14. Hesabın kapatılması ve silinmesi
 
