@@ -16,7 +16,7 @@ grant execute on all functions in schema tst to authenticated, anon;
 create or replace function tst.body(k text) returns text language sql as $$
   select body_md from public.legal_documents where key = k and version = 'v1'
 $$;
-create table tst.once as select key, body_md from public.legal_documents where false;
+create table tst.once as select key, version, body_md from public.legal_documents where false;
 
 -- ---------------------------------------------------------------- erişim
 set role authenticated;
@@ -30,7 +30,7 @@ select tst.fails($$select public.legal_review_mode(null)$$, 'boş seçim reddedi
 
 -- ---------------------------------------------------------------- açılış (canlıdaki gibi kimlik girilmiş)
 select public.legal_identity_set('Deneme Kişi', 'Örnek Mah. Test Sok. No 1, Kadıköy / İstanbul');
-insert into tst.once select key, body_md from public.legal_documents where status = 'draft';
+insert into tst.once select key, version, body_md from public.legal_documents where status = 'draft';
 select tst.check((select count(*) from tst.once where body_md like '%## Kısaca%') >= 10, 'özgün metinlerde Kısaca var');
 select tst.check(((public.legal_review_mode(true))->>'changed_docs')::int = (select count(*) from tst.once),
                  'bütün taslak metinler temizlendi');
@@ -58,7 +58,7 @@ select tst.check(((public.legal_review_mode(true))->>'changed_docs')::int = 0, '
 -- ---------------------------------------------------------------- kapanış: özgün metin geri gelir
 select tst.check(((public.legal_review_mode(false))->>'changed_docs')::int = (select count(*) from tst.once),
                  'bütün metinler geri yazıldı');
-select tst.check(not exists (select 1 from tst.once o join public.legal_documents d on d.key = o.key and d.status = 'draft'
+select tst.check(not exists (select 1 from tst.once o join public.legal_documents d on d.key = o.key and d.version = o.version and d.status = 'draft'
                              where d.body_md is distinct from o.body_md), 'geri alınan metin özgünüyle aynı');
 select tst.check(((public.legal_review_mode(false))->>'changed_docs')::int = 0, 'ikinci kapanış değişiklik yapmaz');
 select tst.check(((public.legal_identity_set('Deneme Kişi', 'Örnek Mah. Test Sok. No 1, Kadıköy / İstanbul'))->'docs_with_placeholders')::text = '[]',

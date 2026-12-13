@@ -1,12 +1,14 @@
 # Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)
-| Anahtar | veri-isleme-eki | Sürüm | v1 | Durum | TASLAK — avukat onayı bekler |
-| Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): Uzman Hizmet Sözleşmesi'yle aynı onay kutusunda, sürümlü onay kaydıyla; Ayarlar › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik (2024) ve Kurul'un standart sözleşmeleri; Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik; Kurul'un kişisel veri ihlali bildirim kararı (72 saat) ve Kişisel Veri Güvenliği Rehberi (teknik ve idari tedbirler); TBK md. 116 |
+| Anahtar | veri-isleme-eki | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): Uzman Hizmet Sözleşmesi'yle aynı onay kutusunda, sürümlü onay kaydıyla; Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik (2024) ve Kurul'un standart sözleşmeleri; Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik; Kurul'un kişisel veri ihlali bildirim kararı (72 saat) ve Kişisel Veri Güvenliği Rehberi (teknik ve idari tedbirler); TBK md. 116 |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Sözleşme: `22-uzman-hizmet-sozlesmesi.md`. Hukuki görüş değildir.
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): roller kesinleşti (Kısaca, 1.2, 2.1; "öneri" kalktı), Moyo/Platform tanımı (1.2-b), uzmanın beyanı ve sorumluluğu (2.1), konum cümlesi (4.3), belge incelemesi çıktı (2.2-a, Ek-A), 3A (6.1-e), üyelik bitince süresiz saklama (6.1-g, 13.2), yedek süresi (13.2), genel ilke (14).
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); Kısaca, 2.2-b, 4.2 (Ebeveyn eğitimi satırı), 6.1-b ve 6.1-e'den çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme kalktı; ücretli paket bitince ücretsiz plan ve kilitli aile. Kısaca "Sona erince", 6.1-g, 13.2. Sürüm v1 kaldı.
+> 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
+> 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 
 ## Kısaca
 
@@ -16,8 +18,8 @@
 - **Özel nitelikli veri içerebilecek alanlar korunur:** serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir.
 - **Güvenlik:** gizlilik taahhüdü vermiş, rolle sınırlı, iki adımlı girişli ekip; satır düzeyi güvenlik, şifreli bağlantı, silinemez denetim kaydı (Ek-A).
 - **Alt işleyenler:** güncel liste yayımlanır; değişiklikten önce bildirilir, itiraz edebilirsiniz.
-- **Yurt dışı:** KVKK md. 9'a uygun standart sözleşme ve Kurul'a bildirim.
-- **İhlal:** öğrendiğimizde gecikmeksizin, en geç `[SÜRE]` saat içinde size bildiririz; Kurul'a 72 saat içindeki bildiriminizde size yardım ederiz.
+- **Yurt dışı:** KVKK md. 9'a uygun: yeterlilik kararı yoksa Kurul'un standart sözleşmesi ve imzadan itibaren 5 iş günü içinde Kurul'a bildirim.
+- **İhlal:** öğrendiğimizde gecikmeksizin ve her durumda en geç 24 saat içinde size bildiririz; Kurul'a 72 saat içindeki bildiriminizde size yardım ederiz.
 - **Sona erince:** kayıtlarınızın çıktısını Moyo Mercek'in araçlarıyla alabilirsiniz; hesabınız ya da sözleşme sona erince kayıtlar silinir. Ücretli paket bitince kayıtlar silinmez; klinik ücretsiz plana döner, ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına erişim kapanır. Moyo arşiv ya da dışa aktarma hizmeti taahhüt etmez.
 
 ---
@@ -38,7 +40,7 @@
 
 2.2. **Kapsam dışında kalanlar.** Bu Ek aşağıdakileri kapsamaz:
    - a) **Uzmanın kendi hesap verisi** (ad, unvan, e-posta, çalıştığı klinikler, üyelik, anket, takvim ayarları, kullanım kayıtları): Platform veri sorumlusudur; Uzman Aydınlatma Metni'ne tabidir.
-   - b) **Aile verisi** (ebeveynin ve çocuğun Moyo Ebeveyn ve Moyo Oyun'da oluşturduğu rutinler ve adımlar, atamalar, tamamlamalar, "Yapamam" nedenleri, ebeveyn notları, davranış kayıtları ve ses kayıtları, bildirilen davranış olayları, randevulara verilen yanıtlar, çocuğun profil bilgileri, ebeveyn adları): Platform Moyo Ebeveyn ve Moyo Oyun için veri sorumlusudur. Uzman bu verileri ebeveynin açık rızasıyla ve paylaşım sürdükçe görür; gördüğü veriyi kendi mesleki kaydına geçirmesi ya da rapor ve CSV olarak alması bakımından kendisi ayrı veri sorumlusudur.
+   - b) **Aile verisi** (ebeveynin ve çocuğun Moyo Ebeveyn ve Moyo Oyun'da oluşturduğu rutinler ve adımlar, atamalar, tamamlamalar, "Yapamam" nedenleri, ebeveyn notları, davranış kayıtları ve ses kayıtları, bildirilen davranış olayları, randevulara verilen yanıtlar, çocuğun profil bilgileri, ebeveyn adları): Platform Moyo Ebeveyn ve Moyo Oyun için veri sorumlusudur. Uzman bu verileri ebeveynin açık rızasıyla ve paylaşım sürdükçe görür; gördüğü veriyi kendi mesleki kaydına geçirmesi ya da rapor ya da ilerleme notu olarak alması bakımından kendisi ayrı veri sorumlusudur.
 
 2.3. **Platformun kendi amaçlarıyla sınırlı işleme.** Platform, uzman kayıtlarının içeriğine bakmadan yalnız sayısal bilgileri (ör. bir klinikte son 30 günde yazılan not, gönderilen öneri sayısı) hizmetin işleyişini ölçmek, destek vermek ve kötüye kullanımı önlemek için kendi meşru menfaatine dayanarak işler; güvenlik ve denetim kayıtlarını ve kanunen tutması gereken kayıtları kendi veri sorumluluğu altında tutar. Bu işleme kimliksizdir ya da uzman kayıtlarının içeriğini kapsamaz.
 
@@ -86,7 +88,7 @@
 
 5.4. **Ekip ve erişim.** Uzman (klinik sahibi), uzman kayıtlarına yalnız o aileyle çalışması gereken ekip üyelerinin erişmesini sağlar, ekip üyelerine gizlilik yükümlülüğünü bildirir ve ayrılan ekip üyesini derhal ekipten çıkarır.
 
-5.5. **Hesap ve cihaz güvenliği.** Uzman şifresini, Moyo Mercek'e eriştiği cihazları ve yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu, CSV) korur.
+5.5. **Hesap ve cihaz güvenliği.** Uzman şifresini, Moyo Mercek'e eriştiği cihazları ve yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu) korur.
 
 5.6. **Başvurular ve bildirimler.** Uzman kayıtlarıyla ilgili ilgili kişi başvurularını yanıtlamak (md. 11, 13), uzman kayıtlarını etkileyen bir veri ihlalini Kurul'a ve ilgililere bildirmek (md. 12/5) ve varsa VERBİS kaydı yükümlülüğü Uzmandadır. Platform bunlarda madde 10 ve 11'deki gibi yardım eder.
 
@@ -128,14 +130,16 @@
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama ve sunucu işlevleri; bütün uzman kayıtları burada barındırılır | Frankfurt, Almanya; AB bölgesi |
 | Resend | Uzman adına davet e-postası: ebeveynin e-posta adresi ve e-posta içeriği (içerikte çocuğun adı ve Uzmanın notu yoktur) | ABD / AB |
 | Apple (APNs) | Uzmana ve ebeveyne gönderilen bildirimlerin iletilmesi; bildirim metni | ABD / AB |
+| Google (Firebase Cloud Messaging), yalnız Android sürümünde | Uzmana ve ebeveyne Android cihazda gönderilen bildirimlerin iletilmesi; bildirim jetonu ve bildirim metni (uzman kayıtlarının içeriği gönderilmez; Firebase Analytics kapalı) | ABD |
+| Expo (yedek bildirim yolu) | Cihaz Apple anahtarı yerine Expo bildirim anahtarı kaydettiyse bildirimin Apple'a iletilmesi; bildirim metni (uzman kayıtlarının içeriği gönderilmez) | ABD |
 | Cloudflare | Yönetim panelinin ve Moyo Mercek web sürümünün sayfalarının barındırılması; uzman kayıtlarının içeriği yönetim panelinde gösterilmez, yalnız sayılar | Küresel |
 | Google (Gmail SMTP) — yalnız test dönemi | Test davet e-postaları; canlı kullanımda kullanılmaz | ABD |
 
-Apple (App Store) ve RevenueCat yalnız üyelik bilgisini işler; uzman kayıtlarına erişmez.
+Apple (App Store), Android sürümünde Google (Google Play Faturalandırma) ve RevenueCat yalnız üyelik bilgisini işler; uzman kayıtlarına erişmez.
 
-8.2. **Alt işleyen sözleşmeleri.** Platform her alt işleyenle, bu Ek'tekinden daha az koruyucu olmayan veri koruma yükümlülüklerini içeren yazılı bir sözleşme yapar. Platform, alt işleyenin bu yükümlülüklere aykırılığından Uzmana karşı, yardımcı kişinin fiilinden sorumluluk kuralları (TBK md. 116) çerçevesinde sorumludur.
+8.2. **Alt işleyen sözleşmeleri.** Platform her alt işleyenle, bu Ek'tekinden daha az koruyucu olmayan veri koruma yükümlülüklerini içeren yazılı bir sözleşme yapar; alt işleyen uzman kayıtlarını bu Ek'te anlatılan korumayla aynı ya da ona eşdeğer bir korumayla işler. Platform, alt işleyenin bu yükümlülüklere aykırılığından Uzmana karşı, yardımcı kişinin fiilinden sorumluluk kuralları (TBK md. 116) çerçevesinde sorumludur.
 
-8.3. **Değişiklik ve itiraz.** Platform yeni bir alt işleyen eklemeden ya da birini değiştirmeden en az `[SÜRE]` (öneri: 30 gün) önce Uzmanı uygulama içinde ve e-postayla bilgilendirir ve listeyi günceller. Uzman bu süre içinde, veri korumaya ilişkin makul bir gerekçeyle yazılı olarak itiraz edebilir. Taraflar iyi niyetle çözüm arar; çözüm bulunamazsa Uzman Sözleşme'yi değişiklik yürürlüğe girmeden önce feshedebilir. Güvenlik gereği ya da bir alt işleyenin hizmetini aniden durdurması gibi acil hâllerde daha kısa süre uygulanabilir; gerekçe bildirimde yazılır.
+8.3. **Değişiklik ve itiraz.** Platform yeni bir alt işleyen eklemeden ya da birini değiştirmeden en az 30 gün önce Uzmanı uygulama içinde ve e-postayla bilgilendirir ve listeyi günceller. Uzman bu süre içinde, veri korumaya ilişkin makul bir gerekçeyle yazılı olarak itiraz edebilir. Taraflar iyi niyetle çözüm arar; çözüm bulunamazsa Uzman Sözleşme'yi değişiklik yürürlüğe girmeden önce feshedebilir. Güvenlik gereği ya da bir alt işleyenin hizmetini aniden durdurması gibi acil hâllerde daha kısa süre uygulanabilir; gerekçe bildirimde yazılır.
 
 ## 9. Yurt dışına aktarım
 
@@ -149,7 +153,7 @@ Apple (App Store) ve RevenueCat yalnız üyelik bilgisini işler; uzman kayıtla
 
 ## 10. Kişisel veri ihlali
 
-10.1. **Uzmana bildirim.** Platform, uzman kayıtlarını etkileyen bir veri ihlalini öğrendiğinde Uzmana gecikmeksizin ve **en geç `[SÜRE]` saat** (öneri: 24 saat) içinde, uygulama içi bildirim ve kayıtlı e-posta yoluyla bildirir.
+10.1. **Uzmana bildirim.** Platform, uzman kayıtlarını etkileyen bir veri ihlalini öğrendiğinde Uzmana gecikmeksizin ve her durumda **en geç 24 saat** içinde, uygulama içi bildirim ve kayıtlı e-posta yoluyla bildirir.
 
 10.2. **Bildirimin içeriği.** Bildirimde, o an bilinebildiği ölçüde: ihlalin niteliği ve zamanı; etkilenen ilgili kişi grupları ve tahmini kayıt sayısı; olası sonuçları; Platformun aldığı ve önerdiği tedbirler; Platformdaki irtibat kişisi yer alır. Henüz bilinmeyen bilgiler öğrenildikçe gecikmeksizin iletilir.
 
@@ -177,7 +181,7 @@ Apple (App Store) ve RevenueCat yalnız üyelik bilgisini işler; uzman kayıtla
 
 ## 13. Sona erme: kayıtların çıktısı ve silme
 
-13.1. Sözleşme sona ermeden ya da Uzman hesabını silmeden önce Uzman, uzman kayıtlarının çıktısını Moyo Mercek'in araçlarıyla (rapor, ilerleme notu, CSV) alabilir (Sözleşme md. 14.5). Platform ayrıca bir arşiv ya da dışa aktarma hizmeti taahhüt etmez; saklanması gereken kayıtları kendi sisteminde saklamak Uzmanın yükümlülüğüdür (Sözleşme md. 6.4).
+13.1. Sözleşme sona ermeden ya da Uzman hesabını silmeden önce Uzman, uzman kayıtlarının çıktısını Moyo Mercek'in araçlarıyla (yazdırılabilir ya da PDF olarak kaydedilebilir rapor, ilerleme notu) alabilir (Sözleşme md. 14.5). Platform ayrıca bir arşiv ya da dışa aktarma hizmeti taahhüt etmez; saklanması gereken kayıtları kendi sisteminde saklamak Uzmanın yükümlülüğüdür (Sözleşme md. 6.4).
 
 13.2. Platform uzman kayıtlarını:
    - a) Uzman hesabını sildiğinde Sözleşme md. 4.5'e ve madde 6.1-e'ye göre derhal;
@@ -211,7 +215,7 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 | Tedbir | Nasıl | Durum |
 |---|---|---|
 | İletim güvenliği | Bütün bağlantılar TLS ile şifreli | var |
-| Satır düzeyi erişim kontrolü | Veritabanında satır düzeyi güvenlik: herkes yalnız kendi ailesini ya da kliniğini görür; klinikler birbirinin ailelerini görmez; uzman çocuğun aile verisini yalnız etkin paylaşım varken salt okur; ekip üyesi yalnız sorumlusu olduğu ve kendisine atanan aileleri görür; mesajlar, coin defteri ve oyun kaydı uzmana kapalıdır | var |
+| Satır düzeyi erişim kontrolü | Veritabanında satır düzeyi güvenlik: herkes yalnız kendi ailesini ya da kliniğini görür; klinikler birbirinin ailelerini görmez; uzman çocuğun aile verisini yalnız etkin paylaşım varken salt okur; ekip üyesi yalnız sorumlusu olduğu ve kendisine atanan aileleri görür; mesajlar, İnci (oyun içi puan) defteri ve oyun kaydı uzmana kapalıdır | var |
 | Girişsiz erişimin engellenmesi | Giriş yapmamış rol hiçbir veritabanı işlevini çağıramaz | var |
 | Çocuk cihazının sınırlanması | Çocuk cihazı yalnız kendi profilini görür; klinik tablolarına erişimi yoktur | var |
 | Devralınan kayıtların korunması | Sonraki uzman tablolara doğrudan erişemez; yalnız kimlik gizleyen ve salt okuyan bir sunucu işlevi kullanılır | var |
@@ -233,7 +237,7 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 | İçerik gizliliği | Not metni, mesaj içeriği, fotoğraf ve ses kaydı yönetim ekranlarında yok; ebeveynin tanışma yanıtlarını kişi bazında yalnız sahip rolü gerekçe yazarak görür, öteki roller yalnız kimliksiz toplamları | var |
 | Gizlilik taahhütnamesi | Yetkili ekip üyeleri ve çalışanlardan yazılı taahhüt | yapılacak |
 | Farkındalık eğitimi | Yetkili ekip için KVKK ve güvenlik eğitimi | yapılacak |
-| Veri ihlali prosedürü | Tespit, değerlendirme, uzmana bildirim (`[SÜRE]` saat), Kurul'a 72 saat, kayıt | yapılacak |
+| Veri ihlali prosedürü | Tespit, değerlendirme, uzmana bildirim (en geç 24 saat), Kurul'a 72 saat, kayıt | yapılacak |
 | Saklama ve imha politikası | Süreler, periyodik imha (en geç 6 ayda bir), zamanlanmış silme işi | yapılacak |
 | Kişisel veri envanteri | Veri kategorileri, amaçlar, alıcılar, süreler | yapılacak |
 | Alt işleyen sözleşmeleri | Her alt işleyenle veri işleme sözleşmesi ve gerekiyorsa md. 9 standart sözleşmesi + Kurul'a bildirim | yapılacak |
@@ -247,15 +251,15 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 2. **Veri sorumlusu kim (1.2-a):** Kliniklerin çoğunda ayrı tüzel kişilik yok ve üyeliği sahip birey olarak ödüyor. "Kliniğin işletmesi yoksa klinik sahibi uzman" önerildi. 5 Kasım 2026'dan beri bir uzman birden çok klinikte ve kendi bireysel hesabında çalışabiliyor; aile davetin gönderildiği alana ait (`akislar.md` 21; öneri: klinik alanında klinik, bireysel hesapta uzman, `hukuk_notlari.md` 23). Ekip üyeleri sahibin çalışanı değil de bağımsız uzmansa her biri kendi aileleri için ayrı veri sorumlusu mu sayılmalı?
 3. **Özel nitelikli veri içerebilecek kayıtların hukuki sebebi (5.1, 4.3):** 14 Kasım 2026 kararıyla (`hukuk_notlari.md` M) metin kayıtları "sağlık verisi sayılabilir" diye nitelemiyor; koruma düzeyi aynı kaldı ve uzmandan serbest metne tanı ya da ilaç yazmaması isteniyor (çekirdek madde 5; eski "uzman tanı, ilaç ve benzeri bilgileri yalnız mesleki gereklilik ölçüsünde yazar" cümlesi kalktı). Uzmanın mesleki kaydı bunları gerektirirse uzman o kaydı kendi sisteminde tutar (Sözleşme 6.4). KVKK md. 6/3 (2024): sağlık verisi, sır saklama yükümlülüğü altındaki kişilerce tıbbi teşhis, tedavi ve bakım amacıyla açık rıza olmadan işlenebilir. Bu istisna psikolog, PDR, ergoterapist, dil ve konuşma terapisti, özel eğitim ve çocuk gelişimi uzmanları için de geçerli mi? Değilse uzman velinin açık rızasını kendisi mi almalı, yoksa Platformun aldığı rıza (`uzman-paylasim-v1`) bu amacı da kapsayacak biçimde genişletilmeli mi?
 4. **Ebeveynin girdiği ama uzmanın kurduğu yapıya bağlı kayıtlar (4.2, 2.2-b):** Takip planı uygulama kayıtları ("bugün uyguladım", zorluk, neden) bu Ek'te uzman kaydı sayıldı ve aktarılabilir kayıtlar arasında (`hukuk_notlari.md` 1. bölüm). 20 Kasım 2026'da eklenen ebeveyn eğitimi yanıtları (modül tamamlama, test ve açık uçlu yanıtlar, uygulama kayıtları, yapılacaklar) ve bildirilen davranış olayları ise ebeveyn aydınlatmasıyla uyumlu olarak aile verisi sayıldı (2.2-b). İki tür aynı nitelikte; hangisi seçilmeli?
-5. **İhlal bildirim süresi (10.1):** `[SÜRE]` için 24 saat önerildi (uzmanın 72 saatlik süresine pay bırakmak için). Ayrıca ihlal Platformun kendi verisini de etkiliyorsa iki ayrı Kurul bildirimi mi gerekir?
+5. **İhlal bildirim süresi (10.1):** `[SÜRE]` için 24 saat önerildi (uzmanın 72 saatlik süresine pay bırakmak için). Ayrıca ihlal Platformun kendi verisini de etkiliyorsa iki ayrı Kurul bildirimi mi gerekir? (12 Aralık 2026: 24 saat yazıldı, not 20.)
 6. **Alt işleyen itirazı ve fesih (8.3):** İtiraz eden uzmanın feshinde ödenmiş üyelik bedelinin iadesi Apple üzerinden olduğu için Platformun elinde değil; doğrudan iade mi taahhüt edilmeli?
 7. **Yurt dışı aktarım (9.2):** Platform veri işleyen olarak alt işleyenle "veri işleyenden veri işleyene" standart sözleşmesini mi imzalamalı, yoksa her klinik veri sorumlusu olarak mı? Kurul'a bildirimi kim yapar? Özel nitelikli veri için ek şart var mı? Supabase bölgesi seçimi (Frankfurt, Almanya; AB bölgesi) bu soruyu doğrudan etkiler.
-8. **Bildirim metinlerinde çocuk adı (8.1, Apple APNs):** Uzmana giden bazı bildirimler çocuğun adını içerebilir (ör. "Ebeveyn çocuk bilgisini düzeltti: Efe → Efecan"). Bildirim metni Apple sunucularından geçer. Yazılımda teyit edilmeli; gerekirse bildirim metni adsız yapılmalı ("Bir davette çocuk bilgisi düzeltildi"). Ayrıca `akislar.md` 7: bildirim anahtarı Expo biçimindeyse bildirim **Expo Push API** üzerinden gider (yedek yol); Expo olgu dosyasının alt işleyen listesinde var, bu Ek'in 8.1 özetinde yok — kullanılıyorsa eklenmeli, kullanılmıyorsa yedek yol kapatılmalı.
+8. **Bildirim metinlerinde çocuk adı (8.1, Apple APNs):** Uzmana giden bazı bildirimler çocuğun adını içerebilir (ör. "Ebeveyn çocuk bilgisini düzeltti: Efe → Efecan"). Bildirim metni Apple sunucularından geçer. Yazılımda teyit edilmeli; gerekirse bildirim metni adsız yapılmalı ("Bir davette çocuk bilgisi düzeltildi"). Ayrıca `akislar.md` 7: bildirim anahtarı Expo biçimindeyse bildirim **Expo Push API** üzerinden gider (yedek yol); Expo olgu dosyasının alt işleyen listesinde var, bu Ek'in 8.1 özetinde yok — kullanılıyorsa eklenmeli, kullanılmıyorsa yedek yol kapatılmalı. (10 Aralık 2026: v2'de 8.1 tablosuna eklendi, `41` v2 ile aynı; canlıda kalıp kalmayacağı hâlâ karar bekliyor.)
 9. **Denetim hakkı (12.2):** Yılda bir, 30 gün önceden, masrafı uzmana ait — tek kişinin işlettiği Platform için ölçülü mü?
 10. **Yedeklerden silme (13.2):** 20 Kasım 2026'da `42` önerisiyle "en geç 30 gün" yazıldı (kullanıcı: saklama süreleri uygun). Supabase planındaki yedek ve zamana dönük geri yükleme süresiyle teyit edilmeli.
 11. **Önceki klinik silinince aktarılan kayıtların da silinmesi (13.4):** Bugünkü sistem böyle; ebeveynin rızasıyla süreklilik amacı açısından kayıtların kalması mı tercih edilmeli? (`hukuk_notlari.md` 5. bölüm soru 3.)
 12. **Önceki uzmana bildirim:** Ebeveyn kayıtları yeni uzmana açtığında önceki uzmana bugün bildirim gitmiyor; önceden verilen talimat (6.1-ç) yeterli mi? (`hukuk_notlari.md` 5. bölüm soru 2.)
-13. **Kayıtların çıktısı ve fesih sonrası silme (13.1, 13.2-b, eski 13.2-c; 20 Kasım 2026):** Sözleşme 14.5 daraltıldığı için (Moyo arşiv ya da dışa aktarma hizmeti taahhüt etmez; uzmanın elinde rapor, ilerleme notu ve CSV var) eski "dışa aktarma süresinin sonunda" ölçütü kalktı. Derhal fesihte uzmanın erişimi hemen kapanır ve çıktı alamaz; bu nedenle fesihten sonra `[SÜRE]` içinde silme önerildi. Veri işleyenin sözleşme sonunda iade yükümlülüğü bakımından yeterli mi; derhal fesihte kısa bir salt okunur çıktı süresi mi tanınmalı?
+13. **Kayıtların çıktısı ve fesih sonrası silme (13.1, 13.2-b, eski 13.2-c; 20 Kasım 2026):** Sözleşme 14.5 daraltıldığı için (Moyo arşiv ya da dışa aktarma hizmeti taahhüt etmez; uzmanın elinde rapor ve ilerleme notu var; 10 Aralık 2026: CSV dışa aktarma kalktı) eski "dışa aktarma süresinin sonunda" ölçütü kalktı. Derhal fesihte uzmanın erişimi hemen kapanır ve çıktı alamaz; bu nedenle fesihten sonra `[SÜRE]` içinde silme önerildi. Veri işleyenin sözleşme sonunda iade yükümlülüğü bakımından yeterli mi; derhal fesihte kısa bir salt okunur çıktı süresi mi tanınmalı?
 14. **Takvim aboneliği (6.1-ğ):** Bağlantıyı bilen herkes o takvimi açabilir (belirteçli adres; uzman yenileyip kapatabilir); ailenin adı gitmez, baş harf isteğe bağlı (`akislar.md` 20, `veritabani.md` 29). Uzmanın seçtiği takvim hizmeti (Google, Apple, Microsoft) alt işleyen değil, uzmanın talimatıyla verinin iletildiği alıcı sayıldı. Uygun mu?
 15. **Cloudflare (8.1):** 6 Kasım 2026'dan beri Moyo Mercek web sürümü de Cloudflare'da (Worker `moyo-uzman`); sayfa dosyaları oradan gelir, kayıtlar tarayıcı ile Supabase arasında gider. `41-alt-isleyenler.md`'deki satır da buna göre güncellenmeli (başka pencere).
 16. **Üyelik bitince süresiz saklama (6.1-g, 13.2; kullanıcı kararı 20 Kasım 2026):** ücretli paketi biten kliniğin kayıtları silinmez (`42` satır 9a; 7 Aralık 2026'dan beri deneme yok, klinik ücretsiz plana döner, kilitli ailelerin kayıtlarına erişim kapanır); eski 13.2-b (saklama süresi dolunca silme) kalktı, eski 13.2-c b oldu. Derhal fesihten sonraki silme süresi için `42`'de öneri yok: `[SÜRE]` kaldı. Veri işleyenin süresiz saklaması KVKK md. 4/2-d bakımından uygun mu?
@@ -263,3 +267,8 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 18. **3A (6.1-e):** uzman hesabı silinince aileye açılmış eğitimin içeriği ailenin yanıtlarıyla ailede kalır; bu, uzmanın yazdığı içeriğin (uzman kaydı) Uzmanın silme talimatından sonra ailede kalması demektir ve önceden verilmiş talimat olarak yazıldı. Sunucu önerisi `supabase/migrations/20261120200000_family_keeps_records.sql` uygulanmadı; uygulanmazsa cümle çıkar.
 19. **Genel ilke (14)** ve belge incelemesinin kaldırılması (2.2-a, Ek-A; kullanıcı, B.7): `clinician_verifications` tablosu ve `verify` kovası durur, metinden çıktı.
 20. 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı; metinden çıkarıldı, açılırken `hukuk/ek-ebeveyn-egitimi.md`'den geri eklenir (yeni sürüm). Notlar 4 ve 18'deki eğitim soruları o zaman yeniden geçerli olur.
+20. **10 Aralık 2026 (v2), ihlal bildirim süresi (10.1):** `[SÜRE]` hâlâ boş (öneri 24 saat). Uzmanın Kurul'a 72 saatlik bildirim süresi (Kurul'un 2019/10 sayılı kararı) karşısında Platformun uzmana bildirim süresi kesin bir saatle mi yazılmalı, yoksa "gecikmeksizin" yeterli mi? (12 Aralık 2026: çözüldü, koruyucu seçenek; Kurul'un 2019/10 kararı veri işleyenden gecikmeksizin bildirim, veri sorumlusundan 72 saat istiyor; ikisi birlikte yazıldı: "gecikmeksizin ve her durumda en geç 24 saat içinde" (Kısaca, 10.1, Ek tablo); kaynak hukuk/surumler/arastirma-2026-12-12.md.)
+21. **10 Aralık 2026 (v2), iade ve imha CSV'siz (13.1, 13.3):** CSV dışa aktarma kalktığı için uzmanın sözleşme sonunda kayıtlarını alma yolu yalnız rapor (yazdırma, PDF) ve ilerleme notu. Veri işleyenin sözleşme sonunda iade yükümlülüğü (KVKK md. 12, Yönetmelik) bakımından bu yeterli mi? Uzman Hizmet Sözleşmesi notu 23 ile birlikte cevaplanmalı. (12 Aralık 2026: ürün kararı 29, Uzman Hizmet Sözleşmesi notu 11 ile aynı (öneri b: istek üzerine 30 gün içinde CSV kopyası); kod ya da destek işi istediği için metin bugünkü ürünü anlatır; kaynak hukuk/surumler/arastirma-2026-12-12.md.)
+22. **10 Aralık 2026 (v2), alt işleyen değişikliğinde bildirim (8.3):** `[SÜRE]` (öneri 30 gün) ve "güvenlik gereği ya da alt işleyenin hizmeti bırakması" hâlinde kısa bildirim istisnası veri işleyen sözleşmesi uygulaması bakımından yeterli mi? Expo'nun tabloya eklenmesi bu usule göre bir "ekleme" sayılır mı, yoksa olgu dosyasında zaten olduğu için düzeltme mi? (12 Aralık 2026: 30 gün önce bildirim ve itiraz hakkı yazıldı (karar 30, öneri uygulandı, Oguz onayına bağlı). Expo olgu dosyasında zaten kullanılıyor; kullanım yeni değil, kayıt eksikti: yayından önce uzmanlara bir kez "alt işleyen listesine eklendi" bildirimi gönderilmesi önerilir. Kısa bildirim istisnasının yeterliliği avukata kalır, A1; kaynak hukuk/surumler/arastirma-2026-12-12.md.)
+23. **10 Aralık 2026 (v2), eşdeğer koruma (8.2):** "aynı ya da ona eşdeğer koruma" cümlesi Gizlilik Politikası v2 ve öteki aydınlatma metinleriyle aynı biçimde eklendi; "daha az koruyucu olmayan" ölçütüyle birlikte yeterli mi? (12 Aralık 2026: avukata kalır, A1; Gizlilik Politikası notu 17 ve Alt İşleyenler notu 12 ile aynı belgelere dayanıyor; kaynak hukuk/surumler/arastirma-2026-12-12.md.)
+24. **12 Aralık 2026, Android (akislar.md 29):** Android sürümü yayında değil; 8.1 tablosuna Google'ın bildirim hizmeti (Firebase Cloud Messaging) ve üyelik için Google Play Faturalandırma "yalnız Android sürümünde" diye eklendi. Ekleme 8.3'teki bildirim usulüne tabi olur: Android sürümü yayına girmeden en az 30 gün önce uzmanlara bildirilmesi gerekir.
