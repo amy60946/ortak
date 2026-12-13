@@ -5,16 +5,22 @@
 > Taslak, 11 Aralık 2026 (kullanıcı isteği: "hizalanmış çerez politikası oluştur ve sitelere koy, optimal veri toplamayı imkân sağlayacak çerez konumlanmalarını yap"). Olgular: `hukuk/00-olgular.md`, uygulama clinic-app `site/assets/cerez.js` ve `olcum.js`. Hukuki görüş değildir.
 > Kapsam ayrımı: uygulamaların web sürümleri (uzman.moyoapp.com.tr, ebeveyn.moyoapp.com.tr) `hukuk/40` ile anlatılır ve analiz ya da reklam çerezi kullanmaz. Bu metin yalnız tanıtım sitelerini anlatır. Siteler yetişkinlere (ebeveynler, ebeveyn adayları, uzmanlar) yöneliktir; çocuklara yönelik değildir.
 > Yayın metni "---" çizgisinin altıdır. clinic-app `tools/cati-sayfa/cerez-metin.md` bu bölümün kopyasıdır, eşit tutulur (sayfa oradan üretilir).
+> 12 Aralık 2026: tutarlılık düzeltmeleri (sürüm v1 kaldı; araştırma hukuk/surumler/arastirma-2026-12-12.md, değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/): Google Analytics ve Meta pikselinin bugün yüklenmediği, çerezsiz sayımın IP kaydetmediği cümlesi ve dokunulan düğme türü, 4.3'teki dayanak yer tutucusu, 1.2'deki politika adı. clinic-app'teki kopya bu değişikliklerle eşitlenmeli (Moyo Mercek penceresi).
 
 ## Avukata sorular (hukuk_notlari.md X)
 
 1. **Yurt dışı aktarım (md. 9, 2024 değişikliği):** Google Analytics (Google, ABD/İrlanda) ve Meta pikseli (Meta Platforms Ireland, ABD) için dayanak: Kurul'un standart sözleşmesi imzalanıp 5 iş günü içinde bildirilmesi mi, yoksa çerez onayının "arızi aktarım" kapsamında açık rıza sayılması mı? Pratikte Google ve Meta Türkçe standart sözleşmeyi imzalamıyor (`hukuk/41` Sorular 1).
 2. **Meta pikseli ve özel nitelikli veri çıkarımı:** piksel yalnız genel sayfalarda (iki ana sayfa, Moyo Ebeveyn, Mercek fiyat) çalışır; blog, Hakkımızda ve Güvenlik sayfalarında çalışmaz (çocuğun davranışı ve sağlığı hakkında ilgi çıkarılmasın). Yeterli mi?
-3. **Bant:** "Kabul et" ve "Reddet" aynı boyut ve renkte, kategoriler kapalı başlar, tercih 12 ay saklanır, sürüm değişince yeniden sorulur, çerez duvarı yok. Rehberle uyumlu mu? Aydınlatma bu politikanın içinde; ayrı aydınlatma metni gerekir mi?
-4. **Çerezsiz toplu sayım** (onaysız, cihaza bir şey yazmaz, kişiyi tanımaz; `hukuk_notlari.md` W): onay ve aydınlatma gerekmediği görüşü doğru mu?
-5. **Erişim kilidi çerezi** (Cloudflare Access, yalnız siteler herkese açılana dek ekip için): zorunlu sayılır mı?
+1b. 14 Aralık 2026: çözüldü (asıl kaynak, Yargı PRO): KVKK md. 9/4-c ve 9/5 (standart sözleşme, 5 iş günü bildirim), md. 9/6-a ve Yurt Dışına Aktarım Yönetmeliği (RG 10.07.2024) md. 16/1: "Düzenli olmayan, tek veya birkaç sefer gerçekleşen, süreklilik arz etmeyen ve olağan faaliyet akışı içinde bulunmayan aktarımlar arızi niteliktedir." Her ziyarette çalışan piksel arızi değildir; çerez onayı dayanak olmaz. Çerez Uygulamaları Rehberi de çerezle yurt dışı aktarımı md. 9 ve Yönetmeliğe bağlıyor. Google'ın veri aktarım çerçeveleri sayfasında Türkiye standart sözleşmesi yok (policies.google.com/privacy/frameworks, 14 Aralık 2026). Karar: standart sözleşme imzalanıp bildirilmeden GA ve Meta yüklenmez (4.3). Avukata soru olarak kalmadı; iş kalemi: Google ve Meta'nın Türkçe standart sözleşmeyi imzalayıp imzalamayacağını sorup belgelemek.
+1a. 12 Aralık 2026: açık (A2, en yüksek öncelik). Koruyucu ara çözüm bugün zaten geçerli: Google Analytics ve Meta pikselinin kimlikleri girilmediği için ikisi de yüklenmiyor; 4.3 buna göre yazıldı. Kimlikler girilmeden önce avukat görüşü alınmalı.
+2a. 12 Aralık 2026: açık (A5); araç yüklenmediği sürece lansman için soru düşer.
+3. **Bant:** "Kabul et" ve "Reddet" aynı boyut ve renkte, kategoriler kapalı başlar, tercih 12 ay saklanır, sürüm değişince yeniden sorulur, çerez duvarı yok. Rehberle uyumlu mu? Aydınlatma bu politikanın içinde; ayrı aydınlatma metni gerekir mi? (12 Aralık 2026: çözüldü; Rehber aktif onay, eşit belirginlik, çerez duvarı olmamasını, ilk ziyarette bildirimi, her an değiştirilebilmeyi ve çerez başına ad, amaç ve süreyi ister; düzen ve 3. bölümdeki tablo buna uyuyor, 5.2'de "Çerez ayarları" bağlantısı var; kaynak hukuk/surumler/arastirma-2026-12-12.md)
+4. **Çerezsiz toplu sayım** (onaysız, cihaza bir şey yazmaz, kişiyi tanımaz; `hukuk_notlari.md` W): onay ve aydınlatma gerekmediği görüşü doğru mu? (12 Aralık 2026: çözüldü, koruyucu seçenek; tarayıcıya bir şey yazılmıyor ve okunmuyorsa çerez kuralı uygulanmaz, IP kaydedilmediği için kişisel veri de oluşmaz; yine de Kısaca'ya ve 3.1'e açık cümle yazıldı; kaynak hukuk/surumler/arastirma-2026-12-12.md)
+5. **Erişim kilidi çerezi** (Cloudflare Access, yalnız siteler herkese açılana dek ekip için): zorunlu sayılır mı? (12 Aralık 2026: çözüldü; kimlik doğrulama ve güvenlik çerezleri rızasızdır; tablodaki satır yeterli, çerezin süresi yayında tarayıcıdan okunup gerekirse düzeltilir; kaynak hukuk/surumler/arastirma-2026-12-12.md)
 
 ## Başka metinlere eklenecekler (hukuk görevine; v2 dosyaları bu görevde değiştirilmedi)
+
+> 12 Aralık 2026: `01` (5A. bölüm), `40` (1.2 ve 9.3), `41` (Google Analytics, Meta Platforms satırları, Cloudflare kilit çerezi), `00-olgular` ve `46-veri-envanteri` işlendi. Tohum yüklemesi (`/yasal/cerez-tanitim`) hâlâ Koordinatör işi.
 
 - `01-gizlilik-politikasi`: "Tanıtım siteleri" bölümü: toplu ziyaret sayımı (onaysız, kişisiz) ve onayla çalışan Google Analytics / Meta pikseli; bu politikaya bağlantı.
 - `40-cerez-politikasi` (web uygulamaları): "tanıtım sayfası çerez kullanmaz" ifadeleri → "tanıtım sitelerinin çerezleri Tanıtım Siteleri Çerez Politikası'nda (`cerez-tanitim`) anlatılır". Uygulamalar için "analiz çerezi yok" doğru kalır.
@@ -29,6 +35,8 @@
 ## Kısaca
 
 - Bu sitelerde üç tür ölçüm vardır: **zorunlu** çerez (yalnız çerez tercihinizi hatırlar), **çerezsiz toplu sayım** (kim olduğunuzu bilmeden sayfa ziyaretlerini sayar) ve **yalnız onayınızla** çalışan analiz ve pazarlama çerezleri (Google Analytics, Meta pikseli).
+- Kaç kişinin hangi sayfayı açtığını, çerez kullanmadan ve IP adresini kaydetmeden toplu olarak sayarız.
+- Google Analytics ve Meta pikseli şu an sitelerimizde yüklenmez. Kullanmaya başlarsak bu politikayı önce güncelleriz; yine yalnız onayınızla çalışırlar.
 - Siteye ilk girişinizde **Kabul et**, **Reddet** ya da **Ayarlar** seçebilirsiniz. Reddetmek de kabul etmek kadar kolaydır; reddederseniz sitenin bütün içeriği yine açıktır.
 - Seçiminizi her sayfanın altındaki **Çerez ayarları** bağlantısından istediğiniz an değiştirebilirsiniz.
 - Moyo uygulamalarında (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) analiz ya da reklam çerezi yoktur; bu politika yalnız tanıtım sitelerini anlatır.
@@ -38,7 +46,7 @@
 
 1.1. Bu politika, Moyo'yu işleten `[AD SOYAD]` ("biz"; `[ADRES]`) tarafından yayımlanan tanıtım sitelerinde (**moyoapp.com.tr** ve alt sayfaları: Moyo Ebeveyn, Hakkımızda, Güvenlik ve gizlilik, Blog; ve **mercek.moyoapp.com.tr**) kullanılan çerezleri ve benzeri teknolojileri anlatır.
 
-1.2. Moyo Ebeveyn ve Moyo Mercek'in web sürümleri (ebeveyn.moyoapp.com.tr, uzman.moyoapp.com.tr) ve uygulamalar bu politikanın kapsamında değildir; onlar için Moyo Mercek Web Çerez Politikası ve aydınlatma metinleri geçerlidir. Uzmanın gönderdiği aile davet sayfası çerez ve ölçüm kullanmaz.
+1.2. Moyo Ebeveyn ve Moyo Mercek'in web sürümleri (ebeveyn.moyoapp.com.tr, uzman.moyoapp.com.tr) ve uygulamalar bu politikanın kapsamında değildir; onlar için Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası ve aydınlatma metinleri geçerlidir. Uzmanın gönderdiği aile davet sayfası çerez ve ölçüm kullanmaz.
 
 ## 2. Çerez nedir
 
@@ -57,7 +65,7 @@
 | `_ga`, `_ga_<kimlik>` | Analiz (onayla) | Google (Google Analytics) | Ziyaretlerin ve site içi gezinmenin istatistiği; hangi içeriğin işe yaradığını anlamak | 13 ay |
 | `_fbp`, `_fbc` | Pazarlama (onayla) | Meta (Meta pikseli) | Instagram ve Facebook reklamlarımızın kaç kişiyi siteye getirdiğini ölçmek ve reklamlarımızı ilgilenebilecek kişilere göstermek | 90 gün |
 
-3.1. **Çerezsiz sayım** kişisel veri içermez: sayfa adresinden yalnız yol (ör. `/ebeveyn/`), geldiğiniz sitenin adı (ör. instagram.com), bağlantıdaki kampanya etiketi ve cihaz türü (telefon, tablet, bilgisayar) günlük toplama eklenir. IP adresiniz, tarayıcı bilginiz ya da bir kimlik saklanmaz. Tarayıcınızda "izlenmek istemiyorum" (Do Not Track, Global Privacy Control) ayarı açıksa sayılmazsınız.
+3.1. **Çerezsiz sayım** kişisel veri içermez: sayfa adresinden yalnız yol (ör. `/ebeveyn/`), geldiğiniz sitenin adı (ör. instagram.com), bağlantıdaki kampanya etiketi, dokunduğunuz düğmenin türü (ör. "Giriş yap") ve cihaz türü (telefon, tablet, bilgisayar) günlük toplama eklenir. IP adresiniz, tarayıcı bilginiz ya da bir kimlik saklanmaz. Tarayıcınızda "izlenmek istemiyorum" (Do Not Track, Global Privacy Control) ayarı açıksa sayılmazsınız.
 
 3.2. **Google Analytics** yalnız "Analiz" iznini verdiğinizde yüklenir. Google sinyalleri ve reklam kişiselleştirmesi kapalıdır; Google Analytics IP adresinizi saklamaz.
 
@@ -71,7 +79,7 @@
 
 4.2. Analiz ve pazarlama çerezleri yalnız **açık rızanıza** dayanır (KVKK md. 5/1). Rıza vermemeniz siteyi kullanmanızı etkilemez.
 
-4.3. Google ve Meta verileri Türkiye dışında (Avrupa Birliği ve ABD) işler. Bu aktarım `[DAYANAK: avukat görüşüyle tamamlanacak]` ile yapılır (KVKK md. 9).
+4.3. Google ve Meta verileri Türkiye dışında (Avrupa Birliği ve ABD) işler. KVKK md. 9'a göre süreklilik gösteren bir yurt dışı aktarım çerez onayına dayanamaz; açık rıza yalnız arızi (tek ya da birkaç seferlik) aktarımlar için bir istisnadır. Bu yüzden bu araçları, ilgili sağlayıcıyla Kurul'un ilan ettiği standart sözleşme imzalanıp imzadan sonra 5 iş günü içinde Kurul'a bildirilmeden yüklemiyoruz. Bugün ikisi de yüklenmiyor; ziyaretleri yalnız çerezsiz sayımla ölçüyoruz.
 
 ## 5. Seçiminizi nasıl yönetirsiniz
 

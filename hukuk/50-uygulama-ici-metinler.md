@@ -1,11 +1,12 @@
 # Uygulama İçi Hukuki Metinler (yazılımcılar için)
-| Anahtar | iç belge | Sürüm | v1 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | iç belge | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
 | Nerede | Moyo Oyun (GameApp), Moyo Ebeveyn (ParentApp) ve Moyo Mercek (ClinicApp) pencereleri; ekran ekran gösterilecek kısa metinler ve bağlı belge anahtarları | Dayanak | KVKK md. 3, 5, 6, 10, 11; 6502 s. TKHK md. 5; Kurul'un Çerez Uygulamaları Hakkında Rehberi; Apple App Review 3.1.2, 5.1.1 |
 
 > İç not — 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Ekran metinlerinde ad kuralı: aile uygulaması kendinden "Moyo" diye söz eder, başka uygulamadan anılırken "Moyo Ebeveyn"; çocuğun oyunu "Moyo Oyun"; uzman ürünü uzmana dönük metinde "Moyo Mercek", aileye dönük metinde "Moyo Uzman". Tablolardaki uygulama adları yeni adlarla; "… penceresi" iç addır. Avukat dosyasının kısa metin önerileri §15'te (kullanıcı kararı bekler).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo Mercek kayıtta aile bağı bilgisi (§1.2, B.8), belge yükleme kullanılmıyor (§12, §14), Moyo Ebeveyn bildirim ayarları ve tanıtım izni (§14.1, yeni; kullanıcı kararı 5a, D.16), tek iletişim adresi `destek@`.
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`): her zaman görünen hesap silme metinlerinden (§5.1, §5.2) eğitim ve ders sözleri çıktı; yalnız eğitime ve derslere ait metinler (§13 ebeveyn dersleri ve kaynak kütüphanesi, §15 satır 2'deki eğitim yanıtı) bayrak açıkken gösterilir. Özgün metin `hukuk/ek-ebeveyn-egitimi.md`.
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme düzeni iki üründe kalktı. §5.1 alt kısım (e-posta özeti cümlesi; 8 Aralık 2026'da tümüyle çıktı, kayıt tutulmuyor: `migrations/20261208100000_trial_history_stop.sql`), §6.1 (Moyo Ebeveyn ücretsiz, üyelik ekranı yok), §6.2 (ücretsiz plan, Pro, Klinik), §7 (deneme bitişi bildirimi yerine Moyo Mercek ücretsiz plan metinleri).
+> 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 
 ## Kısaca
 
@@ -74,7 +75,7 @@
 
 | Uygulama | Ekran | Bağlı belge |
 |---|---|---|
-| Moyo Mercek (iPad + web) | Kayıt ol, "Hesap oluştur" düğmesinin üstü; ekip koduyla katılım ekranı | `sozlesme-uzman`, `veri-isleme-eki`, `aydinlatma-uzman`, `gizlilik` |
+| Moyo Mercek (iPhone, iPad + web) | Kayıt ol, "Hesap oluştur" düğmesinin üstü | `sozlesme-uzman`, `veri-isleme-eki`, `aydinlatma-uzman`, `gizlilik` |
 
 **Güncel (kullanıcı kararı 28 Ekim 2026, ortak#94):** "Hesap oluştur" düğmesinin hemen üstünde tek küçük satır:
 
@@ -82,10 +83,10 @@
 
 - Kabul **etkin bir eylemle** olmalı: satırdaki kutu işaretlenmeden ya da düğme "Kabul et ve hesap oluştur" olmadan hesap açılmaz (sessizce "kullanarak kabul" sayılmaz — `03-joon-karsilastirma.md` X4).
 - Aydınlatma bağlantıdır, kutusu yoktur; hesap açılınca gösterildiği kaydedilir.
-- *(Önceki uzun biçim: iki satır — sözleşme kutusu + ayrı aydınlatma satırı. Sözleşme Ek-3 bu kısa biçime göre güncellenecek.)*
+- *(Önceki uzun biçim: iki satır — sözleşme kutusu + ayrı aydınlatma satırı. Sözleşme Ek-3 bu kısa biçime göre güncellendi.)*
 - **Aile bağı bilgisi (kullanıcı kararı 20 Kasım 2026, B.8: "uzman kayıtlarının silineceğini uzmana en başta söylediğimizden emin ol"; Moyo Mercek penceresi uygular):** kabul satırının hemen üstünde tek küçük satır:
 
-> Aile paylaşımı bitirirse yeni kayıt göremezsin; aile hesabını ya da çocuğu silerse o aileye ait notların ve kayıtların da silinir. Saklaman gereken kayıtları raporla ya da CSV ile kendin indir.
+> Aile paylaşımı bitirirse yeni kayıt göremezsin; aile hesabını ya da çocuğu silerse o aileye ait notların ve kayıtların da silinir. Saklaman gereken kayıtları raporla ya da ilerleme notuyla kendin al.
 
   Karşılığı Uzman Hizmet Sözleşmesi 6.4-a ve Ek-3 kayıt satırı, Uzman Aydınlatma Metni 7. Uzman arayüzündeki sınır uyarısı değildir (3 Kasım 2026 kararı): veri akışını anlatır.
 - *Öneri (avukat dosyası, kullanıcı kararı bekler):* §15 satır 5 ("Moyo Mercek bir takip panelidir. …"); 3 Kasım 2026 kararıyla çelişebilir.
@@ -150,7 +151,7 @@ Kalan güvenceler: kayıtta Kullanım Koşulları kutusu (§1.1), oyuna bağlama
 - Birden çok metin güncellendiyse hepsi aynı ekranda alt alta; her biri ayrı kutu.
 - **Moyo Mercek (28 Ekim 2026):** küçük kart, tek satır; sözleşme ve eki için tek kutu; `summary` yalnız "Kısaca neler değişti?" açılır alanında.
 - **Moyo Ebeveyn (28 Ekim 2026):** aynı küçük kart. Koşullar için bir kutu ("<u>Moyo Ebeveyn Kullanım Koşulları</u> metnini kabul ediyorum."); Moyo Oyun metinleri güncellendiyse **ayrı** veli kutusu ("Velisi olarak <u>Moyo Oyun Koşulları</u> metnini {çocuklar} adına kabul ediyorum."); aydınlatmalar kutusuz bağlantı satırı ("Verilerinin nasıl işlendiği: …"); altta "hesabını silebilir ya da KVKK başvurusu gönderebilirsin".
-- Kutu işaretlenmeden "Devam et" pasif. Bu ekrandayken bile Ayarlar › Hesabımı sil, Yasal metinler ve KVKK başvurusu açılabilir olmalı.
+- Kutu işaretlenmeden "Devam et" pasif. Bu ekrandayken bile hesap silme, Yasal metinler ve KVKK başvurusu açılabilir olmalı.
 - **Moyo Oyun koşulları güncellenince:** Moyo Ebeveyn'de ebeveyne "Moyo Oyun koşulları güncellendi — {çocuk_adı} adına onayla". Çocuğun oyunu bu arada kilitlenmez (karar: Avukata notlar 3).
 - **Onay istemeyen metin güncellenince** (Gizlilik Politikası, Hizmet Sağlayıcılar): kapatılabilir üst bant:
   > Gizlilik Politikamızı güncelledik. <u>Neler değişti?</u>
@@ -159,7 +160,7 @@ Kalan güvenceler: kayıtta Kullanım Koşulları kutusu (§1.1), oyuna bağlama
 
 | Uygulama | Ekran | Kaynak |
 |---|---|---|
-| Üçü | Ayarlar › Yasal metinler (Moyo Oyun'da ebeveyn kapısının arkasında). **Moyo Mercek:** Ayarlar › **"Yasal ve gizlilik"** tek sayfası — metin listesi ve KVKK başvuru formu aynı sayfada; ana ekran altındaki bağlantılar kaldırıldı (28 Ekim 2026). **Moyo Ebeveyn:** Aile › Hesap › **"Yasal ve gizlilik"** tek satırı (eski "Yasal metinler" ve "KVKK başvurusu" satırları birleşti): metinler, Verdiğin izinler, "KVKK başvurusu ve başvurularım" (28 Ekim 2026) | `legal_documents_for(app)` |
+| Üçü | Ayarlar › Yasal metinler (Moyo Oyun'da ebeveyn kapısının arkasında). **Moyo Mercek:** Hesap (eski sürümlerde Ayarlar) › **"Yasal ve gizlilik"** tek sayfası — metin listesi ve KVKK başvuru formu aynı sayfada; ana ekran altındaki bağlantılar kaldırıldı (28 Ekim 2026). **Moyo Ebeveyn:** Aile › Hesap › **"Yasal ve gizlilik"** tek satırı (eski "Yasal metinler" ve "KVKK başvurusu" satırları birleşti): metinler, Verdiğin izinler, "KVKK başvurusu ve başvurularım" (28 Ekim 2026) | `legal_documents_for(app)` |
 
 Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}".
 
@@ -181,7 +182,7 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 
 | Uygulama | Ekran | Bağlı belge | Sunucu |
 |---|---|---|---|
-| Moyo Ebeveyn, Moyo Mercek | Ayarlar › KVKK başvurusu (Moyo Mercek'te "Yasal ve gizlilik" sayfasının içinde; Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › "KVKK başvurusu ve başvurularım") | `kvkk-basvuru` | `kvkk_request_create(app, kind, detail[, child])`, `my_kvkk_requests()` |
+| Moyo Ebeveyn, Moyo Mercek | Ayarlar › KVKK başvurusu (Moyo Mercek'te Hesap (eski sürümlerde Ayarlar) › "Yasal ve gizlilik" sayfasının içinde; Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › "KVKK başvurusu ve başvurularım") | `kvkk-basvuru` | `kvkk_request_create(app, kind, detail[, child])`, `my_kvkk_requests()` |
 
 **Üst metin:**
 > Kişisel verilerinle ilgili taleplerini buradan iletebilirsin. En geç 30 gün içinde, ücretsiz yanıt veririz. Yanıt {e-posta} adresine gelir. <u>Başvuru usulü</u>
@@ -196,7 +197,7 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 | Hakkımda hangi verileri, neden işlediğinizi öğrenmek | `info` | — |
 | Verilerimin bir kopyasını almak | `access` | — |
 | Yanlış ya da eksik bir bilginin düzeltilmesi | `correct` | Profil ve çocuk bilgilerini kendin de düzenleyebilirsin. |
-| Verilerimin silinmesi | `delete` | Hesabının tamamını silmek için Ayarlar › Hesabımı sil daha hızlıdır. |
+| Verilerimin silinmesi | `delete` | Hesabının tamamını silmek için uygulamadaki hesap silme seçeneği daha hızlıdır. |
 | Verilerimin kimlere aktarıldığını öğrenmek | `third_parties` | — |
 | Bir işlemeye itiraz etmek | `object` | — |
 | Uğradığım bir zararın giderilmesi | `damages` | — |
@@ -228,7 +229,7 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 
 | Uygulama | Ekran | Bağlı belge | Sunucu |
 |---|---|---|---|
-| Moyo Ebeveyn | Ayarlar › Hesabımı sil | `gizlilik` (13. bölüm) | `delete_account()` |
+| Moyo Ebeveyn | Aile › Hesap › Hesabımı sil | `gizlilik` (13. bölüm) | `delete_account()` |
 
 **Aktif mağaza aboneliği varsa (en üstte, kırmızı kutu):**
 > **Aboneliğin Apple'da devam ediyor.**
@@ -239,7 +240,7 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 > **Hesabını silersen ailen de silinir.**
 > Ailende başka ebeveyn olmadığı için şunlar kalıcı olarak silinir:
 > - hesabın ve çocuk profillerin,
-> - rutinler ve adımlar, onaylar, ödüller, inci ve Güneş Taşı geçmişi,
+> - rutinler ve adımlar, onaylar, ödüller, İnci ve Güneş Taşı geçmişi,
 > - mesajlar, fotoğraflar ve sesli mesajlar,
 > - davranış kayıtları, davranış olayları ve tanışma yanıtları,
 > - uzman paylaşımları (uzmanın erişimi hemen biter) ve uzmanın bu çocuklar için tuttuğu notlar, hedefler ve takip planı,
@@ -266,7 +267,7 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 
 | Uygulama | Ekran | Bağlı belge | Sunucu |
 |---|---|---|---|
-| Moyo Mercek (iPad + web) | Profil › Hesabımı sil | `gizlilik`, `sozlesme-uzman` | `delete_account()` |
+| Moyo Mercek (iPhone, iPad + web) | Hesap (eski sürümlerde Ayarlar) › Hesabı sil | `gizlilik`, `sozlesme-uzman` | `delete_account()` |
 
 **Klinik sahibinin aktif mağaza üyeliği varsa:** 5.1'deki kutu, metin "Klinik üyeliğin Apple'da devam ediyor…" (web'de: "Üyeliğini iPhone/iPad'deki App Store ayarlarından iptal et.").
 
@@ -463,11 +464,11 @@ Uzmanın önerdiği derste ek satır: "Uzmanın bu dersteki uygulama günlerini 
 
 | Uygulama | Ekran | Bağlı belge |
 |---|---|---|
-| Moyo Mercek | Dışa aktarılan belgelerin (rapor, ilerleme notu, bütün CSV'ler) alt satırı; ekranlarda yok | `sozlesme-uzman` |
+| Moyo Mercek | Dışa aktarılan belgelerin (rapor, ilerleme notu) alt satırı; ekranlarda yok | `sozlesme-uzman` |
 
 > Ailenin uygulamada bıraktığı kayıtların özetidir; tanı ya da değerlendirme değildir.
 
-- **Uygulandı** (Moyo Mercek, 14 Kasım 2026; `EXPORT_FOOTER`; CSV'de veriden bir boş satırla ayrılır). Eski alt bilgi ("… tek başına klinik karar için kullanılmaz") ve rapordaki "Sınırlar" bloğu kalktı (`hukuk_notlari.md` M.7).
+- **Uygulandı** (Moyo Mercek, 14 Kasım 2026; `EXPORT_FOOTER`). CSV dışa aktarma Moyo Mercek'ten kalktı (10 Aralık 2026 olgusu). Eski alt bilgi ("… tek başına klinik karar için kullanılmaz") ve rapordaki "Sınırlar" bloğu kalktı (`hukuk_notlari.md` M.7).
 
 ## 14. İzin açıklamaları
 
@@ -505,7 +506,7 @@ Kural: Moyo Ebeveyn'de bildirimler günde bir taneyi geçmemeye çalışır. Ço
 > <small>Hesap, abonelik, güvenlik ve uzman paylaşımıyla ilgili bildirimler bu ayarlara bağlı değildir. <u>Kullanım Koşulları</u></small>
 
 - "Kampanya ve yenilikler" açılınca izin (zaman ve metin sürümüyle) kaydedilir ve İYS'ye bildirilir; kapatınca da (6563 s. Kanun; `45-pazarlama-kurallari.md` §4).
-- Moyo Mercek'te aynı yapıda tek anahtar "Kampanya ve yenilikler" (kapalı başlar), Ayarlar › Bildirimler.
+- Moyo Mercek'te aynı yapıda tek anahtar "Kampanya ve yenilikler" (kapalı başlar), Hesap (eski sürümlerde Ayarlar) › Bildirimler.
 - Telefonla (SMS) doğrulama bugün yok (bayrak `parent_sms_verify` kapalı); açılırsa önce aydınlatma ve alt işleyen listesi güncellenir.
 
 ## 15. Avukat dosyası kısa metin önerileri (20 Kasım 2026; öneri, kullanıcı kararı bekler)
@@ -520,7 +521,7 @@ Kaynak: avukat dosyası ("takip platformu" konumu; `sozlesme/hukuk_notlari.md` M
 | 4 | Davranış kaydı ekranı ve Yardım (Moyo Ebeveyn; §9) | "Moyo acil durum hizmeti değildir. Acil durumda 112'yi ara." | Bugün yalnız bir ekranda; Yardım'da da durmalı | **Kaldırıldı (kullanıcı kararı 24 Kasım 2026, §9):** hiçbir ekranda gösterilmez |
 | 5 | Moyo Mercek kayıt onayı (§1.2) | "Moyo Mercek bir takip panelidir. Mesleki değerlendirme ve kayıt tutma yükümlülüğü sizdedir." | Rol ayrımının uzmanca onaylanması | Öneri, kullanıcı kararı bekler; 3 Kasım 2026 kararıyla çelişebilir |
 | 6 | Moyo Mercek not ve hedef alanları (§12) | "Çalışma notu. Tanı, ilaç ve kimlik bilgisi yazmayın; resmî kaydınızı kendi sisteminizde tutun." | Bugün yalnız "kimlik bilgisi yazma" | Öneri, kullanıcı kararı bekler; 3 Kasım 2026 kararıyla çelişebilir |
-| 7 | Dışa aktarılan rapor, ilerleme notu ve CSV'nin alt satırı (Moyo Mercek; §13) | "Ailenin uygulamada bıraktığı kayıtların özetidir; tanı ya da değerlendirme değildir." | — | **Uygulandı** (Moyo Mercek, 14 Kasım 2026) |
+| 7 | Dışa aktarılan rapor ve ilerleme notunun alt satırı (Moyo Mercek; §13) | "Ailenin uygulamada bıraktığı kayıtların özetidir; tanı ya da değerlendirme değildir." | — | **Uygulandı** (Moyo Mercek, 14 Kasım 2026) |
 | 8 | Mağaza açıklamasının ve tanıtım sayfasının son satırı (Marketing; `45-pazarlama-kurallari.md` 1.7) | "Moyo bir takip aracıdır; sağlık hizmeti sunmaz, tanı koymaz." | Dış dilin konumla aynı olması (Marketing §7.1) | Öneri, kullanıcı kararı bekler |
 
 - **3 Kasım 2026 kararı:** uzman arayüzündeki sınır uyarıları kaldırıldı (karşılıkları Uzman Hizmet Sözleşmesi 3.1–3.4). 5 ve 6 bu kararla çelişebilir; hangisinin uygulanacağı kullanıcı kararıdır.
