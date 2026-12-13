@@ -78,7 +78,8 @@ select tst.check(public.legal_identity_set('Üçüncü Kişi', 'Başka Mah. 2, A
 
 -- ---------------------------------------------------------------- KEP ve MERSİS/VKN verilirse yazılır
 select public.legal_identity_set('Üçüncü Kişi', 'Başka Mah. 2, Ankara', null, 'ornek@hs01.kep.tr', '1234567890');
-select tst.check((select count(*) from public.legal_documents where status = 'draft' and body_md like '%| **KEP** | ornek@hs01.kep.tr adresine%') = 1
+select tst.check((select count(*) from public.legal_documents where status = 'draft' and version = public.legal_current_version(key)
+                   and body_md like '%| **KEP** | ornek@hs01.kep.tr adresine%') = 1
              and position('MERSİS/VKN: 1234567890' in tst.body('aydinlatma-uzman')) > 0,
                  'KEP ve MERSİS/VKN verilince satırlar kalır, değerler yazılır');
 select tst.check((select effective from public.legal_identity) = '2026-12-09', 'yürürlük günü korunur');
