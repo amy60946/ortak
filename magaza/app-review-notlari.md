@@ -1,0 +1,76 @@
+# App Review notları (Moyo, Moyo Mercek, Moyo Oyun · 1.0.0)
+
+Taslak: Koordinatör, 14 Aralık 2026. App Store Connect › uygulama › 1.0.0 › **App Review Information › Notes** kutusuna gider (en çok 4000 karakter). İnceleyici İngilizce okur; Türkçe arayüz adları tırnak içinde verilir.
+
+- **Bu dosyaya yazılmaz:** iletişim adı, telefon, e-posta, deneme hesabı e-postası ve şifresi. Bunlar aynı bölümdeki **Contact Information** ve **Sign-In Information** alanlarına kullanıcı tarafından girilir.
+- **Köşeli parantezler** `[...]` gönderimden önce doldurulur.
+- **Kaynak:** etiketler iki uygulamanın ana dalından okundu (parent-app b6a488f, clinic-app 570d299). Moyo Oyun bölümü ortak sözleşmeden (`sozlesme/akislar.md` 2.0a, `hukuk/00-olgular.md`) yazıldı; Oyun penceresi oyundaki etiketlerle karşılaştırıp düzeltir.
+- **Gönderim:** notlar kullanıcı onayından sonra API ile girilir (`admin-panel/tools/asc`). "Submit for Review" yalnız kullanıcı onayıyla basılır.
+
+## Gönderimden önce (sıra önemli)
+
+1. **Deneme hesapları** (kullanıcı):
+   - Moyo ebeveyn hesabı ve Moyo Mercek uzman hesabı, ikisi de e-postası onaylı.
+   - Moyo hesabında bir aile, iki çocuk (biri "Deniz"), birkaç rutin, onay bekleyen bir adım ve birkaç mesaj.
+   - Mercek hesabı **klinik sahibi** olmalı: üyelik paketleri yalnız sahibe görünür.
+   - İsteğe bağlı: Mercek hesabı Moyo deneme ailesine bağlı olsun; bağlı değilse uygulamadaki örnek aile ("Deniz · Örnek") yeter.
+2. **Oyun inceleme kodu** (kullanıcı, SQL Editor): `select public.review_code_set('<Moyo deneme hesabının e-postası>', 'Deniz');`. Dönen kod `[OYUN KODU]` yerine yazılır.
+3. **Supabase Edge Function `billing-webhook`:** `BILLING_ALLOW_SANDBOX=1` kalır. Apple inceleyicisi satın almayı sandbox ortamında yapar; değişken silinirse inceleyicinin aldığı Pro açılmaz (2.1 reddi). Ayrıntı `CANLIYA_ALMA.md` 1.
+4. **Erişim kilidi:** e-posta bağlantıları (`/auth`) deneme hesapları onaylı olduğu için incelemeyi engellemez. Kilit yayın günü kalkar.
+
+## Moyo (com.parentapp.ios)
+
+```text
+Moyo is the parent app of a family routine system. Parents add their children, plan daily routine steps, approve the steps the child completed and send rewards. The child uses a separate game app, Moyo Oyun. A parent may optionally link the specialist who already works with their child (the specialist uses our separate app Moyo Mercek); records are shared only after the parent's explicit consent, which can be withdrawn at any time. Moyo is not a medical service and does not diagnose. The interface is Turkish and the app is offered in Turkey only.
+
+Moyo is free: no in-app purchases, no subscriptions, no ads, no tracking.
+
+Demo account: see Sign-In Information. It is a confirmed e-mail account with one family, two children, routines, a completed step waiting for approval and a few messages. No SMS or two-factor step is required.
+
+Where to find things (Turkish labels in quotes):
+1. Bottom tabs: "Bugün" (today's steps and approvals), "Uzmanım" (specialist), "Rutinler" (routines), "Gelişim" (progress), "Aile" (family and account).
+2. Linking the child's game: "Aile" > a child > "Moyo Oyun" card > "Giriş kodu üret" shows a one-time code and QR for Moyo Oyun. To review Moyo Oyun on its own, use the permanent review code in Moyo Oyun's review notes.
+3. Specialist (optional): "Uzmanım" > "Uzman bağla" needs an invite code that a specialist sends from Moyo Mercek.
+4. Account deletion: "Aile" > "Hesap" > "Hesabımı sil", type "SİL", confirm, then enter the password. The family's data is deleted when no other parent is in the family.
+5. Legal texts: "Aile" > "Hesap" > "Yasal ve gizlilik".
+6. Permissions: notifications are requested after the first-use guide, not at launch. The microphone is used only when the parent taps record. Photos come only from the system picker. The camera is not used.
+
+E-mail links (sign-up confirmation, password reset) open https://ebeveyn.moyoapp.com.tr/auth, which hands over to the app through Universal Links.
+```
+
+## Moyo Mercek (com.clinicapp.uzman)
+
+```text
+Moyo Mercek is for child-development professionals (psychologists, special-education teachers, therapists) who work with families that use our parent app Moyo. A specialist invites a family; the parent accepts the invite in Moyo and explicitly consents to share their child's routine and behaviour records. The specialist then sees those records as charts and session-preparation summaries. The parent can withdraw consent at any time. Moyo Mercek is a record-keeping and reporting tool for professionals; it is not a medical device and does not diagnose. The interface is Turkish and the app is offered in Turkey only. It runs on iPhone and iPad.
+
+Demo account: see Sign-In Information. It is a confirmed specialist account (clinic owner) with [one linked demo family / the built-in sample family]. The sample family "Deniz · Örnek" is generated on the device and drives the guided tour.
+
+Navigation: the menu button opens "Danışanlar" (clients), "Takvim" (calendar), "Aileyi davet et" (invite a family), "Davetlerim" (my invites), "Nasıl kullanılır?" (how to use) and the account row ("Hesap"). Inside a client: "Rutin", "Davranış", "Gelişim", "Notlar".
+
+Subscriptions (auto-renewable, group "Moyo Mercek Üyelik"):
+- Moyo Mercek Pro, monthly or yearly: one specialist.
+- Moyo Mercek Klinik, monthly or yearly: up to 10 specialists.
+The free plan covers 3 families with all features; there is no free trial. The paywall is at "Hesap" > "Üyelik" and also opens when a 4th family is invited. Prices are loaded from the App Store. "Satın alımları geri yükle" = Restore Purchases, "Aboneliği yönet" = Manage Subscription. The Terms of Use (Apple standard EULA), the Specialist Service Agreement and the Privacy Policy are linked on the paywall.
+
+Account deletion: "Hesap" > "Hesabı sil" > "Devam et", then enter the password and tap "Hesabı sil".
+
+Permissions: notifications only. No camera, microphone, photos or tracking.
+
+E-mail links (sign-up confirmation, password reset) open https://uzman.moyoapp.com.tr/auth, which hands over to the app through Universal Links.
+```
+
+## Moyo Oyun (com.gameapp.ios) · Oyun penceresi doğrular
+
+```text
+Moyo Oyun is the child's game in the Moyo family system. The child has no account and enters no personal data. The game opens with a code that a parent creates in the Moyo parent app (one-time, 15 minutes) or by scanning its QR code.
+
+Review code: [OYUN KODU]. This permanent code is for App Review: type it on the first screen and tap "[GİRİŞ DÜĞMESİ]". It connects to the child "Deniz" of the Moyo demo family, so routines and rewards are already there.
+
+Game loop: the child sees today's routine steps from the parent, marks them done in the game, and the parent approves them in Moyo. Approved steps earn in-game rewards ("[ÖDÜL ADI]"). These rewards cannot be bought.
+
+No in-app purchases, no ads, no third-party analytics, no tracking, no chat with strangers. Messages exist only between the child and their own parent.
+
+Parental gate: settings, the camera permission (used only to scan the parent's QR code), external links and the legal pages are behind a parental gate (a question for an adult).
+
+Notifications are requested after the first approved step, not at launch.
+```
