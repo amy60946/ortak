@@ -19,7 +19,7 @@
 - Her onayı **istediğin an geri alırsın;** erişim hemen biter.
 - Hangi rızayı ne zaman verdiğin, metnin sürümüyle birlikte kaydedilir.
 
-"Moyo" ya da "Platform": `[AD SOYAD]` tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+"İşleten": Moyo'yu işleten gerçek kişi; kimlik ve iletişim bilgileri Gizlilik Politikası'nın 1. bölümünde yazılıdır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 ## Bütün rıza ekranları için ortak kurallar
 

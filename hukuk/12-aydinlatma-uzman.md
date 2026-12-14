@@ -13,7 +13,7 @@
 
 ## Kısaca
 
-- **Kim:** Moyo Mercek'i `[AD SOYAD]` işletir. Sizin (uzmanın) hesap verileriniz için veri sorumlusu biziz. Ailelerle çalışırken girdiğiniz kayıtlarda veri sorumlusu sizsiniz (ya da kliniğiniz), biz veri işleyeniz; ayrıntı **Veri İşleme Eki**'nde.
+- **Kim:** Moyo Mercek'i İşleten işletir (1.1). Sizin (uzmanın) hesap verileriniz için veri sorumlusu biziz. Ailelerle çalışırken girdiğiniz kayıtlarda veri sorumlusu sizsiniz (ya da kliniğiniz), biz veri işleyeniz; ayrıntı **Veri İşleme Eki**'nde.
 - **Ne topluyoruz:** adınız, unvanınız, e-postanız, klinik adınız, çalıştığınız klinikler ve ekip rolünüz; üyelik bilgisi; karşılama anketi yanıtlarınız; isteğe bağlı olarak takvim bilgileriniz; içerik barındırmayan kullanım kayıtları.
 - **Neden:** hesabınızı açmak ve hizmeti sunmak, ailelere ve ekibinize kim olduğunuzu göstermek, üyeliğinizi yürütmek, güvenliği sağlamak ve ürünü kimliksiz toplamlarla geliştirmek.
 - **Aileler ne görür:** adınız, unvanınız, klinik adınız; aileye gösterilmesini seçtiğiniz randevular. Davet e-postasında gönderen adınız görünür; aile yanıtlarsa yanıt e-posta adresinize gelir.
@@ -26,9 +26,9 @@
 
 ## 1. Veri sorumlusu ve bu metnin kapsamı
 
-1.1. Kişisel verileriniz, veri sorumlusu sıfatıyla Moyo'yu işleten `[AD SOYAD]` ("Platform", "biz") tarafından işlenir. Adres: `[ADRES]`. MERSİS/VKN: `[MERSİS/VKN]`. İletişim: `destek@moyoapp.com.tr` (bütün konular; kişisel veri başvurularında konu: "KVKK başvurusu").
+1.1. Kişisel verileriniz, veri sorumlusu sıfatıyla Moyo'yu işleten gerçek kişi `[AD SOYAD]` ("İşleten", "Platform", "biz"; Gizlilik Politikası 1. bölüm) tarafından işlenir. Adres: `[ADRES]`. MERSİS/VKN: `[MERSİS/VKN]`. İletişim: `destek@moyoapp.com.tr` (bütün konular; kişisel veri başvurularında konu: "KVKK başvurusu").
 
-1.2. Platform; çocuklar için Moyo Oyun, ebeveynler için Moyo Ebeveyn ve uzmanlar için Moyo Mercek uygulamalarını işletir. "Moyo" ya da "Platform": `[AD SOYAD]` tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde Platforma yüklenen hak ve yükümlülükler, veri sorumlusu olarak onu işleten kişiye aittir. Bu metin, **Moyo Mercek hesabı açan uzmanların ve klinik ekip üyelerinin kendi kişisel verilerini** kapsar.
+1.2. Platform; çocuklar için Moyo Oyun, ebeveynler için Moyo Ebeveyn ve uzmanlar için Moyo Mercek uygulamalarını işletir. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde Platforma yüklenen hak ve yükümlülükler, veri sorumlusu olarak onu işleten kişiye aittir. Bu metin, **Moyo Mercek hesabı açan uzmanların ve klinik ekip üyelerinin kendi kişisel verilerini** kapsar.
 
 1.3. Bu metnin kapsamı dışında kalanlar:
    - a) **Uzman kayıtları** (ailelerle çalışırken yazdığınız notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları, takip planı, etiketler ve davet formuna girdiğiniz ebeveyn ve çocuk bilgileri): Bu kayıtlarda veri sorumlusu siz (ya da kliniğiniz), Platform veri işleyendir; rollerimiz ve yükümlülüklerimiz **Veri İşleme Eki**'nde (`veri-isleme-eki`) düzenlenir. Bu kayıtları kendi beyanınızla ve kendi sorumluluğunuzda girersiniz; Moyo içeriği denetlemez, doğrulamaz, bunun için sorumluluk ya da yükümlülük üstlenmez.

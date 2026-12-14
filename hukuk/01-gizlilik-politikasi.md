@@ -33,7 +33,7 @@
 
 ## 1. Biz kimiz, bu metin neyi kapsar?
 
-"Moyo" ya da "Platform": [AD SOYAD] tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu politika Moyo'nun üç uygulamasını, bu uygulamaların internet sayfalarını ve gönderdiği e-postaları kapsar:
+"İşleten": Moyo'yu işleten gerçek kişi **[AD SOYAD]** (adres ve iletişim aşağıda); bütün yasal metinlerimizde bu kişi "İşleten" diye anılır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu politika Moyo'nun üç uygulamasını, bu uygulamaların internet sayfalarını ve gönderdiği e-postaları kapsar:
 
 - **Moyo Ebeveyn**: ebeveyn uygulaması (iPhone ve iPad; telefonda "Moyo" adıyla görünür),
 - **Moyo Oyun**: çocuğun oyunu (iPhone ve iPad),
@@ -41,7 +41,7 @@
 
 Uygulamaların Android sürümleri yayımlandığında bu politika onları da kapsar; Android'e özgü farklar ilgili bölümlerde "Android sürümünde" diye yazılıdır. Moyo'yu tanıtan internet sitelerimiz 5A. bölümdedir.
 
-Kişisel verilerinizin veri sorumlusu:
+Kişisel verilerinizin veri sorumlusu İşleten'dir:
 **[AD SOYAD]**, [ADRES], MERSİS/VKN: [MERSİS/VKN]
 E-posta: `destek@moyoapp.com.tr` (bütün konular; kişisel veri başvurularında konu satırına "KVKK başvurusu" yazmanızı rica ederiz).
 
@@ -284,7 +284,7 @@ Yürürlük: [TARİH] · Sürüm: v2
 
 ## 17. İletişim
 
-[AD SOYAD], [ADRES]
+İşleten, [ADRES]
 E-posta: `destek@moyoapp.com.tr` (kişisel veri başvurularında konu: "KVKK başvurusu")
 
 ## Avukata notlar

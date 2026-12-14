@@ -24,7 +24,7 @@
 
 ### 1. Kapsam ve kabul
 
-1.1. Bu koşullar, Moyo'yu işleten `[AD SOYAD]` ("biz") ile çocuğunu Moyo Oyun'a bağlayan veli ("siz") arasındadır. "Moyo" ya da "Platform": `[AD SOYAD]` tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+1.1. Bu koşullar, Moyo'yu işleten gerçek kişi `[AD SOYAD]` ("İşleten", "biz"; Gizlilik Politikası 1. bölüm) ile çocuğunu Moyo Oyun'a bağlayan veli ("siz") arasındadır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 1.2. Bu koşulları **çocuğunuz kabul etmez.** Çocuğunuzu oyuna ilk kez bağlamadan önce Moyo Ebeveyn'de siz, veli ya da yasal temsilci olarak kabul edersiniz. Onayınız metnin sürümü ve zamanıyla kaydedilir.
 
@@ -98,7 +98,7 @@ Oyunu ya da çocuğunuzun hesabını şu amaçlarla kullanamazsınız ve kulland
 
 ### 10. Fikri mülkiyet
 
-Moyo Oyun'un yazılımı, karakterleri, görselleri, müziği, sesleri ve metinleri bize (`[AD SOYAD]`) ya da lisans verenlerimize aittir. Size, bu koşullar süresince, oyunu çocuğunuzla kişisel ve ailevi amaçla kullanmanız için kişisel, devredilemez, münhasır olmayan bir kullanım hakkı veririz.
+Moyo Oyun'un yazılımı, karakterleri, görselleri, müziği, sesleri ve metinleri bize (İşleten'e) ya da lisans verenlerimize aittir. Size, bu koşullar süresince, oyunu çocuğunuzla kişisel ve ailevi amaçla kullanmanız için kişisel, devredilemez, münhasır olmayan bir kullanım hakkı veririz.
 
 ### 11. Sorumluluk
 
@@ -110,7 +110,7 @@ Moyo Oyun'un yazılımı, karakterleri, görselleri, müziği, sesleri ve metinl
 
 ### 12. İletişim
 
-`[AD SOYAD]`, `[ADRES]`. İletişim (kişisel veri başvuruları dahil): `destek@moyoapp.com.tr`; KVKK başvurusunda konu satırına "KVKK başvurusu" yazmanızı rica ederiz.
+İşleten, `[ADRES]`. İletişim (kişisel veri başvuruları dahil): `destek@moyoapp.com.tr`; KVKK başvurusunda konu satırına "KVKK başvurusu" yazmanızı rica ederiz.
 
 Yürürlük tarihi: `[TARİH]`.
 
