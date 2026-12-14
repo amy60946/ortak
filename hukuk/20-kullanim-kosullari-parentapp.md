@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Kullanım Koşulları
-| Anahtar | kosullar-parentapp | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | kosullar-parentapp | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Ebeveyn › kayıt ekranı (önceden işaretli olmayan kabul kutusu + metin bağlantısı), Aile › Hesap › Yasal ve gizlilik; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı (Android sürümünde Google Play mağaza sayfası); herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5, 48, 68, 73, 73/A; Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ğ; Abonelik Sözleşmeleri Yönetmeliği; KVKK md. 5, 6, 9, 12; TMK md. 335 vd. |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` D, F, G, I (bu metne "siz" diliyle yerleştirildi). Sürüm adları korunmuştur: `uzman-paylasim-v1`, `uzman-gecis-v1` (`saglik-yanit-v1` 14 Kasım 2026'da kalktı). Hukuki görüş değildir.

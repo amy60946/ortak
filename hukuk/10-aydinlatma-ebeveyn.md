@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Aydınlatma Metni
-| Anahtar | aydinlatma-ebeveyn | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | aydinlatma-ebeveyn | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | ParentApp › kayıt ekranı (kayıttan önce bağlantı; onay kutusu yoktur, yalnız "gösterildi" kaydı tutulur, bu kayıt rıza değildir), Aile › Hesap › Yasal ve gizlilik, açık rıza ekranlarının üstündeki "Önce oku" bağlantısı; herkese açık adres (`legal` işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5, 6, 8, 9, 10, 11, 13, 14; Aydınlatma Yükümlülüğü Tebliği; Veri Sorumlusuna Başvuru Usul ve Esasları Tebliği |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Uyarlama ilkeleri: `hukuk/02-ornekler-ve-turk-hukuku.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` (C, I, M). Hukuki görüş değildir.
@@ -75,16 +75,16 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | # | Ne için | Hangi veri | Hukuki sebep |
 |---|---|---|---|
 | 1 | Hesap açmak, giriş, e-posta doğrulama, şifre sıfırlama | Kimlik ve iletişim, hesap güvenliği | md. 5/2-c |
-| 2 | Aileyi ve çocuk profillerini kurmak; çocuğu 15 dakikalık tek kullanımlık kod ya da QR ile Moyo Oyun'a bağlamak | Aile ve çocuk profili | md. 5/2-c (veli olarak sizinle kurulan sözleşme) * |
+| 2 | Aileyi ve çocuk profillerini kurmak; çocuğu 15 dakikalık tek kullanımlık kod ya da QR ile Moyo Oyun'a bağlamak | Aile ve çocuk profili | md. 5/2-c (veli olarak sizinle kurulan sözleşme) |
 | 3 | Rutin, adım onayı, İnci, Güneş Taşı, ödül ve hediyeleri çalıştırmak | Rutin ve ödül kayıtları | md. 5/2-c |
 | 4 | Siz ve çocuğunuz arasında mesajlaşma | Mesajlar | md. 5/2-c |
-| 5 | Davranış kaydı tutmanız | Davranış kayıtları (davranış kaydı) | md. 5/2-c * |
-| 6 | Uygulamayı ailenize göre düzenlemek, destek vermek | Tanışma yanıtları | md. 5/2-c; destek için md. 5/2-f * |
+| 5 | Davranış kaydı tutmanız | Davranış kayıtları (davranış kaydı) | md. 5/2-c |
+| 6 | Uygulamayı ailenize göre düzenlemek, destek vermek | Tanışma yanıtları | md. 5/2-c; destek için md. 5/2-f |
 | 7 | Ürünü geliştirmek: yanıtların **kimliksiz toplamları**, "bizi nereden duydunuz" | Tanışma yanıtları | md. 5/2-f |
-| 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim-v1`) * |
+| 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim-v1`) |
 | 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim-v1`) |
 | 10 | Önceki uzmanın kayıtlarını yeni uzmana açmak | Önceki uzman kayıtları | md. 6/3-a açık rıza (`uzman-gecis-v1`) |
-| 11 | Uzman davetini size iletmek ve hesabınızla eşleştirmek | Uzmanın davetle getirdiği bilgiler | md. 5/2-f * |
+| 11 | Uzman davetini size iletmek ve hesabınızla eşleştirmek | Uzmanın davetle getirdiği bilgiler | md. 5/2-f |
 | 12a | Önceden satın alınmış aboneliğin durumunu yönetmek | Abonelik | md. 5/2-c |
 | 12b | Satın alma kayıtlarını kanunda yazan süre boyunca saklamak | Abonelik | md. 5/2-ç |
 | 13 | Bu satır kaldırılmıştır (deneme hakkı kaydı artık tutulmuyor) | Yok | Yok |
@@ -101,7 +101,6 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 19b | Mahkeme ya da yetkili kurumların usulüne uygun taleplerine uymak | Talep kapsamındaki veriler | md. 5/2-ç |
 | 20 | Hukuki uyuşmazlıklarda hakkımızı korumak | Uyuşmazlıkla ilgili veriler | md. 5/2-e |
 
-\* Avukatın teyit edeceği dayanaklar.
 
 Verilerinizi reklam için kullanmayız, satmayız, profil çıkarmak için kullanmayız. Yapay zekâ hizmetlerine göndermeyiz.
 

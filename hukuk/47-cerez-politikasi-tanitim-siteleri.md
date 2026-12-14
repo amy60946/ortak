@@ -1,5 +1,5 @@
 # Tanıtım Siteleri Çerez Politikası
-| Anahtar | cerez-tanitim | Sürüm | v1 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | cerez-tanitim | Sürüm | v1 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | moyoapp.com.tr (Moyo Ekosistemi, Moyo Ebeveyn, Hakkımızda, Güvenlik ve gizlilik, Blog) ve mercek.moyoapp.com.tr: herkese açık sayfa `https://moyoapp.com.tr/cerez-politikasi/`; iki sitede alt bilgide "Çerez Politikası" ve "Çerez ayarları"; çerez bandında bağlantı | Dayanak | KVKK md. 4, 5, 9, 10, 11; KVKK Kurumu "Çerez Uygulamaları Hakkında Rehber" (2022); Aydınlatma Tebliği; 5809 s. Elektronik Haberleşme Kanunu md. 51 |
 
 > Taslak, 11 Aralık 2026 (kullanıcı isteği: "hizalanmış çerez politikası oluştur ve sitelere koy, optimal veri toplamayı imkân sağlayacak çerez konumlanmalarını yap"). Olgular: `hukuk/00-olgular.md`, uygulama clinic-app `site/assets/cerez.js` ve `olcum.js`. Hukuki görüş değildir.
