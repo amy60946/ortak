@@ -1,5 +1,5 @@
 # KVKK Başvuru Usulü
-| Anahtar | kvkk-basvuru | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | kvkk-basvuru | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Herkese açık adres (`legal` sunucu işlevi, alan adı: `https://moyoapp.com.tr/yasal/kvkk-basvuru`); Gizlilik Politikası 14. bölümden ve aydınlatma metinlerinden bağlantı; Moyo Ebeveyn'de (Aile › Hesap › Yasal ve gizlilik) ve Moyo Mercek'te (Hesap › Yasal ve gizlilik) KVKK başvurusu ekranındaki "Başvuru usulü" bağlantısı; Moyo Oyun'da ebeveyn kapısının arkasındaki Bilgi ekranı | Dayanak | KVKK md. 11, 13, 14, 28/2; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
@@ -52,7 +52,7 @@ Uygulamaya giremiyorsanız ya da uygulamayı sildiyseniz e-posta, destek formu, 
 - Talebinizin konusu ve varsa belgeleriniz.
 - Hangi uygulamayla ilgili olduğu (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) ve çocuk adına başvuruyorsanız hangi çocuk.
 
-Uygulama içi başvuruda adınız ve e-posta adresiniz hesabınızdan gelir. [T.C. kimlik numarası uygulama içi başvuruda istenecek mi: avukat kararı.]
+Uygulama içi başvuruda adınız ve e-posta adresiniz hesabınızdan gelir.
 
 ## 4. Kimliğinizi nasıl doğrularız?
 

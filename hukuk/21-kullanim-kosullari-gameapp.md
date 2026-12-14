@@ -1,5 +1,5 @@
 # Moyo Oyun Kullanım Koşulları
-| Anahtar | kosullar-gameapp | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | kosullar-gameapp | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Ebeveyn › çocuğu oyuna ilk kez bağlarken ("Giriş kodu üret" öncesi; önceden işaretli olmayan veli onay kutusu + metin bağlantısı), Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik; Moyo Oyun › ebeveyn kapısı › Bilgi; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı (Android sürümünde Google Play mağaza sayfası); herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5; TMK md. 335 vd. (velayet; md. 342 temsil); KVKK md. 10 |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §1, §2, §4. Ana sözleşme: `20-kullanim-kosullari-parentapp.md`. Hukuki görüş değildir.

@@ -1,5 +1,5 @@
 # Moyo Mercek Uzman Hizmet Sözleşmesi
-| Anahtar | sozlesme-uzman | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | sozlesme-uzman | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): kayıt ekranında onay kutusu (sürümlü onay kaydı); esaslı değişiklikte açılışta yeniden onay; Üyelik ekranında bağlantı; Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | TBK md. 1 vd., 20–25 (genel işlem koşulları), 112–116 (borca aykırılık, sorumsuzluk anlaşmaları, yardımcı kişi); KVKK md. 4, 5, 6, 8, 9, 10, 12; 6563 s. Kanun (ticari ileti); Uzaktan Sağlık Hizmetlerinin Sunumu Hakkında Yönetmelik (kapsam dışı olduğu beyanı); HMK md. 17, 193; 6502 s. TKHK md. 5 ve Abonelik Sözleşmeleri Yönetmeliği (uzmanın tüketici sayılması hâlinde) |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` (E, G, M). Hukuki görüş değildir.
@@ -248,8 +248,8 @@
 
 14.3. **Platformun feshi.** Platform;
    - a) madde 5 ya da 11'e ağır ya da tekrarlanan aykırılık, kanuni zorunluluk veya ailelerin ya da çocukların korunması gibi haklı bir sebeple derhal,
-   - b) haklı sebep olmaksızın en az `[SÜRE]` (öneri: 30 gün) önceden bildirimle
-   sözleşmeyi feshedebilir. (b) hâlinde ve Platformun Moyo Mercek hizmetini tümüyle sona erdirmesi hâlinde bildirim süresi en az `[SÜRE]` (öneri: 90 gün) olur; Uzman bu süre içinde madde 14.5'teki araçlarla kayıtlarının çıktısını alabilir.
+   - b) haklı sebep olmaksızın en az 30 gün önceden bildirimle
+   sözleşmeyi feshedebilir. (b) hâlinde ve Platformun Moyo Mercek hizmetini tümüyle sona erdirmesi hâlinde bildirim süresi en az 90 gün olur; Uzman bu süre içinde madde 14.5'teki araçlarla kayıtlarının çıktısını alabilir.
 
 14.4. **Üyeliği sona eren klinikte saklama.** Üyelik bittikten sonra uzman kayıtları silinmez; klinik ya da Uzmanın hesabı silinene kadar saklanır. Bu sürede kilitli ailelere ait kayıtlara erişim kapalıdır (madde 10.7, 10.12); üyelik yenilenince erişim kaldığı yerden açılır. Uzmanın hesap bilgileri hesap silinene kadar kalır.
 
