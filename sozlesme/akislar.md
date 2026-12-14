@@ -1021,3 +1021,47 @@ Sıra: önce uygulamaların şifre soran sürümleri yayınlanır, sonra SQL uyg
 - **Ödeme (yalnız Moyo Mercek):** Play abonelik kimlikleri Apple ürün kimlikleriyle aynı (`com.clinicapp.uzman.solo.monthly` …), her birinde tek temel plan; RevenueCat'in `abonelik:temel plan` adının `:` öncesi `billing_plans.apple_product_id` ile eşleşir (`billing-webhook`). Moyo ücretsiz, ödeme yok.
 - **Google Play kuralları:** Moyo Oyun Aileler programında (üçüncü taraf reklam / analitik SDK'si yok); her uygulamada Veri güvenliği formu (kaynak `hukuk/00-olgular.md`); Android uygulamasında başka ödeme yoluna yönlendiren metin olmaz.
 
+
+## 30. Auth e-posta bağlantıları her cihazda çalışır (ÖNERİ, 14 Aralık 2026; kullanıcı isteği: "şifremi unuttum bağlantısı telefonda uygulamayı açıyor, web'den tıklayınca boş sayfa; linklerin her platformda çalıştığından emin ol")
+
+**Olgu (14 Aralık 2026, iki uygulamanın kodu):** Moyo (`parent-app/src/lib/auth.tsx`) ve Moyo Mercek (`clinic-app/src/lib/auth.tsx`) PKCE akışıyla (`flowType: 'pkce'`) çalışır ve dönüş adresini isteğin yapıldığı yere göre verir: telefonda `parentapp://auth` / `clinicapp://auth`, web'de o anki sayfa. E-posta başka cihazda açılınca iki sorun çıkar: (1) bilgisayardaki tarayıcı `parentapp://` adresini açamaz, boş sayfa kalır; (2) PKCE'nin doğrulama anahtarı (code verifier) yalnız isteği yapan cihazda saklanır, başka cihazda `exchangeCodeForSession` başarısız olur (Supabase "PKCE flow" belgesi). Sorun şifre sıfırlamada, kayıt onayında, davette, e-posta değiştirmede ve sihirli bağlantıda aynıdır.
+
+**Kural (Supabase önerisi: "Email templates" belgesi, `token_hash` + `verifyOtp`):**
+
+| # | Kim | Ne |
+|---|---|---|
+| 1 | [P] [K] | Dönüş adresi platformdan bağımsız, sabit bir **https** adresi olur: Moyo `https://ebeveyn.moyoapp.com.tr/auth`, Moyo Mercek `https://uzman.moyoapp.com.tr/auth` (yol uygulama penceresinin kararı; sorgu dizgesi olmadan). `resetPasswordForEmail`, `signUp`, `resend` aynı adresi verir. |
+| 2 | Ortak (koordinatör) | Şablonlarda bağlantı `{{ .ConfirmationURL }}` yerine `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=<tür>` olur. Tür: `recovery.html` → `recovery`, `confirm.html` → `email`, `invite.html` → `invite`, `magic_link.html` → `magiclink`, `email_change.html` → `email_change`. Dönüş adresi izinli listede yoksa Supabase Site URL'yi koyar; web uygulaması `token_hash`'ı her yolda karşılar. |
+| 3 | [P] [K] web | Sayfa `token_hash` ile açılınca **hemen doğrulamaz**: "Devam et" düğmesi gösterir, dokununca `verifyOtp({ token_hash, type })`. Neden: Outlook Safe Links gibi e-posta tarayıcıları bağlantıyı önceden açıp tek kullanımlık anahtarı tüketebilir (Supabase "Email templates", e-posta ön taraması). `recovery` → yeni şifre formu (`updateUser({ password })`; sıfırlama oturumunda eski şifre sorulmaz); `email` / `invite` → "E-postan onaylandı" + "Uygulamada devam et" ve "Web'de devam et". |
+| 4 | [P] [K] uygulama | Aynı https adresi iOS Universal Link ve Android App Link olur: uygulama yüklüyse bağlantı uygulamayı açar, uygulama `verifyOtp` ile doğrular (uygulama açılışı ön taramadan etkilenmez); yüklü değilse 3. satırdaki web sayfası açılır. Moyo: `ios.associatedDomains` + o alan adında AASA ve `assetlinks.json` (bugün AASA yalnız `moyoapp.com.tr/d/*`). Moyo Mercek: aynısı `uzman.moyoapp.com.tr` için; yapılana kadar iPad'de bağlantı Safari'de web formunu açar, yeni şifreyle uygulamaya girilir. |
+| 5 | [P] [K] | Geçiş: eski bağlantı biçimi (`code`) ile yenisi (`token_hash`) bir süre ikisi birden karşılanır. |
+| 6 | Kullanıcı (Supabase paneli) | Uygulamalar ve web hazır olunca: Authentication → URL Configuration → Redirect URLs'e iki `/auth` adresi; Emails → Templates'e yeni şablonlar (`supabase/templates/auth/`). |
+| 7 | [P] [K] + koordinatör | Deneme tablosu: telefonda iste → bilgisayarda aç; web'de iste → uygulamalı telefonda aç; uygulamasız telefon; iPad; Gmail ve Outlook (web + uygulama içi tarayıcı); süresi geçmiş ve ikinci kez açılan bağlantı ("Bağlantının süresi dolmuş; yeni bağlantı iste"). |
+
+Sıra: 1, 3, 4, 5 iki uygulamada (web anında, uygulamalar yeni derlemeyle) → 6 → 7. Şablonlar ortak olduğu için 6. adım iki uygulama birlikte hazır olunca yapılır; öncesinde şablon değişmez. Veritabanı değişmez.
+
+## 31. Şifre değiştirme (ÖNERİ, 14 Aralık 2026; kullanıcı isteği ve kararı: Moyo ve Moyo Mercek'te, eski şifre sorulur, "Şifren değişti" e-postası gider)
+
+Benchmark: OWASP Authentication Cheat Sheet (şifre değiştirmede mevcut şifre ve etkin oturum; değişince bildirim, öteki oturumlar kapanır), NIST SP 800-63B. Supabase: "Require current password when updating" ayarı ve `updateUser({ password, current_password })` (supabase-js ≥ 2.102.0; iki uygulama 2.117.3), şifre değişince sunucu o anki oturum dışındakileri kapatır, "Password changed" güvenlik e-postası (Supabase "Password security" ve "Email templates" belgeleri).
+
+| # | Kim | Ne |
+|---|---|---|
+| 1 | Kullanıcı (Supabase paneli) | Authentication → Sign In / Providers → Email: **Require current password when updating** açık. **Secure password change** kapalı kalır (eski şifre zaten sorulur; ikinci bir e-posta kodu istemez). Emails → Templates → Security: **Password changed** açık, şablon `supabase/templates/auth/password_changed.html`. |
+| 2 | [P] [K] | Yer: Moyo Ebeveyn hesap ekranı (bugün Aile › Hesap), Moyo Mercek hesap / ayarlar ekranı; web ve uygulama. Satır "Şifre değiştir". |
+| 3 | [P] [K] | Form: Mevcut şifre (`current-password`), Yeni şifre ve Yeni şifre (tekrar) (`new-password`), göster / gizle, altta "Şifreni mi unuttun?" (§30 akışı). Yeni şifre kuralı kayıttakiyle aynı (§28 2. satır); iki alan aynı değilse "Şifreler aynı değil". |
+| 4 | [P] [K] | Kaydet → `updateUser({ password: yeni, current_password: mevcut })`. Hata: mevcut şifre yanlış → "Mevcut şifren yanlış"; `same_password` → "Yeni şifre eskisiyle aynı olamaz"; `weak_password` → §28 2. satırdaki metinler. Başarı: "Şifren değişti. Öteki cihazlardaki oturumların kapatıldı." Bu cihazda oturum sürer. |
+| 5 | Sunucu (Supabase) | Öteki cihazların oturumu kapanır; "Şifren değişti" e-postası gider (sen yapmadıysan → "Şifremi unuttum" ve destek). |
+
+Şifresiz hesaplarda (çocuk cihazının anonim hesabı) satır yoktur. Veritabanı değişmez.
+
+## 32. Moyo Ebeveyn: oyunu indirme kartı ve ödül zili (ÖNERİ, 14 Aralık 2026; kullanıcı isteği ve kararı; yalnız Moyo Ebeveyn, veritabanı değişmez)
+
+**Oyunu indirme kartı (§2 bağlama kodu ekranı).** Oyun çocuğun cihazına kurulur; tek "App Store" düğmesi oyunu ebeveynin kendi telefonuna indirebilir. Benchmark: Greenlight (tek bağlantı + bilgisayarda QR, doğru mağazaya götürür), Life360 (kodu paylaşım menüsüyle gönder), Joon (aynı cihaz / başka cihaz). Kullanıcı kararı: üç adımlı kart.
+
+1. **Çocuğun cihazına Moyo Oyun'u indir:** QR kod (çocuğun cihazının kamerasıyla okutulur) + "Bağlantıyı gönder" (paylaşım menüsü: WhatsApp, AirDrop, Mesajlar) + küçük "Bu cihaza indir" bağlantısı.
+2. **Oyunu aç, kodu giriş ekranındaki kutuya yaz:** kod büyük harflerle ve kopyalama düğmesiyle; yanında oyunun kod giriş ekranının küçük görseli.
+3. **Bağlandı:** çocuk bağlanınca kart kendiliğinden "Bağlandı" olur (bugünkü bağlanma denetimi).
+
+Tek akıllı bağlantı **`https://moyoapp.com.tr/oyun`** (`moyo-site`): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
+
+**Ödül zili.** Bugün › hızlı düğmeler › **Ödül** düğmesinin üstünde, çocuğun oyundan gelen bekleyen isteği varsa (`reward_requests.source = 'child'`, `status = 'pending'`; P11 3b) zil simgesi ve bekleyen sayısı. İstek onaylanınca, reddedilince ya da çocuk vazgeçince kalkar; Bugün açılışında ve bildirim gelince yenilenir. Apple HIG: rozet yalnız kullanıcının ilgilenmesi gereken bilgi için.
