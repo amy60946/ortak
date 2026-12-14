@@ -121,7 +121,9 @@ D. Uygulamalar ve deneme
 - ✓ (ClinicApp penceresi, 11 Kasım 2026) `expo-iap` / `clinic-billing` yerine `react-native-purchases` 10.16.x (`clinic-app/src/lib/store.ios.ts`): yalnız klinik sahibine paketler + fiyat (mağazadan), geri yükle, "Aboneliği yönet"; web'de "iPhone/iPad'den alın"; CI anahtarı `.env`'e verir ve pakette denetler. Çalışma alanları: satın almadan önce RevenueCat abone niteliği `clinic_id`, `billing-webhook` onu okur — webhook'un yeni sürümü yayında (11 Kasım 2026; `supabase/functions/_tek-dosya/billing-webhook.ts`, Verify JWT kapalı). ClinicApp TestFlight 132
 - (Claude, iki pencere) 12. TestFlight'ta satın al, geri yükle, iptal, iade, grace period (TestFlight alışverişi ücretsiz deneme ortamıdır)
 - (Siz) Gerçek fiyatlar: **karar verildi 20 Kasım 2026** (`sozlesme/ekonomi.md` 9; altı ürün yukarıda 3. ve 4. adımda). `migrations/20261120130000_billing_prices.sql` uygulandı 20 Kasım 2026 (Moyo Mercek web panelindeki fiyat); App Store Connect'e girildi (kullanıcı, 20 Kasım 2026)
-- En son (yayından önce): `BILLING_ALLOW_SANDBOX` silinir; yönetim panelinde `billing.enforce = true`
+- En son (yayından önce), **düzeltildi 14 Aralık 2026 (Koordinatör; kullanıcı onayı bekliyor):**
+  - `BILLING_ALLOW_SANDBOX=1` **silinmez**. Apple inceleyicisi ilk sürümde ve her güncellemede sandbox ortamında satın alır. Değişken silinirse `billing-webhook` bu alımı atlar, inceleyicinin aldığı Pro açılmaz ve sürüm 2.1 ile reddedilir. Yan etkisi: TestFlight denemecilerinin ücretsiz sandbox alımı da üyelik açar; bu kabul edilir (sandbox aboneliği kısa sürede kendiliğinden biter).
+  - `billing.enforce` **false kalır**. Moyo ücretsiz (`migrations/20261201120000_free_plans.sql`, kullanıcı kararı 30 Kasım 2026). Moyo Mercek ücretsiz plan sınırı ayrı anahtardadır: `clinic_free.max_families` = 3.
 - ✓ (Claude) KVKK aydınlatma metnine RevenueCat (yurt dışı veri işleyen) (`hukuk/10-aydinlatma-ebeveyn.md`, `hukuk/41-alt-isleyenler.md` 3.4; Resend 3.5)
 - ✓ iyzico: **gerekmiyor** (22 Ekim: klinik de birey olarak App Store'dan öder; web'de satış yok)
 - ✓ `20261022200000_clinic_billing.sql` uygulandı (23 Ekim)
@@ -152,7 +154,7 @@ D. Uygulamalar ve deneme
 - (Siz + Claude) App Privacy etiketi · ParentApp taslağı: "ParentApp mağaza paketi" https://claude.ai/artifact/JNi1LAZC4A2cZFSm42Njym
 - (Siz) Yaş derecelendirme anketi
 - (Claude) Ekran görüntüleri, açıklama, anahtar kelimeler
-- (Claude) App Review deneme hesabı + kalıcı inceleme çocuk kodu + not · ParentApp notu ve hesap planı taslak (aynı belge)
+- (Claude) App Review deneme hesabı + kalıcı inceleme çocuk kodu + not · üç uygulamanın notu ve gönderim öncesi sırası: `magaza/app-review-notlari.md` (14 Aralık 2026; eski ParentApp taslağı ücretli Moyo dönemindendi)
 - (Claude) Bildirim izni ilk gereken anda
 - (Claude) Yeni simge biçimi (Icon Composer)
 - (Siz) TestFlight dış deneme (5–10 aile, en az 1 uzman)
