@@ -18,7 +18,10 @@ kutusuna dosyanın tamamı (raw bağlantı → Ctrl+A → kopyala) → **Save ch
 | Change email address | `email_change.html` | `Yeni e-posta adresini onayla` | `.ConfirmationURL`, `.Email` (eski), `.NewEmail` |
 | Reset password | `recovery.html` | `Moyo şifreni sıfırla` | `.ConfirmationURL`, `.Email` |
 | Reauthentication | `reauthentication.html` | `Moyo doğrulama kodun` | `.Token`, `.Email` |
+| Security › Password changed (ÖNERİ, 14 Aralık 2026; `akislar.md` §31; açılması kullanıcıda) | `password_changed.html` | `Moyo şifren değişti` | `.Email` |
 
 Kural: tek düğme + düğme açılmazsa bağlantının kendisi, kısa süre uyarısı, "sen istemediysen yok say" satırı, destek bağlantısı;
 izleme pikseli ve dış görsel yok (yalnız satır içi stil). Metin değişirse bu klasör tek kaynaktır; Supabase'e yeniden yapıştırılır.
 "Confirm email" açılması iki uygulamayı birden etkiler; açılış anı ParentApp + Klinik + koordinatörle birlikte (takip sayfası).
+
+**Bağlantı biçimi değişecek (ÖNERİ, 14 Aralık 2026, `akislar.md` §30):** iki uygulama `token_hash` karşılayan sürüme geçince bu klasördeki beş şablonda `{{ .ConfirmationURL }}` yerine `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=<tür>` yazılır; o zamana kadar şablonlar bugünkü gibi kalır.
