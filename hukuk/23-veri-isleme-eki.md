@@ -1,5 +1,5 @@
 # Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)
-| Anahtar | veri-isleme-eki | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | veri-isleme-eki | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): Uzman Hizmet Sözleşmesi'yle aynı onay kutusunda, sürümlü onay kaydıyla; Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik (2024) ve Kurul'un standart sözleşmeleri; Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik; Kurul'un kişisel veri ihlali bildirim kararı (72 saat) ve Kişisel Veri Güvenliği Rehberi (teknik ve idari tedbirler); TBK md. 116 |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Sözleşme: `22-uzman-hizmet-sozlesmesi.md`. Hukuki görüş değildir.

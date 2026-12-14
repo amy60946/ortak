@@ -1,5 +1,5 @@
 # Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası
-| Anahtar | cerez-clinicapp-web | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | cerez-clinicapp-web | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Mercek web sürümü (`uzman.moyoapp.com.tr`) ve Moyo Ebeveyn web sürümü (`ebeveyn.moyoapp.com.tr`); tanıtım siteleri ayrı politikadadır (`cerez-tanitim`): giriş sayfasının alt bilgisinde bağlantı; ilk açılışta bilgilendirme bandı (aşağıda öneri); giriş yapıldıktan sonra Ayarlar › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 10, 12; KVKK Kurumu "Çerez Uygulamaları Hakkında Rehber" (2022); Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Hukuki görüş değildir.
