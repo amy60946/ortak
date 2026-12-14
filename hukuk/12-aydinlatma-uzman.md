@@ -107,7 +107,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 
 5.1. Hizmet sağlayıcılarımızın sunucuları yurt dışında bulunabilir (madde 4.5'teki "Konum" sütunu). Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Veritabanımızın bulunduğu bölge: Frankfurt, Almanya; AB bölgesi.
 
-5.2. Yurt dışına aktarım KVKK md. 9'a uygun yapılır: aktarılan ülke için Kurul'un yeterlilik kararı varsa ona dayanılır; yoksa Kurul'un ilan ettiği **standart sözleşme** imzalanır ve imzadan itibaren **5 iş günü** içinde Kurul'a bildirilir. Yalnız arızi ve md. 9/6'da sayılan istisnai hâllerde başka dayanaklar kullanılabilir.
+5.2. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
 ## 6. Kimliğiniz ve unvanınız
 

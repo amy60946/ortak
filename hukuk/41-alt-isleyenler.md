@@ -48,7 +48,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Veri | Bu uygulamalarda işlenen verilerin tamamı: ebeveyn, çocuk ve uzman hesap ve profil verisi; rutinler ve adımlar, mesajlar, oyun kaydı; davranış kayıtları ve davranış olayları, tanışma yanıtları ve uzman notları gibi kullanıcıların kendi girdiği takip kayıtları; kullanım ve güvenlik kayıtları |
 | İlgili kişiler | Ebeveynler, çocuklar, uzmanlar, ekip üyeleri |
 | Konum | Frankfurt, Almanya; AB bölgesi |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
+| Aktarım güvencesi | Supabase veri işleme sözleşmesi (DPA): https://supabase.com/legal/dpa |
 | Sağlayıcının alt işleyenleri | Bulut altyapısı ve destek hizmetleri; güncel liste Supabase'in kendi sitesinde yayımlanır |
 
 ### 3.2 Apple
@@ -60,7 +60,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Veri | Bize gelen: işlem kimliği, ürün, dönem sonu, yenileme durumu (kart bilgisi bize gelmez). Apple'a giden: cihazın bildirim anahtarı ve bildirim başlığı ile metni (ör. "Elif adımı tamamladı" — çocuğun adı geçebilir) |
 | İlgili kişiler | Ebeveynler, uzmanlar (satış); ebeveynler, çocuklar, uzmanlar (bildirim) |
 | Konum | ABD / AB |
-| Aktarım güvencesi | Bildirim için: Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim. Satış için: Apple'ın kendi koşulları |
+| Aktarım güvencesi | Bildirim için Apple Developer Program Lisans Sözleşmesi: https://developer.apple.com/support/terms/apple-developer-program-license-agreement/ . Satış için: Apple'ın kendi koşulları |
 
 ### 3.3 Expo (kaldırıldı)
 
@@ -75,7 +75,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Uygulama kullanıcı kimliği (Supabase'in verdiği rastgele kimlik; ad ve e-posta gönderilmez), satın alma kayıtları (ürün, işlem kimliği, tarih, durum, mağaza ülkesi) ve kütüphanenin doğrulama için gönderdiği teknik bilgiler (uygulama sürümü, işletim sistemi gibi) |
 | İlgili kişiler | Klinik sahibi uzmanlar; Moyo Ebeveyn'i iPhone ya da iPad'de kullanan ebeveynler |
 | Konum | ABD |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
+| Aktarım güvencesi | RevenueCat veri işleme sözleşmesi (DPA): https://www.revenuecat.com/dpa |
 
 ### 3.5 Resend
 
@@ -86,7 +86,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Alıcının e-posta adresi ve e-posta içeriği. Davet e-postasında uzmanın adı, unvanı, klinik adı ve davet kodu bulunur; çocuğun adı ve sağlık bilgisi yazılmaz, konu satırında unvan yer almaz |
 | İlgili kişiler | Ebeveynler, uzmanlar |
 | Konum | ABD / AB |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
+| Aktarım güvencesi | Resend veri işleme sözleşmesi (DPA): https://resend.com/legal/dpa |
 | Durum | Kullanımda; reklam ya da kampanya e-postası için kullanılmaz |
 
 ### 3.6 Cloudflare
@@ -98,7 +98,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Ekip üyesinin oturum bilgisi; panelde görüntülenen kullanıcı verisi Cloudflare ağından şifreli bağlantıyla geçer; ağ düzeyinde ziyaretçi IP adresleri; destek@ adresine yazanların e-posta adresi, adı, e-postanın konusu ve içeriği (yalnız iletim sırasında) |
 | İlgili kişiler | Ekip üyeleri; panelde kaydı görüntülenen ebeveyn, çocuk ve uzmanlar; sayfaları ve Moyo Mercek web uygulamasını açan ziyaretçiler |
 | Konum | Küresel ağ |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
+| Aktarım güvencesi | Cloudflare müşteri veri işleme sözleşmesi (DPA): https://www.cloudflare.com/cloudflare-customer-dpa/ |
 
 ### 3.7 Google (Gmail SMTP) — yalnız test dönemi
 
@@ -119,7 +119,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Google'a giden: cihazın bildirim anahtarı, bildirim başlığı ve metni (sağlık bilgisi ve davranış ayrıntısı konmaz). Bize gelen (satış): ürün, dönem, yenileme durumu (kart bilgisi bize gelmez). Firebase Analytics kullanılmaz. Moyo Oyun'un Android sürümü bugün bildirim anahtarı kaydetmez |
 | İlgili kişiler | Ebeveynler, uzmanlar; bildirim metninde adı geçen çocuklar (bildirim); klinik sahibi uzmanlar (satış) |
 | Konum | Küresel |
-| Aktarım güvencesi | Bildirim için: Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim. Satış için: Google'ın kendi koşulları |
+| Aktarım güvencesi | Bildirim için Firebase veri işleme ve güvenlik şartları: https://firebase.google.com/terms/data-processing-terms . Satış için: Google'ın kendi koşulları |
 | Durum | Android sürümleri henüz yayında değil; yayına girince kullanılır |
 
 ### 3.9 Google (Google Analytics), yalnız tanıtım siteleri
@@ -167,14 +167,14 @@ Her alt işleyenle yazılı bir veri işleme sözleşmesi yapar ya da sağlayıc
 3. Sağlayıcı bir veri ihlalini fark edince bize gecikmeden bildirir.
 4. Sağlayıcı kendi alt işleyenlerini bize bildirir.
 5. Sözleşme bitince veri silinir ya da bize iade edilir.
-6. Yurt dışı aktarımda Kurul'un ilan ettiği standart sözleşme değiştirilmeden kullanılır ve imzadan sonra 5 iş günü içinde Kurul'a bildirilir.
+6. Yurt dışı aktarımda sağlayıcının veri işleme sözleşmesindeki güvencelere dayanılır; Kurul'un standart sözleşmesi imzalanırsa değiştirilmeden kullanılır ve imzadan sonra 5 iş günü içinde Kurul'a bildirilir.
 7. Sağlayıcı veriyi, Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korur.
 
 ## 6. Değişiklik bildirimi kuralı
 
 | Değişiklik | Ne yaparız | Ne zaman |
 |---|---|---|
-| Yeni alt işleyen ya da mevcut bir alt işleyene yeni veri türü veya yeni ülke | (1) Yurt dışıysa standart sözleşmeyi imzalarız; (2) bu listenin yeni sürümünü ve Gizlilik Politikası 10. bölümünü yayımlarız; (3) uygulama içinde "Hizmet sağlayıcı listemiz güncellendi" bildirimi gösteririz; değişiklik özel nitelikli veri içerebilecek kayıtları ya da yeni bir amacı kapsıyorsa onay gerektiren metinlerde yeniden onay isteriz; (4) Kurul'a bildirim yaparız | Kullanmaya başlamadan **önce**; Kurul bildirimi imzadan sonra 5 iş günü içinde |
+| Yeni alt işleyen ya da mevcut bir alt işleyene yeni veri türü veya yeni ülke | (1) Sağlayıcının veri işleme sözleşmesini kabul eder, bağlantısını bu listeye ekleriz; (2) bu listenin yeni sürümünü ve Gizlilik Politikası 10. bölümünü yayımlarız; (3) uygulama içinde "Hizmet sağlayıcı listemiz güncellendi" bildirimi gösteririz; değişiklik özel nitelikli veri içerebilecek kayıtları ya da yeni bir amacı kapsıyorsa onay gerektiren metinlerde yeniden onay isteriz; (4) standart sözleşme imzalandıysa Kurul'a bildirim yaparız | Kullanmaya başlamadan **önce**; Kurul bildirimi imzadan sonra 5 iş günü içinde |
 | Uzmanlar için (Veri İşleme Eki) | Yeni alt işleyen uzmanlara e-postayla ve Moyo Mercek'te duyurulur. Uzman makul gerekçeyle itiraz edebilir; çözüm bulunamazsa sözleşmeyi cezasız sona erdirebilir ve kayıtlarının silinmesini isteyebilir | Kullanmaya başlamadan en az 30 gün önce |
 | Acil değişiklik (güvenlik açığı, sağlayıcının hizmeti aniden kesmesi) | Değişikliği yaparız, sonra yukarıdaki adımları tamamlarız | En geç [SÜRE] içinde (öneri: 7 gün) |
 | Alt işleyenin çıkarılması | Listeyi güncelleriz; sağlayıcıdan verinin silindiğini teyit ederiz | Çıkarıldığında |
