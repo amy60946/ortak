@@ -1,4 +1,4 @@
--- Yasal metinlerde Apple incelemesi için geçici temiz görünüm (proposed/20261209200000_legal_review_mode.sql)
+-- Yasal metinlerde Apple incelemesi için geçici temiz görünüm (migrations/20261209200000_legal_review_mode.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$

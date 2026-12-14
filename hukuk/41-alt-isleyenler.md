@@ -1,5 +1,5 @@
 # Hizmet Sağlayıcılar (Alt İşleyenler) Listesi
-| Anahtar | alt-isleyenler | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | alt-isleyenler | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Herkese açık adres (`legal` sunucu işlevi, alan adı: `https://moyoapp.com.tr/yasal/alt-isleyenler`); Gizlilik Politikası 10. bölümden ve aydınlatma metinlerinden bağlantı; Uzman Hizmet Sözleşmesi Veri İşleme Eki'nden atıf; üç uygulamada Yasal ve gizlilik; tanıtım sitelerinin Çerez Politikası'ndan (`cerez-tanitim`) atıf | Dayanak | KVKK md. 9 (7499 s. Kanun ile 2024 değişikliği), md. 10, md. 11/1-ç, md. 12/2; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik (2024) |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
@@ -7,6 +7,7 @@
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); Supabase satırından "ebeveyn eğitimi yanıtları" çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; Android sürümü için Google, tanıtım siteleri için Google Analytics ve Meta Platforms satırları, RevenueCat olgusu, uzmanlara 30 gün önceden bildirim, aktarım güvencesi satırları; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
+> 14 Aralık 2026: Expo yolu kaldırıldı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 
 ## Kısaca
 
@@ -16,8 +17,8 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 
 ## 1. Tanımlar
 
-- **Veri sorumlusu:** Moyo'yu işleten [AD SOYAD] ("biz").
-- **Moyo ya da Platform:** "Moyo" ya da "Platform": [AD SOYAD] tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+- **Veri sorumlusu:** İşleten ("biz"). "İşleten": Moyo'yu işleten gerçek kişi; kimlik ve iletişim bilgileri Gizlilik Politikası'nın 1. bölümünde yazılıdır.
+- **Moyo ya da Platform:** "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 - **Alt işleyen (hizmet sağlayıcı):** Kişisel veriyi yalnız bizim adımıza ve talimatımızla işleyen şirket. Veriyi kendi amaçları için kullanamaz.
 - **Bağımsız veri sorumlusu:** Veriyi kendi amaçları için de işleyen ve kendi gizlilik politikasına tabi olan şirket (ör. App Store satışında Apple).
 
@@ -27,7 +28,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 |---|---|---|---|---|---|---|
 | 1 | Supabase | Alt işleyen | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Üçü + ekip paneli | Frankfurt, Almanya; AB bölgesi | Kullanımda |
 | 2 | Apple | Satışta bağımsız veri sorumlusu; bildirimde alt işleyen | App Store satışı ve aboneliği; anlık bildirim (APNs) | Üçü | ABD / AB | Kullanımda |
-| 3 | Expo | Alt işleyen | Yedek bildirim yolu | Moyo Ebeveyn, Moyo Mercek (Expo anahtarı kaydeden cihazlar) | ABD | Kodda var; canlıda kalıp kalmayacağı karar bekliyor |
+| 3 | Expo | Artık alt işleyen değil | Önceki yedek bildirim yolu | Yok | Yok | Kaldırıldı (14 Aralık 2026), bkz. 3.3 |
 | 4 | RevenueCat | Alt işleyen | Abonelik durumunun doğrulanması | Moyo Mercek; Moyo Ebeveyn'in iPhone ve iPad sürümü (satış yok, bkz. 3.4) | ABD | Kullanımda |
 | 5 | Resend | Alt işleyen | İşlem e-postaları ve destek yazışmalarına giden yanıtlar (otomatik "alındı" yanıtı dahil) | Moyo Ebeveyn, Moyo Mercek | ABD / AB | Kullanımda |
 | 6 | Cloudflare | Alt işleyen | Alan adı ve DNS; ekip yönetim panelinin, Moyo Mercek web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin / destek sayfalarının barındırılması (destek formunun içeriği Cloudflare üzerinden geçer, orada saklanmaz); destek@ adresine gelen e-postaların Email Routing ile alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz) | Ekip paneli, Moyo Mercek ve Moyo Ebeveyn web sürümleri, moyoapp.com.tr ve mercek.moyoapp.com.tr sayfaları (/yasal, /destek dahil) | Küresel ağ | Kullanımda |
@@ -47,7 +48,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Veri | Bu uygulamalarda işlenen verilerin tamamı: ebeveyn, çocuk ve uzman hesap ve profil verisi; rutinler ve adımlar, mesajlar, oyun kaydı; davranış kayıtları ve davranış olayları, tanışma yanıtları ve uzman notları gibi kullanıcıların kendi girdiği takip kayıtları; kullanım ve güvenlik kayıtları |
 | İlgili kişiler | Ebeveynler, çocuklar, uzmanlar, ekip üyeleri |
 | Konum | Frankfurt, Almanya; AB bölgesi |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
+| Aktarım güvencesi | Supabase veri işleme sözleşmesi (DPA): https://supabase.com/legal/dpa |
 | Sağlayıcının alt işleyenleri | Bulut altyapısı ve destek hizmetleri; güncel liste Supabase'in kendi sitesinde yayımlanır |
 
 ### 3.2 Apple
@@ -59,19 +60,11 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Veri | Bize gelen: işlem kimliği, ürün, dönem sonu, yenileme durumu (kart bilgisi bize gelmez). Apple'a giden: cihazın bildirim anahtarı ve bildirim başlığı ile metni (ör. "Elif adımı tamamladı" — çocuğun adı geçebilir) |
 | İlgili kişiler | Ebeveynler, uzmanlar (satış); ebeveynler, çocuklar, uzmanlar (bildirim) |
 | Konum | ABD / AB |
-| Aktarım güvencesi | Bildirim için: Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim. Satış için: Apple'ın kendi koşulları |
+| Aktarım güvencesi | Bildirim için Apple Developer Program Lisans Sözleşmesi: https://developer.apple.com/support/terms/apple-developer-program-license-agreement/ . Satış için: Apple'ın kendi koşulları |
 
-### 3.3 Expo (yedek bildirim yolu)
+### 3.3 Expo (kaldırıldı)
 
-| | |
-|---|---|
-| Rol | Alt işleyen |
-| Amaç | Cihaz Apple anahtarı yerine Expo bildirim anahtarı kaydettiyse anlık bildirimi Expo Push hizmeti üzerinden Apple'a iletmek |
-| Veri | Expo bildirim anahtarı, bildirim başlığı ve metni (çocuğun adı geçebilir; sağlık bilgisi konmaz) |
-| İlgili kişiler | Ebeveynler, uzmanlar; bildirim metninde adı geçen çocuklar |
-| Konum | ABD |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
-| Durum | Yedek yol; canlıda kapatılırsa bu satır listeden çıkar |
+Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız Apple (3.2) ve Android sürümünde Google (3.8) üzerinden gider; Expo'ya kişisel veri gönderilmez.
 
 ### 3.4 RevenueCat
 
@@ -82,7 +75,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Veri | Uygulama kullanıcı kimliği (Supabase'in verdiği rastgele kimlik; ad ve e-posta gönderilmez), satın alma kayıtları (ürün, işlem kimliği, tarih, durum, mağaza ülkesi) ve kütüphanenin doğrulama için gönderdiği teknik bilgiler (uygulama sürümü, işletim sistemi gibi) |
 | İlgili kişiler | Klinik sahibi uzmanlar; Moyo Ebeveyn'i iPhone ya da iPad'de kullanan ebeveynler |
 | Konum | ABD |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
+| Aktarım güvencesi | RevenueCat veri işleme sözleşmesi (DPA): https://www.revenuecat.com/dpa |
 
 ### 3.5 Resend
 
@@ -93,7 +86,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Veri | Alıcının e-posta adresi ve e-posta içeriği. Davet e-postasında uzmanın adı, unvanı, klinik adı ve davet kodu bulunur; çocuğun adı ve sağlık bilgisi yazılmaz, konu satırında unvan yer almaz |
 | İlgili kişiler | Ebeveynler, uzmanlar |
 | Konum | ABD / AB |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
+| Aktarım güvencesi | Resend veri işleme sözleşmesi (DPA): https://resend.com/legal/dpa |
 | Durum | Kullanımda; reklam ya da kampanya e-postası için kullanılmaz |
 
 ### 3.6 Cloudflare
@@ -105,7 +98,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Veri | Ekip üyesinin oturum bilgisi; panelde görüntülenen kullanıcı verisi Cloudflare ağından şifreli bağlantıyla geçer; ağ düzeyinde ziyaretçi IP adresleri; destek@ adresine yazanların e-posta adresi, adı, e-postanın konusu ve içeriği (yalnız iletim sırasında) |
 | İlgili kişiler | Ekip üyeleri; panelde kaydı görüntülenen ebeveyn, çocuk ve uzmanlar; sayfaları ve Moyo Mercek web uygulamasını açan ziyaretçiler |
 | Konum | Küresel ağ |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
+| Aktarım güvencesi | Cloudflare müşteri veri işleme sözleşmesi (DPA): https://www.cloudflare.com/cloudflare-customer-dpa/ |
 
 ### 3.7 Google (Gmail SMTP) — yalnız test dönemi
 
@@ -126,7 +119,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Veri | Google'a giden: cihazın bildirim anahtarı, bildirim başlığı ve metni (sağlık bilgisi ve davranış ayrıntısı konmaz). Bize gelen (satış): ürün, dönem, yenileme durumu (kart bilgisi bize gelmez). Firebase Analytics kullanılmaz. Moyo Oyun'un Android sürümü bugün bildirim anahtarı kaydetmez |
 | İlgili kişiler | Ebeveynler, uzmanlar; bildirim metninde adı geçen çocuklar (bildirim); klinik sahibi uzmanlar (satış) |
 | Konum | Küresel |
-| Aktarım güvencesi | Bildirim için: Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim. Satış için: Google'ın kendi koşulları |
+| Aktarım güvencesi | Bildirim için Firebase veri işleme ve güvenlik şartları: https://firebase.google.com/terms/data-processing-terms . Satış için: Google'ın kendi koşulları |
 | Durum | Android sürümleri henüz yayında değil; yayına girince kullanılır |
 
 ### 3.9 Google (Google Analytics), yalnız tanıtım siteleri
@@ -174,16 +167,16 @@ Her alt işleyenle yazılı bir veri işleme sözleşmesi yapar ya da sağlayıc
 3. Sağlayıcı bir veri ihlalini fark edince bize gecikmeden bildirir.
 4. Sağlayıcı kendi alt işleyenlerini bize bildirir.
 5. Sözleşme bitince veri silinir ya da bize iade edilir.
-6. Yurt dışı aktarımda Kurul'un ilan ettiği standart sözleşme değiştirilmeden kullanılır ve imzadan sonra 5 iş günü içinde Kurul'a bildirilir.
+6. Yurt dışı aktarımda sağlayıcının veri işleme sözleşmesindeki güvencelere dayanılır; Kurul'un standart sözleşmesi imzalanırsa değiştirilmeden kullanılır ve imzadan sonra 5 iş günü içinde Kurul'a bildirilir.
 7. Sağlayıcı veriyi, Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korur.
 
 ## 6. Değişiklik bildirimi kuralı
 
 | Değişiklik | Ne yaparız | Ne zaman |
 |---|---|---|
-| Yeni alt işleyen ya da mevcut bir alt işleyene yeni veri türü veya yeni ülke | (1) Yurt dışıysa standart sözleşmeyi imzalarız; (2) bu listenin yeni sürümünü ve Gizlilik Politikası 10. bölümünü yayımlarız; (3) uygulama içinde "Hizmet sağlayıcı listemiz güncellendi" bildirimi gösteririz; değişiklik özel nitelikli veri içerebilecek kayıtları ya da yeni bir amacı kapsıyorsa onay gerektiren metinlerde yeniden onay isteriz; (4) Kurul'a bildirim yaparız | Kullanmaya başlamadan **önce**; Kurul bildirimi imzadan sonra 5 iş günü içinde |
+| Yeni alt işleyen ya da mevcut bir alt işleyene yeni veri türü veya yeni ülke | (1) Sağlayıcının veri işleme sözleşmesini kabul eder, bağlantısını bu listeye ekleriz; (2) bu listenin yeni sürümünü ve Gizlilik Politikası 10. bölümünü yayımlarız; (3) uygulama içinde "Hizmet sağlayıcı listemiz güncellendi" bildirimi gösteririz; değişiklik özel nitelikli veri içerebilecek kayıtları ya da yeni bir amacı kapsıyorsa onay gerektiren metinlerde yeniden onay isteriz; (4) standart sözleşme imzalandıysa Kurul'a bildirim yaparız | Kullanmaya başlamadan **önce**; Kurul bildirimi imzadan sonra 5 iş günü içinde |
 | Uzmanlar için (Veri İşleme Eki) | Yeni alt işleyen uzmanlara e-postayla ve Moyo Mercek'te duyurulur. Uzman makul gerekçeyle itiraz edebilir; çözüm bulunamazsa sözleşmeyi cezasız sona erdirebilir ve kayıtlarının silinmesini isteyebilir | Kullanmaya başlamadan en az 30 gün önce |
-| Acil değişiklik (güvenlik açığı, sağlayıcının hizmeti aniden kesmesi) | Değişikliği yaparız, sonra yukarıdaki adımları tamamlarız | En geç [SÜRE] içinde (öneri: 7 gün) |
+| Acil değişiklik (güvenlik açığı, sağlayıcının hizmeti aniden kesmesi) | Değişikliği yaparız, sonra yukarıdaki adımları tamamlarız | En geç 7 gün içinde |
 | Alt işleyenin çıkarılması | Listeyi güncelleriz; sağlayıcıdan verinin silindiğini teyit ederiz | Çıkarıldığında |
 
 Her güncellemede bu sayfanın sürümü (v1, v2 …) ve tarihi değişir; eski sürümler saklanır. Liste yılda en az bir kez gözden geçirilir.
@@ -194,8 +187,8 @@ Yürürlük: [TARİH] · Sürüm: v2 · İletişim: `destek@moyoapp.com.tr`
 
 1. **Standart sözleşme pratiği:** Supabase, Apple, RevenueCat, Resend ve Cloudflare gibi yabancı şirketlerin Kurul'un Türkçe standart sözleşmesini değiştirmeden imzalaması pratikte zor olabilir. İmzalamazlarsa hangi yol kalır (bağlayıcı şirket kuralları, arızi aktarım istisnası, açık rıza)? Kurul'a bildirimin veri sorumlusunca mı veri işleyence mi yapılacağı ve tek bildirimle birden çok sağlayıcının kapsanıp kapsanamayacağı. 12 Aralık 2026: açık (A1, sorular 1, 31, 37). 3. bölümdeki "[standart sözleşme imzalanacak]" köşeli parantezleri yer tutucu kuralı gereği 01 §10'daki uygulamayla aynı cümleye çevrildi ("Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim"); her sağlayıcı için gerçekten hangi belgenin kabul edildiği ve tarihi canlıdan önce Oguz'dan alınıp satırlara yazılmalı. Bildirimi kimin yapacağı sözleşmede belirlenebilir, belirlenmemişse aktaran bildirir (ikincil kaynak; kaynak hukuk/surumler/arastirma-2026-12-12.md).
 2. **Apple'ın rolü:** Satışta bağımsız veri sorumlusu, APNs'te alt işleyen olarak yazıldı. Bu ayrım ve APNs için ayrıca sözleşme/güvence gerekip gerekmediği. Bildirim metninde çocuk adı geçiyor; bildirim içeriğini en aza indirmek (ör. "Yeni bir bildirimin var") tercih edilebilir — ürün kararı.
-3. **Expo yedek yolu ve planlanan araçlar:** Expo Push (`00-olgular.md` §5) canlıda kapatılacak mı, yoksa listede mi kalacak? Kalırsa standart sözleşme gerekir. `CANLIYA_ALMA.md` 4'te planlanan Sentry ve PostHog eklenirse bu liste, gizlilik politikası ve ClinicApp web çerez onayı önceden değişmeli. 12 Aralık 2026: ürün kararı 30 (öneri b uygulandı, Oguz onayına bağlı): Expo listede kaldığı sürece uzmanlara bir kez "listeye eklendi" bildirimi gönderilir; kayıt eksikti, kullanım yeni değil.
-4. **Uzmana itiraz hakkı ve süre (6. bölüm):** kullanıcı kararı (20 Kasım 2026, A.4): uzman kayıtlarında uzman veri sorumlusu, Moyo veri işleyen (gizlilik 4. bölüm; A/B kapandı); bu kural Veri İşleme Eki'nin parçasıdır. Süre (öneri 30 gün) ve fesih sonucu onaylanmalı; bildirim süresi saklama süresi olmadığı için `[SÜRE]` kaldı (6. bölümde iki yer). 12 Aralık 2026: ürün kararı 30, öneri b uygulandı, Oguz onayına bağlı: uzmanlara en az 30 gün önce bildirim ve itiraz hakkı; 6. bölümdeki ilk `[SÜRE]` dolduruldu. Acil değişiklikteki `[SÜRE]` (öneri 7 gün) araştırmada önerisi olmadığı için kaldı.
+3. **Expo yedek yolu ve planlanan araçlar:** Expo Push (`00-olgular.md` §5) canlıda kapatılacak mı, yoksa listede mi kalacak? Kalırsa standart sözleşme gerekir. `CANLIYA_ALMA.md` 4'te planlanan Sentry ve PostHog eklenirse bu liste, gizlilik politikası ve ClinicApp web çerez onayı önceden değişmeli. 12 Aralık 2026: ürün kararı 30 (öneri b uygulandı, Oguz onayına bağlı): Expo listede kaldığı sürece uzmanlara bir kez "listeye eklendi" bildirimi gönderilir; kayıt eksikti, kullanım yeni değil. (14 Aralık 2026: Expo yolu kaldırıldı, proposed/20261214120000_push_without_expo.sql; 2. bölümdeki 3. satır ve 3.3 "kaldırıldı" notuna indi, numaralar korundu. "Listeye eklendi" bildirimi gerekmez. SQL yayından önce uygulanmalı; uygulanmazsa bu metin olguyla çelişir. Standart sözleşme takibi `48-yurt-disi-aktarim-takibi.md`.)
+4. **Uzmana itiraz hakkı ve süre (6. bölüm):** kullanıcı kararı (20 Kasım 2026, A.4): uzman kayıtlarında uzman veri sorumlusu, Moyo veri işleyen (gizlilik 4. bölüm; A/B kapandı); bu kural Veri İşleme Eki'nin parçasıdır. Süre (öneri 30 gün) ve fesih sonucu onaylanmalı; bildirim süresi saklama süresi olmadığı için `[SÜRE]` kaldı (6. bölümde iki yer). 12 Aralık 2026: ürün kararı 30, öneri b uygulandı, Oguz onayına bağlı: uzmanlara en az 30 gün önce bildirim ve itiraz hakkı; 6. bölümdeki ilk `[SÜRE]` dolduruldu. Acil değişiklik süresi 14 Aralık 2026'da 7 gün olarak dolduruldu (Oguz: "tek son sürüm"). Aynı gün karşılaştırma: Supabase, Cloudflare, Google Cloud, Datadog, Chargebee, Help Scout, Contentful, Jane ve Atlassian sözleşmelerinin hiçbirinde acil değişiklik istisnası yok (yeni alt işleyende 10–30 gün önceden bildirim). 7 gün bizim koruyucu seçimimizdir: istisna olmazsa sağlayıcının hizmeti aniden kesmesinde 30 gün önceden bildirim kuralı çiğnenir. Kaynaklar `surumler/dogrulama-2026-12-14.md` "Süre karşılaştırması".
 5. **Test dönemi Gmail:** Test e-postalarının gerçek kişilere (pilot uzman ve aileler) gitmesi durumunda bu dönem için de aktarım güvencesi gerekip gerekmediği.
 6. **20 Kasım 2026 güncellemesi (iç not; koordinatör doğrulamalı):** Cloudflare satırı (alan adı ve DNS, Moyo Mercek web uygulaması, tanıtım ve davet sayfaları) ile RevenueCat ve Resend'in "Kullanımda" durumu `DURUM.md` kayıtlarına (6, 10, 11 Kasım 2026) göre yazıldı; `00-olgular` §5 hâlâ yalnız "yönetim paneli barındırma" diyor, güncellenmeli. Moyo Mercek web uygulaması Cloudflare'den yalnız dosya olarak sunulur, uygulama verisi tarayıcıdan doğrudan Supabase'e gider (yönetim paneli için de aynı mı, teyit edilmeli: 3.6 "panelde görüntülenen kullanıcı verisi Cloudflare ağından geçer" diyor). Kullanıcı kararı (20 Kasım 2026): her konu için tek e-posta `destek@moyoapp.com.tr` (`kvkk@` kullanılmaz); Cloudflare Email Routing yalnız `destek@`'i yönlendirir. Kurulursa KVKK başvuruları ve destek yazışmaları Cloudflare'den geçer; o zaman 3.6'ya eklenmeli.
 7. **Seans ve takvim (olgularda yok):** Uzmanın dış takvim aboneliği (`sozlesme/akislar.md` 20 E) seans bilgisini (tür, isteğe bağlı baş harf) uzmanın seçtiği takvim hizmetine (Google, Apple, Microsoft) taşır; içe aktarmada sunucumuz uzmanın gizli iCal adresini okur. Bunlar uzmanın kendi seçtiği hizmetler: alt işleyen mi, 4. bölümde alıcı mı, yoksa uzmanın kendi aktarımı mı; bir satır gerekir mi.

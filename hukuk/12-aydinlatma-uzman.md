@@ -1,5 +1,5 @@
 # Moyo Mercek Uzman Aydınlatma Metni
-| Anahtar | aydinlatma-uzman | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | aydinlatma-uzman | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): kayıt ekranında onay düğmesinden önce bağlantı (aydınlatma için onay kutusu yoktur, yalnız gösterildiği kaydedilir); Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 3, 4, 5, 8, 9, 10, 11, 12, 13, 14; Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ; Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Sözleşme: `22-uzman-hizmet-sozlesmesi.md`. Hukuki görüş değildir.
@@ -9,10 +9,11 @@
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme kalktı; ücretsiz plan 3 aile, Pro / Klinik, kilitli aile. 2.1 Üyelik satırı, 7. bölüm aile kayıtları maddesi. Sürüm v1 kaldı.
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; Android sürümü için Google, açmadan silmede doğrulama iletisi, cihazda kalanlar, "Hesap" yolu; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
+> 14 Aralık 2026: Expo yolu kaldırıldı (4.5) (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 
 ## Kısaca
 
-- **Kim:** Moyo Mercek'i `[AD SOYAD]` işletir. Sizin (uzmanın) hesap verileriniz için veri sorumlusu biziz. Ailelerle çalışırken girdiğiniz kayıtlarda veri sorumlusu sizsiniz (ya da kliniğiniz), biz veri işleyeniz; ayrıntı **Veri İşleme Eki**'nde.
+- **Kim:** Moyo Mercek'i İşleten işletir (1.1). Sizin (uzmanın) hesap verileriniz için veri sorumlusu biziz. Ailelerle çalışırken girdiğiniz kayıtlarda veri sorumlusu sizsiniz (ya da kliniğiniz), biz veri işleyeniz; ayrıntı **Veri İşleme Eki**'nde.
 - **Ne topluyoruz:** adınız, unvanınız, e-postanız, klinik adınız, çalıştığınız klinikler ve ekip rolünüz; üyelik bilgisi; karşılama anketi yanıtlarınız; isteğe bağlı olarak takvim bilgileriniz; içerik barındırmayan kullanım kayıtları.
 - **Neden:** hesabınızı açmak ve hizmeti sunmak, ailelere ve ekibinize kim olduğunuzu göstermek, üyeliğinizi yürütmek, güvenliği sağlamak ve ürünü kimliksiz toplamlarla geliştirmek.
 - **Aileler ne görür:** adınız, unvanınız, klinik adınız; aileye gösterilmesini seçtiğiniz randevular. Davet e-postasında gönderen adınız görünür; aile yanıtlarsa yanıt e-posta adresinize gelir.
@@ -25,9 +26,9 @@
 
 ## 1. Veri sorumlusu ve bu metnin kapsamı
 
-1.1. Kişisel verileriniz, veri sorumlusu sıfatıyla Moyo'yu işleten `[AD SOYAD]` ("Platform", "biz") tarafından işlenir. Adres: `[ADRES]`. MERSİS/VKN: `[MERSİS/VKN]`. İletişim: `destek@moyoapp.com.tr` (bütün konular; kişisel veri başvurularında konu: "KVKK başvurusu").
+1.1. Kişisel verileriniz, veri sorumlusu sıfatıyla Moyo'yu işleten gerçek kişi `[AD SOYAD]` ("İşleten", "Platform", "biz"; Gizlilik Politikası 1. bölüm) tarafından işlenir. Adres: `[ADRES]`. MERSİS/VKN: `[MERSİS/VKN]`. İletişim: `destek@moyoapp.com.tr` (bütün konular; kişisel veri başvurularında konu: "KVKK başvurusu").
 
-1.2. Platform; çocuklar için Moyo Oyun, ebeveynler için Moyo Ebeveyn ve uzmanlar için Moyo Mercek uygulamalarını işletir. "Moyo" ya da "Platform": `[AD SOYAD]` tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde Platforma yüklenen hak ve yükümlülükler, veri sorumlusu olarak onu işleten kişiye aittir. Bu metin, **Moyo Mercek hesabı açan uzmanların ve klinik ekip üyelerinin kendi kişisel verilerini** kapsar.
+1.2. Platform; çocuklar için Moyo Oyun, ebeveynler için Moyo Ebeveyn ve uzmanlar için Moyo Mercek uygulamalarını işletir. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde Platforma yüklenen hak ve yükümlülükler, veri sorumlusu olarak onu işleten kişiye aittir. Bu metin, **Moyo Mercek hesabı açan uzmanların ve klinik ekip üyelerinin kendi kişisel verilerini** kapsar.
 
 1.3. Bu metnin kapsamı dışında kalanlar:
    - a) **Uzman kayıtları** (ailelerle çalışırken yazdığınız notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları, takip planı, etiketler ve davet formuna girdiğiniz ebeveyn ve çocuk bilgileri): Bu kayıtlarda veri sorumlusu siz (ya da kliniğiniz), Platform veri işleyendir; rollerimiz ve yükümlülüklerimiz **Veri İşleme Eki**'nde (`veri-isleme-eki`) düzenlenir. Bu kayıtları kendi beyanınızla ve kendi sorumluluğunuzda girersiniz; Moyo içeriği denetlemez, doğrulamaz, bunun için sorumluluk ya da yükümlülük üstlenmez.
@@ -89,7 +90,6 @@
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Bu metindeki bütün veriler | Frankfurt, Almanya; AB bölgesi |
 | Apple | App Store (üyelik satışı; satıcı Apple'dır), bildirim gönderimi (APNs) | Üyelik işlemleri, bildirim jetonu ve bildirim metni | ABD / AB |
 | Google | Android sürümünde: bildirim gönderimi (Firebase Cloud Messaging; Firebase Analytics kullanılmaz) ve Google Play'de üyelik satışı (Google Play Faturalandırma; satıcı Google'dır) | Bildirim jetonu ve bildirim metni; üyelik işlemleri | Küresel |
-| Expo | Yedek bildirim yolu: cihaz Expo bildirim anahtarı verirse bildirim Expo üzerinden Apple'a iletilir | Bildirim jetonu, bildirim başlığı ve metni | ABD |
 | RevenueCat | Üyelik durumunun doğrulanması (App Store ve, Android sürümünde, Google Play) | Rastgele kullanıcı kimliği, satın alma kayıtları | ABD |
 | Resend | İşlem e-postaları (e-posta doğrulama, şifre sıfırlama, sizin adınıza aile daveti) ve destek yazışmalarına giden yanıtlar | E-posta adresiniz, adınız, unvanınız, klinik adınız, e-posta içeriği | ABD / AB |
 | Cloudflare | Yönetim panelinin ve Moyo Mercek web sürümünün sayfalarının barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Yetkili ekibin ekranına gelen hesap ve üyelik bilgileri; web sürümünü açtığınızda bağlantı kayıtları (IP adresi, tarayıcı bilgisi); destek e-postasının gönderen adresi, konusu ve içeriği | Küresel |
@@ -107,7 +107,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 
 5.1. Hizmet sağlayıcılarımızın sunucuları yurt dışında bulunabilir (madde 4.5'teki "Konum" sütunu). Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Veritabanımızın bulunduğu bölge: Frankfurt, Almanya; AB bölgesi.
 
-5.2. Yurt dışına aktarım KVKK md. 9'a uygun yapılır: aktarılan ülke için Kurul'un yeterlilik kararı varsa ona dayanılır; yoksa Kurul'un ilan ettiği **standart sözleşme** imzalanır ve imzadan itibaren **5 iş günü** içinde Kurul'a bildirilir. Yalnız arızi ve md. 9/6'da sayılan istisnai hâllerde başka dayanaklar kullanılabilir.
+5.2. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
 ## 6. Kimliğiniz ve unvanınız
 
@@ -120,7 +120,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 | Hesap, profil, klinik ve ekip bilgileri | Hesabınız silinene kadar; silmede derhal silinir. Ekipte başka uzman varsa klinik kalır, sahiplik en eski üyeye geçer. |
 | Karşılama anketi yanıtları | Hesabınız silinene kadar |
 | Takvim ayarları ve dış takvim adresi | Siz kaldırana ya da hesabınız silinene kadar |
-| Dış takvimden okunan etkinlikler | `[SÜRE]` (okuma aralığı bugünden 14 gün önce ile 60 gün sonrası; eşitlemede yenilenir) |
+| Dış takvimden okunan etkinlikler | Okuma aralığı: bugünden 14 gün önce ile 60 gün sonrası; eşitlemede yenilenir |
 | Kod deneme kayıtları (IP dahil) | 15 dakika – 1 gün |
 | Kullanım kayıtları | 25 ay; sonra yalnız kimliksiz toplam |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
@@ -187,7 +187,7 @@ Bu metin değişirse yeni sürümü Moyo Mercek'te ve herkese açık adreste yay
 6. **Saklama süreleri:** 20 Kasım 2026'da `42` §4 önerileriyle dolduruldu (kullanıcı: "uygun"); sistemin `retention_run` ayarlarıyla aynı (kullanım 760 gün ≈ 25 ay, bildirim 365, denetim 1825, KVKK 1095, destek 730). Ödeme olaylarının 10 yılı ve yedeklerin 30 günü sistemde zamanlanmış iş değil. Dış takvimden okunan etkinliklerin süresi için `42`'de öneri yok: `[SÜRE]` kaldı (`clinic_external_events`; eşitlemede yenileniyor, yazılımda teyit edilmeli). Üyeliği biten kliniğin kayıtları süresiz kalır (kullanıcı kararı; `42` satır 9a).
 7. **Uygulama içi başvuru:** KVKK başvurusu ekranı ve başvuru kaydı 27 Ekim 2026'da yapıldı (`migrations/20261027200000_legal.sql`; Moyo Mercek'te Ayarlar › Yasal ve gizlilik). Alan adı `moyoapp.com.tr` alındı; `destek@` posta kutusunun açık olduğu canlıdan önce teyit edilmeli (kullanıcı kararı 20 Kasım 2026: her konu için tek adres `destek@`; `kvkk@` kullanılmaz). v2: menünün adı 7 Aralık 2026'dan beri "Hesap" (eski sürümlerde "Ayarlar"); metindeki yollar buna göre yazıldı.
 8. **(Kapandı, 8 Aralık 2026.) Deneme geçmişi:** e-posta özeti kaydı yalnız Moyo Ebeveyn aileleri için tutuluyordu; deneme düzeni 7 Aralık 2026'da kalktı, kayıt 8 Aralık 2026 kararıyla tutulmuyor (`migrations/20261208100000_trial_history_stop.sql`).
-9. **Bildirim yolu:** Moyo Mercek (iPhone, iPad) bildirim anahtarını kaydediyor; bildirimler Apple (APNs) üzerinden gidiyor. `akislar.md` 7'ye göre Expo biçimli anahtar gelirse yedek yol **Expo Push API**. v2: olgu dosyasının alt işleyen listesine (§5) ve Moyo Ebeveyn metnine uyularak 4.5 tablosuna eklendi; canlıda kapatılırsa çıkar (`41-alt-isleyenler.md` not 3). Bildirim metinleri çocuğun adını içerebilir (Veri İşleme Eki notu 8). 12 Aralık 2026: Android sürümünde bildirim Google'ın hizmetiyle (Firebase Cloud Messaging) gider; 4.5'e Google satırı eklendi (`akislar.md` 29). Android sürümü henüz yayında değil.
+9. **Bildirim yolu:** Moyo Mercek (iPhone, iPad) bildirim anahtarını kaydediyor; bildirimler Apple (APNs) üzerinden gidiyor. `akislar.md` 7'ye göre Expo biçimli anahtar gelirse yedek yol **Expo Push API**. v2: olgu dosyasının alt işleyen listesine (§5) ve Moyo Ebeveyn metnine uyularak 4.5 tablosuna eklendi; canlıda kapatılırsa çıkar (`41-alt-isleyenler.md` not 3). Bildirim metinleri çocuğun adını içerebilir (Veri İşleme Eki notu 8). 12 Aralık 2026: Android sürümünde bildirim Google'ın hizmetiyle (Firebase Cloud Messaging) gider; 4.5'e Google satırı eklendi (`akislar.md` 29). Android sürümü henüz yayında değil. (14 Aralık 2026: Expo yolu kaldırıldı, proposed/20261214120000_push_without_expo.sql; Expo satırı 4.5'ten çıkarıldı.)
 10. **VERBİS:** kullanıcı görüşü (20 Kasım 2026, A.5): gerekmez (veri sorumlusu gerçek kişi; ana faaliyet özel nitelikli veri işleme değil); avukat teyidi. Başvuru bölümüne VERBİS bilgisi eklenmedi.
 11. **(Kapandı, v2.) Karşılama anketi:** 20 Kasım 2026 kullanıcı kararıyla her adımda "Geç" var (`hukuk_notlari.md` P.6); 2.1 ve 3. bölüm buna göre yazıldı. Eski not: **Karşılama anketi atlanamıyor (2.1, 3):** 28 Ekim 2026 kullanıcı kararıyla "Şimdilik geç" kalktı (`akislar.md` 15); metindeki "isteğe bağlı" sözü bu yüzden çıktı ve amaç satırına "size uygun ilk adımı önermek" eklendi. Panele girmeden önce yanıtlanması zorunlu bir anket meşru menfaat (md. 5/2-f) ve ölçülülük (md. 4) bakımından uygun mu; yoksa yeniden atlanabilir mi yapılmalı (`README.md` sorun 16)?
 12. **Rozet metni (kapandı: özellik kaldırıldı, not 1):** 14 Kasım 2026 kararıyla "Belgesi incelendi" → aileye "Uzman diploma belgesini yükledi", uzmana "Belge yüklendi: <meslek>" (`hukuk_notlari.md` M3; özellik kapalı). Moyo Ebeveyn'de belgesi olmayan uzman için bugün "Belgesi incelenmedi" yazıyor; metinde "bunu belirten kısa bir not" denildi. Moyo Mercek'in belge sayfası ailelere meslek adının da görüneceğini söylüyor, Moyo Ebeveyn rozetinde meslek yok: uygulama metinleri birleştirilmeli.

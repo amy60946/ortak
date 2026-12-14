@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Kullanım Koşulları
-| Anahtar | kosullar-parentapp | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | kosullar-parentapp | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Ebeveyn › kayıt ekranı (önceden işaretli olmayan kabul kutusu + metin bağlantısı), Aile › Hesap › Yasal ve gizlilik; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı (Android sürümünde Google Play mağaza sayfası); herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5, 48, 68, 73, 73/A; Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ğ; Abonelik Sözleşmeleri Yönetmeliği; KVKK md. 5, 6, 9, 12; TMK md. 335 vd. |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` D, F, G, I (bu metne "siz" diliyle yerleştirildi). Sürüm adları korunmuştur: `uzman-paylasim-v1`, `uzman-gecis-v1` (`saglik-yanit-v1` 14 Kasım 2026'da kalktı). Hukuki görüş değildir.
@@ -10,6 +10,7 @@
 > 7 Aralık 2026: ücretsiz planlar (kullanıcı kararları 30 Kasım ve 7 Aralık 2026; `migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U). Moyo Ebeveyn ücretsiz; deneme, ücretsiz plan sınırları, klinik üzerinden tam özellik ve aile davet ödülü kalktı. Kısaca, 4.2, 4.5, 8. bölüm (8.1 yeniden yazıldı, 8.7 önceden satın alınmış abonelik için kaldı, öteki alt maddeler "kaldırılmıştır"; numaralar korundu), 10, 13.1, 14.1, 17.2. Metin yayımlanmadığı için sürüm v1 kaldı.
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
+> 14 Aralık 2026: 16.1'den "yedek yolda Expo" çıktı, Expo yolu kaldırıldı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 
 ## Kısaca
 
@@ -27,7 +28,7 @@
 
 ### 1. Taraflar ve kapsam
 
-1.1. Bu koşullar, Moyo'yu işleten `[AD SOYAD]` ("biz") ile Moyo Ebeveyn'i kullanan ebeveyn ("siz") arasındaki sözleşmedir. **Hizmet sağlayıcı.** "Moyo" ya da "Platform": `[AD SOYAD]` tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Adresimiz `[ADRES]`, MERSİS/VKN `[MERSİS/VKN]`.
+1.1. Bu koşullar, Moyo'yu işleten gerçek kişi `[AD SOYAD]` ("İşleten", "biz"; Gizlilik Politikası 1. bölüm) ile Moyo Ebeveyn'i kullanan ebeveyn ("siz") arasındaki sözleşmedir. **Hizmet sağlayıcı.** "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Adresimiz `[ADRES]`, MERSİS/VKN `[MERSİS/VKN]`.
 
 1.2. Kişisel verilerinizin nasıl işlendiği **Moyo Ebeveyn Aydınlatma Metni**'nde (`aydinlatma-ebeveyn`) anlatılır. Aydınlatma metni bu sözleşmenin parçası değildir; bilgi verir.
 
@@ -164,7 +165,7 @@ Bu kurallara aykırılıkta 14.2. madde uygulanır.
 
 ### 12. Fikri mülkiyet
 
-Moyo Ebeveyn, Moyo Oyun ve Moyo Uzman'ın yazılımı, tasarımı, karakterleri, görselleri, sesleri, metinleri ve içerik kütüphanesi bize (`[AD SOYAD]`) ya da lisans verenlerimize aittir. Size, bu koşullar süresince, uygulamayı kişisel ve ailevi amaçla kullanmanız için kişisel, devredilemez, münhasır olmayan bir kullanım hakkı veririz. Uygulamayı kopyalayamaz, değiştiremez, satamaz ya da kiralayamazsınız. Sizin içeriğiniz size aittir (11.3).
+Moyo Ebeveyn, Moyo Oyun ve Moyo Uzman'ın yazılımı, tasarımı, karakterleri, görselleri, sesleri, metinleri ve içerik kütüphanesi bize (İşleten'e) ya da lisans verenlerimize aittir. Size, bu koşullar süresince, uygulamayı kişisel ve ailevi amaçla kullanmanız için kişisel, devredilemez, münhasır olmayan bir kullanım hakkı veririz. Uygulamayı kopyalayamaz, değiştiremez, satamaz ya da kiralayamazsınız. Sizin içeriğiniz size aittir (11.3).
 
 ### 13. Hizmet değişikliği ve kesinti
 
@@ -209,9 +210,9 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Uzman'ın yazılımı, tasarımı, karakterleri,
 
 Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin uygulanmasının parçasıdır; ayrıntıları ve her birinin hukuki sebebi Aydınlatma Metni'ndedir. **Bu madde açık rıza değildir.** Açık rıza gereken işlemler ayrı ekranlarda sorulur ve reddetmeniz hizmeti engellemez.
 
-16.1. **Hizmet sağlayıcılar.** Verileriniz, hizmet için gereken ölçüde, bizim adımıza ve talimatımızla çalışan sağlayıcılarda işlenir: veritabanı ve barındırma (Supabase), e-posta gönderimi (Resend), bildirim (Apple; Android sürümünde Google; yedek yolda Expo), abonelik doğrulama (Apple, RevenueCat), web sürümü ve yönetim paneli barındırma (Cloudflare). Sağlayıcılar veriyi kendi amaçlarıyla kullanmaz. Bu sağlayıcılar verinizi bu koşullarda ve Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür; bunu her biriyle yaptığımız sözleşme (veri işleme ve gizlilik şartları) güvence altına alır.
+16.1. **Hizmet sağlayıcılar.** Verileriniz, hizmet için gereken ölçüde, bizim adımıza ve talimatımızla çalışan sağlayıcılarda işlenir: veritabanı ve barındırma (Supabase), e-posta gönderimi (Resend), bildirim (Apple; Android sürümünde Google), abonelik doğrulama (Apple, RevenueCat), web sürümü ve yönetim paneli barındırma (Cloudflare). Sağlayıcılar veriyi kendi amaçlarıyla kullanmaz. Bu sağlayıcılar verinizi bu koşullarda ve Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür; bunu her biriyle yaptığımız sözleşme (veri işleme ve gizlilik şartları) güvence altına alır.
 
-16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Aktarımı KVKK md. 9'daki usule uygun yaparız: aktarılan ülke için Kurul'un yeterlilik kararı yoksa Kurul'un ilan ettiği standart sözleşmeyi imzalar ve imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
+16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
 16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Mesaj içerikleri, fotoğraflar, ses kayıtları ve uzman notlarının metni ekip ekranlarında gösterilmez.
 
@@ -252,7 +253,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 ### 19. İletişim
 
-`[AD SOYAD]`, `[ADRES]`. İletişim (kişisel veri başvuruları dahil): `destek@moyoapp.com.tr`; KVKK başvurusunda konu satırına "KVKK başvurusu" yazmanızı rica ederiz.
+İşleten, `[ADRES]`. İletişim (kişisel veri başvuruları dahil): `destek@moyoapp.com.tr`; KVKK başvurusunda konu satırına "KVKK başvurusu" yazmanızı rica ederiz.
 
 ### 20. Son hükümler
 
@@ -288,3 +289,4 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 22. **10 Aralık 2026 (v2), uygulamayı açmadan silme (14.1):** Apple 5.1.1(v) ve Google Play web silme şartı için kayıtlı e-postadan yazma ya da destek formu, kayıtlı e-postayla kimlik doğrulama ve 30 günlük süre yeterli mi (Gizlilik Politikası not 18 ile birlikte)? Tek çocuk profili ve oyun yedeğinin yalnız başvuruyla silinmesi yeterli mi? (12 Aralık 2026: çözüldü; Apple ve Google Play uygulama dışından silme yolunu ve kaldırmanın silmediğini açıkça söylemeyi istiyor; kayıtlı adrese doğrulama iletisi ve "uygulamayı kaldırmak silmez" cümlesi eklendi; kaynak hukuk/surumler/arastirma-2026-12-12.md.)
 23. **10 Aralık 2026 (v2), tanışma yanıtları (16.4):** "istediğiniz an değiştirebilir ya da silebilirsiniz" sözü uygulamada karşılığı olmadığı için "başvuruyla" olarak düzeltildi (Aydınlatma Metni v2 ile aynı). Uygulama içi bir düzeltme ekranı gerekir mi? (12 Aralık 2026: ürün kararı 8 ile aynı; ayrı ekran kod değişikliği istediği için metin bugünkü ürünü anlatır, başvuruyla düzeltme ve silme; kaynak hukuk/surumler/arastirma-2026-12-12.md.)
 24. **12 Aralık 2026, Android (akislar.md 29):** Android sürümü yayında değil; 16.1'e Google'ın bildirim hizmeti ve künyeye Google Play mağaza sayfası "Android sürümünde" diye koşullu eklendi. Moyo Ebeveyn Android'de satış yok; 8.7 ve 14.1 yalnız App Store aboneliğini anar.
+25. **14 Aralık 2026, Expo (16.1):** Expo yolu kaldırıldı, proposed/20261214120000_push_without_expo.sql; sağlayıcı listesinden "yedek yolda Expo" çıktı. SQL yayından önce uygulanmalı. Yurt dışı aktarım takibi `48-yurt-disi-aktarim-takibi.md`.

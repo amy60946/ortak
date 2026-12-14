@@ -40,3 +40,31 @@ Kapandı ya da ürün durumu nedeniyle konusu kalmadı: A2 ve A5 (GA / Meta: sta
 | 20 | 13.4 | `[SÜRE]` | 30 gün | karar 18 ile aynı |
 | 22 | 3.6 | "Platform özellik ekleyebilir, değiştirebilir ya da kaldırabilir" | Değiştirme ve kaldırma yalnız sayılan haklı sebeplerle; uzman dönem sonunda yenilememe hakkına sahip | TBK md. 20–25, Haksız Şartlar Yönetmeliği ek (h) |
 | — | `legal_seed.py` "aydınlatma onay ister" bulgusu | — | Değişiklik gerekmedi: uygulamalar aydınlatmayı kutusuz gösteriyor ve yalnız "gösterildi" kaydı tutuyor; bayrak yeniden gösterimi tetiklemek için | İlke Kararı 2026/347 ile uyumlu |
+
+## 5. Süre karşılaştırması (14 Aralık 2026, yayından önce)
+
+Yalnız kaynağında okunan sözleşmeler. Metinde hiçbir süre değişmedi.
+
+| Bizdeki süre | Yer | Karşılaştırma | Sonuç |
+|---|---|---|---|
+| Değişikliği 30 gün önce bildirme | 22 3.6, 16.1 | Atlassian Cloud Terms 20.9(a) en az 30 gün; Jane ücret değişikliği 30 gün; Kolay İK gün belirtmiyor | Kalır |
+| Haklı sebepsiz fesihte 30 gün, hizmet tümüyle kapanırsa 90 gün | 22 14.3 | Jane Payroll kapanışta 90 gün; Google Cloud itiraz süresi 90 gün; Kolay İK süresiz; Atlassian satıcıya sebepsiz fesih hakkı tanımıyor | Kalır |
+| Yeni alt işleyeni 30 gün önce bildirme | 23 8.3, 41 6 | Supabase DPA 6.3, Cloudflare DPA 4.4, Google Cloud 11.4(a), Datadog 4.1: 30 gün; Chargebee 6.2 ve Help Scout: 10 gün; Contentful: önceden, 21 gün itiraz | Kalır |
+| Acil değişiklikten sonra 7 gün içinde bildirme | 41 6 | Okunan 9 sözleşmenin hiçbirinde acil istisna yok, karşılaştırılacak sayı yok | Bizim seçimimiz; kalır |
+| Başvuruyu uzmana 5 iş günü içinde iletme | 23 11.1 | Supabase ve Cloudflare "gecikmeden" diyor, gün vermiyor; KVKK md. 13 toplam 30 gün | Kalır |
+| Sözleşme bitince yedekler dahil 30 gün içinde silme | 23 13.2-b | Supabase DPA 11.2(b) 30 gün; Google Cloud 30 + en çok 180 gün | Kalır |
+| Yılda bir denetim, 30 gün önceden haber | 23 12.2 | Supabase DPA 9.3 aynı; Cloudflare yılda bir; Jane yılda bir, makul süre | Kalır |
+| Standart sözleşmeyi Kurul'a 5 iş günü içinde bildirme | 23 9.2 | KVKK md. 9/5 (kanun) | Kalır |
+| Dış takvim aralığı: 14 gün geri, 60 gün ileri | 12 | `supabase/functions/calendar-import/index.ts` | Kodla aynı; kalır |
+
+Kaynaklar:
+- https://supabase.com/downloads/docs/Supabase+DPA+260601.pdf
+- https://www.cloudflare.com/cloudflare-customer-dpa/
+- https://cloud.google.com/terms/data-processing-terms
+- https://www.datadoghq.com/legal/datadog-eea-data-processing-addendum/
+- https://www.chargebee.com/privacy/dpa/2025/
+- https://www.helpscout.com/company/legal/dpa/
+- https://www.contentful.com/legal/privacy-at-contentful/data-processing-addendum-for-customers/2022-11-18
+- https://jane.app/legal/data-processing-addendum ve https://jane.app/terms
+- https://atlassian.com/legal/cloud-terms-of-service
+- https://kolayik.com/kullanici-sozlesmesi

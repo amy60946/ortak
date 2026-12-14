@@ -41,7 +41,7 @@
 
 | Rol | Kim | Görevi |
 |---|---|---|
-| İhlal sorumlusu | İşletme sahibi ([AD SOYAD], [TELEFON]) | Kararları verir, Kurul'a ve kişilere bildirir, envanteri tutar |
+| İhlal sorumlusu | İşleten ([TELEFON]) | Kararları verir, Kurul'a ve kişilere bildirir, envanteri tutar |
 | Yedek | [YEDEK KİŞİ] | Sorumluya 2 saat içinde ulaşılamazsa ilk adımları atar |
 | Yazılımcı | [YAZILIMCI] | Teknik inceleme, açığı kapatan düzeltme, anahtar yenileme |
 | Hukuk | [AVUKAT] | Bildirim kararı ve metinleri |

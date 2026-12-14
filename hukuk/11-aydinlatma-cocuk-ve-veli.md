@@ -1,5 +1,5 @@
 # Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
-| Anahtar | aydinlatma-cocuk | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | aydinlatma-cocuk | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Kısım A: Moyo Ebeveyn › çocuğu oyuna bağlama ekranı (giriş kodu / QR üretilmeden önce bağlantı), Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik, Moyo Oyun › ebeveyn kapısı › Bilgi. Kısım B: Moyo Oyun › ebeveyn kapısı › Bilgi (en üstte, büyük yazı, sesli okumalı). Herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 9, 10, 11; Aydınlatma Yükümlülüğü Tebliği; TMK md. 335 vd. (velayet) |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §1–2, §5–7. Ebeveyn tarafı: `10-aydinlatma-ebeveyn.md`. Hukuki görüş değildir.
@@ -38,9 +38,9 @@
 
 ### 2. Veri sorumlusu
 
-Moyo'yu işleten `[AD SOYAD]`, `[ADRES]`, `[MERSİS/VKN]`. İletişim (KVKK başvuruları dahil): `destek@moyoapp.com.tr`.
+İşleten (Moyo'yu işleten gerçek kişi; Gizlilik Politikası 1. bölüm): `[AD SOYAD]`, `[ADRES]`, `[MERSİS/VKN]`. İletişim (KVKK başvuruları dahil): `destek@moyoapp.com.tr`.
 
-"Moyo" ya da "Platform": `[AD SOYAD]` tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+"Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 ### 3. Oyun çocuğunuzu nasıl tanır
 
@@ -72,16 +72,15 @@ Moyo'yu işleten `[AD SOYAD]`, `[ADRES]`, `[MERSİS/VKN]`. İletişim (KVKK baş
 
 | Ne için | Hukuki sebep (KVKK) |
 |---|---|
-| Oyunu çocuğunuzun profiline bağlamak ve oturumu sürdürmek | md. 5/2-c — veli olarak sizinle kurulan sözleşmenin ifası * |
-| Maceraları göstermek, "Yaptım"ı size iletmek, onaylanan macera için İnci ve Güneş Taşı yazmak | md. 5/2-c * |
-| Oyun kaydını yedeklemek (cihaz değişince kaldığı yerden devam) | md. 5/2-c * |
-| Aile içi mesajlaşma, ödül istekleri ve hediyeler | md. 5/2-c * |
-| Bildirim göndermek (cihazda izin verilmişse) | md. 5/2-c * |
+| Oyunu çocuğunuzun profiline bağlamak ve oturumu sürdürmek | md. 5/2-c — veli olarak sizinle kurulan sözleşmenin ifası |
+| Maceraları göstermek, "Yaptım"ı size iletmek, onaylanan macera için İnci ve Güneş Taşı yazmak | md. 5/2-c |
+| Oyun kaydını yedeklemek (cihaz değişince kaldığı yerden devam) | md. 5/2-c |
+| Aile içi mesajlaşma, ödül istekleri ve hediyeler | md. 5/2-c |
+| Bildirim göndermek (cihazda izin verilmişse) | md. 5/2-c |
 | Oyunun işleyişini ölçmek ve hataları bulmak | md. 5/2-f — meşru menfaat |
 | Kod deneme sınırı ve kötüye kullanımı önleme | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) ve md. 5/2-f |
 | Yetkili kurumların usulüne uygun talepleri | md. 5/2-a ve md. 5/2-ç |
 
-\* Avukatın teyit edeceği dayanak.
 
 Çocuğunuzun verisini reklam, pazarlama ya da profil çıkarma için kullanmayız, satmayız.
 

@@ -37,6 +37,7 @@
 | `43-veri-ihlali-proseduru.md` | — | iç prosedür | — | taslak |
 | `47-cerez-politikasi-tanitim-siteleri.md` | `cerez-tanitim` | Tanıtım siteleri (moyoapp.com.tr, mercek.moyoapp.com.tr) çerez politikası: zorunlu çerez, çerezsiz sayım, onayla Google Analytics ve Meta pikseli (11 Aralık 2026, taslak) | v1 | sitede `/cerez-politikasi/` |
 | `46-veri-envanteri.md` | — | Kişisel veri envanteri (VERBİS biçimi: kategori, kişi, amaç, hukuki sebep, alıcı, yurt dışı, süre) + tablo → kategori eki; `tools/veri_envanteri_kontrol.py` her yeni tabloyu denetler | — | iç |
+| `48-yurt-disi-aktarim-takibi.md` | (iç belge) | Yurt dışına aktarım takibi (KVKK md. 9): sağlayıcı başına standart sözleşme, Kurul'a bildirim, yazılı ret ve yedek plan; Supabase adımları, talep metni, APNs ve FCM, 2018/10 iş kalemleri. İç belge, yayımlanmaz |
 | `45-pazarlama-kurallari.md` | — | Marketing penceresi: sağlık iddiası, fiyat ve ücretsiz kullanım, ürün adları, çocuklar, izleme, İYS, etkileyici, uzman tanıklığı kuralları | — | iç |
 | `44-kvkk-basvuru-usulu.md` | `kvkk-basvuru` | herkes | — | taslak |
 | `50-uygulama-ici-metinler.md` | — | yazılımcılar: ekran ekran kısa metinler (§15: avukat dosyasının kısa metin önerileri, kullanıcı kararı bekler) | — | taslak |

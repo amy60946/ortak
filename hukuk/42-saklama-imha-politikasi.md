@@ -16,7 +16,7 @@
 
 ## 1. Amaç ve kapsam
 
-Bu politika, Moyo'yu işleten [AD SOYAD] tarafından Moyo Oyun (GameApp), Moyo Ebeveyn (ParentApp), Moyo Mercek (ClinicApp) ve yönetim panelinde işlenen kişisel verilerin ne kadar saklanacağını, süre dolunca nasıl imha edileceğini ve bu işten kimin sorumlu olduğunu belirler. Bütün kayıt ortamlarını (veritabanı, dosya depolama, yedekler, hizmet sağlayıcılar, e-posta kutuları, ekip bilgisayarları, kâğıt) kapsar.
+Bu politika, İşleten (Gizlilik Politikası 1. bölüm) tarafından Moyo Oyun (GameApp), Moyo Ebeveyn (ParentApp), Moyo Mercek (ClinicApp) ve yönetim panelinde işlenen kişisel verilerin ne kadar saklanacağını, süre dolunca nasıl imha edileceğini ve bu işten kimin sorumlu olduğunu belirler. Bütün kayıt ortamlarını (veritabanı, dosya depolama, yedekler, hizmet sağlayıcılar, e-posta kutuları, ekip bilgisayarları, kâğıt) kapsar.
 
 Temel ilke: Veri, işlendiği amaç için gereken süre kadar saklanır (KVKK md. 4/2-d). Kanun daha uzun saklamayı zorunlu kılıyorsa o süre kadar, yalnız o amaçla ve en az veriyle saklanır.
 
@@ -123,7 +123,7 @@ Her imha işlemi için kaydedilir: tarih ve saat, veri kategorisi (4. bölümdek
 
 | Görev | Kim |
 |---|---|
-| Politikanın sahibi, güncellenmesi, yıllık gözden geçirme | İşletme sahibi ([AD SOYAD]) |
+| Politikanın sahibi, güncellenmesi, yıllık gözden geçirme | İşleten |
 | Otomatik imha işini izleme (hata alarmı) | İşletme sahibi |
 | 6 aylık elle periyodik imha ve tutanak | İşletme sahibi |
 | Silme taleplerini yanıtlama | İşletme sahibi (destek rolündeki ekip üyesi yardımcı olabilir) |
