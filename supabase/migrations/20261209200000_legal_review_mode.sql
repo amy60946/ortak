@@ -1,5 +1,5 @@
 -- =====================================================================
--- Yasal metinlerde Apple incelemesi için geçici temiz görünüm (ÖNERİ, 9 Aralık 2026). Tekrar çalıştırılabilir.
+-- Yasal metinlerde Apple incelemesi için geçici temiz görünüm (uygulandı; canlıda açık, doğrulama 14 Aralık 2026). Tekrar çalıştırılabilir.
 --   Kullanıcı kararı 9 Aralık 2026: TestFlight dış test incelemesinden (Beta App Review) önce taslak içerik
 --   kaldırılır, inceleme bitince geri getirilir; son hâli avukat onayından sonra yeni yasal tohumla gelir.
 --   Açmak:   select public.legal_review_mode(true);
