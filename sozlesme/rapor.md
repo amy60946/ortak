@@ -156,6 +156,21 @@ Kayıt türü renkleri Okabe–Ito paletindendir. Başka hiçbir kodlamada kulla
   - Başlangıç aralığı (R4) gri banttır; yalnız uzman görür.
   - Son değer etiketlidir.
 - **Rutin çizgisi:** rutinler çizgi deseniyle ayrılır (düz, kesikli, noktalı), renkle değil; en çok 4 rutin. Pencere içinde eklenen ya da çıkarılan adım kesikli dikey çizgi ve "{adım} eklendi" yazısıyla gösterilir.
+- **Kısa dönem görünümü: günlük (kullanıcı isteği 14 Aralık 2026; uygulama içi kartlar ve dönem grafikleri):** grafiğin gösterdiği aralık en çok 14 günse x ekseni gündür. Bu aralık iki durumda çıkar: kaydın başladığı ilk iki hafta (`dataStage`: "İlk izlenim", "Erken sinyal · 2 hafta") ya da seçilen dönemin "son 7 gün" veya "son 2 hafta" olması. Aralık 14 günü geçince grafik kendiliğinden haftalık olur; bir grafik iki ölçeği karışık göstermez.
+  - **Değer:** gün başına bir nokta ya da sütun. Hedef davranışta o günün olay sayısı (süre türünde toplam dakika). Rutinde o günün onay oranı: onaylanan / planlanan.
+  - **Kayıt yok ile 0:** ebeveynin o gün hiç işlemi yoksa gün "kayıt yok" sayılır, boş kalır. Ebeveynin işlemi var ama olay yoksa değer 0'dır. Planlanmış rutin adımı olmayan gün boştur. Bu, haftalık kuraldaki "kayıt yok, 0 değil" ilkesinin aynısıdır.
+  - **Etiket:**
+    - Başlıkta ölçek yazılır: "Son 14 gün · günlük", aralık 14 günü geçince "… · haftalık".
+    - y ekseni adı birimi söyler: "Günlük olay", "Günlük onay %".
+    - x ekseninde ilk gün, her pazartesi ve bugün yazılır (ör. "Pzt 8 Ara").
+    - İçinde bulunulan gün içi boş noktadır (gün bitmedi).
+  - **Haftalık ögeler günlük grafiğe taşınmaz:**
+    - Dönem ortancası çizgisi, eksik kayıt haftası noktası ve R4 bandı günlük grafikte çizilmez.
+    - Müdahale başlangıcı yalnız aralığın içindeyse kesikli dikey çizgi olarak çizilir.
+    - Seans ▲ ile o günün üstünde gösterilir.
+  - **Değerlendirme cümleleri değişmez:** günlük noktalardan yeni otomatik cümle, eğilim ya da yön rengi üretilmez. Kural cümleleri haftalık değerlerle kalır. Az veride "Ön bulgu · son 2 hafta" (son 14 gün ile önceki 14 gün) aynen sürer. Günlük grafik yalnız görseldir.
+  - **R1 ve R2 raporları:** PDF ve aile sürümü en az 4 haftalık pencereyle üretildiği için haftalık kalır.
+  - **Erişilebilirlik:** `aria-label` günleri ve değerleri sayar, boş günleri "kayıt yok" diye okur.
 - **Dambıl:** adım başına ○ ilk 4 hafta → ● son 4 hafta, ölçek %0–100.
 - **Pay çubuğu:** çubuk payı gösterir; kesikli dikey çizgi bütün olaylardaki payı.
 - **Isı haritası:** 7 gün × 4 gün bölümü. Ton, hücre ortalamasına göre seçilir: < 0,5×, < 1×, < 1,5×, ≥ 1,5×.
