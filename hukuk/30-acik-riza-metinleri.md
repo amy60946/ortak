@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Açık Rıza Metinleri
-| Anahtar | — (her rıza kendi anahtarıyla: `uzman-paylasim-v1`, `uzman-gecis-v1`) | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | — (her rıza kendi anahtarıyla: `uzman-paylasim-v1`, `uzman-gecis-v1`) | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Ebeveyn (ParentApp): uzman davet ekranı, çocuk seçme ekranı ve Uzmanım bölümü | Dayanak | KVKK md. 3/1-a (açık rıza tanımı), md. 4, 5/1, 6/3-a, 10, 11; Aydınlatma Yükümlülüğü Tebliği (aydınlatma ile rıza ayrı yapılır); Kurul'un açık rıza rehberi |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §3. Kaynak maddeler: `sozlesme/hukuk_notlari.md` B (ürün adı ve iş nesnesi adı dışında aynen korundu), E, F, I4–I5; akışlar `sozlesme/akislar.md` 5.3, 10, 11. Ekran metinleri uygulamanın diliyle ("sen"), rıza cümleleri birinci tekil şahısla (B'deki gibi) yazıldı. Hukuki görüş değildir.

@@ -1,5 +1,7 @@
 -- =====================================================================
 -- Yasal metinlerin yürürlük tarihini bugüne çeker (14 Aralık 2026, kullanıcı: "son güncellemeler eski tarihleri gösteriyor").
+-- UYARI (14 Aralık 2026): uygulandı. Bayat şablon hatası yüzünden metinleri 13 Aralık kopyasına döndürdü; yeniden çalıştırılmaz.
+--   Düzeltme: 12 metin v3 olarak yeni tohumla; tohum artık güncellenen taslağın şablonunu siler (tools/legal_seed.py).
 --   Taslak metinlerdeki [TARİH] / [YÜRÜRLÜK TARİHİ] legal_identity.effective'ten dolar; bu gün kimlik girildiğinde
 --   (9 Aralık 2026) kalmıştı. Ad ve adres değişmez, yalnız gün. Yayımlanmış metne dokunulmaz (yalnız taslaklar).
 --   Yayımlamadan hemen önce, yayım günü çalıştırılır. Tekrar çalıştırılabilir.
