@@ -38,9 +38,9 @@
 
 ### 2. Veri sorumlusu
 
-Moyo'yu işleten `[AD SOYAD]`, `[ADRES]`, `[MERSİS/VKN]`. İletişim (KVKK başvuruları dahil): `destek@moyoapp.com.tr`.
+İşleten (Moyo'yu işleten gerçek kişi; Gizlilik Politikası 1. bölüm): `[AD SOYAD]`, `[ADRES]`, `[MERSİS/VKN]`. İletişim (KVKK başvuruları dahil): `destek@moyoapp.com.tr`.
 
-"Moyo" ya da "Platform": `[AD SOYAD]` tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+"Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 ### 3. Oyun çocuğunuzu nasıl tanır
 

@@ -17,7 +17,7 @@
 - Çocuğunuz adına veli olarak başvurabilirsiniz.
 - Uzmanın aileyle ilgili notları gibi kayıtlarda başvurunuzu uzmanın kliniğine yönlendirebiliriz (8. bölüm).
 
-"Moyo" ya da "Platform": [AD SOYAD] tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde "biz", Moyo'yu işleten veri sorumlusunu ([AD SOYAD]) anlatır.
+"İşleten": Moyo'yu işleten gerçek kişi; kimlik ve iletişim bilgileri Gizlilik Politikası'nın 1. bölümünde yazılıdır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde "biz", Moyo'yu işleten veri sorumlusunu ([AD SOYAD]) anlatır.
 
 ## 1. Kimler başvurabilir?
 
@@ -121,7 +121,7 @@ Yanıtımızı eksik bulursanız aynı yoldan yeniden incelenmesini isteyebilirs
 
 Başvurunuzu, kanalını, türünü, açıklamanızı, durumunu, tarihlerini ve yanıt özetini kayıt altına alırız. Bu kaydı yalnız yetkili ekip üyeleri görür; her işlem denetim kaydına geçer. Başvuru kapandıktan sonra 3 yıl saklanır.
 
-Yürürlük: [TARİH] · Sürüm: v2 · [AD SOYAD], [ADRES] · `destek@moyoapp.com.tr`
+Yürürlük: [TARİH] · Sürüm: v2 · İşleten, [ADRES] · `destek@moyoapp.com.tr`
 
 ## Avukata notlar
 

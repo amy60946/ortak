@@ -15,7 +15,7 @@
 
 ## Kısaca
 
-- Veri sorumlusu, Moyo'yu işleten `[AD SOYAD]`. Sorularınız için: `destek@moyoapp.com.tr`.
+- Veri sorumlusu İşleten'dir (2. bölüm). Sorularınız için: `destek@moyoapp.com.tr`.
 - Hesabınızı, ailenizi, çocuklarınızın profilini, rutinleri, ödülleri ve mesajları yalnız uygulamayı çalıştırmak için işleriz.
 - **Reklam yok. Verinizi satmayız. Sizi izlemeyiz:** uygulamada reklam ağı, üçüncü taraf analiz ya da izleme aracı kullanmayız.
 - Tanı ya da ilaç sormayız. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Not alanlarına tanı, ilaç ya da sağlık bilgisi yazmamanızı isteriz; bütün kayıtlarınızı ek önlemlerle koruruz.
@@ -41,12 +41,12 @@
 
 | | |
 |---|---|
-| Ad soyad | `[AD SOYAD]` (Moyo'yu işleten gerçek kişi) |
+| İşleten (ad soyad) | `[AD SOYAD]` (Moyo'yu işleten gerçek kişi; Gizlilik Politikası 1. bölüm) |
 | Adres | `[ADRES]` |
 | MERSİS / VKN | `[MERSİS/VKN]` |
 | İletişim (KVKK başvuruları dahil) | `destek@moyoapp.com.tr` (KVKK başvurusunda konu: "KVKK başvurusu") |
 
-"Moyo" ya da "Platform": `[AD SOYAD]` tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Moyo Ebeveyn, Moyo Oyun ve uzmanların kullandığı Moyo Uzman aynı veri sorumlusunun ürünleridir ve aynı sunucuları kullanır.
+"Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Moyo Ebeveyn, Moyo Oyun ve uzmanların kullandığı Moyo Uzman aynı veri sorumlusunun ürünleridir ve aynı sunucuları kullanır.
 
 ### 3. Hangi verileri işliyoruz
 
