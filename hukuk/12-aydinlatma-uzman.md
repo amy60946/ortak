@@ -1,5 +1,5 @@
 # Moyo Mercek Uzman Aydınlatma Metni
-| Anahtar | aydinlatma-uzman | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
+| Anahtar | aydinlatma-uzman | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): kayıt ekranında onay düğmesinden önce bağlantı (aydınlatma için onay kutusu yoktur, yalnız gösterildiği kaydedilir); Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 3, 4, 5, 8, 9, 10, 11, 12, 13, 14; Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ; Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Sözleşme: `22-uzman-hizmet-sozlesmesi.md`. Hukuki görüş değildir.
@@ -120,7 +120,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 | Hesap, profil, klinik ve ekip bilgileri | Hesabınız silinene kadar; silmede derhal silinir. Ekipte başka uzman varsa klinik kalır, sahiplik en eski üyeye geçer. |
 | Karşılama anketi yanıtları | Hesabınız silinene kadar |
 | Takvim ayarları ve dış takvim adresi | Siz kaldırana ya da hesabınız silinene kadar |
-| Dış takvimden okunan etkinlikler | `[SÜRE]` (okuma aralığı bugünden 14 gün önce ile 60 gün sonrası; eşitlemede yenilenir) |
+| Dış takvimden okunan etkinlikler | Okuma aralığı: bugünden 14 gün önce ile 60 gün sonrası; eşitlemede yenilenir |
 | Kod deneme kayıtları (IP dahil) | 15 dakika – 1 gün |
 | Kullanım kayıtları | 25 ay; sonra yalnız kimliksiz toplam |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
