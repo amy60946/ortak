@@ -1,5 +1,5 @@
 # KVKK Başvuru Usulü
-| Anahtar | kvkk-basvuru | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | kvkk-basvuru | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Herkese açık adres (`legal` sunucu işlevi, alan adı: `https://moyoapp.com.tr/yasal/kvkk-basvuru`); Gizlilik Politikası 14. bölümden ve aydınlatma metinlerinden bağlantı; Moyo Ebeveyn'de (Aile › Hesap › Yasal ve gizlilik) ve Moyo Mercek'te (Hesap › Yasal ve gizlilik) KVKK başvurusu ekranındaki "Başvuru usulü" bağlantısı; Moyo Oyun'da ebeveyn kapısının arkasındaki Bilgi ekranı | Dayanak | KVKK md. 11, 13, 14, 28/2; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
@@ -121,7 +121,7 @@ Yanıtımızı eksik bulursanız aynı yoldan yeniden incelenmesini isteyebilirs
 
 Başvurunuzu, kanalını, türünü, açıklamanızı, durumunu, tarihlerini ve yanıt özetini kayıt altına alırız. Bu kaydı yalnız yetkili ekip üyeleri görür; her işlem denetim kaydına geçer. Başvuru kapandıktan sonra 3 yıl saklanır.
 
-Yürürlük: [TARİH] · Sürüm: v2 · İşleten, [ADRES] · `destek@moyoapp.com.tr`
+Yürürlük: [TARİH] · Sürüm: v3 · İşleten, [ADRES] · `destek@moyoapp.com.tr`
 
 ## Avukata notlar
 

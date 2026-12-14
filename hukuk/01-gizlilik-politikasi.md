@@ -1,5 +1,5 @@
 # Gizlilik Politikası
-| Anahtar | gizlilik | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | gizlilik | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Herkese açık adres (alan adı: `https://moyoapp.com.tr/yasal/gizlilik`); Moyo Oyun, Moyo Ebeveyn ve Moyo Mercek'in App Store sayfaları (Android sürümünde Google Play sayfaları); üç uygulamada Yasal ve gizlilik (Pofi Adası'nda ebeveyn kapısının arkasında); ClinicApp web sayfasının alt bilgisi; e-postaların altı | Dayanak | KVKK md. 4, 5, 6, 9, 10, 11, 12, 13; Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ; Apple App Review 5.1.1–5.1.2 |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
@@ -280,7 +280,7 @@ Her metnin bir sürümü vardır (v1, v2 …). Yayımlanan bir sürüm değişti
 - **Önemli değişiklikte** (ör. yeni bir veri türü, yeni bir amaç, yeni bir yurt dışı sağlayıcı) uygulamayı açtığınızda neyin değiştiğini kısa bir özetle gösteririz. Onay gerektiren metinlerde yeniden onayınızı isteriz.
 - **Küçük değişiklikte** (yazım, açıklama) bu sayfayı güncelleriz ve sürüm tarihini değiştiririz.
 
-Yürürlük: [TARİH] · Sürüm: v2
+Yürürlük: [TARİH] · Sürüm: v3
 
 ## 17. İletişim
 

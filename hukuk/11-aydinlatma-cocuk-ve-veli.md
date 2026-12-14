@@ -1,5 +1,5 @@
 # Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
-| Anahtar | aydinlatma-cocuk | Sürüm | v2 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | aydinlatma-cocuk | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
 | Nerede | Kısım A: Moyo Ebeveyn › çocuğu oyuna bağlama ekranı (giriş kodu / QR üretilmeden önce bağlantı), Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik, Moyo Oyun › ebeveyn kapısı › Bilgi. Kısım B: Moyo Oyun › ebeveyn kapısı › Bilgi (en üstte, büyük yazı, sesli okumalı). Herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 9, 10, 11; Aydınlatma Yükümlülüğü Tebliği; TMK md. 335 vd. (velayet) |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §1–2, §5–7. Ebeveyn tarafı: `10-aydinlatma-ebeveyn.md`. Hukuki görüş değildir.
