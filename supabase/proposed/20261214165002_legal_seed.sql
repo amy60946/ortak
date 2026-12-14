@@ -281,7 +281,7 @@ Yürürlük: [TARİH] · Sürüm: v3
 E-posta: `destek@moyoapp.com.tr` (kişisel veri başvurularında konu: "KVKK başvurusu")
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -498,7 +498,7 @@ Her metnin bir sürümü vardır. Esaslı bir değişiklikte sizi uygulamada bil
 Yürürlük tarihi: `[TARİH]`
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -640,7 +640,7 @@ Yürürlük tarihi: [TARİH]
 Gösterim: büyük yazı, kısa satırlar, oyunun sesli okumasıyla (ses dosyası eksik kalmasın: game-app `build_voice.py --missing`). Altta veliler için "Velilere tam metin" bağlantısı (Kısım A).
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -813,7 +813,7 @@ Bu metin değişirse yeni sürümü Moyo Mercek'te ve herkese açık adreste yay
 ---
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -1071,7 +1071,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 20.3. Yürürlük tarihi: `[TARİH]`.
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -1183,7 +1183,7 @@ Moyo Oyun'un yazılımı, karakterleri, görselleri, müziği, sesleri ve metinl
 Yürürlük tarihi: `[TARİH]`.
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -1518,7 +1518,7 @@ Bu metinler uygulamanın ilgili yerinde gösterilir ve sözleşmenin yorumunda d
 ---
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -1769,7 +1769,7 @@ Kurul'un 31.01.2018 tarihli ve 2018/10 sayılı "Özel Nitelikli Kişisel Verile
 ---
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -1882,7 +1882,7 @@ Kutu boş bırakılırsa yeni uzmanla paylaşım yine olur (1. bölüm), ama ön
 ---
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -1994,7 +1994,7 @@ Moyo Mercek'te giriş yaptıktan sonra Hesap › Yasal ve gizlilik altından, he
 ---
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -2175,7 +2175,7 @@ Her güncellemede bu sayfanın sürümü (v1, v2 …) ve tarihi değişir; eski 
 Yürürlük: [TARİH] · Sürüm: v3 · İletişim: `destek@moyoapp.com.tr`
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
@@ -2297,5 +2297,5 @@ Başvurunuzu, kanalını, türünü, açıklamanızı, durumunu, tarihlerini ve 
 Yürürlük: [TARİH] · Sürüm: v3 · İşleten, [ADRES] · `destek@moyoapp.com.tr`
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
-  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md
+  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
 where public.legal_documents.status = 'draft';

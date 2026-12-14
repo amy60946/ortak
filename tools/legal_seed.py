@@ -6,6 +6,8 @@ Kullanım: python3 tools/legal_seed.py [çıktı.sql]
   varsayılan çıktı `supabase/proposed/<UTC zaman>_legal_seed.sql`; her seed bütün metinleri taşıdığı için proposed'daki
   eski (uygulanmamış) seed dosyası silinir, kullanıcıya yalnız en yenisi verilir.
 - Herkese açık metinlerden başlıktaki künye tablosu ve "## Avukata notlar" bölümü çıkarılır (iç notlar yayımlanmaz).
+- Güncellenen taslağın eski şablonu (body_tpl) silinir; yer tutuculu metinde legal_documents_fill yenisini yazar
+  (14 Aralık 2026 hatası: bayat şablon metni eski kopyaya döndürdü).
 - Yalnız taslak (draft) satırlar güncellenir; yayımlanmış sürüm değişmez (yeni metin = yeni sürüm: dosyadaki "Sürüm" alanını artır).
 - İç belgeler (saklama-imha, ihlal prosedürü, uygulama içi metinler, olgular) yüklenmez.
 """
@@ -113,7 +115,7 @@ def main() -> None:
             f"insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)\n"
             f"values ({q(key)}, {q(ver)}, {q(title)}, '{{{','.join(apps)}}}', {'true' if req else 'false'}, {tag}{body}{tag})\n"
             f"on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,\n"
-            f"  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md\n"
+            f"  requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null\n"
             f"where public.legal_documents.status = 'draft';\n")
     out.write_text('\n'.join(parts), encoding='utf-8')
     print(out)

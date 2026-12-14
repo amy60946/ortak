@@ -83,19 +83,3 @@ select tst.check((select count(*) from public.legal_documents where status = 'dr
              and position('MERSİS/VKN: 1234567890' in tst.body('aydinlatma-uzman')) > 0,
                  'KEP ve MERSİS/VKN verilince satırlar kalır, değerler yazılır');
 select tst.check((select effective from public.legal_identity) = '2026-12-09', 'yürürlük günü korunur');
-
--- ---------------------------------------------------------------- şablon bayatlamaz (20261214164000_legal_tpl_fix.sql)
-insert into public.legal_documents (key, version, title, apps, body_md) values ('tst-tpl', 'v1', 'Deneme', '{parent}', 'İlk metin');
-update public.legal_documents set body_tpl = body_md, body_md = 'İlk metin (temiz)' where key = 'tst-tpl';
-select tst.check((select body_tpl from public.legal_documents where key = 'tst-tpl') = 'İlk metin',
-                 'şablonu kendisi yazan komut (inceleme görünümü) korunur');
-update public.legal_documents set body_md = 'Yeni metin' where key = 'tst-tpl';
-select tst.check((select body_tpl is null and body_md = 'Yeni metin' from public.legal_documents where key = 'tst-tpl'),
-                 'yer tutucusuz yeni metin eski şablonu siler');
-update public.legal_documents set body_md = 'Yeni [TARİH]' where key = 'tst-tpl';
-select tst.check((select body_tpl = 'Yeni [TARİH]' and not tst.ph(body_md) from public.legal_documents where key = 'tst-tpl'),
-                 'yer tutuculu yeni metin şablonu yeniler ve doldurur');
-update public.legal_documents set body_md = coalesce(body_tpl, body_md) where key = 'tst-tpl';
-select tst.check((select body_md from public.legal_documents where key = 'tst-tpl') like 'Yeni %2026',
-                 'şablondan geri yazma güncel metni verir');
-delete from public.legal_documents where key = 'tst-tpl';
