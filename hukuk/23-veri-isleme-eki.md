@@ -19,7 +19,7 @@
 - **Özel nitelikli veri içerebilecek alanlar korunur:** serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir.
 - **Güvenlik:** gizlilik taahhüdü vermiş, rolle sınırlı, iki adımlı girişli ekip; satır düzeyi güvenlik, şifreli bağlantı, silinemez denetim kaydı (Ek-A).
 - **Alt işleyenler:** güncel liste yayımlanır; değişiklikten önce bildirilir, itiraz edebilirsiniz.
-- **Yurt dışı:** KVKK md. 9'a uygun: yeterlilik kararı yoksa Kurul'un standart sözleşmesi ve imzadan itibaren 5 iş günü içinde Kurul'a bildirim.
+- **Yurt dışı:** alt işleyenlerin veri işleme sözleşmelerindeki güvenceler; yeterlilik kararı ya da imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanılır ve standart sözleşme 5 iş günü içinde Kurul'a bildirilir (9.2).
 - **İhlal:** öğrendiğimizde gecikmeksizin ve her durumda en geç 24 saat içinde size bildiririz; Kurul'a 72 saat içindeki bildiriminizde size yardım ederiz.
 - **Sona erince:** kayıtlarınızın çıktısını Moyo Mercek'in araçlarıyla alabilirsiniz; hesabınız ya da sözleşme sona erince kayıtlar silinir. Ücretli paket bitince kayıtlar silinmez; klinik ücretsiz plana döner, ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına erişim kapanır. Moyo arşiv ya da dışa aktarma hizmeti taahhüt etmez.
 
@@ -145,7 +145,7 @@ Apple (App Store), Android sürümünde Google (Google Play Faturalandırma) ve 
 
 9.1. Alt işleyenlerin sunucuları yurt dışında bulunabilir (madde 8.1). Uzman, uzman kayıtlarının bu sunuculara aşağıdaki güvencelerle aktarılması için Platforma talimat ve yetki verir.
 
-9.2. Aktarım KVKK md. 9'a uygun yapılır: aktarılan ülke için Kurul'un yeterlilik kararı varsa ona dayanılır; yoksa Platform alt işleyenle Kurul'un ilan ettiği **standart sözleşmeyi** (veri işleyenden veri işleyene aktarım için olanı) imzalar ve imzadan itibaren **5 iş günü** içinde Kurul'a bildirir. Md. 9/6'daki arızi aktarım hâlleri yalnız istisnai durumlarda kullanılır.
+9.2. Platform aktarımda her alt işleyenin veri işleme sözleşmesindeki güvencelere dayanır; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da alt işleyenle imzalanmış Kurul standart sözleşmesi (veri işleyenden veri işleyene aktarım için olanı) bulunduğunda ona dayanır ve standart sözleşmeyi imzadan itibaren **5 iş günü** içinde Kurul'a bildirir.
 
 9.3. Özel nitelikli veri içerebilecek uzman kayıtları için aktarımda şifreli bağlantı ve alt işleyenin durağan veri şifrelemesi gibi ek güvenceler uygulanır.
 

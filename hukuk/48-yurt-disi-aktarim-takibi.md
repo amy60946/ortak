@@ -12,6 +12,10 @@
 - **Expo** yedek bildirim yolu kaldırıldı (`supabase/proposed/20261214120000_push_without_expo.sql`; yayından önce uygulanır).
 - Satışta Apple ve Google bağımsız veri sorumlusu sayılıyor; bu yorum sözleşme metninden teyit edilmedi.
 
+## 0. Karar (14 Aralık 2026, Oguz: seçenek 3, "yalnız bağlantı")
+
+Şimdilik hiçbir sağlayıcıya standart sözleşme talebi gönderilmez. Yasal metinler aktarımı sağlayıcıların veri işleme sözleşmelerine (DPA) dayandırır ve bağlantılarını `41`'de verir (Türk benzerlerinin uygulaması: Hiwell "uygun güvence", Evital "md. 8 ve/veya 9"). Kanunun lafzına göre DPA, md. 9/4-c'deki Kurul standart sözleşmesinin yerine geçmez; risk avukata tek soruda sorulur (`surumler/avukata-sorular-2026-12-14.md`). Avukat yetersiz bulursa 2. ve 3. bölümdeki adımlar uygulanır (önce Supabase). Tanıtım sitelerinde Google Analytics ve Meta pikseli yine standart sözleşme olmadan yüklenmez (`47` 4.3).
+
 ## 1. Sağlayıcı durumu
 
 Sorumlular: **Oguz** (imza, talep, Kurul'a bildirim), **Koordinatör** (ekler, takip, `41` ve metin güncellemesi), **ürün penceresi** (kod değişikliği; Moyo, Moyo Mercek, Moyo Oyun).

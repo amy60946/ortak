@@ -14,6 +14,8 @@ Sorulan: Bu en aza indirmeyle, md. 9/6-b ("sözleşmenin kurulması ya da ifası
 
 Ek olarak aynı görüşmede: Supabase yalnız veri sorumlusundan veri işleyene (Modül 2) formunu imzalıyor; uzman kayıtlarında Platform veri işleyen olduğundan bu kayıtların aktarımı veri işleyenden veri işleyene oluyor (`23` Avukata notlar 7, `48` Avukata notlar 2).
 
+**14 Aralık 2026 kararı (Oguz):** şimdilik standart sözleşme talebi gönderilmiyor; metinler aktarımı sağlayıcıların veri işleme sözleşmelerine (DPA) dayandırıyor ve bağlantılarını veriyor (`41`). Soru buna göre genişler: **Supabase (Türkiye standart sözleşmesini sunuyor), RevenueCat, Resend, Cloudflare, Apple APNs ve Google FCM için yalnız sağlayıcının DPA'sına (çoğunda AB standart sözleşme maddeleri) dayanmak md. 9 bakımından ne kadar risk taşır; hangi sağlayıcıyla Türkiye standart sözleşmesini önceliklendirmeliyiz?** Hazır adımlar `48` 2. ve 3. bölümde.
+
 ## Kapananlar
 
 1. **Özel nitelikli olabilecek kayıtlar için md. 6 dayanağı** (`dogrulama-2026-12-14.md` §3 madde 2): ebeveynden uzmana paylaşımda velinin açık rızası (md. 6/3-a; veli yasal temsilci, TMK md. 342); uzmanın kendi kayıtlarında md. 6/3-e (sır saklama yükümlülüğü altındaki kişilerce tıbbi teşhis, tedavi ve bakım); her durumda md. 6/4 yeterli önlemler (Kurul'un 31.01.2018 tarihli ve 2018/10 sayılı kararı; `23` Ek-A eşlemesi, `22` 6.3). Metinlere işlendi: `01`, `10`, `23`, `22` (değişiklik listesi `degisiklikler-2026-12-14/`).
