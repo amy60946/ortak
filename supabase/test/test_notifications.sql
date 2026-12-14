@@ -70,7 +70,7 @@ insert into tst.kv select 'ccode', code from public.create_invite_code('child', 
 select tst.as_user('00000000-0000-0000-0000-0000000000c1');
 select public.redeem_child_code((select v from tst.kv where k = 'ccode'));
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'device_linked') = 1 and tst.n('00000000-0000-0000-0000-0000000000a2', 'device_linked') = 1, 'cihaz bağlanınca iki ebeveyne');
-select tst.check(exists (select 1 from tst.push_calls where body -> 0 ->> 'to' = 'ExponentPushToken[anne-telefon]' and body -> 0 ->> 'title' like 'Nazlı oyuna%'), 'Anne''ye push gönderildi (Expo)');
+select tst.check(not exists (select 1 from tst.push_calls where url like 'https://exp.host/%'), 'Expo yedek yolu kullanılmaz (20261214120000_push_without_expo)');
 select tst.check(exists (select 1 from tst.push_calls where url like '%/functions/v1/push-apns' and (body ->> 'notification_id') is not null), 'Apple anahtarı için push-apns çağrıldı');
 
 -- görev atanır → çocuğa; düzenleme (upsert) yeni bildirim üretmez

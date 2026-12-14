@@ -7,6 +7,7 @@
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); Supabase satırından "ebeveyn eğitimi yanıtları" çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; Android sürümü için Google, tanıtım siteleri için Google Analytics ve Meta Platforms satırları, RevenueCat olgusu, uzmanlara 30 gün önceden bildirim, aktarım güvencesi satırları; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
+> 14 Aralık 2026: Expo yolu kaldırıldı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 
 ## Kısaca
 
@@ -27,7 +28,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 |---|---|---|---|---|---|---|
 | 1 | Supabase | Alt işleyen | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Üçü + ekip paneli | Frankfurt, Almanya; AB bölgesi | Kullanımda |
 | 2 | Apple | Satışta bağımsız veri sorumlusu; bildirimde alt işleyen | App Store satışı ve aboneliği; anlık bildirim (APNs) | Üçü | ABD / AB | Kullanımda |
-| 3 | Expo | Alt işleyen | Yedek bildirim yolu | Moyo Ebeveyn, Moyo Mercek (Expo anahtarı kaydeden cihazlar) | ABD | Kodda var; canlıda kalıp kalmayacağı karar bekliyor |
+| 3 | Expo | Artık alt işleyen değil | Önceki yedek bildirim yolu | Yok | Yok | Kaldırıldı (14 Aralık 2026), bkz. 3.3 |
 | 4 | RevenueCat | Alt işleyen | Abonelik durumunun doğrulanması | Moyo Mercek; Moyo Ebeveyn'in iPhone ve iPad sürümü (satış yok, bkz. 3.4) | ABD | Kullanımda |
 | 5 | Resend | Alt işleyen | İşlem e-postaları ve destek yazışmalarına giden yanıtlar (otomatik "alındı" yanıtı dahil) | Moyo Ebeveyn, Moyo Mercek | ABD / AB | Kullanımda |
 | 6 | Cloudflare | Alt işleyen | Alan adı ve DNS; ekip yönetim panelinin, Moyo Mercek web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin / destek sayfalarının barındırılması (destek formunun içeriği Cloudflare üzerinden geçer, orada saklanmaz); destek@ adresine gelen e-postaların Email Routing ile alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz) | Ekip paneli, Moyo Mercek ve Moyo Ebeveyn web sürümleri, moyoapp.com.tr ve mercek.moyoapp.com.tr sayfaları (/yasal, /destek dahil) | Küresel ağ | Kullanımda |
@@ -61,17 +62,9 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | Konum | ABD / AB |
 | Aktarım güvencesi | Bildirim için: Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim. Satış için: Apple'ın kendi koşulları |
 
-### 3.3 Expo (yedek bildirim yolu)
+### 3.3 Expo (kaldırıldı)
 
-| | |
-|---|---|
-| Rol | Alt işleyen |
-| Amaç | Cihaz Apple anahtarı yerine Expo bildirim anahtarı kaydettiyse anlık bildirimi Expo Push hizmeti üzerinden Apple'a iletmek |
-| Veri | Expo bildirim anahtarı, bildirim başlığı ve metni (çocuğun adı geçebilir; sağlık bilgisi konmaz) |
-| İlgili kişiler | Ebeveynler, uzmanlar; bildirim metninde adı geçen çocuklar |
-| Konum | ABD |
-| Aktarım güvencesi | Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim |
-| Durum | Yedek yol; canlıda kapatılırsa bu satır listeden çıkar |
+Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız Apple (3.2) ve Android sürümünde Google (3.8) üzerinden gider; Expo'ya kişisel veri gönderilmez.
 
 ### 3.4 RevenueCat
 
@@ -194,7 +187,7 @@ Yürürlük: [TARİH] · Sürüm: v2 · İletişim: `destek@moyoapp.com.tr`
 
 1. **Standart sözleşme pratiği:** Supabase, Apple, RevenueCat, Resend ve Cloudflare gibi yabancı şirketlerin Kurul'un Türkçe standart sözleşmesini değiştirmeden imzalaması pratikte zor olabilir. İmzalamazlarsa hangi yol kalır (bağlayıcı şirket kuralları, arızi aktarım istisnası, açık rıza)? Kurul'a bildirimin veri sorumlusunca mı veri işleyence mi yapılacağı ve tek bildirimle birden çok sağlayıcının kapsanıp kapsanamayacağı. 12 Aralık 2026: açık (A1, sorular 1, 31, 37). 3. bölümdeki "[standart sözleşme imzalanacak]" köşeli parantezleri yer tutucu kuralı gereği 01 §10'daki uygulamayla aynı cümleye çevrildi ("Kurul'un standart sözleşmesi; imzadan sonra 5 iş günü içinde Kurul'a bildirim"); her sağlayıcı için gerçekten hangi belgenin kabul edildiği ve tarihi canlıdan önce Oguz'dan alınıp satırlara yazılmalı. Bildirimi kimin yapacağı sözleşmede belirlenebilir, belirlenmemişse aktaran bildirir (ikincil kaynak; kaynak hukuk/surumler/arastirma-2026-12-12.md).
 2. **Apple'ın rolü:** Satışta bağımsız veri sorumlusu, APNs'te alt işleyen olarak yazıldı. Bu ayrım ve APNs için ayrıca sözleşme/güvence gerekip gerekmediği. Bildirim metninde çocuk adı geçiyor; bildirim içeriğini en aza indirmek (ör. "Yeni bir bildirimin var") tercih edilebilir — ürün kararı.
-3. **Expo yedek yolu ve planlanan araçlar:** Expo Push (`00-olgular.md` §5) canlıda kapatılacak mı, yoksa listede mi kalacak? Kalırsa standart sözleşme gerekir. `CANLIYA_ALMA.md` 4'te planlanan Sentry ve PostHog eklenirse bu liste, gizlilik politikası ve ClinicApp web çerez onayı önceden değişmeli. 12 Aralık 2026: ürün kararı 30 (öneri b uygulandı, Oguz onayına bağlı): Expo listede kaldığı sürece uzmanlara bir kez "listeye eklendi" bildirimi gönderilir; kayıt eksikti, kullanım yeni değil.
+3. **Expo yedek yolu ve planlanan araçlar:** Expo Push (`00-olgular.md` §5) canlıda kapatılacak mı, yoksa listede mi kalacak? Kalırsa standart sözleşme gerekir. `CANLIYA_ALMA.md` 4'te planlanan Sentry ve PostHog eklenirse bu liste, gizlilik politikası ve ClinicApp web çerez onayı önceden değişmeli. 12 Aralık 2026: ürün kararı 30 (öneri b uygulandı, Oguz onayına bağlı): Expo listede kaldığı sürece uzmanlara bir kez "listeye eklendi" bildirimi gönderilir; kayıt eksikti, kullanım yeni değil. (14 Aralık 2026: Expo yolu kaldırıldı, proposed/20261214120000_push_without_expo.sql; 2. bölümdeki 3. satır ve 3.3 "kaldırıldı" notuna indi, numaralar korundu. "Listeye eklendi" bildirimi gerekmez. SQL yayından önce uygulanmalı; uygulanmazsa bu metin olguyla çelişir. Standart sözleşme takibi `48-yurt-disi-aktarim-takibi.md`.)
 4. **Uzmana itiraz hakkı ve süre (6. bölüm):** kullanıcı kararı (20 Kasım 2026, A.4): uzman kayıtlarında uzman veri sorumlusu, Moyo veri işleyen (gizlilik 4. bölüm; A/B kapandı); bu kural Veri İşleme Eki'nin parçasıdır. Süre (öneri 30 gün) ve fesih sonucu onaylanmalı; bildirim süresi saklama süresi olmadığı için `[SÜRE]` kaldı (6. bölümde iki yer). 12 Aralık 2026: ürün kararı 30, öneri b uygulandı, Oguz onayına bağlı: uzmanlara en az 30 gün önce bildirim ve itiraz hakkı; 6. bölümdeki ilk `[SÜRE]` dolduruldu. Acil değişiklikteki `[SÜRE]` (öneri 7 gün) araştırmada önerisi olmadığı için kaldı.
 5. **Test dönemi Gmail:** Test e-postalarının gerçek kişilere (pilot uzman ve aileler) gitmesi durumunda bu dönem için de aktarım güvencesi gerekip gerekmediği.
 6. **20 Kasım 2026 güncellemesi (iç not; koordinatör doğrulamalı):** Cloudflare satırı (alan adı ve DNS, Moyo Mercek web uygulaması, tanıtım ve davet sayfaları) ile RevenueCat ve Resend'in "Kullanımda" durumu `DURUM.md` kayıtlarına (6, 10, 11 Kasım 2026) göre yazıldı; `00-olgular` §5 hâlâ yalnız "yönetim paneli barındırma" diyor, güncellenmeli. Moyo Mercek web uygulaması Cloudflare'den yalnız dosya olarak sunulur, uygulama verisi tarayıcıdan doğrudan Supabase'e gider (yönetim paneli için de aynı mı, teyit edilmeli: 3.6 "panelde görüntülenen kullanıcı verisi Cloudflare ağından geçer" diyor). Kullanıcı kararı (20 Kasım 2026): her konu için tek e-posta `destek@moyoapp.com.tr` (`kvkk@` kullanılmaz); Cloudflare Email Routing yalnız `destek@`'i yönlendirir. Kurulursa KVKK başvuruları ve destek yazışmaları Cloudflare'den geçer; o zaman 3.6'ya eklenmeli.
