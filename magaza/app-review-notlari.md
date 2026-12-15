@@ -12,8 +12,8 @@ Taslak: Koordinatör, 14 Aralık 2026. App Store Connect › uygulama › 1.0.0 
 1. **Deneme hesapları** (kullanıcı):
    - Moyo ebeveyn hesabı ve Moyo Mercek uzman hesabı, ikisi de e-postası onaylı.
    - Moyo hesabında bir aile, iki çocuk (biri "Deniz"), birkaç rutin, onay bekleyen bir adım ve birkaç mesaj.
-   - Mercek hesabı **klinik sahibi** olmalı: üyelik paketleri yalnız sahibe görünür.
-   - İsteğe bağlı: Mercek hesabı Moyo deneme ailesine bağlı olsun; bağlı değilse uygulamadaki örnek aile ("Deniz · Örnek") yeter.
+   - Mercek hesabı **bireysel uzman hesabı** (kullanıcı kararı 15 Aralık 2026). Bireysel uzman kendi alanının sahibidir (`role = 'owner'`), üyelik paketlerinin hepsini (Pro ve Klinik) görür. İnceleyici klinik özelliklerini denemek isterse "Hesap" › "Kendi kliniğini kur" ile klinik açar.
+   - Mercek hesabında gerçek danışan ya da aile olmamalı (inceleyici kayıtları görür). Önerilen: Moyo deneme ailesi bu hesaba bağlı olsun (Mercek'te davet, Moyo'da kabul ve rıza); bağlı değilse uygulamadaki örnek aile ("Deniz · Örnek") yeter.
 2. **Oyun inceleme kodu** (kullanıcı, SQL Editor): `select public.review_code_set('<Moyo deneme hesabının e-postası>', '<çocuğun adı>');`. Dönen kod `[OYUN KODU]`, çocuğun adı `[ÇOCUK ADI]` yerine yazılır. Kullanıcı 15 Aralık'ta çalıştırdı; kod ve hesap bilgisi bu dosyaya yazılmaz, App Store Connect'e girilir.
 3. **Supabase Edge Function `billing-webhook`:** `BILLING_ALLOW_SANDBOX=1` kalır. Apple inceleyicisi satın almayı sandbox ortamında yapar; değişken silinirse inceleyicinin aldığı Pro açılmaz (2.1 reddi). Ayrıntı `CANLIYA_ALMA.md` 1.
 4. **Erişim kilidi:** e-posta bağlantıları (`/auth`) deneme hesapları onaylı olduğu için incelemeyi engellemez. Kilit yayın günü kalkar.
@@ -44,7 +44,7 @@ E-mail links (sign-up confirmation, password reset) open https://ebeveyn.moyoapp
 ```text
 Moyo Mercek is for child-development professionals (psychologists, special-education teachers, therapists) who work with families that use our parent app Moyo. A specialist invites a family; the parent accepts the invite in Moyo and explicitly consents to share their child's routine and behaviour records. The specialist then sees those records as charts and session-preparation summaries. The parent can withdraw consent at any time. Moyo Mercek is a record-keeping and reporting tool for professionals; it is not a medical device and does not diagnose. The interface is Turkish and the app is offered in Turkey only. It runs on iPhone and iPad.
 
-Demo account: see Sign-In Information. It is a confirmed specialist account (clinic owner) with [one linked demo family / the built-in sample family]. The sample family "Deniz · Örnek" is generated on the device and drives the guided tour.
+Demo account: see Sign-In Information. It is a confirmed individual specialist account on the free plan, with one linked demo family (the parent demo account from Moyo's review notes) and the built-in sample family. All plans (Pro and Klinik) are visible on the paywall. To try the clinic (team) features, open "Hesap" > "Kendi kliniğini kur" and create a clinic; you become its owner. The sample family "Deniz · Örnek" is generated on the device and drives the guided tour.
 
 Navigation: the menu button opens "Danışanlar" (clients), "Takvim" (calendar), "Aileyi davet et" (invite a family), "Davetlerim" (my invites), "Nasıl kullanılır?" (how to use) and the account row ("Hesap"). Inside a client: "Rutin", "Davranış", "Gelişim", "Notlar".
 
