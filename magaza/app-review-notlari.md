@@ -4,7 +4,7 @@ Taslak: Koordinatör, 14 Aralık 2026. App Store Connect › uygulama › 1.0.0 
 
 - **Bu dosyaya yazılmaz:** iletişim adı, telefon, e-posta, deneme hesabı e-postası ve şifresi. Bunlar aynı bölümdeki **Contact Information** ve **Sign-In Information** alanlarına kullanıcı tarafından girilir.
 - **Köşeli parantezler** `[...]` gönderimden önce doldurulur.
-- **Kaynak:** etiketler iki uygulamanın ana dalından okundu (parent-app 7200f5b = derleme 210, clinic-app 570d299). Moyo Oyun bölümü ortak sözleşmeden (`sozlesme/akislar.md` 2.0a, `hukuk/00-olgular.md`) yazıldı; Oyun penceresi oyundaki etiketlerle karşılaştırıp düzeltir.
+- **Kaynak:** etiketler iki uygulamanın ana dalından okundu (parent-app 7200f5b = derleme 210, clinic-app 570d299). Moyo Oyun bölümü ortak sözleşmeden yazıldı ve Oyun penceresinin oyun kodundan bildirdikleriyle düzeltildi (15 Aralık 2026, game-app c0bf85e = derleme 46).
 - **Gönderim:** notlar kullanıcı onayından sonra API ile girilir (`admin-panel/tools/asc`). "Submit for Review" yalnız kullanıcı onayıyla basılır.
 
 ## Gönderimden önce (sıra önemli)
@@ -60,18 +60,18 @@ Permissions: notifications only. No camera, microphone, photos or tracking.
 E-mail links (sign-up confirmation, password reset) open https://uzman.moyoapp.com.tr/auth, which hands over to the app through Universal Links.
 ```
 
-## Moyo Oyun (com.gameapp.ios) · Oyun penceresi doğrular
+## Moyo Oyun (com.gameapp.ios) · Oyun penceresi doğruladı (15 Aralık 2026, derleme 46)
 
 ```text
-Moyo Oyun is the child's game in the Moyo family system. The child has no account and enters no personal data. The game opens with a code that a parent creates in the Moyo parent app (one-time, 15 minutes) or by scanning its QR code.
+Moyo Oyun is the child's game in the Moyo family system. The child has no account and enters no personal data. The game opens with a code that a parent creates in the Moyo parent app (one-time, 15 minutes) or by scanning its QR code ("QR okut").
 
-Review code: [OYUN KODU]. This permanent code is for App Review: type it on the first screen and tap "[GİRİŞ DÜĞMESİ]". It connects to the child "[ÇOCUK ADI]" of the Moyo demo account, so routines and rewards are already there.
+Review code: [OYUN KODU]. This permanent code is for App Review: type it on the first screen and tap "Adaya gir". It connects to the child "[ÇOCUK ADI]" of the Moyo demo account, so routines and rewards are already there.
 
-Game loop: the child sees today's routine steps from the parent, marks them done in the game, and the parent approves them in Moyo. Approved steps earn in-game rewards ("[ÖDÜL ADI]"). These rewards cannot be bought.
+Game loop: the child sees today's routine steps from the parent, marks them done in the game, and the parent approves them in Moyo. Approved steps earn in-game rewards: "İnci" (pearls; the parent sets the amount) and "Güneş Taşı" (sun stones; they open new parts of the island and are used when the child asks the parent for a real-life reward). These rewards cannot be bought.
 
-No in-app purchases, no ads, no third-party analytics, no tracking, no chat with strangers. Messages exist only between the child and their own parent.
+No in-app purchases, no ads, no third-party analytics, no tracking, no chat with strangers. Messages exist only within the child's own family: the child sends ready-made stickers (and short text from age 9); the child receives text, photos, voice messages and stickers from the family.
 
-Parental gate: settings, the camera permission (used only to scan the parent's QR code), external links and the legal pages are behind a parental gate (a question for an adult).
+Parental gate: settings (legal pages, external links, notification setting), the first use of the camera on the device (used only to scan the parent's QR code; the camera reads QR codes only) and the notification explanation are behind a parental gate (a question for an adult).
 
-Notifications are requested after the first approved step, not at launch.
+Notifications are never requested at launch. They are requested only if the parent enabled them for the child in Moyo, after the first approved step, behind the parental gate.
 ```
