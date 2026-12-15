@@ -4,7 +4,7 @@ Taslak: Koordinatör, 14 Aralık 2026. App Store Connect › uygulama › 1.0.0 
 
 - **Bu dosyaya yazılmaz:** iletişim adı, telefon, e-posta, deneme hesabı e-postası ve şifresi. Bunlar aynı bölümdeki **Contact Information** ve **Sign-In Information** alanlarına kullanıcı tarafından girilir.
 - **Köşeli parantezler** `[...]` gönderimden önce doldurulur.
-- **Kaynak:** etiketler iki uygulamanın ana dalından okundu (parent-app b6a488f, clinic-app 570d299). Moyo Oyun bölümü ortak sözleşmeden (`sozlesme/akislar.md` 2.0a, `hukuk/00-olgular.md`) yazıldı; Oyun penceresi oyundaki etiketlerle karşılaştırıp düzeltir.
+- **Kaynak:** etiketler iki uygulamanın ana dalından okundu (parent-app 7200f5b = derleme 210, clinic-app 570d299). Moyo Oyun bölümü ortak sözleşmeden (`sozlesme/akislar.md` 2.0a, `hukuk/00-olgular.md`) yazıldı; Oyun penceresi oyundaki etiketlerle karşılaştırıp düzeltir.
 - **Gönderim:** notlar kullanıcı onayından sonra API ile girilir (`admin-panel/tools/asc`). "Submit for Review" yalnız kullanıcı onayıyla basılır.
 
 ## Gönderimden önce (sıra önemli)
@@ -21,7 +21,7 @@ Taslak: Koordinatör, 14 Aralık 2026. App Store Connect › uygulama › 1.0.0 
 ## Moyo (com.parentapp.ios)
 
 ```text
-Moyo is the parent app of a family routine system. Parents add their children, plan daily routine steps, approve the steps the child completed and send rewards. The child uses a separate game app, Moyo Oyun. A parent may optionally link the specialist who already works with their child (the specialist uses our separate app Moyo Mercek); records are shared only after the parent's explicit consent, which can be withdrawn at any time. Moyo is not a medical service and does not diagnose. The interface is Turkish and the app is offered in Turkey only.
+Moyo is the parent app of a family routine system. Parents add their children, plan daily routine steps, approve the steps the child completed and send rewards. The child uses a separate game app, Moyo Oyun. A parent may optionally link the specialist who already works with their child (the specialist uses our separate app Moyo Mercek, shown inside Moyo as "Moyo Uzman"); records are shared only after the parent's explicit consent, which can be withdrawn at any time. Moyo is not a medical service and does not diagnose. The interface is Turkish and the app is offered in Turkey only.
 
 Moyo is free: no in-app purchases, no subscriptions, no ads, no tracking.
 
@@ -31,9 +31,10 @@ Where to find things (Turkish labels in quotes):
 1. Bottom tabs: "Bugün" (today's steps and approvals), "Uzmanım" (specialist), "Rutinler" (routines), "Gelişim" (progress), "Aile" (family and account).
 2. Linking the child's game: "Aile" > a child > "Moyo Oyun" card > "Giriş kodu üret" shows a one-time code and QR for Moyo Oyun. To review Moyo Oyun on its own, use the permanent review code in Moyo Oyun's review notes.
 3. Specialist (optional): "Uzmanım" > "Uzman bağla" needs an invite code that a specialist sends from Moyo Mercek.
-4. Account deletion: "Aile" > "Hesap" > "Hesabımı sil", type "SİL", confirm, then enter the password. The family's data is deleted when no other parent is in the family.
-5. Legal texts: "Aile" > "Hesap" > "Yasal ve gizlilik".
-6. Permissions: notifications are requested after the first-use guide, not at launch. The microphone is used only when the parent taps record. Photos come only from the system picker. The camera is not used.
+4. Support: "Aile" > "Hesap" > "Geri bildirim gönder" opens https://moyoapp.com.tr/destek.
+5. Account deletion: "Aile" > "Hesap" > "Hesabımı sil", type "SİL", confirm, then enter the password. The family's data is deleted when no other parent is in the family.
+6. Legal texts: "Aile" > "Hesap" > "Yasal ve gizlilik".
+7. Permissions: notifications are requested after the first-use guide, not at launch. The microphone is used only when the parent taps record. Photos come only from the system picker. The camera is not used.
 
 E-mail links (sign-up confirmation, password reset) open https://ebeveyn.moyoapp.com.tr/auth, which hands over to the app through Universal Links.
 ```
