@@ -1,0 +1,46 @@
+# App Store "App Privacy" etiketleri (Moyo, Moyo Mercek, Moyo Oyun)
+
+Kaynak ve sıra: `hukuk/00-olgular.md` (ne toplanıyor), `sozlesme/hukuk_notlari.md` (122: Moyo beyanı; 31: oyunun gizlilik bildirimi), uygulamaların iOS gizlilik bildirimleri (parent-app `app.json`, game-app `PrivacyInfo.xcprivacy`). Etiket bu üçüyle tutarlı tutulur; yeni veri, yeni SDK ya da yeni özellik gelince üçü birlikte güncellenir. Etiketi kullanıcı App Store Connect'te girer (API'de yok).
+
+Hepsinde: izleme (tracking) **yok**; her tür **kullanıcıya bağlı** (linked); reklam, üçüncü taraf analiz yok. **Health işaretlenmez** (tanı ve ilaç soruları 14 Kasım 2026'da kalktı; kayıtlar için kendi dilimiz "özel nitelikli veri içerebilecek kayıtlar", `hukuk/00` 45).
+
+## Moyo (com.parentapp.ios) · yayımlandı 15 Aralık 2026 (kullanıcı)
+
+| Kategori | Tür | Amaç |
+|---|---|---|
+| Contact Info | Name, Email Address, Phone Number | App Functionality |
+| User Content | Emails or Text Messages, Photos or Videos, Audio Data, Customer Support, Other User Content | App Functionality |
+| Identifiers | User ID, Device ID | App Functionality |
+| Purchases | Purchase History | App Functionality |
+| Usage Data | Product Interaction | App Functionality, Analytics |
+| Other Data | Other Data Types | App Functionality |
+
+Phone Number: SMS doğrulama sunucu bayrağıyla (`parent_sms_verify`) açılabildiği için. Purchase History: satın alma altyapısı (RevenueCat) uygulamada çalıştığı için. İkisi de uygulamanın gizlilik bildiriminde var.
+
+## Moyo Mercek (com.clinicapp.uzman) · kullanıcı giriyor (15 Aralık 2026)
+
+| Kategori | Tür | Amaç | Ne |
+|---|---|---|---|
+| Contact Info | Name, Email Address | App Functionality | uzmanın adı ve e-postası; davette ebeveynin adı ve e-postası |
+| User Content | Emails or Text Messages | App Functionality | "Aileye not" (uzmandan aileye) |
+| User Content | Other User Content | App Functionality | notlar, hedefler, değerlendirmeler, rutin önerileri, seans kayıtları, etiketler |
+| Identifiers | User ID, Device ID | App Functionality | hesap kimliği; bildirim jetonu |
+| Purchases | Purchase History | App Functionality | abonelik (Apple, RevenueCat) |
+| Usage Data | Product Interaction | App Functionality, Analytics | kullanım olayları (serbest metin yok) |
+| Other Data | Other Data Types | App Functionality | unvan, klinik adı, karşılama anketi, davetteki çocuğun adı ve yaş grubu |
+
+Mikrofon, kamera, fotoğraf, telefon numarası, konum yok.
+
+## Moyo Oyun (com.gameapp.ios) · kullanıcı giriyor (15 Aralık 2026)
+
+| Kategori | Tür | Amaç | Ne |
+|---|---|---|---|
+| Identifiers | User ID | App Functionality | anonim çocuk oturum kimliği |
+| Identifiers | Device ID | App Functionality | bildirim jetonu |
+| User Content | Emails or Text Messages | App Functionality | ebeveyne mesaj (hazır çıkartma, 9 yaş üstü kısa yazı) |
+| User Content | Gameplay Content | App Functionality | oyun kaydı (seviye, eşyalar, ada) |
+| User Content | Other User Content | App Functionality | "Yaptım" işaretleri, ödül istekleri |
+| Usage Data | Product Interaction | Analytics | kullanım olayları (serbest metin yok) |
+| Diagnostics | Performance Data | Analytics | açılış süresi |
+
+Çocuktan ad, e-posta, konum, fotoğraf, ses alınmaz; kamera yalnız QR okur, görüntü saklanmaz.
