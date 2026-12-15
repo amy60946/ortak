@@ -14,7 +14,7 @@ Taslak: Koordinatör, 14 Aralık 2026. App Store Connect › uygulama › 1.0.0 
    - Moyo hesabında bir aile, iki çocuk (biri "Deniz"), birkaç rutin, onay bekleyen bir adım ve birkaç mesaj.
    - Mercek hesabı **klinik sahibi** olmalı: üyelik paketleri yalnız sahibe görünür.
    - İsteğe bağlı: Mercek hesabı Moyo deneme ailesine bağlı olsun; bağlı değilse uygulamadaki örnek aile ("Deniz · Örnek") yeter.
-2. **Oyun inceleme kodu** (kullanıcı, SQL Editor): `select public.review_code_set('<Moyo deneme hesabının e-postası>', 'Deniz');`. Dönen kod `[OYUN KODU]` yerine yazılır.
+2. **Oyun inceleme kodu** (kullanıcı, SQL Editor): `select public.review_code_set('<Moyo deneme hesabının e-postası>', '<çocuğun adı>');`. Dönen kod `[OYUN KODU]`, çocuğun adı `[ÇOCUK ADI]` yerine yazılır. Kullanıcı 15 Aralık'ta çalıştırdı; kod ve hesap bilgisi bu dosyaya yazılmaz, App Store Connect'e girilir.
 3. **Supabase Edge Function `billing-webhook`:** `BILLING_ALLOW_SANDBOX=1` kalır. Apple inceleyicisi satın almayı sandbox ortamında yapar; değişken silinirse inceleyicinin aldığı Pro açılmaz (2.1 reddi). Ayrıntı `CANLIYA_ALMA.md` 1.
 4. **Erişim kilidi:** e-posta bağlantıları (`/auth`) deneme hesapları onaylı olduğu için incelemeyi engellemez. Kilit yayın günü kalkar.
 
@@ -65,7 +65,7 @@ E-mail links (sign-up confirmation, password reset) open https://uzman.moyoapp.c
 ```text
 Moyo Oyun is the child's game in the Moyo family system. The child has no account and enters no personal data. The game opens with a code that a parent creates in the Moyo parent app (one-time, 15 minutes) or by scanning its QR code.
 
-Review code: [OYUN KODU]. This permanent code is for App Review: type it on the first screen and tap "[GİRİŞ DÜĞMESİ]". It connects to the child "Deniz" of the Moyo demo family, so routines and rewards are already there.
+Review code: [OYUN KODU]. This permanent code is for App Review: type it on the first screen and tap "[GİRİŞ DÜĞMESİ]". It connects to the child "[ÇOCUK ADI]" of the Moyo demo account, so routines and rewards are already there.
 
 Game loop: the child sees today's routine steps from the parent, marks them done in the game, and the parent approves them in Moyo. Approved steps earn in-game rewards ("[ÖDÜL ADI]"). These rewards cannot be bought.
 
