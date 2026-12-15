@@ -11,7 +11,7 @@ Taslak: Koordinatör, 14 Aralık 2026. App Store Connect › uygulama › 1.0.0 
 
 1. **Deneme hesapları** (kullanıcı):
    - Moyo ebeveyn hesabı ve Moyo Mercek uzman hesabı, ikisi de e-postası onaylı.
-   - Moyo hesabında bir aile, iki çocuk (biri "Deniz"), birkaç rutin, onay bekleyen bir adım ve birkaç mesaj.
+   - Moyo hesabı kullanıcının kendi hesabı (15 Aralık): bir aile, en az bir çocuk (Oyun inceleme koduna bağlı olan) ve birkaç rutin.
    - Mercek hesabı **bireysel uzman hesabı** (kullanıcı kararı 15 Aralık 2026). Bireysel uzman kendi alanının sahibidir (`role = 'owner'`), üyelik paketlerinin hepsini (Pro ve Klinik) görür. İnceleyici klinik özelliklerini denemek isterse "Hesap" › "Kendi kliniğini kur" ile klinik açar.
    - Mercek hesabında gerçek danışan ya da aile olmamalı (inceleyici kayıtları görür). Önerilen: Moyo deneme ailesi bu hesaba bağlı olsun (Mercek'te davet, Moyo'da kabul ve rıza); bağlı değilse uygulamadaki örnek aile ("Deniz · Örnek") yeter.
 2. **Oyun inceleme kodu** (kullanıcı, SQL Editor): `select public.review_code_set('<Moyo deneme hesabının e-postası>', '<çocuğun adı>');`. Dönen kod `[OYUN KODU]`, çocuğun adı `[ÇOCUK ADI]` yerine yazılır. Kullanıcı 15 Aralık'ta çalıştırdı; kod ve hesap bilgisi bu dosyaya yazılmaz, App Store Connect'e girilir.
@@ -25,7 +25,7 @@ Moyo is the parent app of a family routine system. Parents add their children, p
 
 Moyo is free: no in-app purchases, no subscriptions, no ads, no tracking.
 
-Demo account: see Sign-In Information. It is a confirmed e-mail account with one family, two children, routines, a completed step waiting for approval and a few messages. No SMS or two-factor step is required.
+Demo account: see Sign-In Information. It is a confirmed e-mail account with a family, a child and routines. The same child is connected to Moyo Oyun through the review code in Moyo Oyun's notes, so a step the child marks done in the game appears in "Bugün" for approval. No SMS or two-factor step is required.
 
 Where to find things (Turkish labels in quotes):
 1. Bottom tabs: "Bugün" (today's steps and approvals), "Uzmanım" (specialist), "Rutinler" (routines), "Gelişim" (progress), "Aile" (family and account).
