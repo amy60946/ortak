@@ -17,7 +17,7 @@ Hepsinde: izleme (tracking) **yok**; her tür **kullanıcıya bağlı** (linked)
 
 Phone Number: SMS doğrulama sunucu bayrağıyla (`parent_sms_verify`) açılabildiği için. Purchase History: satın alma altyapısı (RevenueCat) uygulamada çalıştığı için. İkisi de uygulamanın gizlilik bildiriminde var.
 
-## Moyo Mercek (com.clinicapp.uzman) · kullanıcı giriyor (15 Aralık 2026)
+## Moyo Mercek (com.clinicapp.uzman) · yayımlandı 15 Aralık 2026 (kullanıcı)
 
 | Kategori | Tür | Amaç | Ne |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Phone Number: SMS doğrulama sunucu bayrağıyla (`parent_sms_verify`) açılabi
 
 Mikrofon, kamera, fotoğraf, telefon numarası, konum yok.
 
-## Moyo Oyun (com.gameapp.ios) · kullanıcı giriyor (15 Aralık 2026)
+## Moyo Oyun (com.gameapp.ios) · yayımlandı 15 Aralık 2026 (kullanıcı)
 
 | Kategori | Tür | Amaç | Ne |
 |---|---|---|---|
