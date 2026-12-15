@@ -156,7 +156,7 @@ Kayıt türü renkleri Okabe–Ito paletindendir. Başka hiçbir kodlamada kulla
   - Başlangıç aralığı (R4) gri banttır; yalnız uzman görür.
   - Son değer etiketlidir.
 - **Rutin çizgisi:** rutinler çizgi deseniyle ayrılır (düz, kesikli, noktalı), renkle değil; en çok 4 rutin. Pencere içinde eklenen ya da çıkarılan adım kesikli dikey çizgi ve "{adım} eklendi" yazısıyla gösterilir.
-- **Kısa dönem görünümü: günlük (kullanıcı isteği 14 Aralık 2026; uygulama içi kartlar ve dönem grafikleri):** grafiğin gösterdiği aralık en çok 14 günse x ekseni gündür. Bu aralık iki durumda çıkar: kaydın başladığı ilk iki hafta (`dataStage`: "İlk izlenim", "Erken sinyal · 2 hafta") ya da seçilen dönemin "son 7 gün" veya "son 2 hafta" olması. Aralık 14 günü geçince grafik kendiliğinden haftalık olur; bir grafik iki ölçeği karışık göstermez.
+- **Kısa dönem görünümü: günlük (kullanıcı isteği 14 Aralık 2026; uygulama içi kartlar ve dönem grafikleri; 15 Aralık 2026 güncellemesi §13: bugün sayılmaz, dönem seçicide gün çipi, G1 ve HD1):** grafiğin gösterdiği aralık en çok 14 günse x ekseni gündür. Bu aralık iki durumda çıkar: kaydın başladığı ilk iki hafta (`dataStage`: "İlk izlenim", "Erken sinyal · 2 hafta") ya da seçilen dönemin "son 7 gün" veya "son 2 hafta" olması. Aralık 14 günü geçince grafik kendiliğinden haftalık olur; bir grafik iki ölçeği karışık göstermez. **Ek (Koordinatör, 14 Aralık 2026, Moyo Mercek uygulamasından):** izleme 14 günü geçmiş ama haftalık grafikte en az 2 değer çıkmıyorsa grafik yine son 14 günü günlük çizer. Örnek: 21 gündür izlenen, süresi yalnız son haftada yazılmış davranış; böyle olmasa grafik hiç çizilmezdi. Bulgu cümleleri haftalık hesaptan gelir ve haftalık dilde kalır; günlük grafik cümleleri değiştirmez.
   - **Değer:** gün başına bir nokta ya da sütun. Hedef davranışta o günün olay sayısı (süre türünde toplam dakika). Rutinde o günün onay oranı: onaylanan / planlanan.
   - **Kayıt yok ile 0:** ebeveynin o gün hiç işlemi yoksa gün "kayıt yok" sayılır, boş kalır. Ebeveynin işlemi var ama olay yoksa değer 0'dır. Planlanmış rutin adımı olmayan gün boştur. Bu, haftalık kuraldaki "kayıt yok, 0 değil" ilkesinin aynısıdır.
   - **Etiket:**
@@ -479,7 +479,7 @@ Kullanıcı isteği (madde 16): Ev Rutinleri sayfasının altındaki kapalı "Be
 - **Kaynak:** hedef davranışlara bağlı `behavior_incidents` (`occurred_at`).
   - "Diğer bildirilen olaylar" (`behavior_id` boş) ve `abc_events` haritaya girmez; sayıları Ayrıntı'da yazılır.
 - **Gün bölümü:** ortak `durumlar.md` §9 aralıklarıyla belirlenir: sabah 05–11, öğle 11–16, akşam 16–21, gece 21–05 (Mercek `dayPart`). Olay kendi takvim gününe yazılır.
-- **R10:** en az 30 gün ve 15 olay gerekir.
+- **R10:** pencere içindeki ilk ve son olay arası en az 28 gün ve en az 15 olay (tek değer §13.6; 4 haftalık dönemde sağlanmaz).
   - Hücre değeri olay sayısıdır. Ortalama = toplam ÷ 28.
   - Öne çıkan hücre: ≥ 2 × ortalama ve ≥ 5 olay.
   - Yoğunlaşma: bir küme ile gün bölümünün birleşimi (hafta içi Pzt–Cum ya da hafta sonu) olayların ≥ %40'ını içerir.
@@ -838,9 +838,10 @@ Sonraya bırakılanlar (karar verilmedi): olayda birden çok strateji, ortam ola
 | < 6 hafta veri | Grafik çizilir. Değerlendirme: "Kayıt {n} hafta; karşılaştırma için en az 6 hafta gerekir." Öneri yazılmaz. |
 | 6–11 hafta | R3 seyir cümlesine "(erken)" eklenir. |
 | Rutin yok | Bölüm 2 yerine satır: "Rutin yok." |
-| Adımda < 10 planlı gün | Dambılda "az veri", sınıf yok. |
-| < 15 olay ya da < 30 gün | Isı haritası yok: "Zaman dağılımı için kayıt az ({n} olay)." |
-| Strateji alanı dolu < 10 olay | Bölüm 4 yerine satır; satır < 5 olay ise "—". |
+| Adımda < 10 planlı gün | Dambılda (baskı) "az veri", sınıf yok; ekranda G1 (§13.3). Sınıf en az 8 haftalık kayıtla. |
+| < 15 olay ya da ilk–son olay arası < 28 gün | Yoğunlaşma cümlesi yok; ekranda sayılı 7 × 4 ızgara (§13.6), not "Yoğunlaşma değerlendirmesi 8 haftalık kayıtla yazılır." Baskıda: "Zaman dağılımı için kayıt az ({n} olay)." |
+| Strateji alanı dolu < 10 olay | Ekranda "n / N olumlu" sayım çubuğu, yüzde ve etiket yok (§13.6); baskıda satır, < 5 olay ise "—". |
+| Veri kiti: tetikleyici / sonuç listesi yok | Yalnız uzmana bilgi notu, düğme yok (§13.6). |
 | Pencere 1 Aralık 2026'dan önce başlıyor | "Geri aldı" önceki günler için "—"; dipnot: "Geri aldı: kayıt 1 Aralık 2026'dan beri tutuluyor". |
 | Eksik kayıt haftası ≥ N/2 | Kayıt yeterliliğinde uyarı; özetin "Kayıt az" satırına "Haftaların yarısından çoğunda kayıt az; değerlendirmeler temkinli okunmalı." |
 | R2: dönemde hiç kayıt yok | Özet: "Son seanstan bu yana kayıt yok." Kartlar yok; hatırlatıcılar durur. |
@@ -918,7 +919,7 @@ Kişisel veri, metin ve sayı değeri kaydedilmez.
 1. **"Değerlendirme" başlığı → "Bulgu"** (birden çok cümlede "Bulgular"). Alt bilgideki yasal cümle ("…tanı ya da değerlendirme değildir", `hukuk_notlari.md` M) değişmez; başlık onunla çelişmesin diye değişir. Bu belgede "Değerlendirme" bölüm adı olarak geçen her yer "Bulgu" okunur; "Öneri" aynı kalır.
 2. **"Kısaca"da sayı kuralı:** ölçüm sayısı, oran ve yüzde yazılmaz; dönem uzunluğu yazılabilir ("son 12 haftada"). A2'deki "{N} haftada" geçerlidir.
 3. **R2'de tekrar:** ailenin seans isteği (yeni saat önerisi, iptal, yanıt) yalnız **Hatırlatıcılar**'da görünür; özet satırlarından (S3; 2 Aralık 2026'dan beri Bak satırlarından) ve durum tablosundan çıkar.
-4. **R10 eşiği:** "30 gün" pencere uzunluğu değildir. Koşul: pencere içindeki ilk ve son olay arası **en az 28 gün (4 hafta)** ve **en az 15 olay**. 4 haftalık en kısa pencereyle uyumlu olsun diye 30 yerine 28 gün. §3.4 ve §8'deki "30 gün" bu anlamda okunur.
+4. **R10 eşiği:** "30 gün" pencere uzunluğu değildir. Koşul: pencere içindeki ilk ve son olay arası **en az 28 gün (4 hafta)** ve **en az 15 olay**. 4 haftalık en kısa pencereyle uyumlu olsun diye 30 yerine 28 gün. §3.4 ve §8'deki "30 gün" bu anlamda okunur. **Düzeltme (15 Aralık 2026, §13.6):** 28 günlük pencerede ilk ve son olay arası en çok 27 gün olabildiği için 4 haftalık dönemde koşul sağlanmaz; eşik 28 gün kalır, yoğunlaşma pratikte 8 hafta ve üstü dönemde yazılır.
 5. **§10 soru 1** öneriyle uygulandı: R1 bugünkü "Ev rutini gözlem raporu"nun yerine geçti; ilerleme notu R1'in altında "Not oluştur".
 
 ## 12. 2 Aralık 2026 geri bildirimi (kullanıcı kararları; bu bölüm yukarıdaki şablonların önüne geçer)
@@ -943,3 +944,81 @@ Uygulama notları:
 - Ev Rutinleri'nde kartın büyük yüzdesi "son 7 gün"dür (çizimde "bu hafta" yazıyordu): kutularla aynı günleri sayar, bugün sayılmaz.
 - Hazırlık'ta soru yoksa "Sor" bloğu kaybolmaz, "Bu dönemde öne çıkan konu yok." yazar (üç blok her seansta aynı yerde).
 
+
+## 13. 15 Aralık 2026 kararları: kısa dönem, dönem seçici, G1 ve HD1 (kullanıcı kararları, Moyo Mercek penceresi; Koordinatör işledi; bu bölüm yukarıdaki şablonların önüne geçer)
+
+Kaynak: clinic-app `docs/arastirma/rapor-kisa-donem-2026-12.md` (üç tur + "İleride"), önizleme `tools/tasarim-alternatif/rapor-kisa-donem-2.html`, kod dalı `claude/gunluk-eksen` (TestFlight 1.0.0 (184), (185)). **Aileye giden içerik (v1 / v2) ve haftalık baskı (PDF) değişmez.**
+
+### 13.1 Dönem seçici (§1 karar 3 ve §2.1'in yerine)
+
+- Seçenekler: **"[n gün] | 4 · 8 · 12 · 16 · 26 hafta"**. "2 hafta" seçeneği yok.
+- Gün çipinin etiketi tamamlanmış gün sayısıdır (en çok 14; bugün sayılmaz, §13.2).
+- **Varsayılan:** verisi en az 28 gün olan bir konu varsa 12 hafta, yoksa gün.
+- Bütün konular 4 haftadan gençken hafta çipleri soluk görünür; dokununca not: "Haftalık görünüm 4 haftalık veriyle açılır · {n} gün kaldı."
+- **Gün görünümü** yalnız verisi 4 haftadan az olan konuları listeler. Uzun izlenen danışanda bu kısmi görünümde bölüm 3, 4, 4b ve "Aileye gönder" yoktur; Yazdır ekrandakini basar.
+- Seçilen dönem veriden uzunsa haftalar veriyle sınırlanır (en az 4) ve not yazılır: "Veri {n} hafta: grafikler yalnız veri olan haftaları gösterir."
+- İleride (bugün yok): haftalık verisi olan bir konuyu gün gün açmak; Özet'te "Şimdi | Trend" (4 haftalık kayan onay oranı, en az 5 hafta veri, adı "onay oranı seyri", puan değildir); rutinleri plan türüne göre gruplamak.
+
+### 13.2 Günlük aralık: bugün sayılmaz (§2.5 "Kısa dönem görünümü"nün yerine geçen kısım)
+
+- Günlük grafik **tamamlanmış son 14 gün + bugün**dür. Bugün kesikli çizilir ve hiçbir sayıma, orana ve karşılaştırmaya girmez (14 Aralık metnindeki "bugün dahil son 14 gün" ve "içi boş nokta" kalktı).
+- Bütün "son n gün" metinleri ve `aria-label`'lar bugünsüz sayar. Ev Rutinleri'ndeki "son 7 gün" kuralıyla (§12) aynıdır.
+
+### 13.3 G1: rutin gösterimi, her yerde (kullanıcı kararı; R2 "Moyo K1 tarzı" ve L1 / L2 seçeneklerinin yerine)
+
+- **Şekil:** gri zeminli mini sütun. Zemin = planlı gün; yeşil dolgunun boyu = o günün (ya da haftanın) onay payı; %0 boş zemin; planlı olmayan gün kısa çizgi; bugün ya da "bu hafta" kesikli, karşılaştırmaya girmez. Adım satırında sütun ikilidir (onaylandı / onaylanmadı).
+- Renk: §2.5'teki "nötr" kuralının tek istisnası yeşil dolgudur (`PALETTE.ok`; renk tek başına anlam taşımaz, sayı yanında yazılır).
+- **"% | ½" tuşu:** oran ya da kesir; cihazda saklanır, bütün uygulamada geçerlidir.
+- **Bölüm 2, kısa görünüm (gün):** günlük rutin çizgisi yerine G1 gün şeridi + adım satırları (G1 ikili, sonda "a / p").
+- **Bölüm 2, uzun görünüm (hafta):** haftalık rutin çizgisi kalır. Adımlar ekranda dambıl yerine **G1 haftalık** + sınıf etiketi (Yerleşen · Gelişen · Değişmedi · Desteğe ihtiyaç duyan) + "ilk 4 hafta %a → son 4 hafta %b" + son 4 haftanın onaylanan / planlı sayısı. Sınıf ve "ilk 4 → son 4" yazısı en az 8 haftalık kayıtla yazılır (iki ayrı 4 haftalık uç); altında: "Adım sınıfı 8 haftalık kayıtla yazılır." **PDF ve aile v2'deki dambıl değişmez.**
+- Öteki gösterimler (çeyrek dolgulu daire G0, halka yayı G3) ileride uzmanın seçebileceği ek gösterim olabilir.
+
+### 13.4 Rutin kartı (Gelişim › Özet ve Rutin menüsü; §3.1a kartının rutin tarafı)
+
+- Büyük değer **son 7 gün**ün onay oranı; o 7 günde 5'ten az planlı adım varsa oran yerine kesir.
+- Alt satır: "a / b adım · son 7 gün" ve ince çubuk.
+- Boşsa: "Planlı gün yok · son 7 gün" + "İlk planlı gün: …".
+- Açılınca: "önceki 7 gün a / b → son 7 gün c / d" (yalnız sayı; yön etiketi yok).
+
+### 13.5 HD1: hedef davranış kartı (Özet, açılan pencere, Davranış menüsü, Seans › Hazırlık › Bak, iğneli hap; tek hesap Mercek `src/lib/behaviorStrip.ts`)
+
+- **Karşılaştırma:** tamamlanmış son 14 gün ↔ önceki 14 gün; yalnız izleme iki dönemi de kapsıyorsa (izleme başlangıcı ≤ bugün − 28 gün).
+- **Sayı:** sıklıkta yazılan sayıların toplamı; ABC'de olay sayısı; sürede olay başına ortalama dakika (süresi yazılmamış olay ortalamaya girmez; "n olay, m tanesinde süre").
+- **Etiket:** iki dönemde de en az 3 olay (sürede süreli olay) **ve** en az %30 fark; sayımda (sıklık, ABC) ayrıca iki yönlü binom testi p < 0,05. Koşul sağlanırsa "Olumlu / Olumsuz · azalıyor / artıyor / kısalıyor / uzuyor" (yön §2.4'teki istenen yönden), sağlanmazsa "Değişmedi"; az veride etiket yok.
+- Davranış menüsündeki hap da bu kuralla ve bugünsüz sayar (önceden bugün dahildi ve sıklıktaki sayıyı tek olay sayıyordu). §2.5'teki "Ön bulgu · son 2 hafta" bu kuraldır.
+- **Gün sütunu:** her olay bir kutu (en çok 4, fazlası "+"); sürede kutu boyu = dakika (30 dk tavan); "Bugün olmadı" = taban noktası (0); kayıt yok = kısa çizgi.
+- Açılan pencerede davranışın verisi 4 haftadan azsa haftalık çizgi çizilmez; Bulgu ve Öneri kalır.
+- Bu etiket tanı ya da puan değildir; haftalık R1–R3 kural cümlelerinin yerine geçmez (onlar haftalık değerlerle kalır).
+
+### 13.6 Kısa görünümün öteki bölümleri ve ham kayıt kuralı
+
+- **Ham kayıt görünümü** (adım şeridi, gün × gün bölümü sayım ızgarası, olay şeridi, "n / N" sayım): bunlardan cümle, etiket, yön rengi ya da yüzde üretilmez; renk nötrdür; yalnız ekrandadır. (HD1 etiketi §13.5'in kendi kuralından gelir.)
+- **Sayım satırları:** "{n} olay · {k} kayıtlı gün · {m} gün kayıt yok"; "{a} / {p} adım-günü onaylandı · {g} planlı gün".
+- **Bölüm 3 (zaman):** 7 gün × 4 gün bölümü, hücrede sayı; kısa görünümde eşik, koyu "öne çıkan" hücre ve yoğunlaşma cümlesi yok. Not: "Her hafta günü bu dönemde {k} kez var; {m} gün kayıt yok."
+- **R10 eşiği (tek değer; §3.4, §8 ve §11.4'teki yazımların yerine):** pencere içindeki ilk ve son olay arası **en az 28 gün** ve **en az 15 olay** (kod 28). 28 günlük pencerede iki olay arası en çok 27 gün olabildiği için **4 haftalık dönemde R10 sağlanmaz; yoğunlaşma değerlendirmesi pratikte 8 hafta ve üstü dönemde yazılır** (Koordinatör kararı 15 Aralık 2026: eşik düşürülmedi; saat örüntüsü iddiası için daha uzun kayıt). Eşik altı not: "Yoğunlaşma değerlendirmesi 8 haftalık kayıtla yazılır."
+- **Bölüm 4 (strateji):** strateji yazılı olay 10'dan azsa satır düzeninde "n / N olumlu" sayım çubuğu; yüzde, etiket ve genel çizgisi yok. Payda: tepkisi işaretlenmiş olaylar. Dipnot: "Olumlu: tepkisi "iyi" ya da "çok iyi" işaretlenen olay. Tepkisi işaretlenmeyen sayılmaz." Eşik notu: "Pay ve 'genelin üzerinde / altında' etiketi en az 10 stratejili olayla yazılır."
+- **Bölüm 4b (veri kiti):** tetikleyici / sonuç listesi **yalnız ABC kayıt türünde** tanımlanır. Liste yokken yalnız bilgi notu, düğme ve yönlendirme yok: "Bu hedef davranış için hesaplanmıyor: tetikleyici ve sonuç listesi tanımlı değil. Listeler kayıt türünde ABC seçiliyken tanımlanır." Liste var ve seçimli olay 10'dan azsa "n / N" sayımı; not: "Pay, önce / sonra ve durum başına strateji en az 10 listeden seçimli olayla yazılır." Sıklık ve süre türünde liste: ileride.
+- **Kısa görünümde yok:** dambıl, "ilk 4 hafta · son 4 hafta" açıklaması, boş Ayrıntı tablosu.
+- **Erişilebilirlik:** ızgara ve şeritlerin `aria-label`'ı günleri ve durumu sayar, boş günü "kayıt yok" diye okur.
+
+### 13.7 Kısa görünüm metinleri (Koordinatör onayı, 15 Aralık 2026)
+
+Bulgu ("İlk izlenim" / "Son N günde"; yön, neden ve karşılaştırma söylemez):
+- Rutin: "{İlk izlenim: | Son N günde} {rutin} için planlanan {P} adımın {M}'{i} onaylandı (%{r}). Eğilim için en az 5 haftalık kayıt gerekir." (Mercek taslağındaki "planlı N adımından M'si" yerine.)
+- Hedef davranış: "{İlk izlenim: N günde | Son N günde} {X} olay. Eğilim için en az 6 haftalık kayıt gerekir."
+- Özet satırı: "Kayıt {n} gün; karşılaştırma yok, ilk sayımlar gösteriliyor."
+- Strateji: "İlk izlenim: strateji yazılan {N} olayın {k}'{inde} tepki "iyi" ya da "çok iyi" işaretlendi. Karşılaştırma için en az 10 stratejili olay gerekir."
+- Zaman: "İlk izlenim: {N} olayın {k}'{i} {bölüm} saatlerinde kaydedildi. Saat örüntüsü için en az 15 olay ve 4 haftadan uzun kayıt gerekir."
+- Veri kiti: "İlk izlenim: listeden seçim yapılan {N} olayın {k}'{inde} tetikleyici "{tetikleyici}". Pay için en az 10 seçimli olay gerekir."
+
+Öneri:
+- Hedef davranış: "Kayıt olmayan {iki} günü aileye sorun: olay olmadıysa "Bugün olmadı" işaretlenebilir."
+- Strateji: "Hangi stratejinin hangi durumda seçildiğini seansta sorun."
+- Zaman: "{Bölüm} olaylarının öncesinde ne olduğunu seansta sorun."
+
+Ekler ünlü uyumuyla yazılır: {i} → 26'sı, 30'u, 7'si; {inde} → 4'ünde, 6'sında, 9'unda.
+
+### 13.8 Açık (kullanıcı notu, bugün değişmiyor)
+
+- **ABA grafik kuralı:** veri çizgisi müdahale (dönem) çizgisinin üstünden birleştirilmez (Cooper, Heron ve Heward, *Applied Behavior Analysis*, grafik kuralları). Bugünkü haftalık hedef davranış grafiği (Mercek `trendCharts.ts` `behaviorChart`) iki dönemin uç noktalarını birleştiriyor. Değişince §2.5'e yazılır.
+- Kullanıcı uzmana bir anda çok işlev sunmak istemiyor; §13.1'deki "ileride" maddeleri adım adım eklenecek.
