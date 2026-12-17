@@ -387,8 +387,11 @@ select tst.check(public.child_weekly_goal()::jsonb @> '{"claimed":true}' and
   public.child_me()::jsonb @> '{"balance":35,"sun_stones":5,"sun_stones_spendable":4}','Pazar onayı ve hedef ödülü bakiyede');
 select tst.check(public.claim_weekly_goal()->>'error'='already_claimed','Haftalık ödül tekrarlanamaz');
 select tst.as_user(tst.u('f1'));
+-- yönetim işlemleri iki adımlı oturum ister (test_admin.sql kalıbı)
+select set_config('request.jwt.claims','{"aal":"aal2"}',false);
 insert into tst.kv select 'destek',public.admin_notify(tst.u('a1'),'Merhaba','Sorununuz çözüldü','Destek talebi')::text;
 select tst.sent('admin_message','anne');
+select set_config('request.jwt.claims','',false);
 select tst.as_user(tst.u('a1'));
 select tst.check((select body='Sorununuz çözüldü' from public.notifications where id=tst.v('destek')::bigint),
   'Anne destek mesajını aldı');
