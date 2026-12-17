@@ -284,6 +284,7 @@ ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{stat
 | Çocuk "Yaptım" (inceleme bekliyor ya da incelemesiz onay) | Oyun → ailenin bütün ebeveynleri | `task_done` | parent |
 | Çocuk "Yapamam" | Oyun → ebeveynler | `task_declined` | parent |
 | Çocuğun bugün planlı bütün adımları işaretlendi (son "Yaptım"la, onay beklemeden; çocuk başına günde en çok bir; uygulandı 22 Kasım 2026, `migrations/20261120210000`, 25 "5a") | Oyun → ebeveynler | `day_complete` ("<ad> bugünün adımlarını tamamladı" · "Onayını bekleyen n adım var.") | parent |
+| Bir rutinin bugün planlı bütün adımları işaretlendi (rutin en az 2 adım, çocuğun kendi işareti; çocuk, rutin ve gün başına en çok bir; o işaret günü de bitiriyorsa yalnız `day_complete`; kullanıcı kararı 17 Aralık 2026, öneri `proposed/20261217110000_routine_complete.sql`, uygulanmadı) | Oyun → ebeveynler | `routine_complete` ("<rutin adı> tamamlandı" · "Bütün adımlar işaretlendi. Onayını bekleyen n adım var."; metinde çocuk adı yok, `data.child_id`) | parent |
 | Ebeveyn onayladı / reddetti / tekrar dene dedi | ParentApp → çocuk cihazı | `task_approved` / `task_rejected` ("… onaylanmadı") / `task_retry` ("…: bir daha dener misin?", 27 Ekim 2026) | child |
 | Yeni görev atandı (yalnız yeni atama; düzenleme bildirim üretmez) | ParentApp → çocuk | `task_assigned` | child |
 | Posta | çocuk → ebeveynler / ebeveyn → çocuk | `message` | parent / child |
@@ -895,6 +896,7 @@ Belge (benchmark, iki ürünün mesaj tabloları, sınırlar, hukuk, plan): http
 |---|---|---|
 | `step_done` | Çocuk oyunda bir adımı işaretleyince ("Yaptım" `task_done`, "Yapamam" `task_declined`) her seferinde anlık bildirim | **kapalı** |
 | `day_complete` | Çocuğun bugün planlı bütün adımları işaretlenince (son adımla, onay beklemeden) tek bildirim `day_complete`: "<ad> bugünün adımlarını tamamladı" · "Onayını bekleyen n adım var." (hepsi onaylıysa metin boş); çocuk başına günde en çok bir; geri alıp yeniden işaretlemek, sonradan eklenen adım ya da onay ikinci kez göndermez; "Yapamam" denen adım varsa o gün gitmez; dünün geç işareti göndermez | **açık** |
+| `day_complete` (aynı anahtar) | `routine_complete`: bir rutinin bugünkü bütün adımları (en az 2) işaretlenince rutin başına tek bildirim ("<rutin adı> tamamlandı"; günü de bitiren işarette çıkmaz; kullanıcı kararı 17 Aralık 2026: "Rutin bitince gitsin"; öneri `20261217110000`) | **açık** |
 
 Yer: **Moyo Ebeveyn › Ayarlar › Bildirimler** (bugün Aile › Hesap › Bildirimler bildirim listesini açar; iki anahtar o ekranda ya da onun ayar sayfasında). Okuma `parent_notification_prefs()`, yazma `parent_notification_prefs_set(anahtar, açık)`; `day_complete` bildirimine dokununca İnceleme açılır (`task_done` gibi). Öteki türler (haftalık hedef, posta, ödül isteği, uzman, üyelik) bu ayardan etkilenmez; sınırları yukarıdaki öneride. Başlıkta çocuğun adı var (`task_done` ile aynı; `hukuk/00` "Bildirim metinleri"); aşağıdaki N.2 kuralı bütün türlere uygulanırsa bu başlık da değişir.
 
