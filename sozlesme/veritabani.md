@@ -1047,7 +1047,7 @@ Tetikleyici `clinic_session_requests_on_change` (`clinic_sessions` durum ya da s
 | `suggestion_decisions_flush(p_family uuid default null, p_min_age interval default '2 minutes') → int` | sunucu (`pg_cron` `suggestion-decisions-flush`, her dakika) | sırayı gruplar ve gönderir |
 | `completions_notify`, `completions_notify_day`, `notifications_push_pref`, `parent_notification_prefs_of` / `_set` | sunucu / ebeveyn | `retry_done` türü ve ayarı; "inci" metni |
 
-## 45a. Oyun iletileri Moyo'ya eksiksiz (`proposed/20261217100000_game_messages_complete.sql`, 17 Aralık 2026; **ÖNERİ, uygulanmadı**; akış `akislar.md` 7.2, durumlar `durumlar.md`; test `test_akis_oyun_moyo_uzman.sql`)
+## 45a. Oyun iletileri Moyo'ya eksiksiz (`migrations/20261217100000_game_messages_complete.sql`, 17 Aralık 2026; **uygulandı 17 Aralık 2026**; akış `akislar.md` 7.2, durumlar `durumlar.md`; test `test_akis_oyun_moyo_uzman.sql`)
 
 Tablo ve sütun yok; yalnız tetikleyiciler.
 

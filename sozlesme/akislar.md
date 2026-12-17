@@ -283,8 +283,8 @@ ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{stat
 |---|---|---|---|
 | Çocuk "Yaptım" (inceleme bekliyor ya da incelemesiz onay) | Oyun → ailenin bütün ebeveynleri | `task_done` | parent |
 | Çocuk "Yapamam" | Oyun → ebeveynler | `task_declined` | parent |
-| Çocuk "Yaptım" ya da "Yapamam" işaretini oyunda geri aldı (ÖNERİ 17 Aralık 2026, `proposed/20261217100000`; 7.2) | Oyun → ebeveynler | `task_undone` | parent |
-| Çocuk ödül isteğini geri çekti (ÖNERİ 17 Aralık 2026, `proposed/20261217100000`; 7.2) | Oyun → ebeveynler | `reward_canceled` | parent |
+| Çocuk "Yaptım" ya da "Yapamam" işaretini oyunda geri aldı (uygulandı 17 Aralık 2026, `migrations/20261217100000`; 7.2) | Oyun → ebeveynler | `task_undone` | parent |
+| Çocuk ödül isteğini geri çekti (uygulandı 17 Aralık 2026, `migrations/20261217100000`; 7.2) | Oyun → ebeveynler | `reward_canceled` | parent |
 | Çocuğun bugün planlı bütün adımları işaretlendi (son "Yaptım"la, onay beklemeden; çocuk başına günde en çok bir; uygulandı 22 Kasım 2026, `migrations/20261120210000`, 25 "5a") | Oyun → ebeveynler | `day_complete` ("<ad> bugünün adımlarını tamamladı" · "Onayını bekleyen n adım var.") | parent |
 | Ebeveyn onayladı / reddetti / tekrar dene dedi | ParentApp → çocuk cihazı | `task_approved` / `task_rejected` ("… onaylanmadı") / `task_retry` ("…: bir daha dener misin?", 27 Ekim 2026) | child |
 | Yeni görev atandı (yalnız yeni atama; düzenleme bildirim üretmez) | ParentApp → çocuk | `task_assigned` | child |
@@ -343,7 +343,7 @@ Oyunun sunucuya yazdığı her ileti (game-app `claude/stoic-cannon-zxjgma`, 1.0
 | `redeem_child_code` | `children.user_id` | `device_linked` | — |
 | `claim_child_gift`, `claim_welcome_coins`, `spend_coins`, `child_record_boost`, `game_save_put`, `mark_*_read`, `register_push_token`, `track_*` | kendi tabloları | yok (bilinçli: haber değeri yok ya da ebeveynin kendi işlemi) | kapalı (`task_boosts` "rızayla sonra") |
 
-Yeni kurallar (öneri `proposed/20261217100000_game_messages_complete.sql`): `task_undone` yalnız çocuğun kendi cihazının silmesinde (zincirleme silmede yok); aynı adım ve gün için okunmamış `task_undone` varsa yeni satır açılmaz, güncellenir; çocuk adımı yeniden işaretleyince okunmamış `task_undone` okundu sayılır; anlık bildirimde `step_done` ayarına uyar. `reward_canceled` hep yalnız uygulama içi. "Yapamam" nedeni yeni satır ve yeni anlık bildirim üretmez, var olan `task_declined`'in metnini ve verisini günceller (Moyo Realtime yalnız eklemeyi dinler: metin uygulama öne gelince güncellenir). **Moyo:** iki yeni tür listede (geri alma → o günün Maceralar'ı, geri çekme → Ödüller), Maceralar'da "Yapamadı · zor geldi". **Okuma sınırı:** Supabase tek yanıtı 1000 satırda keser; büyüyen tablolar sayfa sayfa okunur (`fetchAll`: Moyo tamamlamalar ve posta, Mercek tamamlamalar, iz kaydı, olaylar, "bugün olmadı").
+Yeni kurallar (`migrations/20261217100000_game_messages_complete.sql`, uygulandı 17 Aralık 2026): `task_undone` yalnız çocuğun kendi cihazının silmesinde (zincirleme silmede yok); aynı adım ve gün için okunmamış `task_undone` varsa yeni satır açılmaz, güncellenir; çocuk adımı yeniden işaretleyince okunmamış `task_undone` okundu sayılır; anlık bildirimde `step_done` ayarına uyar. `reward_canceled` hep yalnız uygulama içi. "Yapamam" nedeni yeni satır ve yeni anlık bildirim üretmez, var olan `task_declined`'in metnini ve verisini günceller (Moyo Realtime yalnız eklemeyi dinler: metin uygulama öne gelince güncellenir). **Moyo:** iki yeni tür listede (geri alma → o günün Maceralar'ı, geri çekme → Ödüller), Maceralar'da "Yapamadı · zor geldi". **Okuma sınırı:** Supabase tek yanıtı 1000 satırda keser; büyüyen tablolar sayfa sayfa okunur (`fetchAll`: Moyo tamamlamalar ve posta, Mercek tamamlamalar, iz kaydı, olaylar, "bugün olmadı").
 
 ## 8. Uzmanla birden çok çocuk paylaşma (19 Ekim 2026'da uygulandı)
 

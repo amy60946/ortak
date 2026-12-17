@@ -1,5 +1,5 @@
 -- =====================================================================
--- Oyunun iletileri Moyo'ya eksiksiz (ÖNERİ, 17 Aralık 2026; uygulanmadı). Tekrar çalıştırılabilir.
+-- Oyunun iletileri Moyo'ya eksiksiz (17 Aralık 2026; uygulandı 17 Aralık 2026). Tekrar çalıştırılabilir.
 -- Kullanıcı görevi: "Oyundaki iletilerin moyoya eksiksiz gelmesini sağla" (Yaptım / yapmadım, iptal vb. iletiler Moyo'ya eksiksiz
 --   gelmeli, bildirimleri çalışmalı). Moyo Oyun'un sunucuya yazdığı her iletinin haritası: sozlesme/akislar.md 7
 --   "Oyun → Moyo → uzman akış haritası". Üç ileti Moyo'ya hiç ulaşmıyordu:

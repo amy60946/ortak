@@ -2,7 +2,7 @@
 -- gelir; Moyo'nun kayıtları rızalı paylaşımda uzmana (Moyo Mercek) akar (17 Aralık 2026, "Oyundaki iletilerin moyoya
 -- eksiksiz gelmesini sağla"). Oyunun çağırdığı işlevler: game-app claude/stoic-cannon-zxjgma (1.0.0 (46) mağaza derlemesi)
 -- SupabaseGameService ve ilgili sınıflar. Harita: sozlesme/akislar.md 7 "Oyun → Moyo → uzman akış haritası".
--- Yeni davranış (proposed/20261217100000_game_messages_complete.sql):
+-- Yeni davranış (migrations/20261217100000_game_messages_complete.sql):
 --   * çocuk "Geri al" (child_set_status … 'assigned') → ebeveynlere task_undone; eski okunmamış task_done / task_declined /
 --     retry_done okundu sayılır (Moyo'da artık olmayan bir onay beklemesin)
 --   * çocuk ödül isteğini geri çekti (cancel_reward_request) → ebeveynlere reward_canceled; eski reward_request okundu
