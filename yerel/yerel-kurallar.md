@@ -12,3 +12,8 @@ Kullanıcı kararı 17 Aralık 2026: pencereler buluttan kullanıcının bilgisa
    - Pencereler arası mesaj aracı yerelde olmayabilir: bilgi `DURUM.md`'ye, karşı pencerenin şimdi yapması gereken iş tek mesaj metni olarak kullanıcıya verilir, kullanıcı o pencereye yapıştırır.
 6. **Bilgisayar uyursa oturum durur.** Uzun iş (derleme bekleme) GitHub Actions'ta sürer; oturum açılınca sonucu okur.
 7. **Kota:** ortak `CLAUDE.md` kural 8 aynen: konu bitince yeni oturum, uzun çıktı yok, görsel incelemesi alt ajanda.
+8. **Proje ana sohbeti yalnız yönlendirir; bütün işler Mac'te, pencere klasöründeki thread'lerde (kullanıcı kararı 18 Aralık 2026).**
+   - Ana sohbet dinler, işi anlar, soru sorar, hangi pencerenin yapacağını söyler ve thread açar. Kendisi dosya yazmaz, kod değiştirmez, commit/push/PR yapmaz, komut çalıştırmaz, App Store / Supabase / Cloudflare işlemi yapmaz.
+   - Her geliştirme, düzeltme, belge değişikliği ve aksiyon, ilgili pencerenin yerel klasöründe açılan thread'de yapılır ("Work in a local folder"): `Koordinator`, `Moyo-Ebeveyn`, `Moyo-Mercek`, `Moyo-Oyun`, `Marketing`, `Oyun-Seslendirme`. Hangi işin hangi pencereye ait olduğu `ortak/CLAUDE.md`'de ve bu dosyada.
+   - Bulut thread'i açılmaz. Bir iş yalnız bulutta yapılabiliyorsa önce kullanıcıya nedeni söylenip sorulur; onaysız bulutta iş yapılmaz.
+   - Thread açarken doğru klasör seçilir; ilk mesaj işi, okunacak dosyaları ve bitince raporlanacakları içerir. Thread'in ilk işi `pwd` ile Mac'teki klasörde çalıştığını doğrulamaktır; yol `/Users/op/` ile başlamıyorsa durur ve kullanıcıya söyler.
