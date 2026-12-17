@@ -95,6 +95,8 @@ begin
   when 'messages' then
     fam := old.family_id;
     target_app := case old.sender when 'child' then 'parent' else 'child' end;
+    -- Ebeveynde yalnız okuyan kişinin bildirimi kapanır: anne okudu diye babanın "çocuğun yazdı" haberi silinmez.
+    if target_app = 'parent' then recipient := auth.uid(); end if;
     kinds := array['message'];
     payload := jsonb_build_object('message_id',old.id);
   when 'clinic_shared_reports' then

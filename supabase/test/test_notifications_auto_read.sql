@@ -166,7 +166,9 @@ select public.child_send_message('text','Merhaba');
 select tst.expect('message',1);
 select tst.as_user(tst.u('a2'));
 select public.mark_messages_read(tst.id('mira'));
-select tst.expect('message',0);
+-- yalnız okuyan ebeveynin (a2) posta bildirimi kapanır; öteki ebeveyn çocuğun mesajını henüz görmedi
+select tst.expect('message',0,'a2');
+select tst.expect('message',1,'a1');
 insert into public.messages(id,family_id,child_id,sender,sender_id,kind,body)
   values(tst.u('aa'),tst.id('fam'),tst.id('mira'),'parent',auth.uid(),'text','Merhaba Mira');
 select tst.expect('message',1,'c1');

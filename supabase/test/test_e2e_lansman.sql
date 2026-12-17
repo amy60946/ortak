@@ -227,8 +227,11 @@ select tst.check((select read_at is not null from public.messages where sender='
   and (select sender='child' and body='Hazırım' and read_at is null from public.messages where id=tst.id('posta')),
   'Anne oyun yanıtını gördü');
 select tst.check(public.mark_messages_read(tst.u('b1'))=1,'Anne bir mesaj okudu');
-select tst.check(public.mark_notifications_read(array(select id from public.notifications where kind='message'))=1,
-  'Anne posta bildirimini açtı');
+-- proposed/20261218100000_notifications_auto_read.sql: mesaj okununca posta bildirimi kendiliğinden okundu olur
+select tst.check(not exists (select 1 from public.notifications where kind='message' and read_at is null),
+  'Anne mesajı okuyunca posta bildirimi kendiliğinden okundu');
+select tst.check(public.mark_notifications_read(array(select id from public.notifications where kind='message'))=0,
+  'Okundu işaretlenecek posta bildirimi kalmadı');
 select tst.check((select read_at is not null from public.notifications where kind='message')
   and (select bool_and(read_at is not null) from public.messages),'İki mesaj da okundu');
 select tst.as_user(tst.u('a2'));
