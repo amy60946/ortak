@@ -1047,6 +1047,19 @@ Tetikleyici `clinic_session_requests_on_change` (`clinic_sessions` durum ya da s
 | `suggestion_decisions_flush(p_family uuid default null, p_min_age interval default '2 minutes') → int` | sunucu (`pg_cron` `suggestion-decisions-flush`, her dakika) | sırayı gruplar ve gönderir |
 | `completions_notify`, `completions_notify_day`, `notifications_push_pref`, `parent_notification_prefs_of` / `_set` | sunucu / ebeveyn | `retry_done` türü ve ayarı; "inci" metni |
 
+## 45a. Oyun iletileri Moyo'ya eksiksiz (`proposed/20261217100000_game_messages_complete.sql`, 17 Aralık 2026; **ÖNERİ, uygulanmadı**; akış `akislar.md` 7.2, durumlar `durumlar.md`; test `test_akis_oyun_moyo_uzman.sql`)
+
+Tablo ve sütun yok; yalnız tetikleyiciler.
+
+| İşlev / tetikleyici | Kim | Ne |
+|---|---|---|
+| `decline_reason_text(text) → text` | ebeveyn, sunucu | "Yapamam" nedeninin ebeveyne görünen adı |
+| `completions_notify_undo` (`after delete on completions`) | sunucu | çocuğun "Geri al"ı → `task_undone`; eski okunmamış `task_done` / `task_declined` / `retry_done` okundu |
+| `completions_undo_seen` (`after insert or update of status`) | sunucu | yeniden işaretlenince okunmamış `task_undone` okundu |
+| `completions_notify_reason` (`after update of decline_reason`) | sunucu | `task_declined` metni ve `data.reason` |
+| `reward_requests_notify_cancel` (`after update of status on reward_requests`) | sunucu | çocuk geri çekince `reward_canceled`; eski `reward_request` okundu |
+| `notifications_push_pref_game` (`before insert on notifications`, `notifications_push_pref`'ten sonra) | sunucu | `task_undone` → `step_done` ayarı; `reward_canceled` → yalnız uygulama içi |
+
 ## 46. Ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, 1 Aralık 2026; **uygulandı 7 Aralık 2026**; akış `akislar.md` 5.8a, durumlar `durumlar.md` P24, fiyat `ekonomi.md` 9; test `test_free_plans.sql`)
 
 Yeni tablo yok. `clinic_active()` anlamını korur: **sınırsız** erişim (ücretli paket, panelden verilen süreli sınırsız erişim, elle verilen plan). Göç uygulanınca `plan = 'trial'` satırları bir kez `free` olur (7 Aralık 2026; `app_config.clinic_free.trials_converted`); ücretli aile durumu (`family_access_of` `clinic`), yönetim KPI'ları ona bakmaya devam eder.

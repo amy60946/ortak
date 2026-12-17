@@ -283,6 +283,8 @@ ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{stat
 |---|---|---|---|
 | Çocuk "Yaptım" (inceleme bekliyor ya da incelemesiz onay) | Oyun → ailenin bütün ebeveynleri | `task_done` | parent |
 | Çocuk "Yapamam" | Oyun → ebeveynler | `task_declined` | parent |
+| Çocuk "Yaptım" ya da "Yapamam" işaretini oyunda geri aldı (ÖNERİ 17 Aralık 2026, `proposed/20261217100000`; 7.2) | Oyun → ebeveynler | `task_undone` | parent |
+| Çocuk ödül isteğini geri çekti (ÖNERİ 17 Aralık 2026, `proposed/20261217100000`; 7.2) | Oyun → ebeveynler | `reward_canceled` | parent |
 | Çocuğun bugün planlı bütün adımları işaretlendi (son "Yaptım"la, onay beklemeden; çocuk başına günde en çok bir; uygulandı 22 Kasım 2026, `migrations/20261120210000`, 25 "5a") | Oyun → ebeveynler | `day_complete` ("<ad> bugünün adımlarını tamamladı" · "Onayını bekleyen n adım var.") | parent |
 | Ebeveyn onayladı / reddetti / tekrar dene dedi | ParentApp → çocuk cihazı | `task_approved` / `task_rejected` ("… onaylanmadı") / `task_retry` ("…: bir daha dener misin?", 27 Ekim 2026) | child |
 | Yeni görev atandı (yalnız yeni atama; düzenleme bildirim üretmez) | ParentApp → çocuk | `task_assigned` | child |
@@ -325,6 +327,23 @@ Teslim yolları:
    - Anlık bildirim ayarı `retry_done` (Moyo › Bildirimler; varsayılan **açık**, `parent_notification_prefs_set('retry_done', …)`); kapalıyken yalnız uygulama içi listede.
    - **Moyo:** dokununca o adımın inceleme ayrıntısı (`data.task_id`, `data.date`) açılır; ayarlar ekranına "Tekrar denenen adım yapılınca" anahtarı.
 4. **Metin:** ebeveynin ve çocuğun "+n coin kazandı(n)" bildirimi "+n tane inci kazandı(n)." oldu (`ekonomi.md` §0).
+
+### 7.2 Oyun → Moyo → uzman akış haritası (17 Aralık 2026; kullanıcı görevi "Oyundaki iletilerin moyoya eksiksiz gelmesini sağla")
+
+Oyunun sunucuya yazdığı her ileti (game-app `claude/stoic-cannon-zxjgma`, 1.0.0 (46); varsayılan dal `claude/zen-noether-nlt3wm` eski) Moyo'da hem **bildirim** hem **okunabilir kayıt** olarak görünür; Moyo'nun kayıtları rızalı paylaşımda uzmana akar. Uçtan uca test: `supabase/test/test_akis_oyun_moyo_uzman.sql` (her satır orada denetlenir). Ayrıntılı tablo (durum, kanıt): ortak proje klasöründe `akis-haritasi/oyun-moyo-uzman.md`.
+
+| Oyun işlevi | Kayıt (Moyo okur) | Moyo bildirimi | Uzman |
+|---|---|---|---|
+| `child_set_status(…, 'pending')` "Yaptım" | `completions` pending (incelemesizde approved) | `task_done` (adım ayarı, varsayılan yalnız uygulama içi); son adımda `day_complete`; "Tekrar dene"den sonra `retry_done` | `completions`, `completion_events` |
+| `child_set_status(…, 'declined')` + `child_set_decline_reason` "Yapamam" + neden | `completions.decline_reason` | `task_declined`; **neden metinde** ("Nedeni: zor geldi.", `data.reason`; 7.2 öneri) | nedenle |
+| `child_set_status(…, 'assigned')` "Geri al" | kayıt silinir | **`task_undone`** (öneri); eski `task_done` / `task_declined` / `retry_done` okundu sayılır | `completion_events` `undo` |
+| `request_reward` / `cancel_reward_request` | `reward_requests` | `reward_request` / **`reward_canceled`** (öneri; yalnız uygulama içi, eski istek bildirimi okundu) | kapalı |
+| `child_send_message` | `messages` | `message` | kapalı |
+| `claim_weekly_goal` | `weekly_goal_claims`, taş defteri | `weekly_goal` | kapalı |
+| `redeem_child_code` | `children.user_id` | `device_linked` | — |
+| `claim_child_gift`, `claim_welcome_coins`, `spend_coins`, `child_record_boost`, `game_save_put`, `mark_*_read`, `register_push_token`, `track_*` | kendi tabloları | yok (bilinçli: haber değeri yok ya da ebeveynin kendi işlemi) | kapalı (`task_boosts` "rızayla sonra") |
+
+Yeni kurallar (öneri `proposed/20261217100000_game_messages_complete.sql`): `task_undone` yalnız çocuğun kendi cihazının silmesinde (zincirleme silmede yok); aynı adım ve gün için okunmamış `task_undone` varsa yeni satır açılmaz, güncellenir; çocuk adımı yeniden işaretleyince okunmamış `task_undone` okundu sayılır; anlık bildirimde `step_done` ayarına uyar. `reward_canceled` hep yalnız uygulama içi. "Yapamam" nedeni yeni satır ve yeni anlık bildirim üretmez, var olan `task_declined`'in metnini ve verisini günceller (Moyo Realtime yalnız eklemeyi dinler: metin uygulama öne gelince güncellenir). **Moyo:** iki yeni tür listede (geri alma → o günün Maceralar'ı, geri çekme → Ödüller), Maceralar'da "Yapamadı · zor geldi". **Okuma sınırı:** Supabase tek yanıtı 1000 satırda keser; büyüyen tablolar sayfa sayfa okunur (`fetchAll`: Moyo tamamlamalar ve posta, Mercek tamamlamalar, iz kaydı, olaylar, "bugün olmadı").
 
 ## 8. Uzmanla birden çok çocuk paylaşma (19 Ekim 2026'da uygulandı)
 
