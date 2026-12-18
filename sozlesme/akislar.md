@@ -276,6 +276,8 @@ ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{stat
 
 ## 7. Bildirimler (19 Ekim 2026'da uygulandı)
 
+**Otomatik okundu** (uygulandı 18 Aralık 2026, `migrations/20261218100000_notifications_auto_read.sql`) Bir ebeveyn karar verdiğinde (onay, ret, ödül kararı, öneri, seans yanıtı) veya raporu açtığında ilgili bildirim tüm ebeveynlerde okundu olur; çocuğun mesajında yalnız okuyan ebeveynin bildirimi kapanır. Toplu öneri son karara kadar açık kalır. Uzmanın ekip daveti ve seans değişikliği isteği de yanıtlanınca kapanır.
+
 > SQL: `supabase/migrations/20261019130000_notifications.sql`. Bildirim satırlarını **yalnız sunucu tetikleyicileri** yazar; uygulamalar okur, okundu işaretler (`mark_notifications_read`), siler.
 > İşlemi yapan kişiye bildirim gitmez. Uzmana yalnız rızalı (`active`) paylaşım bildirilir; posta ve coin uzmana bildirilmez.
 

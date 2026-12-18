@@ -192,7 +192,7 @@ Deno.serve(async (req) => {
     if (error || ok !== true) return Response.json({ skipped: 'çocuk bildirimi kapalı, sessiz saat ya da bugün gönderildi' });
   }
   const { count } = await db.from('notifications').select('id', { count: 'exact', head: true })
-    .eq('user_id', n.user_id).is('read_at', null);
+    .eq('user_id', n.user_id).eq('app', n.app).is('read_at', null);
   // Çocuğa metin genel ve sakin: görev başlığı, ad, not gibi içerik bildirimde yer almaz (Apple HIG; Radesky 2022)
   const data = child ? { kind: n.kind, notification_id: n.id } : { ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
   // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Moyo Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)

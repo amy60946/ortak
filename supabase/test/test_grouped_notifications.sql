@@ -90,7 +90,11 @@ select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'clinic_suggestio
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 update public.clinic_task_suggestions set status = 'accepted', decided_at = now() where routine_position in (1, 2, 3, 4);
+select tst.check((select read_at is null from public.notifications where kind = 'clinic_suggestion'
+  and data ->> 'routine_group' = '00000000-0000-0000-0000-0000000077a1'), '2: son öneri beklerken paket açık');
 update public.clinic_task_suggestions set status = 'declined', decided_at = now() where routine_position = 5;
+select tst.check((select read_at is not null from public.notifications where kind = 'clinic_suggestion'
+  and data ->> 'routine_group' = '00000000-0000-0000-0000-0000000077a1'), '2: son kararla paket okundu');
 reset role;
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000d1', 'suggestion_decided') = 0, '2: kararlar sırada, uzmana henüz bildirim yok');
 select tst.check((select count(*) from public.suggestion_decision_queue) = 5, '2: beş karar sırada');
