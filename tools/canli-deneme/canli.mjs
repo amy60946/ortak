@@ -34,14 +34,20 @@ function skip(u,call,why=previous,expected='Başarılı yanıt') {
   record(u,call,expected,'ATLANDI','atlandı: '+why)
 }
 class Failure extends Error {}
+function errorSummary(data) {
+  const code=data?.code ?? data?.error_code ?? data?.error
+  const message=data?.message ?? data?.msg ?? data?.reason
+  return [typeof code==='string' && /^[a-zA-Z0-9_]{2,40}$/.test(code) ? code : '',
+    typeof message==='string' ? message.slice(0,120).replace(/[\r\n|]/g,' ') : ''].filter(Boolean).join(' · ')
+}
+const matchesHint = (data,hint) => data?.hint===hint || data?.message?.includes?.(hint)
 async function step(u,call,expected,fn,check=ok,ready=true) {
   if (!ready) return skip(u,call,previous,expected)
   try {
     const value = await fn()
     if (!check(value)) {
-      const reason=value?.error ?? value?.reason
-      throw new Failure(typeof reason==='string' && /^[a-z_]{2,45}$/.test(reason)
-        ? 'Beklenmeyen yanıt · '+reason : 'Beklenen değer bulunamadı')
+      const summary=errorSummary(value)
+      throw new Failure(summary ? 'Beklenmeyen yanıt · '+summary : 'Beklenen değer bulunamadı')
     }
     record(u,call,expected,'GEÇTİ')
     return value
@@ -66,9 +72,12 @@ async function http(u,path,method='GET',body,allowed=[],representation=false) {
   }
   if (!res.ok) {
     const code = data?.error_code || data?.code || String(res.status)
-    if (allowed.includes(code)) return {denied:code}
-    throw new Failure('HTTP '+res.status+(/^[a-zA-Z0-9_]{2,40}$/.test(code) ? ' '+code : ''))
+    if (typeof allowed==='function') {
+      if (allowed(data,res.status)) return {denied:code}
+    } else if (allowed.includes(code)) return {denied:code}
+    throw new Failure(['HTTP '+res.status,errorSummary(data)].filter(Boolean).join(' · '))
   }
+  if (typeof allowed==='function') throw new Failure('Beklenmeyen başarı · HTTP '+res.status)
   return data
 }
 function rpc(u,n,args={},expected='RPC başarılı',check=ok,ready=true,denied=[]) {
@@ -163,7 +172,7 @@ async function cleanup() {
 async function common(u) {
   const p_app=u.role
   if (u!==G) {
-    await rpc(u,'client_config',{p_app})
+    u.config=await rpc(u,'client_config',{p_app})
     await rpc(u,'legal_documents_for',{p_app},'Yasal metin listesi',list)
     await rpc(u,'legal_pending',{p_app},'Bekleyen metinler',list)
     await rpc(u,'legal_accept',{p_app,p_docs:[]},'Boş kabul reddedildi',has({denied:'P0001'}),true,['P0001'])
@@ -188,7 +197,8 @@ async function setup(joined) {
       await remove(P,'children',id)
     }
     const code=(await rpc(P,'create_invite_code',{p_kind:'parent',p_child_id:null},'Aile kodu',x=>x[0]?.code))?.[0].code
-    await rpc(B,'claim_clinic_invite',{p_key:code},'Klinik kodu değil',has({reason:'not_found'}))
+    await rpc(B,'claim_clinic_invite',{p_key:code},'HTTP 400 · invalid_code · not_found',ok,true,
+      (data,status)=>status===400 && has({error:'invalid_code',reason:'not_found'})(data))
     const join=await rpc(B,'join_family',{p_code:code},'Aynı aile',has({family_id:family}))
     await event(join,'parent_joined',[P],{profile_id:B.id})
   } else skip(B,'join_family','Önceki koşudan beri aynı ailede, ayrılma RPC’si yok')
@@ -540,9 +550,9 @@ async function goals() {
   await me(35,5,4)
   await rpc(G,'claim_weekly_goal',{},'Tekrar alınamaz',has({error:'already_claimed'}))
   const given=await rpc(P,'give_reward',{p_child_id:child,p_reward_id:reward,p_quantity:1},'Kalan üç',has({balance:3}))
-  await event(given,'reward_given',[G,P,B])
+  await event(given,'reward_given',[G,B])
   const penalty=await rpc(P,'deduct_sun_stones',{p_child_id:child,p_amount:1,p_note:'E2E'},'Kalan iki',has({balance:2}))
-  await event(penalty,'stones_deducted',[G,P,B])
+  await event(penalty,'stones_deducted',[G,B])
   await read(G,'sun_stone_ledger','select=id,amount,note,created_at&reason=eq.penalty&order=created_at.desc&limit=10','Bir taş düşüldü',contains({amount:-1}))
   await rpc(G,'spend_coins',{p_tx:uuid(),p_item_id:'food_apple',p_quantity:1},'Elma sonrası 32 inci',has({ok:true,balance:32}))
   const adult=await task('Ebeveyn adımı',false,true)
@@ -561,8 +571,7 @@ async function goals() {
   await state(notices,'task_done',parents,approved!==undefined)
   await rpc(G,'mark_notifications_read',{},'Oyun bildirimleri okundu',x=>Number.isInteger(x)&&x>=0)
 }
-async function training() {
-  phase='Ebeveyn eğitimi'
+async function lessonsForParent() {
   const lessons=await rpc(P,'family_lessons',{},'Ders kataloğu',x=>list(x.catalog))
   const p_key=lessons?.catalog.find(v=>v.status==='published')?.key
   if (p_key) {
@@ -571,24 +580,51 @@ async function training() {
     await rpc(P,'parent_lesson_practice',{p_key,p_day:today,p_done:true},'Bugün çalışıldı',has({ok:true}),!!started)
     await rpc(P,'parent_lesson_finish',{p_key},'Ders bitti',ok,!!started)
   } else if (lessons) exclude('parent_lesson_start parent_lesson_open parent_lesson_practice parent_lesson_finish','Yayımlanmış ders yok')
-  const t=await write(C,'parent_trainings',{clinic_id:C.cid,link_id:link,created_by:C.id,parent_id:P.id,parent_name:'Deneme Bir',
-    title:'E2E Eğitim',status:'draft',started_at:now(),updated_at:now(),seen_at:now()})
+}
+async function training() {
+  phase='Ebeveyn eğitimi'
+  const off='özellik kapalı'
+  const parentOff=P.config?.flags && P.config.flags.parent_training!==true
+  const clinicianOff=C.config?.flags && C.config.flags.parent_training!==true
+  if (parentOff) {
+    await rpc(P,'family_lessons',{},'42501 · feature_off',ok,true,
+      data=>data?.code==='42501' && matchesHint(data,'feature_off'))
+    for (const action of ['start','open','practice','finish']) skip(P,'parent_lesson_'+action,off)
+  } else await lessonsForParent()
+
+  const draft={clinic_id:C.cid,link_id:link,created_by:C.id,parent_id:P.id,parent_name:'Deneme Bir',
+    title:'E2E Eğitim',status:'draft',started_at:now(),updated_at:now(),seen_at:now()}
+  if (clinicianOff) {
+    await step(C,'POST parent_trainings','42501 · RLS reddi',()=>
+      http(C,'/rest/v1/parent_trainings','POST',draft,
+        data=>data?.code==='42501' && /row-level security/i.test(data.message),true),ok,!!C.token && !missing(draft))
+    for (const call of ['POST parent_training_modules','POST parent_training_tasks','POST parent_training_todos',
+      'PATCH parent_trainings','clinic_training_remind','DELETE parent_trainings']) skip(C,call,off)
+  }
+  if (parentOff || clinicianOff) {
+    for (const call of ['family_trainings','family_training_module_complete','family_training_log',
+      'family_training_todo_set','family_kept_trainings']) skip(P,call,off)
+    for (const kind of ['training_assigned','training_reminder']) skip(P,'GET notifications',off,kind)
+    for (let i=0;i<3;i++) skip(C,'GET notifications',off,'training_activity')
+  }
+  if (clinicianOff) return
+  const t=await write(C,'parent_trainings',draft)
   const training_id=t?.[0].id
   const mod=await write(C,'parent_training_modules',{training_id,item_key:'baslarken_r',position:0})
   const exercise=await write(C,'parent_training_tasks',{training_id,title:'E2E Tekrar',measure:'frequency',position:0})
   const todo=await write(C,'parent_training_todos',{training_id,title:'E2E Oku'})
   const active=await write(C,'parent_trainings',{status:'active',activated_at:now()},'PATCH','id=eq.'+training_id)
-  await event(active,'training_assigned',[P])
-  await rpc(P,'family_trainings',{},'Atanan eğitim',contains({id:training_id}),!!active)
+  if (!parentOff) await event(active,'training_assigned',[P])
+  if (!parentOff) await rpc(P,'family_trainings',{},'Atanan eğitim',contains({id:training_id}),!!active)
   const remind=await rpc(C,'clinic_training_remind',{p_training:training_id},'Hatırlatma',x=>x===true,!!active)
-  await event(remind,'training_reminder',[P])
-  for (const [n,args] of [
+  if (!parentOff) await event(remind,'training_reminder',[P])
+  if (!parentOff) for (const [n,args] of [
     ['family_training_module_complete',{p_module:mod?.[0].id,p_answers:null,p_correct:null,p_total:null}],
     ['family_training_log',{p_task:exercise?.[0].id,p_day:null,p_count:2,p_successes:null,p_attempts:null,p_minutes:null,p_reflection:''}],
     ['family_training_todo_set',{p_todo:todo?.[0].id,p_done:true,p_rating:4,p_reflection:''}]
   ]) await event(await rpc(P,n,args,'Eğitim ilerledi',ok,!!active),'training_activity',[C])
   if (t) await remove(C,'parent_trainings',training_id)
-  await rpc(P,'family_kept_trainings')
+  if (!parentOff) await rpc(P,'family_kept_trainings')
 }
 async function revoke() {
   phase='Rıza geri çekme'
@@ -671,7 +707,12 @@ async function run() {
   if (!await cleanup()) return
   try {
     for (const u of [P,B,C]) { await baseline(u); await common(u) }
-    await rpc(P,'create_guest_pass',{},'Misafir kodu',x=>!!x.code)
+    const config=P.config
+    const referral=config?.billing?.referral ?? config?.app?.billing?.referral ?? config?.flags?.referral ?? config?.app?.referral
+    if (config && !referral)
+      await rpc(P,'create_guest_pass',{},'P0001 · referral_off',ok,true,
+        data=>data?.code==='P0001' && matchesHint(data,'referral_off'))
+    else await rpc(P,'create_guest_pass',{},'Misafir kodu',x=>!!x.code)
     await setup(family===B.family)
     if (child&&G.token) {
       await work()
