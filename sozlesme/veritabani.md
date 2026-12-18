@@ -196,7 +196,7 @@ Realtime'a eklenecekler: `clinic_links`, `clinic_task_suggestions`, `abc_events`
 
 ## 5. Bildirimler ve çoklu çocuk paylaşımı (19 Ekim 2026'da uygulandı)
 
-**Otomatik okundu** (öneri, `20261218100000_notifications_auto_read.sql`) Kaynak kayıttaki karar veya okuma, aynı uygulama ve olaya ait okunmamış satırlara aile genelinde (mesajda yalnız okuyan ebeveyn) veya ilgili uzmanda `read_at = now()` yazar. Push rozeti kullanıcı ve uygulama bazında sayılır.
+**Otomatik okundu** (uygulandı 18 Aralık 2026, `migrations/20261218100000_notifications_auto_read.sql`) Kaynak kayıttaki karar veya okuma, aynı uygulama ve olaya ait okunmamış satırlara aile genelinde (mesajda yalnız okuyan ebeveyn) veya ilgili uzmanda `read_at = now()` yazar. Push rozeti kullanıcı ve uygulama bazında sayılır.
 
 SQL: `supabase/migrations/20261019120000_clinic_children.sql`, `20261019130000_notifications.sql`. Akış: `akislar.md` 7–8.
 
