@@ -96,12 +96,12 @@ select tst.check((select count(*) from public.child_reminder_log where day = '20
                    and task_id in ('00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000f2')) = 2,
                  'iki adım aynı bildirimle kayıtlı');
 select tst.check(public.child_reminders_run('2026-11-07 05:06+00') = 0, '08:06: yeniden gönderilmez');
-select tst.check(public.child_reminders_run('2026-11-07 05:22+00') = 0, '08:22: gruba giren 08:20 adımı ayrıca gitmez');
-
 -- 08:10 adımı çocuk saatinden önce yaptı
 insert into public.completions (task_id, child_id, family_id, date, status)
 values ('00000000-0000-0000-0000-0000000000f4', '00000000-0000-0000-0000-00000000c001', (select v::uuid from tst.kv where k = 'fid'), '2026-11-07', 'pending');
 select tst.check(public.child_reminders_run('2026-11-07 05:12+00') = 0, '08:12: yapılan adım için hatırlatma yok');
+select tst.check(public.child_reminders_run('2026-11-07 05:22+00') = 0, '08:22: gruba giren 08:20 adımı ayrıca gitmez');
+
 select tst.check((select skipped from public.child_reminder_log where task_id = '00000000-0000-0000-0000-0000000000f4') = 'done', 'kayıt: yapıldı');
 select tst.check(public.child_reminders_run('2026-11-07 05:50+00') = 1, '08:50: 08:45 adımı (30 dk dışı) ikinci hatırlatma');
 select tst.check(public.child_reminders_run('2026-11-07 15:05+00') = 0, '18:05: günlük sınır (2) doldu');
