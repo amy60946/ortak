@@ -202,12 +202,15 @@ select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'day_complete', '
   'kapalıyken Anne''nin listesinde var, push yok');
 select tst.check((tst.last('00000000-0000-0000-0000-0000000000a2', 'day_complete', '00000000-0000-0000-0000-00000000c002')).push, 'Baba''ya push (çocuk başına ayrı gün)');
 
--- "Yapamam" olan gün tamamlanmış sayılmaz
+-- "Yapamam" da yanıt sayılır (19 Aralık 2026, proposed/20261219100000_day_complete_declined.sql): gün biter, metin "bitirdi"
 select tst.as_user('00000000-0000-0000-0000-0000000000c3');
 select public.child_set_status('00000000-0000-0000-0000-000000007a05', tst.day(), 'pending');
 select public.child_set_status('00000000-0000-0000-0000-000000007a06', tst.day(), 'declined');
-select tst.check(tst.n('00000000-0000-0000-0000-0000000000a2', 'day_complete', '00000000-0000-0000-0000-00000000c003') = 0, '"Yapamam" varken gün bildirimi yok');
-select tst.check(tst.marked('00000000-0000-0000-0000-00000000c003') is null, 'gün işaretlenmedi');
+select tst.check(tst.n('00000000-0000-0000-0000-0000000000a2', 'day_complete', '00000000-0000-0000-0000-00000000c003') = 1
+             and (tst.last('00000000-0000-0000-0000-0000000000a2', 'day_complete', '00000000-0000-0000-0000-00000000c003')).title like '% bugünün adımlarını bitirdi'
+             and (tst.last('00000000-0000-0000-0000-0000000000a2', 'day_complete', '00000000-0000-0000-0000-00000000c003')).body like '%1 adımı yapamadı.',
+  '"Yapamam" olan gün de biter: tek bildirim, "bitirdi" ve yapılamayan sayısı');
+select tst.check(tst.marked('00000000-0000-0000-0000-00000000c003') = tst.day(), 'gün işaretlendi');
 
 -- açınca yeniden push; öteki türler etkilenmez
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
