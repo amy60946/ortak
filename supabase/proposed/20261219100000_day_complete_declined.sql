@@ -43,7 +43,8 @@ begin
   perform public.notify_parents(new.family_id, 'day_complete',
     public.child_name(new.child_id) || case when declined > 0 then ' bugünün adımlarını bitirdi' else ' bugünün adımlarını tamamladı' end,
     coalesce(body, ''),
-    jsonb_build_object('child_id', new.child_id, 'date', new.date, 'steps', planned, 'pending', waiting, 'declined', declined),
+    jsonb_build_object('child_id', new.child_id, 'date', new.date, 'steps', planned, 'pending', waiting)
+      || case when declined > 0 then jsonb_build_object('declined', declined) else '{}'::jsonb end,   -- eski biçim aynı kalır
     new.child_id);
   return null;
 end $$;
