@@ -72,14 +72,15 @@ select public.child_set_status('00000000-0000-0000-0000-000000007a03', public.tr
 reset role;
 select tst.check((select count(*) from tst.day('00000000-0000-0000-0000-00000000c002')) = 1, '2: fikrini değiştirse de ikinci gün bildirimi yok');
 
--- 3. Ada: hepsi Yapamam → gün bildirimi yok (her biri için "yapamadı" zaten gitti)
+-- 3. Ada: hepsi Yapamam → yine tek özet bildirimi (adım başı "yapamadı" varsayılanda telefona gitmez)
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000c3');
 select public.child_set_status('00000000-0000-0000-0000-000000007a01', public.tr_today(), 'declined');
 select public.child_set_status('00000000-0000-0000-0000-000000007a02', public.tr_today(), 'declined');
 select public.child_set_status('00000000-0000-0000-0000-000000007a03', public.tr_today(), 'declined');
 reset role;
-select tst.check((select count(*) from tst.day('00000000-0000-0000-0000-00000000c003')) = 0, '3: hepsi Yapamam ise gün bildirimi yok');
+select tst.check((select count(*) = 1 and min(title) = 'Ada bugün adımlarını yapamadı' and min(body) = '3 adımı yapamadı.'
+                  from tst.day('00000000-0000-0000-0000-00000000c003')), '3: hepsi Yapamam ise tek özet, metin');
 
 -- 4. Yapamamsız gün eski metinle
 select tst.check(exists (select 1 from pg_proc where proname = 'completions_notify_day'), '4: işlev var');
