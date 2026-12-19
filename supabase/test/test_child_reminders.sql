@@ -1,4 +1,4 @@
--- Çocuğa hatırlatma bildirimi (proposed/20261219130000_child_reminders.sql; kullanıcı kararı 19 Aralık 2026).
+-- Çocuğa hatırlatma bildirimi (migrations/20261219130000_child_reminders.sql; kullanıcı kararı 19 Aralık 2026).
 -- Türkiye saati = UTC+3. 7 Kasım 2026 Cumartesi.
 \set ON_ERROR_STOP on
 
