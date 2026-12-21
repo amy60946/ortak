@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handle, purge, same, type Row } from './index.ts';
 
-const SECRET = 'deneme-anahtari-0123456789';
+const SECRET = 'x'.repeat(24);
 function fake(rows: Row[], bad: string[] = []) {
   const gone: string[] = [];
+  const claimed = new Set<number>();
   return {
     gone, rows,
-    take: async (n: number) => rows.slice(0, n),
+    take: async (n: number) => { const r = rows.filter((x) => !claimed.has(x.id)).slice(0, n); r.forEach((x) => claimed.add(x.id)); return r; },
     remove: async (b: string, p: string[]) => { if (bad.includes(b)) throw new Error('x'); gone.push(...p.map((x) => `${b}:${x}`)); },
     done: async (ids: number[]) => { for (const id of ids) rows.splice(rows.findIndex((r) => r.id === id), 1); },
   };
@@ -25,6 +26,12 @@ test('bir kovadaki hata ötekini durdurmaz, hatalı satır kuyrukta kalır', asy
   const d = fake([{ id: 1, bucket: 'mail', path: 'a' }, { id: 2, bucket: 'abc', path: 'b' }], ['mail']);
   assert.deepEqual(await purge(d), { removed: 1, failed: 1 });
   assert.deepEqual(d.rows.map((r) => r.id), [1]);
+});
+
+test('silinemeyen 100 dosya sonrakini bekletmez', async () => {
+  const d = fake([...many(100), { id: 101, bucket: 'abc', path: 's' }], ['mail']);
+  assert.deepEqual(await purge(d), { removed: 1, failed: 100 });
+  assert.deepEqual(d.gone, ['abc:s']);
 });
 
 test('anahtarsız, yanlış anahtarlı ya da anahtarı ayarlanmamış çağrı hiçbir şey yapmaz', async () => {

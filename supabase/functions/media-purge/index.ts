@@ -23,10 +23,11 @@ export function same(a: string, b: string): boolean {
   return diff === 0;
 }
 
-// Kuyruk satırı yalnız dosya gerçekten silinince düşer. Bir kovadaki hata ötekini durdurmaz; hata olunca tur biter, 10 dk sonra yeniden denenir.
+// Kuyruk satırı yalnız dosya gerçekten silinince düşer. Alınan satır veritabanında 15 dakika sahiplenilir:
+// silinemeyen satır sonraki satırları bekletmez, süresi dolunca yeniden denenir.
 export async function purge(deps: Deps): Promise<{ removed: number; failed: number }> {
   let removed = 0, failed = 0;
-  for (let round = 0; round < ROUNDS && !failed; round++) {
+  for (let round = 0; round < ROUNDS; round++) {
     const rows = await deps.take(BATCH);
     if (!rows.length) break;
     for (const bucket of BUCKETS) {

@@ -124,7 +124,7 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
     if (p.name === 'UID') cur.uid = p.value.trim();
     else if (p.name === 'SUMMARY') cur.summary = unesc(p.value).slice(0, 200);
     else if (p.name === 'STATUS') cur.cancelled = p.value.trim().toUpperCase() === 'CANCELLED';
-    else if (p.name === 'DTSTART') { const v = toMs(p, fallbackTz); cur.start = v === null ? NaN : v; if (p.params.TZID) cur.tz = normalizeTz(p.params.TZID); }
+    else if (p.name === 'DTSTART') { const v = toMs(p, fallbackTz); cur.start = v === null ? NaN : v; if (p.params.TZID) cur.tz = normalizeTz(p.params.TZID); else if (/Z$/i.test(p.value.trim())) cur.tz = 'UTC'; }
     else if (p.name === 'DTEND') { const v = toMs(p, fallbackTz); if (v !== null && !Number.isNaN(cur.start)) cur.dur = v - cur.start; else if (v !== null) (cur as Raw & { endMs?: number }).endMs = v; }
     else if (p.name === 'DURATION') cur.dur = durMs(p.value);
     else if (p.name === 'RRULE') cur.rrule = Object.fromEntries(p.value.split(';').map((kv) => { const [k, v] = kv.split('='); return [k.toUpperCase(), v ?? '']; }));
@@ -188,11 +188,11 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
         const dim = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
         const firstDow = base.getUTCDay();
         const days = nth.length
-          ? nth.map(({ k, dow }) => {
+          ? [...new Set(nth.map(({ k, dow }) => {
             const first = 1 + ((dow - firstDow + 7) % 7);
             const last = first + 7 * Math.floor((dim - first) / 7);
             return k > 0 ? first + 7 * (k - 1) : last + 7 * (k + 1);
-          }).filter((d) => d >= 1 && d <= dim).sort((a, b) => a - b)
+          }))].filter((d) => d >= 1 && d <= dim).sort((a, b) => a - b)   // 4MO ve -1MO aynı gün olabilir
           : p.d <= dim ? [p.d] : [];
         for (const d of days) {
           const t = zoned(base.getUTCFullYear(), base.getUTCMonth() + 1, d, p.h, p.mi, p.s, r.tz);

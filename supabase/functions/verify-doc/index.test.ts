@@ -19,6 +19,7 @@ test('200 belgeden fazlası da silinir', async () => {
   assert.deepEqual(await drainTrash(db(260)), { removed: 260, remaining: false });
 });
 test('sınırı aşarsa kalan olduğu söylenir', async () => {
+  assert.deepEqual(await drainTrash(db(1000)), { removed: 1000, remaining: false });
   assert.deepEqual(await drainTrash(db(1001)), { removed: 1000, remaining: true });
 });
 test('kuyruk okunamaz ya da güncellenemezse başarı sayılmaz', async () => {

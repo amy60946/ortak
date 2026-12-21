@@ -28,7 +28,9 @@ export async function drainTrash(db: any): Promise<{ removed: number; remaining:
     if (doneError) throw new Error('Silme kuyruğu güncellenemedi');
     removed += rows.length;
   }
-  return { removed, remaining: true };
+  const { data, error } = await db.rpc('storage_trash_take', { p_bucket: 'verify', p_limit: 1 });
+  if (error) throw new Error('Silme kuyruğu okunamadı');
+  return { removed, remaining: (data ?? []).length > 0 };
 }
 
 // CORS-BAŞ (aynı blok sekiz işlevde; supabase/functions/cors.test.ts karşılaştırır, birini değiştirirsen hepsini değiştir)

@@ -37,6 +37,8 @@ begin
     raise exception 'Yalnız bugünün adımı tekrar denenebilir' using hint = 'retry_past';
   end if;
   -- Ekranda görülen durum ('none': kayıt yok). Çocuk geri aldıysa ya da öteki ebeveyn karar verdiyse yazılmaz.
+  -- Kilit: kayıt henüz yokken iki ebeveyn aynı anda karar verirse ikincisi birincinin sonucunu görür.
+  perform pg_advisory_xact_lock(hashtext('completion:' || p_task_id || p_child_id || p_date));
   if p_expected is not null then
     select c.status into cur from public.completions c
      where c.task_id = p_task_id and c.child_id = p_child_id and c.date = p_date for update;

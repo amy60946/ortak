@@ -35,3 +35,13 @@ test('aylık: ayın 31\'i olmayan ay atlanır', () => {
   assert.deepEqual(starts(cal('DTSTART;TZID=Europe/Istanbul:20261231T100000', 'RRULE:FREQ=MONTHLY')),
     ['2026-12-31T07:00:00.000Z', '2027-01-31T07:00:00.000Z']);
 });
+
+const at = (dt: string, rule: string) => expand(`BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:u\r\nDTSTART${dt}\r\nRRULE:${rule}\r\nEND:VEVENT\r\nEND:VCALENDAR`,
+  Date.UTC(2026, 0, 1), Date.UTC(2026, 11, 31)).map((o) => o.start.slice(0, 16));
+
+test('UTC başlangıçlı aylık tekrar UTC gününe göre açılır', () => {
+  assert.deepEqual(at(':20260210T223000Z', 'FREQ=MONTHLY;BYDAY=2TU;COUNT=2'), ['2026-02-10T22:30', '2026-03-10T22:30']);
+});
+test('aynı güne düşen iki sıra tek etkinliktir', () => {
+  assert.deepEqual(at(':20260223T100000Z', 'FREQ=MONTHLY;BYDAY=4MO,-1MO;COUNT=2'), ['2026-02-23T10:00', '2026-03-23T10:00']);
+});

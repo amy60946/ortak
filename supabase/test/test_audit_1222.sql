@@ -77,6 +77,21 @@ select tst.check(tst.trash() = '{}', 'ad değişince fotoğraf silinmez');
 update public.children set avatar = 'photo:' || tst.fam('a1') || '/p2.jpg' where id = tst.u('c1');
 select tst.check(tst.trash() = array['mail:' || tst.fam('a1') || '/p1.jpg'], 'eski çocuk fotoğrafı kuyrukta');
 delete from public.storage_trash;
+-- kuyruktaki fotoğraf geri yazılırsa kuyruktan düşer; silinmekteyken geri yazılamaz; sahiplenilen satır hemen yeniden verilmez
+update public.children set avatar = 'kedi' where id = tst.u('c1');
+update public.children set avatar = 'photo:' || tst.fam('a1') || '/p2.jpg' where id = tst.u('c1');
+select tst.check(tst.trash() = '{}', 'geri yazılan fotoğraf kuyruktan düşer');
+update public.children set avatar = 'kedi' where id = tst.u('c1');
+set role service_role;
+select tst.check((select count(*) from public.media_trash_take(10)) = 1, 'silinmek üzere alındı');
+select tst.check((select count(*) from public.media_trash_take(10)) = 0, 'sahiplenilen satır 15 dakika yeniden verilmez');
+reset role;
+select tst.fails($$update public.children set avatar = 'photo:' || tst.fam('a1') || '/p2.jpg' where id = tst.u('c1')$$, 'silinmekte olan dosya geri yazılamaz', 'media_gone');
+update public.storage_trash set claimed_at = now() - interval '20 minutes';
+set role service_role;
+select tst.check((select count(*) from public.media_trash_take(10)) = 1, 'süresi dolan satır yeniden denenir');
+reset role;
+delete from public.storage_trash;
 -- aile silinince basamaklı silinen kayıtların dosyaları
 insert into public.messages (family_id, child_id, sender, sender_id, kind, media_path) values (tst.fam('a9'), tst.u('c9'), 'parent', tst.u('a9'), 'image', tst.fam('a9') || '/z.jpg');
 insert into tst.kv values ('f9', tst.fam('a9')::text);
