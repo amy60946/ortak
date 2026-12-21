@@ -68,7 +68,13 @@ Panelde görünen gerçek aile sayısı iç bilgidir; kuruma yalnız `admin_org_
 | 7 Yenileme | Bitişe 60 gün kala panel uyarır; yeni tarih ve tutar ya da bitiriş | `yenileme` |
 | 8 Bitiş | Aşama `bitti`: kodlar çalışmaz, 30 gün geçiş, 90 gün sonra silme | `bitti` |
 
-Pilot önerisi: tek okul ya da merkez ve tek işveren, 3 ay. Ölçüt: okulda bağlanan aile ve haftalık etkin uzman; işverende katılan aile ve ikinci ayda da açan aile. Sağlık, başarı ya da verim iddiası ölçülmez ve yazılmaz.
+Pilot önerisi: tek okul ya da merkez ve tek işveren.
+
+- **Süre:** takvim çeyreğinin ilk iki haftasında başlar, çeyrek bittikten bir ay sonra biter (ör. 1 Nisan – 31 Temmuz). Özet çeyrek bitince hazırlanır, karar son ayda verilir. Pilot çeyrek sonunda bitirilmez: süresi dolan sözleşme uzatılamaz, yeniden açılınca kod ve katılımlar sıfırlanır. Çeyrek ortasında başlamak yasak değildir, yalnız ilk özet daha az günü kapsar.
+- **Ölçüt (yalnız sistemin verdiği sayılar):** okul ve merkezde kurumun uzmanlarına bağlı aile (`linked_families`) ve ekibe katılan uzman sayısı (panelde, iç bilgi). İşverende katılan aile (`joined`) ve adım onaylayan aile (`approving`). `opened` ölçüt değildir: katıldığı gün uygulamayı açan aile de sayılır, yani kullanımın sürdüğünü göstermez.
+- 10'dan az aile özette gizli kalır; o durumda karar görüşmeyle verilir, sayı ayrıca söylenmez.
+- "İkinci ayda da açan aile" ve "haftalık etkin uzman" için yeni sayı üretilmez: her ek kırılım küçük grupta kişiyi belli etme riskini artırır.
+- Sağlık, başarı ya da verim iddiası ölçülmez ve yazılmaz.
 
 ## 6. Açmadan önce
 
