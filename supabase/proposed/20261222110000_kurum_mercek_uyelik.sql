@@ -9,7 +9,8 @@
 
 -- access_until: kurumun kendi abonelik satırından (billing_apply('manual', 'org:<kurum>:<klinik>')), clinics.period_end'ten değil:
 -- klinikte aynı anda başka bir abonelik (ör. App Store) varsa onun tarihi kuruma yazılmasın (Codex incelemesi, 22 Aralık 2026).
--- ended: aşama 'bitti' ya da sözleşme bitiş günü İstanbul takvimiyle geçmiş (geçiş dönemi); active: kurum aboneliği hâlâ etkin.
+-- ended: aşama 'bitti' ya da sözleşme bitiş günü İstanbul takvimiyle geçmiş (geçiş dönemi); active: kurum aboneliği bugün erişim veriyor
+-- (bitişte satır 'canceled' olur ama period_end'e kadar erişim sürer).
 -- Bir klinik birden çok kuruma bağlıysa sözleşmesi en geç biten döner.
 create or replace function public.clinic_org_plan()
 returns json language sql stable security definer set search_path = '' as $$
@@ -22,7 +23,7 @@ returns json language sql stable security definer set search_path = '' as $$
     'starts_on', o.starts_on,
     'ends_on', o.ends_on,
     'ended', o.stage = 'bitti' or (o.ends_on is not null and o.ends_on < (now() at time zone 'Europe/Istanbul')::date),
-    'active', coalesce(s.status = 'active' and (s.period_end is null or s.period_end > now()), false),
+    'active', coalesce(s.status in ('active', 'canceled') and s.period_end > now(), false),
     'access_until', s.period_end)
   from public.org_clinics oc
   join public.orgs o on o.id = oc.org_id
