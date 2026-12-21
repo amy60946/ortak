@@ -7,6 +7,10 @@
 -- satın alma düğmesi göstermez. Yalnız seçili çalışma alanının etkin üyesi okur; başka ekip ya da aile hiçbir şey almaz.
 -- Fiyat, kontenjan, iletişim ve denetim maddeleri dönmez.
 
+-- access_until: kurumun kendi abonelik satırından (billing_apply('manual', 'org:<kurum>:<klinik>')), clinics.period_end'ten değil:
+-- klinikte aynı anda başka bir abonelik (ör. App Store) varsa onun tarihi kuruma yazılmasın (Codex incelemesi, 22 Aralık 2026).
+-- ended: aşama 'bitti' ya da sözleşme bitiş günü İstanbul takvimiyle geçmiş (geçiş dönemi); active: kurum aboneliği hâlâ etkin.
+-- Bir klinik birden çok kuruma bağlıysa sözleşmesi en geç biten döner.
 create or replace function public.clinic_org_plan()
 returns json language sql stable security definer set search_path = '' as $$
   select json_build_object(
@@ -17,14 +21,19 @@ returns json language sql stable security definer set search_path = '' as $$
     'stage', o.stage,
     'starts_on', o.starts_on,
     'ends_on', o.ends_on,
-    'access_until', c.period_end)
+    'ended', o.stage = 'bitti' or (o.ends_on is not null and o.ends_on < (now() at time zone 'Europe/Istanbul')::date),
+    'active', coalesce(s.status = 'active' and (s.period_end is null or s.period_end > now()), false),
+    'access_until', s.period_end)
   from public.org_clinics oc
   join public.orgs o on o.id = oc.org_id
   join public.billing_plans p on p.id = oc.plan_id
-  join public.clinics c on c.id = oc.clinic_id
+  left join public.billing_subscriptions s
+    on s.clinic_id = oc.clinic_id and s.source = 'manual' and s.external_id = 'org:' || oc.org_id || ':' || oc.clinic_id
   where oc.clinic_id = public.my_clinic_id()
     and exists (select 1 from public.clinic_members m
                  where m.clinic_id = oc.clinic_id and m.clinician_id = auth.uid() and m.status = 'active')
+  order by o.ends_on desc nulls last
+  limit 1
 $$;
 revoke execute on function public.clinic_org_plan() from public, anon;
 grant execute on function public.clinic_org_plan() to authenticated;

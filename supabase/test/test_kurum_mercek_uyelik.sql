@@ -57,8 +57,28 @@ select tst.check((public.clinician_me() ->> 'seat_limit')::int = 25 and public.c
 select tst.check(public.clinic_org_plan()::text not like '%quota%' and public.clinic_org_plan()::text not like '%fee%'
                  and public.clinic_org_plan()::text not like '%contact%', 'kontenjan, fiyat ve iletişim dönmez');
 
+select tst.check((public.clinic_org_plan() ->> 'active')::boolean and not (public.clinic_org_plan() ->> 'ended')::boolean,
+                 'süren anlaşma: etkin, bitmemiş');
+
+-- Aynı klinikte daha geç biten başka bir abonelik (ör. App Store Klinik): erişim bitişi kurumun kendi satırından gelir
+reset role;
+select public.billing_apply('revenuecat', 'd1:clinic_yearly', (select v::uuid from tst.kv where k='c1'), 'clinic_yearly', 'active',
+                            now() + interval '800 days', true);
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000d1');
+select tst.check((public.clinic_org_plan() ->> 'access_until')::timestamptz < now() + interval '400 days',
+                 'access_until başka aboneliğin tarihini almaz');
+reset role;
+select public.billing_apply('revenuecat', 'd1:clinic_yearly', (select v::uuid from tst.kv where k='c1'), 'clinic_yearly', 'expired',
+                            now() - interval '1 day', false);
+set role authenticated;
+
 select tst.as_user('00000000-0000-0000-0000-0000000000d2');
 select tst.check(public.clinic_org_plan() is null, 'başka klinikteki uzman görmez');
+-- başka kliniğin kimliğini x-clinic-id başlığıyla seçmek işe yaramaz (üye değil)
+select set_config('request.headers', json_build_object('x-clinic-id', (select v from tst.kv where k='c1'))::text, false);
+select tst.check(public.clinic_org_plan() is null, 'üyesi olmadığı kliniği başlıkla seçen uzman görmez');
+select set_config('request.headers', '', false);
 select tst.as_user(tst.u(1));
 select tst.check(public.clinic_org_plan() is null, 'ebeveyn görmez');
 set role anon;
@@ -71,4 +91,6 @@ select tst.as_user('00000000-0000-0000-0000-0000000000d1');
 select tst.check(public.clinic_org_plan() ->> 'stage' = 'bitti'
                  and (public.clinic_org_plan() ->> 'access_until')::timestamptz between now() + interval '29 days' and now() + interval '32 days',
                  'bitişte aşama ve 30 günlük geçiş görünür');
+select tst.check((public.clinic_org_plan() ->> 'ended')::boolean and (public.clinic_org_plan() ->> 'active')::boolean,
+                 'geçiş döneminde: bitti, erişim sürüyor');
 reset role;
