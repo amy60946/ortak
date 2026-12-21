@@ -33,8 +33,11 @@ update public.user_activity set sessions = sessions + 1 where user_id = '0000000
 select tst.check((select count(*) from public.traffic_log where action = 'session' and ip = '203.0.113.9') = 1, 'farklı IP kaydı');
 
 -- Moyo Oyun açılışı kaydedilir
-insert into public.user_activity (user_id, app, sessions, active_days) values ('00000000-0000-0000-0000-0000000000a1', 'child', 1, 1);
-select tst.check((select count(*) from public.traffic_log where app = 'child' and action = 'session') = 1, 'Oyun açılışı kaydı');
+-- (user_activity_guard: çocuk satırı yalnız bağlı çocuk cihazı için yazılır)
+insert into auth.users (id, is_anonymous) values ('00000000-0000-0000-0000-0000000000d1', true);
+update public.children set user_id = '00000000-0000-0000-0000-0000000000d1' where id = '00000000-0000-0000-0000-00000000c001';
+insert into public.user_activity (user_id, app, sessions, active_days) values ('00000000-0000-0000-0000-0000000000d1', 'child', 1, 1);
+select tst.check((select count(*) from public.traffic_log where app = 'child' and action = 'session' and user_id = '00000000-0000-0000-0000-0000000000d1') = 1, 'Oyun açılışı kaydı');
 select set_config('request.headers', '{"cf-connecting-ip":"203.0.113.7"}', false);
 
 -- Moyo Mercek açılışı kaydedilmez
