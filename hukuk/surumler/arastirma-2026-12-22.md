@@ -6,7 +6,7 @@
 
 | # | Soru | Sonuç | Avukat gerekir mi |
 |---|---|---|---|
-| 1 | Standart sözleşme imzalanmayan sağlayıcılar (md. 9) | Hukuk net, soru kapandı. Sağlayıcının DPA'sı (AB SCC) md. 9'u karşılamaz. Google ve Supabase için Türkiye standart sözleşmesi yolu var. Apple için yol yok: belgelenmiş kalan risk | Hayır. Avukat Apple'ı imzaya zorlayamaz; karar ürün ve risk kararı |
+| 1 | Standart sözleşme imzalanmayan sağlayıcılar (md. 9) | Hukuk net, soru kapandı. Sağlayıcının DPA'sı (AB SCC) md. 9'u karşılamaz. Supabase için Türkiye standart sözleşmesi yolu var. Apple (APNs) ve Google FCM için yol yok: belgelenmiş kalan risk | Hayır. Avukat Apple'ı imzaya zorlayamaz; karar ürün ve risk kararı |
 | 2 | Hatırlatma sıklığı artışı yeniden onay ister mi (32 d) | Kapandı. Açık rıza gerekmez; amaç genişlediği için aydınlatma işlemeden önce yenilenir | Hayır |
 | 3 | "Hatırlatma etkisiz" notu davranış çıkarımı mı (32 e) | Kapandı, koşullu. KVKK md. 11/1-g'nin "aleyhe sonuç" şartı oluşmuyor; aydınlatmaya yazılması yeterli | Hayır |
 | 4a | 7578 s. Kanun: Moyo Oyun "oyun platformu" mu | Kapandı. Yükümlülükler mağazalara; biz oyun geliştiriciyiz | Hayır |
@@ -26,7 +26,7 @@
 | Sağlayıcı | Türkiye standart sözleşmesi | Kanıt | Yapılacak |
 |---|---|---|---|
 | Supabase | Sunuyor (veri sorumlusundan veri işleyene; `48`) | `48` 2. bölüm | İmzala, 5 iş günü içinde Kurum'a bildir (KEP ya da bildirim modülü). Uzman kayıtlarında rolümüz veri işleyen olduğundan bu kayıtlar için kalan küçük boşluk not edilir |
-| Google (FCM) | Google Cloud Veri İşleme Eki, Ek 3 "Turkey" bölümü: fatura adresi Türkiye olan müşteriye Türkiye standart sözleşmesi isteğe bağlı koşul olarak sunuluyor; bildirim müşteride (5 iş günü) | https://cloud.google.com/terms/data-processing-addendum (Turkey alt bölümü özet üzerinden okundu, konsolda doğrulanmalı). Firebase Veri İşleme Koşulları Türkiye'yi anmıyor: https://firebase.google.com/terms/data-processing-terms | Firebase projesini Türkiye adresli Google Cloud faturalandırma hesabına bağla, konsolda Türkiye standart sözleşmesini kabul et, FCM'nin kapsamda olduğunu doğrula, bildir |
+| Google (FCM) | Yok. Google Cloud Veri İşleme Eki'nin Ek 3 "Turkey" bölümü (fatura adresi Türkiye olana isteğe bağlı Türkiye standart sözleşmesi) Google Cloud hizmetleri içindir; FCM Firebase Veri İşleme Koşullarına bağlı ve bu koşullarda Türkiye yok (`saglayici-sozlesme-2026-12-14.md` 25) | https://firebase.google.com/terms/data-processing-terms | Apple ile aynı: kalan risk. Android yayına girmeden Google'a talep gönderilir; ret dosyalanır |
 | Apple (APNs) | Yok. Geliştirici sözleşmesi Ek 1: bildirimleri Apple değil geliştirici gönderir; bildirim ve onay yükümlülükleri geliştiricidedir. Apple'ın Türkiye standart sözleşmesi bulunamadı | Apple Developer Program License Agreement, 3.3.7(C) ve Attachment 1 (5.3, 5.6, 4) | Yol yok. **Kabul edilen kalan risk** olarak kaydedilir. Azaltma: bildirimde ad, sağlık ya da davranış bilgisi yok (yapıldı), aydınlatmada Apple açıkça yazılı (yapıldı) |
 | RevenueCat, Resend, Cloudflare | Belirsiz | `48` | Talep et. İmzalamazlarsa `48` 3. bölümdeki yedek plan |
 
@@ -35,7 +35,7 @@
 - https://istanbullawyerfirm.com/blog/kvkk-cross-border-data-transfers-standard-contracts-notification-guide-2025
 - Kurul duyurusu: https://www.kvkk.gov.tr/Icerik/8170/Yurt-Disina-Kisisel-Veri-Aktariminda-Kullanilacak-Standart-Sozlesmelerde-Dikkat-Edilmesi-Gereken-Hususlara-Iliskin-Kamuoyu-Duyurusu
 
-**Oguz kararı gerekir:** 14 Aralık'ta verilen "standart sözleşme talebi şimdilik gönderilmiyor" kararı yeniden değerlendirilmeli. Öneri: Supabase ve Google için hemen imza ve bildirim, Apple için kalan risk kaydı.
+**Oguz kararı gerekir:** 14 Aralık'ta verilen "standart sözleşme talebi şimdilik gönderilmiyor" kararı yeniden değerlendirilmeli. **22 Aralık 2026 kararı (Koordinatör, Oguz'un 21 Aralık yetkisiyle):** Supabase için imza ve bildirim (Oguz imzalar), APNs ve FCM kalan risk olarak kaydedilir, RevenueCat / Resend / Cloudflare'e talep.
 
 ## 2. Hatırlatma sıklığı ve yeniden onay (32 d)
 
