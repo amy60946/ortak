@@ -95,6 +95,7 @@ delete from public.storage_trash;
 -- aile silinince basamaklı silinen kayıtların dosyaları
 insert into public.messages (family_id, child_id, sender, sender_id, kind, media_path) values (tst.fam('a9'), tst.u('c9'), 'parent', tst.u('a9'), 'image', tst.fam('a9') || '/z.jpg');
 insert into tst.kv values ('f9', tst.fam('a9')::text);
+update public.profiles set avatar = 'photo:' || tst.fam('a9') || '/ebeveyn.jpg' where id = tst.u('a9');
 insert into storage.objects (bucket_id, name, created_at) values
   ('mail', tst.fam('a9') || '/z.jpg', now() - interval '3 days'), ('abc', tst.fam('a9') || '/kayitsiz.m4a', now() - interval '3 days'),
   ('mail', tst.fam('a9') || '/yeni.jpg', now()), ('mail', tst.fam('a1') || '/kayitsiz.jpg', now() - interval '30 days'),
@@ -103,6 +104,7 @@ select tst.check(public.media_orphans_queue() = 0, 'ailesi yaşayan klasör süp
 select tst.check(public.media_unlinked_count() = 1, 'kaydı olmayan dosya yalnız sayılır');
 delete from public.families where id = (select v::uuid from tst.kv where k = 'f9');
 select tst.check(('mail:' || (select v from tst.kv where k = 'f9') || '/z.jpg') = any (tst.trash()), 'aile silinince iletinin dosyası kuyrukta');
+select tst.check(('mail:' || (select v from tst.kv where k = 'f9') || '/ebeveyn.jpg') = any (tst.trash()), 'aile silinince ebeveynin fotoğrafı kuyrukta');
 select tst.check(public.media_orphans_queue() = 1, 'süpürme: ailesi silinmiş, 1 günden eski kayıtsız dosya');
 select tst.check(not exists (select 1 from public.storage_trash where bucket = 'verify' or path like '%yeni.jpg'), 'belge kovası ve yeni dosya süpürülmez');
 select tst.check(public.media_orphans_queue() = 0, 'aynı dosya ikinci kez kuyruğa girmez');

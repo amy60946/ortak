@@ -56,6 +56,60 @@ end $$;
 revoke execute on function public.review_completion(uuid, uuid, date, text, text, integer, integer, text) from public, anon;
 grant execute on function public.review_completion(uuid, uuid, date, text, text, integer, integer, text) to authenticated;
 
+-- Çocuğun işaretlemesi: yalnız kilit eklendi, kurallar aynı
+create or replace function public.child_set_status(p_task_id uuid, p_date date, p_status text)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  me uuid := public.my_child_id();
+  t public.tasks%rowtype;
+  cur public.completions%rowtype;
+  target text := p_status;
+begin
+  if me is null then
+    raise exception 'Bağlantı yok' using errcode = '42501';
+  end if;
+  if p_status not in ('pending', 'declined', 'assigned') then
+    raise exception 'Geçersiz durum';
+  end if;
+  select tk.* into t from public.tasks tk
+    join public.task_assignments a on a.task_id = tk.id and a.child_id = me
+    where tk.id = p_task_id;
+  if not found or not public.task_occurs_on(t, p_date) then
+    raise exception 'Macera bulunamadı';
+  end if;
+  if p_date > current_date + 1 then
+    raise exception 'Gelecek günün macerası işaretlenemez';
+  end if;
+  if p_date < current_date - 1 then
+    raise exception 'Geçmiş günün macerası işaretlenemez';
+  end if;
+
+  -- review_completion ile aynı kilit: kayıt henüz yokken aynı anda gelen ebeveyn kararı ezilmez
+  perform pg_advisory_xact_lock(hashtext('completion:' || p_task_id || me || p_date));
+  select * into cur from public.completions where task_id = p_task_id and child_id = me and date = p_date for update;
+  if found and cur.status in ('approved', 'rejected') then
+    raise exception 'Ebeveyn karar verdi' using errcode = 'P0001';
+  end if;
+
+  if p_status = 'assigned' then
+    delete from public.completions where task_id = p_task_id and child_id = me and date = p_date;
+    return 'assigned';
+  end if;
+  if p_status = 'pending' and not t.requires_review then
+    target := 'approved';
+  end if;
+  insert into public.completions (family_id, task_id, child_id, date, status)
+  values (t.family_id, p_task_id, me, p_date, target)
+  on conflict (task_id, child_id, date) do update set status = excluded.status, created_at = now();
+  return target;
+end $function$;;
+revoke execute on function public.child_set_status(uuid, date, text) from public, anon;
+grant execute on function public.child_set_status(uuid, date, text) to authenticated;
+
 -- ---------------------------------------------------------------- 2. ödül verme
 drop function if exists public.give_reward(uuid, uuid, integer);
 create or replace function public.give_reward(p_child_id uuid, p_reward_id uuid, p_quantity integer DEFAULT 1, p_expected_cost integer DEFAULT NULL::integer)

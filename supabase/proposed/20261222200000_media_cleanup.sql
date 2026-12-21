@@ -9,12 +9,17 @@
 -- Ön koşul yok; media-purge yayınlanana dek dosyalar kuyrukta bekler (Sistem sağlığı 2 günden eskiyi uyarır). Tekrar çalıştırılabilir.
 
 -- ---------------------------------------------------------------- 1. kuyruğa alma
+-- claimed_at: media-purge satırı ne zaman aldı
+alter table public.storage_trash add column if not exists claimed_at timestamptz;
+create index if not exists storage_trash_path_idx on public.storage_trash (bucket, path);
+
 create or replace function public.media_trash_add(p_bucket text, p_path text, p_family uuid) returns void
 language sql security definer set search_path = '' as $$
   insert into public.storage_trash (bucket, path)
   select p_bucket, p_path
    where p_family is not null and p_path is not null and char_length(p_path) <= 500
      and left(p_path, 37) = p_family::text || '/' and position('..' in p_path) = 0
+     and not exists (select 1 from public.storage_trash t where t.bucket = p_bucket and t.path = p_path and t.claimed_at is null)
 $$;
 revoke execute on function public.media_trash_add(text, text, uuid) from public, anon, authenticated;
 
@@ -37,7 +42,8 @@ begin
       perform public.media_trash_add('abc', old.audio_path, old.family_id);
     end if;
   else   -- children, profiles
-    if tg_op = 'DELETE' or new.avatar is distinct from old.avatar then
+    -- aile silinince profilin ailesi boşalır (on delete set null): fotoğraf eski ailenin klasöründedir
+    if tg_op = 'DELETE' or new.avatar is distinct from old.avatar or new.family_id is distinct from old.family_id then
       perform public.media_trash_add('mail', public.avatar_photo_path(old.avatar), old.family_id);
     end if;
   end if;
@@ -55,13 +61,12 @@ drop trigger if exists children_media_trash on public.children;
 create trigger children_media_trash after delete or update of avatar on public.children
   for each row when (old.avatar like 'photo:%') execute function public.media_trash_row();
 drop trigger if exists profiles_media_trash on public.profiles;
-create trigger profiles_media_trash after delete or update of avatar on public.profiles
+create trigger profiles_media_trash after delete or update of avatar, family_id on public.profiles
   for each row when (old.avatar like 'photo:%') execute function public.media_trash_row();
 
 -- Kuyruktaki dosya yeniden kullanılırsa (ör. eski ekrandan aynı fotoğraf geri yazılırsa) kuyruktan düşer. media-purge onu o anda
--- siliyorsa (claimed_at) kayıt yazılmaz: dosyası olmayan bir kayıt oluşmaz. Satır kilidi iki işlemi sıraya koyar.
-alter table public.storage_trash add column if not exists claimed_at timestamptz;
-create index if not exists storage_trash_path_idx on public.storage_trash (bucket, path);
+-- siliyorsa (claimed_at) kayıt yazılmaz: dosyası olmayan bir kayıt oluşmaz. Yol kilidi iki işlemi sıraya koyar
+-- (media_trash_take aynı kilidi alamazsa, yani kayıt o anda yazılıyorsa, dosyaya dokunmaz).
 
 create or replace function public.media_reuse_guard() returns trigger
 language plpgsql security definer set search_path = '' as $$
@@ -71,6 +76,7 @@ begin
   p := case tg_table_name when 'messages' then to_jsonb(new) ->> 'media_path' when 'abc_events' then to_jsonb(new) ->> 'audio_path'
        else public.avatar_photo_path(to_jsonb(new) ->> 'avatar') end;
   if p is null or new.family_id is null or left(p, 37) <> new.family_id::text || '/' then return new; end if;
+  perform pg_advisory_xact_lock(hashtext('media:' || b || ':' || p));
   delete from public.storage_trash t where t.bucket = b and t.path = p and t.claimed_at is null;
   if exists (select 1 from public.storage_trash t where t.bucket = b and t.path = p) then
     raise exception 'Bu dosya silindi; yeniden yükle' using hint = 'media_gone';
@@ -110,15 +116,27 @@ create index if not exists abc_events_audio_path_idx on public.abc_events (audio
 create or replace function public.media_trash_take(p_limit integer default 100)
 returns table (id bigint, bucket text, path text)
 language plpgsql security definer set search_path = '' as $$
+declare r record;
+        n integer := 0;
 begin
-  delete from public.storage_trash t where t.bucket in ('mail', 'abc') and public.media_in_use(t.bucket, t.path);
-  return query
-    update public.storage_trash u set claimed_at = now()
-      where u.id in (select t.id from public.storage_trash t
-                      where t.bucket in ('mail', 'abc') and (t.claimed_at is null or t.claimed_at < now() - interval '15 minutes')
-                      order by t.claimed_at nulls first, t.id limit greatest(1, least(coalesce(p_limit, 100), 500))
-                      for update skip locked)
-      returning u.id, u.bucket, u.path;
+  for r in
+    select t.id, t.bucket, t.path from public.storage_trash t
+     where t.bucket in ('mail', 'abc') and (t.claimed_at is null or t.claimed_at < now() - interval '15 minutes')
+     order by t.claimed_at nulls first, t.id limit 1000
+  loop
+    exit when n >= greatest(1, least(coalesce(p_limit, 100), 500));
+    continue when not pg_try_advisory_xact_lock(hashtext('media:' || r.bucket || ':' || r.path));
+    if public.media_in_use(r.bucket, r.path) then
+      delete from public.storage_trash t where t.id = r.id;
+      continue;
+    end if;
+    update public.storage_trash t set claimed_at = now()
+     where t.id = r.id and (t.claimed_at is null or t.claimed_at < now() - interval '15 minutes');
+    if found then
+      id := r.id; bucket := r.bucket; path := r.path; n := n + 1;
+      return next;
+    end if;
+  end loop;
 end $$;
 revoke execute on function public.media_trash_take(integer) from public, anon, authenticated;
 grant execute on function public.media_trash_take(integer) to service_role;
