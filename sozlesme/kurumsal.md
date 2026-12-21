@@ -46,6 +46,7 @@ Ekran yalnız `kurumsal` bayrağı açıkken görünür. Adı "Kurum programı".
 - "Verilerimi indir" çıktısında `kurum_programi` bölümü vardır.
 
 **Moyo Mercek:** kurum paketi `billing_subscriptions` satırı olarak gelir (`plan_id` = `kurum_10/25/50/100`). Üyelik ekranı paketi adıyla ve bitiş tarihiyle gösterir; App Store satın alma düğmesi göstermez.
+Paketin kimliği `clinician_me()`'de görünmez (orada `plan = 'clinic'`, `seat_limit`, `period_end`); uygulama `clinic_org_plan()` okur (öneri `proposed/20261222110000_kurum_mercek_uyelik.sql`, test `test_kurum_mercek_uyelik.sql`): seçili çalışma alanının etkin üyesine `plan_id`, `seat_limit`, kurumun adı (`org`) ve türü, `stage`, `starts_on`, `ends_on` (sözleşme bitişi), `access_until` (geçiş süresi dahil erişim bitişi); kurum yoksa boş. Fiyat, kontenjan ve iletişim dönmez. İşlev yoksa uygulama Klinik paketi gibi gösterir, `billing_source = 'manual'` iken satın alma düğmesi yine görünmez.
 
 ## 4. Yönetim paneli (`#/kurumlar`)
 
