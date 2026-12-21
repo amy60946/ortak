@@ -358,3 +358,20 @@ Açılmadan önce (kontrol edilecek, avukata):
 3. **Avukata sorular** ve **başka metinlere eklenecekler**: 47 numaralı dosyanın başında (yurt dışı aktarım dayanağı, Meta pikselinin sayfa sınırı, bant düzeni, çerezsiz sayım, erişim kilidi çerezi; 01, 40, 41, 00, 46'ya eklenecekler).
 4. **Çizgiler:** "Kabul et" ve "Reddet" eşit; kategoriler kapalı başlar; çerez duvarı yok; geri almada çerezler silinir; Google sinyalleri ve reklam kişiselleştirmesi kapalı; Meta pikseli blog ve kurumsal sayfalarda yok; formlar, e-posta ve çocuğa ait bilgi gönderilmez; davet sayfasında hiçbir ölçüm yok.
 
+### Y. Kurumsal satış: okul, işveren ve merkez (22 Aralık 2026; taslak, avukat ve mali müşavir soruları)
+
+1. **Karar ve metinler:** `sozlesme/kurumsal.md`; taslaklar `hukuk/24` (sözleşme), `25` (veri eki), `26` (ekran, duyuru ve veli metinleri). Yayımlanmadı, imzalanmadı.
+2. **Toplu yasal güncellemede eklenecekler (bu dosyalar burada değiştirilmedi):**
+   - `10` aydınlatma: kurum programına katılım kaydı (kurum adı, tarih, metin sürümü), amacı, kurumla paylaşılmadığı, ayrılınca silindiği.
+   - `20` ebeveyn koşulları: kurum programı gönüllüdür, özellik açmaz, kurum taraf değildir.
+   - `22` md. 10.6 ve `23` md. 1.2 ve 2.1: uzman bir kurum adına çalışıyorsa uzman kayıtlarının veri sorumlusu Kurumdur; kurumsal sözleşmeye atıf.
+   - `42` saklama: katılım kaydı ve kodlar sözleşme bitişinden 90 gün sonra; kurum sözleşmesi ve fatura kanuni sürede.
+   - `00` olgular ve `50` uygulama içi metinler: ekran açılırken.
+3. **Avukata sorular:**
+   - a) Okul ya da merkezde çalışan uzmanın kayıtlarında veri sorumlusunun Kurum olması ve uzman ayrılınca kaydın Kurumda kalması uygun mu; bireysel hesapla kabul edilen 22 ve 23 ile çelişir mi?
+   - b) Özel okulda rehberlik servisinin Moyo Mercek kullanması için hangi izin gerekir? Veli iletişiminin resmî platformlarda yapılmasına ilişkin 2026 tarihli Bakanlık yazıları özel okulları ve bu kullanımı kapsar mı? **Yazıların resmî metni görülmedi, yalnız haberleri okundu.**
+   - c) İşveren programında katılım kaydının hukuki sebebi sözleşmenin ifası mı, meşru menfaat mi, açık rıza mı? "Kurum adı ve çocuk uygulaması kullanıyor" bilgisi tek başına özel nitelikli sayılır mı?
+   - ç) 10 eşiği, 5'e yuvarlama ve 28 günlük en kısa dönem anonimlik için yeterli mi?
+   - d) Sorumluluk sınırı (24 md. 7) ve genel işlem koşulu denetimi; şahıs işletmesi olarak imzalamak ile şirketleşmeyi beklemek arasındaki risk.
+   - e) İlerde kuruma ödenen bedelle uzman görüşmesi sunulursa Moyo'nun niteliği (aracı, sağlayıcı) ve izin ihtiyacı.
+4. **Mali müşavire sorular:** KDV oranı ve e-fatura; sözleşmenin damga vergisi ve kimin ödeyeceği; işverenin ödediği bedelin çalışan için ücret sayılıp sayılmayacağı (GVK md. 61) ve prime esas kazanç (5510 md. 80); pilotun bedelsiz yapılmasının vergi sonucu; büyük işletmeye taksitli satış (TTK md. 1530/8 nedeniyle taslakta tek fatura seçildi).

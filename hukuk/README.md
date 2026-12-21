@@ -30,6 +30,9 @@
 | `21-kullanim-kosullari-gameapp.md` | `kosullar-gameapp` | Moyo Oyun; veli onaylar (Moyo Ebeveyn'de, çocuk bağlarken) | kabul (veli) | taslak |
 | `22-uzman-hizmet-sozlesmesi.md` | `sozlesme-uzman` | Moyo Mercek | kabul | taslak |
 | `23-veri-isleme-eki.md` | `veri-isleme-eki` | Moyo Mercek | kabul | taslak |
+| `24-kurumsal-hizmet-sozlesmesi.md` | — | kurumla imzalanır; uygulamada yayımlanmaz | imza | taslak |
+| `25-kurumsal-veri-eki.md` | — | 24'ün eki | imza | taslak |
+| `26-kurum-programi-metinleri.md` | — | Moyo Ebeveyn ekranı, işveren duyurusu, veli metni, güvenlik özeti | — | taslak |
 | `30-acik-riza-metinleri.md` | `acik-riza-metinleri` (+ her rızanın sürümü: `uzman-paylasim-v1`, `uzman-gecis-v1`; `saglik-yanit-v1` 14 Kasım 2026'da kalktı) | Moyo Ebeveyn ilgili ekranlar | ayrı rıza kutuları | taslak |
 | `40-cerez-politikasi.md` | `cerez-clinicapp-web` | Moyo Mercek web (+ Moyo Ebeveyn web `/app/`) | — | taslak |
 | `41-alt-isleyenler.md` | `alt-isleyenler` | herkes | — | taslak |
