@@ -203,8 +203,9 @@ Deno.serve(async (req) => {
   // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Moyo Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
   const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } : { title: n.title, body: n.body };
   // expo-notifications veriyi "body" alanından okur; Unity için üst düzeyde de var
-  // Hatırlatmada rozet yok (satır okunmuş yazılır; uygulama simgesinde sayı bırakmasın)
-  const payload = { aps: { alert, sound: 'default', badge: reminder ? 0 : child ? 1 : (count ?? 0) }, body: data, ...data };
+  // Hatırlatmada rozet alanı gönderilmez: satır okunmuş yazılır, sayı eklemez; okunmamış haberin rozetini de silmez (badge: 0 silerdi)
+  const aps = reminder ? { alert, sound: 'default' } : { alert, sound: 'default', badge: child ? 1 : (count ?? 0) };
+  const payload = { aps, body: data, ...data };
 
   const first = Deno.env.get('APNS_SANDBOX') === '1' ? SANDBOX : PROD;
   const results = [];
