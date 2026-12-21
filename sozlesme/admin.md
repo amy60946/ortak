@@ -239,3 +239,6 @@ Kullanıcı isteği (20 Kasım 2026): App Store'u görmekten ödemeye kadar nere
 
 Zamanlama: `nudge_run()` (istemciye kapalı; `service_role` ve zamanlayıcı). pg_cron açıksa iş `nudge-run` her 15 dakikada (`7,22,37,52 * * * *`); `ops_health` "Zamanlayıcı" satırı bu işi de denetler.
 
+## Kurumlar (ÖNERİ, 22 Aralık 2026, `proposed/20261222100000_kurumsal.sql`; test `test_kurumsal.sql`)
+
+Sayfa `#/kurumlar`. Okur: finans, destek; yazar: owner, finans. İşlevler, sunucu kapısı ve toplu özet kuralı `kurumsal.md` 2 ve 4. Kurum geliri MRR'ye girmez.

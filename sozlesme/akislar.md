@@ -1091,3 +1091,7 @@ Benchmark: OWASP Authentication Cheat Sheet (şifre değiştirmede mevcut şifre
 Tek akıllı bağlantı **`https://moyoapp.com.tr/oyun`** (`moyo-site`): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
 
 **Ödül zili.** Bugün › hızlı düğmeler › **Ödül** düğmesinin üstünde, çocuğun oyundan gelen bekleyen isteği varsa (`reward_requests.source = 'child'`, `status = 'pending'`; P11 3b) zil simgesi ve bekleyen sayısı. İstek onaylanınca, reddedilince ya da çocuk vazgeçince kalkar; Bugün açılışında ve bildirim gelince yenilenir. Apple HIG: rozet yalnız kullanıcının ilgilenmesi gereken bilgi için.
+
+## 33. Kurum programı (ÖNERİ, 22 Aralık 2026; bayrak `kurumsal` kapalı)
+
+Ebeveyn kurumunun verdiği kodu yazar → kurumun adını ve bilgilendirmeyi görür → katılır → istediği an ayrılır. Kod özellik açmaz, kurum kimin katıldığını öğrenmez. Okul ve merkez ekipleri aileyi bugünkü davet ve ebeveyn onayıyla bağlar; yeni akış yoktur. Ayrıntı `kurumsal.md` 3.

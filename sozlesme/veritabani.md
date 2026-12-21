@@ -1122,3 +1122,6 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 - Tablo `site_daily` (gün, site `moyo`/`mercek`, yol, tür `view`/`entry`/`cta`, düğme adı, yönlendiren alan adı, utm üçlüsü, cihaz türü → `n`): RLS açık, politika yok, istemcilere hiçbir yetki yok. Kişisel veri yok (hukuk/46 Ek A).
 - `site_track(p_site, p_path, p_kind, p_name, p_ref_host, p_utm_source, p_utm_medium, p_utm_campaign, p_device)`: yalnız `service_role` (Edge Function `site-beacon`). Okuma `admin_site_stats(p_days, p_site)` (yönetici).
 
+## 50. Kurumsal satış (ÖNERİ, `proposed/20261222100000_kurumsal.sql`, 22 Aralık 2026)
+
+Tablolar `orgs`, `org_codes`, `org_families`, `org_clinics`; istemciye kapalı, yalnız işlevlerle. `billing_plans.price_try` boş olabilir; kurum paketleri `kurum_10/25/50/100` satışta değildir (`active = false`). Ayrıntı `kurumsal.md`.
