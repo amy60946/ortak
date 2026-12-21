@@ -60,16 +60,19 @@ select tst.check(public.clinic_org_plan()::text not like '%quota%' and public.cl
 select tst.check((public.clinic_org_plan() ->> 'active')::boolean and not (public.clinic_org_plan() ->> 'ended')::boolean,
                  'süren anlaşma: etkin, bitmemiş');
 
--- Aynı klinikte daha geç biten başka bir abonelik (ör. App Store Klinik): erişim bitişi kurumun kendi satırından gelir
+-- Aynı klinikte daha geç biten ve daha çok koltuklu başka bir abonelik: billing_recompute onu seçer (clinics.period_end +800 gün),
+-- clinic_org_plan yine kurumun kendi satırının tarihini döndürmeli
 reset role;
-select public.billing_apply('revenuecat', 'd1:clinic_yearly', (select v::uuid from tst.kv where k='c1'), 'clinic_yearly', 'active',
-                            now() + interval '800 days', true);
+select public.billing_apply('manual', 'baska:1', (select v::uuid from tst.kv where k='c1'), 'kurum_50', 'active',
+                            now() + interval '800 days', false);
+select tst.check((select period_end from public.clinics where id = (select v::uuid from tst.kv where k='c1')) > now() + interval '700 days',
+                 'ön koşul: klinik bitişi öteki abonelikten');
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000d1');
 select tst.check((public.clinic_org_plan() ->> 'access_until')::timestamptz < now() + interval '400 days',
                  'access_until başka aboneliğin tarihini almaz');
 reset role;
-select public.billing_apply('revenuecat', 'd1:clinic_yearly', (select v::uuid from tst.kv where k='c1'), 'clinic_yearly', 'expired',
+select public.billing_apply('manual', 'baska:1', (select v::uuid from tst.kv where k='c1'), 'kurum_50', 'expired',
                             now() - interval '1 day', false);
 set role authenticated;
 
