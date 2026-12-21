@@ -371,7 +371,7 @@ Açılmadan önce (kontrol edilecek, avukata):
    - a) Okul ya da merkezde çalışan uzmanın kayıtlarında veri sorumlusunun Kurum olması ve uzman ayrılınca kaydın Kurumda kalması uygun mu; bireysel hesapla kabul edilen 22 ve 23 ile çelişir mi?
    - b) Özel okulda rehberlik servisinin Moyo Mercek kullanması için hangi izin gerekir? Veli iletişiminin resmî platformlarda yapılmasına ilişkin 2026 tarihli Bakanlık yazıları özel okulları ve bu kullanımı kapsar mı? **Yazıların resmî metni görülmedi, yalnız haberleri okundu.**
    - c) İşveren programında katılım kaydının hukuki sebebi sözleşmenin ifası mı, meşru menfaat mi, açık rıza mı? "Kurum adı ve çocuk uygulaması kullanıyor" bilgisi tek başına özel nitelikli sayılır mı?
-   - ç) 10 eşiği, 5'e yuvarlama ve 28 günlük en kısa dönem anonimlik için yeterli mi?
+   - ç) 10 eşiği, 5'e yuvarlama ve çeyrekte bir değişmeyen özet anonimlik için yeterli mi?
    - d) Sorumluluk sınırı (24 md. 7) ve genel işlem koşulu denetimi; şahıs işletmesi olarak imzalamak ile şirketleşmeyi beklemek arasındaki risk.
    - e) İlerde kuruma ödenen bedelle uzman görüşmesi sunulursa Moyo'nun niteliği (aracı, sağlayıcı) ve izin ihtiyacı.
 4. **Mali müşavire sorular:** KDV oranı ve e-fatura; sözleşmenin damga vergisi ve kimin ödeyeceği; işverenin ödediği bedelin çalışan için ücret sayılıp sayılmayacağı (GVK md. 61) ve prime esas kazanç (5510 md. 80); pilotun bedelsiz yapılmasının vergi sonucu; büyük işletmeye taksitli satış (TTK md. 1530/8 nedeniyle taslakta tek fatura seçildi).

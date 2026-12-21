@@ -10,8 +10,8 @@ Durum: **ÖNERİ, 22 Aralık 2026.** SQL `supabase/proposed/20261222100000_kurum
 | 2 | Okulun rehberlik servisi bir Moyo Mercek ekibidir; kurum paketi (10, 25, 50, 100 uzman), yıllık sözleşme ve fatura | Yeni bir okul uygulaması yazmadan aynı rıza ve yetki düzeni çalışır |
 | 3 | Okul ya da merkez bir çocuğun verisini yalnız ebeveynin Moyo'da verdiği bireysel onayla görür; okul veli adına onay veremez | Mevcut `clinic_links` rızası; öğrenci bilgisi veli izni olmadan paylaşılamaz |
 | 4 | İşverene "Moyo aile programı": çalışan, işverenin dağıttığı kodla katılır. Çalışan listesi, sicil no, iş e-postası alınmaz | En az veri. İşveren ile çalışan arasındaki güç dengesizliğinde "gönüllü" bilgi istemekten kaçınılır |
-| 5 | İşveren kimin katıldığını hiçbir yoldan öğrenmez; Moyo da ailenin hangi kodu kullandığını kaydetmez | Çocuğuna destek arayan çalışan işyerinde görünür olmamalı |
-| 6 | Kuruma yalnız toplu özet: 10'dan küçük sayı gizli, öteki sayılar 5'in katına aşağı yuvarlanır, dönem en az 28 gün | Küçük gruptan kişi tahmin edilmesini ve iki özet arasındaki farktan kişi bulunmasını zorlaştırır |
+| 5 | İşveren kimin katıldığını hiçbir yoldan öğrenmez; Moyo da ailenin hangi kodu kullandığını kaydetmez. Kişiye özel kod yoktur, herkes ortak kodu kullanır | Çocuğuna destek arayan çalışan işyerinde görünür olmamalı. Tek kullanımlık kodda işveren, verdiği kodu sonradan deneyip kullanıldığını anlayabilirdi |
+| 6 | Kuruma yalnız toplu özet: 10'dan küçük sayı gizli, öteki sayılar 5'in katına aşağı yuvarlanır; dönem tamamlanmış takvim çeyreğidir ve özet bir kez hesaplanıp saklanır | Küçük gruptan kişi tahmin edilmesini ve iki özet arasındaki farktan kişi bulunmasını zorlaştırır |
 | 7 | Kod hiçbir özelliği açmaz | Apple 3.1.1: uygulama içinde özellik kod ya da lisans anahtarıyla açılamaz. Premium yeniden satılırsa kurumsal hak Apple teklif kodu ya da uygulama içi satın almayla uyumlu bir yolla verilir |
 | 8 | İlk sürümde kurum portalı yok; özet panelden gönderilir | Az sayıda kurumda portal gereksiz bir erişim kapısıdır. 10 etkin kurumdan sonra yeniden bakılır |
 | 9 | İlk sürümde uzman seansı satılmaz, seans havuzu yok | Moyo hizmet aracısına ya da sağlayıcısına dönüşür (avukat sorusu, `hukuk_notlari.md` Y) |
@@ -21,11 +21,11 @@ Durum: **ÖNERİ, 22 Aralık 2026.** SQL `supabase/proposed/20261222100000_kurum
 ## 2. Model
 
 - Kurum türü: `okul`, `isveren`, `merkez`, `diger`.
-- Aşama: `aday` → `gorusme` → `teklif` → `pilot` → `aktif` → `bitti`. Süren program geriye alınmaz, bitirilir; biten kurum yeni sözleşmeyle yeniden açılabilir.
-- **Sunucu kapısı:** `pilot` ya da `aktif` için tarihler girilmiş, `sozlesme` ve `veri` maddeleri işaretlenmiş olmalı; okulda ayrıca `izin`.
-- "Açık" kurum: aşama pilot ya da etkin ve bugün sözleşme tarihleri arasında. Kod yalnız açık kurumda ve bayrak açıkken çalışır.
-- Tablolar: `orgs`, `org_codes`, `org_families` (aile başına bir satır; kod ve ebeveyn yazılmaz), `org_clinics`. Dördüne de istemci doğrudan erişemez.
-- Moyo Mercek üyeliği sözleşme bitişinden 30 gün sonra biter, ekip ücretsiz plana döner; kayıt silinmez (`hukuk/22` md. 10.6 ve 10.7).
+- Aşama: `aday` → `gorusme` → `teklif` → `pilot` → `aktif` → `bitti`. Süren program geriye alınmaz, bitirilir. Biten kurum önce `aday`, `gorusme` ya da `teklif` aşamasına alınır; tarihler, takip listesi, kodlar, katılımlar ve ekip bağları sıfırlanır, verilmiş özetler değişmeden kalır. Süresi dolmuş sözleşme tarih değiştirilerek uzatılamaz: yenileme bitişten önce yapılır.
+- **Sunucu kapısı:** `pilot` ya da `aktif` için tarihler girilmiş, `sozlesme` ve `veri` maddeleri işaretlenmiş olmalı; okulda ayrıca `izin`. İşverende aile kontenjanı en az 10 ("kontenjan doldu" iletisi küçük sayıyı ele vermesin). Kontenjan, katılan aile ve bağlı ekiplerin altına indirilemez.
+- "Açık" kurum: aşama pilot ya da etkin ve bugün sözleşme tarihleri arasında. Kod yalnız açık kurumda ve bayrak açıkken çalışır; bayrağı sunucu da denetler. Ayrılma her zaman açıktır.
+- Tablolar: `orgs`, `org_codes`, `org_families` (aile başına bir satır; kod ve ebeveyn yazılmaz), `org_clinics`, `org_reports` (kuruma verilen özetin değişmeyen kopyası). Hiçbirine istemci doğrudan erişemez.
+- Moyo Mercek üyeliği sözleşme bitişinden 30 gün sonra biter, ekibin başka geçerli aboneliği varsa o devreye girer, yoksa ücretsiz plana döner; kayıt silinmez (`hukuk/22` md. 10.6 ve 10.7).
 - Sözleşme bittikten 90 gün sonra katılım satırları ve kodlar silinir (`org-prune` zamanlayıcısı).
 
 ## 3. Uygulamaların çağıracağı işlevler (Moyo Ebeveyn)
@@ -39,6 +39,7 @@ Ekran yalnız `kurumsal` bayrağı açıkken görünür. Adı "Kurum programı".
 | `org_mine()` | Ailenin programı ya da boş |
 | `org_leave()` | Ayrılma; satır silinir |
 
+- Bayrak kapalıysa `org_preview` ve `org_join` "Kurum programı şu an kapalı" hatası verir; `org_mine` ve `org_leave` çalışır.
 - Yanlış, kapalı ya da süresi dolmuş kod HTTP 400 `{error:'invalid_code', message}`; çok deneme 429 `too_many_attempts`. `message` kullanıcıya olduğu gibi gösterilebilir.
 - Bir aile aynı anda tek kurumda olur. Katılan ebeveynin eşi de aynı aile olarak görünür.
 - Ekranda "hediye", "premium aç", "özellik aç" denmez; ödeme ya da dış satın alma bağlantısı konmaz.
@@ -50,9 +51,9 @@ Ekran yalnız `kurumsal` bayrağı açıkken görünür. Adı "Kurum programı".
 
 Okur: finans, destek. Yazar: owner, finans. Her yazma gerekçe ister ve denetim kaydına düşer (`org.*`; iletişim bilgisi ve kodun kendisi yazılmaz).
 
-`admin_orgs` · `admin_org` · `admin_org_save` · `admin_org_check` · `admin_org_stage` · `admin_org_codes_add` · `admin_org_codes_disable` · `admin_org_clinic_attach` · `admin_org_clinic_detach` · `admin_org_report`.
+`admin_orgs` · `admin_org` · `admin_org_save` · `admin_org_check` · `admin_org_stage` · `admin_org_code_add` · `admin_org_codes_disable` · `admin_org_clinic_attach` · `admin_org_clinic_detach` · `admin_org_report`.
 
-Panelde görünen gerçek aile sayısı iç bilgidir; kuruma yalnız `admin_org_report` çıktısı verilir. Aynı döneme ait özet farklı tarih aralıklarıyla art arda verilmez; takvim ayı ya da çeyrek kullanılır.
+Panelde görünen gerçek aile sayısı iç bilgidir; kuruma yalnız `admin_org_report` çıktısı verilir. Özet yalnız tamamlanmış takvim çeyreği için hazırlanır, ilk hazırlandığında saklanır ve sonra değişmez. Ölçüm yalnız sözleşmenin sürdüğü günleri kapsar. İşverene ekip bağlanmaz; bağlı aile sayısı yalnız okul ve merkez özetinde vardır. Kurum paketi panelden elle üyelik olarak verilemez; elle üyelik kaldırma kurum üyeliğine dokunmaz.
 
 ## 5. Çalışma sistemi: adaydan yenilemeye
 
@@ -62,8 +63,8 @@ Panelde görünen gerçek aile sayısı iç bilgidir; kuruma yalnız `admin_org_
 | 2 Görüşme | İhtiyaç, uzman ya da çalışan sayısı, yetkili kişi; güvenlik ve KVKK özeti gönderilir | `yetkili`, `guvenlik` |
 | 3 Teklif | Yıllık tutar (KDV hariç), kontenjan, tarih; vergi soruları mali müşavire | `teklif`, `mali` |
 | 4 İmza | `hukuk/24` sözleşme ve `hukuk/25` veri eki; okul kendi izinlerini yazıyla teyit eder | `sozlesme`, `veri`, okulda `izin` |
-| 5 Açılış | Okul: ekip bağlanır, uzman eğitimi, veli metni. İşveren: kodlar ve duyuru metni (`hukuk/26`) | `pilot` ya da `aktif`, `veli`, `bordro`, `duyuru`, `egitim` |
-| 6 Süreç | 30. günde görüşme, çeyrekte bir toplu özet; destek mevcut Destek sayfasından | `rapor` |
+| 5 Açılış | Okul: ekip bağlanır, uzman eğitimi, veli metni. İşveren: ortak kod ve duyuru metni (`hukuk/26`) | `pilot` ya da `aktif`, `veli`, `bordro`, `duyuru`, `egitim` |
+| 6 Süreç | 30. günde görüşme, takvim çeyreği bitince toplu özet; destek mevcut Destek sayfasından | `rapor` |
 | 7 Yenileme | Bitişe 60 gün kala panel uyarır; yeni tarih ve tutar ya da bitiriş | `yenileme` |
 | 8 Bitiş | Aşama `bitti`: kodlar çalışmaz, 30 gün geçiş, 90 gün sonra silme | `bitti` |
 

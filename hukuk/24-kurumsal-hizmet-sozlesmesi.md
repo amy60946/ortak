@@ -113,11 +113,11 @@ A.7. Kurum velilere "Veli Bilgilendirme Metni"ni verir (`26-kurum-programi-metin
 
 ## B. İşveren hükümleri (Moyo aile programı)
 
-B.1. Kurum, çalışanlarına programı duyurur ve Moyo'nun ürettiği katılım kodlarını dağıtır. Katılım gönüllüdür.
+B.1. Kurum, çalışanlarına programı duyurur ve Moyo'nun ürettiği, bütün çalışanlar için aynı olan katılım kodunu duyurur. Katılım gönüllüdür.
 
 B.2. Kurum Moyo'ya çalışan listesi, sicil numarası ya da aile bilgisi vermez; Moyo da istemez.
 
-B.3. Moyo, kimin katıldığını Kuruma bildirmez. Kurum; çalışandan ekran görüntüsü, kod kullanım bilgisi ya da beyan istemez. Tek kullanımlık kodu kime verdiğini kaydetmez.
+B.3. Moyo, kimin katıldığını Kuruma bildirmez. Kurum; çalışandan ekran görüntüsü, kod kullanım bilgisi ya da beyan istemez. Kişiye özel kod üretilmez.
 
 B.4. Katılım kodu uygulamada ücretli özellik açmaz. Bedel; programın kurulması, duyuru metinleri, kodlar, çalışan bilgilendirmesi ve toplu özet için ödenir.
 
@@ -142,7 +142,7 @@ B.6. Kurum, çalışanlara "Çalışan Duyuru Metni"ni verir (`26-kurum-programi
 | İhlali giderme süresi | `[GÜN]` |
 | Bitişten sonra geçiş süresi (A) | `[GÜN]` (sistemde 30 gün) |
 | Katılım kayıtlarının silinmesi (B) | `[GÜN]` (sistemde 90 gün) |
-| Toplu özet sıklığı | `[SIKLIK]` |
+| Toplu özet | Tamamlanan her takvim çeyreği için bir kez |
 | Moyo iletişim | `destek@moyoapp.com.tr` |
 | Kurum yetkilisi ve e-postası | `[AD SOYAD]`, `[E-POSTA]` |
 | İmzalar | |

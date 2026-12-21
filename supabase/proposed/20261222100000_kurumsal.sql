@@ -3,7 +3,8 @@
 --
 -- Değişmez kurallar (sunucuda):
 --  1. Kuruma kişisel veri gitmez: kurumun oturumu yoktur; özet 10'un altındaki sayıyı göstermez, üstünü 5'e yuvarlar.
---  2. Kurum kimin katıldığını göremez; hangi ailenin hangi kodla katıldığı da kaydedilmez.
+--  2. Kurum kimin katıldığını göremez; hangi ailenin hangi kodla katıldığı da kaydedilmez. Kişiye özel (tek kullanımlık) kod
+--     yoktur: kurum, birine verdiği kodu sonradan deneyip kullanıldığını anlayabilirdi.
 --  3. Kod uygulamada hiçbir özelliği açmaz (Apple 3.1.1); yalnız aileyi kurumun programına ekler.
 --  4. Sözleşme ve veri eki imzalanmadan (okulda ayrıca izin teyidi olmadan) pilot ya da etkin aşamaya geçilemez.
 --  5. Aile istediği an ayrılır, satırı silinir; ailenin Moyo'daki verisi sözleşmeye bağlı değildir.
@@ -26,6 +27,7 @@ create table if not exists public.orgs (
   checks           jsonb not null default '{}'::jsonb,
   created_at       timestamptz not null default now(),
   updated_at       timestamptz not null default now(),
+  ended_at         timestamptz,   -- 'bitti' olduğu an; saklama süresi buradan da işler (sonraki düzenleme geciktirmez)
   check (ends_on is null or starts_on is null or ends_on > starts_on)
 );
 
@@ -34,7 +36,6 @@ create table if not exists public.org_codes (
   org_id       uuid not null references public.orgs (id) on delete cascade,
   code         text not null unique check (code ~ '^[A-Z0-9]{8,16}$'),
   label        text not null default '' check (char_length(label) <= 80),
-  max_uses     integer check (max_uses is null or max_uses >= 1),   -- null: yalnız kurumun aile kotası sınırlar
   uses         integer not null default 0,
   disabled_at  timestamptz,
   created_at   timestamptz not null default now()
@@ -58,11 +59,21 @@ create table if not exists public.org_clinics (
 );
 create index if not exists org_clinics_org_idx on public.org_clinics (org_id);
 
+-- Kuruma verilen özet bir kez hesaplanır ve saklanır: aynı dönemin ikinci hesabı (ör. bir aile ayrılınca) farktan kişi gösterirdi.
+create table if not exists public.org_reports (
+  org_id      uuid not null references public.orgs (id) on delete cascade,
+  quarter     date not null,
+  data        jsonb not null,
+  created_at  timestamptz not null default now(),
+  primary key (org_id, quarter)
+);
+
 alter table public.orgs enable row level security;
 alter table public.org_codes enable row level security;
 alter table public.org_families enable row level security;
 alter table public.org_clinics enable row level security;
-revoke all on public.orgs, public.org_codes, public.org_families, public.org_clinics from anon, authenticated;
+alter table public.org_reports enable row level security;
+revoke all on public.orgs, public.org_codes, public.org_families, public.org_clinics, public.org_reports from anon, authenticated;
 
 -- ---------------------------------------------------------------- 2. Moyo Mercek kurum paketleri (faturayla satılır)
 -- package = 'clinic': uygulamalar Klinik paketi gibi davranır. active = false: uygulamadaki paket listesinde görünmez.
@@ -104,6 +115,25 @@ returns integer language sql immutable set search_path = '' as $$
   select case when n >= 10 then (n / 5 * 5)::integer end
 $$;
 
+create or replace function public.org_flag_on()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select coalesce((select enabled from public.feature_flags where key = 'kurumsal'), false)
+$$;
+
+-- İşverende kontenjan 10'dan küçük olamaz: "kontenjan doldu" iletisi küçük bir katılım sayısını ele verirdi.
+create or replace function public.org_check_quota(o public.orgs)
+returns void language plpgsql stable security definer set search_path = '' as $$
+begin
+  if o.kind = 'isveren' and o.family_quota < 10 then raise exception 'İşverende aile kontenjanı en az 10 olmalı'; end if;
+  if o.family_quota < (select count(*) from public.org_families where org_id = o.id) then
+    raise exception 'Aile kontenjanı katılan aile sayısının altına inemez';
+  end if;
+  if o.clinician_quota < coalesce((select sum(p.seat_limit) from public.org_clinics c join public.billing_plans p on p.id = c.plan_id
+                                    where c.org_id = o.id), 0) then
+    raise exception 'Uzman kontenjanı bağlı ekiplerin paketinin altına inemez';
+  end if;
+end $$;
+
 create or replace function public.org_code_clean(p_code text)
 returns text language sql immutable set search_path = '' as $$
   select left(regexp_replace(upper(translate(coalesce(p_code, ''), 'ıi', 'II')), '[^A-Z0-9]', '', 'g'), 16)
@@ -118,11 +148,11 @@ declare
   o public.orgs%rowtype;
 begin
   if public.my_family_id() is null then raise exception 'Yetkisiz' using errcode = '42501'; end if;
+  if not public.org_flag_on() then raise exception 'Kurum programı şu an kapalı'; end if;
   t := public.code_throttled();
   if t is not null then return t; end if;
   select x.* into o from public.org_codes c join public.orgs x on x.id = c.org_id
-   where c.code = public.org_code_clean(p_code) and c.disabled_at is null
-     and (c.max_uses is null or c.uses < c.max_uses);
+   where c.code = public.org_code_clean(p_code) and c.disabled_at is null;
   if not found or not public.org_open(o) then
     return public.code_failed('Bu kurum kodu geçerli değil. Kodu kurumundan yeniden iste.');
   end if;
@@ -139,6 +169,7 @@ declare
   cur uuid;
 begin
   if fam is null then raise exception 'Yetkisiz' using errcode = '42501'; end if;
+  if not public.org_flag_on() then raise exception 'Kurum programı şu an kapalı'; end if;
   if char_length(trim(coalesce(p_notice_version, ''))) = 0 then raise exception 'Bilgilendirme metni onayı eksik'; end if;
   t := public.code_throttled();
   if t is not null then return t; end if;
@@ -146,8 +177,7 @@ begin
   select x.* into o from public.orgs x
    where x.id = (select k.org_id from public.org_codes k where k.code = public.org_code_clean(p_code)) for update;
   if found then select * into c from public.org_codes where code = public.org_code_clean(p_code) for update; end if;
-  if o.id is null or c.id is null or c.disabled_at is not null or not public.org_open(o)
-     or (c.max_uses is not null and c.uses >= c.max_uses) then
+  if o.id is null or c.id is null or c.disabled_at is not null or not public.org_open(o) then
     return public.code_failed('Bu kurum kodu geçerli değil. Kodu kurumundan yeniden iste.');
   end if;
   select org_id into cur from public.org_families where family_id = fam;
@@ -199,7 +229,7 @@ begin
   return json_build_object(
     'org', to_jsonb(o), 'open', public.org_open(o), 'required', public.org_required_checks(o.kind),
     'families', (select count(*) from public.org_families f where f.org_id = o.id),
-    'codes', coalesce((select json_agg(json_build_object('id', c.id, 'code', c.code, 'label', c.label, 'max_uses', c.max_uses,
+    'codes', coalesce((select json_agg(json_build_object('id', c.id, 'code', c.code, 'label', c.label, 
                  'uses', c.uses, 'disabled_at', c.disabled_at, 'created_at', c.created_at) order by c.created_at desc, c.code)
                from public.org_codes c where c.org_id = o.id), '[]'::json),
     'clinics', coalesce((select json_agg(json_build_object('id', k.id, 'name', k.name, 'plan_id', c.plan_id, 'period_end', k.period_end,
@@ -238,9 +268,19 @@ begin
   if n.ends_on is not null and n.starts_on is not null and n.ends_on <= n.starts_on then
     raise exception 'Bitiş tarihi başlangıçtan sonra olmalı';
   end if;
+  if n.stage = 'bitti' and (n.kind, n.starts_on, n.ends_on) is distinct from (old.kind, old.starts_on, old.ends_on) then
+    raise exception 'Biten programın türü ve tarihleri değişmez; önce yeniden aç';
+  end if;
   if n.stage in ('pilot', 'aktif') then
     if n.starts_on is null or n.ends_on is null then raise exception 'Süren programın tarihleri boş bırakılamaz'; end if;
     if n.kind <> old.kind then raise exception 'Süren programın türü değişmez'; end if;
+    if old.ends_on < public.org_today() and n.ends_on > old.ends_on then
+      raise exception 'Süresi dolmuş sözleşme uzatılamaz; programı bitir, sonra yeni sözleşmeyle yeniden aç';
+    end if;
+    if old.starts_on <= public.org_today() and n.starts_on > public.org_today() then
+      raise exception 'Başlamış programın başlangıcı ileri alınamaz';
+    end if;
+    perform public.org_check_quota(n);
   end if;
   n.updated_at := now();
   if p_id is null then
@@ -264,7 +304,7 @@ declare
   me uuid := public.admin_require(array['finance']);
   o public.orgs%rowtype;
 begin
-  if p_key not in ('yetkili', 'guvenlik', 'mali', 'sozlesme', 'veri', 'izin', 'veli', 'bordro', 'duyuru', 'egitim', 'rapor', 'yenileme') then
+  if p_done is null or p_key is null or p_key not in ('yetkili', 'guvenlik', 'mali', 'sozlesme', 'veri', 'izin', 'veli', 'bordro', 'duyuru', 'egitim', 'rapor', 'yenileme') then
     raise exception 'Geçersiz kontrol maddesi';
   end if;
   select * into o from public.orgs where id = p_id for update;
@@ -285,11 +325,22 @@ declare
 begin
   select * into o from public.orgs where id = p_id for update;
   if not found then raise exception 'Kurum bulunamadı'; end if;
-  if p_stage not in ('aday', 'gorusme', 'teklif', 'pilot', 'aktif', 'bitti') then raise exception 'Geçersiz aşama'; end if;
+  if p_stage is null or p_stage not in ('aday', 'gorusme', 'teklif', 'pilot', 'aktif', 'bitti') then raise exception 'Geçersiz aşama'; end if;
   if o.stage in ('pilot', 'aktif') and p_stage not in ('pilot', 'aktif', 'bitti') then
     raise exception 'Süren program geri alınamaz; bitir';
   end if;
+  -- Biten kurum yeni sözleşmeyle temiz başlar: eski onaylar, kodlar, katılımlar ve ekip bağı taşınmaz.
+  -- (Ekibin geçiş süresi üyelik satırında sürer; ekip yeniden bağlanır.)
+  if o.stage = 'bitti' and p_stage <> 'bitti' then
+    if p_stage in ('pilot', 'aktif') then raise exception 'Biten kurumu önce aday, görüşme ya da teklif aşamasına al'; end if;
+    delete from public.org_codes where org_id = p_id;
+    delete from public.org_families where org_id = p_id;
+    delete from public.org_clinics where org_id = p_id;
+    update public.orgs set checks = '{}', starts_on = null, ends_on = null, ended_at = null where id = p_id;
+    o.starts_on := null; o.ends_on := null;
+  end if;
   if p_stage in ('pilot', 'aktif') then
+    perform public.org_check_quota(o);
     if o.starts_on is null or o.ends_on is null then raise exception 'Önce sözleşmenin başlangıç ve bitiş tarihini gir'; end if;
     if o.ends_on < public.org_today() then raise exception 'Bitiş tarihi geçmiş'; end if;
     if not (o.checks ?& public.org_required_checks(o.kind)) then
@@ -297,6 +348,7 @@ begin
     end if;
   end if;
   update public.orgs set stage = p_stage, updated_at = now(),
+         ended_at = case when p_stage = 'bitti' then coalesce(ended_at, now()) end,
          ends_on = case when p_stage = 'bitti' and o.stage in ('pilot', 'aktif') and o.starts_on < public.org_today()
                         then least(ends_on, public.org_today()) else ends_on end
    where id = p_id;
@@ -304,26 +356,22 @@ begin
   perform public.admin_log(me, 'org.stage', 'org', p_id::text, p_reason, jsonb_build_object('stage', o.stage), jsonb_build_object('stage', p_stage));
 end $$;
 
--- p_count = 1 ve p_single = false: tek ortak kod. p_single = true: her biri bir kez kullanılan p_count kod (kurum dağıtır).
-create or replace function public.admin_org_codes_add(p_id uuid, p_count integer, p_single boolean, p_label text, p_reason text)
-returns text[] language plpgsql security definer set search_path = '' as $$
+-- Ortak kod: kurumdaki herkes aynı kodu kullanır; sınır aile kontenjanıdır. Kod sızarsa kapatılır, yenisi üretilir.
+create or replace function public.admin_org_code_add(p_id uuid, p_label text, p_reason text)
+returns text language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := public.admin_require(array['finance']);
-  out text[] := '{}';
   c text;
 begin
-  if not exists (select 1 from public.orgs where id = p_id and stage in ('pilot', 'aktif')) then
-    raise exception 'Kod yalnız pilot ya da etkin kurum için üretilir';
-  end if;
-  if p_count is null or p_count < 1 or p_count > 2000 or (not p_single and p_count <> 1) then raise exception 'Kod sayısı geçersiz'; end if;
-  while cardinality(out) < p_count loop
+  perform 1 from public.orgs where id = p_id and stage in ('pilot', 'aktif') for update;
+  if not found then raise exception 'Kod yalnız pilot ya da etkin kurum için üretilir'; end if;
+  loop
     c := public.random_code(10);
-    insert into public.org_codes (org_id, code, label, max_uses)
-    values (p_id, c, left(trim(coalesce(p_label, '')), 80), case when p_single then 1 end) on conflict (code) do nothing;
-    if found then out := out || c; end if;
+    insert into public.org_codes (org_id, code, label) values (p_id, c, left(trim(coalesce(p_label, '')), 80)) on conflict (code) do nothing;
+    exit when found;
   end loop;
-  perform public.admin_log(me, 'org.codes_add', 'org', p_id::text, p_reason, null, jsonb_build_object('count', p_count, 'single', p_single));
-  return out;
+  perform public.admin_log(me, 'org.code_add', 'org', p_id::text, p_reason, null, null);
+  return c;
 end $$;
 
 create or replace function public.admin_org_codes_disable(p_id uuid, p_code_id uuid, p_reason text)
@@ -367,9 +415,14 @@ declare
 begin
   select * into o from public.orgs where id = p_id for update;
   if not found or o.stage not in ('pilot', 'aktif') then raise exception 'Ekip yalnız pilot ya da etkin kuruma bağlanır'; end if;
+  if o.kind = 'isveren' then raise exception 'İşverene ekip bağlanmaz'; end if;
+  if o.starts_on > public.org_today() then raise exception 'Ekip sözleşme başlayınca bağlanır'; end if;
+  if o.ends_on < public.org_today() then raise exception 'Sözleşmenin süresi dolmuş'; end if;
   select seat_limit into seats from public.billing_plans where id = p_plan_id and p_plan_id like 'kurum\_%';
   if not found then raise exception 'Kurum paketini seç'; end if;
-  if not exists (select 1 from public.clinics where id = p_clinic) then raise exception 'Klinik bulunamadı'; end if;
+  -- Klinik satırı kilitlenir: iki kurum aynı ekibi aynı anda bağlayamaz
+  perform 1 from public.clinics where id = p_clinic for update;
+  if not found then raise exception 'Klinik bulunamadı'; end if;
   if exists (select 1 from public.org_clinics where clinic_id = p_clinic and org_id <> p_id) then
     raise exception 'Bu ekip başka bir kuruma bağlı';
   end if;
@@ -388,50 +441,107 @@ returns void language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := public.admin_require(array['finance']);
   r public.org_clinics%rowtype;
+  until timestamptz;
 begin
+  perform 1 from public.orgs where id = p_id for update;
   delete from public.org_clinics where org_id = p_id and clinic_id = p_clinic returning * into r;
   if r.clinic_id is null then raise exception 'Ekip bu kuruma bağlı değil'; end if;
-  perform public.billing_apply('manual', 'org:' || p_id || ':' || p_clinic, p_clinic, r.plan_id, 'canceled',
-    now() + interval '30 days', false, 'PRODUCTION', jsonb_build_object('org', p_id));
+  -- Süresi dolmuş ya da daha erken bitecek üyelik uzamaz
+  select least(now() + interval '30 days', s.period_end) into until from public.billing_subscriptions s
+   where s.source = 'manual' and s.external_id = 'org:' || p_id || ':' || p_clinic;
+  perform public.billing_apply('manual', 'org:' || p_id || ':' || p_clinic, p_clinic, r.plan_id, 'canceled', until, false, 'PRODUCTION', jsonb_build_object('org', p_id));
   perform public.admin_log(me, 'org.clinic_detach', 'org', p_id::text, p_reason, jsonb_build_object('clinic', p_clinic), null);
 end $$;
 
--- Kuruma gönderilebilen tek veri. Sayılar gizleme kuralından geçmiş döner; panel ham sayıyı bu özete koymaz.
-create or replace function public.admin_org_report(p_id uuid, p_from date, p_to date)
-returns json language plpgsql stable security definer set search_path = '' as $$
+-- Kuruma gönderilebilen tek veri: tamamlanmış takvim çeyreği (p_quarter = çeyreğin ilk günü). Sayılar gizleme kuralından geçer.
+create or replace function public.admin_org_report(p_id uuid, p_quarter date)
+returns json language plpgsql security definer set search_path = '' as $$
 declare
   o public.orgs%rowtype;
+  p_to date;
+  d0 date;   -- ölçüm aralığı: çeyrek ile sözleşme süresinin kesişimi
+  d1 date;
   t0 timestamptz;
   t1 timestamptz;
   joined bigint;
   opened bigint;
   approving bigint;
   linked bigint;
+  res jsonb;
 begin
   perform public.admin_require(array['finance', 'support']);
-  select * into o from public.orgs where id = p_id;
+  select * into o from public.orgs where id = p_id for update;
   if not found then raise exception 'Kurum bulunamadı'; end if;
-  -- Kısa dönemlerin farkından kişi çıkarılamasın: en az 28 gün
-  if p_from is null or p_to is null or p_to - p_from < 27 or p_to - p_from > 400 or p_to > public.org_today() then
-    raise exception 'Dönem en az 28 gün olmalı ve bugünü geçmemeli';
+  if p_quarter is null or p_quarter <> date_trunc('quarter', p_quarter::timestamp)::date
+     or (p_quarter + interval '3 months')::date > public.org_today() then
+    raise exception 'Özet yalnız tamamlanmış takvim çeyreği için hazırlanır';
   end if;
-  t0 := p_from::timestamp at time zone 'Europe/Istanbul';
-  t1 := (p_to + 1)::timestamp at time zone 'Europe/Istanbul';
+  select data into res from public.org_reports where org_id = p_id and quarter = p_quarter;
+  if found then return res::json; end if;
+  p_to := (p_quarter + interval '3 months')::date - 1;
+  if o.stage not in ('pilot', 'aktif', 'bitti') or o.starts_on is null or o.starts_on > p_to or o.ends_on < p_quarter then
+    raise exception 'Bu çeyrekte süren program yok';
+  end if;
+  d0 := greatest(p_quarter, o.starts_on);
+  d1 := least(p_to, o.ends_on, (o.ended_at at time zone 'Europe/Istanbul')::date);
+  t0 := d0::timestamp at time zone 'Europe/Istanbul';
+  t1 := (d1 + 1)::timestamp at time zone 'Europe/Istanbul';
   select count(*) into joined from public.org_families f where f.org_id = p_id and f.joined_at < t1;
+  -- activity_days.day sunucu gününü (UTC) tutar, saati tutmaz: çeyrek sınırında ilk 3 saat önceki güne sayılır (toplu sayı için yeterli)
   select count(*) into opened from public.org_families f where f.org_id = p_id and f.joined_at < t1
      and exists (select 1 from public.activity_days d join public.profiles p on p.id = d.user_id
-                  where p.family_id = f.family_id and d.app = 'parent' and d.day between greatest(p_from, (f.joined_at at time zone 'Europe/Istanbul')::date) and p_to);
+                  where p.family_id = f.family_id and d.app = 'parent' and d.day between greatest(d0, (f.joined_at at time zone 'UTC')::date) and d1);
   select count(*) into approving from public.org_families f where f.org_id = p_id and f.joined_at < t1
      and exists (select 1 from public.completions c where c.family_id = f.family_id and c.status = 'approved'
                     and c.reviewed_at >= greatest(t0, f.joined_at) and c.reviewed_at < t1);
-  select count(distinct l.family_id) into linked from public.org_clinics k join public.clinic_links l on l.clinic_id = k.clinic_id
-   where k.org_id = p_id and l.status = 'active' and l.created_at < t1;
-  return json_build_object('org', o.name, 'kind', o.kind, 'from', p_from, 'to', p_to, 'threshold', 10, 'rounding', 5,
+  -- Ekibe bağlı aile sayısı yalnız okul ve merkeze verilir (hukuk/25 md. 3.1)
+  if o.kind in ('okul', 'merkez') then
+    select count(distinct l.family_id) into linked from public.org_clinics k join public.clinic_links l on l.clinic_id = k.clinic_id
+     where k.org_id = p_id and k.created_at < t1 and l.status = 'active' and l.created_at < t1;
+  end if;
+  res := jsonb_build_object('org', o.name, 'kind', o.kind, 'from', p_quarter, 'to', p_to, 'threshold', 10, 'rounding', 5,
     'family_quota', o.family_quota,
     'joined', public.org_mask(joined),
     'opened', case when joined >= 10 then public.org_mask(opened) end,
     'approving', case when joined >= 10 then public.org_mask(approving) end,
     'linked_families', public.org_mask(linked));
+  insert into public.org_reports (org_id, quarter, data) values (p_id, p_quarter, res);
+  return res::json;
+end $$;
+
+-- Panelden elle üyelik: kurum paketi yalnız sözleşme kapısından (admin_org_clinic_attach) verilir, kaldırma kurum üyeliğine dokunmaz.
+create or replace function public.admin_clinic_grant(p_clinic uuid, p_plan_id text, p_until timestamptz, p_reason text)
+returns json language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.admin_require(array['finance']);
+  res json;
+begin
+  if p_until is null or p_until <= now() or p_until > now() + interval '2 years' then
+    raise exception 'Bitiş tarihi bugünden sonra ve en çok 2 yıl içinde olmalı';
+  end if;
+  if p_plan_id like 'kurum\_%' then raise exception 'Kurum paketi Kurumlar sayfasından verilir'; end if;
+  res := public.billing_apply('manual', 'admin:' || gen_random_uuid()::text, p_clinic, p_plan_id, 'active', p_until, false,
+                              'PRODUCTION', jsonb_build_object('admin', me));
+  perform public.admin_log(me, 'clinic.grant', 'clinic', p_clinic::text, p_reason, null,
+                           jsonb_build_object('plan_id', p_plan_id, 'until', p_until));
+  return res;
+end $$;
+
+create or replace function public.admin_clinic_revoke(p_clinic uuid, p_reason text)
+returns json language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := public.admin_require(array['finance']);
+  s record;
+  n integer := 0;
+begin
+  for s in select external_id, plan_id from public.billing_subscriptions
+            where clinic_id = p_clinic and source = 'manual' and external_id not like 'org:%' and status in ('active', 'canceled') loop
+    perform public.billing_apply('manual', s.external_id, p_clinic, s.plan_id, 'expired', now(), false);
+    n := n + 1;
+  end loop;
+  if n = 0 then raise exception 'Elle verilmiş üyelik yok (kurum üyeliği Kurumlar sayfasından ayrılır)'; end if;
+  perform public.admin_log(me, 'clinic.revoke', 'clinic', p_clinic::text, p_reason, jsonb_build_object('count', n), null);
+  return json_build_object('revoked', n, 'active', public.clinic_active(p_clinic));
 end $$;
 
 -- ---------------------------------------------------------------- 6. "Verimi indir" ve saklama
@@ -475,33 +585,51 @@ returns integer language plpgsql security definer set search_path = '' as $$
 declare n integer;
 begin
   delete from public.org_families f using public.orgs o where o.id = f.org_id
-     and (o.ends_on < public.org_today() - 90 or (o.stage = 'bitti' and o.updated_at < now() - interval '90 days'));
+     and (o.ends_on < public.org_today() - 90 or o.ended_at < now() - interval '90 days');
   get diagnostics n = row_count;
   delete from public.org_codes c using public.orgs o where o.id = c.org_id
-     and (o.ends_on < public.org_today() - 90 or (o.stage = 'bitti' and o.updated_at < now() - interval '90 days'));
+     and (o.ends_on < public.org_today() - 90 or o.ended_at < now() - interval '90 days');
+  return n;
+end $$;
+
+-- Kurum paketi kendiliğinden dolunca kliniğin başka geçerli aboneliği (ör. App Store) devreye girer.
+create or replace function public.org_refresh_clinics()
+returns integer language plpgsql security definer set search_path = '' as $$
+declare r record; n integer := 0;
+begin
+  for r in select c.id from public.clinics c
+            where c.plan in ('solo', 'clinic') and c.period_end <= now()
+              and exists (select 1 from public.billing_subscriptions s where s.clinic_id = c.id and s.source = 'manual' and s.external_id like 'org:%')
+              and exists (select 1 from public.billing_subscriptions s where s.clinic_id = c.id and s.status in ('active', 'canceled') and s.period_end > now()) loop
+    perform public.billing_recompute(r.id);
+    n := n + 1;
+  end loop;
   return n;
 end $$;
 
 do $$ begin
   if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('org-refresh', '*/10 * * * *', $c$select public.org_refresh_clinics()$c$);
     perform cron.schedule('org-prune', '23 3 * * *', $c$select public.org_prune()$c$);
   end if;
 end $$;
 
 -- ---------------------------------------------------------------- 7. yetkiler
 revoke execute on function public.org_today(), public.org_open(public.orgs), public.org_required_checks(text), public.org_mask(bigint),
-  public.org_code_clean(text), public.org_sync_clinics(uuid), public.org_export_of(uuid), public.org_prune() from public, anon, authenticated;
+  public.org_code_clean(text), public.org_sync_clinics(uuid), public.org_export_of(uuid), public.org_prune(), public.org_flag_on(), public.org_check_quota(public.orgs), public.org_refresh_clinics() from public, anon, authenticated;
 revoke execute on function public.org_preview(text), public.org_join(text, text), public.org_mine(), public.org_leave(),
   public.admin_orgs(), public.admin_org(uuid), public.admin_org_save(uuid, jsonb, text), public.admin_org_check(uuid, text, boolean, text),
-  public.admin_org_stage(uuid, text, text), public.admin_org_codes_add(uuid, integer, boolean, text, text),
+  public.admin_org_stage(uuid, text, text), public.admin_org_code_add(uuid, text, text),
   public.admin_org_codes_disable(uuid, uuid, text), public.admin_org_clinic_attach(uuid, uuid, text, text),
-  public.admin_org_clinic_detach(uuid, uuid, text), public.admin_org_report(uuid, date, date),
+  public.admin_org_clinic_detach(uuid, uuid, text), public.admin_org_report(uuid, date),
+  public.admin_clinic_grant(uuid, text, timestamptz, text), public.admin_clinic_revoke(uuid, text),
   public.my_data_export(), public.admin_user_export(uuid, text) from public, anon;
 grant execute on function public.org_preview(text), public.org_join(text, text), public.org_mine(), public.org_leave(),
   public.admin_orgs(), public.admin_org(uuid), public.admin_org_save(uuid, jsonb, text), public.admin_org_check(uuid, text, boolean, text),
-  public.admin_org_stage(uuid, text, text), public.admin_org_codes_add(uuid, integer, boolean, text, text),
+  public.admin_org_stage(uuid, text, text), public.admin_org_code_add(uuid, text, text),
   public.admin_org_codes_disable(uuid, uuid, text), public.admin_org_clinic_attach(uuid, uuid, text, text),
-  public.admin_org_clinic_detach(uuid, uuid, text), public.admin_org_report(uuid, date, date),
+  public.admin_org_clinic_detach(uuid, uuid, text), public.admin_org_report(uuid, date),
+  public.admin_clinic_grant(uuid, text, timestamptz, text), public.admin_clinic_revoke(uuid, text),
   public.my_data_export(), public.admin_user_export(uuid, text) to authenticated;
 
 select public.finite_time_guard_attach();

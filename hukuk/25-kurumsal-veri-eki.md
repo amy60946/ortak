@@ -23,7 +23,7 @@
 
 2.1. Moyo; çalışanın adını, sicil numarasını, iş e-postasını ya da birimini işveren programı için istemez.
 
-2.2. Moyo yalnız şunları kaydeder: aile hesabının programa katıldığı, tarihi ve gösterilen metnin sürümü; her kodun kaç kez kullanıldığı. Hangi ailenin hangi kodu kullandığı kaydedilmez.
+2.2. Moyo yalnız şunları kaydeder: aile hesabının programa katıldığı, tarihi ve gösterilen metnin sürümü; ortak kodun toplam kaç kez kullanıldığı. Hangi ailenin hangi kodu kullandığı kaydedilmez; kişiye özel kod üretilmez.
 
 2.3. Kurum bu kayıtları isteyemez. Kurumun isteğiyle ya da talimatıyla da verilmez.
 
@@ -33,7 +33,7 @@
 
 3.1. Kuruma yalnız şu sayılar verilebilir: programa katılan, dönemde uygulamayı açan ve en az bir adım onaylayan aile sayısı; okul ve merkezde Kurumun ekibine bağlı aile sayısı.
 
-3.2. Küçük sayılar gösterilmez, ötekiler aşağı yuvarlanır. Eşik ve yuvarlama Moyo'nun sisteminde uygulanır, Kurumun isteğiyle düşürülmez. Özet; birim, şube, yaş, tanı, ad ya da içerik kırılımı içermez.
+3.2. Küçük sayılar gösterilmez, ötekiler aşağı yuvarlanır. Eşik ve yuvarlama Moyo'nun sisteminde uygulanır, Kurumun isteğiyle düşürülmez. Özet takvim çeyreği için bir kez hazırlanır ve sonradan değiştirilmez. Özet; birim, şube, yaş, tanı, ad ya da içerik kırılımı içermez.
 
 3.3. Kurum özeti kişileri belirlemek için kullanmaz ve başka veriyle eşleştirmez.
 
