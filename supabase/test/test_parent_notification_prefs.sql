@@ -202,7 +202,7 @@ select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'day_complete', '
   'kapalıyken Anne''nin listesinde var, push yok');
 select tst.check((tst.last('00000000-0000-0000-0000-0000000000a2', 'day_complete', '00000000-0000-0000-0000-00000000c002')).push, 'Baba''ya push (çocuk başına ayrı gün)');
 
--- "Yapamam" da yanıt sayılır (19 Aralık 2026, proposed/20261219100000_day_complete_declined.sql): gün biter, metin "bitirdi"
+-- "Yapamam" da yanıt sayılır (19 Aralık 2026, migrations/20261219100000_day_complete_declined.sql): gün biter, metin "bitirdi"
 select tst.as_user('00000000-0000-0000-0000-0000000000c3');
 select public.child_set_status('00000000-0000-0000-0000-000000007a05', tst.day(), 'pending');
 select public.child_set_status('00000000-0000-0000-0000-000000007a06', tst.day(), 'declined');

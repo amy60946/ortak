@@ -567,7 +567,7 @@ Eski sürüm ParentApp bayrağı bilmez; ClinicApp kapalıyken plan gönderemedi
 
 ---
 
-> **ParentApp penceresinin önerileri (22 Ekim 2026, uygulanmadı).** Bölüm numaraları `P` ile başlar.
+> **ParentApp penceresinin önerileri (22 Ekim 2026, uygulandı 19 Aralık 2026).** Bölüm numaraları `P` ile başlar.
 
 ## 16. ParentApp ilk kurulum ve tanışma soruları (`migrations/20261027120000_parent_setup_intake.sql`, uygulandı 27 Ekim 2026)
 
@@ -918,7 +918,7 @@ Belge (benchmark, iki ürünün mesaj tabloları, sınırlar, hukuk, plan): http
 | `step_done` | Çocuk oyunda bir adımı işaretleyince ("Yaptım" `task_done`, "Yapamam" `task_declined`) her seferinde anlık bildirim | **kapalı** |
 | `day_complete` | Çocuğun bugün planlı bütün adımları işaretlenince (son adımla, onay beklemeden) tek bildirim `day_complete`: "<ad> bugünün adımlarını tamamladı" · "Onayını bekleyen n adım var." (hepsi onaylıysa metin boş); çocuk başına günde en çok bir; geri alıp yeniden işaretlemek, sonradan eklenen adım ya da onay ikinci kez göndermez; "Yapamam" denen adım varsa o gün gitmez; dünün geç işareti göndermez | **açık** |
 
-> `day_complete` ve "Yapamam": **Öneri 19 Aralık 2026 (`proposed/20261219100000_day_complete_declined.sql`, uygulanmadı):** "Yapamam" (`declined`) da yanıt sayılır; çocuk günün her adımına Yaptım ya da Yapamam dediyse gün biter. Yapamam varsa başlık "<ad> bugünün adımlarını bitirdi", gövdeye "n adımı yapamadı." eklenir, `data.declined`. Hepsi Yapamam ise başlık "<ad> bugün adımlarını yapamadı", gövde "n adımı yapamadı." (adım başı `task_declined` varsayılanda yalnız uygulama içi; telefona giden bu özet).
+> `day_complete` ve "Yapamam": **19 Aralık 2026 (`migrations/20261219100000_day_complete_declined.sql`, uygulandı; kullanıcı 21 Aralık 2026 bildirdi):** "Yapamam" (`declined`) da yanıt sayılır; çocuk günün her adımına Yaptım ya da Yapamam dediyse gün biter. Yapamam varsa başlık "<ad> bugünün adımlarını bitirdi", gövdeye "n adımı yapamadı." eklenir, `data.declined`. Hepsi Yapamam ise başlık "<ad> bugün adımlarını yapamadı", gövde "n adımı yapamadı." (adım başı `task_declined` varsayılanda yalnız uygulama içi; telefona giden bu özet).
 
 Yer: **Moyo Ebeveyn › Ayarlar › Bildirimler** (bugün Aile › Hesap › Bildirimler bildirim listesini açar; iki anahtar o ekranda ya da onun ayar sayfasında). Okuma `parent_notification_prefs()`, yazma `parent_notification_prefs_set(anahtar, açık)`; `day_complete` bildirimine dokununca İnceleme açılır (`task_done` gibi). Öteki türler (haftalık hedef, posta, ödül isteği, uzman, üyelik) bu ayardan etkilenmez; sınırları yukarıdaki öneride. Başlıkta çocuğun adı var (`task_done` ile aynı; `hukuk/00` "Bildirim metinleri"); aşağıdaki N.2 kuralı bütün türlere uygulanırsa bu başlık da değişir.
 
