@@ -1122,3 +1122,23 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 - Tablo `site_daily` (gün, site `moyo`/`mercek`, yol, tür `view`/`entry`/`cta`, düğme adı, yönlendiren alan adı, utm üçlüsü, cihaz türü → `n`): RLS açık, politika yok, istemcilere hiçbir yetki yok. Kişisel veri yok (hukuk/46 Ek A).
 - `site_track(p_site, p_path, p_kind, p_name, p_ref_host, p_utm_source, p_utm_medium, p_utm_campaign, p_device)`: yalnız `service_role` (Edge Function `site-beacon`). Okuma `admin_site_stats(p_days, p_site)` (yönetici).
 
+## 52. Eşzamanlı değişiklik, dosya temizliği, küçük düzeltmeler (öneri, 22 Aralık 2026 — uygulanmadı; `proposed/20261222200000_media_cleanup.sql`, `20261222210000_conflict_guards.sql`, `20261222220000_audit_small_fixes.sql`; test `test_audit_1222.sql`)
+
+İlke: iki ebeveyn (ya da iki yönetici) aynı kaydı açıkken ikincinin eski ekrandan verdiği karar birincininkini sessizce ezmez. Yeni parametrelerin hepsi isteğe bağlıdır; göndermeyen eski uygulama bugünkü gibi çalışır. Eski sunucu tanımadığı parametre adında `PGRST202` döner: uygulama aynı çağrıyı yeni parametresiz yineler.
+
+### 52.1 Değişen ve yeni işlevler
+| İşlev | Yeni | Davranış |
+|---|---|---|
+| `review_completion` | `p_expected text` | Ekranda görülen durum (`pending` / `approved` / `rejected`, kayıt yoksa `none`). Farklıysa hiçbir şey yazılmaz, hint `review_conflict`; uygulama listeyi yeniler |
+| `give_reward` | `p_expected_cost int` | Ekranda görülen **toplam** fiyat. Değiştiyse hint `price_changed`, `detail` = bugünkü toplam |
+| `mark_messages_read` | `p_until timestamptz` | Yalnız ekranda gösterilen en yeni iletiye kadar okundu sayılır |
+| `family_tasks_save(p_items jsonb)` → integer | yeni | En çok 50 görev ve atamaları tek işlemde: `[{id, task?, children?, parents?}]`. Gönderilmeyen bölüme dokunulmaz; gönderilen atama listesi eskisinin yerine geçer; hata olursa hiçbiri yazılmaz. Çağıranın yetkisiyle çalışır (RLS aynen) |
+| `parent_stone_balance()` → integer | yeni | Ebeveynin taş bakiyesi sunucuda toplanır (istemci defteri sayfalayıp toplamaz) |
+| `clinic_session_record_patch(p_session, p jsonb)` → timestamptz | yeni | Yalnız gönderilen alanlar yazılır (`attendees`, `observation`, `worked`, `next_step`, `agenda`, `homework`); boşaltmak için `""` / `[]`. Boş istek ya da tanınmayan alan hata. `clinic_session_record_save` **değişmedi** (gönderilmeyeni boşaltır); ayırt etmek için ad bilerek yeni |
+| `admin_*` | | `admin.md` "Eşzamanlı işlem" |
+
+### 52.2 Silinen kaydın dosyası
+İleti, davranış kaydı, çocuk ya da ebeveyn fotoğrafı silinince (hesap ve aile silme dahil) dosyası `storage_trash` kuyruğuna girer. Yalnız kaydın kendi ailesinin klasöründeki yol kabul edilir; başka bir kayıt aynı dosyayı kullanıyorsa dosya kalır. `media_purge_kick()` (pg_cron `media-purge`, 10 dakikada bir, kuyruk doluysa) Edge Function **`media-purge`**'ü çağırır (Verify JWT kapalı, `x-push-secret`; yeni anahtar gerekmez), o `media_trash_take` → kovadan silme → `storage_trash_done` yapar. `media_orphans_queue()` (gecelik `media-orphans`) yalnız **ailesi artık olmayan** klasörlerin 1 günden eski dosyalarını kuyruğa alır; ailesi yaşayan ama kaydı bulunmayan dosyalar silinmez, `ops_health` `media_unlinked` satırında sayılır. Bu işlevlerin hepsi yalnız sunucuya açık.
+
+### 52.3 Küçük düzeltmeler
+Haftalık hedef işlevleri Türkiye gününü kullanır (`tr_today()`); `clinic_invite_stats` yalnız o kliniğin davetlerini sayar; veri dökümüne (`data_export_of`) altı bölüm eklendi: `uzman_onerileri` (taslak hariç), `uzman_raporlari`, `seans_saat_onerileri`, `cocuk_bildirim_ayarlari`, `bildirim_tercihleri`, `uzmanin_verdigi_dersler`; misafir kartı kodu güvenli rastgele üreticiden gelir.

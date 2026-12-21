@@ -9,7 +9,7 @@
 // ---------------------------------------------------------------------
 // Küçük iCalendar (RFC 5545) okuyucu: VEVENT'leri bir zaman penceresinde tekil etkinliklere açar.
 // Desteklenen: DTSTART/DTEND/DURATION (UTC "Z", TZID'li ya da yerel), RRULE FREQ=DAILY|WEEKLY|MONTHLY + INTERVAL, COUNT,
-// UNTIL, BYDAY (haftalık), EXDATE, RECURRENCE-ID (tekil değişiklik), STATUS:CANCELLED (atlanır). Tüm gün etkinlikleri
+// UNTIL, BYDAY (haftalık; aylıkta "2TU", "-1FR"), EXDATE, RECURRENCE-ID (tekil değişiklik), STATUS:CANCELLED (atlanır). Tüm gün etkinlikleri
 // (VALUE=DATE) seans olmadığından atlanır. Saat dilimi tanımsızsa Europe/Istanbul kabul edilir.
 
 export type Occ = { uid: string; start: string; end: string; summary: string };
@@ -30,15 +30,44 @@ function parseLine(line: string): Prop | null {
 
 const unesc = (s: string) => s.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
 
-// Bir saat dilimindeki duvar saatini UTC milisaniyeye çevirir (Intl ile; iki adım yaz saati düzeltmesi)
+// Outlook / Exchange, TZID'de Windows adlarını yazar ("Turkey Standard Time"); Intl bunları tanımaz ve hata verir.
+// Sık görülenler IANA adına çevrilir, tanınmayan her ad Europe/Istanbul sayılır (tek takvim satırı bütün aktarımı durdurmasın).
+const WINDOWS_TZ: Record<string, string> = {
+  'turkey standard time': 'Europe/Istanbul', 'gtb standard time': 'Europe/Athens', 'utc': 'UTC', 'gmt standard time': 'Europe/London',
+  'greenwich standard time': 'Atlantic/Reykjavik', 'w. europe standard time': 'Europe/Berlin', 'romance standard time': 'Europe/Paris',
+  'central europe standard time': 'Europe/Budapest', 'central european standard time': 'Europe/Warsaw', 'fle standard time': 'Europe/Kiev',
+  'e. europe standard time': 'Europe/Chisinau', 'russian standard time': 'Europe/Moscow', 'azerbaijan standard time': 'Asia/Baku',
+  'arabian standard time': 'Asia/Dubai', 'arab standard time': 'Asia/Riyadh', 'middle east standard time': 'Asia/Beirut',
+  'eastern standard time': 'America/New_York', 'central standard time': 'America/Chicago', 'mountain standard time': 'America/Denver',
+  'pacific standard time': 'America/Los_Angeles',
+};
+// Biçimleyici kurmak pahalıdır (tekrarlı etkinlikte binlerce kez çağrılır): dilim başına bir kez
+const formatters = new Map<string, Intl.DateTimeFormat>();
+function wallClock(ms: number, tz: string) {
+  let f = formatters.get(tz);
+  if (!f) {
+    f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    formatters.set(tz, f);
+  }
+  const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return { y: +p.year, mo: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute, s: +p.second };
+}
+export function normalizeTz(tz: string | undefined): string {
+  const name = (tz ?? '').trim();
+  const known = WINDOWS_TZ[name.toLowerCase()];
+  if (known) return known;
+  if (!name) return 'Europe/Istanbul';
+  if (formatters.has(name)) return name;
+  try { new Intl.DateTimeFormat('en-US', { timeZone: name }); return name; } catch { return 'Europe/Istanbul'; }
+}
+
+// Bir saat dilimindeki duvar saatini UTC milisaniyeye çevirir (Intl ile; iki adım yaz saati düzeltmesi).
+// `tz` normalizeTz'den geçmiş olmalıdır.
 function zoned(y: number, mo: number, d: number, h: number, mi: number, s: number, tz: string): number {
   const guess = Date.UTC(y, mo - 1, d, h, mi, s);
   const off = (t: number) => {
-    let f: Intl.DateTimeFormat;
-    try { f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
-    catch { f = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Istanbul', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
-    const p = Object.fromEntries(f.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
-    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - t;
+    const p = wallClock(t, tz);
+    return Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - t;
   };
   let t = guess - off(guess);
   t = guess - off(t);
@@ -52,7 +81,7 @@ function toMs(p: Prop, fallbackTz: string): number | null {
   if (!m) return null;
   const [, y, mo, d, h, mi, s, z] = m;
   if (z) return Date.UTC(+y, +mo - 1, +d, +h, +mi, +s);
-  return zoned(+y, +mo, +d, +h, +mi, +s, p.params.TZID || fallbackTz);
+  return zoned(+y, +mo, +d, +h, +mi, +s, normalizeTz(p.params.TZID || fallbackTz));
 }
 
 function durMs(v: string): number {
@@ -67,14 +96,13 @@ const DAYS: Record<string, number> = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5,
 
 // Yerel duvar saatini koruyarak gün ekler (yaz saati değişse de 15:00 15:00 kalır)
 function addDaysLocal(ms: number, days: number, tz: string): number {
-  const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
-  const base = new Date(Date.UTC(+p.year, +p.month - 1, +p.day + days));
-  return zoned(base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate(), +p.hour % 24, +p.minute, +p.second, tz);
+  const p = wallClock(ms, tz);
+  const base = new Date(Date.UTC(p.y, p.mo - 1, p.d + days));
+  return zoned(base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate(), p.h, p.mi, p.s, tz);
 }
 function weekdayLocal(ms: number, tz: string): number {
-  const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' });
-  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(f.format(new Date(ms)));
+  const p = wallClock(ms, tz);
+  return new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay();
 }
 
 type Raw = { uid: string; summary: string; start: number; dur: number; tz: string; rrule?: Record<string, string>; exdates: Set<number>;
@@ -96,7 +124,7 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
     if (p.name === 'UID') cur.uid = p.value.trim();
     else if (p.name === 'SUMMARY') cur.summary = unesc(p.value).slice(0, 200);
     else if (p.name === 'STATUS') cur.cancelled = p.value.trim().toUpperCase() === 'CANCELLED';
-    else if (p.name === 'DTSTART') { const v = toMs(p, fallbackTz); cur.start = v === null ? NaN : v; if (p.params.TZID) cur.tz = p.params.TZID; }
+    else if (p.name === 'DTSTART') { const v = toMs(p, fallbackTz); cur.start = v === null ? NaN : v; if (p.params.TZID) cur.tz = normalizeTz(p.params.TZID); }
     else if (p.name === 'DTEND') { const v = toMs(p, fallbackTz); if (v !== null && !Number.isNaN(cur.start)) cur.dur = v - cur.start; else if (v !== null) (cur as Raw & { endMs?: number }).endMs = v; }
     else if (p.name === 'DURATION') cur.dur = durMs(p.value);
     else if (p.name === 'RRULE') cur.rrule = Object.fromEntries(p.value.split(';').map((kv) => { const [k, v] = kv.split('='); return [k.toUpperCase(), v ?? '']; }));
@@ -150,15 +178,27 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
         }
       }
     } else if (freq === 'MONTHLY') {
-      for (let i = 0; i < 240; i += interval) {
-        const f = new Intl.DateTimeFormat('en-US', { timeZone: r.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        const p = Object.fromEntries(f.formatToParts(new Date(r.start)).map((x) => [x.type, x.value]));
-        const base = new Date(Date.UTC(+p.year, +p.month - 1 + i, 1));
+      const p = wallClock(r.start, r.tz);
+      // "Her ayın ikinci salısı" (BYDAY=2TU) ya da "son cuması" (-1FR); sıra yoksa ayın aynı günü
+      const nth = (r.rrule.BYDAY || '').split(',').map((x) => /^([+-]?\d+)([A-Z]{2})$/i.exec(x.trim()))
+        .filter((m) => m !== null && DAYS[m[2].toUpperCase()] !== undefined).map((m) => ({ k: parseInt(m![1], 10), dow: DAYS[m![2].toUpperCase()] }));
+      let stop = false;
+      for (let i = 0; !stop && i < 240; i += interval) {
+        const base = new Date(Date.UTC(p.y, p.mo - 1 + i, 1));
         const dim = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
-        if (+p.day > dim) continue;
-        const t = zoned(base.getUTCFullYear(), base.getUTCMonth() + 1, +p.day, +p.hour % 24, +p.minute, +p.second, r.tz);
-        if (t > hardStop) break;
-        if (!emit(t)) break;
+        const firstDow = base.getUTCDay();
+        const days = nth.length
+          ? nth.map(({ k, dow }) => {
+            const first = 1 + ((dow - firstDow + 7) % 7);
+            const last = first + 7 * Math.floor((dim - first) / 7);
+            return k > 0 ? first + 7 * (k - 1) : last + 7 * (k + 1);
+          }).filter((d) => d >= 1 && d <= dim).sort((a, b) => a - b)
+          : p.d <= dim ? [p.d] : [];
+        for (const d of days) {
+          const t = zoned(base.getUTCFullYear(), base.getUTCMonth() + 1, d, p.h, p.mi, p.s, r.tz);
+          if (t < r.start) continue;
+          if (t > hardStop || !emit(t)) { stop = true; break; }
+        }
       }
     } else {
       push(r, r.start);   // desteklenmeyen tekrar: yalnız ilk örnek

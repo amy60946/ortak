@@ -1,0 +1,154 @@
+-- Silinen kayıtların dosyaları sunucuda da silinsin (denetim, 22 Aralık 2026; hukuk/42 "dosya temizliği").
+-- Önceden fotoğraf ve ses dosyasını yalnız uygulama siliyordu: hesap silmede, bağlantı kopunca, panelden silmede ya da çocuk
+-- fotoğrafı değişince dosya kovada kalabiliyordu. Artık kayıt silinince ya da dosyası değişince yol storage_trash kuyruğuna girer;
+-- media-purge Edge Function'ı (functions/media-purge) kuyruğu Storage üzerinden boşaltır.
+--   * Kuyruğa yalnız satırın kendi ailesinin klasöründeki yol girer (başka ailenin dosyası silinemez).
+--   * Hâlâ bir kayıtta kullanılan dosya (ortak davranış kaydının sesi) silinmez.
+--   * Gece süpürmesi yalnız ailesi artık olmayan klasörleri kuyruğa alır. Yaşayan ailede kaydı olmayan dosya silinmez, sayısı
+--     Sistem sağlığı'nda görünür.
+-- Ön koşul yok; media-purge yayınlanana dek dosyalar kuyrukta bekler (Sistem sağlığı 2 günden eskiyi uyarır). Tekrar çalıştırılabilir.
+
+-- ---------------------------------------------------------------- 1. kuyruğa alma
+create or replace function public.media_trash_add(p_bucket text, p_path text, p_family uuid) returns void
+language sql security definer set search_path = '' as $$
+  insert into public.storage_trash (bucket, path)
+  select p_bucket, p_path
+   where p_family is not null and p_path is not null and char_length(p_path) <= 500
+     and left(p_path, 37) = p_family::text || '/' and position('..' in p_path) = 0
+$$;
+revoke execute on function public.media_trash_add(text, text, uuid) from public, anon, authenticated;
+
+-- children.avatar / profiles.avatar içindeki fotoğraf yolu ('photo:<aile>/…'); hazır resimde null
+create or replace function public.avatar_photo_path(p_avatar text) returns text
+language sql immutable set search_path = '' as $$
+  select case when p_avatar like 'photo:%' then substr(p_avatar, 7) end
+$$;
+revoke execute on function public.avatar_photo_path(text) from public, anon, authenticated;
+
+create or replace function public.media_trash_row() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_table_name = 'messages' then
+    if tg_op = 'DELETE' or new.media_path is distinct from old.media_path then
+      perform public.media_trash_add('mail', old.media_path, old.family_id);
+    end if;
+  elsif tg_table_name = 'abc_events' then
+    if tg_op = 'DELETE' or new.audio_path is distinct from old.audio_path then
+      perform public.media_trash_add('abc', old.audio_path, old.family_id);
+    end if;
+  else   -- children, profiles
+    if tg_op = 'DELETE' or new.avatar is distinct from old.avatar then
+      perform public.media_trash_add('mail', public.avatar_photo_path(old.avatar), old.family_id);
+    end if;
+  end if;
+  return null;
+end $$;
+revoke execute on function public.media_trash_row() from public, anon, authenticated;
+
+drop trigger if exists messages_media_trash on public.messages;
+create trigger messages_media_trash after delete or update of media_path on public.messages
+  for each row when (old.media_path is not null) execute function public.media_trash_row();
+drop trigger if exists abc_events_media_trash on public.abc_events;
+create trigger abc_events_media_trash after delete or update of audio_path on public.abc_events
+  for each row when (old.audio_path is not null) execute function public.media_trash_row();
+drop trigger if exists children_media_trash on public.children;
+create trigger children_media_trash after delete or update of avatar on public.children
+  for each row when (old.avatar like 'photo:%') execute function public.media_trash_row();
+drop trigger if exists profiles_media_trash on public.profiles;
+create trigger profiles_media_trash after delete or update of avatar on public.profiles
+  for each row when (old.avatar like 'photo:%') execute function public.media_trash_row();
+
+-- ---------------------------------------------------------------- 2. kuyruktan alma (yalnız media-purge)
+create or replace function public.media_in_use(p_bucket text, p_path text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select case p_bucket
+    when 'abc' then exists (select 1 from public.abc_events e where e.audio_path = p_path)
+    when 'mail' then exists (select 1 from public.messages m where m.media_path = p_path)
+                  or exists (select 1 from public.children c where c.avatar = 'photo:' || p_path)
+                  or exists (select 1 from public.profiles p where p.avatar = 'photo:' || p_path)
+    else true end
+$$;
+revoke execute on function public.media_in_use(text, text) from public, anon, authenticated;
+create index if not exists messages_media_path_idx on public.messages (media_path) where media_path is not null;
+create index if not exists abc_events_audio_path_idx on public.abc_events (audio_path) where audio_path is not null;
+
+-- Kullanımdaki dosyanın kaydı kuyruktan düşer: onu kullanan son kayıt silinince yeniden girer.
+create or replace function public.media_trash_take(p_limit integer default 100)
+returns table (id bigint, bucket text, path text)
+language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.storage_trash t where t.bucket in ('mail', 'abc') and public.media_in_use(t.bucket, t.path);
+  return query
+    select t.id, t.bucket, t.path from public.storage_trash t where t.bucket in ('mail', 'abc')
+     order by t.id limit greatest(1, least(coalesce(p_limit, 100), 500));
+end $$;
+revoke execute on function public.media_trash_take(integer) from public, anon, authenticated;
+grant execute on function public.media_trash_take(integer) to service_role;
+
+-- ---------------------------------------------------------------- 3. gece süpürmesi: ailesi silinmiş klasörler
+create or replace function public.media_orphans_queue() returns integer
+language plpgsql security definer set search_path = '' as $$
+declare n integer;
+begin
+  insert into public.storage_trash (bucket, path)
+  select o.bucket_id, o.name from storage.objects o
+   where o.bucket_id in ('mail', 'abc') and o.created_at < now() - interval '1 day'
+     and split_part(o.name, '/', 1) ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+     and not exists (select 1 from public.families f where f.id::text = split_part(o.name, '/', 1))
+     and not public.media_in_use(o.bucket_id, o.name)
+     and not exists (select 1 from public.storage_trash t where t.bucket = o.bucket_id and t.path = o.name)
+   limit 5000;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke execute on function public.media_orphans_queue() from public, anon, authenticated;
+
+-- Yaşayan ailede hiçbir kayıtta geçmeyen, 7 günden eski dosya sayısı (yalnız Sistem sağlığı'nda sayı; silinmez)
+create or replace function public.media_unlinked_count() returns bigint
+language sql stable security definer set search_path = '' as $$
+  select count(*) from storage.objects o
+   where o.bucket_id in ('mail', 'abc') and o.created_at < now() - interval '7 days'
+     and not public.media_in_use(o.bucket_id, o.name)
+     and not exists (select 1 from public.storage_trash t where t.bucket = o.bucket_id and t.path = o.name)
+$$;
+revoke execute on function public.media_unlinked_count() from public, anon, authenticated;
+
+-- ---------------------------------------------------------------- 4. media-purge'ü çağırma (notifications_push ile aynı yol ve anahtar)
+create or replace function public.media_purge_kick() returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare
+  secret text;
+begin
+  if not exists (select 1 from public.storage_trash where bucket in ('mail', 'abc')) then return false; end if;
+  if not exists (select 1 from pg_proc p join pg_namespace s on s.oid = p.pronamespace
+                  where s.nspname = 'net' and p.proname = 'http_post') then return false; end if;
+  if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+              where n.nspname = 'vault' and c.relname = 'decrypted_secrets') then
+    execute 'select decrypted_secret from vault.decrypted_secrets where name = ''push_secret'' limit 1' into secret;
+  end if;
+  if secret is null then return false; end if;
+  execute 'select net.http_post(url := $1, body := $2, headers := $3)'
+    using 'https://uhelhxqgpcjemadhsifx.supabase.co/functions/v1/media-purge', '{}'::jsonb,
+          jsonb_build_object('Content-Type', 'application/json', 'x-push-secret', secret);
+  return true;
+exception when others then
+  raise warning 'media-purge çağrılamadı: %', sqlerrm;
+  return false;
+end $$;
+revoke execute on function public.media_purge_kick() from public, anon, authenticated;
+
+do $$ begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('media-purge', '*/10 * * * *', $c$select public.media_purge_kick()$c$);
+    perform cron.schedule('media-orphans', '47 0 * * *', $c$select public.media_orphans_queue()$c$);
+  else
+    raise notice 'pg_cron yok: media-purge zamanlanmadı';
+  end if;
+end $$;
+
+-- ---------------------------------------------------------------- 5. ebeveyn uygulamasının hesap silme sırası
+-- Açıkken uygulama önce delete_account çağırır ve dosyayı kendisi silmez (kuyruk siler). media-purge yayınlanıp denendikten SONRA
+-- panelden açılır; kapalıyken eski sıra sürer.
+insert into public.feature_flags (key, enabled, rollout_pct, description)
+values ('account_media_purge', false, 100, 'Hesap silmede fotoğraf ve sesleri sunucu temizler (media-purge yayınlandıktan sonra aç)')
+on conflict (key) do nothing;
