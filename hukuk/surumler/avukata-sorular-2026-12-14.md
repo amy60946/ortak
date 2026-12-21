@@ -4,6 +4,8 @@
 
 ## Kalan soru
 
+> **22 Aralık 2026:** bu soru araştırmayla kapandı (`arastirma-2026-12-22.md` 1. bölüm): DPA md. 9'u karşılamaz; Supabase ve Google için Türkiye standart sözleşmesi yolu var, Apple için kabul edilen kalan risk. Karar Oguz'da.
+
 **Standart sözleşme imzalanamayan sağlayıcılar için md. 9'da hangi yol kalır?**
 
 Apple (APNs, iOS anlık bildirim) ve Google (Firebase Cloud Messaging, Android anlık bildirim; Android yayında değil) Türkiye standart sözleşmesini sunmuyor; anlık bildirimin başka yolu yok. RevenueCat, Resend ve Cloudflare'den imza talep ediliyor; imzalamazlarsa yazılı ret dosyalanacak ve yedek plana geçilecek (`48-yurt-disi-aktarim-takibi.md` 3. bölüm), ama geçiş sürerken aynı soru onlar için de doğar.
