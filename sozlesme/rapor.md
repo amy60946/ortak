@@ -989,6 +989,10 @@ Kaynak: clinic-app `docs/arastirma/rapor-kisa-donem-2026-12.md` (üç tur + "İl
 - **Gün sütunu:** her olay bir kutu (en çok 4, fazlası "+"); sürede kutu boyu = dakika (30 dk tavan); "Bugün olmadı" = taban noktası (0); kayıt yok = kısa çizgi.
 - Açılan pencerede davranışın verisi 4 haftadan azsa haftalık çizgi çizilmez; Bulgu ve Öneri kalır.
 - Bu etiket tanı ya da puan değildir; haftalık R1–R3 kural cümlelerinin yerine geçmez (onlar haftalık değerlerle kalır).
+- **Raporda da HD1 sütunu (kullanıcı kararı 21 Aralık 2026, "B"; ekran ve Yazdır):** bölüm 1'de hedef davranışın günlük grafiği (gün görünümü ve haftalık görünümde haftalık değeri 2'den az olan davranış) çizgi değil, bu maddedeki gün sütunudur. Grafiğin altındaki sayım satırı (§13.6) kalır; sütunlardan yön rengi ya da etiket üretilmez (etiket yalnız yukarıdaki 28 gün kuralıyla).
+  - **15–27 günlük konu:** sütunlar iki satıra bölünür: üstte "Önceki {n} gün" (izlemenin başladığı günden son 14 günün öncesine kadar), altta "Son 14 gün" (+ kesikli bugün). Böylece izlemenin bütün günleri görünür. Karşılaştırma etiketi yok (iki tam 14 günlük dönem 28 gün ister); 28. günde rapor haftalık görünüme geçer. Sayım satırı son 14 günü sayar ve bunu yazar.
+  - 14 gün ve altı: tek satır (son 14 gün ya da izlemenin başladığı günden).
+  - Aileye giden içerik (v1 / v2) değişmez. Rutin tarafı (§13.3 G1 gün şeridi) aynı iki satır kuralını izler.
 
 ### 13.6 Kısa görünümün öteki bölümleri ve ham kayıt kuralı
 
