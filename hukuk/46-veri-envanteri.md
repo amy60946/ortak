@@ -141,7 +141,8 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `activity_days` | K12 | |
 | `user_activity` | K12 | |
 | `push_tokens` | K12 | |
-| `child_push_settings` | K12 | çocuğa anlık bildirim ayarı (ebeveyn açar/kapatır, sessiz saatler; K7 B) |
+| `child_push_settings` | K12 | çocuğa anlık bildirim ayarı (ebeveyn açar/kapatır, sessiz saatler; K7 B; 19 Aralık 2026 önerisi: günlük hatırlatma sınırı, duraklatma) |
+| `child_reminder_log` | K12 | çocuğa hatırlatma kaydı: hangi adım hangi gün hatırlatıldı ya da neden atlandı (yapıldı, sessiz saat, sınır, seyrelme); günlük sınır ve seyrelme için; 30 gün (öneri `migrations/20261219130000_child_reminders.sql`) |
 | `notifications` | K12 | |
 | `parent_notification_prefs` | K12 | ebeveynin anlık bildirim tercihi (adım bildirimi, gün tamam); uygulandı 22 Kasım 2026, `migrations/20261120210000` |
 | `clinician_notification_prefs` | K12 | uzmanın "Hatırlatmalar ve ipuçları" tercihi (`tips`); uygulandı 22 Kasım 2026, `migrations/20261120230000` |
