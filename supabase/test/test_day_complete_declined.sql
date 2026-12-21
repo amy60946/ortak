@@ -1,4 +1,4 @@
--- "Gün tamamlandı" bildirimi "Yapamam" denen adımda takılmaz (proposed/20261219100000_day_complete_declined.sql).
+-- "Gün tamamlandı" bildirimi "Yapamam" denen adımda takılmaz (migrations/20261219100000_day_complete_declined.sql).
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;
