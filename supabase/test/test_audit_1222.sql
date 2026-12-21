@@ -175,6 +175,22 @@ set role authenticated;
 select tst.check(public.parent_stone_balance() = 600, '500 hareketten fazlası da toplanır');
 reset role;
 
+-- oyun yedeği: sunucu saati
+insert into auth.users (id, is_anonymous) values (tst.u('ee'), true);
+update public.children set user_id = tst.u('ee') where id = tst.u('c1');
+set role authenticated;
+select tst.as_user('ee');
+select tst.check(public.game_save_read() is null, 'yedek yok');
+insert into tst.kv select 'g1', public.game_save_sync('{"v":1}') ->> 'updated_at';
+select tst.check(public.game_save_read() ->> 'updated_at' = (select v from tst.kv where k = 'g1'), 'okunan zaman yazılanla aynı');
+insert into tst.kv select 'g2', public.game_save_sync('{"v":2}', (select v::timestamptz from tst.kv where k = 'g1')) ->> 'updated_at';
+select tst.check((select v from tst.kv where k = 'g2') is not null and public.game_save_get() = '{"v":2}', 'gördüğü kaydın üstüne yazar');
+select tst.check((public.game_save_sync('{"v":9}', (select v::timestamptz from tst.kv where k = 'g1'))) @> '{"ok":false,"data":{"v":2}}', 'eski cihaz üstüne yazamaz, güncel kaydı alır');
+select tst.check((public.game_save_sync('{"v":9}')) @> '{"ok":false}' and public.game_save_get() = '{"v":2}', 'hiç okumamış cihaz üstüne yazamaz');
+select tst.as_user('a1');
+select tst.fails($$select public.game_save_sync('{"v":3}')$$, 'ebeveyn oyun yedeği yazamaz');
+reset role;
+
 -- seans kaydı
 insert into public.clinic_links (id, clinic_id, clinician_id, family_id, child_id, consent_by)
   select tst.u('11'), m.clinic_id, m.id, tst.fam('a1'), tst.u('c1'), tst.u('a1') from public.clinicians m where m.id = tst.u('d1');

@@ -1135,6 +1135,8 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 | `family_tasks_save(p_items jsonb)` → integer | yeni | En çok 50 görev ve atamaları tek işlemde: `[{id, task?, children?, parents?}]`. Gönderilmeyen bölüme dokunulmaz; gönderilen atama listesi eskisinin yerine geçer; hata olursa hiçbiri yazılmaz. Çağıranın yetkisiyle çalışır (RLS aynen) |
 | `parent_stone_balance()` → integer | yeni | Ebeveynin taş bakiyesi sunucuda toplanır (istemci defteri sayfalayıp toplamaz) |
 | `clinic_session_record_patch(p_session, p jsonb)` → timestamptz | yeni | Yalnız gönderilen alanlar yazılır (`attendees`, `observation`, `worked`, `next_step`, `agenda`, `homework`); boşaltmak için `""` / `[]`. Boş istek ya da tanınmayan alan hata. `clinic_session_record_save` **değişmedi** (gönderilmeyeni boşaltır); ayırt etmek için ad bilerek yeni |
+| `game_save_read()` → `{data, updated_at}` (yedek yoksa null) | yeni | Oyun yedeği ve sunucudaki kayıt zamanı |
+| `game_save_sync(p_data jsonb, p_seen timestamptz)` → `{ok, updated_at, data?}` | yeni | `p_seen` = en son okunan ya da yazılan `updated_at` (metin olarak aynen geri gönderilir). Aynıysa yazar; arada başka cihaz yazdıysa ya da `p_seen` boşken yedek varsa yazmaz, `ok:false` + güncel `data` döner. `game_save_put` / `game_save_get` değişmedi |
 | `admin_*` | | `admin.md` "Eşzamanlı işlem" |
 
 ### 52.2 Silinen kaydın dosyası

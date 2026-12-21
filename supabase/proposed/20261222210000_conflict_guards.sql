@@ -2,6 +2,7 @@
 -- sonuncusu öncekini sessizce siliyordu. Yeni alanlar İSTEĞE BAĞLIDIR: göndermeyen eski uygulama bugünkü gibi çalışır.
 --   review_completion(… p_expected)     ekranda görülen durum; değiştiyse hint 'review_conflict'
 --   give_reward(… p_expected_cost)      onaylanan toplam taş; fiyat değiştiyse hint 'price_changed', detail güncel toplam
+--   game_save_read / game_save_sync     oyun yedeği: hangi kaydın yeni olduğuna cihaz saati değil sunucu karar verir
 --   mark_messages_read(… p_until)       yalnız ekranda gösterilen en yeni iletiye kadar okundu
 --   clinic_session_record_patch         yalnız gönderilen alanları yazar, göndermediğini korur
 --   family_tasks_save                   görev + çocuk + ebeveyn atamaları tek işlemde (RLS çağıranın yetkisiyle)
@@ -447,3 +448,39 @@ begin
 end $$;
 revoke execute on function public.admin_kvkk_request_update(uuid, text, text, text) from public, anon;
 grant execute on function public.admin_kvkk_request_update(uuid, text, text, text) to authenticated;
+
+-- ---------------------------------------------------------------- oyun yedeği: sunucu saatiyle
+-- game_save_put / game_save_get aynen kalır (eski sürümler). Yenisi, uygulamanın en son gördüğü kaydın zamanını ister:
+-- başka cihaz arada yazdıysa üzerine yazmaz, güncel kaydı geri verir.
+create or replace function public.game_save_read() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('data', g.data, 'updated_at', g.updated_at) from public.game_saves g where g.child_id = public.my_child_id()
+$$;
+revoke execute on function public.game_save_read() from public, anon;
+grant execute on function public.game_save_read() to authenticated;
+
+create or replace function public.game_save_sync(p_data jsonb, p_seen timestamptz default null) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  me public.children%rowtype;
+  g public.game_saves%rowtype;
+  at timestamptz;
+begin
+  select * into me from public.children where user_id = auth.uid();
+  if not found then raise exception 'Bağlantı yok' using errcode = '42501'; end if;
+  if p_data is null or jsonb_typeof(p_data) <> 'object' then raise exception 'Kayıt geçersiz' using errcode = '22023'; end if;
+  if pg_column_size(p_data) > 262144 then raise exception 'Kayıt çok büyük'; end if;
+  insert into public.game_saves (child_id, family_id, data, updated_at) values (me.id, me.family_id, p_data, clock_timestamp())
+  on conflict (child_id) do nothing returning updated_at into at;
+  if at is null then
+    select * into g from public.game_saves where child_id = me.id for update;
+    if g.updated_at is distinct from p_seen then
+      return jsonb_build_object('ok', false, 'updated_at', g.updated_at, 'data', g.data);
+    end if;
+    update public.game_saves set data = p_data, updated_at = greatest(clock_timestamp(), g.updated_at + interval '1 microsecond')
+     where child_id = me.id returning updated_at into at;
+  end if;
+  return jsonb_build_object('ok', true, 'updated_at', at);
+end $$;
+revoke execute on function public.game_save_sync(jsonb, timestamptz) from public, anon;
+grant execute on function public.game_save_sync(jsonb, timestamptz) to authenticated;
