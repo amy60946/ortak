@@ -153,6 +153,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `support_source_salts` | — | destek formu kaynak sınırı için günlük rastgele tuz; kişisel veri yok. 2 gün sonra silinir. uygulandı 22 Kasım 2026, `migrations/20261121110000_support_invite_limits.sql` |
 | `invite_email_sends` | K12 | davet e-postası gönderim sınırı kaydı: gönderen uzman, davet kodu, alıcı adresin özeti (adresin kendisi yok; Gmail takma adları tek özet), pay (yerleşik / yeni hesap), zaman; içerik yok. Gönderilemeyen e-posta kayıttan düşer; 8 günden eski satırlar her gönderimde silinir. Uzman hesabı silinince satır 8 günlük saklama dolana kadar kalır, uzman bağı boşalır (geriye yalnız özet ve zaman; kişiye bağlanmaz), silip yeniden kaydolmak sınırı sıfırlamasın diye. uygulandı 22 Kasım 2026, `migrations/20261121110000_support_invite_limits.sql` |
 | `code_attempts` | K13 | |
+| `traffic_log` | K13 | yer sağlayıcı trafik kaydı (5651 md. 5/3): Moyo ve Moyo Oyun açılışı ile aile mesajı için IP, zaman, işlem türü; içerik yok; 365 gün; hukuki sebep md. 5/2-ç (öneri `proposed/20261222100000_traffic_log.sql`) |
 | `admin_audit` | K13 | |
 | `user_flags` | K13 | |
 | `legal_acceptances` | K14 | rastgele kimlik, e-posta/ad yok |

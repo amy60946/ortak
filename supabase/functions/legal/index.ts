@@ -6,6 +6,8 @@
 // "Verify JWT" KAPALI yayınlanır: oturum gerekmez, yalnız okur. Tablo anon'a kapalı; işlev sunucu anahtarıyla yalnız
 // legal_documents'tan taslak/yayında/eski metni okur. Metinler depodan gelir (ortak/hukuk), kullanıcı girdisi değildir.
 
+// 2026-12-22T…Z → 22.12.2026 (İstanbul saati)
+const trDate = (s: unknown) => (s ? new Date(String(s)).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
 const BASE_HEADERS = {
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -96,7 +98,7 @@ if (typeof Deno !== 'undefined') {
       }
       const list = [...cur.values()];
       if (asJson) return Response.json(list, { headers: BASE_HEADERS });
-      const items = list.map((d) => `<li><a href="?doc=${esc(d.key)}">${esc(d.title)}</a> <span class="mu">${esc(d.version)}${d.status === 'draft' ? ' · taslak' : ''}</span></li>`).join('');
+      const items = list.map((d) => `<li><a href="?doc=${esc(d.key)}">${esc(d.title)}</a> <span class="mu">${d.status === 'draft' ? 'taslak' : esc(trDate(d.published_at))}</span></li>`).join('');
       return new Response(page('Yasal metinler', `<h1>Yasal metinler</h1><ul>${items}</ul>`, false), { headers: HTML_HEADERS });
     }
 
@@ -112,7 +114,8 @@ if (typeof Deno !== 'undefined') {
     if (asJson) return Response.json(d, { headers: BASE_HEADERS });
     const { marked } = await import('npm:marked@12.0.2');
     const html = await marked.parse(d.body_md, { gfm: true });
-    const foot = `<p class="mu">Sürüm ${esc(d.version)}${d.published_at ? ' · yayın ' + esc(String(d.published_at).slice(0, 10)) : ''}${d.status === 'retired' ? ' · eski sürüm' : ''} · <a href="?">Bütün yasal metinler</a></p>`;
+    // Alt bilgi: sürüm numarası gösterilmez, yürürlük tarihi gösterilir (22 Aralık 2026; veritabanındaki sürüm ve onay kayıtları aynı)
+    const foot = `<p class="mu">${d.published_at ? 'Yürürlük tarihi: ' + esc(trDate(d.published_at)) : 'Taslak'}${d.status === 'retired' ? ' · önceki metin' : ''} · <a href="?">Bütün yasal metinler</a></p>`;
     return new Response(page(d.title, html + foot, d.status === 'draft'), { headers: HTML_HEADERS });
   };
   Deno.serve((req) => withCors(req, serveRaw(req), corsAllowList(['site', 'panel'], (k) => Deno!.env.get(k) ?? '')));
