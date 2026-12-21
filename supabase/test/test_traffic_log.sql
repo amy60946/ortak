@@ -58,7 +58,7 @@ select tst.check(not has_table_privilege('authenticated', 'public.traffic_log', 
 select tst.check(not has_table_privilege('authenticated', 'public.traffic_log', 'delete'), 'authenticated silemez');
 select tst.check(not has_function_privilege('authenticated', 'public.traffic_log_prune()', 'execute'), 'silme işlevi istemciye kapalı');
 
--- 365 günden eski silinir, yeni kalır
+-- 1 yılden eski silinir, yeni kalır
 insert into public.traffic_log (user_id, app, action, ip, at)
   values ('00000000-0000-0000-0000-0000000000a1', 'parent', 'session', '198.51.100.1', now() - interval '1 year 1 day');
 select tst.check(public.traffic_log_prune() = 1, 'eski kayıt silindi');

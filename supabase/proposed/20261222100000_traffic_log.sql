@@ -3,7 +3,7 @@
 -- Aile mesajları (metin, fotoğraf, ses) barındırıldığı için yer sağlayıcı sayılma ihtimaline karşı asgari kayıt:
 --   'session' : Moyo ve Moyo Oyun açılışı (track_session → user_activity satırı), IP ve zaman; aynı kullanıcı/uygulama/IP için 10 dakikada bir.
 --   'message' : aile mesajı oluşturma (messages satırı), IP, zaman ve mesaj kimliği. İçerik yazılmaz.
--- Saklama 365 gün (kanun: 1 yıldan az, 2 yıldan fazla olmamak üzere), sonra her gece silinir. Hesap silinse de süre dolana kadar
+-- Saklama 1 yıl (kanun: 1 yıldan az, 2 yıldan fazla olmamak üzere), sonra her gece silinir. Hesap silinse de süre dolana kadar
 -- kalır (kanuni yükümlülük, KVKK md. 5/2-ç); bu yüzden kullanıcıya yabancı anahtar yok.
 -- Erişim: yalnız sunucu (service role). İstemci ve panel okuyamaz; yetkili makam talebinde SQL Editor'den çıkarılır.
 -- ÖNERİ; tekrar çalıştırılabilir. Önkoşul: 20261022100000_codes_15min.sql (request_ip), 20261023000000_admin.sql (user_activity).
@@ -59,7 +59,7 @@ begin
   if new.sender_id is not null then
     insert into public.traffic_log (user_id, app, action, ip, ref, kind, bytes)
     values (new.sender_id, case when new.sender = 'child' then 'child' else 'parent' end, 'message', public.request_ip(), new.id,
-            new.kind, octet_length(new.body));
+            new.kind, case when new.kind = 'text' then octet_length(new.body) end);
   end if;
   return new;
 exception when others then
