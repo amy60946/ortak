@@ -1024,5 +1024,48 @@ Ekler ünlü uyumuyla yazılır: {i} → 26'sı, 30'u, 7'si; {inde} → 4'ünde,
 
 ### 13.8 Açık (kullanıcı notu, bugün değişmiyor)
 
-- **ABA grafik kuralı:** veri çizgisi müdahale (dönem) çizgisinin üstünden birleştirilmez (Cooper, Heron ve Heward, *Applied Behavior Analysis*, grafik kuralları). Bugünkü haftalık hedef davranış grafiği (Mercek `trendCharts.ts` `behaviorChart`) iki dönemin uç noktalarını birleştiriyor. Değişince §2.5'e yazılır.
+- **ABA grafik kuralı:** uygulandı (22 Aralık 2026, §14.4): veri çizgisi müdahale çizgisinde kesilir.
 - Kullanıcı uzmana bir anda çok işlev sunmak istemiyor; §13.1'deki "ileride" maddeleri adım adım eklenecek.
+
+## 14. Rapor standardı: eylem planı, sayısal özet, yöntem (22 Aralık 2026; Moyo Mercek penceresi, kullanıcının "optimal kararları sen al" isteğiyle; bu bölüm yukarıdaki şablonların önüne geçer)
+
+Araştırma ve gerekçeler: clinic-app `docs/arastirma/rapor-literatur-2026-12.md`. Hesap Mercek `src/lib/reportPlan.ts` (saf; testi `tests/reportPlan.test.mjs`). Yalnız **uzman görünümü**; aileye giden sürümde 14.1–14.3, 14.5 yok, içerik v1 / v2 değişmedi. Veritabanı değişmedi.
+
+### 14.1 Eylem planı
+
+Özetin hemen altında, basılı raporun ilk sayfasında; en çok 6 satır. Her satır: konu ve dayanak sayı · ne yapılacak · kim, nerede · yeniden bakma günü ve ölçüt. Özetin "Seansta" satırı plan varken raporda gösterilmez; Gelişim › Özet'teki "Seansta" kutusu planın ilk üç satırıdır.
+
+| Sıra | Ne zaman | Yeniden bakma |
+|---|---|---|
+| 1 Olumsuz değişen hedef davranış | R2 / R2a / R4 olumsuz | 28 gün: başlangıç aralığına dönmediyse müdahale belirlenir |
+| 2 Desteğe ihtiyaç duyan adım (en çok 2); yoksa en çok kaçan adım; onayı sürekli azalan rutin; veri kitinde olumlu tepki payı en düşük durum | R8, R7, 4b | 28 gün (en çok kaçan adım 14) |
+| 3 Verisi az hedef davranış (neden başına tek satır) | izleme yeni · 6 hafta geçti ama kayıtlı hafta yetmiyor · seçilen dönem 6 haftadan kısa | yeni: izlemenin başladığı haftadan sonraki 6 tam hafta; ötekiler 14 gün |
+| 4 Değişmeyen; olumlu ama kesinleşmemiş davranış | R2 "aynı"; CDC karşılanmadı | 35 gün; 21 gün |
+| 5 Kayıt kalitesi (tek satır) | tanım boş; en az 5 olayın %20'sinde strateji yok; en az 2 eksik kayıt haftası; hiç kaydı olmayan davranış | 14 gün |
+| 6 Sürdürülecek davranış | olumlu ve kesin | 28 gün |
+
+Altı satıra sığmayan olursa olumsuz değişen davranış hiç düşmez; kalan yerde "Kayıt" satırına ve bir "sürdür" satırına yer ayrılır. Ebeveyn kaydı kapalı davranışta kaydı sürdürmek değil, açmak önerilir. Süreler ve %60 ölçütü Moyo'nun kuralıdır, norm değildir. Dil §2.7'ye uyar: nedensellik, tanı, puan yok.
+
+### 14.2 Tanım ve sayısal özet
+
+- Hedef davranışın `description` alanı kartın başında "Tanım: …"; boşsa "gözlenebilir tanım yazılmamış" ve plana iş olarak girer.
+- **Sayısal özet**, karşılaştırma varken: önce ve sonra ortanca (aralık) n=hafta · fark · NAP [%95 GA] · CDC (ötesinde / hafta, en az gereken) · strateji yazılan olay; rutinlerde ilk ve son 4 hafta. Karşılaştırma yokken yalnız sayım (kayıtlı gün ya da hafta, ortanca, aralık).
+- **Kayıtsız hafta 0 değildir (bütün raporda):** ebeveynin hiç işlem yapmadığı ve olay yazılmayan hafta boş bırakılır (`null`), karşılaştırmaya ve ortancaya girmez; gün görünümüyle aynı kural. İşlem yapılan ama olay yazılmayan hafta 0 sayılır.
+- NAP güven aralığı Newcombe (2006) yöntem 5; haftaların bağımsız olduğunu varsaydığı raporun sonunda yazar.
+- Strateji tablosunda payın altında olumlu / tepkisi işaretli olay ("15 / 20"). Özetin "Olumlu" satırına, rutini listede olmayan en çok 2 yerleşen adım girer.
+
+### 14.3 Ölçüm, yöntem ve kaynaklar
+
+Basılı uzman raporunun sonunda tek bölüm: kaydı kimin tuttuğu, tek gözlemci, şiddetin kaydedilmediği, hesap kuralları, önce-sonra karşılaştırmasının neden göstermediği, numaralı kaynaklar. Bölüm başına "Yöntem / Dayanak" satırları geri gelmedi (§12). Alt bilgideki yasal cümle aynı.
+
+### 14.4 Grafikler (iki görünümde)
+
+Veri çizgisi müdahale işaretinde kesilir. İlk evre "Müdahale öncesi" (yer azsa "Önce"). Eksen başlığı tam yazılır ("Haftalık olay sayısı", "Olay başına süre, haftalık ortanca (dakika)", "Haftalık onay oranı (%)"). Yatay eksende hafta numarası ve o haftanın pazartesi günü; sığmayan seyrelir, ilk ve son hafta kalır.
+
+### 14.5 Baskı
+
+Başlıkta "Veri kaynağı" ve "Karşılaştırma"; sayfa altında ad · dönem ve sayfa / toplam (destekleyen tarayıcıda). Uzun kartlar sayfada bölünebilir, satır ve grafik bölünmez. "Uzman yorumu" Rapor ekranında yazılabilir: yalnız basılır, sunucuya ve cihaza yazılmaz, aileye gitmez; boşsa elle yazma çizgileri basılır.
+
+### 14.6 Yeni veri isteyenler (öneri, yapılmadı)
+
+Hedef davranış başına sayısal hedef ve hedef çizgisi · olayın şiddeti ve zarar bilgisi · ikinci gözlemci · stratejinin plana uygun uygulandığına dair kısa kontrol listesi. İlki Mercek ile SQL, ötekiler Moyo (ebeveyn) tarafını da ister; kullanıcı kararı bekler.
