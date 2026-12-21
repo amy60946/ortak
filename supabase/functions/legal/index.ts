@@ -87,7 +87,7 @@ if (typeof Deno !== 'undefined') {
     const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
 
     if (!doc) {
-      const { data } = await db.from('legal_documents').select('key, version, title, status, apps')
+      const { data } = await db.from('legal_documents').select('key, version, title, status, apps, published_at')
         .in('status', ['published', 'draft']).order('title');
       // her anahtarın güncel sürümü (yayındaki; yoksa en yeni taslak)
       const cur = new Map<string, any>();

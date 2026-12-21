@@ -17,6 +17,11 @@ create table if not exists public.traffic_log (
   ref      uuid,
   at       timestamptz not null default now()
 );
+-- 5651 md. 2/j trafik bilgisinden elde olan: hizmet türü (mesajda metin/görsel/ses) ve aktarılan veri miktarı (metin mesajında bayt; içerik değil).
+-- Kaynak port ve oturum bitişi uygulama katmanında yok (Supabase ağ geçidi aktarmıyor); arastirma-2026-12-22.md 4c.
+alter table public.traffic_log add column if not exists kind text;
+alter table public.traffic_log add column if not exists bytes integer;
+
 create index if not exists traffic_log_at_idx on public.traffic_log (at);
 create index if not exists traffic_log_user_idx on public.traffic_log (user_id, at);
 
@@ -27,8 +32,9 @@ revoke all on public.traffic_log from public, anon, authenticated;
 create or replace function public.traffic_log_session()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
-  v_ip text := public.request_ip();
+  v_ip text;
 begin
+  v_ip := public.request_ip();   -- başlık sırası request_ip(): cf-connecting-ip önce (Cloudflare yeniden yazar)
   -- yalnız aile mesajlaşmasının olduğu uygulamalar (Moyo Mercek'te aile içeriği barındırılmaz)
   if v_ip is null or new.app not in ('parent', 'child') then return new; end if;
   if not exists (select 1 from public.traffic_log
@@ -51,8 +57,9 @@ create or replace function public.traffic_log_message()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   if new.sender_id is not null then
-    insert into public.traffic_log (user_id, app, action, ip, ref)
-    values (new.sender_id, case when new.sender = 'child' then 'child' else 'parent' end, 'message', public.request_ip(), new.id);
+    insert into public.traffic_log (user_id, app, action, ip, ref, kind, bytes)
+    values (new.sender_id, case when new.sender = 'child' then 'child' else 'parent' end, 'message', public.request_ip(), new.id,
+            new.kind, octet_length(new.body));
   end if;
   return new;
 exception when others then
@@ -64,12 +71,12 @@ drop trigger if exists traffic_log_message_trg on public.messages;
 create trigger traffic_log_message_trg after insert on public.messages
   for each row execute function public.traffic_log_message();
 
--- Silme: 365 günden eski kayıtlar
+-- Silme: 1 yıldan eski kayıtlar (5651 md. 5/3: en az 1, en çok 2 yıl)
 create or replace function public.traffic_log_prune()
 returns integer language plpgsql security definer set search_path = '' as $$
 declare n integer;
 begin
-  delete from public.traffic_log where at < now() - interval '365 days';
+  delete from public.traffic_log where at < now() - interval '1 year';
   get diagnostics n = row_count;
   return n;
 end $$;

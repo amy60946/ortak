@@ -1129,9 +1129,9 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 
 | Tablo | Sütunlar | Kim yazar | Kim okur |
 |---|---|---|---|
-| `traffic_log` | `user_id`, `app` (`parent`/`child`), `action` (`session`/`message`), `ip`, `ref` (mesaj kimliği), `at` | Tetikleyiciler: `user_activity` ekleme/güncelleme (yalnız Moyo ve Moyo Oyun; aynı kullanıcı/uygulama/IP 10 dakikada bir) ve `messages` ekleme | Yalnız sunucu (service role); istemci ve panel okuyamaz. Yetkili makam talebinde SQL Editor'den çıkarılır |
+| `traffic_log` | `user_id`, `app` (`parent`/`child`), `action` (`session`/`message`), `ip`, `ref` (mesaj kimliği), `kind` (mesaj türü), `bytes` (metin mesajının bayt boyutu; içerik değil), `at` | Tetikleyiciler: `user_activity` ekleme/güncelleme (yalnız Moyo ve Moyo Oyun; aynı kullanıcı/uygulama/IP 10 dakikada bir) ve `messages` ekleme | Yalnız sunucu (service role); istemci ve panel okuyamaz. Yetkili makam talebinde SQL Editor'den çıkarılır |
 
 - İçerik yazılmaz (mesaj gövdesi ve dosya yolu yok). IP `request_ip()` ile ağ geçidi başlıklarından alınır; yoksa açılış kaydı yazılmaz.
-- Saklama 365 gün; gece işi `traffic_log_prune` (pg_cron `traffic-log-prune`). Hesap silinse de süre dolana kadar kalır (yabancı anahtar yok; KVKK md. 5/2-ç, md. 7).
+- Saklama 1 yıl; gece işi `traffic_log_prune` (pg_cron `traffic-log-prune`). Hesap silinse de süre dolana kadar kalır (yabancı anahtar yok; KVKK md. 5/2-ç, md. 7).
 - Kayıt hatası açılışı ya da mesajı durdurmaz. Uygulamalarda kod değişikliği gerekmez.
 - Moyo Mercek açılışları kaydedilmez (aile içeriği barındırılmaz; uzman metinleri değişmez).

@@ -2118,8 +2118,8 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 |---|---|
 | Rol | **Anlık bildirim (Firebase Cloud Messaging):** bizim talimatımızla bildirimi Android cihaza iletir. **Google Play satışı:** satıcı Google'dır, ödeme ve Google hesabı bilgileri bakımından bağımsız veri sorumlusudur (Google'ın gizlilik politikası geçerlidir) |
 | Amaç | Moyo Ebeveyn, Moyo Mercek ve Moyo Oyun'un Android sürümüne anlık bildirim iletmek (Moyo Oyun'da yalnız veli açarsa; Firebase ölçümü kapalı); Moyo Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma) |
-| Veri | Google'a giden: cihazın bildirim anahtarı, bildirim başlığı ve metni (sağlık bilgisi ve davranış ayrıntısı konmaz). Bize gelen (satış): ürün, dönem, yenileme durumu (kart bilgisi bize gelmez). Firebase Analytics kullanılmaz. Moyo Oyun'un Android sürümü bugün bildirim anahtarı kaydetmez |
-| İlgili kişiler | Ebeveynler, uzmanlar; bildirim metninde adı geçen çocuklar (bildirim); klinik sahibi uzmanlar (satış) |
+| Veri | Google'a giden: cihazın bildirim anahtarı, bildirim başlığı ve metni (sağlık bilgisi ve davranış ayrıntısı konmaz). Bize gelen (satış): ürün, dönem, yenileme durumu (kart bilgisi bize gelmez). Firebase Analytics kullanılmaz. Moyo Oyun'da veli bildirimi açmadıkça çocuğa bildirim gitmez; çocuğa giden bildirim metni geneldir, ad taşımaz |
+| İlgili kişiler | Ebeveynler, uzmanlar; Moyo Oyun'u kullanan çocuklar (cihazın bildirim anahtarı); bildirim metninde adı geçen çocuklar (bildirim); klinik sahibi uzmanlar (satış) |
 | Konum | Küresel |
 | Aktarım güvencesi | Bildirim için Firebase veri işleme ve güvenlik şartları: https://firebase.google.com/terms/data-processing-terms . Satış için: Google'ın kendi koşulları |
 | Durum | Android sürümleri henüz yayında değil; yayına girince kullanılır |
