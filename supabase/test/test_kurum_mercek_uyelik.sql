@@ -1,4 +1,4 @@
--- Moyo Mercek kurum paketi (proposed/20261222110000_kurum_mercek_uyelik.sql): clinic_org_plan yalnız ekibin üyesine, paket adı ve bitişle
+-- Moyo Mercek kurum paketi (proposed/20261222120000_kurum_mercek_uyelik.sql): clinic_org_plan yalnız ekibin üyesine, paket adı ve bitişle
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid, aal text default 'aal1') returns void language plpgsql as $$
