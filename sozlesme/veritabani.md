@@ -1158,3 +1158,14 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 
 ### 52.3 Küçük düzeltmeler
 Haftalık hedef işlevleri Türkiye gününü kullanır (`tr_today()`); `clinic_invite_stats` yalnız o kliniğin davetlerini sayar; veri dökümüne (`data_export_of`) altı bölüm eklendi: `uzman_onerileri` (taslak hariç), `uzman_raporlari`, `seans_saat_onerileri`, `cocuk_bildirim_ayarlari`, `bildirim_tercihleri`, `uzmanin_verdigi_dersler`; misafir kartı kodu güvenli rastgele üreticiden gelir.
+
+## 53. Raporun sayısal hedefleri (`proposed/20261222180000_report_targets.sql`, 22 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_report_targets.sql`; kurallar `rapor.md` §15)
+
+| Tablo | Ne | Alanlar | Yazar | Okur |
+|---|---|---|---|---|
+| `clinic_report_targets` | Uzmanın Davranış trendi raporundaki bir konu için sayısal hedefi | `clinic_id`, `link_id`, `behavior_id` **ya da** `routine_id` (`tasks.routine_id`), `measure` (`frequency` / `abc` / `duration` / `rate`), `bound` (`max` / `min`), `value` (0–999, oranda ≤ 100, bir ondalık), `streak_weeks` (1–12), `review_on`, `created_by` | K | K; **P okumaz** |
+
+- Ayrı tablo olmasının nedeni: aile `clinic_target_behaviors` satırlarını doğrudan okuyabilir; oraya eklenen sütun aileye açılırdı.
+- Konu başına tek satır (`unique (behavior_id)`, `unique (link_id, routine_id)`); yeni hedef `upsert`, var olan hedef kimliğiyle `update` edilir (günü geçmiş hedefin değeri düzeltilebilsin). Rutinde `measure = 'rate'`, `bound = 'min'`.
+- Tetikleyici `clinic_report_targets_guard`: paylaşım ve klinik hedef davranıştan alınır; konu değişmez (`target_topic_fixed`); rutin bu çocuğa atanmış olmalı (`routine_not_found`); yetkisi olmayan kullanıcı kaydın varlığını hatadan öğrenemez; gün yazılırken bugün … 2 yıl (`target_date_invalid`).
+- Hedef davranış, paylaşım ya da klinik silinince silinir. RLS hedef davranışla aynı (seçili alanın uzmanı, görünür paylaşım).
