@@ -28,6 +28,7 @@ Claude'da bütün pencereler **Island Game** projesinin altında açılır (GitH
 | `sozlesme/admin.md` | Admin paneli (roller, işlemler, güvenlik) ve KPI tanımları. |
 | `sozlesme/rapor.md` | Moyo Mercek raporları: Davranış trendi (R1) ve Seans öncesi hazırlık (R2): veri, hesap, kural cümleleri, PDF, aile sürümü, aşamalar. |
 | `sozlesme/paylasim.md` | Sosyal medya paylaşımı: Marketing paketi → panelde owner onayı → paylaşım servisi (Zernio). |
+| `sozlesme/kurumsal.md` | Kurumsal satış (okul, işveren, merkez): kararlar, model, işlevler, adaydan yenilemeye çalışma sistemi. |
 | `DURUM.md` | Ortak karar ve değişiklik günlüğü (en yeni üstte). |
 | `yerel/` | Pencereleri kullanıcının bilgisayarında kurma: adımlar, kurulum betikleri (`kur.sh`, `kur.ps1`), pencere `CLAUDE.md` şablonları, yerel kurallar. |
 

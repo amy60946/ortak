@@ -516,3 +516,9 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 | Ayarlar | `app_config.clinic_free.max_families` = 3 (7 Aralık 2026; önceki 5) · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
 | Bayrak | `parent_paywall` (yoksa kapalı) | Moyo üyelik ve kilitleri gizli |
 
+## P25. Kurumsal satış (ÖNERİ, `proposed/20261222100000_kurumsal.sql`)
+
+- Kurum türü: `okul`, `isveren`, `merkez`, `diger`.
+- Aşama: `aday`, `gorusme`, `teklif`, `pilot`, `aktif`, `bitti`.
+- Kontrol maddeleri: `yetkili`, `guvenlik`, `mali`, `sozlesme`, `veri`, `izin`, `veli`, `bordro`, `duyuru`, `egitim`, `rapor`, `yenileme`.
+- Bayrak `kurumsal` (kapalı); metin sürümü `kurum-v1`; hata adı `invalid_code`.

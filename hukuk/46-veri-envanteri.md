@@ -150,6 +150,11 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `nudge_pauses` | K12 | üç yanıtsız hatırlatmadan sonraki 14 günlük ara (kişi, bitiş); uygulandı 22 Kasım 2026, `migrations/20261120230000` |
 | `notification_push_log` | K12 | anlık bildirim sınırı için gönderim kaydı: gönderen, alıcı, bildirim türü, zaman; içerik yok. Gönderen her yeni bildirimde 1 günden eski satırlarını siler; hesap silinince zincirleme silinir. uygulandı 22 Kasım 2026, `migrations/20261121100000` |
 | `referral_paid_transactions` | K11 | davet ödülü üretmiş mağaza işlem kimliği (App Store original transaction id), aile, davet kodu, tarih; bir satın almanın ikinci kez ödül üretmemesi için. Aile silinince aile bağı boşalır, işlem kimliği kalır (yalnız kötüye kullanımı önlemek için; başka veriyle eşlenmez). Yalnız sunucu. uygulandı 22 Kasım 2026, `migrations/20261121100000` |
+| `orgs` | K11 | kurumsal müşteri: kurum adı, tür, aşama, sözleşme tarihleri, kontenjan, tutar, kurumun iletişim kişisi ve e-postası (yalnız ekip görür) |
+| `org_codes` | K11 | kurumun dağıttığı katılım kodları: kod, etiket, kullanım sayısı (hangi ailenin kullandığı yazılmaz) |
+| `org_families` | K11 | kurum programına katılan aile: aile, kurum, tarih, gösterilen metnin sürümü; aile ayrılınca hemen, sözleşme bitince 90 gün sonra silinir; kurumla paylaşılmaz |
+| `org_clinics` | K11 | kuruma bağlı Moyo Mercek ekibi, paket, tarihler |
+| `org_reports` | K11 | kuruma verilen çeyrek özeti: eşik ve yuvarlamadan geçmiş toplam sayılar (kişi bilgisi yok) |
 | `support_source_salts` | — | destek formu kaynak sınırı için günlük rastgele tuz; kişisel veri yok. 2 gün sonra silinir. uygulandı 22 Kasım 2026, `migrations/20261121110000_support_invite_limits.sql` |
 | `invite_email_sends` | K12 | davet e-postası gönderim sınırı kaydı: gönderen uzman, davet kodu, alıcı adresin özeti (adresin kendisi yok; Gmail takma adları tek özet), pay (yerleşik / yeni hesap), zaman; içerik yok. Gönderilemeyen e-posta kayıttan düşer; 8 günden eski satırlar her gönderimde silinir. Uzman hesabı silinince satır 8 günlük saklama dolana kadar kalır, uzman bağı boşalır (geriye yalnız özet ve zaman; kişiye bağlanmaz), silip yeniden kaydolmak sınırı sıfırlamasın diye. uygulandı 22 Kasım 2026, `migrations/20261121110000_support_invite_limits.sql` |
 | `code_attempts` | K13 | |
