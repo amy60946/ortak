@@ -229,7 +229,7 @@ begin
   return json_build_object(
     'org', to_jsonb(o), 'open', public.org_open(o), 'required', public.org_required_checks(o.kind),
     'families', (select count(*) from public.org_families f where f.org_id = o.id),
-    'codes', coalesce((select json_agg(json_build_object('id', c.id, 'code', c.code, 'label', c.label, 
+    'codes', coalesce((select json_agg(json_build_object('id', c.id, 'code', c.code, 'label', c.label,
                  'uses', c.uses, 'disabled_at', c.disabled_at, 'created_at', c.created_at) order by c.created_at desc, c.code)
                from public.org_codes c where c.org_id = o.id), '[]'::json),
     'clinics', coalesce((select json_agg(json_build_object('id', k.id, 'name', k.name, 'plan_id', c.plan_id, 'period_end', k.period_end,
@@ -426,6 +426,9 @@ begin
   if exists (select 1 from public.org_clinics where clinic_id = p_clinic and org_id <> p_id) then
     raise exception 'Bu ekip başka bir kuruma bağlı';
   end if;
+  if (select count(*) from public.clinic_members where clinic_id = p_clinic and status = 'active') > seats then
+    raise exception 'Ekipteki etkin uzman sayısı bu paketi aşıyor (en çok %)', seats;
+  end if;
   if seats + coalesce((select sum(p.seat_limit) from public.org_clinics c join public.billing_plans p on p.id = c.plan_id
                         where c.org_id = p_id and c.clinic_id <> p_clinic), 0) > o.clinician_quota then
     raise exception 'Sözleşmedeki uzman kontenjanı aşılıyor (%)', o.clinician_quota;
@@ -454,8 +457,9 @@ begin
 end $$;
 
 -- Kuruma gönderilebilen tek veri: tamamlanmış takvim çeyreği (p_quarter = çeyreğin ilk günü). Sayılar gizleme kuralından geçer.
-create or replace function public.admin_org_report(p_id uuid, p_quarter date)
-returns json language plpgsql security definer set search_path = '' as $$
+-- Özeti gece işi çeyrek biter bitmez kaydeder (sonradan ayrılan aile sonucu değiştirmesin); iş çalışmadıysa panel ilk açılışta kaydeder.
+create or replace function public.org_report_make(p_id uuid, p_quarter date)
+returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   o public.orgs%rowtype;
   p_to date;
@@ -469,7 +473,6 @@ declare
   linked bigint;
   res jsonb;
 begin
-  perform public.admin_require(array['finance', 'support']);
   select * into o from public.orgs where id = p_id for update;
   if not found then raise exception 'Kurum bulunamadı'; end if;
   if p_quarter is null or p_quarter <> date_trunc('quarter', p_quarter::timestamp)::date
@@ -477,9 +480,10 @@ begin
     raise exception 'Özet yalnız tamamlanmış takvim çeyreği için hazırlanır';
   end if;
   select data into res from public.org_reports where org_id = p_id and quarter = p_quarter;
-  if found then return res::json; end if;
+  if found then return res; end if;
   p_to := (p_quarter + interval '3 months')::date - 1;
-  if o.stage not in ('pilot', 'aktif', 'bitti') or o.starts_on is null or o.starts_on > p_to or o.ends_on < p_quarter then
+  if o.stage not in ('pilot', 'aktif', 'bitti') or o.starts_on is null or o.starts_on > p_to or o.ends_on < p_quarter
+     or (o.ended_at at time zone 'Europe/Istanbul')::date < greatest(p_quarter, o.starts_on) then
     raise exception 'Bu çeyrekte süren program yok';
   end if;
   d0 := greatest(p_quarter, o.starts_on);
@@ -506,7 +510,35 @@ begin
     'approving', case when joined >= 10 then public.org_mask(approving) end,
     'linked_families', public.org_mask(linked));
   insert into public.org_reports (org_id, quarter, data) values (p_id, p_quarter, res);
-  return res::json;
+  return res;
+end $$;
+
+create or replace function public.admin_org_report(p_id uuid, p_quarter date)
+returns json language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_require(array['finance', 'support']);
+  return public.org_report_make(p_id, p_quarter)::json;
+end $$;
+
+-- Her gece: biten son çeyreğin eksik özetleri. Biri hata verirse ötekiler sürer.
+create or replace function public.org_reports_close()
+returns integer language plpgsql security definer set search_path = '' as $$
+declare
+  q date := (date_trunc('quarter', public.org_today()::timestamp) - interval '3 months')::date;
+  r record;
+  n integer := 0;
+begin
+  for r in select o.id from public.orgs o
+            where o.stage in ('pilot', 'aktif', 'bitti') and o.starts_on < (q + interval '3 months')::date and o.ends_on >= q
+              and (o.ended_at is null or (o.ended_at at time zone 'Europe/Istanbul')::date >= greatest(q, o.starts_on))
+              and not exists (select 1 from public.org_reports x where x.org_id = o.id and x.quarter = q) loop
+    begin
+      perform public.org_report_make(r.id, q);
+      n := n + 1;
+    exception when others then raise warning 'Kurum özeti kaydedilemedi: % (%)', r.id, sqlerrm;
+    end;
+  end loop;
+  return n;
 end $$;
 
 -- Panelden elle üyelik: kurum paketi yalnız sözleşme kapısından (admin_org_clinic_attach) verilir, kaldırma kurum üyeliğine dokunmaz.
@@ -592,6 +624,38 @@ begin
   return n;
 end $$;
 
+create or replace function public.billing_recompute(p_clinic_id uuid)
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  best record;
+  last record;
+begin
+  -- Seçimden önce klinik kilitlenir: aynı anda işlenen iki abonelikten eskisi yenisini ezemez.
+  -- (no key update: abonelik satırının yabancı anahtar kilidiyle çakışmaz)
+  perform 1 from public.clinics where id = p_clinic_id for no key update;
+  select s.*, p.package, p.period, p.seat_limit into best
+    from public.billing_subscriptions s join public.billing_plans p on p.id = s.plan_id
+   where s.clinic_id = p_clinic_id and s.status in ('active', 'canceled') and s.period_end > now()
+   order by p.seat_limit desc, s.period_end desc limit 1;
+  if found then
+    update public.clinics set plan = best.package, seat_limit = best.seat_limit, billing_period = best.period,
+           period_end = best.period_end, billing_source = best.source,
+           auto_renew = (best.status = 'active' and best.auto_renew)
+     where id = p_clinic_id;
+    return;
+  end if;
+  -- Etkin abonelik yok: ücretli plandaysa süresi geçmiş olarak kalır (erişim kapanır)
+  select s.*, p.package, p.period into last
+    from public.billing_subscriptions s join public.billing_plans p on p.id = s.plan_id
+   where s.clinic_id = p_clinic_id order by s.updated_at desc, s.created_at desc limit 1;
+  if found and not exists (select 1 from public.clinics where id = p_clinic_id and plan = 'trial' and trial_ends_at > now()) then
+    update public.clinics set plan = last.package, billing_period = last.period,
+           period_end = least(coalesce(last.period_end, now()), now()), billing_source = last.source, auto_renew = false
+     where id = p_clinic_id and plan in ('trial', 'solo', 'clinic');
+  end if;
+end $$;
+revoke execute on function public.billing_recompute(uuid) from public, anon, authenticated;
+
 -- Kurum paketi kendiliğinden dolunca kliniğin başka geçerli aboneliği (ör. App Store) devreye girer.
 create or replace function public.org_refresh_clinics()
 returns integer language plpgsql security definer set search_path = '' as $$
@@ -611,12 +675,16 @@ do $$ begin
   if exists (select 1 from pg_extension where extname = 'pg_cron') then
     perform cron.schedule('org-refresh', '*/10 * * * *', $c$select public.org_refresh_clinics()$c$);
     perform cron.schedule('org-prune', '23 3 * * *', $c$select public.org_prune()$c$);
+    perform cron.schedule('org-reports', '10 21 * * *', $c$select public.org_reports_close()$c$);   -- 00.10 İstanbul
+  else
+    raise warning 'pg_cron yok: kurum kayıtlarının silinmesi, çeyrek özeti ve üyelik yenileme kendiliğinden çalışmaz';
   end if;
 end $$;
 
 -- ---------------------------------------------------------------- 7. yetkiler
 revoke execute on function public.org_today(), public.org_open(public.orgs), public.org_required_checks(text), public.org_mask(bigint),
-  public.org_code_clean(text), public.org_sync_clinics(uuid), public.org_export_of(uuid), public.org_prune(), public.org_flag_on(), public.org_check_quota(public.orgs), public.org_refresh_clinics() from public, anon, authenticated;
+  public.org_code_clean(text), public.org_sync_clinics(uuid), public.org_export_of(uuid), public.org_prune(), public.org_flag_on(), public.org_check_quota(public.orgs), public.org_refresh_clinics(),
+  public.org_report_make(uuid, date), public.org_reports_close() from public, anon, authenticated;
 revoke execute on function public.org_preview(text), public.org_join(text, text), public.org_mine(), public.org_leave(),
   public.admin_orgs(), public.admin_org(uuid), public.admin_org_save(uuid, jsonb, text), public.admin_org_check(uuid, text, boolean, text),
   public.admin_org_stage(uuid, text, text), public.admin_org_code_add(uuid, text, text),

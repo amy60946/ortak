@@ -53,7 +53,7 @@ Okur: finans, destek. Yazar: owner, finans. Her yazma gerekçe ister ve denetim 
 
 `admin_orgs` · `admin_org` · `admin_org_save` · `admin_org_check` · `admin_org_stage` · `admin_org_code_add` · `admin_org_codes_disable` · `admin_org_clinic_attach` · `admin_org_clinic_detach` · `admin_org_report`.
 
-Panelde görünen gerçek aile sayısı iç bilgidir; kuruma yalnız `admin_org_report` çıktısı verilir. Özet yalnız tamamlanmış takvim çeyreği için hazırlanır, ilk hazırlandığında saklanır ve sonra değişmez. Ölçüm yalnız sözleşmenin sürdüğü günleri kapsar. İşverene ekip bağlanmaz; bağlı aile sayısı yalnız okul ve merkez özetinde vardır. Kurum paketi panelden elle üyelik olarak verilemez; elle üyelik kaldırma kurum üyeliğine dokunmaz.
+Panelde görünen gerçek aile sayısı iç bilgidir; kuruma yalnız `admin_org_report` çıktısı verilir. Özet yalnız tamamlanmış takvim çeyreği için hazırlanır, gece işi çeyrek biter bitmez kaydeder ve sonra değişmez (iş çalışmadıysa paneldeki ilk "Hazırla" kaydeder). O ana kadar ayrılmış aile sayılmaz. Özet kişi bilgisi içermeyen bir hesap sonucudur; oluşması gerekçe istemez, denetim kaydına yazılmaz. Ölçüm yalnız sözleşmenin sürdüğü günleri kapsar. İşverene ekip bağlanmaz; bağlı aile sayısı yalnız okul ve merkez özetinde vardır. Ekipteki etkin uzman sayısından küçük paket bağlanamaz. Kurum paketi panelden elle üyelik olarak verilemez; elle üyelik kaldırma kurum üyeliğine dokunmaz.
 
 ## 5. Çalışma sistemi: adaydan yenilemeye
 
@@ -78,7 +78,7 @@ Pilot önerisi: tek okul ya da merkez ve tek işveren.
 
 ## 6. Açmadan önce
 
-1. SQL uygulanır, panel sayfası yayına alınır.
+1. SQL uygulanır, panel sayfası yayına alınır. SQL Editor'de `select jobname from cron.job where jobname like 'org-%';` üç satır döndürmeli (`org-prune`, `org-refresh`, `org-reports`); dönmezse saklama süresi ve özet kendiliğinden işlemez, kurum açılmaz.
 2. `hukuk/24`, `25`, `26` avukattan, vergi soruları mali müşavirden geçer (`hukuk_notlari.md` Y).
 3. Aydınlatma metni ve veri işleme eki güncellenir ve toplu yasal güncellemede yayımlanır.
 4. İşveren satışı için ayrıca: "Kurum programı" ekranı olan Moyo Ebeveyn sürümü yayında olur, sonra `kurumsal` bayrağı açılır. Okul ve merkez satışı bu bayrağı beklemez.
