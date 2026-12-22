@@ -239,7 +239,7 @@ Kullanıcı isteği (20 Kasım 2026): App Store'u görmekten ödemeye kadar nere
 
 Zamanlama: `nudge_run()` (istemciye kapalı; `service_role` ve zamanlayıcı). pg_cron açıksa iş `nudge-run` her 15 dakikada (`7,22,37,52 * * * *`); `ops_health` "Zamanlayıcı" satırı bu işi de denetler.
 
-## Eşzamanlı işlem (öneri, 22 Aralık 2026 — uygulanmadı; `proposed/20261222210000_conflict_guards.sql`)
+## Eşzamanlı işlem (uygulandı 22 Aralık 2026; `migrations/20261222210000_conflict_guards.sql`)
 - `admin_support_update(…, p_expected_updated_at)`: talep panelde açıldıktan sonra değiştiyse yazmaz, hint `support_conflict`; panel konuşmayı yeniler. Göndermeyen eski panel aynen çalışır.
 - `admin_offer_codes_remove(p_batch, p_reason, p_billing)`: aylık ve yıllık kodlar aynı parti adını taşıyorsa yalnız seçilen tür silinir.
 - `admin_verifications(p_status, p_limit, p_clinician)`: tek uzmanın başvuruları (kullanıcı sayfası; listenin ilk 200 satırına bağlı kalmaz).

@@ -1,4 +1,4 @@
-// media-purge: silinen kayıtların fotoğraf ve ses dosyalarını kovalardan kaldırır (proposed/20261222200000_media_cleanup.sql).
+// media-purge: silinen kayıtların fotoğraf ve ses dosyalarını kovalardan kaldırır (migrations/20261222200000_media_cleanup.sql).
 // Veritabanı çağırır (pg_cron → media_purge_kick, 10 dakikada bir, yalnız kuyruk doluyken); istemci çağırmaz.
 // "Verify JWT" KAPALI yayınlanır (push-apns gibi). Yetki: x-push-secret başlığı = secret PUSH_SECRET (push-apns ile aynı anahtar,
 // yeni anahtar gerekmez). Hangi dosyanın silineceğine yalnız veritabanı karar verir (media_trash_take); istekten yol alınmaz.

@@ -1122,7 +1122,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 - Tablo `site_daily` (gün, site `moyo`/`mercek`, yol, tür `view`/`entry`/`cta`, düğme adı, yönlendiren alan adı, utm üçlüsü, cihaz türü → `n`): RLS açık, politika yok, istemcilere hiçbir yetki yok. Kişisel veri yok (hukuk/46 Ek A).
 - `site_track(p_site, p_path, p_kind, p_name, p_ref_host, p_utm_source, p_utm_medium, p_utm_campaign, p_device)`: yalnız `service_role` (Edge Function `site-beacon`). Okuma `admin_site_stats(p_days, p_site)` (yönetici).
 
-## 50. Yer sağlayıcı trafik kaydı (`proposed/20261222110000_traffic_log.sql`, 22 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_traffic_log.sql`; araştırma `hukuk/surumler/arastirma-2026-12-22.md` 4c)
+## 50. Yer sağlayıcı trafik kaydı (`migrations/20261222110000_traffic_log.sql`, 22 Aralık 2026; uygulandı 22 Aralık 2026; test `test_traffic_log.sql`; araştırma `hukuk/surumler/arastirma-2026-12-22.md` 4c)
 
 5651 sayılı Kanun md. 5/3: aile mesajları barındırıldığı için yer sağlayıcı sayılma ihtimaline karşı asgari kayıt (Koordinatör kararı, Oguz'un 21 Aralık 2026 yetkisiyle).
 
@@ -1135,7 +1135,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 - Kayıt hatası açılışı ya da mesajı durdurmaz. Uygulamalarda kod değişikliği gerekmez.
 - Moyo Mercek açılışları kaydedilmez (aile içeriği barındırılmaz; uzman metinleri değişmez).
 
-## 52. Eşzamanlı değişiklik, dosya temizliği, küçük düzeltmeler (öneri, 22 Aralık 2026 — uygulanmadı; `proposed/20261222200000_media_cleanup.sql`, `20261222210000_conflict_guards.sql`, `20261222220000_audit_small_fixes.sql`; test `test_audit_1222.sql`)
+## 52. Eşzamanlı değişiklik, dosya temizliği, küçük düzeltmeler (uygulandı 22 Aralık 2026; `migrations/20261222200000_media_cleanup.sql`, `20261222210000_conflict_guards.sql`, `20261222220000_audit_small_fixes.sql`; test `test_audit_1222.sql`)
 
 İlke: iki ebeveyn (ya da iki yönetici) aynı kaydı açıkken ikincinin eski ekrandan verdiği karar birincininkini sessizce ezmez. Yeni parametrelerin hepsi isteğe bağlıdır; göndermeyen eski uygulama bugünkü gibi çalışır. Eski sunucu tanımadığı parametre adında `PGRST202` döner: uygulama aynı çağrıyı yeni parametresiz yineler.
 
