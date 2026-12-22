@@ -1074,7 +1074,13 @@ Sayısal hedef ve hedef çizgisi yapıldı (§15) · olayın şiddeti ve zarar b
 
 Ayrı bir "Gelişim özeti" raporu **şimdi yapılmaz**, lansmandan sonra ele alınır (aynı karar). Mevcut Davranış trendi raporuna tek ek girer.
 
-**Ne yazılır.** Uzman bir konu (hedef davranış ya da rutin) için üç alan girer: hedef değer, ölçüt (art arda 1–12 hafta), hedefe bakılacak gün. Konu başına tek hedef. Moyo değer önermez, puan vermez. Alanlar boş açılır.
+**Ne yazılır.** Uzman bir konu (hedef davranış, rutin ya da tek adım) için üç alan girer: hedef değer, ölçüt (art arda 1–12 hafta), hedefe bakılacak gün. Konu başına tek hedef. Moyo değer önermez, puan vermez. Alanlar boş açılır.
+
+**Rakam neyin rakamı.** Hedef davranışta raporun ana ölçümü: Sıklık seçiliyse haftalık toplam sayı, Süre seçiliyse olay başına süre, yalnız ABC ise haftalık olay sayısı (ABC'nin öncül ve sonuç bilgisine rakam konmaz). Yön azaltılacaksa "en çok", artırılacaksa "en az". Rutin ve adımda haftalık onay oranı (onaylanan ÷ planlanan), "en az".
+
+**Nereden konur (Oguz'un sorusu 22 Aralık 2026; ÖNERİ, önizlemede).** (1) Yeni hedef davranış formunun sonunda isteğe bağlı bölüm. (2) Hedef davranışın ayrıntısı, rutin kartı ve adım ayrıntısı. (3) Raporun sonu. Rutin ailenin kabulüyle başladığı için öneri penceresinde sorulmaz. Gerekçe: ölçüt başlangıç verisi görüldükten sonra konur; uzman başlangıcı biliyorsa oluştururken yazabilir.
+
+**Başlangıç hazır.** Hedefi olmayan konuda kaydı tam en az 3 hafta varsa "Başlangıç hazır" satırı çıkar ve o ana kadarki haftaların ortancasını gösterir (karşılaştırma varsa rapordaki başlangıç ve son dönem). Üç hafta Moyo'nun kuralıdır. Bildirim gönderilmez.
 
 **Adlar karışmasın.** Bu kaydın adı "Sayısal hedef"tir. Takip Planı'ndaki "Davranış hedefi" (`clinic_goals`; metin, GAS) ayrı kalır ve bu ekte görünmez. Takip Planı lansmanda kapalı olduğu için uzman aynı hedefi iki yerde yazmaz; plan açılırsa bağ o zaman kararlaştırılır.
 
