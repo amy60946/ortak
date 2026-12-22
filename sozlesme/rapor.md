@@ -1097,7 +1097,7 @@ Ayrı bir "Gelişim özeti" raporu **şimdi yapılmaz**, lansmandan sonra ele al
 **Durum**, sırayla ilk uyan:
 
 1. Hedef yazıldıktan sonra davranışın kayıt türü ya da yönü değiştiyse "Hedefi yenileyin" (eski sayı yeni ölçümle karşılaştırılmaz).
-2. Karşılaştırma yoksa ya da gün görünümündeyse durum yazılmaz: "Az veri". Dizi ölçütü karşılıyor olsa da böyledir.
+2. Karşılaştırma yoksa ya da gün görünümündeyse durum yazılmaz: "Az veri". Dizi ölçütü karşılıyor olsa da böyledir. İstisna tek adım: haftada bir planlanan adım karşılaştırma için gereken 10 planlı güne ulaşmaz, haftalık görünümde dizi dolunca "Ulaşıldı" yazar.
 3. Dizi ölçütü karşılıyorsa "Ulaşıldı".
 4. Son dönem değeri hedefi karşılıyor, dizi dolmadıysa "Hedef düzeyinde, süre dolmadı".
 5. Değilse raporun yön kararı: olumlu "Yaklaşıyor", olumsuz "Uzaklaşıyor", değişmedi "Değişmedi".
