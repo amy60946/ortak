@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Moyo Oyun'u indir</title>
+<link rel="canonical" href="https://moyoapp.com.tr/oyun/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Moyo">
+<meta property="og:title" content="Moyo Oyun'u indir">
+<meta property="og:url" content="https://moyoapp.com.tr/oyun/">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -31,6 +37,7 @@
   .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; background: var(--ink); color: #fff; }
   .rozetler { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
   .rozetler img { height: 44px; width: auto; display: block; }
+  .play { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #000; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
   .rozet-kapali { opacity: .55; }
   .note { font-size: 13px; color: var(--muted); line-height: 19px; margin: 0; }
   [hidden] { display: none !important; }
@@ -70,7 +77,7 @@
   var MAGAZA = {
     appStore: '',   // https://apps.apple.com/tr/app/… (mağaza yayınından sonra)
     testFlight: '', // https://testflight.apple.com/join/… (dış test sürerken; App Store adresi varsa o kullanılır)
-    googlePlay: ''  // https://play.google.com/store/apps/details?id=… (girilince /c/img/rozet-googleplay.png rozeti de eklenir)
+    googlePlay: ''  // https://play.google.com/store/apps/details?id=… (girilince "yakında" rozeti yerine Google Play düğmesi görünür)
   };
   (function () {
     var ua = navigator.userAgent || '';
@@ -80,7 +87,7 @@
     var rIos = document.getElementById('rozet-ios');
     if (MAGAZA.appStore) rIos.href = MAGAZA.appStore; else rIos.className = 'rozet-kapali';
     if (MAGAZA.googlePlay) {
-      document.getElementById('rozet-android').innerHTML = '<a href="' + MAGAZA.googlePlay + '" aria-label="Google Play\'de Moyo Oyun"><img src="/c/img/rozet-googleplay.png" alt="Get it on Google Play" height="44"></a>';
+      document.getElementById('rozet-android').innerHTML = '<a href="' + MAGAZA.googlePlay + '" class="play">Google Play\'den indir</a>';
     }
     if (!ios && !android) return; // bilgisayar: QR ve rozetler
     var url = ios ? iosUrl : MAGAZA.googlePlay;
