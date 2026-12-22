@@ -1098,6 +1098,6 @@ Ayrı bir "Gelişim özeti" raporu **şimdi yapılmaz**, lansmandan sonra ele al
 
 Yön hedef davranışta §2.4'ten: azaltılacakta "en çok", artırılacakta "en az"; rutinde hep "en az". Ulaşılmamış hedefin günü geçtiyse günün yanında "günü geçti" yazar.
 
-**Bağlı yerler.** Uzman görünümünde haftalık davranış grafiğinde yatay "Hedef" çizgisi (rutin grafiğinde birden çok rutin tek eksende olduğu için çizilmez). Eylem planında o konunun satırı varsa yeniden bakma günü hedefinki olur ve ölçüte hedef yazılır; hedefin günü geçtiyse planın kendi günü kalır. "Verisi az" satırları kendi gününü korur.
+**Bağlı yerler.** Uzman görünümünde haftalık davranış grafiğinde yatay "Hedef" çizgisi (rutin grafiğinde birden çok rutin tek eksende olduğu için çizilmez). Eylem planında o konunun satırı varsa yeniden bakma günü hedefinki olur ve ölçüte hedef yazılır; hedefin günü geçtiyse planın kendi günü kalır, hedef cümlesi durur. "Verisi az" satırları kendi gününü korur.
 
 **İkinci adım (yapılmadı):** "evdeki uygulama" hedefleri (strateji yazılan olay payı, kayıt tutulan gün). Haftalık tanımları yok; önce §2.3'e hesap kuralı gerekir.

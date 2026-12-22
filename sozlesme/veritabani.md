@@ -1143,6 +1143,6 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 | `clinic_report_targets` | Uzmanın Davranış trendi raporundaki bir konu için sayısal hedefi | `clinic_id`, `link_id`, `behavior_id` **ya da** `routine_id` (`tasks.routine_id`), `measure` (`frequency` / `abc` / `duration` / `rate`), `bound` (`max` / `min`), `value` (0–999, oranda ≤ 100, bir ondalık), `streak_weeks` (1–12), `review_on`, `created_by` | K | K; **P okumaz** |
 
 - Ayrı tablo olmasının nedeni: aile `clinic_target_behaviors` satırlarını doğrudan okuyabilir; oraya eklenen sütun aileye açılırdı.
-- Konu başına tek satır (`unique (behavior_id)`, `unique (link_id, routine_id)`); uygulama `upsert` ile yazar. Rutinde `measure = 'rate'`, `bound = 'min'`.
-- Tetikleyici `clinic_report_targets_guard`: paylaşım ve klinik hedef davranıştan alınır; konu değişmez (`target_topic_fixed`); rutin bu çocuğa atanmış olmalı (`routine_not_found`); gün yazılırken bugün … 2 yıl (`target_date_invalid`).
+- Konu başına tek satır (`unique (behavior_id)`, `unique (link_id, routine_id)`); yeni hedef `upsert`, var olan hedef kimliğiyle `update` edilir (günü geçmiş hedefin değeri düzeltilebilsin). Rutinde `measure = 'rate'`, `bound = 'min'`.
+- Tetikleyici `clinic_report_targets_guard`: paylaşım ve klinik hedef davranıştan alınır; konu değişmez (`target_topic_fixed`); rutin bu çocuğa atanmış olmalı (`routine_not_found`); yetkisi olmayan kullanıcı kaydın varlığını hatadan öğrenemez; gün yazılırken bugün … 2 yıl (`target_date_invalid`).
 - Hedef davranış, paylaşım ya da klinik silinince silinir. RLS hedef davranışla aynı (seçili alanın uzmanı, görünür paylaşım).

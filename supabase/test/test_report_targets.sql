@@ -149,6 +149,9 @@ select tst.check((select value = 1 from public.clinic_report_targets where behav
 select tst.as_user(tst.u('a1'));
 select tst.check((select count(*) from public.clinic_target_behaviors) > 0 and (select count(*) from public.clinic_report_targets) = 0, 'aile davranışı görür, sayısal hedefi görmez');
 select tst.fails(pg_temp.ins('b2', null, 'L1', 'frequency', 'max', '1', '3', '5'), 'aile yazamaz');
+select tst.expect(pg_temp.ins('b2', null, 'L1', 'frequency', 'max', '1', '3', '5'), 'behavior_not_found', 'aile: var olan davranış da "bulunamadı"');
+select tst.expect(pg_temp.ins(null, 'f1', 'L1', 'rate', 'min', '80', '3', '5'), 'link_not_found', 'aile: atanmış rutin öğrenilemez');
+select tst.expect(pg_temp.ins(null, 'f2', 'L1', 'rate', 'min', '80', '3', '5'), 'link_not_found', 'aile: atanmamış rutinde aynı hata');
 select tst.as_user(tst.u('e1'));
 select tst.check((select count(*) from public.clinic_report_targets) = 0, 'başka klinik görmez');
 select tst.fails(pg_temp.ins('b2', null, 'L1', 'frequency', 'max', '1', '3', '5'), 'başka klinik yazamaz');

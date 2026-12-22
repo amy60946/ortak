@@ -33,7 +33,10 @@ grant select, insert, update, delete on public.clinic_report_targets to authenti
 
 create or replace function public.clinic_report_targets_guard() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare b record;
+declare
+  b record;
+  -- Bu işlev tabloları sahibi olarak okur: yetkisi olmayan kullanıcı, kaydın var olup olmadığını hatadan öğrenmesin
+  allowed boolean;
 begin
   if tg_op = 'UPDATE' and (new.behavior_id is distinct from old.behavior_id or new.routine_id is distinct from old.routine_id
                            or new.link_id is distinct from old.link_id) then
@@ -41,14 +44,16 @@ begin
   end if;
   if new.behavior_id is not null then
     select t.link_id, t.clinic_id into b from public.clinic_target_behaviors t where t.id = new.behavior_id;
-    if b.link_id is null then
+    allowed := auth.uid() is null or (public.clinician_access() and public.clinic_link_mine(b.link_id) and public.clinic_link_visible(b.link_id));
+    if b.link_id is null or allowed is not true then
       raise exception 'Hedef davranış bulunamadı' using errcode = 'check_violation', hint = 'behavior_not_found';
     end if;
     new.link_id := b.link_id;
     new.clinic_id := b.clinic_id;
   elsif new.routine_id is not null then
     select l.id as link_id, l.clinic_id, l.child_id into b from public.clinic_links l where l.id = new.link_id;
-    if b.link_id is null then
+    allowed := auth.uid() is null or (public.clinician_access() and public.clinic_link_mine(b.link_id) and public.clinic_link_visible(b.link_id));
+    if b.link_id is null or allowed is not true then
       raise exception 'Paylaşım bulunamadı' using errcode = 'check_violation', hint = 'link_not_found';
     end if;
     new.clinic_id := b.clinic_id;
@@ -82,7 +87,7 @@ create trigger clinic_report_targets_guard before insert or update on public.cli
 drop policy if exists "sayısal hedef: klinik" on public.clinic_report_targets;
 create policy "sayısal hedef: klinik" on public.clinic_report_targets for all to authenticated
   using (clinic_id = public.my_clinic_id() and public.clinician_access() and public.clinic_link_mine(link_id) and public.clinic_link_visible(link_id))
-  with check (clinic_id = public.my_clinic_id() and public.clinician_access() and public.clinic_link_mine(link_id));
+  with check (clinic_id = public.my_clinic_id() and public.clinician_access() and public.clinic_link_mine(link_id) and public.clinic_link_visible(link_id));
 
 select public.finite_time_guard_attach();
 
