@@ -528,7 +528,8 @@ export async function handleReply(req: Request, env: (k: string) => string, deps
   if (!x) return res({ ok: false, error: 'invalid' }, 400, cors);
   const apikey = env('SUPABASE_ANON_KEY') || (req.headers.get('apikey') ?? '');
   let r: { data?: ReplyData | null; error?: { code?: string } | null };
-  try { r = await deps.reply(jwt, apikey, x); } catch { return res({ ok: false, error: 'send_failed' }, 503, cors); }
+  // İstisnada kaydın yazılıp yazılmadığı bilinmez: 'unknown' (panel yazılan metni silmez)
+  try { r = await deps.reply(jwt, apikey, x); } catch { return res({ ok: false, error: 'unknown' }, 503, cors); }
   if (r.error) {
     const code = r.error.code ?? '';
     const denied = code === '42501' || /^PGRST30\d$/.test(code);
