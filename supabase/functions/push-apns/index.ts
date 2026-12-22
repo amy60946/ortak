@@ -208,24 +208,37 @@ Deno.serve(async (req) => {
   const payload = { aps, body: data, ...data };
 
   const first = Deno.env.get('APNS_SANDBOX') === '1' ? SANDBOX : PROD;
-  const results = [];
-  for (const { token } of tokens ?? []) {
-    let r = await send(first, token, topic, payload);
-    // Geliştirme sürümünün anahtarı üretim sunucusunda "BadDeviceToken" verir: bir kez diğer sunucuyu dene
-    if (r.reason === 'BadDeviceToken') r = await send(first === PROD ? SANDBOX : PROD, token, topic, payload);
-    if (r.status === 410 || r.reason === 'BadDeviceToken' || r.reason === 'Unregistered') {
-      await db.from('push_tokens').delete().eq('token', token);
+  const results: { ok: boolean; reason: string }[] = [];
+  // Bildirim yukarıda sahiplenildi, ikinci kez denenmez: bir cihazdaki ağ ya da anahtar hatası öteki cihazları (ve Android'i) durdurmaz
+  const attempt = async (one: () => Promise<{ ok: boolean; reason: string }>) => {
+    try {
+      results.push(await one());
+    } catch (e) {
+      console.error('push-apns: cihaza gönderilemedi:', (e as Error)?.name ?? 'Error');   // yalnız hata türü; anahtar yazılmaz
+      results.push({ ok: false, reason: 'exception' });
     }
-    results.push({ ok: r.ok, reason: r.reason });
+  };
+  for (const { token } of tokens ?? []) {
+    await attempt(async () => {
+      let r = await send(first, token, topic, payload);
+      // Geliştirme sürümünün anahtarı üretim sunucusunda "BadDeviceToken" verir: bir kez diğer sunucuyu dene
+      if (r.reason === 'BadDeviceToken') r = await send(first === PROD ? SANDBOX : PROD, token, topic, payload);
+      if (r.status === 410 || r.reason === 'BadDeviceToken' || r.reason === 'Unregistered') {
+        await db.from('push_tokens').delete().eq('token', token);
+      }
+      return { ok: r.ok, reason: r.reason };
+    });
   }
   // Android (FCM): çocuk uygulaması (Unity) henüz Android anahtarı kaydetmiyor; yalnız ebeveyn ve uzman
   if (!child && fcmConfigured()) {
     const { data: android } = await db.from('push_tokens').select('token')
       .eq('user_id', n.user_id).eq('app', n.app).eq('platform', 'android');
     for (const { token } of android ?? []) {
-      const r = await sendFcm(token, alert, data, count ?? 0);
-      if (r.unregistered) await db.from('push_tokens').delete().eq('token', token);
-      results.push({ ok: r.ok, reason: r.reason });
+      await attempt(async () => {
+        const r = await sendFcm(token, alert, data, count ?? 0);
+        if (r.unregistered) await db.from('push_tokens').delete().eq('token', token);
+        return { ok: r.ok, reason: r.reason };
+      });
     }
   }
   // Ayrıntılar (cihaz anahtarının geçerli olup olmadığı) yalnız sunucu günlüğünde

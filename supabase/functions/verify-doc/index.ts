@@ -1,7 +1,7 @@
 // verify-doc: yönetim panelinin uzman belgesine tek kapısı (sozlesme/admin.md, migrations/20261026400000_verify_doc_server.sql).
 // Kova `verify` yöneticiye doğrudan açık değil; belgeyi yalnız bu işlev, denetim kaydı yazdıktan sonra kısa süreli bağlantıyla verir.
 //   POST { action: 'open', id }  →  { url }        admin_verification_open (support/owner + iki adımlı, denetim kaydı) → 2 dk imzalı bağlantı
-//   POST { action: 'purge' }     →  { removed }    karar verilmiş / geri çekilmiş başvuruların dosyalarını siler (storage_trash)
+//   POST { action: 'purge' }     →  { removed, remaining }    karar verilmiş / geri çekilmiş başvuruların dosyalarını siler (storage_trash)
 // "Verify JWT" KAPALI yayınlanır (diğer işlevlerimiz gibi); yetkiyi işlevin içinde, yöneticinin kendi oturumuyla sunucu denetler
 // (rol ve aal2 yalnız SQL'de: admin_verification_open / admin_can_review).
 
@@ -13,19 +13,24 @@ const reply = (body: unknown, status = 200) => Response.json(body, { status, hea
 const LINK_SECONDS = 120;
 
 // deno-lint-ignore no-explicit-any
-async function drainTrash(db: any): Promise<number> {
+// Kuyruğu boşaltır. `remaining`: bu çağrıdan sonra hâlâ silinmeyi bekleyen belge var mı (panel "silindi" demeden önce bakar).
+// Kuyruk okunamazsa ya da işaretlenemezse hata verir; boş kuyruk sayılmaz.
+export async function drainTrash(db: any): Promise<{ removed: number; remaining: boolean }> {
   let removed = 0;
-  for (let round = 0; round < 4; round++) {
-    const { data } = await db.rpc('storage_trash_take', { p_bucket: 'verify', p_limit: 50 });
+  for (let round = 0; round < 20; round++) {
+    const { data, error: takeError } = await db.rpc('storage_trash_take', { p_bucket: 'verify', p_limit: 50 });
+    if (takeError) throw new Error('Silme kuyruğu okunamadı');
     const rows = (data ?? []) as { id: number; path: string }[];
-    if (!rows.length) break;
+    if (!rows.length) return { removed, remaining: false };
     const { error } = await db.storage.from('verify').remove(rows.map((r) => r.path));
     if (error) throw new Error(error.message);
-    await db.rpc('storage_trash_done', { p_ids: rows.map((r) => r.id) });
+    const { error: doneError } = await db.rpc('storage_trash_done', { p_ids: rows.map((r) => r.id) });
+    if (doneError) throw new Error('Silme kuyruğu güncellenemedi');
     removed += rows.length;
-    if (rows.length < 50) break;
   }
-  return removed;
+  const { data, error } = await db.rpc('storage_trash_take', { p_bucket: 'verify', p_limit: 1 });
+  if (error) throw new Error('Silme kuyruğu okunamadı');
+  return { removed, remaining: (data ?? []).length > 0 };
 }
 
 // CORS-BAŞ (aynı blok sekiz işlevde; supabase/functions/cors.test.ts karşılaştırır, birini değiştirirsen hepsini değiştir)
@@ -84,7 +89,7 @@ if (typeof Deno !== 'undefined') {
       const { data: ok } = await me.rpc('admin_can_review');
       if (ok !== true) return reply({ error: 'Yetki yok (Destek/Sahip + iki adımlı doğrulama)' }, 403);
       try {
-        return reply({ removed: await drainTrash(db) });
+        return reply(await drainTrash(db));
       } catch (e) {
         return reply({ error: (e as Error).message }, 500);
       }

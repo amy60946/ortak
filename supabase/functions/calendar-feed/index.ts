@@ -10,7 +10,7 @@ const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), {
 
 type Ev = { uid: string; start: string; end: string; summary: string; location: string; cancelled: boolean };
 
-const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 const utc = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 // 75 baytı aşan satırlar katlanır (RFC 5545 3.1); çok baytlı Türkçe harf bölünmez
 const enc = new TextEncoder();
