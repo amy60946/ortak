@@ -556,7 +556,7 @@ RLS: `clinic_routines` okuma `clinic_id = my_clinic_id()` + `clinician_access()`
 | `clinic_task_suggestions.kind` (`new` / `change`), `target_task_id`, `change_remove` | `change`: ailede ekli göreve değişiklik önerisi; hedef görev bu ailenin ve bu çocuğa atanmış olmalı (`cts_change_guard`); görev başına tek açık öneri (`cts_one_open_change`). Yeni değerler öneri sütunlarında (`reminder`, `repeat_kind`, `repeat_days`, `recurring`, `end_date`); `change_remove` = görevi bitir | K | K, P (ParentApp "Uygula" ile görevi günceller) |
 | `care_plan_publish(link)` | Plan anlık görüntüsü + taslak öneriler `pending`; plan ve öneriler için **tek** bildirim (`care_plan_shared`; yalnız öneri varsa `clinic_suggestion`). Gönderilecek hiçbir şey yoksa hata | K | — |
 | `care_plan_publish_selected(link, hold[])` (`20261102500000_plan_publish_selected`, uygulandı 2 Kasım 2026) | Aynı gönderim, `hold` içindeki hedef / program / öneri kimlikleri bekler (hedef ve program ailede eski `pub`'ında, taslak taslak kalır). Plan değişmediyse ve öneri yoksa bildirim yok, hata yok. Programın `pub.goal_ids`'i yalnız `pub`'ı dolu hedefler (iç işlev `care_plan_snapshot_hold`, yalnız sunucu; `care_plan_snapshot(link)` ona yönlenir) | K | — |
-| `care_plan_draft_token(link)` → metin; `care_plan_publish_selected(link, hold[], p_expected text)` (`proposed/20261222230000_plan_publish_expected.sql`, **öneri, uygulanmadı**; test `test_plan_publish_expected.sql`) | Görülmeyen taslak aileye gitmez: özet açılırken önce imza alınır, **sonra** taslaklar okunur; gönderirken imza `p_expected` olarak verilir. Arada hedef, program, program–hedef bağı ya da taslak öneri değiştiyse (bekletilen dahil) hiçbir şey gönderilmez, ipucu `drafts_changed`: uygulama yeniden okur ve özeti yeniden gösterir. `p_expected` yoksa eski davranış; işlev yoksa (PGRST202) uygulama eski yola döner |
+| `care_plan_draft_token(link)` → metin; `care_plan_publish_selected(link, hold[], p_expected text)` (`migrations/20261222230000_plan_publish_expected.sql`, **öneri, uygulanmadı**; test `test_plan_publish_expected.sql`) | Görülmeyen taslak aileye gitmez: özet açılırken önce imza alınır, **sonra** taslaklar okunur; gönderirken imza `p_expected` olarak verilir. Arada hedef, program, program–hedef bağı ya da taslak öneri değiştiyse (bekletilen dahil) hiçbir şey gönderilmez, ipucu `drafts_changed`: uygulama yeniden okur ve özeti yeniden gösterir. `p_expected` yoksa eski davranış; işlev yoksa (PGRST202) uygulama eski yola döner |
 | `family_care_plan(link)` | `modules[].goal_ids` ve `routines[]` {id (rutin grubu ya da tek öneri), title, icon, single, goal_id (yalnız aileye gönderilmiş hedef), task_ids} eklendi | — | P |
 | `clinic_set_suggestion_goal(ids uuid[], goal uuid)` | Uzman kendi önerilerinin (ailede ekli rutin dahil) hedef bağını değiştirir ya da kaldırır (`null`); yalnız `goal_id` değişir, hedef aynı paylaşımın olmalı (`cts_goal_guard`). Dönüş: değişen satır sayısı | K | — |
 
@@ -1123,8 +1123,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 - Tablo `site_daily` (gün, site `moyo`/`mercek`, yol, tür `view`/`entry`/`cta`, düğme adı, yönlendiren alan adı, utm üçlüsü, cihaz türü → `n`): RLS açık, politika yok, istemcilere hiçbir yetki yok. Kişisel veri yok (hukuk/46 Ek A).
 - `site_track(p_site, p_path, p_kind, p_name, p_ref_host, p_utm_source, p_utm_medium, p_utm_campaign, p_device)`: yalnız `service_role` (Edge Function `site-beacon`). Okuma `admin_site_stats(p_days, p_site)` (yönetici).
 
-
-## 50. Yer sağlayıcı trafik kaydı (`proposed/20261222110000_traffic_log.sql`, 22 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_traffic_log.sql`; araştırma `hukuk/surumler/arastirma-2026-12-22.md` 4c)
+## 50. Yer sağlayıcı trafik kaydı (`migrations/20261222110000_traffic_log.sql`, 22 Aralık 2026; uygulandı 22 Aralık 2026; test `test_traffic_log.sql`; araştırma `hukuk/surumler/arastirma-2026-12-22.md` 4c)
 
 5651 sayılı Kanun md. 5/3: aile mesajları barındırıldığı için yer sağlayıcı sayılma ihtimaline karşı asgari kayıt (Koordinatör kararı, Oguz'un 21 Aralık 2026 yetkisiyle).
 
@@ -1136,3 +1135,26 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 - Saklama 1 yıl; gece işi `traffic_log_prune` (pg_cron `traffic-log-prune`). Hesap silinse de süre dolana kadar kalır (yabancı anahtar yok; KVKK md. 5/2-ç, md. 7).
 - Kayıt hatası açılışı ya da mesajı durdurmaz. Uygulamalarda kod değişikliği gerekmez.
 - Moyo Mercek açılışları kaydedilmez (aile içeriği barındırılmaz; uzman metinleri değişmez).
+
+## 52. Eşzamanlı değişiklik, dosya temizliği, küçük düzeltmeler (uygulandı 22 Aralık 2026; `migrations/20261222200000_media_cleanup.sql`, `20261222210000_conflict_guards.sql`, `20261222220000_audit_small_fixes.sql`; test `test_audit_1222.sql`)
+
+İlke: iki ebeveyn (ya da iki yönetici) aynı kaydı açıkken ikincinin eski ekrandan verdiği karar birincininkini sessizce ezmez. Yeni parametrelerin hepsi isteğe bağlıdır; göndermeyen eski uygulama bugünkü gibi çalışır. Eski sunucu tanımadığı parametre adında `PGRST202` döner: uygulama aynı çağrıyı yeni parametresiz yineler.
+
+### 52.1 Değişen ve yeni işlevler
+| İşlev | Yeni | Davranış |
+|---|---|---|
+| `review_completion` | `p_expected text` | Ekranda görülen durum (`pending` / `approved` / `rejected`, kayıt yoksa `none`). Farklıysa hiçbir şey yazılmaz, hint `review_conflict`; uygulama listeyi yeniler |
+| `give_reward` | `p_expected_cost int` | Ekranda görülen **toplam** fiyat. Değiştiyse hint `price_changed`, `detail` = bugünkü toplam |
+| `mark_messages_read` | `p_until timestamptz` | Yalnız ekranda gösterilen en yeni iletiye kadar okundu sayılır |
+| `family_tasks_save(p_items jsonb)` → integer | yeni | En çok 50 görev ve atamaları tek işlemde: `[{id, task?, children?, parents?}]`. Gönderilmeyen bölüme dokunulmaz; gönderilen atama listesi eskisinin yerine geçer; hata olursa hiçbiri yazılmaz. Çağıranın yetkisiyle çalışır (RLS aynen) |
+| `parent_stone_balance()` → integer | yeni | Ebeveynin taş bakiyesi sunucuda toplanır (istemci defteri sayfalayıp toplamaz) |
+| `clinic_session_record_patch(p_session, p jsonb)` → timestamptz | yeni | Yalnız gönderilen alanlar yazılır (`attendees`, `observation`, `worked`, `next_step`, `agenda`, `homework`); boşaltmak için `""` / `[]`. Boş istek ya da tanınmayan alan hata. `clinic_session_record_save` **değişmedi** (gönderilmeyeni boşaltır); ayırt etmek için ad bilerek yeni |
+| `game_save_read()` → `{data, updated_at}` (yedek yoksa null) | yeni | Oyun yedeği ve sunucudaki kayıt zamanı |
+| `game_save_sync(p_data jsonb, p_seen timestamptz)` → `{ok, updated_at, data?}` | yeni | `p_seen` = en son okunan ya da yazılan `updated_at` (metin olarak aynen geri gönderilir). Aynıysa yazar; arada başka cihaz yazdıysa ya da `p_seen` boşken yedek varsa yazmaz, `ok:false` + güncel `data` döner. `game_save_put` / `game_save_get` değişmedi |
+| `admin_*` | | `admin.md` "Eşzamanlı işlem" |
+
+### 52.2 Silinen kaydın dosyası
+İleti, davranış kaydı, çocuk ya da ebeveyn fotoğrafı silinince (hesap ve aile silme dahil) dosyası `storage_trash` kuyruğuna girer. Yalnız kaydın kendi ailesinin klasöründeki yol kabul edilir; başka bir kayıt aynı dosyayı kullanıyorsa dosya kalır; kuyruktaki dosya yeniden kullanılırsa kuyruktan düşer, tam o anda siliniyorsa kayıt hint `media_gone` ile reddedilir (yeniden yüklenir). `media_purge_kick()` (pg_cron `media-purge`, 10 dakikada bir, kuyruk doluysa) Edge Function **`media-purge`**'ü çağırır (Verify JWT kapalı, `x-push-secret`; yeni anahtar gerekmez), o `media_trash_take` → kovadan silme → `storage_trash_done` yapar. `media_orphans_queue()` (gecelik `media-orphans`) yalnız **ailesi artık olmayan** klasörlerin 1 günden eski dosyalarını kuyruğa alır; ailesi yaşayan ama kaydı bulunmayan dosyalar silinmez, `ops_health` `media_unlinked` satırında sayılır. Bu işlevlerin hepsi yalnız sunucuya açık.
+
+### 52.3 Küçük düzeltmeler
+Haftalık hedef işlevleri Türkiye gününü kullanır (`tr_today()`); `clinic_invite_stats` yalnız o kliniğin davetlerini sayar; veri dökümüne (`data_export_of`) altı bölüm eklendi: `uzman_onerileri` (taslak hariç), `uzman_raporlari`, `seans_saat_onerileri`, `cocuk_bildirim_ayarlari`, `bildirim_tercihleri`, `uzmanin_verdigi_dersler`; misafir kartı kodu güvenli rastgele üreticiden gelir.
