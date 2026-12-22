@@ -1078,7 +1078,7 @@ Ayrı bir "Gelişim özeti" raporu **şimdi yapılmaz**, lansmandan sonra ele al
 
 **Adlar karışmasın.** Bu kaydın adı "Sayısal hedef"tir. Takip Planı'ndaki "Davranış hedefi" (`clinic_goals`; metin, GAS) ayrı kalır ve bu ekte görünmez. Takip Planı lansmanda kapalı olduğu için uzman aynı hedefi iki yerde yazmaz; plan açılırsa bağ o zaman kararlaştırılır.
 
-**Nerede görünür.** Yalnız uzman görünümünde ve uzman baskısında, raporun sonunda "Sayısal hedefler" tablosu: Konu · Başlangıç · Son dönem · Hedef ve ölçüt · Bakılacak gün · Durum. Hiç hedef yoksa ya da tablo sunucuda yoksa ek görünmez. Aileye giden içerik (v1, v2) ve aile görünümü değişmez; aile bu tabloyu okuyamaz.
+**Nerede görünür.** Yalnız uzman görünümünde ve uzman baskısında, raporun sonunda "Sayısal hedefler" tablosu: Konu · Başlangıç · Son dönem · Hedef ve ölçüt · Bakılacak gün · Durum. Hiç hedef yoksa ya da tablo sunucuda yoksa ek görünmez. Aileye giden içerik (v1, v2) ve aile görünümü değişmez; aile bu tabloyu okuyamaz. Açıklama ekranda başlığın yanındaki "i" simgesinde, baskıda tablonun altında tek satır: "Başlangıç ve son dönem aile kayıtlarından hesaplanır. Kaydı eksik haftalar hedefe sayılmaz." Rapor **ekranında** alt bilgi cümlesi ("…kayıtların özetidir…") yok (Oguz, 22 Aralık 2026); yazdırılan ve aileye giden raporda durur.
 
 **Hesap: ikinci bir hesap yok.**
 
