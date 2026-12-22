@@ -1,4 +1,4 @@
--- Yer sağlayıcı trafik kaydı (proposed/20261222100000_traffic_log.sql).
+-- Yer sağlayıcı trafik kaydı (proposed/20261222110000_traffic_log.sql).
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;
