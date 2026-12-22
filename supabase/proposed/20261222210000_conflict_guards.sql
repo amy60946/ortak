@@ -245,6 +245,9 @@ begin
   if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) not between 1 and 50 then
     raise exception 'Görev listesi geçersiz' using errcode = '22023';
   end if;
+  -- var olan görevler baştan ve hep aynı sırada kilitlenir: iki toplu kayıt ya da tek görev düzenlemesi birbirini kilitlemez
+  perform 1 from public.tasks where family_id = fam and id in (select (x ->> 'id')::uuid from jsonb_array_elements(p_items) x)
+    order by id for update;
   for it in select * from jsonb_array_elements(p_items) loop
     tid := (it ->> 'id')::uuid;
     if tid is null then raise exception 'Görev kimliği yok' using errcode = '22023'; end if;
