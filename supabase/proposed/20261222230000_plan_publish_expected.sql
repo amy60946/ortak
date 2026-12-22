@@ -7,12 +7,14 @@ create or replace function public.care_plan_draft_token(p_link_id uuid) returns 
 language plpgsql volatile security definer set search_path = '' as $$
 begin
   if not public.clinic_link_mine(p_link_id) then raise exception 'Paylaşım bulunamadı'; end if;
+  -- xmin satırın sürümüdür, her yazmada değişir: içerik değişip eski hâline dönse de fark edilir, saat dilimine bağlı değildir
   return md5(jsonb_build_array(
-    (select jsonb_agg(to_jsonb(g) - 'pub' - 'updated_at' order by g.id) from public.clinic_goals g where g.link_id = p_link_id),
-    (select jsonb_agg(to_jsonb(m) - 'pub' - 'updated_at' order by m.id) from public.care_modules m where m.link_id = p_link_id),
-    (select jsonb_agg(jsonb_build_array(x.module_id, x.goal_id) order by x.module_id, x.goal_id)
+    (select jsonb_agg(jsonb_build_array(g.id, g.xmin::text) order by g.id) from public.clinic_goals g where g.link_id = p_link_id),
+    (select jsonb_agg(jsonb_build_array(m.id, m.xmin::text) order by m.id) from public.care_modules m where m.link_id = p_link_id),
+    (select jsonb_agg(jsonb_build_array(x.module_id, x.goal_id, x.xmin::text) order by x.module_id, x.goal_id)
        from public.care_module_goals x join public.care_modules m on m.id = x.module_id where m.link_id = p_link_id),
-    (select jsonb_agg(to_jsonb(s) - 'updated_at' order by s.id) from public.clinic_task_suggestions s where s.link_id = p_link_id and s.status = 'draft')
+    (select jsonb_agg(jsonb_build_array(s.id, s.xmin::text) order by s.id)
+       from public.clinic_task_suggestions s where s.link_id = p_link_id and s.status = 'draft')
   )::text);
 end $$;
 revoke execute on function public.care_plan_draft_token(uuid) from public, anon;

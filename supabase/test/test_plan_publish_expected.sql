@@ -83,6 +83,10 @@ select tst.degisti((select v from tst.t where k = 't1'), 'değişen öneri: gön
 select tst.check(tst.gpub('00000000-0000-0000-0000-0000000060a1') is null and tst.st('Çantanı akşam hazırla') = 'draft'
   and tst.nc('00000000-0000-0000-0000-0000000000a1') = 0, 'reddedilince hiçbir şey aileye gitmez');
 
+insert into tst.t values ('t1b', tst.tok());
+select tst.yap($$update public.clinic_goals set title = 'Ara' where id = '00000000-0000-0000-0000-0000000060a1'$$);
+select tst.yap($$update public.clinic_goals set title = 'Sabah rutini' where id = '00000000-0000-0000-0000-0000000060a1'$$);
+select tst.degisti((select v from tst.t where k = 't1b'), 'değişip eski hâline dönen hedef de fark edilir');
 insert into tst.t values ('t2', tst.tok());
 select tst.yap($$update public.clinic_goals set title = 'Sabah düzeni' where id = '00000000-0000-0000-0000-0000000060a1'$$);
 select tst.degisti((select v from tst.t where k = 't2'), 'değişen hedef: gönderilmez');
