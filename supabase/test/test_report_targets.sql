@@ -130,6 +130,22 @@ select tst.expect(pg_temp.ins('b2', null, 'L1', 'frequency', 'max', '1', '3', '-
 select tst.expect(pg_temp.ins('b2', null, 'L1', 'frequency', 'max', '1', '3', '731'), 'target_date_invalid', '2 yıldan uzak gün');
 select tst.expect(pg_temp.ins(null, 'f2', 'L1', 'rate', 'min', '80', '3', '5'), 'routine_not_found', 'başka çocuğun rutini');
 select tst.fails(pg_temp.ins(null, 'f1', 'L2', 'rate', 'min', '101', '3', '5'), 'yüzde 100 üstü ya da atanmamış');
+-- tek adım
+create or replace function pg_temp.ins_task(t text, l text, m text, v text) returns text language sql as $$
+  select format('insert into public.clinic_report_targets (task_id, link_id, clinic_id, measure, bound, value, streak_weeks, review_on) values (%L, %L, public.my_clinic_id(), %L, ''min'', %s, 3, public.tr_today() + 5)',
+    tst.id(t), tst.id(l), m, v) $$;
+select tst.expect(pg_temp.ins_task('tEfe', 'L1', 'rate', '80'), 'task_not_found', 'başka çocuğun adımı');
+select tst.fails(pg_temp.ins_task('tMira3', 'L1', 'frequency', '3'), 'adımda olay sayısı');
+select tst.fails(pg_temp.ins_task('tMira3', 'L1', 'rate', '101'), 'adımda yüzde 100 üstü');
+select tst.fails(format('insert into public.clinic_report_targets (task_id, routine_id, link_id, clinic_id, measure, bound, value, streak_weeks, review_on) values (%L, %L, %L, public.my_clinic_id(), ''rate'', ''min'', 80, 3, public.tr_today() + 5)',
+  tst.id('tMira'), tst.b('f1'), tst.id('L1')), 'adım ve rutin birden');
+insert into public.clinic_report_targets (task_id, link_id, clinic_id, measure, bound, value, streak_weeks, review_on)
+values (tst.id('tMira3'), tst.id('L1'), public.my_clinic_id(), 'rate', 'min', 80, 3, public.tr_today() + 5);
+insert into public.clinic_report_targets (task_id, link_id, clinic_id, measure, bound, value, streak_weeks, review_on)
+values (tst.id('tMira3'), tst.id('L1'), public.my_clinic_id(), 'rate', 'min', 90, 2, public.tr_today() + 5)
+on conflict (link_id, task_id) do update set value = excluded.value, streak_weeks = excluded.streak_weeks, review_on = excluded.review_on;
+select tst.check((select count(*) = 1 and min(value) = 90 from public.clinic_report_targets where task_id = tst.id('tMira3')), 'adım hedefi yazıldı, ikinci yazma günceller');
+select tst.expect(format('update public.clinic_report_targets set task_id = %L where task_id = %L', tst.id('tMira2'), tst.id('tMira3')), 'target_topic_fixed', 'adım değişmez');
 select tst.expect(format('update public.clinic_report_targets set behavior_id = %L where behavior_id = %L', tst.b('b2'), tst.b('b1')), 'target_topic_fixed', 'konu değişmez');
 -- yanlış paylaşım yazılsa da davranışınki geçerli
 insert into public.clinic_report_targets (behavior_id, link_id, clinic_id, measure, bound, value, streak_weeks, review_on)
@@ -152,6 +168,7 @@ select tst.fails(pg_temp.ins('b2', null, 'L1', 'frequency', 'max', '1', '3', '5'
 select tst.expect(pg_temp.ins('b2', null, 'L1', 'frequency', 'max', '1', '3', '5'), 'behavior_not_found', 'aile: var olan davranış da "bulunamadı"');
 select tst.expect(pg_temp.ins(null, 'f1', 'L1', 'rate', 'min', '80', '3', '5'), 'link_not_found', 'aile: atanmış rutin öğrenilemez');
 select tst.expect(pg_temp.ins(null, 'f2', 'L1', 'rate', 'min', '80', '3', '5'), 'link_not_found', 'aile: atanmamış rutinde aynı hata');
+select tst.expect(pg_temp.ins_task('tMira3', 'L1', 'rate', '80'), 'link_not_found', 'aile: atanmış adım öğrenilemez');
 select tst.as_user(tst.u('e1'));
 select tst.check((select count(*) from public.clinic_report_targets) = 0, 'başka klinik görmez');
 select tst.fails(pg_temp.ins('b2', null, 'L1', 'frequency', 'max', '1', '3', '5'), 'başka klinik yazamaz');
@@ -161,6 +178,8 @@ reset role;
 -- ---------------------------------------------------------------- 3. silme ve paylaşım bitişi
 delete from public.clinic_target_behaviors where id = tst.b('b6');
 select tst.check((select count(*) from public.clinic_report_targets where behavior_id = tst.b('b6')) = 0, 'davranış silinince hedefi silinir');
+delete from public.tasks where id = tst.id('tMira3');
+select tst.check((select count(*) from public.clinic_report_targets where task_id is not null) = 0, 'adım silinince hedefi silinir');
 update public.clinic_links set status = 'revoked', revoked_at = now(), revoked_by = tst.u('a1') where id = tst.id('L1');
 set role authenticated;
 select tst.as_user(tst.u('d1'));
