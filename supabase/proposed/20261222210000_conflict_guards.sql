@@ -76,9 +76,10 @@ begin
   if p_status not in ('pending', 'declined', 'assigned') then
     raise exception 'Geçersiz durum';
   end if;
+  -- for share: ebeveyn o anda "onay gereksin" ayarını değiştiriyorsa bitmesi beklenir, eski ayarla onaylanmaz
   select tk.* into t from public.tasks tk
     join public.task_assignments a on a.task_id = tk.id and a.child_id = me
-    where tk.id = p_task_id;
+    where tk.id = p_task_id for share of tk, a;
   if not found or not public.task_occurs_on(t, p_date) then
     raise exception 'Macera bulunamadı';
   end if;

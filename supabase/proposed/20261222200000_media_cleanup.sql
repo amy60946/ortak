@@ -13,13 +13,14 @@
 alter table public.storage_trash add column if not exists claimed_at timestamptz;
 create index if not exists storage_trash_path_idx on public.storage_trash (bucket, path);
 
+-- Aynı yol iki kez girebilir (aynı sesi kullanan iki kaydın silinmesi). Bilerek elenmez: media_trash_take satırlardan birini
+-- "hâlâ kullanımda" diye düşürürken son kullanan silinirse, onun kendi satırı kuyrukta kalmalı. İkinci silme zararsızdır.
 create or replace function public.media_trash_add(p_bucket text, p_path text, p_family uuid) returns void
 language sql security definer set search_path = '' as $$
   insert into public.storage_trash (bucket, path)
   select p_bucket, p_path
    where p_family is not null and p_path is not null and char_length(p_path) <= 500
      and left(p_path, 37) = p_family::text || '/' and position('..' in p_path) = 0
-     and not exists (select 1 from public.storage_trash t where t.bucket = p_bucket and t.path = p_path and t.claimed_at is null)
 $$;
 revoke execute on function public.media_trash_add(text, text, uuid) from public, anon, authenticated;
 
@@ -29,6 +30,22 @@ language sql immutable set search_path = '' as $$
   select case when p_avatar like 'photo:%' then substr(p_avatar, 7) end
 $$;
 revoke execute on function public.avatar_photo_path(text) from public, anon, authenticated;
+
+-- Profil aileden ayrılınca (aile silindi ya da başka aileye geçti) eski ailenin klasöründeki fotoğrafı artık okuyamaz: hazır resme
+-- döner, fotoğraf kuyruğa girer. Yoksa kayıt dosyayı "kullanımda" gösterir ve dosya hiç silinmez.
+create or replace function public.profile_photo_family() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.family_id is distinct from old.family_id and new.avatar like 'photo:%'
+     and left(public.avatar_photo_path(new.avatar), 37) is distinct from new.family_id::text || '/' then
+    new.avatar := 'erkek';   -- profiles.avatar varsayılanı (durumlar.md)
+  end if;
+  return new;
+end $$;
+revoke execute on function public.profile_photo_family() from public, anon, authenticated;
+drop trigger if exists profiles_photo_family on public.profiles;
+create trigger profiles_photo_family before update of family_id on public.profiles
+  for each row when (new.avatar like 'photo:%') execute function public.profile_photo_family();
 
 create or replace function public.media_trash_row() returns trigger
 language plpgsql security definer set search_path = '' as $$

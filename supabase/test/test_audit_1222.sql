@@ -92,6 +92,14 @@ set role service_role;
 select tst.check((select count(*) from public.media_trash_take(10)) = 1, 'süresi dolan satır yeniden denenir');
 reset role;
 delete from public.storage_trash;
+-- aynı dosyayı kullanan iki kayıt: her silme kendi satırını yazar; biri düşse de öteki kalır
+insert into public.messages (id, family_id, child_id, sender, sender_id, kind, media_path) values
+  (tst.u('5a'), tst.fam('a1'), tst.u('c1'), 'parent', tst.u('a1'), 'image', tst.fam('a1') || '/ortak.jpg'),
+  (tst.u('5b'), tst.fam('a1'), tst.u('c1'), 'parent', tst.u('a1'), 'image', tst.fam('a1') || '/ortak.jpg');
+delete from public.messages where id = tst.u('5a');
+delete from public.messages where id = tst.u('5b');
+select tst.check(cardinality(tst.trash()) = 2, 'iki silme iki satır');
+delete from public.storage_trash;
 -- aile silinince basamaklı silinen kayıtların dosyaları
 insert into public.messages (family_id, child_id, sender, sender_id, kind, media_path) values (tst.fam('a9'), tst.u('c9'), 'parent', tst.u('a9'), 'image', tst.fam('a9') || '/z.jpg');
 insert into tst.kv values ('f9', tst.fam('a9')::text);
@@ -105,6 +113,8 @@ select tst.check(public.media_unlinked_count() = 1, 'kaydı olmayan dosya yalnı
 delete from public.families where id = (select v::uuid from tst.kv where k = 'f9');
 select tst.check(('mail:' || (select v from tst.kv where k = 'f9') || '/z.jpg') = any (tst.trash()), 'aile silinince iletinin dosyası kuyrukta');
 select tst.check(('mail:' || (select v from tst.kv where k = 'f9') || '/ebeveyn.jpg') = any (tst.trash()), 'aile silinince ebeveynin fotoğrafı kuyrukta');
+select tst.check((select avatar = 'erkek' and family_id is null from public.profiles where id = tst.u('a9'))
+  and not public.media_in_use('mail', (select v from tst.kv where k = 'f9') || '/ebeveyn.jpg'), 'ailesi silinen profil eski fotoğrafı kullanımda tutmaz');
 select tst.check(public.media_orphans_queue() = 1, 'süpürme: ailesi silinmiş, 1 günden eski kayıtsız dosya');
 select tst.check(not exists (select 1 from public.storage_trash where bucket = 'verify' or path like '%yeni.jpg'), 'belge kovası ve yeni dosya süpürülmez');
 select tst.check(public.media_orphans_queue() = 0, 'aynı dosya ikinci kez kuyruğa girmez');
