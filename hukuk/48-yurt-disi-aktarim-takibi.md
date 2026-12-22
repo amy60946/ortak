@@ -14,7 +14,7 @@
 
 ## 0. Karar (14 Aralık 2026, Oguz: seçenek 3, "yalnız bağlantı")
 
-Şimdilik hiçbir sağlayıcıya standart sözleşme talebi gönderilmez. Yasal metinler aktarımı sağlayıcıların veri işleme sözleşmelerine (DPA) dayandırır ve bağlantılarını `41`'de verir (Türk benzerlerinin uygulaması: Hiwell "uygun güvence", Evital "md. 8 ve/veya 9"). Kanunun lafzına göre DPA, md. 9/4-c'deki Kurul standart sözleşmesinin yerine geçmez; risk avukata tek soruda sorulur (`surumler/avukata-sorular-2026-12-14.md`). Avukat yetersiz bulursa 2. ve 3. bölümdeki adımlar uygulanır (önce Supabase). Tanıtım sitelerinde Google Analytics ve Meta pikseli yine standart sözleşme olmadan yüklenmez (`47` 4.3).
+**22 Aralık 2026 kararı (Koordinatör, Oguz'un 21 Aralık yetkisiyle; `surumler/arastirma-2026-12-22.md` 1):** DPA tek başına md. 9'u karşılamaz; Supabase ile Türkiye standart sözleşmesi imzalanır ve 5 iş günü içinde bildirilir (aşağıdaki adımlar, Oguz). APNs ve FCM için yol yok, kabul edilen kalan risk; RevenueCat, Resend ve Cloudflare'e talep gönderilir. *(14 Aralık metni, tarihçe için:)* Şimdilik hiçbir sağlayıcıya standart sözleşme talebi gönderilmez. Yasal metinler aktarımı sağlayıcıların veri işleme sözleşmelerine (DPA) dayandırır ve bağlantılarını `41`'de verir (Türk benzerlerinin uygulaması: Hiwell "uygun güvence", Evital "md. 8 ve/veya 9"). Kanunun lafzına göre DPA, md. 9/4-c'deki Kurul standart sözleşmesinin yerine geçmez; risk avukata tek soruda sorulur (`surumler/avukata-sorular-2026-12-14.md`). Avukat yetersiz bulursa 2. ve 3. bölümdeki adımlar uygulanır (önce Supabase). Tanıtım sitelerinde Google Analytics ve Meta pikseli yine standart sözleşme olmadan yüklenmez (`47` 4.3).
 
 ## 1. Sağlayıcı durumu
 
