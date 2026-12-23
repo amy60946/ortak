@@ -1088,7 +1088,16 @@ Benchmark: OWASP Authentication Cheat Sheet (şifre değiştirmede mevcut şifre
 2. **Oyunu aç, kodu giriş ekranındaki kutuya yaz:** kod büyük harflerle ve kopyalama düğmesiyle; yanında oyunun kod giriş ekranının küçük görseli.
 3. **Bağlandı:** çocuk bağlanınca kart kendiliğinden "Bağlandı" olur (bugünkü bağlanma denetimi).
 
-Tek akıllı bağlantı **`https://moyoapp.com.tr/oyun`** (`moyo-site`): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
+Tek akıllı indirme bağlantısı **`https://moyoapp.com.tr/oyun/indir`** (`moyo-site`; karar 23 Aralık 2026; canlıya alınana kadar bugünkü `/oyun` geçerli): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
+
+**Oyun adresleri (Oguz kararı 23 Aralık 2026).**
+
+| Adres | Ne | Kaynak |
+|---|---|---|
+| `/oyun` | Moyo Oyun tanıtım sayfası (yayınlanana dek bugünkü indirme sayfası, `web/oyun/index.html`) | parent-app `site/` (metin Marketing) |
+| `/oyun/indir` | Akıllı indirme bağlantısı; uygulamadaki QR, "Bağlantıyı gönder" ve sayfadaki QR | ortak `web/oyun/indir/index.html` → parent-app `site/oyun/indir/index.html` (eşit kopya) |
+
+Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme sayfası olarak kalır; (2) Moyo Ebeveyn'deki bağlantı `/oyun/indir` olur, yalnız 1 canlıda açıldıktan sonra; (3) tanıtım sayfası Oguz'un ayrı yayın onayıyla `/oyun`'a konur. Eski uygulama sürümleri ve daha önce paylaşılan QR'lar `/oyun`'u açmayı sürdürür; bu yüzden tanıtım sayfasının üst bölümünde `/oyun/indir`'e giden belirgin bir "Moyo Oyun'u indir" düğmesi bulunur.
 
 **Ödül zili.** Bugün › hızlı düğmeler › **Ödül** düğmesinin üstünde, çocuğun oyundan gelen bekleyen isteği varsa (`reward_requests.source = 'child'`, `status = 'pending'`; P11 3b) zil simgesi ve bekleyen sayısı. İstek onaylanınca, reddedilince ya da çocuk vazgeçince kalkar; Bugün açılışında ve bildirim gelince yenilenir. Apple HIG: rozet yalnız kullanıcının ilgilenmesi gereken bilgi için.
 
