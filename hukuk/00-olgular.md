@@ -16,6 +16,7 @@
 >
 > 14 Aralık 2026: Expo yedek bildirim yolu kaldırıldı (`supabase/proposed/20261214120000_push_without_expo.sql`: bildirim yalnız Apple ya da Google anahtarına gider, Expo anahtarları silinir; SQL henüz Supabase'e uygulanmadı, yayından önce uygulanır). 5. bölümden Expo satırı ve bildirim metinleri cümlesinden "yedek yolda Expo" çıktı. Yurt dışı aktarım takibi `48-yurt-disi-aktarim-takibi.md`.
 > 22 Aralık 2026: (1) Çocuğa bildirim iki türlü: genel haber ve adım saatinde hatırlatma; yalnız veli açarsa, sınırlı, veli ayarlar ve duraklatır; kayıt `child_reminder_log` 30 gün (19 Aralık). Oyun bildirim iznini ilk açılışta ebeveyn kapısının arkasında ister. (2) Moyo Oyun Android: bildirim FCM (Firebase ölçümü kapalı); QR okuyucu ağa çıkmayan, uygulama içi okuyucuya geçiyor (Koordinatör kararı 22 Aralık; o güne kadarki derlemede Google Play hizmetleri okuyucusu vardı, Android yayında değil). (3) Yer sağlayıcı trafik kaydı `traffic_log` (`migrations/20261222110000_traffic_log.sql`, uygulandı 22 Aralık 2026): Moyo ve Moyo Oyun açılışı ile aile mesajı için IP, zaman, işlem; 1 yıl.
+> 23 Aralık 2026: Google ve Apple ile kayıt ve giriş (Moyo Ebeveyn, Moyo Mercek; Apple yalnız iPhone ve iPad; Moyo Oyun'da yok; `akislar.md` 33): sağlayıcıdan ad, e-posta (Apple'da gizli iletme adresi olabilir), hesap kimliği, Google profil fotoğrafı adresi (kullanılmaz). Kaydı tamamlamadan hesap açılmaz; vazgeçince yarım kayıt silinir. Apple hesabı silinirken Apple izni kaldırılır (`apple-revoke`). Yasal metinlerde v5 taslağı (yayımlanmadı).
 
 ## 1. Taraflar ve ürünler
 

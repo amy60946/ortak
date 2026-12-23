@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Aydınlatma Metni
-| Anahtar | aydinlatma-ebeveyn | Sürüm | v4 | Durum | Toplu güncelleme taslağı (22 Aralık 2026) |
+| Anahtar | aydinlatma-ebeveyn | Sürüm | v5 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
 | Nerede | ParentApp › kayıt ekranı (kayıttan önce bağlantı; onay kutusu yoktur, yalnız "gösterildi" kaydı tutulur, bu kayıt rıza değildir), Aile › Hesap › Yasal ve gizlilik, açık rıza ekranlarının üstündeki "Önce oku" bağlantısı; herkese açık adres (`legal` işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5, 6, 8, 9, 10, 11, 13, 14; Aydınlatma Yükümlülüğü Tebliği; Veri Sorumlusuna Başvuru Usul ve Esasları Tebliği |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Uyarlama ilkeleri: `hukuk/02-ornekler-ve-turk-hukuku.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` (C, I, M). Hukuki görüş değildir.
@@ -13,6 +13,7 @@
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; 4. tablonun çok sebepli satırları ayrıştırıldı, açmadan silme, Android, RevenueCat olgusu; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (5.5), 5.3'e paylaşımın dayanağı ve uzmanın rolü (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 22 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari 32 Ek; araştırma hukuk/surumler/arastirma-2026-12-22.md 2–3, 4c): amaç 14 çocuğa hatırlatma ve "hatırlatma etkisiz" notu, 3. bölüm hatırlatma kaydı ve trafik kaydı, amaç 19c ve 7. bölüm trafik kaydı (5651), 11. bölüm yürürlük tarihi. Koordinatör kararı, Oguz'un 21 Aralık yetkisiyle.
+> 23 Aralık 2026: v5 toplu güncelleme taslağı (hukuk_notlari Y; akislar 33): Google ve Apple ile giriş: 3. bölüm kimlik satırı, 5. bölüm sağlayıcı satırı, 6. bölüm toplama yolu. Yayımlanmadı; Oguz onayı bekler.
 
 ## Kısaca
 
@@ -53,7 +54,7 @@
 
 | Kategori | Veriler |
 |---|---|
-| **Kimlik ve iletişim** | Adınız, takma adınız, seçtiğiniz simge, e-posta adresiniz |
+| **Kimlik ve iletişim** | Adınız, takma adınız, seçtiğiniz simge, e-posta adresiniz. Google ya da Apple ile girerseniz (isteğe bağlı; Apple yalnız iPhone ve iPad'de): o hesaptaki adınız, e-posta adresiniz (Apple'da isterseniz Apple'ın verdiği gizli iletme adresi) ve sağlayıcının o hesap için verdiği kimlik. Google profil fotoğrafının adresini de gönderir; kullanmayız. Şifreniz bize gelmez. |
 | **Hesap güvenliği** | Şifreniz (yalnız kimlik doğrulama hizmetinde, geri çevrilemez biçimde özetlenmiş olarak; biz göremeyiz), oturum bilgisi, kod giriş denemeleri (IP adresi dahil) |
 | **Aile ve çocuk profili** | Aile adı; çocuğun adı ya da takma adı, simgesi, yaş grubu; isteğe bağlı cinsiyet ve doğum günü |
 | **Rutin ve ödül kayıtları** | Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri; onay ya da ret kararınız ve isteğe bağlı notunuz; İnci (oyun içi puan) hareketleri; Güneş Taşı hareketleri (taş düşürürken yazdığınız neden dahil); ödülleriniz ve çocuğun ödül istekleri; kendi adımlarınız, Güneş Taşlarınız ve çocuğunuza oyunda gönderdiğiniz hediyeler |
@@ -134,6 +135,7 @@ Uzman e-posta adresinizi de girmiş olabilir. Bu adresi yalnız tek bir davet e-
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Bu metindeki bütün veriler | Frankfurt, Almanya; AB bölgesi |
 | Apple | Bildirim gönderimi (APNs) | Bildirim jetonu, bildirim içeriği | ABD / AB |
 | Google (Firebase Cloud Messaging) | Android sürümünde bildirim gönderimi | Bildirim jetonu, bildirim içeriği | Küresel |
+| Google ve Apple (hesapla giriş, siz seçerseniz) | Kimliğinizi doğrulamak. Giriş ekranı onlarındır ve kendi gizlilik politikalarına tabidir; onlara çocuğunuza ya da ailenize ait bilgi göndermeyiz | Hangi uygulamaya girdiğiniz; bize gelen: ad, e-posta, hesap kimliği | Küresel / ABD |
 | RevenueCat | Abonelik durumunu doğrulama. Bugün satış olmasa da iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliği iletilir | Rastgele uygulama kullanıcı kimliği, satın alma kayıtları | ABD |
 | Resend | İşlem e-postaları (doğrulama, şifre sıfırlama, uzman daveti) ve destek yazışmalarına giden yanıtlar | E-posta adresi, e-postanın içeriği | ABD / AB |
 | Cloudflare | Yönetim panelinin barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Yetkili ekip üyesinin ekranında açılan veriler; destek e-postasının gönderen adresi, konusu ve içeriği | Küresel |
@@ -154,6 +156,7 @@ Verileri elektronik ortamda, otomatik ya da kısmen otomatik yollarla toplarız:
 - Moyo Ebeveyn'e sizin girdiğiniz bilgilerden;
 - çocuğunuzun Moyo Oyun'da yaptığı işlemlerden ("Yaptım", mesaj, ödül isteği);
 - uzmanın sizi davet ederken girdiği bilgilerden (e-posta adresiniz, çocuğun adı ve yaş grubu);
+- Google ya da Apple ile girmeyi seçerseniz o sağlayıcının bize ilettiği ad, e-posta ve hesap kimliğinden;
 - Apple'ın ve RevenueCat'in bize ilettiği abonelik durumundan;
 - uygulamayı kullanırken cihazınızdan kendiliğinden gelen bilgilerden (sürüm, platform, bildirim jetonu, kod denemelerinde IP adresi).
 
