@@ -1170,7 +1170,7 @@ Haftalık hedef işlevleri Türkiye gününü kullanır (`tr_today()`); `clinic_
 - Tetikleyici `clinic_report_targets_guard`: paylaşım ve klinik hedef davranıştan alınır; konu değişmez (`target_topic_fixed`); rutin bu çocuğa atanmış olmalı (`routine_not_found`), adım da öyle (`task_not_found`); yetkisi olmayan kullanıcı kaydın varlığını hatadan öğrenemez; gün yazılırken bugün … 2 yıl (`target_date_invalid`).
 - Hedef davranış, paylaşım ya da klinik silinince silinir. RLS hedef davranışla aynı (seçili alanın uzmanı, görünür paylaşım).
 
-## 54. Google ile kayıt (`proposed/20261223100000_social_signup.sql`, 23 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_social_signup.sql`; akış `akislar.md` 33)
+## 54. Google ile kayıt (`migrations/20261223100000_social_signup.sql`, uygulandı 23 Aralık 2026; test `test_social_signup.sql`; akış `akislar.md` 33)
 
 Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `apple` ise hesap açmaz.
 
