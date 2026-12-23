@@ -153,7 +153,7 @@ Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.t
 
 | Amaç | Hukuki sebep (KVKK) |
 |---|---|
-| Hesap açmak, aileyi ve çocuk profilini kurmak, çocuğun cihazını bağlamak, adım, onay ve ödül akışını, mesajlaşmayı ve oyunu çalıştırmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
+| Hesap açmak ve girişinizi sağlamak (isterseniz Google ya da Apple ile), aileyi ve çocuk profilini kurmak, çocuğun cihazını bağlamak, adım, onay ve ödül akışını, mesajlaşmayı ve oyunu çalıştırmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
 | Üyeliği ve ücretsiz plan sınırını yönetmek | Sözleşmenin ifası (md. 5/2-c) |
 | Kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
 | İçeriksiz kullanım ölçümü, kimliksiz toplamlarla ürün geliştirme | Meşru menfaat (md. 5/2-f) |
@@ -206,8 +206,8 @@ Hizmeti sunmak için bizim adımıza ve talimatımızla çalışan hizmet sağla
 | Sağlayıcı | Ne için | Konum |
 |---|---|---|
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Frankfurt, Almanya; AB bölgesi |
-| Apple | App Store satışı ve aboneliği (satıcı Apple'dır), anlık bildirim (APNs), Apple ile giriş (iPhone ve iPad, isteğe bağlı) | ABD / AB |
-| Google | Google ile giriş (Moyo Ebeveyn ve Moyo Mercek, isteğe bağlı); Android sürümünde: anlık bildirim (Firebase Cloud Messaging; Google Analytics kapalı) ve Moyo Mercek üyeliğinin Google Play'de satışı (satıcı Google'dır) | Küresel |
+| Apple | App Store satışı ve aboneliği (satıcı Apple'dır), anlık bildirim (APNs) | ABD / AB |
+| Google | Android sürümünde: anlık bildirim (Firebase Cloud Messaging; Google Analytics kapalı) ve Moyo Mercek üyeliğinin Google Play'de satışı (satıcı Google'dır) | Küresel |
 | RevenueCat | Moyo Mercek üyelik durumunun doğrulanması. Moyo Ebeveyn'de bugün satış olmasa da uygulama iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliğini RevenueCat'e iletir | ABD |
 | Resend | İşlem e-postaları (doğrulama, şifre sıfırlama, uzman daveti) ve destek yazışmalarına giden yanıtlar | ABD / AB |
 | Cloudflare | Alan adı; ekip yönetim panelinin, Moyo Mercek ve Moyo Ebeveyn web sürümlerinin ve tanıtım sitelerinin barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Küresel ağ |
@@ -216,7 +216,7 @@ Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 
 **Yurt dışı:** Bu sağlayıcıların bazı sunucuları Türkiye dışındadır. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
-**Apple ve Google:** App Store'dan ya da (Android sürümünde) Google Play'den satın aldığınızda satıcı Apple ya da Google'dır; ödeme bilgileriniz onların kendi gizlilik politikasına tabidir. Google ya da Apple ile girişte de düğmeye dokununca o şirketin kendi giriş ekranı açılır; orada verdiğiniz bilgiler ve hangi uygulamaya girdiğiniz bilgisi o şirketin gizlilik politikasına tabidir. Onlara çocuğunuza, ailenize ya da danışanlara ait bilgi göndermeyiz.
+**Apple ve Google:** App Store'dan ya da (Android sürümünde) Google Play'den satın aldığınızda satıcı Apple ya da Google'dır; ödeme bilgileriniz onların kendi gizlilik politikasına tabidir. **Google ya da Apple ile giriş (isteğe bağlı):** düğmeye dokununca o şirketin kendi giriş ekranı açılır. Girişte Google ve Apple, sizin onlardaki hesabınız bakımından bağımsız veri sorumlusudur; bu yüzden yukarıdaki tabloda değil burada yazılıdır. Orada verdiğiniz bilgiler ve hangi uygulamaya girdiğiniz bilgisi o şirketin gizlilik politikasına tabidir. Giriş sırasında onlara çocuğunuza, ailenize ya da danışanlara ait bilgi göndermeyiz. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği) iletir.
 
 **Kanuni zorunluluk:** Mahkeme, savcılık ya da yetkili bir kamu kurumunun usulüne uygun talebi olursa veriyi yalnız talep kapsamında paylaşırız. Kanun yasaklamıyorsa sizi bilgilendiririz.
 
@@ -255,7 +255,7 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 
 - **Moyo Ebeveyn ve Moyo Mercek:** Moyo Ebeveyn'de Aile › Hesap › Hesabımı sil, Moyo Mercek'te Hesap › Hesabı sil. Ailede başka ebeveyn yoksa aile, çocuk profilleri ve onlara bağlı her şey (rutinler ve adımlar, mesajlar, fotoğraflar, ses kayıtları, İnci ve taş hareketleri, oyun yedekleri, uzman paylaşımları ve uzmanın bu çocuklar için tuttuğu notlar, hedefler ve takip planı) silinir. Başka ebeveyn varsa aile onda kalır, yalnız sizin hesabınız silinir. Tek kişilik klinikte klinik ve kayıtları silinir; ekipte başka uzman varsa klinik kalır.
 - **Moyo Oyun:** Çocuğun ayrı hesabı yoktur. Ebeveyn, Moyo Ebeveyn'den çocuğun cihaz bağlantısını kaldırabilir ya da hesabını silerek (ailede başka ebeveyn yoksa) aileyi silebilir; oyunun bağlantısı kapanır. Bir çocuğun profilini ya da yalnız oyun yedeğini silmek isterseniz aşağıdaki yoldan başvurabilirsiniz; en geç 30 gün içinde sileriz.
-- **Google ya da Apple ile girdiyseniz:** silmeden önce kimliğinizi doğrulamak için aynı yolla yeniden giriş istenir. Apple ile girdiyseniz silerken uygulamamızın Apple'daki giriş iznini de kaldırırız.
+- **Google ya da Apple ile girdiyseniz:** şifreniz yoksa silmeden önce kimliğinizi doğrulamak için aynı yolla yeniden giriş istenir. Apple ile girdiyseniz silerken uygulamamızın Apple'daki giriş iznini de kaldırmaya çalışırız; kaldırılamazsa hesabınız yine silinir, izni Apple Kimliği ayarlarınızdan da kaldırabilirsiniz.
 - **Uygulamayı kaldırmak silmez:** Uygulamayı telefonunuzdan kaldırmak hesabınızı ve kayıtlarınızı silmez. Silmek için yukarıdaki hesap silme yolunu kullanın.
 - **Uygulamayı açmadan:** Uygulamayı açamıyorsanız hesabınıza kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://moyoapp.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz. Saklamak zorunda olduğumuz kayıtları ve sürelerini 12. bölümde yazdık.
 - **Abonelik:** Moyo Mercek'te ücretli paketiniz varsa hesabı silmek aboneliği durdurmaz. Aboneliği iPhone ya da iPad'de Ayarlar › adınız › Abonelikler'den, Android sürümünde Google Play › Ödemeler ve abonelikler'den ayrıca iptal edin.

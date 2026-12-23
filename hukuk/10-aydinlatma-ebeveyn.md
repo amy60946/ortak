@@ -135,14 +135,15 @@ Uzman e-posta adresinizi de girmiş olabilir. Bu adresi yalnız tek bir davet e-
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Bu metindeki bütün veriler | Frankfurt, Almanya; AB bölgesi |
 | Apple | Bildirim gönderimi (APNs) | Bildirim jetonu, bildirim içeriği | ABD / AB |
 | Google (Firebase Cloud Messaging) | Android sürümünde bildirim gönderimi | Bildirim jetonu, bildirim içeriği | Küresel |
-| Google ve Apple (hesapla giriş, siz seçerseniz) | Kimliğinizi doğrulamak. Giriş ekranı onlarındır ve kendi gizlilik politikalarına tabidir; onlara çocuğunuza ya da ailenize ait bilgi göndermeyiz | Hangi uygulamaya girdiğiniz; bize gelen: ad, e-posta, hesap kimliği | Küresel / ABD |
 | RevenueCat | Abonelik durumunu doğrulama. Bugün satış olmasa da iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliği iletilir | Rastgele uygulama kullanıcı kimliği, satın alma kayıtları | ABD |
 | Resend | İşlem e-postaları (doğrulama, şifre sıfırlama, uzman daveti) ve destek yazışmalarına giden yanıtlar | E-posta adresi, e-postanın içeriği | ABD / AB |
 | Cloudflare | Yönetim panelinin barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Yetkili ekip üyesinin ekranında açılan veriler; destek e-postasının gönderen adresi, konusu ve içeriği | Küresel |
 
 Moyo Ebeveyn'de bugün satın alma yoktur. Daha önce bir abonelik satın alındıysa satışı **Apple** yapmıştır. Satın alma sırasında Apple'a verdiğiniz bilgiler (ödeme bilgisi dahil) Apple'ın kendi gizlilik koşullarına tabidir; bunlar bize gelmez. Apple bize yalnız abonelik durumunu ve işlem kimliğini iletir.
 
-**5.6. Yurt dışına aktarım.** Yukarıdaki sağlayıcıların sunucuları Türkiye dışında olabilir. Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz. Davranış kayıtları ve olaylar, not alanları ve uzmanla paylaşılan kayıtlar da bu sunucularda saklanır.
+**Google ya da Apple ile giriş (siz seçerseniz).** Düğmeye dokununca o şirketin kendi giriş ekranı açılır. Girişte Google ve Apple, sizin onlardaki hesabınız bakımından bağımsız veri sorumlusudur; orada verdiğiniz bilgiler ve hangi uygulamaya girdiğiniz bilgisi onların gizlilik koşullarına tabidir. Bize ad, e-posta ve hesap kimliği gelir; Google profil fotoğrafınızın adresini de gönderir, onu kullanmayız. Giriş sırasında onlara çocuğunuza ya da ailenize ait bilgi göndermeyiz.
+
+**5.6. Yurt dışına aktarım.** Yukarıdaki sağlayıcıların sunucuları Türkiye dışında olabilir. Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz. Davranış kayıtları ve olaylar, not alanları ve uzmanla paylaşılan kayıtlar da bu sunucularda saklanır. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği) iletir.
 
 **5.7. Yetkili kurumlar.** Mahkeme, savcılık ya da yetkili bir kamu kurumunun usulüne uygun talebi olursa veriler, talebin kapsamıyla sınırlı olarak aktarılabilir. Kanun yasaklamıyorsa sizi bilgilendiririz.
 
@@ -156,7 +157,7 @@ Verileri elektronik ortamda, otomatik ya da kısmen otomatik yollarla toplarız:
 - Moyo Ebeveyn'e sizin girdiğiniz bilgilerden;
 - çocuğunuzun Moyo Oyun'da yaptığı işlemlerden ("Yaptım", mesaj, ödül isteği);
 - uzmanın sizi davet ederken girdiği bilgilerden (e-posta adresiniz, çocuğun adı ve yaş grubu);
-- Google ya da Apple ile girmeyi seçerseniz o sağlayıcının bize ilettiği ad, e-posta ve hesap kimliğinden;
+- Google ya da Apple ile girmeyi seçerseniz o sağlayıcının bize ilettiği ad, e-posta, hesap kimliği (ve Google'da profil fotoğrafı adresi; kullanmayız) bilgisinden;
 - Apple'ın ve RevenueCat'in bize ilettiği abonelik durumundan;
 - uygulamayı kullanırken cihazınızdan kendiliğinden gelen bilgilerden (sürüm, platform, bildirim jetonu, kod denemelerinde IP adresi).
 

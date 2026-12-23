@@ -66,7 +66,7 @@
 
 4.1. Moyo Ebeveyn'i kullanmak için 18 yaşını doldurmuş olmalısınız.
 
-4.2. Kayıt için e-posta adresi ve şifre gerekir; isterseniz Google hesabınızla, iPhone ve iPad'de Apple hesabınızla da kayıt olup girebilirsiniz. Hangi yolla girerseniz girin, bu Koşulları kabul edip kaydı tamamlamadan hesap açılmaz. Bilgilerinizin doğru ve güncel olması sizin sorumluluğunuzdadır.
+4.2. E-posta adresi ve şifreyle ya da isterseniz Google hesabınızla, iPhone ve iPad'de Apple hesabınızla kayıt olup girebilirsiniz. Hangi yolla girerseniz girin, bu Koşulları kabul edip kaydı tamamlamadan hesap açılmaz. Bilgilerinizin doğru ve güncel olması sizin sorumluluğunuzdadır.
 
 4.3. Hesabınız kişiseldir. Şifrenizi ve girişte kullandığınız Google ya da Apple hesabınızı kimseyle paylaşmayın. Diğer ebeveyn kendi hesabıyla aileye katılır (7. madde).
 

@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Yasal metinler v5 paketi (Google ve Apple ile giriş; hukuk_notlari Y): yürürlük tarihini bugüne çeker ve altı taslağı
--- TEK ADIMDA yayımlar (23 Aralık 2026). Önkoşul: migrations/'a alınmış 20261223095456_legal_seed.sql (taslaklar).
+-- TEK ADIMDA yayımlar (23 Aralık 2026). Önkoşul: migrations/'a alınmış 20261223095945_legal_seed.sql (taslaklar).
 -- Yalnız Oguz çalıştırır; çalıştırmak yayın kararıdır.
 -- Yayımlananlar: gizlilik v5, aydinlatma-ebeveyn v5, alt-isleyenler v5, kosullar-parentapp v4, aydinlatma-uzman v4,
 -- sozlesme-uzman v4. Yeniden onay: Moyo'da kosullar-parentapp ve aydinlatma-ebeveyn; Mercek'te sozlesme-uzman ve
@@ -19,8 +19,13 @@ declare
   owner uuid;
   ready int := 0;
   live int := 0;
+  cnt int;
   today text := public.legal_date_tr((now() at time zone 'Europe/Istanbul')::date);
 begin
+  -- Aynı anda başka bir yayın ya da düzenleme araya girmesin: altı metnin bütün satırlarını kilitle
+  perform 1 from public.legal_documents
+   where key in ('gizlilik','aydinlatma-ebeveyn','alt-isleyenler','kosullar-parentapp','aydinlatma-uzman','sozlesme-uzman')
+   for update;
   for i in 1..n loop
     ready := ready + (select count(*) from public.legal_documents where key = docs[i][1] and version = docs[i][2] and status = 'draft');
     live  := live  + (select count(*) from public.legal_documents where key = docs[i][1] and version = docs[i][2] and status = 'published');
@@ -51,7 +56,10 @@ begin
 
   for i in 1..n loop
     update public.legal_documents set status = 'retired' where key = docs[i][1] and status = 'published';
-    update public.legal_documents set status = 'published', published_at = now() where key = docs[i][1] and version = docs[i][2];
+    update public.legal_documents set status = 'published', published_at = now()
+     where key = docs[i][1] and version = docs[i][2] and status = 'draft';
+    get diagnostics cnt = row_count;
+    if cnt <> 1 then raise exception '% % yayımlanamadı; hiçbir metin yayımlanmadı', docs[i][1], docs[i][2]; end if;
     perform public.admin_log(owner, 'legal.publish', 'config', docs[i][1] || ':' || docs[i][2],
       'v5 paketi: Google ve Apple ile kayıt ve giriş (hukuk_notlari Y); SQL Editor');
   end loop;

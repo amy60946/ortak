@@ -96,11 +96,11 @@
 | Sağlayıcı | Ne için | Veri | Konum |
 |---|---|---|---|
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | hepsi | Frankfurt, Almanya; AB bölgesi (Türkiye dışı) |
-| Apple | App Store (satış ve abonelik — satıcı Apple'dır), bildirim (APNs) | abonelik işlemleri, bildirim jetonu, bildirim başlığı ve metni | ABD/AB |
+| Apple | App Store (satış ve abonelik — satıcı Apple'dır), bildirim (APNs), Apple ile giriş (iPhone ve iPad, isteğe bağlı; bağımsız veri sorumlusu; `akislar.md` 33) | abonelik işlemleri, bildirim jetonu, bildirim başlığı ve metni | ABD/AB |
 | RevenueCat | Abonelik durum doğrulaması (Moyo Mercek). Moyo Ebeveyn'de satış yok, ama iPhone ve iPad derlemesinde RevenueCat anahtarı varsa girişte kullanıcı kimliği iletilir (parent-app `src/billing.tsx` `storeIdentify`, `src/lib/purchases.ts`; derlemede anahtarın olup olmadığı buradan görülmez; araştırma karar 38) | uygulama kullanıcı kimliği (rastgele kimlik), satın alma kayıtları | ABD |
 | Resend | İşlem e-postaları (doğrulama, şifre sıfırlama, uzman daveti) | e-posta adresi, e-posta içeriği | ABD/AB |
 | Cloudflare | Yönetim paneli, Moyo Mercek ve Moyo Ebeveyn web sürümleri ve tanıtım sitelerinin barındırılması; önizleme sayfalarında Cloudflare Access kilidi | ekip oturumu (kullanıcı verisi panelde tarayıcıya gelir), sayfa istekleri | küresel |
-| Google (Firebase Cloud Messaging, Google Play Faturalandırma), yalnız Android sürümünde (yayında değil, `sozlesme/akislar.md` 29) | Android cihazlara bildirim (`push-apns` üzerinden; oyun Android jetonu kaydetmez); Moyo Mercek üyeliğinin Google Play'de satışı (RevenueCat üzerinden). Firebase Analytics kapalı | bildirim jetonu, bildirim metni; abonelik işlemleri | ABD |
+| Google (Firebase Cloud Messaging, Google Play Faturalandırma), yalnız Android sürümünde (yayında değil, `sozlesme/akislar.md` 29); Google ile giriş bütün sürümlerde (isteğe bağlı; bağımsız veri sorumlusu; `akislar.md` 33) | Android cihazlara bildirim (`push-apns` üzerinden; oyun Android jetonu kaydetmez); Moyo Mercek üyeliğinin Google Play'de satışı (RevenueCat üzerinden). Firebase Analytics kapalı | bildirim jetonu, bildirim metni; abonelik işlemleri | ABD |
 | Google Analytics, Meta Platforms (Meta pikseli), yalnız tanıtım siteleri | Ziyaret ölçümü ve reklam ölçümü, yalnız çerez onayıyla; **şu an yüklenmez** (ölçüm kimlikleri derlemede verilmedi; `clinic-app` `site/assets/cerez.js`, `site/build.sh`; çerezler `47`) | onay verilirse `_ga`, `_fbp` çerezleri ve sayfa görüntüleme bilgisi | ABD / İrlanda |
 | (test dönemi) Google Gmail SMTP | Test e-postaları | e-posta | ABD |
 
