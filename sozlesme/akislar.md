@@ -1091,3 +1091,24 @@ Benchmark: OWASP Authentication Cheat Sheet (şifre değiştirmede mevcut şifre
 Tek akıllı bağlantı **`https://moyoapp.com.tr/oyun`** (`moyo-site`): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
 
 **Ödül zili.** Bugün › hızlı düğmeler › **Ödül** düğmesinin üstünde, çocuğun oyundan gelen bekleyen isteği varsa (`reward_requests.source = 'child'`, `status = 'pending'`; P11 3b) zil simgesi ve bekleyen sayısı. İstek onaylanınca, reddedilince ya da çocuk vazgeçince kalkar; Bugün açılışında ve bildirim gelince yenilenir. Apple HIG: rozet yalnız kullanıcının ilgilenmesi gereken bilgi için.
+
+## 33. Google ile kayıt ve giriş (ÖNERİ, 23 Aralık 2026; kullanıcı isteği 23 Aralık 2026; Moyo Ebeveyn ve Moyo Mercek; `proposed/20261223100000_social_signup.sql`)
+
+**Yöntem (iki uygulamada aynı).** Supabase `signInWithOAuth({ provider: 'google' })` + PKCE. Telefonda sistemin tarayıcı penceresi (`expo-web-browser` `openAuthSessionAsync`), web'de aynı sayfada yönlenme. Uygulamalarda Google istemci kimliği ya da anahtarı **yoktur**; tek Google "Web application" istemcisi iki uygulamaya ortaktır, kimliği ve gizli anahtarı yalnız Supabase panelindedir. `@react-native-google-signin` seçilmedi: özel nonce yalnız ücretli sürümde, ücretsiz sürüm Supabase'de "Skip nonce check" ister (proje genelinde koruma gevşer).
+
+| # | Kim | Adım | Veritabanı |
+|---|---|---|---|
+| 1 | [P] [K] | "Google ile devam et". Düğme yalnız `/auth/v1/settings` yanıtında `external.google` açıksa görünür. iOS'ta ayrıca Apple ile giriş hazır olmalı (App Review 4.8). | — |
+| 2 | [P] [K] | Dönüş adresi `…/auth?google=1` (Moyo `parentapp://auth`, `https://ebeveyn.moyoapp.com.tr/auth`; Mercek `clinicapp://auth`, `https://uzman.moyoapp.com.tr/auth`). Aynı kod iki yoldan gelebilir, bir kez işlenir. | — |
+| 3 | [S] | Google'dan gelen **yeni** kullanıcıda aile de klinik de açılmaz ("yarım kayıt"). | `handle_new_user` |
+| 4 | [P] [K] | `account_kind()`: `parent`, `clinician`, `none`. | `account_kind()` |
+| 5 | [P] [K] | `none` ise "Kaydını tamamla": ad (Google'dan dolu gelir) + Kullanım Koşulları kutusu (önceden işaretsiz) + aydınlatma bağlantısı; Mercek'te ayrıca çalışma biçimi ve kendi onayları. Kabul edilmeden hesap açılmaz. | `parent_signup_complete(p_name, p_clinic_invite)` · `clinician_signup_complete(p_name, p_title, p_practice, p_clinic_name)` |
+| 6 | [P] [K] | Vazgeçerse yarım kayıt silinir, oturum kapanır. | `signup_cancel()` |
+
+**Aynı e-posta.** Daha önce e-posta + şifreyle açılmış hesap varsa Supabase, Google'ın doğruladığı aynı e-postayı **aynı kullanıcıya** bağlar: ikinci hesap açılmaz, veri aynıdır, şifre de çalışmayı sürdürür. Önceki kaydın e-postası hiç doğrulanmamışsa o kaydın şifresi geçersiz olur (başkasının önceden açtığı hesapla ele geçirme önlenir; Supabase kuralı).
+
+**Roller karışmaz.** Bir e-posta ya ebeveyn ya uzmandır. Uzman hesabı Moyo'da, ebeveyn hesabı Mercek'te açılmaz: açıklama + çıkış. İki tamamlama işlevi aynı satırı kilitler, birbirini reddeder (`clinician_account`, `parent_account`).
+
+**Şifresiz hesap.** `app_metadata.providers` içinde `email` yoksa "Şifre değiştir" görünmez; hesap silmede şifre yerine Google ile yeniden giriş istenir. `recent_password_login` son 10 dakikadaki `oauth` girişini de sayar (28). Yeniden girişte başka bir Google hesabı seçilirse silme yapılmaz, oturum kapanır.
+
+**Kalan:** uygulama "Kaydını tamamla" ekranında kapatılıp bir daha açılmazsa yarım kayıt (e-posta, Google adı) `auth.users`'ta kalır; süreli temizlik ayrı iş.
