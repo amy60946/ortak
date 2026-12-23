@@ -1,4 +1,4 @@
--- Günlük silme işleri imha kaydına yazar (proposed/20261224100000_retention_job_log.sql)
+-- Günlük silme işleri imha kaydına yazar (migrations/20261224100000_retention_job_log.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$

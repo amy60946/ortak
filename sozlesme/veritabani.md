@@ -566,7 +566,7 @@ RLS ve kurallar: `care_module_goals` uzmanın programı görebildiği/yazabildi�
 
 | Tablo | Ne | Erişim |
 |---|---|---|
-| `retention_runs` | İmha kaydı: başlangıç/bitiş, tetik (`cron`/`admin`; öneri `proposed/20261224100000_retention_job_log.sql` ile `job`: ayrı çalışan günlük silme işleri, yalnız silinen kayıt varsa), kuru mu, adım başına sayı (`results`), hata (`errors`), `ok`. Kişisel veri yok; en az 3 yıl | Tablo kapalı (RLS, izin yok); panel `admin_retention_status` |
+| `retention_runs` | İmha kaydı: başlangıç/bitiş, tetik (`cron`/`admin`; `migrations/20261224100000_retention_job_log.sql` ile `job`: ayrı çalışan günlük silme işleri, yalnız silinen kayıt varsa), kuru mu, adım başına sayı (`results`), hata (`errors`), `ok`. Kişisel veri yok; en az 3 yıl | Tablo kapalı (RLS, izin yok); panel `admin_retention_status` |
 | `usage_daily_totals` | Süresi dolan kullanım kayıtlarının anonim günlük toplamı: gün, uygulama, `metric` (`active` ya da `event:<olay>`), kişi ve olay sayısı | Tablo kapalı |
 | `app_config` `retention` | Süreler (gün; kod denemesi saat) ve `live` (varsayılan **false** = kuru çalıştırma, yalnız sayar) | yalnız panel |
 
