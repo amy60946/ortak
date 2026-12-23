@@ -1070,7 +1070,7 @@ Başlıkta "Veri kaynağı" ve "Karşılaştırma"; sayfa altında ad · dönem 
 
 Sayısal hedef ve hedef çizgisi yapıldı (§15) · olayın şiddeti ve zarar bilgisi · ikinci gözlemci · stratejinin plana uygun uygulandığına dair kısa kontrol listesi. Kalanlar Moyo (ebeveyn) tarafını da ister; kullanıcı kararı bekler.
 
-## 15. Sayısal hedefler (Oguz'un onayı 22 Aralık 2026: "olur bu şekilde ilerleyelim."; sunucu `proposed/20261222180000_report_targets.sql`, ÖNERİ)
+## 15. Sayısal hedefler (Oguz'un onayı 22 Aralık 2026: "olur bu şekilde ilerleyelim."; sunucu `migrations/20261222180000_report_targets.sql`, uygulandı 23 Aralık 2026)
 
 Ayrı bir "Gelişim özeti" raporu **şimdi yapılmaz**, lansmandan sonra ele alınır (aynı karar). Mevcut Davranış trendi raporuna tek ek girer.
 

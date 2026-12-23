@@ -1101,7 +1101,7 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 
 **Ödül zili.** Bugün › hızlı düğmeler › **Ödül** düğmesinin üstünde, çocuğun oyundan gelen bekleyen isteği varsa (`reward_requests.source = 'child'`, `status = 'pending'`; P11 3b) zil simgesi ve bekleyen sayısı. İstek onaylanınca, reddedilince ya da çocuk vazgeçince kalkar; Bugün açılışında ve bildirim gelince yenilenir. Apple HIG: rozet yalnız kullanıcının ilgilenmesi gereken bilgi için.
 
-## 33. Google ve Apple ile kayıt ve giriş (ÖNERİ, 23 Aralık 2026; kullanıcı isteği 23 Aralık 2026; iOS'ta Apple kullanıcı kararı aynı gün, "önerini uygula"; Moyo Ebeveyn ve Moyo Mercek; `proposed/20261223100000_social_signup.sql`)
+## 33. Google ve Apple ile kayıt ve giriş (SQL ve `apple-revoke` ve sağlayıcılar canlıda 23 Aralık 2026; kullanıcı isteği 23 Aralık 2026; iOS'ta Apple kullanıcı kararı aynı gün, "önerini uygula"; Moyo Ebeveyn ve Moyo Mercek; `migrations/20261223100000_social_signup.sql`)
 
 **Yöntem (iki uygulamada aynı).** Supabase `signInWithOAuth({ provider: 'google' })` + PKCE. Telefonda sistemin tarayıcı penceresi (`expo-web-browser` `openAuthSessionAsync`), web'de aynı sayfada yönlenme. Uygulamalarda Google istemci kimliği ya da anahtarı **yoktur**; tek Google "Web application" istemcisi iki uygulamaya ortaktır, kimliği ve gizli anahtarı yalnız Supabase panelindedir. `@react-native-google-signin` seçilmedi: özel nonce yalnız ücretli sürümde, ücretsiz sürüm Supabase'de "Skip nonce check" ister (proje genelinde koruma gevşer).
 
@@ -1125,3 +1125,14 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 **Şifresiz hesap.** `app_metadata.providers` içinde `email` yoksa "Şifre değiştir" görünmez; hesap silmede şifre yerine Google ile yeniden giriş istenir (Apple hesabında Apple ile). `recent_password_login` son 10 dakikadaki `oauth` girişini de sayar (28). Yeniden girişte başka bir Google hesabı seçilirse silme yapılmaz, oturum kapanır (seçilen hesap yarım bir kayıtsa o kayıt da silinir; içinde veri yoktur). Silmeden hemen önce oturumun hâlâ silmeyi başlatan hesap olduğu denetlenir (öteki sekmede hesap değişmişse silinmez). Son 10 dakikadaki giriş yalnız web'de yeterlidir (sayfa Google'a gidip döner); telefonda yeniden giriş her seferinde istenir.
 
 **Kalan:** uygulama "Kaydını tamamla" ekranında kapatılıp bir daha açılmazsa yarım kayıt (e-posta, Google adı) `auth.users`'ta kalır; süreli temizlik ayrı iş.
+
+## 34. Tanıtım e-postası izni (SQL uygulandı 23 Aralık 2026, bayrak kapalı; Oguz "önerini uygula", ilk karar 20 Kasım 2026 D.16; Moyo Ebeveyn ve Moyo Mercek; `migrations/20261223140000_marketing_consent.sql`, `veritabani.md` 55)
+
+1. Yer: Moyo › Bildirim ayarları ve Moyo Mercek › Hesap › Bildirimler, bildirim anahtarlarından **ayrı kart**. Kapalı başlar.
+2. Ekran `marketing_consent(app)` okur. `available` false ise ya da işlev yoksa hiçbir şey göstermez. Başlık ve açıklama **sunucudan gelen** `title` / `body` ile aynen yazılır, uygulamada sabit metin tutulmaz.
+3. Dokununca `marketing_consent_set(app, on, version, platform)`; `version` okunan yanıttaki sürümdür. Anahtar yanıttaki `on`'a göre durur; hata olursa eski hâline döner ve hata görünür. Açma iyimser gösterilmez, sunucu kaydı kesinleşince açık görünür.
+4. Hiçbir ekranda izin istemek için pencere açılmaz, izin bir özelliğin şartı yapılmaz.
+5. Listeden çıkma: uygulamadaki anahtar (her zaman) ve ileride her tanıtım e-postasındaki bağlantı (`marketing_unsubscribe`).
+6. Hesabın e-postası değişince izin kapanır (kayda yazılır); eski adrese dönülse de kendiliğinden açılmaz.
+
+**Bayrak açılmadan önce (sıra):** İYS hizmet sağlayıcı kaydı ve onayların 3 iş günü içinde İYS'ye yazılması; onay bilgisinin 24 saat içinde ret yoluyla birlikte e-postayla iletilmesi; yasal metinlere bu kaydın eklenmesi. Gerekçe `hukuk_notlari.md` "Tanıtım e-postası izni". **Henüz yok:** toplu gönderim ekranı, İYS bağlantısı, e-posta gönderimi, "listeden çık" sayfası.

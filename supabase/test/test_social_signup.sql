@@ -1,4 +1,4 @@
--- Google / Apple ile kayıt (proposed/20261223100000_social_signup.sql): tetikleyici hesap açmaz; tür ve onaydan sonra işlev açar;
+-- Google / Apple ile kayıt (migrations/20261223100000_social_signup.sql): tetikleyici hesap açmaz; tür ve onaydan sonra işlev açar;
 -- roller karışmaz; vazgeçen yarım kayıt silinir; e-postayla kayıt eskisi gibi.
 \set ON_ERROR_STOP on
 
