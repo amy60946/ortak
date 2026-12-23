@@ -1159,7 +1159,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 ### 52.3 Küçük düzeltmeler
 Haftalık hedef işlevleri Türkiye gününü kullanır (`tr_today()`); `clinic_invite_stats` yalnız o kliniğin davetlerini sayar; veri dökümüne (`data_export_of`) altı bölüm eklendi: `uzman_onerileri` (taslak hariç), `uzman_raporlari`, `seans_saat_onerileri`, `cocuk_bildirim_ayarlari`, `bildirim_tercihleri`, `uzmanin_verdigi_dersler`; misafir kartı kodu güvenli rastgele üreticiden gelir.
 
-## 53. Raporun sayısal hedefleri (`proposed/20261222180000_report_targets.sql`, 22 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_report_targets.sql`; kurallar `rapor.md` §15)
+## 53. Raporun sayısal hedefleri (`migrations/20261222180000_report_targets.sql`, uygulandı 23 Aralık 2026; test `test_report_targets.sql`; kurallar `rapor.md` §15)
 
 | Tablo | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
@@ -1169,3 +1169,33 @@ Haftalık hedef işlevleri Türkiye gününü kullanır (`tr_today()`); `clinic_
 - Konu başına tek satır (`unique (behavior_id)`, `unique (link_id, routine_id)`); yeni hedef `upsert`, var olan hedef kimliğiyle `update` edilir (günü geçmiş hedefin değeri düzeltilebilsin). Rutinde `measure = 'rate'`, `bound = 'min'`.
 - Tetikleyici `clinic_report_targets_guard`: paylaşım ve klinik hedef davranıştan alınır; konu değişmez (`target_topic_fixed`); rutin bu çocuğa atanmış olmalı (`routine_not_found`), adım da öyle (`task_not_found`); yetkisi olmayan kullanıcı kaydın varlığını hatadan öğrenemez; gün yazılırken bugün … 2 yıl (`target_date_invalid`).
 - Hedef davranış, paylaşım ya da klinik silinince silinir. RLS hedef davranışla aynı (seçili alanın uzmanı, görünür paylaşım).
+
+## 54. Google ile kayıt (`migrations/20261223100000_social_signup.sql`, uygulandı 23 Aralık 2026; test `test_social_signup.sql`; akış `akislar.md` 33)
+
+Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `apple` ise hesap açmaz.
+
+| İşlev | Ne | Çağıran |
+|---|---|---|
+| `account_kind()` | `parent` / `clinician` / `none` | [P] [K] |
+| `parent_signup_complete(p_name, p_clinic_invite)` | aile + profil; uzman davetini bağlar | [P] |
+| `clinician_signup_complete(p_name, p_title, p_practice, p_clinic_name)` | klinik / bireysel alan + uzman | [K] |
+| `signup_cancel()` | rolü olmayan yarım kaydı siler | [P] [K] |
+| `is_social_signup`, `social_signup_lock` | iç işlevler, uygulamadan çağrılamaz | [S] |
+
+İpuçları (`hint`): `name_required`, `practice_required`, `clinician_account`, `parent_account`, `not_social_signup`.
+
+## 55. Tanıtım e-postası izni (`migrations/20261223140000_marketing_consent.sql`, uygulandı 23 Aralık 2026; test `test_marketing_consent.sql`; akış `akislar.md` 34)
+
+| Tablo | Ne | Erişim |
+|---|---|---|
+| `marketing_consents` | yalnız eklenen defter: kullanıcı × `app` (`parent` / `clinic`) × `channel` (`email`), `granted`, o anki `email`, `text_version`, `source` (`settings` / `unsubscribe_link` / `email_change`), `platform`, `token`, zaman | uygulama doğrudan okuyamaz; değiştirilemez; hesapla silinir |
+| `marketing_consent_texts` | anahtarın sürümlü metni (`title`, `body`, `is_current`) | değiştirilemez, yeni metin = yeni sürüm |
+
+| İşlev | Ne | Çağıran |
+|---|---|---|
+| `marketing_consent(p_app)` | `{on, available, version, title, body, changed_at}` | [P] [K] |
+| `marketing_consent_set(p_app, p_on, p_version, p_platform)` | açar / kapatır, aynı biçimi döner; açarken `p_version` gösterilen metnin sürümü | [P] [K] |
+| `marketing_consent_state(p_user, p_app)` | izin bugün geçerli mi (son satır açık **ve** adres hesabın bugünkü adresi) | [S] gönderimden hemen önce |
+| `marketing_unsubscribe(p_token)` | e-postadaki "listeden çık"; giriş gerekmez | [S] |
+
+Bayrak `marketing_consent` (varsayılan kapalı): yalnız **açmayı** ve görünürlüğü yönetir; kapatmak her zaman mümkündür. Veri dökümünde `tanitim_izinleri`.
