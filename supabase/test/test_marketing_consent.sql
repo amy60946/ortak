@@ -90,7 +90,7 @@ select tst.fails($$select public.marketing_consent_set('parent', true, 'tanitim-
 -- uzman
 select tst.as_user(tst.u('0a03'));
 select tst.check((public.marketing_consent_set('clinic', true, 'tanitim-eposta-v1', 'web') ->> 'on') = 'true'
-             and (public.marketing_consent('clinic') ->> 'body') like '%kapatabilirsiniz%', 'uzman kendi metniyle açar');
+             and (public.marketing_consent('clinic') ->> 'body') like '%kapatabilirsin.', 'uzman kendi izniyle açar');
 
 -- defter ve metin değiştirilemez
 select tst.fails($$update public.marketing_consents set granted = true$$, 'değiştirilemez', 'defter satırı değiştirilemez');

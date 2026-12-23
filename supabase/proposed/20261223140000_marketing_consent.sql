@@ -56,7 +56,7 @@ create trigger marketing_consent_texts_guard before update or delete on public.m
 
 insert into public.marketing_consent_texts (app, version, title, body, is_current) values
   ('parent', 'tanitim-eposta-v1', 'Kampanya ve yenilikler', 'Tanıtım ve kampanya e-postaları. İstediğin an kapatabilirsin.', true),
-  ('clinic', 'tanitim-eposta-v1', 'Kampanya ve yenilikler', 'Tanıtım ve kampanya e-postaları. İstediğiniz an kapatabilirsiniz.', true)
+  ('clinic', 'tanitim-eposta-v1', 'Kampanya ve yenilikler', 'Tanıtım ve kampanya e-postaları. İstediğin an kapatabilirsin.', true)
 on conflict do nothing;
 
 -- ---------------------------------------------------------------- 3. izin defteri
