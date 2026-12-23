@@ -265,7 +265,7 @@ Her satır bir etiket ve karşısında kısa bir listedir; satır yalnız içeri
 | Etiket | Ne girer | Biçim |
 |---|---|---|
 | **Olumlu** | Sonucu olumlu hedef davranışlar (R2, yoksa R2a; R4 olumsuz olan girmez) ve onay oranı artan rutinler (R7 dönem karşılaştırması) | Adlar virgülle. Rutinde arada azalma olduysa not: "({h1}.–{h2}. haftalarda azaldı, yeniden artıyor)" |
-| **Olumsuz** | R4 olumsuz hedef davranış: "({k}. haftadan beri artıyor / azalıyor)", başlangıç haftası yoksa "(başlangıç aralığının üstünde / altında)" · R2 ya da R2a olumsuz hedef davranış: "(daha sık kaydedildi / daha uzun sürdü)" · onay oranı azalan rutin: "(onay azaldı)" · son haftaya kadar süren azalma (R7): "(onay son haftalarda azalıyor)" | Ad + parantez içinde kısa not |
+| **Olumsuz** | R4 olumsuz hedef davranış: "({k}. haftadan beri artıyor / azalıyor)", başlangıç haftası yoksa "(başlangıç aralığının üstünde / altında)" · R2 ya da R2a olumsuz hedef davranış: "(daha sık kaydedildi / daha uzun sürdü)" · onay oranı azalan rutin: "(onay azaldı)" · son haftaya kadar süren azalma (R7): "(onay son haftalarda azalıyor)" · "Gerileyen" adım: "{adım} adımı" | Ad + parantez içinde kısa not |
 | **Değişmedi** | Belirgin değişim olmayan hedef davranışlar ve "Desteğe ihtiyaç duyan" adımlar ("{adım} adımı") | Adlar virgülle |
 | **Kayıt az** | Karşılaştırma için kaydı yetmeyen hedef davranışlar; eksik kayıt haftası ≥ N/2 ise sonuna "Haftaların yarısından çoğunda kayıt az; değerlendirmeler temkinli okunmalı." | Yalnız böyle bir durum varsa |
 | **Örüntü** | R10 yoğunlaşma: "Olaylar en çok {küme} {bölüm}." · R11 "genelin üzerinde" stratejisi: ""{strateji}" olumlu tepkiyle genelden daha sık birlikte görüldü." | Hangisi varsa; ikisi de yoksa satır yok |
@@ -379,7 +379,8 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
     |---|---|
     | Yerleşen | Son 4 hafta ≥ %80 |
     | Gelişen | Artış ≥ 10 puan ve son 4 hafta < %80 |
-    | Desteğe ihtiyaç duyan | Son 4 hafta < %60 ve artış < 10 puan |
+    | Desteğe ihtiyaç duyan | Son 4 hafta < %60 ve artış < 10 puan (düşenler dahil) |
+    | Gerileyen | Son 4 hafta %60–79 ve düşüş ≥ 10 puan (Oguz'un kararı 24 Aralık 2026) |
     | Değişmedi | Öteki durumlar |
 
     Adım pencerede başladıysa "ilk 4 hafta" adımın ilk 4 haftasıdır.
@@ -389,7 +390,7 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
 **Değerlendirme şablonları:**
 - Dönem: "{rutin} rutininin onay oranı ilk 4 haftada %{a}, son 4 haftada %{b}: {arttı/azaldı} ({olumlu/olumsuz})." Eşik altıysa "… : belirgin değişim yok."
 - R7: "{rutin} {"{adım} eklendikten sonra "}{h1}.–{h2}. haftalarda {d} puan {azaldı/arttı} ({olumsuz/olumlu})." Seyir son haftada bitiyorsa "son {k} haftada" yazılır.
-- R8 ve R9: "Yerleşen adım: {adlar}. Gelişen adımlar: {adlar}. Desteğe ihtiyaç duyan adım: {ad}; belirgin değişim yok{ ve "Yaptım"ı geri alma en çok bu adımda (Ayrıntı)}." Boş sınıf yazılmaz.
+- R8 ve R9: "Yerleşen adım: {adlar}. Gelişen adımlar: {adlar}. Gerileyen adım: {ad}. Desteğe ihtiyaç duyan adım: {ad}; belirgin değişim yok (10 puan ve üstü düşen varsa bu söz yazılmaz){ ve "Yaptım"ı geri alma en çok bu adımda (Ayrıntı)}." Boş sınıf yazılmaz.
 
 **Öneri:**
 
@@ -970,7 +971,7 @@ Kaynak: clinic-app `docs/arastirma/rapor-kisa-donem-2026-12.md` (üç tur + "İl
 - Renk: §2.5'teki "nötr" kuralının tek istisnası yeşil dolgudur (`PALETTE.ok`; renk tek başına anlam taşımaz, sayı yanında yazılır).
 - **"% | ½" tuşu:** oran ya da kesir; cihazda saklanır, bütün uygulamada geçerlidir.
 - **Bölüm 2, kısa görünüm (gün):** günlük rutin çizgisi yerine G1 gün şeridi + adım satırları (G1 ikili, sonda "a / p").
-- **Bölüm 2, uzun görünüm (hafta):** haftalık rutin çizgisi kalır (23 Aralık 2026'dan beri rutin başına ayrı grafikte, §16.1). Adımlar ekranda dambıl yerine **G1 haftalık** + sınıf etiketi (Yerleşen · Gelişen · Değişmedi · Desteğe ihtiyaç duyan) + "ilk 4 hafta %a → son 4 hafta %b" + son 4 haftanın onaylanan / planlı sayısı. Sınıf ve "ilk 4 → son 4" yazısı en az 8 haftalık kayıtla yazılır (iki ayrı 4 haftalık uç); altında: "Adım sınıfı 8 haftalık kayıtla yazılır." **Aile sürümündeki dambıl değişmez;** uzman PDF'inde yerini §16.1 aldı.
+- **Bölüm 2, uzun görünüm (hafta):** haftalık rutin çizgisi kalır (23 Aralık 2026'dan beri rutin başına ayrı grafikte, §16.1). Adımlar ekranda dambıl yerine **G1 haftalık** + sınıf etiketi (Yerleşen · Gelişen · Değişmedi · Gerileyen · Desteğe ihtiyaç duyan) + "ilk 4 hafta %a → son 4 hafta %b" + son 4 haftanın onaylanan / planlı sayısı. Sınıf ve "ilk 4 → son 4" yazısı en az 8 haftalık kayıtla yazılır (iki ayrı 4 haftalık uç); altında: "Adım sınıfı 8 haftalık kayıtla yazılır." **Aile sürümündeki dambıl değişmez;** uzman PDF'inde yerini §16.1 aldı.
 - Öteki gösterimler (çeyrek dolgulu daire G0, halka yayı G3) ileride uzmanın seçebileceği ek gösterim olabilir.
 
 ### 13.4 Rutin kartı (Gelişim › Özet ve Rutin menüsü; §3.1a kartının rutin tarafı)
