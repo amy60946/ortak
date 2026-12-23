@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Yasal metinler v5 paketi (Google ve Apple ile giriş; hukuk_notlari Y): yürürlük tarihini bugüne çeker ve altı taslağı
--- TEK ADIMDA yayımlar (23 Aralık 2026). Önkoşul: migrations/'a alınmış 20261223095945_legal_seed.sql (taslaklar).
+-- TEK ADIMDA yayımlar (23 Aralık 2026). Önkoşul: migrations/'a alınmış 20261223100049_legal_seed.sql (taslaklar).
 -- Yalnız Oguz çalıştırır; çalıştırmak yayın kararıdır.
 -- Yayımlananlar: gizlilik v5, aydinlatma-ebeveyn v5, alt-isleyenler v5, kosullar-parentapp v4, aydinlatma-uzman v4,
 -- sozlesme-uzman v4. Yeniden onay: Moyo'da kosullar-parentapp ve aydinlatma-ebeveyn; Mercek'te sozlesme-uzman ve
