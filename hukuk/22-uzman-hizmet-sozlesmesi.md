@@ -1,5 +1,5 @@
 # Moyo Mercek Uzman Hizmet Sözleşmesi
-| Anahtar | sozlesme-uzman | Sürüm | v4 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
+| Anahtar | sozlesme-uzman | Sürüm | v4 | Durum | Son sürüm (yayın 23 Aralık 2026) |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): kayıt ekranında onay kutusu (sürümlü onay kaydı); esaslı değişiklikte açılışta yeniden onay; Üyelik ekranında bağlantı; Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | TBK md. 1 vd., 20–25 (genel işlem koşulları), 112–116 (borca aykırılık, sorumsuzluk anlaşmaları, yardımcı kişi); KVKK md. 4, 5, 6, 8, 9, 10, 12; 6563 s. Kanun (ticari ileti); Uzaktan Sağlık Hizmetlerinin Sunumu Hakkında Yönetmelik (kapsam dışı olduğu beyanı); HMK md. 17, 193; 6502 s. TKHK md. 5 ve Abonelik Sözleşmeleri Yönetmeliği (uzmanın tüketici sayılması hâlinde) |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` (E, G, M). Hukuki görüş değildir.

@@ -1,5 +1,5 @@
 # Hizmet Sağlayıcılar (Alt İşleyenler) Listesi
-| Anahtar | alt-isleyenler | Sürüm | v5 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
+| Anahtar | alt-isleyenler | Sürüm | v5 | Durum | Son sürüm (yayın 23 Aralık 2026) |
 | Nerede | Herkese açık adres (`legal` sunucu işlevi, alan adı: `https://moyoapp.com.tr/yasal/alt-isleyenler`); Gizlilik Politikası 10. bölümden ve aydınlatma metinlerinden bağlantı; Uzman Hizmet Sözleşmesi Veri İşleme Eki'nden atıf; üç uygulamada Yasal ve gizlilik; tanıtım sitelerinin Çerez Politikası'ndan (`cerez-tanitim`) atıf | Dayanak | KVKK md. 9 (7499 s. Kanun ile 2024 değişikliği), md. 10, md. 11/1-ç, md. 12/2; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik (2024) |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
