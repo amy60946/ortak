@@ -158,6 +158,8 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `admin_audit` | K13 | |
 | `user_flags` | K13 | |
 | `legal_acceptances` | K14 | rastgele kimlik, e-posta/ad yok |
+| `marketing_consents` | K14 | tanıtım e-postası izni defteri: açma / kapatma, zaman, o anki e-posta adresi, gösterilen metnin sürümü, yer, platform; hesapla birlikte silinir; ÖNERİ 23 Aralık 2026, `proposed/20261223140000`, bayrak `marketing_consent` kapalı |
+| `marketing_consent_texts` | — | izin anahtarının sürümlü metni; kişisel veri yok (aynı öneri) |
 | `kvkk_requests` | K14 | |
 | `support_requests` | K15 | /destek formu ve (destek kutusu önerisiyle) `destek@` e-postaları: kanal, konu satırı, son ileti zamanı, KVKK süresi; kapanan 2 yıl, istenmeyen 30 gün (imha işi, son iletiden). Kötüye kullanım sınırı için gönderen adresin (IPv6 /64) ve geniş ağının (IPv4 /24, IPv6 /48) günlük tuzlu özetleri (`source_hash`, `source_wide_hash`; adres ve ağ düz yazılmaz, panelde gösterilmez), 2 gün sonra boşaltılır, tuz da 2 gün sonra silinir. uygulandı 22 Kasım 2026, `migrations/20261121110000_support_invite_limits.sql` |
 | `support_messages` | K15 | destek konuşması: gelen ileti (form mesajı ya da e-postanın düz metni, gönderen adresi, Message-ID, gönderen doğrulama sonucu, eklerin yalnız adı / boyutu / türü; ek içeriği yok), ekibin yanıtı ve iç notu (yazan ekip üyesi), otomatik "alındı" yanıtı, gönderim durumu ve kısa hata kodu. Taleple birlikte silinir (imha işi adım 25); istemciye kapalı, yalnız destek rolü ve sahip panelde okur. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |

@@ -1183,3 +1183,19 @@ Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `appl
 | `is_social_signup`, `social_signup_lock` | iç işlevler, uygulamadan çağrılamaz | [S] |
 
 İpuçları (`hint`): `name_required`, `practice_required`, `clinician_account`, `parent_account`, `not_social_signup`.
+
+## 55. Tanıtım e-postası izni (`proposed/20261223140000_marketing_consent.sql`, 23 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_marketing_consent.sql`; akış `akislar.md` 34)
+
+| Tablo | Ne | Erişim |
+|---|---|---|
+| `marketing_consents` | yalnız eklenen defter: kullanıcı × `app` (`parent` / `clinic`) × `channel` (`email`), `granted`, o anki `email`, `text_version`, `source` (`settings` / `unsubscribe_link` / `email_change`), `platform`, `token`, zaman | uygulama doğrudan okuyamaz; değiştirilemez; hesapla silinir |
+| `marketing_consent_texts` | anahtarın sürümlü metni (`title`, `body`, `is_current`) | değiştirilemez, yeni metin = yeni sürüm |
+
+| İşlev | Ne | Çağıran |
+|---|---|---|
+| `marketing_consent(p_app)` | `{on, available, version, title, body, changed_at}` | [P] [K] |
+| `marketing_consent_set(p_app, p_on, p_version, p_platform)` | açar / kapatır, aynı biçimi döner; açarken `p_version` gösterilen metnin sürümü | [P] [K] |
+| `marketing_consent_state(p_user, p_app)` | izin bugün geçerli mi (son satır açık **ve** adres hesabın bugünkü adresi) | [S] gönderimden hemen önce |
+| `marketing_unsubscribe(p_token)` | e-postadaki "listeden çık"; giriş gerekmez | [S] |
+
+Bayrak `marketing_consent` (varsayılan kapalı): yalnız **açmayı** ve görünürlüğü yönetir; kapatmak her zaman mümkündür. Veri dökümünde `tanitim_izinleri`.
