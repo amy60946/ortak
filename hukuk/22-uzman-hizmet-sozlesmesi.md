@@ -1,5 +1,5 @@
 # Moyo Mercek Uzman Hizmet Sözleşmesi
-| Anahtar | sozlesme-uzman | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | sozlesme-uzman | Sürüm | v4 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): kayıt ekranında onay kutusu (sürümlü onay kaydı); esaslı değişiklikte açılışta yeniden onay; Üyelik ekranında bağlantı; Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | TBK md. 1 vd., 20–25 (genel işlem koşulları), 112–116 (borca aykırılık, sorumsuzluk anlaşmaları, yardımcı kişi); KVKK md. 4, 5, 6, 8, 9, 10, 12; 6563 s. Kanun (ticari ileti); Uzaktan Sağlık Hizmetlerinin Sunumu Hakkında Yönetmelik (kapsam dışı olduğu beyanı); HMK md. 17, 193; 6502 s. TKHK md. 5 ve Abonelik Sözleşmeleri Yönetmeliği (uzmanın tüketici sayılması hâlinde) |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` (E, G, M). Hukuki görüş değildir.
@@ -10,6 +10,7 @@
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: 6.3'e belgelerin şifreli gönderimi (Kurul 2018/10 md. 5; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
+> 23 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari Y): Google ve Apple ile kayıt ve giriş (4. madde hesap). Yayımlanmadı; Oguz onayı bekler.
 
 ## Kısaca
 
@@ -86,7 +87,7 @@
 
 ## 4. Hesap, klinik ve ekip
 
-4.1. **Hesap.** Uzman kayıtta doğru ad, unvan ve e-posta bilgisi verir ve bunları güncel tutar. Her uzman kendi hesabını kullanır; hesap paylaşılamaz. Şifrenin ve hesaba erişilen cihazların güvenliği uzmandadır; uzman, hesabının yetkisiz kullanıldığını fark ederse derhal `destek@moyoapp.com.tr` adresine bildirir.
+4.1. **Hesap.** Uzman kayıtta doğru ad, unvan ve e-posta bilgisi verir ve bunları güncel tutar. Uzman e-posta ve şifreyle ya da isterse kendi Google hesabıyla (iPhone ve iPad'de Apple hesabıyla) kayıt olup girebilir; bu Sözleşme kabul edilmeden hesap açılmaz. Her uzman kendi hesabını kullanır; hesap paylaşılamaz. Şifrenin, girişte kullanılan Google ya da Apple hesabının ve hesaba erişilen cihazların güvenliği uzmandadır; uzman, hesabının yetkisiz kullanıldığını fark ederse derhal `destek@moyoapp.com.tr` adresine bildirir.
 
 4.2. **Klinik.** Kayıtla birlikte uzman adına bir klinik oluşur ve uzman o kliniğin sahibi olur. Bireysel çalışan uzmanda klinik adı uzmanın adıdır (bireysel hesap). Uzman ayrıca kendi kliniğini kurabilir ve başka kliniklerin ekibine katılabilir. Her klinik ayrı bir çalışma alanıdır: aile, davetin gönderildiği kliniğe aittir; klinikler birbirinin ailelerini ve kayıtlarını görmez.
 
