@@ -368,3 +368,10 @@ Açılmadan önce (kontrol edilecek, avukata):
 4. **Onay sırası korunur:** Google ya da Apple ile gelen yeni kişi "Kaydını tamamla" ekranında koşulları kabul etmeden hesap açılmaz; aydınlatma bağlantısı aynı ekrandadır. Vazgeçerse kayıt silinir.
 5. **Avukata sorular:** (a) kişi düğmeye dokunup Google'a gittiğinde Google ve Apple bizim için veri işleyen mi, ayrı veri sorumlusu mu yazılmalı; (b) aydınlatma, "Kaydını tamamla" ekranında yani ad ve e-posta bize geldikten hemen sonra veriliyor; giriş ekranındaki düğmenin altına da kısa bağlantı gerekir mi; (c) yurt dışı aktarım (md. 9) açısından kişinin kendi seçtiği giriş için ek kayıt gerekir mi.
 6. **Zamanlama:** sağlayıcılar canlıda açılmadan önce bu maddelerin metne girmesi önerilir; kararı kullanıcı verir.
+
+### Z. Tanıtım e-postası izni: yasal metinlerde değişecek yerler (23 Aralık 2026; kullanıcı kararı aynı gün, "önerini uygula"; ortak PR 438, `marketing_consent` bayrağı kapalı; **metinler henüz değişmedi, toplu yasal güncellemeyi bekliyor**)
+
+1. **Bugün doğru olan:** gizlilik §15 "Şu an tanıtım iletisi göndermiyoruz; başlarsak önce ayrıca izninizi isteriz." Bayrak kapalıyken metin değişmez.
+2. **Bayrak açılmadan önce metne girecekler:** `hukuk/01` (tanıtım iletisi bölümü, toplanan veriler, saklama), `hukuk/10` ve `hukuk/12` (amaç ve hukuki sebep tablosu: açık onay / Ticari İletişim Yönetmeliği m. 7; toplanan veri: izin kaydı = zaman, e-posta adresi, onay metni sürümü; İYS'ye aktarım; ret yolu), `hukuk/42` saklama tablosuna onay kaydı satırı (onay geçerliliği bitince 3 yıl, m. 13/2), `hukuk/46` ilgili kategori, gerekiyorsa `hukuk/41` (İYS ve gönderim sağlayıcısı).
+3. **Avukata sorular:** PR 438'deki tanıtım e-postası izni notunda (a) anahtar metni onay için yeterli mi, (b) hesap silinince silinen onay kaydı 3 yıl saklama kuralıyla nasıl bağdaşır. Burada tekrarlanmaz.
+4. **Sıra:** metinler (toplu güncelleme) → İYS kaydı ve bilgi e-postası → bayrak. Bayrağı Oguz açar.
