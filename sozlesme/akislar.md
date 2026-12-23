@@ -1124,7 +1124,7 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 
 **Şifresiz hesap.** `app_metadata.providers` içinde `email` yoksa "Şifre değiştir" görünmez; hesap silmede şifre yerine Google ile yeniden giriş istenir (Apple hesabında Apple ile). `recent_password_login` son 10 dakikadaki `oauth` girişini de sayar (28). Yeniden girişte başka bir Google hesabı seçilirse silme yapılmaz, oturum kapanır (seçilen hesap yarım bir kayıtsa o kayıt da silinir; içinde veri yoktur). Silmeden hemen önce oturumun hâlâ silmeyi başlatan hesap olduğu denetlenir (öteki sekmede hesap değişmişse silinmez). Son 10 dakikadaki giriş yalnız web'de yeterlidir (sayfa Google'a gidip döner); telefonda yeniden giriş her seferinde istenir.
 
-**Kalan:** uygulama "Kaydını tamamla" ekranında kapatılıp bir daha açılmazsa yarım kayıt (e-posta, Google adı) `auth.users`'ta kalır; süreli temizlik ayrı iş.
+**Yarım kayıt temizliği (ÖNERİ, uygulanmadı; `proposed/20261223210000_social_signup_cleanup.sql`, test `test_social_signup_cleanup.sql`):** uygulama "Kaydını tamamla" ekranında kapatılıp bir daha açılmazsa yarım kayıt (e-posta, Google adı) `auth.users`'ta kalır. Günlük iş `social_signup_cleanup()` 7 gündür tamamlanmamış ve bu sürede yeniden giriş yapılmamış Google / Apple kayıtlarını kalıcı olarak siler; ailesi, uzman hesabı, ekip rolü ya da koşul kabul kaydı olana dokunmaz. Uygulamalarda değişiklik gerekmez.
 
 ## 34. Tanıtım e-postası izni (SQL uygulandı 23 Aralık 2026, bayrak kapalı; Oguz "önerini uygula", ilk karar 20 Kasım 2026 D.16; Moyo Ebeveyn ve Moyo Mercek; `migrations/20261223140000_marketing_consent.sql`, `veritabani.md` 55)
 
