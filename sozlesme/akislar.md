@@ -1088,7 +1088,7 @@ Benchmark: OWASP Authentication Cheat Sheet (şifre değiştirmede mevcut şifre
 2. **Oyunu aç, kodu giriş ekranındaki kutuya yaz:** kod büyük harflerle ve kopyalama düğmesiyle; yanında oyunun kod giriş ekranının küçük görseli.
 3. **Bağlandı:** çocuk bağlanınca kart kendiliğinden "Bağlandı" olur (bugünkü bağlanma denetimi).
 
-Tek akıllı indirme bağlantısı **`https://moyoapp.com.tr/oyun/indir`** (`moyo-site`; 23 Aralık 2026'ya kadar `/oyun` idi): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
+Tek akıllı indirme bağlantısı **`https://moyoapp.com.tr/oyun/indir`** (`moyo-site`; karar 23 Aralık 2026; canlıya alınana kadar bugünkü `/oyun` geçerli): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
 
 **Oyun adresleri (Oguz kararı 23 Aralık 2026).**
 
