@@ -18,14 +18,18 @@ insert into auth.users (id, is_anonymous, email, raw_app_meta_data, raw_user_met
 select tst.check(public.social_signup_cleanup() = 2, 'silme davranışı aynı: iki eski yarım kayıt');
 select tst.check(tst.jobs('1a_social_signup') = 2, 'silinen sayısı imha kaydında');
 select tst.check((select count(*) from public.retention_runs where trigger = 'job' and not dry and ok and finished_at is not null) = 1, 'tek, bitmiş, gerçek satır');
-select tst.check(public.social_signup_cleanup() = 0 and (select count(*) from public.retention_runs where trigger = 'job') = 1, 'silinen yoksa satır eklenmez');
+select tst.check(public.social_signup_cleanup() = 0, 'ikinci çalışma bir şey silmez');
+select tst.check((select count(*) from public.retention_runs where trigger = 'job') = 1, 'silinen yoksa satır eklenmez');
 select tst.check(not exists (select 1 from public.retention_runs where results::text ~ '@|Yarım|0000-0000'), 'kayıtta kişisel veri yok');
 
-select tst.check(public.traffic_log_prune() = 0 and tst.jobs('17a_traffic_log') = 0, 'trafik kaydı: eski satır yoksa yazılmaz');
+select tst.check(public.traffic_log_prune() = 0, 'silme işi çalıştı');
+select tst.check(tst.jobs('17a_traffic_log') = 0, 'trafik kaydı: eski satır yoksa yazılmaz');
 insert into public.traffic_log (user_id, app, action, ip, at)
   values ('00000000-0000-0000-0000-000000000003', 'parent', 'session', '198.51.100.1', now() - interval '1 year 1 day');
-select tst.check(public.traffic_log_prune() = 1 and tst.jobs('17a_traffic_log') = 1, 'trafik kaydı: silinen sayısı imha kaydında');
-select tst.check((public.nudge_log_prune() ->> 'live')::boolean = false and tst.jobs('19a_nudge_log') = 0, 'hatırlatma kaydı: kuru kipte yazılmaz');
+select tst.check(public.traffic_log_prune() = 1, 'silme işi çalıştı');
+select tst.check(tst.jobs('17a_traffic_log') = 1, 'trafik kaydı: silinen sayısı imha kaydında');
+select tst.check((public.nudge_log_prune() ->> 'live')::boolean = false, 'silme işi çalıştı');
+select tst.check(tst.jobs('19a_nudge_log') = 0, 'hatırlatma kaydı: kuru kipte yazılmaz');
 select tst.check(pg_get_functiondef('public.traffic_log_prune()'::regprocedure) like '%17a_traffic_log%'
              and pg_get_functiondef('public.nudge_log_prune()'::regprocedure) like '%19a_nudge_log%', 'iki iş de kayda bağlı');
 
