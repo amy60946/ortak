@@ -12,6 +12,7 @@ create table auth.users (
   id uuid primary key default gen_random_uuid(),
   is_anonymous boolean not null default false,
   raw_user_meta_data jsonb not null default '{}',
+  raw_app_meta_data jsonb not null default '{}',
   email varchar(255),
   email_confirmed_at timestamptz,
   created_at timestamptz not null default now(),

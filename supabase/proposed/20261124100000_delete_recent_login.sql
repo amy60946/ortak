@@ -26,7 +26,7 @@ returns boolean language sql stable security definer set search_path = '' as $$
     select 1
       from jsonb_array_elements(case when jsonb_typeof(auth.jwt() -> 'amr') = 'array' then auth.jwt() -> 'amr' else '[]'::jsonb end) a
      where jsonb_typeof(a) = 'object'
-       and a ->> 'method' = 'password'
+       and a ->> 'method' in ('password', 'oauth')   -- Google ile açılan hesapta şifre yok: yeniden Google girişi sayılır (akislar.md 33)
        and (a ->> 'timestamp') ~ '^[0-9]{9,11}$'
        and (a ->> 'timestamp')::bigint >= extract(epoch from now())::bigint - greatest(coalesce(p_minutes, 10), 1) * 60
        and (a ->> 'timestamp')::bigint <= extract(epoch from now())::bigint + 120)
