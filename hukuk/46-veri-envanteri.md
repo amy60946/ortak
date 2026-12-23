@@ -23,7 +23,7 @@ Yurt dışı: Supabase Frankfurt, Almanya (AB; Türkiye dışı); A, R, M, G ABD
 
 | # | Kategori | Kişi | Veri | Amaç | Hukuki sebep (öneri) | Alıcı | Saklama (`42` §4) |
 |---|---|---|---|---|---|---|---|
-| K1 | Kimlik ve iletişim | E, U, T | ad, takma ad, simge, e-posta, şifre özeti (yalnız kimlik sağlayıcıda), unvan | Hesap açma, giriş, iletişim | md. 5/2-c sözleşmenin kurulması ve ifası | M, C | 1, 8 |
+| K1 | Kimlik ve iletişim | E, U, T | ad, takma ad, simge, e-posta, şifre özeti (yalnız kimlik sağlayıcıda), unvan; Google ya da Apple ile girişte sağlayıcı hesap kimliği, Google profil fotoğrafı adresi (kullanılmaz), Apple gizli iletme adresi (auth.identities; 23 Aralık 2026, akislar 33) | Hesap açma, giriş, iletişim | md. 5/2-c sözleşmenin kurulması ve ifası | M, C | 1, 8 |
 | K2 | Aile ve çocuk profili | E, Ç | aile adı, çocuğun adı/takma adı, simgesi, isteğe bağlı cinsiyet ve doğum günü, yaş grubu, aile/çocuk kodları, cihaz bağlantısı | Ailenin ve çocuğun uygulamayı kullanması | md. 5/2-c; veli beyanı (çocuk verisi veliden) | Uz (rızayla), C | 2 |
 | K3 | Rutin ve adım, onay, ödül, sanal değer | E, Ç | rutinler ve adımlar (`tasks`; oyunda "macera"), tekrarlar, "Yaptım", onay/ret ve notu, ödüller, istekler, coin ve Güneş Taşı defterleri, haftalık hedef, ebeveynin ders kayıtları (başladığı/öğrendiği ders, uygulama günleri) | Ürünün temel işlevi | md. 5/2-c | Uz (rızayla), C | 2 |
 | K4 | Oyun kaydı | Ç | seviye, XP, eşyalar, ada düzeni | Oyunun sürmesi, cihaz değişince geri yükleme | md. 5/2-c | — | 2, 30 |

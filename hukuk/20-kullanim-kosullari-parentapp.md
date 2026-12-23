@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Kullanım Koşulları
-| Anahtar | kosullar-parentapp | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | kosullar-parentapp | Sürüm | v4 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
 | Nerede | Moyo Ebeveyn › kayıt ekranı (önceden işaretli olmayan kabul kutusu + metin bağlantısı), Aile › Hesap › Yasal ve gizlilik; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı (Android sürümünde Google Play mağaza sayfası); herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5, 48, 68, 73, 73/A; Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ğ; Abonelik Sözleşmeleri Yönetmeliği; KVKK md. 5, 6, 9, 12; TMK md. 335 vd. |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` D, F, G, I (bu metne "siz" diliyle yerleştirildi). Sürüm adları korunmuştur: `uzman-paylasim-v1`, `uzman-gecis-v1` (`saglik-yanit-v1` 14 Kasım 2026'da kalktı). Hukuki görüş değildir.
@@ -11,6 +11,7 @@
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: 16.1'den "yedek yolda Expo" çıktı, Expo yolu kaldırıldı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
+> 23 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari Y): Google ve Apple ile kayıt ve giriş (4. madde hesap). Yayımlanmadı; Oguz onayı bekler.
 
 ## Kısaca
 
@@ -65,9 +66,9 @@
 
 4.1. Moyo Ebeveyn'i kullanmak için 18 yaşını doldurmuş olmalısınız.
 
-4.2. Kayıt için e-posta adresi ve şifre gerekir. Bilgilerinizin doğru ve güncel olması sizin sorumluluğunuzdadır.
+4.2. E-posta adresi ve şifreyle ya da isterseniz Google hesabınızla, iPhone ve iPad'de Apple hesabınızla kayıt olup girebilirsiniz. Hangi yolla girerseniz girin, bu Koşulları kabul edip kaydı tamamlamadan hesap açılmaz. Bilgilerinizin doğru ve güncel olması sizin sorumluluğunuzdadır.
 
-4.3. Hesabınız kişiseldir. Şifrenizi kimseyle paylaşmayın. Diğer ebeveyn kendi hesabıyla aileye katılır (7. madde).
+4.3. Hesabınız kişiseldir. Şifrenizi ve girişte kullandığınız Google ya da Apple hesabınızı kimseyle paylaşmayın. Diğer ebeveyn kendi hesabıyla aileye katılır (7. madde).
 
 4.4. Hesabınızın izinsiz kullanıldığını düşünürseniz şifrenizi değiştirin ve `destek@moyoapp.com.tr` adresine yazın.
 
