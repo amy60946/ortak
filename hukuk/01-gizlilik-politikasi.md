@@ -1,5 +1,5 @@
 # Gizlilik Politikası
-| Anahtar | gizlilik | Sürüm | v5 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
+| Anahtar | gizlilik | Sürüm | v6 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v5 yayında, 23 Aralık 2026) |
 | Nerede | Herkese açık adres (alan adı: `https://moyoapp.com.tr/yasal/gizlilik`); Moyo Oyun, Moyo Ebeveyn ve Moyo Mercek'in App Store sayfaları (Android sürümünde Google Play sayfaları); üç uygulamada Yasal ve gizlilik (Pofi Adası'nda ebeveyn kapısının arkasında); ClinicApp web sayfasının alt bilgisi; e-postaların altı | Dayanak | KVKK md. 4, 5, 6, 9, 10, 11, 12, 13; Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ; Apple App Review 5.1.1–5.1.2 |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
@@ -12,6 +12,7 @@
 > 14 Aralık 2026: Expo yolu kaldırıldı (5. ve 10. bölüm), sağlık verisi dayanağı notlarda çözüldü (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 22 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari 32 Ek; araştırma hukuk/surumler/arastirma-2026-12-22.md): 7. bölüm çocuğa hatırlatma (sayısız), 5. bölüm hatırlatma kaydı ve 5651 trafik kaydı, 6. ve 12. bölüm, 2. bölüm kamera (okuma cihaz içinde), 16. bölüm sürüm yerine yürürlük tarihi. Koordinatör kararı, Oguz'un 21 Aralık yetkisiyle.
 > 23 Aralık 2026: v5 toplu güncelleme taslağı (hukuk_notlari Y; akislar 33): Google ve Apple ile giriş: 3. ve 4. bölüm alınan veri, 10. bölüm sağlayıcı satırları ve bağımsız sorumluluk cümlesi, 13. bölüm Apple izni. Yayımlanmadı; Oguz onayı bekler.
+> 24 Aralık 2026: v6 taslağı (yalnız bilgi, yeniden onay yok): 3. bölümde ve 12. bölüm saklama tablosunda tamamlanmamış Google / Apple kaydının kendiliğinden silinmesi (`migrations/20261223210000_social_signup_cleanup.sql`; süre `hukuk/42`'de, metinde "kısa süre": değişebilecek sayı yazılmaz). Yayımlanmadı; Oguz onayı bekler.
 
 ## Kısaca
 
@@ -90,7 +91,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 ## 3. Moyo Ebeveyn
 
-**Hesap:** Ad, takma ad, simge, e-posta. Şifreniz bizde açık hâlde durmaz; yalnız kimlik doğrulama sağlayıcımızda geri çevrilemez biçimde (özetlenmiş) saklanır. Google ya da Apple ile girerseniz (isteğe bağlı; Apple yalnız iPhone ve iPad'de): o hesaptaki adınız, e-posta adresiniz (Apple'da isterseniz Apple'ın verdiği gizli iletme adresi) ve sağlayıcının o hesap için verdiği kimlik. Google profil fotoğrafının adresini de gönderir; onu kullanmayız ve göstermeyiz. Şifreniz bize gelmez; rehber, takvim ya da dosyalarınıza erişim istemeyiz. Kullanım Koşullarını kabul edip kaydı tamamlamadan hesap açılmaz; vazgeçerseniz bu bilgiler silinir.
+**Hesap:** Ad, takma ad, simge, e-posta. Şifreniz bizde açık hâlde durmaz; yalnız kimlik doğrulama sağlayıcımızda geri çevrilemez biçimde (özetlenmiş) saklanır. Google ya da Apple ile girerseniz (isteğe bağlı; Apple yalnız iPhone ve iPad'de): o hesaptaki adınız, e-posta adresiniz (Apple'da isterseniz Apple'ın verdiği gizli iletme adresi) ve sağlayıcının o hesap için verdiği kimlik. Google profil fotoğrafının adresini de gönderir; onu kullanmayız ve göstermeyiz. Şifreniz bize gelmez; rehber, takvim ya da dosyalarınıza erişim istemeyiz. Kullanım Koşullarını kabul edip kaydı tamamlamadan hesap açılmaz; vazgeçerseniz bu bilgiler silinir, kaydı yarıda bırakırsanız da kısa süre içinde kendiliğinden silinir.
 
 **Aile ve çocuklar:** Aile adı; çocuk profilleri (ad ya da takma ad, simge, yaş grubu; isteğe bağlı cinsiyet ve doğum günü). Ailenize ikinci bir ebeveyn davet edebilirsiniz; o da aile verisini görür.
 
@@ -239,6 +240,7 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Hesap, aile ve klinik verisi | Hesap silinene kadar; silince gecikmeden silinir |
 | Uzmanın aile kayıtları | Klinik ya da (tek kişilik klinikte) uzman hesabı silinene kadar. Ebeveyn paylaşımı geri alınca uzmanın erişimi biter; uzman o andan sonraki kayıtları göremez. Aile ya da çocuk profili silinince o çocuğa ait uzman kayıtları da silinir. Kliniğin ücretli paketi bitince kayıtlar silinmez; ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına uzmanın erişimi kapanır, ücretli paket alınınca açılır |
 | Kullanılmayan davet bilgisi | 3 gün; bağlanmış ama onaylanmamış davet en geç 30 gün |
+| Tamamlanmamış kayıt (Google ya da Apple ile başlayıp Kullanım Koşullarını kabul etmeden bırakılan) | Kısa süre; kendiliğinden silinir |
 | Giriş kodu deneme kayıtları | 15 dakika ile 1 gün arası |
 | Ekip işlemleri kaydı | 5 yıl; silinen kullanıcının e-postası bu kayda yazılmaz |
 | Abonelik ve ödeme kayıtları | 10 yıl (vergi ve ticaret mevzuatının istediği süre) |

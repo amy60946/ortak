@@ -1,5 +1,5 @@
 # Moyo Mercek Uzman Aydınlatma Metni
-| Anahtar | aydinlatma-uzman | Sürüm | v4 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
+| Anahtar | aydinlatma-uzman | Sürüm | v4 | Durum | Son sürüm (yayın 23 Aralık 2026) |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): kayıt ekranında onay düğmesinden önce bağlantı (aydınlatma için onay kutusu yoktur, yalnız gösterildiği kaydedilir); Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 3, 4, 5, 8, 9, 10, 11, 12, 13, 14; Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ; Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Sözleşme: `22-uzman-hizmet-sozlesmesi.md`. Hukuki görüş değildir.
