@@ -1,6 +1,6 @@
 -- Tanıtım e-postası izni (Oguz, 23 Aralık 2026: "2 önerini uygula"; ilk karar 20 Kasım 2026, hukuk_notlari D.16: ayrı anahtar,
 -- kapalı başlar, her an kapatılır; metin hukuk/50 §14.1, kural hukuk/45 §4).
--- ÖNERİ; tekrar çalıştırılabilir. Önkoşul: 20261023000000_admin.sql (flag_on, feature_flags), 20261222220000_audit_small_fixes.sql
+-- UYGULANDI 23 Aralık 2026; tekrar çalıştırılabilir. Önkoşul: 20261023000000_admin.sql (flag_on, feature_flags), 20261222220000_audit_small_fixes.sql
 -- (data_export_of) — canlıda.
 --
 -- Kural:

@@ -1,4 +1,4 @@
--- Tanıtım e-postası izni (proposed/20261223140000_marketing_consent.sql): kapalı başlar, bayrak, metin sürümü, defter, geri alma,
+-- Tanıtım e-postası izni (migrations/20261223140000_marketing_consent.sql): kapalı başlar, bayrak, metin sürümü, defter, geri alma,
 -- listeden çıkma, e-posta değişimi, uygulamalar ayrı, yetki, veri dökümü, hesap silme.
 \set ON_ERROR_STOP on
 create schema if not exists tst;

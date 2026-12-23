@@ -1159,7 +1159,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 ### 52.3 Küçük düzeltmeler
 Haftalık hedef işlevleri Türkiye gününü kullanır (`tr_today()`); `clinic_invite_stats` yalnız o kliniğin davetlerini sayar; veri dökümüne (`data_export_of`) altı bölüm eklendi: `uzman_onerileri` (taslak hariç), `uzman_raporlari`, `seans_saat_onerileri`, `cocuk_bildirim_ayarlari`, `bildirim_tercihleri`, `uzmanin_verdigi_dersler`; misafir kartı kodu güvenli rastgele üreticiden gelir.
 
-## 53. Raporun sayısal hedefleri (`proposed/20261222180000_report_targets.sql`, 22 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_report_targets.sql`; kurallar `rapor.md` §15)
+## 53. Raporun sayısal hedefleri (`migrations/20261222180000_report_targets.sql`, uygulandı 23 Aralık 2026; test `test_report_targets.sql`; kurallar `rapor.md` §15)
 
 | Tablo | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
@@ -1184,7 +1184,7 @@ Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `appl
 
 İpuçları (`hint`): `name_required`, `practice_required`, `clinician_account`, `parent_account`, `not_social_signup`.
 
-## 55. Tanıtım e-postası izni (`proposed/20261223140000_marketing_consent.sql`, 23 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_marketing_consent.sql`; akış `akislar.md` 34)
+## 55. Tanıtım e-postası izni (`migrations/20261223140000_marketing_consent.sql`, uygulandı 23 Aralık 2026; test `test_marketing_consent.sql`; akış `akislar.md` 34)
 
 | Tablo | Ne | Erişim |
 |---|---|---|
