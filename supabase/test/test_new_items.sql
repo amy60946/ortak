@@ -1,4 +1,4 @@
--- Oyunun 27 yeni eşyası sunucu kataloğunda (proposed/20261223150000_new_items_catalog.sql). Canlı karşılaştırma ayrıca test_items_catalog.sql'de.
+-- Oyunun 27 yeni eşyası sunucu kataloğunda (migrations/20261223150000_new_items_catalog.sql). Canlı karşılaştırma ayrıca test_items_catalog.sql'de.
 \set ON_ERROR_STOP on
 do $$
 declare
