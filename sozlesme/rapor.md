@@ -1117,13 +1117,13 @@ Yalnız uzman ekranı ve uzman baskısı. **Aileye giden içerik (v1, v2), aile 
 - Her rutin bir satırdır: ad, adım sayısı, küçük grafik ve "ilk 4 hafta → son 4 hafta" onay oranı. "Rutin dışı adımlar" kendi satırıdır ve **en sonda** durur; öteki sıra değişmez (planlı adım-günü çok olan önce).
 - **Vurgu:** satırın grafiğinde o rutinin çizgisi kalın ve renkli, öteki rutinler arkada ince ve soluk gridir. Bütün grafiklerin ölçeği aynıdır (%0–100, aynı haftalar), bu yüzden rutinler karşılaştırılabilir.
 - **Açılınca** eksenli büyük grafik, "{adım} eklendi" işaretleri ve yalnız o rutinin adımları (§13.3) görünür. İlk satır açık gelir. Baskıda bütün satırlar açık basılır.
-- Dörtten çok rutinde fazlası da satır olarak görünür; grafiğin arkasındaki gri çizgiler ilk dört rutindir.
+- Dörtten çok rutinde fazlası da satır olarak görünür; grafiğin arkasındaki gri çizgiler ilk dört satırdır.
 - Oran çifti Bulgu'daki karşılaştırmanın aynısıdır (§3.3); karşılaştırma yapılamıyorsa (ör. dönem 8 haftadan kısa) yerine "az veri" yazılır.
-- Kaydı kısa olan rutinde (§13.6) küçük grafik yerine sayım ("a / b"), açılınca G1 gün şeridi ve gün gün adımlar vardır.
-- **Renkler** (açık / koyu): mor `#4A3AB0` / `#7C64E8`, mavi `#1490C8` / `#2FA8C4`, eflatun `#B83280` / `#D9508F`, dördüncü ve sonrası vurgu rengi (`#16113A` / `#F2F1FA`), rutin dışı gri `#6E6E73` / `#A1A1A6`. Renk rutine kimliğiyle bağlanır, sırayla değil. İyi ya da kötü anlamı yoktur, yazıda kullanılmaz; ad ve kalınlık her zaman yanındadır, siyah beyaz baskıda kalınlık yeter.
+- Kaydı kısa olan rutinde (§13.6) küçük grafik yerine son 14 günün sayımı ("a / b"), açılınca G1 gün şeridi ve gün gün adımlar vardır.
+- **Renkler** (açık / koyu): mor `#4A3AB0` / `#7C64E8`, mavi `#1490C8` / `#2FA8C4`, eflatun `#B83280` / `#D9508F`, dördüncü ve sonrası vurgu rengi (`#16113A` / `#F2F1FA`), rutin dışı gri `#6E6E73` / `#A1A1A6`. Renk rutine kimliğiyle bağlanır; sırası seçili döneme bakmaz (süren rutin önce, eski başlayan önce), dönem değişince renk değişmez. İyi ya da kötü anlamı yoktur, yazıda kullanılmaz; ad ve kalınlık her zaman yanındadır, siyah beyaz baskıda kalınlık yeter.
 
 ### 16.2 Bölüm 1: haftalık sütun (B2)
 
 - Haftalık değeri en az 2 olan hedef davranışta çizgi yerine her hafta bir sütundur; değer sütunun üstünde yazar (dar grafikte sığmıyorsa yalnız en yüksek ve son değer). Sütun nötr gridir (HD1 ile aynı); kayıt türü başlıkta adı ve işaretiyle durur.
-- 0 olay = tabanda nokta. Kayıt yok = tabanda kısa çizgi. Eksik kayıt haftası = taralı sütun (sayısı durur).
+- 0 olay = tabanda nokta (eksik kayıt haftasında içi boş). Kayıt yok = tabanda kısa çizgi. Eksik kayıt haftası = taralı sütun (sayısı durur).
 - Dönem ortancası, başlangıç aralığı bandı, müdahale başlangıcı, evre adı, seans ▲, sayısal hedef çizgisi (§15) ve yatay eksen (§14.4) aynen kalır. §14.4'teki "çizgi müdahalede kesilir" kuralı sütunda gerekmez: evreleri dikey çizgi ayırır.
