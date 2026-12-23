@@ -1101,7 +1101,7 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 
 **Ödül zili.** Bugün › hızlı düğmeler › **Ödül** düğmesinin üstünde, çocuğun oyundan gelen bekleyen isteği varsa (`reward_requests.source = 'child'`, `status = 'pending'`; P11 3b) zil simgesi ve bekleyen sayısı. İstek onaylanınca, reddedilince ya da çocuk vazgeçince kalkar; Bugün açılışında ve bildirim gelince yenilenir. Apple HIG: rozet yalnız kullanıcının ilgilenmesi gereken bilgi için.
 
-## 33. Google ve Apple ile kayıt ve giriş (SQL ve `apple-revoke` canlıda 23 Aralık 2026, sağlayıcılar kapalı; kullanıcı isteği 23 Aralık 2026; iOS'ta Apple kullanıcı kararı aynı gün, "önerini uygula"; Moyo Ebeveyn ve Moyo Mercek; `migrations/20261223100000_social_signup.sql`)
+## 33. Google ve Apple ile kayıt ve giriş (SQL ve `apple-revoke` ve sağlayıcılar canlıda 23 Aralık 2026; kullanıcı isteği 23 Aralık 2026; iOS'ta Apple kullanıcı kararı aynı gün, "önerini uygula"; Moyo Ebeveyn ve Moyo Mercek; `migrations/20261223100000_social_signup.sql`)
 
 **Yöntem (iki uygulamada aynı).** Supabase `signInWithOAuth({ provider: 'google' })` + PKCE. Telefonda sistemin tarayıcı penceresi (`expo-web-browser` `openAuthSessionAsync`), web'de aynı sayfada yönlenme. Uygulamalarda Google istemci kimliği ya da anahtarı **yoktur**; tek Google "Web application" istemcisi iki uygulamaya ortaktır, kimliği ve gizli anahtarı yalnız Supabase panelindedir. `@react-native-google-signin` seçilmedi: özel nonce yalnız ücretli sürümde, ücretsiz sürüm Supabase'de "Skip nonce check" ister (proje genelinde koruma gevşer).
 
