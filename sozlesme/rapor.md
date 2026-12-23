@@ -147,7 +147,7 @@ Yer:
 
 Kayıt türü renkleri Okabe–Ito paletindendir. Başka hiçbir kodlamada kullanılmaz ve her zaman şekil ile adla birlikte gösterilir.
 
-- **Haftalık çizgi (hedef davranış):**
+- **Haftalık sütun (hedef davranış; uzman ekranı ve uzman baskısı, §16.2) ve haftalık çizgi (aile sürümü):**
   - x ekseninde 1. hafta, müdahale haftası ve son hafta yazılır; y ekseninde 3 ızgara çizgisi.
   - Müdahale başlangıcı kesikli dikey çizgidir, üstünde uzmanın verdiği ad yazar.
   - Her dönemin ortancası yatay gri çizgidir.
@@ -155,7 +155,7 @@ Kayıt türü renkleri Okabe–Ito paletindendir. Başka hiçbir kodlamada kulla
   - Eksik kayıt haftası içi boş noktadır.
   - Başlangıç aralığı (R4) gri banttır; yalnız uzman görür.
   - Son değer etiketlidir.
-- **Rutin çizgisi:** rutinler çizgi deseniyle ayrılır (düz, kesikli, noktalı), renkle değil; en çok 4 rutin. Pencere içinde eklenen ya da çıkarılan adım kesikli dikey çizgi ve "{adım} eklendi" yazısıyla gösterilir.
+- **Rutin çizgisi:** uzman ekranında ve uzman baskısında her rutin kendi grafiğinde, kendi rengiyle (§16.1). Aile sürümünde rutinler çizgi deseniyle ayrılır (düz, kesikli, noktalı), renkle değil; en çok 4 rutin. Pencere içinde eklenen ya da çıkarılan adım kesikli dikey çizgi ve "{adım} eklendi" yazısıyla gösterilir.
 - **Kısa dönem görünümü: günlük (kullanıcı isteği 14 Aralık 2026; uygulama içi kartlar ve dönem grafikleri; 15 Aralık 2026 güncellemesi §13: bugün sayılmaz, dönem seçicide gün çipi, G1 ve HD1):** grafiğin gösterdiği aralık en çok 14 günse x ekseni gündür. Bu aralık iki durumda çıkar: kaydın başladığı ilk iki hafta (`dataStage`: "İlk izlenim", "Erken sinyal · 2 hafta") ya da seçilen dönemin "son 7 gün" veya "son 2 hafta" olması. Aralık 14 günü geçince grafik kendiliğinden haftalık olur; bir grafik iki ölçeği karışık göstermez. **Ek (Koordinatör, 14 Aralık 2026, Moyo Mercek uygulamasından):** izleme 14 günü geçmiş ama haftalık grafikte en az 2 değer çıkmıyorsa grafik yine son 14 günü günlük çizer. Örnek: 21 gündür izlenen, süresi yalnız son haftada yazılmış davranış; böyle olmasa grafik hiç çizilmezdi. Bulgu cümleleri haftalık hesaptan gelir ve haftalık dilde kalır; günlük grafik cümleleri değiştirmez.
   - **Değer:** gün başına bir nokta ya da sütun. Hedef davranışta o günün olay sayısı (süre türünde toplam dakika). Rutinde o günün onay oranı: onaylanan / planlanan.
   - **Kayıt yok ile 0:** ebeveynin o gün hiç işlemi yoksa gün "kayıt yok" sayılır, boş kalır. Ebeveynin işlemi var ama olay yoksa değer 0'dır. Planlanmış rutin adımı olmayan gün boştur. Bu, haftalık kuraldaki "kayıt yok, 0 değil" ilkesinin aynısıdır.
@@ -265,8 +265,8 @@ Her satır bir etiket ve karşısında kısa bir listedir; satır yalnız içeri
 | Etiket | Ne girer | Biçim |
 |---|---|---|
 | **Olumlu** | Sonucu olumlu hedef davranışlar (R2, yoksa R2a; R4 olumsuz olan girmez) ve onay oranı artan rutinler (R7 dönem karşılaştırması) | Adlar virgülle. Rutinde arada azalma olduysa not: "({h1}.–{h2}. haftalarda azaldı, yeniden artıyor)" |
-| **Olumsuz** | R4 olumsuz hedef davranış: "({k}. haftadan beri artıyor / azalıyor)", başlangıç haftası yoksa "(başlangıç aralığının üstünde / altında)" · R2 ya da R2a olumsuz hedef davranış: "(daha sık kaydedildi / daha uzun sürdü)" · onay oranı azalan rutin: "(onay azaldı)" · son haftaya kadar süren azalma (R7): "(onay son haftalarda azalıyor)" | Ad + parantez içinde kısa not |
-| **Değişmedi** | Belirgin değişim olmayan hedef davranışlar ve "Desteğe ihtiyaç duyan" adımlar ("{adım} adımı") | Adlar virgülle |
+| **Olumsuz** | R4 olumsuz hedef davranış: "({k}. haftadan beri artıyor / azalıyor)", başlangıç haftası yoksa "(başlangıç aralığının üstünde / altında)" · R2 ya da R2a olumsuz hedef davranış: "(daha sık kaydedildi / daha uzun sürdü)" · onay oranı azalan rutin: "(onay azaldı)" · son haftaya kadar süren azalma (R7): "(onay son haftalarda azalıyor)" · "Gerileyen" adım ve en az 10 puan düşen "Desteğe ihtiyaç duyan" adım: "{adım} adımı" | Ad + parantez içinde kısa not |
+| **Değişmedi** | Belirgin değişim olmayan hedef davranışlar ve 10 puandan az değişen "Desteğe ihtiyaç duyan" adımlar ("{adım} adımı") | Adlar virgülle |
 | **Kayıt az** | Karşılaştırma için kaydı yetmeyen hedef davranışlar; eksik kayıt haftası ≥ N/2 ise sonuna "Haftaların yarısından çoğunda kayıt az; değerlendirmeler temkinli okunmalı." | Yalnız böyle bir durum varsa |
 | **Örüntü** | R10 yoğunlaşma: "Olaylar en çok {küme} {bölüm}." · R11 "genelin üzerinde" stratejisi: ""{strateji}" olumlu tepkiyle genelden daha sık birlikte görüldü." | Hangisi varsa; ikisi de yoksa satır yok |
 | **Seansta** | Dikkat gereken ilk iki konunun eylemi. Öncelik: (a) R4 olumsuz, (b) R2 ya da R2a olumsuz, (c) desteğe ihtiyaç duyan adım, (d) rutinde son haftaya kadar süren azalma. Hiçbiri yoksa olumlu ilk davranış için ""{davranış}" için müdahaleyi / bugünkü yaklaşımı sürdürmeyi konuşun." O da yoksa "Kayıtları aileyle birlikte gözden geçirin." | En çok iki cümle; ekranda ve baskıda açık zeminli son satır |
@@ -379,7 +379,8 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
     |---|---|
     | Yerleşen | Son 4 hafta ≥ %80 |
     | Gelişen | Artış ≥ 10 puan ve son 4 hafta < %80 |
-    | Desteğe ihtiyaç duyan | Son 4 hafta < %60 ve artış < 10 puan |
+    | Desteğe ihtiyaç duyan | Son 4 hafta < %60 ve artış < 10 puan (düşenler dahil) |
+    | Gerileyen | Son 4 hafta %60–79 ve düşüş ≥ 10 puan (Oguz'un kararı 24 Aralık 2026) |
     | Değişmedi | Öteki durumlar |
 
     Adım pencerede başladıysa "ilk 4 hafta" adımın ilk 4 haftasıdır.
@@ -389,7 +390,7 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
 **Değerlendirme şablonları:**
 - Dönem: "{rutin} rutininin onay oranı ilk 4 haftada %{a}, son 4 haftada %{b}: {arttı/azaldı} ({olumlu/olumsuz})." Eşik altıysa "… : belirgin değişim yok."
 - R7: "{rutin} {"{adım} eklendikten sonra "}{h1}.–{h2}. haftalarda {d} puan {azaldı/arttı} ({olumsuz/olumlu})." Seyir son haftada bitiyorsa "son {k} haftada" yazılır.
-- R8 ve R9: "Yerleşen adım: {adlar}. Gelişen adımlar: {adlar}. Desteğe ihtiyaç duyan adım: {ad}; belirgin değişim yok{ ve "Yaptım"ı geri alma en çok bu adımda (Ayrıntı)}." Boş sınıf yazılmaz.
+- R8 ve R9: "Yerleşen adım: {adlar}. Gelişen adımlar: {adlar}. Gerileyen adım: {ad}. Desteğe ihtiyaç duyan adım: {ad}; belirgin değişim yok (10 puan ve üstü düşen varsa bu söz yazılmaz){ ve "Yaptım"ı geri alma en çok bu adımda (Ayrıntı)}." Boş sınıf yazılmaz.
 
 **Öneri:**
 
@@ -970,7 +971,7 @@ Kaynak: clinic-app `docs/arastirma/rapor-kisa-donem-2026-12.md` (üç tur + "İl
 - Renk: §2.5'teki "nötr" kuralının tek istisnası yeşil dolgudur (`PALETTE.ok`; renk tek başına anlam taşımaz, sayı yanında yazılır).
 - **"% | ½" tuşu:** oran ya da kesir; cihazda saklanır, bütün uygulamada geçerlidir.
 - **Bölüm 2, kısa görünüm (gün):** günlük rutin çizgisi yerine G1 gün şeridi + adım satırları (G1 ikili, sonda "a / p").
-- **Bölüm 2, uzun görünüm (hafta):** haftalık rutin çizgisi kalır. Adımlar ekranda dambıl yerine **G1 haftalık** + sınıf etiketi (Yerleşen · Gelişen · Değişmedi · Desteğe ihtiyaç duyan) + "ilk 4 hafta %a → son 4 hafta %b" + son 4 haftanın onaylanan / planlı sayısı. Sınıf ve "ilk 4 → son 4" yazısı en az 8 haftalık kayıtla yazılır (iki ayrı 4 haftalık uç); altında: "Adım sınıfı 8 haftalık kayıtla yazılır." **PDF ve aile v2'deki dambıl değişmez.**
+- **Bölüm 2, uzun görünüm (hafta):** haftalık rutin çizgisi kalır (23 Aralık 2026'dan beri rutin başına ayrı grafikte, §16.1). Adımlar ekranda dambıl yerine **G1 haftalık** + sınıf etiketi (Yerleşen · Gelişen · Değişmedi · Gerileyen · Desteğe ihtiyaç duyan) + "ilk 4 hafta %a → son 4 hafta %b" + son 4 haftanın onaylanan / planlı sayısı. Sınıf ve "ilk 4 → son 4" yazısı en az 8 haftalık kayıtla yazılır (iki ayrı 4 haftalık uç); altında: "Adım sınıfı 8 haftalık kayıtla yazılır." **Aile sürümündeki dambıl değişmez;** uzman PDF'inde yerini §16.1 aldı.
 - Öteki gösterimler (çeyrek dolgulu daire G0, halka yayı G3) ileride uzmanın seçebileceği ek gösterim olabilir.
 
 ### 13.4 Rutin kartı (Gelişim › Özet ve Rutin menüsü; §3.1a kartının rutin tarafı)
@@ -1107,3 +1108,23 @@ Yön hedef davranışta §2.4'ten: azaltılacakta "en çok", artırılacakta "en
 **Bağlı yerler.** Uzman görünümünde haftalık davranış grafiğinde yatay "Hedef" çizgisi (rutin grafiğinde birden çok rutin tek eksende olduğu için çizilmez). Eylem planında o konunun satırı varsa yeniden bakma günü hedefinki olur ve ölçüte hedef yazılır; hedefin günü geçtiyse planın kendi günü kalır, hedef cümlesi durur. "Verisi az" satırları kendi gününü korur.
 
 **İkinci adım (yapılmadı):** "evdeki uygulama" hedefleri (strateji yazılan olay payı, kayıt tutulan gün). Haftalık tanımları yok; önce §2.3'e hesap kuralı gerekir.
+
+## 16. Rutin grupları ve haftalık sütun (Oguz'un kararı 23 Aralık 2026: "A4" ve "B2"; yukarıdaki şablonların önüne geçer)
+
+Yalnız uzman ekranı ve uzman baskısı. **Aileye giden içerik (v1, v2), aile görünümü ve aile baskısı değişmez.** Hesap, Bulgu ve Öneri cümleleri değişmez; yalnız gösterim. Seçenekler ve gerekçe: clinic-app `tools/tasarim-alternatif/rapor-rutin-renk`.
+
+### 16.1 Bölüm 2: rutin başına bir satır (A4)
+
+- Her rutin bir satırdır: ad, adım sayısı, küçük grafik ve "ilk 4 hafta → son 4 hafta" onay oranı. "Rutin dışı adımlar" kendi satırıdır ve **en sonda** durur; öteki sıra değişmez (planlı adım-günü çok olan önce).
+- **Vurgu:** satırın grafiğinde o rutinin çizgisi kalın ve renkli, öteki rutinler arkada ince ve soluk gridir. Bütün grafiklerin ölçeği aynıdır (%0–100, aynı haftalar), bu yüzden rutinler karşılaştırılabilir.
+- **Açılınca** eksenli büyük grafik, "{adım} eklendi" işaretleri ve yalnız o rutinin adımları (§13.3) görünür. İlk satır açık gelir. Baskıda bütün satırlar açık basılır.
+- Dörtten çok rutinde fazlası da satır olarak görünür; grafiğin arkasındaki gri çizgiler ilk dört satırdır.
+- Oran çifti Bulgu'daki karşılaştırmanın aynısıdır (§3.3); karşılaştırma yapılamıyorsa (ör. dönem 8 haftadan kısa) yerine "az veri" yazılır.
+- Kaydı kısa olan rutinde (§13.6) küçük grafik yerine son 14 günün sayımı ("a / b"), açılınca G1 gün şeridi ve gün gün adımlar vardır.
+- **Renkler** (açık / koyu): mor `#4A3AB0` / `#7C64E8`, mavi `#1490C8` / `#2FA8C4`, eflatun `#B83280` / `#D9508F`, dördüncü ve sonrası vurgu rengi (`#16113A` / `#F2F1FA`), rutin dışı gri `#6E6E73` / `#A1A1A6`. Renk rutine kimliğiyle bağlanır; sırası seçili döneme bakmaz (süren rutin önce, eski başlayan önce), dönem değişince renk değişmez. İyi ya da kötü anlamı yoktur, yazıda kullanılmaz; ad ve kalınlık her zaman yanındadır, siyah beyaz baskıda kalınlık yeter.
+
+### 16.2 Bölüm 1: haftalık sütun (B2)
+
+- Haftalık değeri en az 2 olan hedef davranışta çizgi yerine her hafta bir sütundur; değer sütunun üstünde yazar (dar grafikte sığmıyorsa yalnız en yüksek ve son değer). Sütun nötr gridir (HD1 ile aynı); kayıt türü başlıkta adı ve işaretiyle durur.
+- 0 olay = tabanda nokta (eksik kayıt haftasında içi boş). Kayıt yok = tabanda kısa çizgi. Eksik kayıt haftası = taralı sütun (sayısı durur).
+- Dönem ortancası, başlangıç aralığı bandı, müdahale başlangıcı, evre adı, seans ▲, sayısal hedef çizgisi (§15) ve yatay eksen (§14.4) aynen kalır. §14.4'teki "çizgi müdahalede kesilir" kuralı sütunda gerekmez: evreleri dikey çizgi ayırır.
