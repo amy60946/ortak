@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Moyo Oyun'u indir</title>
+<link rel="canonical" href="https://moyoapp.com.tr/oyun/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Moyo">
+<meta property="og:title" content="Moyo Oyun'u indir">
+<meta property="og:url" content="https://moyoapp.com.tr/oyun/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<!--
+  Moyo Oyun'u indirme bağlantısı (ortak sozlesme/akislar.md 32). Adres: https://moyoapp.com.tr/oyun
+  Moyo Ebeveyn'deki "Oyunu indir" kartının QR'ı ve "Bağlantıyı gönder" hep bu adresi verir.
+  iPhone / iPad → App Store (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "yakında"),
+  bilgisayar → bu adresin QR'ı + iki mağaza rozeti. Mağaza adresleri YALNIZ aşağıdaki MAGAZA nesnesinde (tek yer).
+  Kaynak: ortak web/oyun/index.html → parent-app site/oyun/index.html (kopya, eşit tutulur) → moyo-site /oyun/.
+  Çerez, kimlik ya da kişisel veri yok; QR sayfaya gömülü (dış istek yok).
+-->
+<style>
+  :root { --bg: #F7F7F8; --card: #fff; --ink: #171717; --muted: #5C5C5C; --line: #EBEBEC; --inset: #EFEFF0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+  main { max-width: 460px; margin: 0 auto; padding: 40px 16px 48px; display: flex; flex-direction: column; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  h1 { margin: 0; font-size: 26px; line-height: 32px; }
+  .card { background: var(--card); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .muted { color: var(--muted); font-size: 15px; line-height: 22px; margin: 0; }
+  .qr { width: 200px; height: 200px; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; background: var(--ink); color: #fff; }
+  .rozetler { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .rozetler img { height: 44px; width: auto; display: block; }
+  .play { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #000; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+  .rozet-kapali { opacity: .55; }
+  .note { font-size: 13px; color: var(--muted); line-height: 19px; margin: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/c/img/ikon-oyun.png" alt=""><span>Moyo Oyun</span></div>
+
+  <!-- Telefon / tablet: mağazaya gidiliyor -->
+  <section id="git" class="card" hidden>
+    <h1>Mağaza açılıyor…</h1>
+    <p class="muted">Açılmadıysa aşağıdaki düğmeye dokunun.</p>
+    <a id="git-btn" class="btn" href="#">Moyo Oyun'u indir</a>
+  </section>
+
+  <!-- Telefon / tablet: bu cihaz için mağaza adresi henüz yok -->
+  <section id="yakinda" class="card" hidden>
+    <h1 id="yakinda-baslik">Moyo Oyun yakında</h1>
+    <p class="muted" id="yakinda-metin">Moyo Oyun bu cihaz için henüz mağazada değil. Yayına girince bu bağlantı doğrudan mağazayı açar.</p>
+  </section>
+
+  <!-- Bilgisayar: QR + rozetler -->
+  <section id="masa" class="card">
+    <h1>Moyo Oyun'u çocuğunuzun cihazına indirin</h1>
+    <p class="muted">Çocuğunuzun tabletinin ya da telefonunun kamerasıyla bu kareyi okutun; doğru mağaza açılır.</p>
+    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="200" height="200" role="img" aria-label="moyoapp.com.tr/oyun adresinin QR kodu"><rect width="37" height="37" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h1v1h-1zM21 4h4v1h-4zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h3v1h-3zM18 6h2v1h-2zM21 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM17 7h1v1h-1zM20 7h1v1h-1zM22 7h3v1h-3zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM14 8h3v1h-3zM21 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM15 9h2v1h-2zM19 9h6v1h-6zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h2v1h-2zM16 11h2v1h-2zM19 11h4v1h-4zM24 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM24 12h2v1h-2zM27 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM8 13h2v1h-2zM14 13h2v1h-2zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h1v1h-1zM24 13h3v1h-3zM29 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM9 14h3v1h-3zM13 14h2v1h-2zM16 14h4v1h-4zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h3v1h-3zM4 15h2v1h-2zM7 15h1v1h-1zM11 15h1v1h-1zM15 15h3v1h-3zM20 15h1v1h-1zM22 15h1v1h-1zM27 15h2v1h-2zM30 15h2v1h-2zM7 16h4v1h-4zM14 16h3v1h-3zM18 16h2v1h-2zM21 16h1v1h-1zM23 16h4v1h-4zM29 16h1v1h-1zM31 16h2v1h-2zM4 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM15 17h9v1h-9zM8 18h3v1h-3zM12 18h1v1h-1zM16 18h3v1h-3zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM28 18h5v1h-5zM4 19h3v1h-3zM9 19h1v1h-1zM13 19h2v1h-2zM19 19h1v1h-1zM21 19h5v1h-5zM27 19h3v1h-3zM31 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h4v1h-4zM15 20h3v1h-3zM21 20h1v1h-1zM24 20h2v1h-2zM27 20h1v1h-1zM31 20h1v1h-1zM6 21h1v1h-1zM8 21h2v1h-2zM13 21h1v1h-1zM16 21h6v1h-6zM26 21h2v1h-2zM29 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h8v1h-8zM15 22h2v1h-2zM18 22h4v1h-4zM26 22h2v1h-2zM31 22h2v1h-2zM6 23h1v1h-1zM8 23h2v1h-2zM15 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM23 23h4v1h-4zM28 23h1v1h-1zM31 23h2v1h-2zM4 24h1v1h-1zM6 24h6v1h-6zM13 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM21 24h8v1h-8zM30 24h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM18 25h2v1h-2zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM16 26h1v1h-1zM20 26h2v1h-2zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM15 27h2v1h-2zM18 27h2v1h-2zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h3v1h-3zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM14 28h3v1h-3zM20 28h1v1h-1zM24 28h5v1h-5zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h2v1h-2zM15 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM23 29h8v1h-8zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM18 30h5v1h-5zM28 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM15 31h3v1h-3zM20 31h5v1h-5zM26 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM15 32h3v1h-3zM19 32h2v1h-2zM22 32h1v1h-1zM24 32h1v1h-1zM26 32h2v1h-2zM29 32h1v1h-1zM31 32h1v1h-1z" fill="#000"/></svg></div>
+    <div class="rozetler">
+      <a id="rozet-ios" aria-label="App Store'da Moyo Oyun"><img src="/c/img/rozet-appstore.png" alt="Download on the App Store" width="133" height="44"></a>
+      <span id="rozet-android"><img src="/c/img/rozet-googleplay-yakinda.png" alt="Google Play'de yakında" height="44"></span>
+    </div>
+    <p class="note">Sonra Moyo Ebeveyn'deki giriş kodunu oyunun giriş ekranına yazın.</p>
+  </section>
+</main>
+<script>
+  // Mağaza adresleri: TEK YER. Boş bırakılan "yakında" gösterir.
+  var MAGAZA = {
+    appStore: '',   // https://apps.apple.com/tr/app/… (mağaza yayınından sonra)
+    testFlight: '', // https://testflight.apple.com/join/… (dış test sürerken; App Store adresi varsa o kullanılır)
+    googlePlay: ''  // https://play.google.com/store/apps/details?id=… (girilince "yakında" rozeti yerine Google Play düğmesi görünür)
+  };
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+    var android = /Android/i.test(ua);
+    var iosUrl = MAGAZA.appStore || MAGAZA.testFlight;
+    var rIos = document.getElementById('rozet-ios');
+    if (MAGAZA.appStore) rIos.href = MAGAZA.appStore; else rIos.className = 'rozet-kapali';
+    if (MAGAZA.googlePlay) {
+      document.getElementById('rozet-android').innerHTML = '<a href="' + MAGAZA.googlePlay + '" class="play">Google Play\'den indir</a>';
+    }
+    if (!ios && !android) return; // bilgisayar: QR ve rozetler
+    var url = ios ? iosUrl : MAGAZA.googlePlay;
+    document.getElementById('masa').hidden = true;
+    if (url) {
+      document.getElementById('git').hidden = false;
+      document.getElementById('git-btn').href = url;
+      location.replace(url);
+    } else {
+      document.getElementById('yakinda').hidden = false;
+      if (android) {
+        document.getElementById('yakinda-baslik').textContent = 'Android sürümü yakında';
+        document.getElementById('yakinda-metin').textContent = 'Moyo Oyun şimdilik iPhone ve iPad için. Android sürümü yayına girince bu bağlantı doğrudan Google Play\'i açar.';
+      }
+    }
+  })();
+</script>
+</body>
+</html>

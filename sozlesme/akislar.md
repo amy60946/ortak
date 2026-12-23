@@ -1094,7 +1094,7 @@ Tek akıllı indirme bağlantısı **`https://moyoapp.com.tr/oyun/indir`** (`moy
 
 | Adres | Ne | Kaynak |
 |---|---|---|
-| `/oyun` | Moyo Oyun tanıtım sayfası | parent-app `site/` (metin Marketing) |
+| `/oyun` | Moyo Oyun tanıtım sayfası (yayınlanana dek bugünkü indirme sayfası, `web/oyun/index.html`) | parent-app `site/` (metin Marketing) |
 | `/oyun/indir` | Akıllı indirme bağlantısı; uygulamadaki QR, "Bağlantıyı gönder" ve sayfadaki QR | ortak `web/oyun/indir/index.html` → parent-app `site/oyun/indir/index.html` (eşit kopya) |
 
 Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme sayfası olarak kalır; (2) Moyo Ebeveyn'deki bağlantı `/oyun/indir` olur, yalnız 1 canlıda açıldıktan sonra; (3) tanıtım sayfası Oguz'un ayrı yayın onayıyla `/oyun`'a konur. Eski uygulama sürümleri ve daha önce paylaşılan QR'lar `/oyun`'u açmayı sürdürür; bu yüzden tanıtım sayfasının üst bölümünde `/oyun/indir`'e giden belirgin bir "Moyo Oyun'u indir" düğmesi bulunur.
