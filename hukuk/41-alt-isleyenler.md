@@ -1,5 +1,5 @@
 # Hizmet Sağlayıcılar (Alt İşleyenler) Listesi
-| Anahtar | alt-isleyenler | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | alt-isleyenler | Sürüm | v5 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
 | Nerede | Herkese açık adres (`legal` sunucu işlevi, alan adı: `https://moyoapp.com.tr/yasal/alt-isleyenler`); Gizlilik Politikası 10. bölümden ve aydınlatma metinlerinden bağlantı; Uzman Hizmet Sözleşmesi Veri İşleme Eki'nden atıf; üç uygulamada Yasal ve gizlilik; tanıtım sitelerinin Çerez Politikası'ndan (`cerez-tanitim`) atıf | Dayanak | KVKK md. 9 (7499 s. Kanun ile 2024 değişikliği), md. 10, md. 11/1-ç, md. 12/2; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik (2024) |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
@@ -8,6 +8,7 @@
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; Android sürümü için Google, tanıtım siteleri için Google Analytics ve Meta Platforms satırları, RevenueCat olgusu, uzmanlara 30 gün önceden bildirim, aktarım güvencesi satırları; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
+> 23 Aralık 2026: v5 toplu güncelleme taslağı (hukuk_notlari Y): Google ve Apple ile giriş (özet tablo 2 ve 8, 3.2, 3.8). Rol: girişte bağımsız veri sorumlusu (avukata Y.5-a isteğe bağlı). Yayımlanmadı.
 
 ## Kısaca
 
@@ -27,13 +28,13 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | # | Sağlayıcı | Rol | Ne için | Hangi uygulama | Konum | Durum |
 |---|---|---|---|---|---|---|
 | 1 | Supabase | Alt işleyen | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Üçü + ekip paneli | Frankfurt, Almanya; AB bölgesi | Kullanımda |
-| 2 | Apple | Satışta bağımsız veri sorumlusu; bildirimde alt işleyen | App Store satışı ve aboneliği; anlık bildirim (APNs) | Üçü | ABD / AB | Kullanımda |
+| 2 | Apple | Satışta ve Apple ile girişte bağımsız veri sorumlusu; bildirimde alt işleyen | App Store satışı ve aboneliği; anlık bildirim (APNs); Apple ile giriş (iPhone ve iPad, isteğe bağlı) | Üçü (giriş: Moyo Ebeveyn, Moyo Mercek) | ABD / AB | Kullanımda (giriş: açılınca) |
 | 3 | Expo | Artık alt işleyen değil | Önceki yedek bildirim yolu | Yok | Yok | Kaldırıldı (14 Aralık 2026), bkz. 3.3 |
 | 4 | RevenueCat | Alt işleyen | Abonelik durumunun doğrulanması | Moyo Mercek; Moyo Ebeveyn'in iPhone ve iPad sürümü (satış yok, bkz. 3.4) | ABD | Kullanımda |
 | 5 | Resend | Alt işleyen | İşlem e-postaları ve destek yazışmalarına giden yanıtlar (otomatik "alındı" yanıtı dahil) | Moyo Ebeveyn, Moyo Mercek | ABD / AB | Kullanımda |
 | 6 | Cloudflare | Alt işleyen | Alan adı ve DNS; ekip yönetim panelinin, Moyo Mercek web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin / destek sayfalarının barındırılması (destek formunun içeriği Cloudflare üzerinden geçer, orada saklanmaz); destek@ adresine gelen e-postaların Email Routing ile alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz) | Ekip paneli, Moyo Mercek ve Moyo Ebeveyn web sürümleri, moyoapp.com.tr ve mercek.moyoapp.com.tr sayfaları (/yasal, /destek dahil) | Küresel ağ | Kullanımda |
 | 7 | Google (Gmail SMTP) | Alt işleyen | Yalnız test dönemi e-postaları | Moyo Mercek (davet) | ABD | **Yalnız test; canlıdan önce kaldırılır** |
-| 8 | Google (Firebase Cloud Messaging, Google Play) | Bildirimde alt işleyen; Google Play satışında bağımsız veri sorumlusu | Android sürümünde anlık bildirim; Moyo Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma) | Moyo Ebeveyn, Moyo Mercek (Android sürümü) | Küresel | Android sürümü yayına girince |
+| 8 | Google (Firebase Cloud Messaging, Google Play, Google ile giriş) | Bildirimde alt işleyen; Google Play satışında ve Google ile girişte bağımsız veri sorumlusu | Google ile giriş (isteğe bağlı; Moyo Ebeveyn ve Moyo Mercek, bütün sürümler); Android sürümünde anlık bildirim; Moyo Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma) | Moyo Ebeveyn, Moyo Mercek, Moyo Oyun (Android sürümü) | Küresel | Bildirim ve satış: Android sürümü yayına girince; Google ile giriş: açılınca |
 | 9 | Google (Google Analytics) | Alt işleyen | Tanıtım sitelerinde ziyaret ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr | ABD / İrlanda | **Şu an yüklenmez** |
 | 10 | Meta Platforms (Meta pikseli) | Alt işleyen | Tanıtım sitelerinde reklam ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr (ana sayfalar) | ABD / İrlanda | **Şu an yüklenmez** |
 
@@ -55,12 +56,12 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 
 | | |
 |---|---|
-| Rol | **App Store satışı ve aboneliği:** satıcı Apple'dır, ödeme ve Apple Kimliği bilgileri bakımından bağımsız veri sorumlusudur (Apple'ın gizlilik politikası geçerlidir). **Anlık bildirim (APNs):** bizim talimatımızla bildirimi cihaza iletir |
-| Amaç | Abonelik satışı, yenileme, iade; Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'e anlık bildirim iletmek |
-| Veri | Bize gelen: işlem kimliği, ürün, dönem sonu, yenileme durumu (kart bilgisi bize gelmez). Apple'a giden: cihazın bildirim anahtarı ve bildirim başlığı ile metni (ör. "Elif adımı tamamladı" — çocuğun adı geçebilir) |
+| Rol | **App Store satışı ve aboneliği:** satıcı Apple'dır, ödeme ve Apple Kimliği bilgileri bakımından bağımsız veri sorumlusudur (Apple'ın gizlilik politikası geçerlidir). **Apple ile giriş:** giriş ekranı Apple'ındır; Apple Kimliği bakımından bağımsız veri sorumlusudur. **Anlık bildirim (APNs):** bizim talimatımızla bildirimi cihaza iletir |
+| Amaç | Abonelik satışı, yenileme, iade; Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'e anlık bildirim iletmek; kişi seçerse Moyo Ebeveyn ve Moyo Mercek'e Apple ile giriş (iPhone ve iPad) |
+| Veri | Bize gelen: işlem kimliği, ürün, dönem sonu, yenileme durumu (kart bilgisi bize gelmez). Apple'a giden: cihazın bildirim anahtarı ve bildirim başlığı ile metni (ör. "Elif adımı tamamladı" — çocuğun adı geçebilir). Apple ile girişte bize gelen: ad, e-posta (kişi isterse Apple'ın gizli iletme adresi), Apple'ın verdiği hesap kimliği; hesap silinirken giriş izni Apple'da kaldırılmaya çalışılır, kaldırılamazsa silme yine yapılır |
 | İlgili kişiler | Ebeveynler, uzmanlar (satış); ebeveynler, çocuklar, uzmanlar (bildirim) |
 | Konum | ABD / AB |
-| Aktarım güvencesi | Bildirim için Apple Developer Program Lisans Sözleşmesi: https://developer.apple.com/support/terms/apple-developer-program-license-agreement/ . Satış için: Apple'ın kendi koşulları |
+| Aktarım güvencesi | Bildirim için Apple Developer Program Lisans Sözleşmesi: https://developer.apple.com/support/terms/apple-developer-program-license-agreement/ . Satış ve Apple ile giriş için: Apple'ın kendi koşulları (bağımsız veri sorumlusu) |
 
 ### 3.3 Expo (kaldırıldı)
 
@@ -110,17 +111,17 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Konum | ABD |
 | Durum | Canlıya almadan önce kaldırılır; yerini Resend alır. Bu satır o zaman listeden çıkar |
 
-### 3.8 Google (Firebase Cloud Messaging ve Google Play), Android sürümünde
+### 3.8 Google (Firebase Cloud Messaging ve Google Play Android sürümünde; Google ile giriş bütün sürümlerde)
 
 | | |
 |---|---|
-| Rol | **Anlık bildirim (Firebase Cloud Messaging):** bizim talimatımızla bildirimi Android cihaza iletir. **Google Play satışı:** satıcı Google'dır, ödeme ve Google hesabı bilgileri bakımından bağımsız veri sorumlusudur (Google'ın gizlilik politikası geçerlidir) |
-| Amaç | Moyo Ebeveyn ve Moyo Mercek'in Android sürümüne anlık bildirim iletmek; Moyo Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma) |
-| Veri | Google'a giden: cihazın bildirim anahtarı, bildirim başlığı ve metni (sağlık bilgisi ve davranış ayrıntısı konmaz). Bize gelen (satış): ürün, dönem, yenileme durumu (kart bilgisi bize gelmez). Firebase Analytics kullanılmaz. Moyo Oyun'un Android sürümü bugün bildirim anahtarı kaydetmez |
-| İlgili kişiler | Ebeveynler, uzmanlar; bildirim metninde adı geçen çocuklar (bildirim); klinik sahibi uzmanlar (satış) |
+| Rol | **Anlık bildirim (Firebase Cloud Messaging):** bizim talimatımızla bildirimi Android cihaza iletir. **Google Play satışı:** satıcı Google'dır, ödeme ve Google hesabı bilgileri bakımından bağımsız veri sorumlusudur (Google'ın gizlilik politikası geçerlidir). **Google ile giriş:** giriş ekranı Google'ındır; Google hesabı bakımından bağımsız veri sorumlusudur |
+| Amaç | Moyo Ebeveyn, Moyo Mercek ve Moyo Oyun'un Android sürümüne anlık bildirim iletmek (Moyo Oyun'da yalnız veli açarsa; Firebase ölçümü kapalı); Moyo Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma); kişi seçerse Moyo Ebeveyn ve Moyo Mercek'e Google ile giriş |
+| Veri | Google ile girişte bize gelen: ad, e-posta, Google'ın verdiği hesap kimliği ve profil fotoğrafı adresi (kullanılmaz); rehber, takvim ya da Drive izni istenmez; girişte çocuk, aile ya da danışan bilgisi Google'a gitmez. Google'a giden (bildirim): cihazın bildirim anahtarı, bildirim başlığı ve metni (sağlık bilgisi ve davranış ayrıntısı konmaz). Bize gelen (satış): ürün, dönem, yenileme durumu (kart bilgisi bize gelmez). Firebase Analytics kullanılmaz. Moyo Oyun'da veli bildirimi açmadıkça çocuğa bildirim gitmez; çocuğa giden bildirim metni geneldir, ad taşımaz |
+| İlgili kişiler | Ebeveynler, uzmanlar; Moyo Oyun'u kullanan çocuklar (cihazın bildirim anahtarı); bildirim metninde adı geçen çocuklar (bildirim); klinik sahibi uzmanlar (satış) |
 | Konum | Küresel |
-| Aktarım güvencesi | Bildirim için Firebase veri işleme ve güvenlik şartları: https://firebase.google.com/terms/data-processing-terms . Satış için: Google'ın kendi koşulları |
-| Durum | Android sürümleri henüz yayında değil; yayına girince kullanılır |
+| Aktarım güvencesi | Bildirim için Firebase veri işleme ve güvenlik şartları: https://firebase.google.com/terms/data-processing-terms . Satış ve Google ile giriş için: Google'ın kendi koşulları (bağımsız veri sorumlusu) |
+| Durum | Android sürümleri henüz yayında değil; yayına girince kullanılır. Google ile giriş açılınca bütün sürümlerde kullanılır |
 
 ### 3.9 Google (Google Analytics), yalnız tanıtım siteleri
 
@@ -179,9 +180,9 @@ Her alt işleyenle yazılı bir veri işleme sözleşmesi yapar ya da sağlayıc
 | Acil değişiklik (güvenlik açığı, sağlayıcının hizmeti aniden kesmesi) | Değişikliği yaparız, sonra yukarıdaki adımları tamamlarız | En geç 7 gün içinde |
 | Alt işleyenin çıkarılması | Listeyi güncelleriz; sağlayıcıdan verinin silindiğini teyit ederiz | Çıkarıldığında |
 
-Her güncellemede bu sayfanın sürümü (v1, v2 …) ve tarihi değişir; eski sürümler saklanır. Liste yılda en az bir kez gözden geçirilir.
+Her güncellemede bu sayfanın yürürlük tarihi değişir; önceki metinler saklanır. Liste yılda en az bir kez gözden geçirilir.
 
-Yürürlük: [TARİH] · Sürüm: v3 · İletişim: `destek@moyoapp.com.tr`
+Yürürlük tarihi: [TARİH] · İletişim: `destek@moyoapp.com.tr`
 
 ## Avukata notlar
 

@@ -477,7 +477,7 @@ iOS sistem penceresinde görünen amaç metinleri (`Info.plist`) ve sistem pence
 | Uygulama | İzin (`Info.plist` anahtarı) | Ne zaman sorulur | Metin |
 |---|---|---|---|
 | Moyo Oyun | Kamera (`NSCameraUsageDescription`) | Giriş ekranında "QR okut"a ilk basıldığında, ebeveyn kapısından sonra | Moyo Ebeveyn'de gösterilen QR kodu okumak için kamerayı kullanırız. Görüntü kaydedilmez, gönderilmez. |
-| Moyo Oyun | Bildirim (sistem; amaç metni yok) | İlk gereken anda *(öneri: ebeveyn kapısının arkasında)* | Ön açıklama: "Ailen sana yazınca ya da maceranı onaylayınca haber verelim mi?" [İzin ver] [Şimdi değil] |
+| Moyo Oyun | Bildirim (sistem; amaç metni yok) | İlk açılışta, ebeveyn kapısının arkasında (19 Aralık 2026) | Çocuğa: "Okti sana haber gönderebilir! İzin için bu ekranı ebeveynine göster." Ebeveyne ön açıklama oyundaki `push.text` ile aynı: izin tek başına bildirim başlatmaz; bildirim yalnız veli Moyo'da "Çocuğa bildirim"i açarsa gelir (ara sıra haber, saat seçildiyse kısa hatırlatma); sıklık sınırlı, Moyo'dan ayarlanır; metinde rutin, macera ya da kişi adı yok. Sayı yazılmaz (kural 19 Aralık 2026). [İzin ver] [İstemiyorum] |
 | Moyo Ebeveyn | Mikrofon (`NSMicrophoneUsageDescription`) | Sesli mesaj ya da davranış kaydındaki ses kaydına ilk basıldığında | Sesli mesaj ve davranış kaydındaki ses kaydı için mikrofonu yalnız sen kayda bastığında kullanırız. |
 | Moyo Ebeveyn | Fotoğraflar (`NSPhotoLibraryUsageDescription`) | Mesaja ilk fotoğraf eklenirken | Çocuğuna mesajla göndermek için seçtiğin fotoğrafa erişiriz. |
 | Moyo Ebeveyn | Kamera (`NSCameraUsageDescription`) — *yalnız mesajda fotoğraf çekme varsa* | Mesajda "Fotoğraf çek"e ilk basıldığında | Çocuğuna mesajla göndereceğin fotoğrafı çekmek için kamerayı kullanırız. |

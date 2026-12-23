@@ -1,5 +1,5 @@
 # Gizlilik Politikası
-| Anahtar | gizlilik | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | gizlilik | Sürüm | v5 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
 | Nerede | Herkese açık adres (alan adı: `https://moyoapp.com.tr/yasal/gizlilik`); Moyo Oyun, Moyo Ebeveyn ve Moyo Mercek'in App Store sayfaları (Android sürümünde Google Play sayfaları); üç uygulamada Yasal ve gizlilik (Pofi Adası'nda ebeveyn kapısının arkasında); ClinicApp web sayfasının alt bilgisi; e-postaların altı | Dayanak | KVKK md. 4, 5, 6, 9, 10, 11, 12, 13; Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ; Apple App Review 5.1.1–5.1.2 |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
@@ -10,6 +10,8 @@
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; tanıtım siteleri (5A), Android, RevenueCat olgusu, açmadan silme, tanıtım iletisi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (5. ve 10. bölüm), sağlık verisi dayanağı notlarda çözüldü (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
+> 22 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari 32 Ek; araştırma hukuk/surumler/arastirma-2026-12-22.md): 7. bölüm çocuğa hatırlatma (sayısız), 5. bölüm hatırlatma kaydı ve 5651 trafik kaydı, 6. ve 12. bölüm, 2. bölüm kamera (okuma cihaz içinde), 16. bölüm sürüm yerine yürürlük tarihi. Koordinatör kararı, Oguz'un 21 Aralık yetkisiyle.
+> 23 Aralık 2026: v5 toplu güncelleme taslağı (hukuk_notlari Y; akislar 33): Google ve Apple ile giriş: 3. ve 4. bölüm alınan veri, 10. bölüm sağlayıcı satırları ve bağımsız sorumluluk cümlesi, 13. bölüm Apple izni. Yayımlanmadı; Oguz onayı bekler.
 
 ## Kısaca
 
@@ -78,7 +80,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 **İşlemediğimiz veriler:** Çocuktan e-posta, telefon, şifre, konum, fotoğraf, ses, rehber bilgisi almayız. Reklam kimliği kullanmayız.
 
-**Kamera:** Yalnız ebeveynin gösterdiği QR kodu okumak için ve yalnız o ekranda açılır. Görüntü kaydedilmez, hiçbir yere gönderilmez.
+**Kamera:** Yalnız ebeveynin gösterdiği QR kodu okumak için ve yalnız o ekranda açılır. Okuma cihazın içinde yapılır; görüntü kaydedilmez, hiçbir yere gönderilmez.
 
 **Satın alma ve reklam:** Moyo Oyun'da uygulama içi satın alma ve reklam yoktur. Dış bağlantılar ve ayarlar ebeveyn kapısının arkasındadır.
 
@@ -88,7 +90,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 ## 3. Moyo Ebeveyn
 
-**Hesap:** Ad, takma ad, simge, e-posta. Şifreniz bizde açık hâlde durmaz; yalnız kimlik doğrulama sağlayıcımızda geri çevrilemez biçimde (özetlenmiş) saklanır.
+**Hesap:** Ad, takma ad, simge, e-posta. Şifreniz bizde açık hâlde durmaz; yalnız kimlik doğrulama sağlayıcımızda geri çevrilemez biçimde (özetlenmiş) saklanır. Google ya da Apple ile girerseniz (isteğe bağlı; Apple yalnız iPhone ve iPad'de): o hesaptaki adınız, e-posta adresiniz (Apple'da isterseniz Apple'ın verdiği gizli iletme adresi) ve sağlayıcının o hesap için verdiği kimlik. Google profil fotoğrafının adresini de gönderir; onu kullanmayız ve göstermeyiz. Şifreniz bize gelmez; rehber, takvim ya da dosyalarınıza erişim istemeyiz. Kullanım Koşullarını kabul edip kaydı tamamlamadan hesap açılmaz; vazgeçerseniz bu bilgiler silinir.
 
 **Aile ve çocuklar:** Aile adı; çocuk profilleri (ad ya da takma ad, simge, yaş grubu; isteğe bağlı cinsiyet ve doğum günü). Ailenize ikinci bir ebeveyn davet edebilirsiniz; o da aile verisini görür.
 
@@ -114,7 +116,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 
 ## 4. Moyo Mercek
 
-**Hesap:** Ad, unvan, e-posta, klinik adı, ekipteki rol.
+**Hesap:** Ad, unvan, e-posta, klinik adı, ekipteki rol. Google ya da Apple ile girişte Moyo Ebeveyn için 3. bölümde yazılanlar aynen geçerlidir.
 
 **Karşılama anketi:** Meslek, karşılaşılan zorluklar, yararlı bulunan özellikler, gelme nedeni. Kimliksiz toplamlar hâlinde ürünü geliştirmek için kullanılır.
 
@@ -131,7 +133,8 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 ## 5. Üç uygulamada ortak kayıtlar
 
 - **Kullanım kayıtları:** Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform ve hangi ekranın ya da özelliğin kullanıldığını gösteren olay adları. Bu kayıtlarda serbest metin, mesaj içeriği ya da sağlık bilgisi yoktur. Kendi sunucumuzda tutulur; üçüncü taraf analiz aracına gitmez. Amaç: hizmetin çalıştığını ölçmek, hataları bulmak, ürünü geliştirmek.
-- **Bildirim kayıtları:** Size giden uygulama içi bildirimler ve okunup okunmadığı. Anlık bildirimin başlığında ya da metninde çocuğunuzun adı geçebilir (ör. "Efe adımı tamamladı"); bu metin Apple'ın bildirim hizmetiyle, Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) telefona iletilir. Bildirim metnine sağlık bilgisi konmaz.
+- **Bildirim kayıtları:** Size giden uygulama içi bildirimler ve okunup okunmadığı. Anlık bildirimin başlığında ya da metninde çocuğunuzun adı geçebilir (ör. "Efe adımı tamamladı"); bu metin Apple'ın bildirim hizmetiyle, Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) telefona iletilir. Bildirim metnine sağlık bilgisi konmaz. Çocuğa giden hatırlatmaların kaydı da tutulur (hangi adım, hangi gün, gönderildi mi ya da neden atlandı).
+- **Trafik kaydı:** Moyo Ebeveyn ve Moyo Oyun'un açıldığı ve aile mesajı gönderildiği zaman ile o andaki IP adresi. Mesajın içeriği bu kayda yazılmaz. Aile içi mesajları barındırdığımız için 5651 sayılı Kanun'un istediği kayıttır; yalnız yetkili makamın usulüne uygun talebinde kullanılır.
 - **Giriş kodu deneme kayıtları:** Kod tahminiyle kötüye kullanımı önlemek için hatalı denemeler IP adresiyle birlikte kısa süre (15 dakika ile 1 gün arası) tutulur.
 - **Onay kayıtları:** Hangi metni (Kullanım Koşulları, aydınlatma metni, açık rızalar) hangi sürümüyle ve ne zaman onayladığınız.
 - **Ekip işlemleri kaydı:** Ekibimizin hesabınızda yaptığı her işlem gerekçesiyle, değiştirilemez bir kayda yazılır.
@@ -150,11 +153,11 @@ Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.t
 
 | Amaç | Hukuki sebep (KVKK) |
 |---|---|
-| Hesap açmak, aileyi ve çocuk profilini kurmak, çocuğun cihazını bağlamak, adım, onay ve ödül akışını, mesajlaşmayı ve oyunu çalıştırmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
+| Hesap açmak ve girişinizi sağlamak (isterseniz Google ya da Apple ile), aileyi ve çocuk profilini kurmak, çocuğun cihazını bağlamak, adım, onay ve ödül akışını, mesajlaşmayı ve oyunu çalıştırmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
 | Üyeliği ve ücretsiz plan sınırını yönetmek | Sözleşmenin ifası (md. 5/2-c) |
 | Kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
 | İçeriksiz kullanım ölçümü, kimliksiz toplamlarla ürün geliştirme | Meşru menfaat (md. 5/2-f) |
-| Ödeme kayıtlarını saklamak, resmî makamların usulüne uygun taleplerini yanıtlamak, KVKK başvurularını yanıtlamak | Hukuki yükümlülük (md. 5/2-ç) |
+| Ödeme kayıtlarını saklamak, resmî makamların usulüne uygun taleplerini yanıtlamak, KVKK başvurularını yanıtlamak, 5651 sayılı Kanun'un istediği trafik kaydını tutmak | Hukuki yükümlülük (md. 5/2-ç) |
 | Onay kayıtlarını ve ekip işlemleri kaydını hak ve savunmalarımız için saklamak | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e) |
 | Uzmanın davetini ebeveyne iletmek (davet e-postası ve davet kaydı) | Meşru menfaat (md. 5/2-f) |
 | Hizmetle ilgili bildirimleri ve e-postaları göndermek (doğrulama, şifre sıfırlama, hatırlatma, hesap bilgisi) | Sözleşmenin ifası (md. 5/2-c) |
@@ -171,7 +174,7 @@ Her işlemin ayrıntılı dayanağı ilgili aydınlatma metnindedir. Açık rız
 - Çocuk yalnız kendi ailesiyle yazışır; yabancıyla iletişim kurabileceği bir alan yoktur.
 - Oyunda reklam ve satın alma yoktur. Dış bağlantılar ebeveyn kapısının arkasındadır.
 - Moyo Oyun'da ve çocuğa ait verilerde üçüncü taraf analiz, reklam ya da izleme aracı kullanılmaz. Oyun verisi reklam ya da analiz için kimseye verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır. Kullanım kayıtları yalnız kendi sunucumuzda tutulur (5. bölüm).
-- Çocuğun cihazına anlık bildirim yalnız ebeveyn Moyo Ebeveyn'den açarsa gider; bu bildirim genel bir metin taşır ve günde en çok bir kez gelir.
+- Çocuğun cihazına anlık bildirim yalnız ebeveyn Moyo Ebeveyn'den açarsa gider: ara sıra genel bir haber ya da ebeveynin seçtiği saatte adım hatırlatması. Sıklığı sınırlıdır; ebeveyn ayarlar ve duraklatabilir. Metin geneldir; rutin ya da macera adı, not ya da kişi adı taşımaz.
 - Çocuğa oyunun içinde, yaşına uygun dille kısa bir bilgi gösterilir (`aydinlatma-cocuk`).
 - Veli, çocuğun verisini Moyo Ebeveyn'den görür ve düzeltir; cihaz bağlantısını kapatabilir; hesabını silerek (ailede başka ebeveyn yoksa) aileyi ve çocuk profillerini silebilir; tek bir çocuk profilinin ya da yalnız oyun yedeğinin silinmesini başvuruyla isteyebilir (13. bölüm); çocuk adına KVKK başvurusu yapabilir.
 - Çocuğun verisi bir uzmanla yalnız velinin açık rızasıyla paylaşılır.
@@ -213,7 +216,7 @@ Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 
 **Yurt dışı:** Bu sağlayıcıların bazı sunucuları Türkiye dışındadır. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
-**Apple ve Google:** App Store'dan ya da (Android sürümünde) Google Play'den satın aldığınızda satıcı Apple ya da Google'dır; ödeme bilgileriniz onların kendi gizlilik politikasına tabidir.
+**Apple ve Google:** App Store'dan ya da (Android sürümünde) Google Play'den satın aldığınızda satıcı Apple ya da Google'dır; ödeme bilgileriniz onların kendi gizlilik politikasına tabidir. **Google ya da Apple ile giriş (isteğe bağlı):** düğmeye dokununca o şirketin kendi giriş ekranı açılır. Girişte Google ve Apple, sizin onlardaki hesabınız bakımından bağımsız veri sorumlusudur; bu yüzden yukarıdaki tabloda değil burada yazılıdır. Orada verdiğiniz bilgiler ve hangi uygulamaya girdiğiniz bilgisi o şirketin gizlilik politikasına tabidir. Giriş sırasında onlara çocuğunuza, ailenize ya da danışanlara ait bilgi göndermeyiz. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
 
 **Kanuni zorunluluk:** Mahkeme, savcılık ya da yetkili bir kamu kurumunun usulüne uygun talebi olursa veriyi yalnız talep kapsamında paylaşırız. Kanun yasaklamıyorsa sizi bilgilendiririz.
 
@@ -240,6 +243,8 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Ekip işlemleri kaydı | 5 yıl; silinen kullanıcının e-postası bu kayda yazılmaz |
 | Abonelik ve ödeme kayıtları | 10 yıl (vergi ve ticaret mevzuatının istediği süre) |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
+| Çocuğa hatırlatma kayıtları | Kısa süre; kendiliğinden silinir |
+| Trafik kaydı (IP ve zaman) | 1 yıl (5651 sayılı Kanun); hesap silinse de bu süre dolunca silinir |
 | Kullanım kayıtları | 25 ay; sonra yalnız kimliksiz toplamlar kalır |
 | KVKK başvuru kayıtları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl; istenmeyen (spam) iletiler 30 gün |
@@ -250,6 +255,7 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 
 - **Moyo Ebeveyn ve Moyo Mercek:** Moyo Ebeveyn'de Aile › Hesap › Hesabımı sil, Moyo Mercek'te Hesap › Hesabı sil. Ailede başka ebeveyn yoksa aile, çocuk profilleri ve onlara bağlı her şey (rutinler ve adımlar, mesajlar, fotoğraflar, ses kayıtları, İnci ve taş hareketleri, oyun yedekleri, uzman paylaşımları ve uzmanın bu çocuklar için tuttuğu notlar, hedefler ve takip planı) silinir. Başka ebeveyn varsa aile onda kalır, yalnız sizin hesabınız silinir. Tek kişilik klinikte klinik ve kayıtları silinir; ekipte başka uzman varsa klinik kalır.
 - **Moyo Oyun:** Çocuğun ayrı hesabı yoktur. Ebeveyn, Moyo Ebeveyn'den çocuğun cihaz bağlantısını kaldırabilir ya da hesabını silerek (ailede başka ebeveyn yoksa) aileyi silebilir; oyunun bağlantısı kapanır. Bir çocuğun profilini ya da yalnız oyun yedeğini silmek isterseniz aşağıdaki yoldan başvurabilirsiniz; en geç 30 gün içinde sileriz.
+- **Google ya da Apple ile girdiyseniz:** şifreniz yoksa silmeden önce kimliğinizi doğrulamak için aynı yolla yeniden giriş istenir. Apple ile girdiyseniz silerken uygulamamızın Apple'daki giriş iznini de kaldırmaya çalışırız; kaldırılamazsa hesabınız yine silinir, izni Apple Kimliği ayarlarınızdan da kaldırabilirsiniz.
 - **Uygulamayı kaldırmak silmez:** Uygulamayı telefonunuzdan kaldırmak hesabınızı ve kayıtlarınızı silmez. Silmek için yukarıdaki hesap silme yolunu kullanın.
 - **Uygulamayı açmadan:** Uygulamayı açamıyorsanız hesabınıza kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://moyoapp.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz. Saklamak zorunda olduğumuz kayıtları ve sürelerini 12. bölümde yazdık.
 - **Abonelik:** Moyo Mercek'te ücretli paketiniz varsa hesabı silmek aboneliği durdurmaz. Aboneliği iPhone ya da iPad'de Ayarlar › adınız › Abonelikler'den, Android sürümünde Google Play › Ödemeler ve abonelikler'den ayrıca iptal edin.
@@ -275,12 +281,12 @@ Size yalnız hizmetle ilgili e-postalar göndeririz: e-posta doğrulama, şifre 
 
 ## 16. Değişiklikler
 
-Her metnin bir sürümü vardır (v1, v2 …). Yayımlanan bir sürüm değiştirilmez; değişiklik yeni sürümdür ve eski sürümler saklanır.
+Her metnin bir yürürlük tarihi vardır. Yayımlanan metin değiştirilmez; değişiklik yeni yürürlük tarihiyle yayımlanır ve önceki metinler saklanır.
 
 - **Önemli değişiklikte** (ör. yeni bir veri türü, yeni bir amaç, yeni bir yurt dışı sağlayıcı) uygulamayı açtığınızda neyin değiştiğini kısa bir özetle gösteririz. Onay gerektiren metinlerde yeniden onayınızı isteriz.
-- **Küçük değişiklikte** (yazım, açıklama) bu sayfayı güncelleriz ve sürüm tarihini değiştiririz.
+- **Küçük değişiklikte** (yazım, açıklama) bu sayfayı güncelleriz ve yürürlük tarihini değiştiririz.
 
-Yürürlük: [TARİH] · Sürüm: v3
+Yürürlük tarihi: [TARİH]
 
 ## 17. İletişim
 
@@ -315,4 +321,4 @@ E-posta: `destek@moyoapp.com.tr` (kişisel veri başvurularında konu: "KVKK ba�
 21. **Android sürümleri (12 Aralık 2026; `sozlesme/akislar.md` 29):** metin platformdan bağımsız yazıldı; Android'e özgü olanlar (Firebase Cloud Messaging ile bildirim, Moyo Mercek üyeliğinin Google Play'de satışı) "Android sürümünde" diye işaretli. Android sürümleri henüz yayında değil; yayına girmeden önce Google Play veri güvenliği formu, Aileler programı koşulları ve bu satırlar birlikte denetlenmeli. Çocuk uygulaması Android'de bildirim jetonu kaydetmiyor (ayrı karar).
 22. **Tanıtım siteleri (5A. bölüm, 12 Aralık 2026):** çerezsiz sayım bugün çalışıyor; Google Analytics ve Meta pikseli kodda hazır ama kimlikleri girilmediği için yüklenmiyor. Yüklenmeye başlamadan önce yurt dışına aktarımın KVKK md. 9 dayanağı (A2) avukattan alınmalı ve `cerez-tanitim` ile `alt-isleyenler` yeni sürümle güncellenmeli.
 23. **RevenueCat ve Moyo Ebeveyn (10. bölüm, 12 Aralık 2026):** Moyo Ebeveyn ücretsiz olduğu hâlde iPhone ve iPad'de oturum açılınca hesabın rastgele kimliği RevenueCat'e gidiyor (`parent-app/src/billing.tsx`, `src/lib/purchases.ts`). Metin bugünkü ürünü anlatır. Araştırmanın önerisi (ürün kararı 38, b): Moyo Ebeveyn'de bu çağrı kapatılsın, satır yalnız Moyo Mercek'e daralsın (Moyo penceresi); kapatılınca tablo satırı yeni sürümle daraltılır.
-24. **Çocuğa anlık bildirim (7. bölüm, 12 Aralık 2026):** sunucu tarafı uygulandı (K7 B, 22 Kasım 2026); varsayılan kapalı, yalnız ebeveyn açar, günde en çok bir, metin genel. Moyo Oyun'un bu özelliği içeren sürümü TestFlight'ta, App Store'da değil. Mağaza sürümü çıkınca 11 numaralı metinle birlikte denetlenmeli.
+24. **Çocuğa anlık bildirim (7. bölüm, 12 Aralık 2026):** sunucu tarafı uygulandı (K7 B, 22 Kasım 2026); varsayılan kapalı, yalnız ebeveyn açar, günde en çok bir, metin genel. Moyo Oyun'un bu özelliği içeren sürümü TestFlight'ta, App Store'da değil. Mağaza sürümü çıkınca 11 numaralı metinle birlikte denetlenmeli. **22 Aralık 2026:** "günde en çok bir" kalktı; haber + hatırlatma, sayısız yazım (hukuk_notlari 32 Ek). Yeniden açık rıza gerekmez (Aydınlatma Tebliği m. 5/1-b; arastirma-2026-12-22.md 2).

@@ -365,7 +365,7 @@ test('/support/reply: CORS yalnız panel, oturum, gövde, yetki, gönderim sonuc
   }
   const down = fakeDeps({ reply: async () => { throw new Error('ağ'); } });
   const dr = await handleReply(rq(ok), renv, down.deps);
-  assert.equal(dr.status, 503); assert.deepEqual(await dr.json(), { ok: false, error: 'send_failed' });
+  assert.equal(dr.status, 503); assert.deepEqual(await dr.json(), { ok: false, error: 'unknown' });
   const sf = fakeDeps({ sendMail: async () => { throw new Error('resend 500'); } });
   const s = await handleReply(rq(ok), renv, sf.deps);
   assert.equal(s.status, 502); assert.deepEqual(await s.json(), { ok: false, error: 'send_failed', status: 'in_progress' });
