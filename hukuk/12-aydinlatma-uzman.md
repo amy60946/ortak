@@ -1,5 +1,5 @@
 # Moyo Mercek Uzman Aydınlatma Metni
-| Anahtar | aydinlatma-uzman | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | aydinlatma-uzman | Sürüm | v4 | Durum | Toplu güncelleme taslağı (23 Aralık 2026; yayımlanmadı) |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): kayıt ekranında onay düğmesinden önce bağlantı (aydınlatma için onay kutusu yoktur, yalnız gösterildiği kaydedilir); Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 3, 4, 5, 8, 9, 10, 11, 12, 13, 14; Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ; Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Sözleşme: `22-uzman-hizmet-sozlesmesi.md`. Hukuki görüş değildir.
@@ -10,6 +10,7 @@
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; Android sürümü için Google, açmadan silmede doğrulama iletisi, cihazda kalanlar, "Hesap" yolu; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (4.5) (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
+> 23 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari Y; akislar 33): Google ve Apple ile giriş: 2.1, 2. bölüm tablosu, 4.5 sağlayıcı satırları. Danışana ait bilgi sağlayıcılara gitmez. Yayımlanmadı; Oguz onayı bekler.
 
 ## Kısaca
 
@@ -40,12 +41,12 @@
 
 ## 2. İşlediğimiz kişisel veriler ve toplama yöntemi
 
-2.1. Aşağıdaki verileri, siz Moyo Mercek'e (iPhone, iPad ya da web) girdiğinizde ve uygulamayı kullandıkça otomatik yollarla; üyelik bilgisini ayrıca Apple'dan (Android sürümünde Google Play'den) ve RevenueCat'ten gelen bildirimlerle topluyoruz.
+2.1. Aşağıdaki verileri, siz Moyo Mercek'e (iPhone, iPad ya da web) girdiğinizde ve uygulamayı kullandıkça otomatik yollarla; üyelik bilgisini ayrıca Apple'dan (Android sürümünde Google Play'den) ve RevenueCat'ten gelen bildirimlerle topluyoruz. Google ya da Apple ile girmeyi seçerseniz ad, e-posta ve hesap kimliğinizi o sağlayıcıdan alırız.
 
 | Kategori | Veriler | Nereden |
 |---|---|---|
-| Kimlik | Ad soyad, unvan | Kayıt ve profil ekranı |
-| İletişim | E-posta adresi | Kayıt ekranı |
+| Kimlik | Ad soyad, unvan; Google ya da Apple ile girerseniz sağlayıcının verdiği hesap kimliği (Google profil fotoğrafının adresini de gönderir, kullanmayız) | Kayıt ve profil ekranı; siz seçerseniz Google ya da Apple (Apple yalnız iPhone ve iPad'de) |
+| İletişim | E-posta adresi (Apple ile girişte isterseniz Apple'ın verdiği gizli iletme adresi) | Kayıt ekranı; siz seçerseniz Google ya da Apple |
 | Mesleki bilgi | Klinik adı, çalışma biçimi (bireysel / klinik), çalıştığınız klinikler ve her birindeki rolünüz (sahip / üye), kliniğe katılma tarihi, sizi ekibe ekleyen uzmanın adı, kişisel kodunuz ve ekibe katılma istekleri, size atanan ya da sorumlusu olduğunuz aileler | Kayıt, ekip istekleri, klinik sahibinin atamaları |
 | Hesap güvenliği | Şifre (yalnız kimlik doğrulama sağlayıcısında, geri çevrilemez biçimde özetlenmiş; biz göremeyiz), oturum bilgileri, kod deneme kayıtları (IP adresi dahil) | Giriş ve kod ekranları |
 | Karşılama anketi | Mesleğiniz, ailelerle çalışırken zorlandığınız alanlar, işinize yarayacak özellikler, Moyo Mercek'e geliş nedeniniz (yalnız klinik sahibine sorulur); anketi ya da bir adımını geçtiyseniz bu bilgi | İlk girişte bir kez gösterilen anket ekranı; her adım "Geç" ile atlanabilir |
@@ -97,6 +98,8 @@
 
 Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçlarıyla kullanmaz. Verinizi paylaştığımız bu sağlayıcılar, verinizi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür; bunu her biriyle yaptığımız sözleşme (veri işleme ve gizlilik şartları) güvence altına alır. Alıcı grupları: barındırma ve veritabanı hizmeti, uygulama mağazası ve bildirim hizmeti, üyelik doğrulama hizmeti, e-posta hizmeti, barındırma ve e-posta yönlendirme hizmeti.
 
+**Google ya da Apple ile giriş (siz seçerseniz).** Düğmeye dokununca o şirketin kendi giriş ekranı açılır. Girişte Google ve Apple, sizin onlardaki hesabınız bakımından bağımsız veri sorumlusudur (yukarıdaki tabloda değildir); orada verdiğiniz bilgiler ve hangi uygulamaya girdiğiniz bilgisi onların gizlilik koşullarına tabidir. Bize ad, e-posta ve hesap kimliği gelir; Google profil fotoğrafınızın adresini de gönderir, onu kullanmayız. Giriş sırasında onlara danışanlarınıza, ailelere ya da notlarınıza ait bilgi göndermeyiz.
+
 4.6. **Yetkili merciler.** Mahkeme, savcılık ya da yetkili kamu kurumunun usulüne uygun talebi hâlinde verileriniz, talep kapsamıyla sınırlı olarak bu mercilere aktarılabilir; kanunen yasak değilse sizi bilgilendiririz (md. 5/2-ç, md. 8). Gerçeğe aykırı beyan ya da kötüye kullanım hâlinde ilgili kayıtlar yetkili mercilerle paylaşılabilir (Uzman Hizmet Sözleşmesi).
 
 4.7. **İşletme devri.** Platformun birleşmesi, devri ya da varlık satışı hâlinde verileriniz, aynı amaçlarla ve aynı koruma düzeyiyle devralan tarafa aktarılabilir; sizi önceden bilgilendiririz ve hesabınızı silme hakkınız saklıdır.
@@ -107,7 +110,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 
 5.1. Hizmet sağlayıcılarımızın sunucuları yurt dışında bulunabilir (madde 4.5'teki "Konum" sütunu). Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Veritabanımızın bulunduğu bölge: Frankfurt, Almanya; AB bölgesi.
 
-5.2. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
+5.2. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
 
 ## 6. Kimliğiniz ve unvanınız
 
