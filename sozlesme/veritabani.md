@@ -1184,7 +1184,7 @@ Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `appl
 
 İpuçları (`hint`): `name_required`, `practice_required`, `clinician_account`, `parent_account`, `not_social_signup`.
 
-**Öneri (uygulanmadı):** `proposed/20261223210000_social_signup_cleanup.sql` günlük iş `social_signup_cleanup()` (7 günden eski yarım Google / Apple kayıtlarını siler; uygulamalardan çağrılamaz; `akislar.md` 33).
+**Uygulandı 23 Aralık 2026:** `migrations/20261223210000_social_signup_cleanup.sql` günlük iş `social_signup_cleanup()` (7 günden eski yarım Google / Apple kayıtlarını siler; uygulamalardan çağrılamaz; `akislar.md` 33).
 
 ## 55. Tanıtım e-postası izni (`migrations/20261223140000_marketing_consent.sql`, uygulandı 23 Aralık 2026; test `test_marketing_consent.sql`; akış `akislar.md` 34)
 

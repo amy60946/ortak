@@ -1,4 +1,4 @@
--- Yarım Google / Apple kayıtlarının süreli silinmesi (proposed/20261223210000_social_signup_cleanup.sql)
+-- Yarım Google / Apple kayıtlarının süreli silinmesi (migrations/20261223210000_social_signup_cleanup.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$
