@@ -52,7 +52,7 @@ select tst.check(not exists (select 1 from tst.space s left join public.game_ite
 select tst.check(not exists (select 1 from tst.space s join public.game_items g using (item_id)
                              where g.price <> s.price or g.min_level <> s.min_level),
                  'her uzay eşyasının fiyatı ve seviyesi items.json ile aynı');
-select tst.check((select count(*) from public.game_items) = 76, 'katalog 67 + 9 = 76 eşya');
+select tst.check((select count(*) from public.game_items) = 103, 'katalog 67 + 9 uzay + 27 yeni = 103 eşya');
 select tst.check((select price from public.game_items where item_id = 'outfit_chicken') = 80
                  and (select min_level from public.game_items where item_id = 'hat_bucket') = 1, 'eski eşyalar değişmedi');
 
