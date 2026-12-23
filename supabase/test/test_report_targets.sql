@@ -1,4 +1,4 @@
--- Sayısal hedefler (proposed/20261222180000_report_targets.sql; rapor.md §15): yetki ve RLS, sunucunun doldurdukları, kurallar,
+-- Sayısal hedefler (migrations/20261222180000_report_targets.sql; rapor.md §15): yetki ve RLS, sunucunun doldurdukları, kurallar,
 -- başka klinik ve aile göremez, paylaşım bitince kapanır, davranış silinince silinir
 \set ON_ERROR_STOP on
 
