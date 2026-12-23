@@ -50,6 +50,8 @@ select tst.as_user('00000000-0000-0000-0000-0000000000a1', tst.amr('password', i
 select tst.check(not public.recent_password_login() and tst.hint('select public.delete_account()') = 'recent_login_required', '25 dakika önceki şifre girişi yetmez');
 select tst.as_user('00000000-0000-0000-0000-0000000000a1', tst.amr('otp', interval '1 minute'));
 select tst.check(tst.hint('select public.delete_account()') = 'recent_login_required', 'e-posta bağlantısıyla açılan oturum yetmez (şifre girilmedi)');
+select tst.as_user('00000000-0000-0000-0000-0000000000a1', tst.amr('oauth', interval '1 minute'));
+select tst.check(public.recent_password_login(), 'Google ile yeniden giriş sayılır (şifresiz hesap)');
 select tst.as_user('00000000-0000-0000-0000-0000000000a1', '[{"method":"password","timestamp":"yarın"}, "password", {"method":"password"}]'::jsonb);
 select tst.check(tst.hint('select public.delete_account()') = 'recent_login_required', 'bozuk amr kayıtları sayılmaz');
 select tst.as_user('00000000-0000-0000-0000-0000000000a1', tst.amr('password', interval '-1 hour'));

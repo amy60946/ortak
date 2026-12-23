@@ -1163,9 +1163,23 @@ Haftalık hedef işlevleri Türkiye gününü kullanır (`tr_today()`); `clinic_
 
 | Tablo | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
-| `clinic_report_targets` | Uzmanın Davranış trendi raporundaki bir konu için sayısal hedefi | `clinic_id`, `link_id`, `behavior_id` **ya da** `routine_id` (`tasks.routine_id`), `measure` (`frequency` / `abc` / `duration` / `rate`), `bound` (`max` / `min`), `value` (0–999, oranda ≤ 100, bir ondalık), `streak_weeks` (1–12), `review_on`, `created_by` | K | K; **P okumaz** |
+| `clinic_report_targets` | Uzmanın Davranış trendi raporundaki bir konu için sayısal hedefi | `clinic_id`, `link_id`, `behavior_id`, `routine_id` (`tasks.routine_id`) **ya da** `task_id` (tek adım; üçünden yalnız biri), `measure` (`frequency` / `abc` / `duration` / `rate`), `bound` (`max` / `min`), `value` (0–999, oranda ≤ 100, bir ondalık), `streak_weeks` (1–12), `review_on`, `created_by` | K | K; **P okumaz** |
 
 - Ayrı tablo olmasının nedeni: aile `clinic_target_behaviors` satırlarını doğrudan okuyabilir; oraya eklenen sütun aileye açılırdı.
 - Konu başına tek satır (`unique (behavior_id)`, `unique (link_id, routine_id)`); yeni hedef `upsert`, var olan hedef kimliğiyle `update` edilir (günü geçmiş hedefin değeri düzeltilebilsin). Rutinde `measure = 'rate'`, `bound = 'min'`.
-- Tetikleyici `clinic_report_targets_guard`: paylaşım ve klinik hedef davranıştan alınır; konu değişmez (`target_topic_fixed`); rutin bu çocuğa atanmış olmalı (`routine_not_found`); yetkisi olmayan kullanıcı kaydın varlığını hatadan öğrenemez; gün yazılırken bugün … 2 yıl (`target_date_invalid`).
+- Tetikleyici `clinic_report_targets_guard`: paylaşım ve klinik hedef davranıştan alınır; konu değişmez (`target_topic_fixed`); rutin bu çocuğa atanmış olmalı (`routine_not_found`), adım da öyle (`task_not_found`); yetkisi olmayan kullanıcı kaydın varlığını hatadan öğrenemez; gün yazılırken bugün … 2 yıl (`target_date_invalid`).
 - Hedef davranış, paylaşım ya da klinik silinince silinir. RLS hedef davranışla aynı (seçili alanın uzmanı, görünür paylaşım).
+
+## 54. Google ile kayıt (`proposed/20261223100000_social_signup.sql`, 23 Aralık 2026; **ÖNERİ, uygulanmadı**; test `test_social_signup.sql`; akış `akislar.md` 33)
+
+Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `apple` ise hesap açmaz.
+
+| İşlev | Ne | Çağıran |
+|---|---|---|
+| `account_kind()` | `parent` / `clinician` / `none` | [P] [K] |
+| `parent_signup_complete(p_name, p_clinic_invite)` | aile + profil; uzman davetini bağlar | [P] |
+| `clinician_signup_complete(p_name, p_title, p_practice, p_clinic_name)` | klinik / bireysel alan + uzman | [K] |
+| `signup_cancel()` | rolü olmayan yarım kaydı siler | [P] [K] |
+| `is_social_signup`, `social_signup_lock` | iç işlevler, uygulamadan çağrılamaz | [S] |
+
+İpuçları (`hint`): `name_required`, `practice_required`, `clinician_account`, `parent_account`, `not_social_signup`.
