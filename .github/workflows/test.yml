@@ -38,7 +38,7 @@ jobs:
       - name: Paylaşım takvimi testleri
         run: node --test tools/paylasim/*.test.mjs
       - name: Edge Function testleri (destek, paylaşım, CORS, dosya temizliği, belge, takvim)
-        run: node --experimental-strip-types --test supabase/functions/support/*.test.ts supabase/functions/social/*.test.ts supabase/functions/cors.test.ts supabase/functions/media-purge/*.test.ts supabase/functions/verify-doc/*.test.ts supabase/functions/calendar-import/*test.ts
+        run: node --experimental-strip-types --test supabase/functions/support/*.test.ts supabase/functions/social/*.test.ts supabase/functions/cors.test.ts supabase/functions/media-purge/*.test.ts supabase/functions/verify-doc/*.test.ts supabase/functions/calendar-import/*test.ts supabase/functions/apple-revoke/*.test.ts
       - name: Ödeme webhook'u testleri; panel için tek dosya güncel mi
         run: |
           node --experimental-strip-types --test supabase/functions/billing-webhook/state.test.ts

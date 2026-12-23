@@ -1068,4 +1068,42 @@ Başlıkta "Veri kaynağı" ve "Karşılaştırma"; sayfa altında ad · dönem 
 
 ### 14.6 Yeni veri isteyenler (öneri, yapılmadı)
 
-Hedef davranış başına sayısal hedef ve hedef çizgisi · olayın şiddeti ve zarar bilgisi · ikinci gözlemci · stratejinin plana uygun uygulandığına dair kısa kontrol listesi. İlki Mercek ile SQL, ötekiler Moyo (ebeveyn) tarafını da ister; kullanıcı kararı bekler.
+Sayısal hedef ve hedef çizgisi yapıldı (§15) · olayın şiddeti ve zarar bilgisi · ikinci gözlemci · stratejinin plana uygun uygulandığına dair kısa kontrol listesi. Kalanlar Moyo (ebeveyn) tarafını da ister; kullanıcı kararı bekler.
+
+## 15. Sayısal hedefler (Oguz'un onayı 22 Aralık 2026: "olur bu şekilde ilerleyelim."; sunucu `proposed/20261222180000_report_targets.sql`, ÖNERİ)
+
+Ayrı bir "Gelişim özeti" raporu **şimdi yapılmaz**, lansmandan sonra ele alınır (aynı karar). Mevcut Davranış trendi raporuna tek ek girer.
+
+**Ne yazılır.** Uzman bir konu (hedef davranış, rutin ya da tek adım) için üç alan girer: hedef değer, ölçüt (art arda 1–12 hafta), hedefe bakılacak gün. Konu başına tek hedef. Moyo değer önermez, puan vermez. Alanlar boş açılır.
+
+**Rakam neyin rakamı.** Hedef davranışta raporun ana ölçümü: Sıklık seçiliyse haftalık toplam sayı, Süre seçiliyse olay başına süre, yalnız ABC ise haftalık olay sayısı (ABC'nin öncül ve sonuç bilgisine rakam konmaz; ekranda hedef değerin yanındaki "i" bunu anlatır). Yön azaltılacaksa "en çok", artırılacaksa "en az". Rutin ve adımda haftalık onay oranı (onaylanan ÷ planlanan), "en az".
+
+**Nereden konur (Oguz onayı 22 Aralık 2026).** (1) Yeni hedef davranış formunun sonunda isteğe bağlı bölüm. (2) Hedef davranışın ayrıntısı, rutin kartı ve adım ayrıntısı. (3) Raporun sonu. Rutin ailenin kabulüyle başladığı için öneri penceresinde sorulmaz. Gerekçe: ölçüt başlangıç verisi görüldükten sonra konur; uzman başlangıcı biliyorsa oluştururken yazabilir.
+
+**Başlangıç hazır.** Hedefi olmayan konuda kaydı tam en az 3 hafta varsa "Başlangıç hazır" satırı çıkar ve o ana kadarki haftaların ortancasını gösterir (karşılaştırma varsa rapordaki başlangıç ve son dönem). Üç hafta Moyo'nun kuralıdır. Bildirim gönderilmez.
+
+**Adlar karışmasın.** Bu kaydın adı "Sayısal hedef"tir. Takip Planı'ndaki "Davranış hedefi" (`clinic_goals`; metin, GAS) ayrı kalır ve bu ekte görünmez. Takip Planı lansmanda kapalı olduğu için uzman aynı hedefi iki yerde yazmaz; plan açılırsa bağ o zaman kararlaştırılır.
+
+**Nerede görünür.** Yalnız uzman görünümünde ve uzman baskısında, raporun sonunda "Sayısal hedefler" tablosu: Konu · Başlangıç · Son dönem · Hedef ve ölçüt · Bakılacak gün · Durum. Hiç hedef yoksa ya da tablo sunucuda yoksa ek görünmez. Aileye giden içerik (v1, v2) ve aile görünümü değişmez; aile bu tabloyu okuyamaz. Açıklama ekranda başlığın yanındaki "i" simgesinde, baskıda tablonun altında tek satır: "Başlangıç ve son dönem aile kayıtlarından hesaplanır. Kaydı eksik haftalar hedefe sayılmaz." Rapor **ekranında** alt bilgi cümlesi ("…kayıtların özetidir…") yok (Oguz, 22 Aralık 2026); yazdırılan ve aileye giden raporda durur.
+
+**Hesap: ikinci bir hesap yok.**
+
+| Alan | Kaynak |
+|---|---|
+| Başlangıç, Son dönem | Raporun karşılaştırdığı iki dönemin ortancası (R2 / R2a); rutinde ilk ve son 4 haftanın onay oranı. Karşılaştırma yoksa "az veri" |
+| Hedefe uyan hafta | Haftalık değer hedefi karşılayan hafta. Kayıtsız hafta ve eksik kayıt haftası (§2.3) hedefe ulaşmış sayılmaz ve diziyi keser |
+| Şu anki dizi | Dönemin son haftasından geriye art arda uyan hafta ("2 / 3 hafta") |
+
+**Durum**, sırayla ilk uyan:
+
+1. Hedef yazıldıktan sonra davranışın kayıt türü ya da yönü değiştiyse "Hedefi yenileyin" (eski sayı yeni ölçümle karşılaştırılmaz).
+2. Karşılaştırma yoksa ya da gün görünümündeyse durum yazılmaz: "Az veri". Dizi ölçütü karşılıyor olsa da böyledir. İstisna tek adım: haftada bir planlanan adım karşılaştırma için gereken 10 planlı güne ulaşmaz, haftalık görünümde dizi dolunca "Ulaşıldı" yazar.
+3. Dizi ölçütü karşılıyorsa "Ulaşıldı".
+4. Son dönem değeri hedefi karşılıyor, dizi dolmadıysa "Hedef düzeyinde, süre dolmadı".
+5. Değilse raporun yön kararı: olumlu "Yaklaşıyor", olumsuz "Uzaklaşıyor", değişmedi "Değişmedi".
+
+Yön hedef davranışta §2.4'ten: azaltılacakta "en çok", artırılacakta "en az"; rutinde hep "en az". Ulaşılmamış hedefin günü geçtiyse günün yanında "günü geçti" yazar.
+
+**Bağlı yerler.** Uzman görünümünde haftalık davranış grafiğinde yatay "Hedef" çizgisi (rutin grafiğinde birden çok rutin tek eksende olduğu için çizilmez). Eylem planında o konunun satırı varsa yeniden bakma günü hedefinki olur ve ölçüte hedef yazılır; hedefin günü geçtiyse planın kendi günü kalır, hedef cümlesi durur. "Verisi az" satırları kendi gününü korur.
+
+**İkinci adım (yapılmadı):** "evdeki uygulama" hedefleri (strateji yazılan olay payı, kayıt tutulan gün). Haftalık tanımları yok; önce §2.3'e hesap kuralı gerekir.
