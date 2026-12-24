@@ -11,7 +11,7 @@ const get = (x: Record<string, unknown> = {}) => membershipMail(ev(x), NOW)!;
 test('başlangıç: plan, dönem, gerçek tutar, yenileme günü, iptal yolu, makbuz notu; marka üstte', () => {
   const m = get();
   assert.equal(m.subject, 'Moyo Mercek Pro üyeliğin başladı');
-  for (const s of ['Plan: Moyo Mercek Pro', 'Dönem: Aylık', 'Tutar: 1.199,99 TL / ay', 'Sonraki yenileme: 24 Ocak 2027', 'Ayarlar › adın › Abonelikler',
+  for (const s of ['Plan: Moyo Mercek Pro', 'Dönem: Aylık', 'Tutar: 1.199,99 TL / ay', 'Sonraki yenileme: 24 Ocak 2027', 'Ayarlar\u00A0›\u00A0adın\u00A0›\u00A0Abonelikler',
     'https://apps.apple.com/account/subscriptions', 'makbuz ya da fatura değildir']) assert.ok(m.text.includes(s), s);
   assert.ok(m.html.includes('https://mercek.moyoapp.com.tr/assets/icon.png') && m.html.includes('>Moyo Mercek</td>'));
 });

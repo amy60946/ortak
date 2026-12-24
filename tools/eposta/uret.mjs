@@ -33,8 +33,7 @@ const NAME = BRAND.name;
 const link = (type) => `{{ if eq $r "${MERCEK_AUTH}" }}${MERCEK_AUTH}?token_hash={{ .TokenHash }}&amp;type=${type}` +
   `{{ else if eq $r "${MOYO_AUTH}" }}${MOYO_AUTH}?token_hash={{ .TokenHash }}&amp;type=${type}{{ else }}{{ .ConfirmationURL }}{{ end }}`;
 const action = (type, label) => mkButton(link(type), label);
-const raw = (type) => `<p class="mk-m" style="margin:18px 0 0;font-size:12px;line-height:18px;color:#5C5C5C">Düğme açılmazsa bu bağlantıyı tarayıcına yapıştır:<br>` +
-  `<a class="mk-m" href="${link(type)}" style="color:#5C5C5C;word-break:break-all">${link(type)}</a></p>`;
+const raw = (type) => mkNote(`Düğme açılmazsa: <a class="mk-m" href="${link(type)}" style="color:#5C5C5C">bu bağlantıyı aç</a>`);
 const ONCE = 'Bağlantı kısa bir süre geçerlidir ve bir kez kullanılır. Süresi geçerse uygulamadan yenisini isteyebilirsin.';
 const FOOT = `Bu e-posta ${NAME} hesabın ({{ .Email }}) için gönderildi.`;
 const IGNORE = `${FOOT} Bu isteği sen yapmadıysan yok sayabilirsin; hesabında bir şey değişmez.`;

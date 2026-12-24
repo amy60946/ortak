@@ -53,7 +53,7 @@ export function mkShell(o: { brand: MkBrand; label?: string; title: string; pre:
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${o.title}</title>
 <style>
 @media (max-width:480px){.mk-p{padding-left:22px !important;padding-right:22px !important}}
-@media (prefers-color-scheme:dark){.mk-bg{background:#0E0E10 !important}.mk-c{background:#1B1B1E !important}.mk-h,.mk-i{background:#27272B !important}.mk-t{color:#F2F2F3 !important}.mk-m{color:#A6A6AC !important}.mk-l{border-color:#3A3A3E !important}.mk-b{background:#F2F2F3 !important}.mk-bt{color:#171717 !important}}
+@media (prefers-color-scheme:dark){.mk-bg{background:#0E0E10 !important}.mk-c{background:#1B1B1E !important}.mk-h,.mk-i{background:#27272B !important}.mk-t{color:#F2F2F3 !important}.mk-m{color:#A6A6AC !important}.mk-l{border-color:#3A3A3E !important}.mk-ic{box-shadow:0 0 0 1px #55555C !important}.mk-b{background:#F2F2F3 !important}.mk-bt{color:#171717 !important}}
 </style></head>
 <body class="mk-bg" style="margin:0;padding:0;background:#EFEFF2;font-family:${MK_FONT}">
 <div style="display:none;max-height:0;overflow:hidden">${o.pre}</div>
@@ -61,7 +61,7 @@ export function mkShell(o: { brand: MkBrand; label?: string; title: string; pre:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 <tr><td class="mk-h mk-p" style="background:${b.tint};border-radius:22px 22px 0 0;padding:20px 32px">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:12px"><img src="${b.icon}" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0;border-radius:10px"></td>
+<td style="padding-right:12px"><img class="mk-ic" src="${b.icon}" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0;border-radius:10px"></td>
 <td class="mk-t" style="font-size:20px;line-height:26px;font-weight:800;letter-spacing:-.2px;color:#171717">${o.label ?? b.name}</td>
 </tr></table>
 </td></tr>
@@ -88,7 +88,7 @@ function planOf(product: unknown) {
 // of: "App Store'un", at: "App Store'da", from: "App Store'dan"
 const STORES: Record<string, { name: string; at: string; url: string; cancel: string }> = {
   APP_STORE: { name: 'App Store', at: 'App Store’da', url: 'https://apps.apple.com/account/subscriptions',
-               cancel: 'iPhone ya da iPad’de Ayarlar › adın › Abonelikler' },
+               cancel: 'iPhone veya iPad’de Ayarlar\u00A0›\u00A0adın\u00A0›\u00A0Abonelikler' },
   PLAY_STORE: { name: 'Google Play', at: 'Google Play’de', url: 'https://play.google.com/store/account/subscriptions',
                 cancel: 'Google Play › profilin › Ödemeler ve abonelikler › Abonelikler' },
 };
@@ -140,7 +140,7 @@ export function membershipMail(e: any, nowMs: number): MembershipMail | null {
       subject = `${plan.name} üyeliğin başladı`;
       lead = 'Teşekkürler. Bütün ailelerinle sınırsız çalışabilirsin.';
       rows = [...base, ...(price ? [['Tutar', `${price} / ${plan.per}`] as [string, string]] : []), ...(ahead ? [['Sonraki yenileme', end] as [string, string]] : []), pay];
-      notes = [`Üyeliğin her dönem kendiliğinden yenilenir. İstediğin zaman iptal edebilirsin: ${store.cancel}. İptal edince ödediğin dönemin sonuna kadar açık kalır.`, receipt];
+      notes = ['Üyeliğin her dönem kendiliğinden yenilenir. İptal edersen ödediğin dönemin sonuna kadar açık kalır.', `İptal yolu: ${store.cancel}.`, receipt];
       break;
     case 'changed': {
       const next = planOf(e.new_product_id)!;
@@ -154,7 +154,7 @@ export function membershipMail(e: any, nowMs: number): MembershipMail | null {
       subject = 'Üyeliğin yenilenmeye devam edecek';
       lead = 'İptalini geri aldın, üyeliğin kesintisiz sürüyor.';
       rows = [...base, ['Sonraki yenileme', end], pay];
-      notes = [`İstediğin zaman yeniden iptal edebilirsin: ${store.cancel}.`];
+      notes = [`İptal yolu: ${store.cancel}.`];
       break;
     case 'canceled':
       subject = 'Üyeliğin yenilenmeyecek';

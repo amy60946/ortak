@@ -116,7 +116,7 @@ export function mkShell(o: { brand: MkBrand; label?: string; title: string; pre:
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${o.title}</title>
 <style>
 @media (max-width:480px){.mk-p{padding-left:22px !important;padding-right:22px !important}}
-@media (prefers-color-scheme:dark){.mk-bg{background:#0E0E10 !important}.mk-c{background:#1B1B1E !important}.mk-h,.mk-i{background:#27272B !important}.mk-t{color:#F2F2F3 !important}.mk-m{color:#A6A6AC !important}.mk-l{border-color:#3A3A3E !important}.mk-b{background:#F2F2F3 !important}.mk-bt{color:#171717 !important}}
+@media (prefers-color-scheme:dark){.mk-bg{background:#0E0E10 !important}.mk-c{background:#1B1B1E !important}.mk-h,.mk-i{background:#27272B !important}.mk-t{color:#F2F2F3 !important}.mk-m{color:#A6A6AC !important}.mk-l{border-color:#3A3A3E !important}.mk-ic{box-shadow:0 0 0 1px #55555C !important}.mk-b{background:#F2F2F3 !important}.mk-bt{color:#171717 !important}}
 </style></head>
 <body class="mk-bg" style="margin:0;padding:0;background:#EFEFF2;font-family:${MK_FONT}">
 <div style="display:none;max-height:0;overflow:hidden">${o.pre}</div>
@@ -124,7 +124,7 @@ export function mkShell(o: { brand: MkBrand; label?: string; title: string; pre:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 <tr><td class="mk-h mk-p" style="background:${b.tint};border-radius:22px 22px 0 0;padding:20px 32px">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:12px"><img src="${b.icon}" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0;border-radius:10px"></td>
+<td style="padding-right:12px"><img class="mk-ic" src="${b.icon}" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0;border-radius:10px"></td>
 <td class="mk-t" style="font-size:20px;line-height:26px;font-weight:800;letter-spacing:-.2px;color:#171717">${o.label ?? b.name}</td>
 </tr></table>
 </td></tr>
@@ -175,8 +175,8 @@ export function buildInviteEmail(m: InviteMail, e: MailEnv): Built {
 
   const strong = (v: string) => `<strong>${esc(v)}</strong>`;
   const install = e.storeUrl
-    ? `${mkLink(esc(e.storeUrl), `App Store'dan ${esc(brand)} uygulamasını yükleyin`)}.`
-    : `App Store'dan ${esc(brand)} uygulamasını yükleyin.`;
+    ? `${mkLink(esc(e.storeUrl), `App Store’dan ${esc(brand)} uygulamasını yükleyin`)}.`
+    : `App Store’dan ${esc(brand)} uygulamasını yükleyin.`;
   const html = mkShell({
     brand: { ...MK_MOYO, name: esc(brand) }, title: esc(subject), pre: `Davet kodunuz: ${esc(m.code)} · ${esc(until)} tarihine kadar geçerli`,
     heading: 'Uzmanınızdan davet var',
@@ -184,7 +184,7 @@ export function buildInviteEmail(m: InviteMail, e: MailEnv): Built {
       mkCode('Davet kodunuz', esc(m.code), `${esc(until)} tarihine kadar geçerli`) +
       mkSteps([link ? 'Aşağıdaki düğmeyle daveti açın.' : install,
         'Uygulamayı açın; <strong>davet kodu sorulduğunda</strong> bu kodu yazın.',
-        'Hesabınız varsa: <strong>Aile › Hesap › Kod gir</strong> bölümüne kodu yazın.']) +
+        'Hesabınız varsa: <strong>Aile\u00A0›\u00A0Hesap\u00A0›\u00A0Kod\u00A0gir</strong> bölümüne kodu yazın.']) +
       (link ? mkButton(esc(link), 'Daveti aç') : e.storeUrl ? mkButton(esc(e.storeUrl), `${esc(brand)} uygulamasını yükle`) : '') +
       mkNote('Hangi çocuğunuzu paylaşacağınıza siz karar verirsiniz; paylaşımı istediğiniz an durdurabilirsiniz.'),
     foot: `Bu e-postayı ${esc(name)} sizin için ${esc(brand)} üzerinden gönderdi. Yanıtlarsanız yanıtınız doğrudan uzmanınıza gider. ` +

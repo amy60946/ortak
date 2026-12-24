@@ -177,6 +177,6 @@ test('ad, unvan ya da klinik adı temizlikten sonra boşsa yansız metin (yenide
 
 test('marka: simge (sabit PNG) ve ad üstte; izleme adresi yok', () => {
   const b = buildInviteEmail(inv, env);
-  assert.ok(b.html.includes('<img src="https://moyoapp.com.tr/img/apple-touch-icon.png"') && b.html.includes('>Moyo</td>'));
+  assert.ok(b.html.includes('src="https://moyoapp.com.tr/img/apple-touch-icon.png"') && b.html.includes('>Moyo</td>'));
   assert.equal((b.html.match(/<img /g) ?? []).length, 1);
 });
