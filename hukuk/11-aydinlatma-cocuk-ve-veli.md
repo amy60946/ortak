@@ -86,7 +86,7 @@
 | Yetkili kurumların usulüne uygun talepleri | md. 5/2-a ve md. 5/2-ç |
 
 
-Çocuğunuzun verisini reklam, pazarlama ya da profil çıkarma için kullanmayız, satmayız.
+Çocuğunuzun verisini reklam, pazarlama ya da çocuk hakkında profil çıkarmak için kullanmayız, satmayız. Tek otomatik ayar şudur: oyun, bir maceranın son 4 haftada yarıdan az yapıldığını cihazın içinde sayar ve o macerada haftada en çok bir kez "çift yıldızla bir daha dene" teklifi gösterir. Bu sayı sunucuya gönderilmez, kimseye gösterilmez, çocuk hakkında bir değerlendirme ya da karar sayılmaz; sunucuya yalnız teklife verilen yanıt gider (4. bölüm).
 
 ### 6. Verileri kim görür
 
@@ -113,7 +113,7 @@
 - Uygulama içi satın alma yoktur. Oyunda ödeme ekranı ya da satın alma bağlantısı da yoktur. İnci parayla alınamaz; yalnız sizin onayladığınız maceralarla (ve bir kez hoş geldin hediyesi olarak) kazanılır.
 - Üçüncü taraf analiz, reklam ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır. Kullanım kayıtları yalnız kendi sunucumuzda tutulur.
 - Oyundan dışarıya giden her bağlantı ebeveyn kapısının arkasındadır (7.2).
-- Çocuğunuzun verisiyle profil çıkarmayız, veriyi kimseye satmayız.
+- Çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
 
 ### 9. Ne kadar süre saklıyoruz
 
@@ -148,7 +148,7 @@ Yürürlük tarihi: [TARİH]
 > Oyunda dışarıya açılan her bağlantı ve ayar, büyüğünün çözebileceği bir soruyla korunur.
 > Merak ettiğin ya da canını sıkan bir şey olursa ailene söyle.
 
-Gösterim: büyük yazı, kısa satırlar, oyunun sesli okumasıyla (ses dosyası eksik kalmasın: game-app `build_voice.py --missing`). Altta veliler için "Velilere tam metin" bağlantısı (Kısım A).
+<!-- iç -->Gösterim: büyük yazı, kısa satırlar, oyunun sesli okumasıyla (ses dosyası eksik kalmasın: game-app `build_voice.py --missing`). Altta veliler için "Velilere tam metin" bağlantısı (Kısım A).<!-- /iç -->
 
 ## Avukata notlar
 

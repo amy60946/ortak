@@ -95,7 +95,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Serbest metin alanlarına tanı, ilaç ya da sağlık bilgisi yazmamanızı isteriz. Yine de bu alanlara yazılanlar dahil bütün kayıtlarınız korunur: başka aileler göremez, bir uzmana yalnız açık rızanızla açılır.
 
-**Tanışma yanıtları:** İlk kurulumda verdiğiniz yanıtlar (hedefler, bizi nereden duyduğunuz, çocuğun düzeni, geçen haftaki bazı günlük davranışların ne sıklıkta olduğu, ilgi alanları, motive edenler gibi). Bunları uygulamayı size göre ayarlamak, size destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanırız.
+**Tanışma yanıtları:** İlk kurulumda verdiğiniz yanıtlar (hedefler, bizi nereden duyduğunuz, çocuğun düzeni, ilgi alanları, motive edenler gibi). Çocuğun sağlığına, aldığı sağlık hizmetine ya da davranışlarının sıklığına ilişkin yanıt saklamayız. Bunları uygulamayı size göre ayarlamak, size destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanırız.
 
 **Uzman paylaşımı ve takip planı:** Uzmanla paylaşım onaylarınız (hangi metnin hangi sürümünü, ne zaman onayladığınız); uzmanın gönderdiği takip planını uygulama kayıtlarınız ("bugün uyguladım", zorluk derecesi, uygulayamama nedeni). Ayrıntı 8. bölümde.
 
@@ -337,7 +337,7 @@ values ('aydinlatma-ebeveyn', 'v6', 'Moyo Ebeveyn Aydınlatma Metni', '{parent}'
 | **Rutin ve ödül kayıtları** | Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri; onay ya da ret kararınız ve isteğe bağlı notunuz; İnci (oyun içi puan) hareketleri; Güneş Taşı hareketleri (taş düşürürken yazdığınız neden dahil); ödülleriniz ve çocuğun ödül istekleri; kendi adımlarınız, Güneş Taşlarınız ve çocuğunuza oyunda gönderdiğiniz hediyeler |
 | **Mesajlar** | Siz ve çocuğunuz arasındaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar; okundu bilgisi |
 | **Davranış kayıtları ve olaylar** | Davranış kaydı: öncesi, davranış, sonucu, sizin verdiğiniz şiddet derecesi (1–5) ve isteğe bağlı ses kaydı. Davranış olayı (uzmanınızın tanımladığı hedef davranış için bildirdiğiniz): zaman, sayı ya da süre, öncesi ve sonrası, denediğiniz strateji, çocuğun tepkisi (1–5) ve yazdığınız açıklama. Derece ve tepki sizin gözleminizdir; puan ya da tanı değildir. |
-| **Tanışma yanıtları** | İlk kurulumdaki sorular: hedefleriniz, bizi nereden duyduğunuz, rutin ve hatırlatma yüzünden tartışma sıklığı, çocuğun günlük düzeni, geçen hafta bazı günlük davranışların sıklığı (ör. sırasını beklemekte ya da bir işten ötekine geçerken zorlanma), çocuğun bir uzmanla çalışıp çalışmadığı, çocuk için hedefleriniz, ilgi alanları, onu motive eden şeyler. Yanıtlar hazır seçeneklerdir; tanı ya da ilaç sorulmaz. |
+| **Tanışma yanıtları** | İlk kurulumdaki sorular: hedefleriniz, bizi nereden duyduğunuz, rutin ve hatırlatma yüzünden tartışma sıklığı, çocuğun günlük düzeni, çocuk için hedefleriniz, ilgi alanları, onu motive eden şeyler. Yanıtlar hazır seçeneklerdir; tanı, ilaç, çocuğun çalıştığı uzman ya da davranışlarının sıklığına ilişkin yanıt saklanmaz. |
 | **Uzmanla ilgili kayıtlar** | Hangi çocuğu hangi uzmanla paylaştığınız; onaylarınızın metin sürümü ve zamanı; önceki uzman kayıtlarının aktarım izni; uzmanın rutin ve adım önerilerine verdiğiniz kararlar; uzmanın açtığı randevulara verdiğiniz yanıt ("Geleceğiz" / "Uygun değil") ve notunuz; takip planında "Bugün uyguladım" kayıtlarınız, bildirdiğiniz zorluk (1–5) ve uygulayamama nedeni. Zorluk bildirimi puan değildir. |
 | **Uzmanın davetle getirdiği bilgiler** | Uzman sizi davet ederken adınızı, e-posta adresinizi ve çocuğunuzun adını ve yaş grubunu girmiş olabilir (bkz. 5.4) |
 | **Abonelik** | Moyo Ebeveyn ücretsizdir; yalnız daha önce App Store'dan satın alınmış bir abonelik varsa: plan, dönem sonu, abonelik durumu, mağaza işlem kimliği. **Kart bilgileriniz bize gelmez; Apple'da kalır.** iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliği abonelik hizmetine (RevenueCat) iletilir (bkz. 5.5). |
@@ -591,7 +591,7 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 | Yetkili kurumların usulüne uygun talepleri | md. 5/2-a ve md. 5/2-ç |
 
 
-Çocuğunuzun verisini reklam, pazarlama ya da profil çıkarma için kullanmayız, satmayız.
+Çocuğunuzun verisini reklam, pazarlama ya da çocuk hakkında profil çıkarmak için kullanmayız, satmayız. Tek otomatik ayar şudur: oyun, bir maceranın son 4 haftada yarıdan az yapıldığını cihazın içinde sayar ve o macerada haftada en çok bir kez "çift yıldızla bir daha dene" teklifi gösterir. Bu sayı sunucuya gönderilmez, kimseye gösterilmez, çocuk hakkında bir değerlendirme ya da karar sayılmaz; sunucuya yalnız teklife verilen yanıt gider (4. bölüm).
 
 ### 6. Verileri kim görür
 
@@ -618,7 +618,7 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 - Uygulama içi satın alma yoktur. Oyunda ödeme ekranı ya da satın alma bağlantısı da yoktur. İnci parayla alınamaz; yalnız sizin onayladığınız maceralarla (ve bir kez hoş geldin hediyesi olarak) kazanılır.
 - Üçüncü taraf analiz, reklam ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır. Kullanım kayıtları yalnız kendi sunucumuzda tutulur.
 - Oyundan dışarıya giden her bağlantı ebeveyn kapısının arkasındadır (7.2).
-- Çocuğunuzun verisiyle profil çıkarmayız, veriyi kimseye satmayız.
+- Çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
 
 ### 9. Ne kadar süre saklıyoruz
 
@@ -653,7 +653,6 @@ Yürürlük tarihi: [TARİH]
 > Oyunda dışarıya açılan her bağlantı ve ayar, büyüğünün çözebileceği bir soruyla korunur.
 > Merak ettiğin ya da canını sıkan bir şey olursa ailene söyle.
 
-Gösterim: büyük yazı, kısa satırlar, oyunun sesli okumasıyla (ses dosyası eksik kalmasın: game-app `build_voice.py --missing`). Altta veliler için "Velilere tam metin" bağlantısı (Kısım A).
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
   requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null
