@@ -266,6 +266,32 @@ Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle an
 
 **Öneri motoru:** `insight_run()` her gece 04.13'te (pg_cron `insight-nightly`, `13 1 * * *` UTC) açık kuralları tek tek çalıştırır; bir kuralın hatası ötekileri durdurmaz ve `last_run.errors` içinde görünür. Aynı bulgu ikinci satır açmaz, sayacı artar; sorun düzelince kendiliğinden kapanır, geri gelirse yeniden açılır. Türler: `fault` (sağlık uyarısı, kayıt kesilmesi, sürümde düşüş, yazılmayan İnci, eksi bakiye, uyuşmayan paylaşım, destek artışı), `risk` (giren aile ve klinik kaybı), `product` (kurulumda kayıp, geride kalan beceri ve gün bölümü, geç onay, "Yapamam" nedeni, kalıcılıkla ilişkili özellik, düşük öneri kabulü), `revenue` (ücretsiz sınıra gelen klinik). Metin ve kanıt yalnız sayı taşır. Eşik altında öneri çıkmaz; "ilişki, neden değil" ayrımı metinde yazılır. Dış yapay zekâ servisi kullanılmaz, veri Supabase'den çıkmaz.
 
+## Aile grupları ve destek erişimi (öneri `proposed/20261225110000_support_access.sql` ve `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; testler `test_support_access.sql`, `test_clinician_grants.sql`)
+
+Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek için admin gerekçeyle kaydı görsün ve düzeltsin; düzeltmeyi müşteri e-postayla yazılı istesin, yazı kayıtta kalsın; kimlikli gruplama. **Üç bölüm de kapalı gelir.** `app_config.panel_access.legal_ready` yalnız yeni yasal metinlerin yayın SQL'inde `true` olur; panelden konamaz. O olmadan hiçbir bölüm açılamaz (hint `legal_pending`).
+
+**Aile grupları (`segments`):** her aile tek grupta: `new` (≤ 14 gün), `lost` (> 42 gündür girmiyor), `at_risk` (> 14 gün), `setup` (oyun bağlı değil), `loyal` (28 günde ≥ 16 gün), `steady` (≥ 4), `light`. Yalnız kayıt tarihi, girilen günler ve oyunun bağlı olması. Uzman bağlantısı, davranış, tanışma yanıtı ve çocuğun yaşı girmez. Gruba göre fiyat ya da erişim farkı uygulanmaz; tanıtım iletisi yalnız izin verenlere.
+
+**Destek erişimi (`support`)**
+- Yalnız owner + iki adımlı giriş. Talep numarası ve gerekçe şart; talebi yazan adres o ailenin kayıtlı bir ebeveynine ait olmalı; talep en çok 90 günlük. Erişim 60 dakika sürer, bölüm kapanınca o da kapanır.
+- Görünen: son 90 günün rutinleri ve günleri, ödül, coin, davranış kayıtları. Davranış metni yalnız erişim "talep davranış kaydıyla ilgili" seçilerek açıldıysa. **Hiç görünmeyen:** mesaj, ses, fotoğraf, tanışma yanıtları, uzman kaydı.
+- Düzeltme şartları (saklanmaz, `support_messages`'tan okunur: `support_edit_state`): (1) kayıtlı adresten kimliği doğrulanmış (`auth = 'pass'`) e-posta, (2) ekipten "Bu talebi siz mi gönderdiniz?" sorusu, (3) aynı adresten sonraki doğrulanmış yanıt, (4) yanıtın okunduğu işareti. Yeni soru sorulursa yeni yanıt gerekir. Panel bu cümleyi taslağa koyar; cümle değişirse onay tanınmaz.
+- Düzeltilebilen alanlar `support_edit_fields()` listesidir; başka alan yok. Eski ve yeni değer `support_edits`'e (yalnız eklenir, 3 yıl; hesap silinince değer ve kimlikler boşalır), denetim kaydına yalnız alan adı yazılır. Ebeveyne her erişimde bir bildirim; düzeltilen davranış kaydında `support_edited_at`.
+
+**Uzman kaydına süreli izin (`clinician`):** izni kaydı **yazan uzman** verir (klinik sahibi değil), Moyo Mercek'ten, kendi destek talebinin numarasıyla, tek kayıt için, 72 saat; istediği an geri alır (bölüm kapansa da). Düzeltme ayrıca seçilir ve içeriği uzmanın kayıtlı adresinden doğrulanmış e-postayla gelir. Aileye gönderilmiş rapor yalnız okunur.
+
+| Fonksiyon | Rol | Ne yapar |
+|---|---|---|
+| `admin_panel_access()` / `admin_panel_access_set(key, on, reason)` | owner | Bölümlerin durumu; aç/kapat (`segments`, `support`, `clinician`) |
+| `admin_segments()` / `admin_segment_families(segment, limit, offset)` | owner | Gruplar ve sayıları; grubun aileleri (kayda yazılır) |
+| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | 60 dakikalık erişim |
+| `admin_support_data(access)` | owner | Destek görünümü, düzeltme şartlarının durumu ve geçmiş düzeltmeler |
+| `admin_support_fields()` | owner | Düzeltilebilen alanlar |
+| `admin_support_edit(access, entity, id, field, old, new, read, reason)` | owner | Tek alan düzeltir; ekrandaki eski değer değişmişse yazmaz (hint `edit_conflict`) |
+| `admin_clinic_grants(ref)` / `admin_clinic_record(grant, reason)` / `admin_clinic_record_edit(grant, field, old, new, reason)` | owner | Geçerli izinler; izinli kaydı oku; düzelt (not metni; seans gözlemi, çalışılanlar, sonraki adım) |
+
+**Açmadan önce:** yeni yasal metinler yayında (`legal_ready`), Moyo Mercek'te izin düğmesi (Klinik penceresi: `support_grant_create`, `support_grant_revoke`, `support_grants_mine`), Moyo ve Moyo Mercek'te "Destek tarafından düzeltildi (tarih)" satırı (`support_edited_at`).
+
 ## Eşzamanlı işlem (uygulandı 22 Aralık 2026; `migrations/20261222210000_conflict_guards.sql`)
 - `admin_support_update(…, p_expected_updated_at)`: talep panelde açıldıktan sonra değiştiyse yazmaz, hint `support_conflict`; panel konuşmayı yeniler. Göndermeyen eski panel aynen çalışır.
 - `admin_offer_codes_remove(p_batch, p_reason, p_billing)`: aylık ve yıllık kodlar aynı parti adını taşıyorsa yalnız seçilen tür silinir.

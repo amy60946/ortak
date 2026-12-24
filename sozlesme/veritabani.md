@@ -833,6 +833,21 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_analysis_catalog`, `admin_analysis` | Kimliksiz toplamlar, en az 10 aile | panel, owner (`admin.md`) |
 | İç: `is_internal`, `analysis_min_cell`, `analysis_behavior_on`, `analysis_metrics`, `analysis_facts`, `insight_run`, `insight_rule_run`, `insight_put`, `insight_name` | | istemciye kapalı; `insight_run` `service_role` ve zamanlayıcı |
 
+### Aile grupları, destek erişimi, uzman izni (öneri `proposed/20261225110000_support_access.sql`, `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+
+| Tablo / fonksiyon | Ne tutar | Erişim |
+|---|---|---|
+| `app_config.panel_access` | `{legal_ready, segments, support, clinician}`; hepsi `false` gelir | `admin_panel_access`, `admin_panel_access_set` |
+| `support_access` | Destek erişimi: aile, talep, talebi yazan ebeveyn, davranış metni açık mı, gerekçe, 60 dakika; 3 yıl | istemciye kapalı; `admin_support_*` |
+| `support_edits` | Destek düzeltmesi: kayıt, alan, eski ve yeni değer, talep, gerekçe, dayandığı onay iletisi; yalnız eklenir; 3 yıl; aile silinince değer ve kimlikler boşalır | istemciye kapalı; KVKK dökümünde `destek_duzeltmeleri` |
+| `clinic_support_grants` | Uzmanın süreli izni: tür (`note` / `session` / `report`), kayıt, düzeltme var mı, talep, 72 saat, geri alma, ilk açılış; 3 yıl | istemciye kapalı; KVKK dökümünde `destek_izinleri` |
+| `clinic_support_edits` | Uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer; yalnız eklenir; 3 yıl; kayıt ya da klinik silinince boşalır | istemciye kapalı |
+| `abc_events`, `behavior_incidents`, `clinic_notes`, `clinic_session_records` `.support_edited_at` | Desteğin düzelttiği an; uygulama "Destek tarafından düzeltildi (tarih)" yazar | satırı okuyan okur |
+| `support_grant_create(ref, kind, record, edit)` | **Moyo Mercek:** kaydı yazan uzman izin verir; `ref` kendi e-postasından açılmış talep; hatalar `legal_pending`, `not_author`, `request_not_found` | giriş yapan uzman |
+| `support_grant_revoke(grant)` / `support_grants_mine()` | **Moyo Mercek:** izni geri al; izinlerim ve yapılan düzeltmeler (bölüm kapalıyken de çalışır) | giriş yapan uzman |
+
+İç: `panel_gate_open`, `panel_gate`, `family_segments`, `support_access_of`, `support_edit_state`, `support_edit_fields`, `clinic_record_author`, `clinic_grant_of`; `support_access_prune()` her gece 04.23 (pg_cron `support-access-prune`).
+
 ## 36. Sunucu bildirim motoru (uygulandı 22 Kasım 2026, `migrations/20261120230000_nudge_engine.sql`, 20 Kasım 2026; akış `akislar.md` 25 "Sunucu motoru", panel `admin.md` "Otomatik bildirim motoru", durumlar `durumlar.md` 8; test `test_nudge_engine.sql`)
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |
