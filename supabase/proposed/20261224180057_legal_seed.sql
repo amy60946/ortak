@@ -164,7 +164,7 @@ Her işlemin ayrıntılı dayanağı ilgili aydınlatma metnindedir. Açık rız
 - Çocuktan doğrudan iletişim bilgisi, konum, fotoğraf ya da ses alınmaz.
 - Çocuk yalnız kendi ailesiyle yazışır; yabancıyla iletişim kurabileceği bir alan yoktur.
 - Oyunda reklam ve satın alma yoktur. Dış bağlantılar ebeveyn kapısının arkasındadır.
-- Moyo Oyun'da ve çocuğa ait verilerde üçüncü taraf analiz, reklam ya da izleme aracı kullanılmaz. Oyun verisi reklam ya da analiz için kimseye verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır. Kullanım kayıtları yalnız kendi sunucumuzda tutulur (5. bölüm).
+- Moyo Oyun'da ve çocuğa ait verilerde üçüncü taraf analiz, reklam ya da izleme aracı kullanılmaz. Oyun verisi reklam ya da analiz için kimseye verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez). Kullanım kayıtları yalnız kendi sunucumuzda tutulur (5. bölüm).
 - Çocuğun cihazına anlık bildirim yalnız ebeveyn Moyo Ebeveyn'den açarsa gider: ara sıra genel bir haber ya da ebeveynin seçtiği saatte adım hatırlatması. Sıklığı sınırlıdır; ebeveyn ayarlar ve duraklatabilir. Metin geneldir; rutin ya da macera adı, not ya da kişi adı taşımaz.
 - Çocuğa oyunun içinde, yaşına uygun dille kısa bir bilgi gösterilir ([Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)](/yasal/aydinlatma-cocuk)).
 - Veli, çocuğun verisini Moyo Ebeveyn'den görür ve düzeltir; cihaz bağlantısını kapatabilir; hesabını silerek (ailede başka ebeveyn yoksa) aileyi ve çocuk profillerini silebilir; tek bir çocuk profilinin ya da yalnız oyun yedeğinin silinmesini başvuruyla isteyebilir (13. bölüm); çocuk adına KVKK başvurusu yapabilir.
@@ -524,7 +524,7 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 - Çocuğunuz yalnız kendi ailesiyle mesajlaşır. Yabancılarla iletişim yoktur.
 - Kamera yalnız QR okumak için açılır. Görüntü kaydedilmez, gönderilmez.
 - Çocuğunuzdan konum, fotoğraf, ses ya da iletişim bilgisi almayız.
-- Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez. Bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır.
+- Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez. Bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez).
 - Oyunda satın alma ekranı yoktur. Ayarlar, kamera izni ve oyundan dışarıya giden bağlantılar ebeveyn kapısının arkasındadır.
 - Çocuğunuzun haklarını veli olarak siz kullanırsınız: `destek@moyoapp.com.tr`.
 - Bu metin bilgilendirmek içindir. Sizden ya da çocuğunuzdan onay veya kabul istemez.
@@ -598,7 +598,7 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 - **Siz ve ailenizdeki diğer ebeveyn:** maceraları, "Yaptım" ve "Yapamam"ları, İnci ve Güneş Taşı bakiyesini, mesajları, ödül isteklerini görürsünüz.
 - **Kardeşler:** birbirinin mesajlarını ve hesabını görmez. Her cihaz yalnız kendi çocuğunun profilini görür.
 - **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları), "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) **yalnız okur**. Oyun kaydını, mesajları, İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını göremez. Paylaşımı istediğiniz an durdurursunuz.
-- **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs), Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) gönderilir. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
+- **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs) gönderilir; Android sürümünde çocuğa anlık bildirim gönderilmez. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
 - **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Mesaj içerikleri ekip ekranlarında gösterilmez.
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.
 
@@ -610,13 +610,13 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 
 7.2. Kamera bir cihazda ilk kez istenmeden önce **ebeveyn kapısı** çıkar. Ebeveyn kapısı, bir yetişkinin çözeceği bir sorudur. Ayarlar, kamera izni, dış bağlantılar ve yasal bilgiler bu kapının arkasındadır. Lütfen soruyu çocuğunuza çözdürmeyin.
 
-7.3. **Bildirim.** Moyo Oyun ilk açılışta, ebeveyn kapısının arkasında kısa bir açıklamayla bildirim izni ister. İzin vermeseniz de oyun çalışır. İzin vermek tek başına bildirim başlatmaz: çocuğa anlık bildirim kapalı başlar ve yalnız siz Moyo Ebeveyn'den açabilirsiniz. Açtığınızda iki tür bildirim gidebilir: ara sıra genel bir haber ve bir adım için saat seçtiyseniz o saatte kısa bir hatırlatma. Sıklık sınırlıdır; sınırı ve duraklatmayı Moyo Ebeveyn'den siz ayarlarsınız. Çocuk o adımı zaten yaptıysa hatırlatma gitmez. Çocuk bir adımı üst üste üç hatırlatmada yapmadıysa o adımın hatırlatması kendiliğinden gün aşırıya iner ve size haber verilir. Bildirim metni geneldir; rutin ya da macera adı, not ya da kişi adı yazmaz.
+7.3. **Bildirim.** Moyo Oyun ilk açılışta, ebeveyn kapısının arkasında kısa bir açıklamayla bildirim izni ister. İzin vermeseniz de oyun çalışır. İzin vermek tek başına bildirim başlatmaz: çocuğa anlık bildirim kapalı başlar ve yalnız siz Moyo Ebeveyn'den açabilirsiniz. Açtığınızda iki tür bildirim gidebilir: ara sıra genel bir haber ve bir adım için saat seçtiyseniz o saatte kısa bir hatırlatma. Sıklık sınırlıdır; sınırı ve duraklatmayı Moyo Ebeveyn'den siz ayarlarsınız. Çocuk o adımı zaten yaptıysa hatırlatma gitmez. Çocuk bir adımı üst üste üç hatırlatmada yapmadıysa o adımın hatırlatması kendiliğinden gün aşırıya iner ve size haber verilir. Bildirim metni geneldir ("Adada yeni bir haber var!"); rutin ya da macera adı, mesaj, not ya da kişi adı yazmaz. Mesajın kendisi ve başı (en çok 120 karakter) yalnız oyunun içindeki haber ve posta kutusunda görünür. Android sürümünde çocuğa anlık bildirim gönderilmez.
 
 ### 8. Reklam, satın alma ve izleme yok
 
 - Oyunda reklam gösterilmez.
 - Uygulama içi satın alma yoktur. Oyunda ödeme ekranı ya da satın alma bağlantısı da yoktur. İnci parayla alınamaz; yalnız sizin onayladığınız maceralarla (ve bir kez hoş geldin hediyesi olarak) kazanılır.
-- Üçüncü taraf analiz, reklam ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır. Kullanım kayıtları yalnız kendi sunucumuzda tutulur.
+- Üçüncü taraf analiz, reklam ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez). Kullanım kayıtları yalnız kendi sunucumuzda tutulur.
 - Oyundan dışarıya giden her bağlantı ebeveyn kapısının arkasındadır (7.2).
 - Çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
 
@@ -1098,7 +1098,7 @@ values ('kosullar-gameapp', 'v4', 'Moyo Oyun Kullanım Koşulları', '{child}', 
 ## Kısaca
 
 - Bu koşulları **çocuğunuz değil, veli olarak siz** kabul edersiniz.
-- Moyo Oyun ücretsizdir. **Reklam yok, uygulama içi satın alma yok, üçüncü taraf izleme yok.** Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır.
+- Moyo Oyun ücretsizdir. **Reklam yok, uygulama içi satın alma yok, üçüncü taraf izleme yok.** Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez).
 - Moyo sağlık hizmeti sunmaz, tanı koymaz; oyundaki göstergeler çocuğunuz hakkında bir değerlendirme değildir. Acil durumda 112'yi arayın.
 - Çocuğunuz oyuna sizin Moyo Ebeveyn'de gösterdiğiniz 15 dakikalık tek kullanımlık kod ya da QR ile bağlanır.
 - **İnci (oyun içi puan) para değildir:** yalnız sizin onayladığınız maceralarla kazanılır, yalnız oyun içi eşyalara harcanır.
@@ -1120,7 +1120,7 @@ values ('kosullar-gameapp', 'v4', 'Moyo Oyun Kullanım Koşulları', '{child}', 
 
 2.1. Moyo Oyun, çocuğunuzun bir evcil hayvana baktığı, adayı geliştirdiği ve ailesinin verdiği maceraları takip ettiği bir oyundur. Moyo Ebeveyn'de verdiğiniz her adım, oyunda çocuğunuz için bir macera olur. Ücretsizdir.
 
-2.2. Oyunda **reklam yoktur, uygulama içi satın alma yoktur,** üçüncü taraf analiz ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez. Bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır; bildirimde çocuğun adı ya da notu yazmaz. Oyunda ödeme ekranı ya da satın alma bağlantısı yoktur.
+2.2. Oyunda **reklam yoktur, uygulama içi satın alma yoktur,** üçüncü taraf analiz ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez. Bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez); bildirimde çocuğun adı ya da notu yazmaz. Oyunda ödeme ekranı ya da satın alma bağlantısı yoktur.
 
 2.3. Oyundaki seviye, deneyim puanı (XP), yıldızlar ve evcil hayvanın göstergeleri **yalnız oyun içindir;** çocuğunuz hakkında bir değerlendirme değildir. Evcil hayvan hastalanmaz ve ölmez.
 
@@ -1661,7 +1661,7 @@ values ('veri-isleme-eki', 'v4', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet S�
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama ve sunucu işlevleri; bütün uzman kayıtları burada barındırılır | Frankfurt, Almanya; AB bölgesi |
 | Resend | Uzman adına davet e-postası: ebeveynin e-posta adresi ve e-posta içeriği (içerikte çocuğun adı ve Uzmanın notu yoktur) | ABD / AB |
 | Apple (APNs) | Uzmana ve ebeveyne gönderilen bildirimlerin iletilmesi; bildirim metni | ABD / AB |
-| Google (Firebase Cloud Messaging), yalnız Android sürümünde | Uzmana ve ebeveyne Android cihazda gönderilen bildirimlerin iletilmesi; bildirim jetonu ve bildirim metni (uzman kayıtlarının içeriği gönderilmez; Firebase Analytics kapalı) | ABD |
+| Google (Firebase Cloud Messaging), yalnız Android sürümünde | Uzmana ve ebeveyne Android cihazda gönderilen bildirimlerin iletilmesi; bildirim jetonu ve bildirim metni (çocuğun adı, öneri ya da plan başlığı gibi kısa bilgiler; uzman notlarının metni gönderilmez; Firebase Analytics kapalı) | ABD |
 | Cloudflare | Yönetim panelinin ve Moyo Mercek web sürümünün sayfalarının barındırılması; uzman kayıtlarının içeriği yönetim panelinde gösterilmez, yalnız sayılar | Küresel |
 | Google (Gmail SMTP) — yalnız test dönemi | Test davet e-postaları; canlı kullanımda kullanılmaz | ABD |
 

@@ -174,7 +174,7 @@ Her işlemin ayrıntılı dayanağı ilgili aydınlatma metnindedir. Açık rız
 - Çocuktan doğrudan iletişim bilgisi, konum, fotoğraf ya da ses alınmaz.
 - Çocuk yalnız kendi ailesiyle yazışır; yabancıyla iletişim kurabileceği bir alan yoktur.
 - Oyunda reklam ve satın alma yoktur. Dış bağlantılar ebeveyn kapısının arkasındadır.
-- Moyo Oyun'da ve çocuğa ait verilerde üçüncü taraf analiz, reklam ya da izleme aracı kullanılmaz. Oyun verisi reklam ya da analiz için kimseye verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır. Kullanım kayıtları yalnız kendi sunucumuzda tutulur (5. bölüm).
+- Moyo Oyun'da ve çocuğa ait verilerde üçüncü taraf analiz, reklam ya da izleme aracı kullanılmaz. Oyun verisi reklam ya da analiz için kimseye verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez). Kullanım kayıtları yalnız kendi sunucumuzda tutulur (5. bölüm).
 - Çocuğun cihazına anlık bildirim yalnız ebeveyn Moyo Ebeveyn'den açarsa gider: ara sıra genel bir haber ya da ebeveynin seçtiği saatte adım hatırlatması. Sıklığı sınırlıdır; ebeveyn ayarlar ve duraklatabilir. Metin geneldir; rutin ya da macera adı, not ya da kişi adı taşımaz.
 - Çocuğa oyunun içinde, yaşına uygun dille kısa bir bilgi gösterilir (`aydinlatma-cocuk`).
 - Veli, çocuğun verisini Moyo Ebeveyn'den görür ve düzeltir; cihaz bağlantısını kapatabilir; hesabını silerek (ailede başka ebeveyn yoksa) aileyi ve çocuk profillerini silebilir; tek bir çocuk profilinin ya da yalnız oyun yedeğinin silinmesini başvuruyla isteyebilir (13. bölüm); çocuk adına KVKK başvurusu yapabilir.

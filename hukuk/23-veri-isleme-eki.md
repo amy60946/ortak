@@ -132,7 +132,7 @@
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama ve sunucu işlevleri; bütün uzman kayıtları burada barındırılır | Frankfurt, Almanya; AB bölgesi |
 | Resend | Uzman adına davet e-postası: ebeveynin e-posta adresi ve e-posta içeriği (içerikte çocuğun adı ve Uzmanın notu yoktur) | ABD / AB |
 | Apple (APNs) | Uzmana ve ebeveyne gönderilen bildirimlerin iletilmesi; bildirim metni | ABD / AB |
-| Google (Firebase Cloud Messaging), yalnız Android sürümünde | Uzmana ve ebeveyne Android cihazda gönderilen bildirimlerin iletilmesi; bildirim jetonu ve bildirim metni (uzman kayıtlarının içeriği gönderilmez; Firebase Analytics kapalı) | ABD |
+| Google (Firebase Cloud Messaging), yalnız Android sürümünde | Uzmana ve ebeveyne Android cihazda gönderilen bildirimlerin iletilmesi; bildirim jetonu ve bildirim metni (çocuğun adı, öneri ya da plan başlığı gibi kısa bilgiler; uzman notlarının metni gönderilmez; Firebase Analytics kapalı) | ABD |
 | Cloudflare | Yönetim panelinin ve Moyo Mercek web sürümünün sayfalarının barındırılması; uzman kayıtlarının içeriği yönetim panelinde gösterilmez, yalnız sayılar | Küresel |
 | Google (Gmail SMTP) — yalnız test dönemi | Test davet e-postaları; canlı kullanımda kullanılmaz | ABD |
 

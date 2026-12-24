@@ -13,7 +13,7 @@
 ## Kısaca
 
 - Bu koşulları **çocuğunuz değil, veli olarak siz** kabul edersiniz.
-- Moyo Oyun ücretsizdir. **Reklam yok, uygulama içi satın alma yok, üçüncü taraf izleme yok.** Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır.
+- Moyo Oyun ücretsizdir. **Reklam yok, uygulama içi satın alma yok, üçüncü taraf izleme yok.** Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez).
 - Moyo sağlık hizmeti sunmaz, tanı koymaz; oyundaki göstergeler çocuğunuz hakkında bir değerlendirme değildir. Acil durumda 112'yi arayın.
 - Çocuğunuz oyuna sizin Moyo Ebeveyn'de gösterdiğiniz 15 dakikalık tek kullanımlık kod ya da QR ile bağlanır.
 - **İnci (oyun içi puan) para değildir:** yalnız sizin onayladığınız maceralarla kazanılır, yalnız oyun içi eşyalara harcanır.
@@ -35,7 +35,7 @@
 
 2.1. Moyo Oyun, çocuğunuzun bir evcil hayvana baktığı, adayı geliştirdiği ve ailesinin verdiği maceraları takip ettiği bir oyundur. Moyo Ebeveyn'de verdiğiniz her adım, oyunda çocuğunuz için bir macera olur. Ücretsizdir.
 
-2.2. Oyunda **reklam yoktur, uygulama içi satın alma yoktur,** üçüncü taraf analiz ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez. Bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır; bildirimde çocuğun adı ya da notu yazmaz. Oyunda ödeme ekranı ya da satın alma bağlantısı yoktur.
+2.2. Oyunda **reklam yoktur, uygulama içi satın alma yoktur,** üçüncü taraf analiz ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez. Bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez); bildirimde çocuğun adı ya da notu yazmaz. Oyunda ödeme ekranı ya da satın alma bağlantısı yoktur.
 
 2.3. Oyundaki seviye, deneyim puanı (XP), yıldızlar ve evcil hayvanın göstergeleri **yalnız oyun içindir;** çocuğunuz hakkında bir değerlendirme değildir. Evcil hayvan hastalanmaz ve ölmez.
 
