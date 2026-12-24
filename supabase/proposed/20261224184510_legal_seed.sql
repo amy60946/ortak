@@ -1906,7 +1906,7 @@ Kutu boş bırakılırsa yeni uzmanla paylaşım yine olur (1. bölüm), ama ön
 ---
 
 ## 3. Tanışmadaki sorular
-| Anahtar | tanisma-hassas-v1 | Sürüm | v1 | Durum | Taslak (ekran Moyo'da hazırlanıyor; Oguz kararı 24 Aralık 2026: C seçeneği) |
+| Anahtar | tanisma-yanitlari-v1 | Sürüm | v1 | Durum | Taslak (ekran Moyo'da hazırlanıyor; Oguz kararı 24 Aralık 2026: C seçeneği) |
 | Nerede | Moyo Ebeveyn › ilk kurulum › tanışma, bu dokuz sorudan hemen önce (bir kez) | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
 
 ### 3.1 Kapsam
@@ -1915,15 +1915,17 @@ Yalnız şu dokuz soru: çocuğun bir uzmanla (davranış terapisti, dil-konuşm
 
 ### 3.2 Ekranda gösterilecek metin
 
-Başlık: **"Önerileri çocuğuna göre kişiselleştirelim"**
+Başlık: **"[Çocuğun adı] için kişisel öneriler"**
 
-Açıklama: "Sıradaki sorular çocuğunun davranışı ve aldığı destekle ilgili. Yanıtlarını, ileride sana kişiselleştirilmiş öneriler sunabilmemiz için saklarız."
+Açıklama: "İleride kişiselleştirilmiş önerilerde bulunabilmemiz için geçen haftası ve aldığı destek hakkında dokuz kısa soru soracağız."
 
 Rıza cümlesi (düğmelerin hemen üstünde):
 
-> *Bu yanıtlarımın kişiselleştirilmiş öneriler ve Moyo'yu geliştirmek için saklanmasına **açık rıza** veriyorum.*
+> *Yanıtlarımın, önerileri kişiselleştirmek ve Moyo'yu geliştirmek için saklanıp kullanılmasına **açık rıza** veriyorum.*
 
-Düğmeler (aynı büyüklükte, yan yana): **"Onayla ve devam et"** · **"Bu soruları atla"**. Altında: "Reddetmen uygulamayı kullanmanı engellemez."
+Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında: "Reddetmen uygulamayı kullanmanı engellemez."
+
+Öneriler bu yanıtları kullanmaya başladığında amaç değişmediği için yeni rıza gerekmez; ebeveyne haber verilir. Ekrandaki metin değişirse (ör. "İleride" sözcüğü kalkarsa) sürüm adı değişir; önceki onaylar geçerli kalır.
 
 "açık rıza" bağlantısı dokununca şunu açar:
 
@@ -1934,9 +1936,9 @@ Düğmeler (aynı büyüklükte, yan yana): **"Onayla ve devam et"** · **"Bu so
 
 ### 3.3 Ret, geri alma ve kayıt
 
-- **"Bu soruları atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
+- **"Atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
 - **Geri alma:** Aile › Hesap. Rızaya bağlı yanıtlar silinir; daha sonra yeniden onay verilirse sorular yeniden sorulabilir.
-- **Kayıt:** onaylayan ebeveyn, zaman ve sürüm (`tanisma-hassas-v1`) saklanır (Moyo veri yapısı: ortak PR 470, `intake_sensitive`).
+- **Kayıt:** onaylayan ebeveyn, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır (Moyo veri yapısı: ortak PR 470, `intake_sensitive`).
 
 ---
 $md$)
