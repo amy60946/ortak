@@ -38,7 +38,7 @@ test('alan adı yokken bağlantı yok, kod adımları var; varken bağlantı', (
 
 test('mağaza bağlantısı varken 1. adım App Store sayfasına bağlanır', () => {
   const b = buildInviteEmail(inv, { ...env, storeUrl: 'https://apps.apple.com/tr/app/x' });
-  assert.ok(b.html.includes(`<a href="https://apps.apple.com/tr/app/x"`) && b.html.includes('uygulamasını yükleyin</a>'));
+  assert.ok(/<a [^>]*href="https:\/\/apps\.apple\.com\/tr\/app\/x"/.test(b.html) && b.html.includes('uygulamasını yükleyin</a>'));
   assert.ok(b.text.includes('uygulamasını yükleyin: https://apps.apple.com/tr/app/x'));
 });
 
@@ -173,4 +173,10 @@ test('ad, unvan ya da klinik adı temizlikten sonra boşsa yansız metin (yenide
   assert.equal(d.subject, 'destek sizi Moyo uygulamasına davet ediyor');
   assert.equal(d.fromName, 'destek · Moyo');
   for (const part of [d.subject, d.fromName, d.text, d.html]) assert.ok(!/evil|\uA78F|\u0660/.test(part), part);
+});
+
+test('marka: simge (sabit PNG) ve ad üstte; izleme adresi yok', () => {
+  const b = buildInviteEmail(inv, env);
+  assert.ok(b.html.includes('<img src="https://moyoapp.com.tr/img/apple-touch-icon.png"') && b.html.includes('>Moyo</td>'));
+  assert.equal((b.html.match(/<img /g) ?? []).length, 1);
 });

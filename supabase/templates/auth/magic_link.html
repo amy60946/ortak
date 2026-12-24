@@ -1,17 +1,25 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giriş bağlantın</title></head>
-<body style="margin:0;padding:0;background:#F5F6F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<div style="display:none;max-height:0;overflow:hidden">Tek dokunuşla giriş bağlantın.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F6F8"><tr><td align="center" style="padding:24px 12px">
+{{ $r := printf "%v" .RedirectTo }}{{ $m := or (eq $r "https://uzman.moyoapp.com.tr/auth") (and (ne $r "https://ebeveyn.moyoapp.com.tr/auth") (eq (printf "%v" .Data.account) "clinician")) }}<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>Giriş bağlantın</title>
+<style>
+@media (max-width:480px){.mk-p{padding-left:22px !important;padding-right:22px !important}}
+@media (prefers-color-scheme:dark){.mk-bg{background:#0E0E10 !important}.mk-c{background:#1B1B1E !important}.mk-h,.mk-i{background:#27272B !important}.mk-t{color:#F2F2F3 !important}.mk-m{color:#A6A6AC !important}.mk-l{border-color:#3A3A3E !important}.mk-b{background:#F2F2F3 !important}.mk-bt{color:#171717 !important}}
+</style></head>
+<body class="mk-bg" style="margin:0;padding:0;background:#EFEFF2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<div style="display:none;max-height:0;overflow:hidden">{{ if $m }}Moyo Mercek{{ else }}Moyo{{ end }} hesabına giriş bağlantın.</div>
+<table role="presentation" class="mk-bg" width="100%" cellpadding="0" cellspacing="0" style="background:#EFEFF2"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="background:#0F1B3D;border-radius:18px 18px 0 0;padding:20px 28px">
-  <span style="color:#ffffff;font-size:20px;font-weight:800;letter-spacing:.3px">Moyo</span><span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:#E9B22B;margin-left:6px"></span>
+<tr><td class="mk-h mk-p" style="background:{{ if $m }}#F4F4F6{{ else }}#EEF0FF{{ end }};border-radius:22px 22px 0 0;padding:20px 32px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:12px"><img src="{{ if $m }}https://mercek.moyoapp.com.tr/assets/icon.png{{ else }}https://moyoapp.com.tr/img/apple-touch-icon.png{{ end }}" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0;border-radius:10px"></td>
+<td class="mk-t" style="font-size:20px;line-height:26px;font-weight:800;letter-spacing:-.2px;color:#171717">{{ if $m }}Moyo Mercek{{ else }}Moyo{{ end }}</td>
+</tr></table>
 </td></tr>
-<tr><td style="background:#ffffff;border-radius:0 0 18px 18px;padding:28px">
-  <p style="margin:0 0 16px;font-size:20px;line-height:26px;font-weight:800;color:#0F1B3D">Giriş bağlantın</p>
-  <p style="margin:0 0 14px;font-size:15px;line-height:22px;color:#0F1B3D">Merhaba,</p><p style="margin:0 0 14px;font-size:15px;line-height:22px;color:#0F1B3D">Moyo’ya giriş yapmak için aşağıdaki düğmeye dokun. Bağlantı kısa bir süre geçerlidir ve yalnız bir kez kullanılabilir.</p><table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 18px"><tr><td style="background:#0F1B3D;border-radius:999px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none">Giriş yap</a></td></tr></table><p style="margin:0 0 14px;font-size:13px;line-height:20px;color:#5B6275">Düğme açılmazsa bu bağlantıyı tarayıcına yapıştır:<br><a href="{{ .ConfirmationURL }}" style="color:#0F1B3D;word-break:break-all">{{ .ConfirmationURL }}</a></p>
+<tr><td class="mk-c mk-p" style="background:#ffffff;border-radius:0 0 22px 22px;padding:32px 32px 22px">
+<h1 class="mk-t" style="margin:0 0 16px;font-size:25px;line-height:31px;font-weight:800;letter-spacing:-.4px;color:#171717">Giriş bağlantın</h1>
+<p class="mk-t" style="margin:0 0 16px;font-size:16px;line-height:24px;color:#171717">{{ if $m }}Moyo Mercek{{ else }}Moyo{{ end }} hesabına girmek için düğmeye dokun.</p><table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td class="mk-b" style="background:#171717;border-radius:999px"><a class="mk-bt" href="{{ if eq $r "https://uzman.moyoapp.com.tr/auth" }}https://uzman.moyoapp.com.tr/auth?token_hash={{ .TokenHash }}&amp;type=magiclink{{ else if eq $r "https://ebeveyn.moyoapp.com.tr/auth" }}https://ebeveyn.moyoapp.com.tr/auth?token_hash={{ .TokenHash }}&amp;type=magiclink{{ else }}{{ .ConfirmationURL }}{{ end }}" style="display:inline-block;padding:15px 30px;font-size:16px;line-height:20px;font-weight:700;color:#ffffff;text-decoration:none">Giriş yap</a></td></tr></table><p class="mk-m" style="margin:0 0 12px;font-size:14px;line-height:21px;color:#5C5C5C">Bağlantı kısa bir süre geçerlidir ve bir kez kullanılır. Süresi geçerse uygulamadan yenisini isteyebilirsin.</p><p class="mk-m" style="margin:18px 0 0;font-size:12px;line-height:18px;color:#5C5C5C">Düğme açılmazsa bu bağlantıyı tarayıcına yapıştır:<br><a class="mk-m" href="{{ if eq $r "https://uzman.moyoapp.com.tr/auth" }}https://uzman.moyoapp.com.tr/auth?token_hash={{ .TokenHash }}&amp;type=magiclink{{ else if eq $r "https://ebeveyn.moyoapp.com.tr/auth" }}https://ebeveyn.moyoapp.com.tr/auth?token_hash={{ .TokenHash }}&amp;type=magiclink{{ else }}{{ .ConfirmationURL }}{{ end }}" style="color:#5C5C5C;word-break:break-all">{{ if eq $r "https://uzman.moyoapp.com.tr/auth" }}https://uzman.moyoapp.com.tr/auth?token_hash={{ .TokenHash }}&amp;type=magiclink{{ else if eq $r "https://ebeveyn.moyoapp.com.tr/auth" }}https://ebeveyn.moyoapp.com.tr/auth?token_hash={{ .TokenHash }}&amp;type=magiclink{{ else }}{{ .ConfirmationURL }}{{ end }}</a></p>
 </td></tr>
-<tr><td style="padding:18px 28px;font-size:12px;line-height:18px;color:#8A91A3">
-  Bu e-posta Moyo ya da Moyo Mercek hesabınla ilgili ({{ .Email }}). Bu isteği sen yapmadıysan e-postayı yok sayabilirsin; hesabında bir değişiklik olmaz.
-  Sorun için: <a href="https://moyoapp.com.tr/destek" style="color:#8A91A3">moyoapp.com.tr/destek</a>
+<tr><td class="mk-m mk-p" style="padding:20px 32px;font-size:12px;line-height:19px;color:#5C5C5C">
+Bu e-posta {{ if $m }}Moyo Mercek{{ else }}Moyo{{ end }} hesabın ({{ .Email }}) için gönderildi. Bu isteği sen yapmadıysan yok sayabilirsin; hesabında bir şey değişmez.<br>
+<a class="mk-m" href="{{ if $m }}https://mercek.moyoapp.com.tr{{ else }}https://moyoapp.com.tr{{ end }}" style="color:#5C5C5C;text-decoration:underline">{{ if $m }}mercek.moyoapp.com.tr{{ else }}moyoapp.com.tr{{ end }}</a> &nbsp;·&nbsp; <a class="mk-m" href="https://moyoapp.com.tr/destek" style="color:#5C5C5C;text-decoration:underline">Destek</a> &nbsp;·&nbsp; <a class="mk-m" href="https://moyoapp.com.tr/yasal/gizlilik" style="color:#5C5C5C;text-decoration:underline">Gizlilik</a>
 </td></tr>
 </table></td></tr></table></body></html>
