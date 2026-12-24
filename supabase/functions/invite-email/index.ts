@@ -13,7 +13,7 @@
 // Gönderim yolu (Supabase → Edge Functions → Secrets; anahtar sohbete ya da depoya yazılmaz):
 //   Canlı: RESEND_API_KEY + MAIL_FROM (alan adındaki adres, ör. davet@alanadi.com)
 //   Test:  SMTP_USER + SMTP_PASS (Gmail adresi + Google "uygulama şifresi"; SMTP_HOST varsayılan smtp.gmail.com, SMTP_PORT 465)
-//   İsteğe bağlı: INVITE_BASE_URL (ör. https://alanadi.com/d/), PARENTAPP_STORE_URL, PRIVACY_URL, BRAND_NAME (varsayılan Moyo)
+//   İsteğe bağlı: INVITE_BASE_URL (ör. https://alanadi.com/d/), PARENTAPP_STORE_URL, BRAND_NAME (varsayılan Moyo)
 // İçerik: uzmanın unvanı + adı, kod, yükleme adımları, son geçerlilik. Çocuğun adı ve uzmanın notu e-postaya girmez; konu satırında
 // unvan yok (sağlık çağrışımı bildirim ekranında görünmesin). Yanıtlar uzmanın e-postasına gider (Reply-To).
 // Kod adımı ParentApp'in iki akışında da doğru (27 Ekim): yeni ilk kurulumda kod kayıttan önce sorulur ("Bir uzmandan davet kodu
@@ -21,7 +21,10 @@
 // Saf işlevlerin testi: email.test.ts.
 
 export type InviteMail = { code: string; token: string | null; expires_at: string; to: string; clinician: string; title: string; clinic: string };
-export type MailEnv = { brand: string; baseUrl: string; storeUrl: string; privacyUrl: string };
+export type MailEnv = { brand: string; baseUrl: string; storeUrl: string };
+
+// Davet alan ebeveynin aydınlatma metni. Uzman sözleşmesi 7.3 bu bağlantıyı söz verir; ayara bağlı değildir, her davette çıkar.
+export const INVITE_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/aydinlatma-ebeveyn';
 export type Built = { subject: string; text: string; html: string; fromName: string };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -170,7 +173,7 @@ export function buildInviteEmail(m: InviteMail, e: MailEnv): Built {
     '',
     `Bu e-postayı ${name} sizin için ${brand} üzerinden gönderdi. Yanıtlarsanız yanıtınız doğrudan uzmanınıza gider.`,
     'Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.',
-    ...(e.privacyUrl ? [`Kişisel verileriniz: ${e.privacyUrl}`] : []),
+    `Kişisel verileriniz: ${INVITE_PRIVACY_URL}`,
   ].join('\n');
 
   const strong = (v: string) => `<strong>${esc(v)}</strong>`;
@@ -188,7 +191,7 @@ export function buildInviteEmail(m: InviteMail, e: MailEnv): Built {
       (link ? mkButton(esc(link), 'Daveti aç') : e.storeUrl ? mkButton(esc(e.storeUrl), `${esc(brand)} uygulamasını yükle`) : '') +
       mkNote('Hangi çocuğunuzu paylaşacağınıza siz karar verirsiniz; paylaşımı istediğiniz an durdurabilirsiniz.'),
     foot: `Bu e-postayı ${esc(name)} sizin için ${esc(brand)} üzerinden gönderdi. Yanıtlarsanız yanıtınız doğrudan uzmanınıza gider. ` +
-      `Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.${e.privacyUrl ? ` <a class="mk-m" href="${esc(e.privacyUrl)}" style="color:#5C5C5C">Kişisel verileriniz</a>` : ''}`,
+      `Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz. <a class="mk-m" href="${INVITE_PRIVACY_URL}" style="color:#5C5C5C">Kişisel verileriniz</a>`,
   });
   return { subject, text, html, fromName: `${name} · ${brand}` };
 }
@@ -271,7 +274,7 @@ if (typeof Deno !== 'undefined') {
     if (error) return reply({ error: 'take' }, 500);
     if (inv?.error) return reply({ sent: false, reason: inv.error });
     const b = buildInviteEmail(inv as InviteMail, {
-      brand: env('BRAND_NAME'), baseUrl: env('INVITE_BASE_URL'), storeUrl: env('PARENTAPP_STORE_URL'), privacyUrl: env('PRIVACY_URL'),
+      brand: env('BRAND_NAME'), baseUrl: env('INVITE_BASE_URL'), storeUrl: env('PARENTAPP_STORE_URL'),
     });
     const mail: Mail = { fromName: b.fromName, to: String(inv.to), replyTo: who.user.email ?? undefined, subject: b.subject, text: b.text, html: b.html };
     let ok = true;
