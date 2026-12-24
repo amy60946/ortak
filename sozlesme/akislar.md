@@ -1144,6 +1144,7 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 3. **Onayla:** `intake_consent_set(çocuk, true, sürüm, platform)`; kayıt kesinleşince dokuz soru sorulur. Hata olursa ekran kalır, hata görünür.
 4. **Atla:** dokuz soru sorulmaz, `child_goals`'a geçilir. Hiçbir özellik kapanmaz, kayıt yazılmaz.
 5. **Geri alma:** Aile › Hesap › "Kişisel öneri izni" (yalnız geçerli izin varken görünür), çocuk çocuk; onay penceresinden sonra `intake_consent_set(çocuk, false)`. Dokuz yanıt aynı işlemde silinir, öteki yanıtlar ve bugünkü öneriler değişmez.
-6. **Bayrak** `intake_sensitive_consent` kapalıyken ya da işlev yokken akış bugünkü gibidir. Eski sürümde bayrak açıkken sorular görünür, yanıtları yazılmaz, hata çıkmaz.
+6. **Bayrak** `intake_sensitive_consent` kapalıyken ya da işlev yokken akış bugünkü gibidir. Eski sürümde bayrak açıkken sorular görünür, izinsiz yanıtları yazılmaz (var olan eski yanıt da değişmez), hata çıkmaz, öteki sorular ve kurulum sürer (`test_intake_consent.sql`).
+7. **İzinden önce verilmiş yanıtlar** (hukuk kararı, 24 Aralık 2026): yeniden izin istenmez, tek seferlik silinir. `supabase/ops/4_izinsiz_tanisma_yanitlari_onizleme.sql` sayıları gösterir, `ops/5_izinsiz_tanisma_yanitlari_sil.sql` siler; ikisi de göç değildir, kendiliğinden çalışmaz. Silme geri alınamaz, yalnız Oguz'un açık onayıyla çalıştırılır; bayrak herkese açık değilse durur.
 
-**Bayrak açma sırası:** SQL (önce `20261224190000`, sonra `20261224200000`) → yeni Moyo sürümü → yasal metnin yayımlanması → bayrak.
+**Bayrak açma sırası:** SQL (önce `20261224190000`, sonra `20261224200000`) → yeni Moyo sürümü → tek oturumda: yasal metnin yayımlanması, bayrak, izinsiz eski yanıtların silinmesi (madde 7).

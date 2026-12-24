@@ -71,6 +71,19 @@ insert into public.intake_answers (child_id, question_key, answer) values
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-00000000c001', true) = 1
              and tst.n('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-00000000c001', false) = 2, 'izinsiz: hassas yanıt yazılmaz, öteki sorular yazılır');
 
+-- mağazadaki eski sürüm (izin ekranı yok) her yanıtı ayrı upsert ile gönderir: hata almaz, yazılmaz, eski yanıt değişmez, kurulum biter
+insert into public.intake_answers (child_id, question_key, answer, version) values ('00000000-0000-0000-0000-00000000c001', 'child_therapists', '["none"]', 'v2')
+  on conflict (user_id, child_id, question_key) do update set child_id = excluded.child_id, question_key = excluded.question_key, answer = excluded.answer, version = excluded.version;
+insert into public.intake_answers (child_id, question_key, answer, version) values ('00000000-0000-0000-0000-00000000c001', 'child_waiting', '["every_day"]', 'v2')
+  on conflict (user_id, child_id, question_key) do update set child_id = excluded.child_id, question_key = excluded.question_key, answer = excluded.answer, version = excluded.version;
+insert into public.intake_answers (child_id, question_key, answer, version) values ('00000000-0000-0000-0000-00000000c001', 'child_goals', '["focus"]', 'v2')
+  on conflict (user_id, child_id, question_key) do update set child_id = excluded.child_id, question_key = excluded.question_key, answer = excluded.answer, version = excluded.version;
+select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-00000000c001', true) = 1
+             and (select answer = '["never"]' from public.intake_answers where question_key = 'child_waiting'), 'eski sürüm: izinsiz yanıt ne eklenir ne değiştirilir, hata çıkmaz');
+select tst.check((select answer = '["focus"]' from public.intake_answers where question_key = 'child_goals'), 'eski sürüm: sonraki soru yazılmayı sürdürür');
+select public.parent_setup_complete();
+select tst.check((select setup_completed_at is not null from public.profiles where id = auth.uid()), 'eski sürüm: kurulum tamamlanır');
+
 -- hatalı istekler
 select tst.fails($$select public.intake_consent_set('00000000-0000-0000-0000-00000000c001', null, 'tanisma-yanitlari-v1', 'ios')$$, 'seçim boş olamaz');
 select tst.fails($$select public.intake_consent_set('00000000-0000-0000-0000-00000000c001', true, null, 'ios')$$, 'sürümsüz izin yok');
@@ -135,6 +148,38 @@ select tst.check((select consent_version = 'tanisma-yanitlari-v2' from public.in
 select tst.fails($$select count(*) from public.intake_consents$$, 'defter istemciye kapalı');
 select tst.fails($$select public.intake_consent_version('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-00000000c001')$$, 'iç işlev istemciye kapalı');
 reset role;
+
+-- izinden önce verilmiş yanıtların tek seferlik silinmesi (ops/4 önizleme, ops/5 silme)
+update public.feature_flags set enabled = false where key = 'intake_sensitive_consent';
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000a2');
+insert into tst.kv select 'fam2', public.my_family_id()::text;
+reset role;
+insert into public.children (id, family_id, name, avatar) values ('00000000-0000-0000-0000-00000000c003', tst.v('fam2'), 'Can', 'kedi');
+set role authenticated;
+insert into public.intake_answers (child_id, question_key, answer) values
+  ('00000000-0000-0000-0000-00000000c003', 'child_worry', '["never"]'), ('00000000-0000-0000-0000-00000000c003', 'child_therapists', '["none"]'),
+  ('00000000-0000-0000-0000-00000000c003', 'child_routine', '["struggle"]');
+reset role;
+\ir ../ops/4_izinsiz_tanisma_yanitlari_onizleme.sql
+\echo 'beklenen hata (bayrak kapalı):'
+\set ON_ERROR_STOP off
+\ir ../ops/5_izinsiz_tanisma_yanitlari_sil.sql
+\set ON_ERROR_STOP on
+select tst.check(tst.n('00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-00000000c003', true) = 2, 'bayrak kapalı: silme durur');
+update public.feature_flags set enabled = true, rollout_pct = 50 where key = 'intake_sensitive_consent';
+\set ON_ERROR_STOP off
+\ir ../ops/5_izinsiz_tanisma_yanitlari_sil.sql
+\set ON_ERROR_STOP on
+select tst.check(tst.n('00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-00000000c003', true) = 2, 'bayrak herkese açık değil: silme durur');
+update public.feature_flags set rollout_pct = 100 where key = 'intake_sensitive_consent';
+\ir ../ops/5_izinsiz_tanisma_yanitlari_sil.sql
+select tst.check(current_setting('moyo.silinen') = '2' and tst.n('00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-00000000c003', true) = 0
+             and tst.n('00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-00000000c003', false) = 1, 'izinsiz iki yanıt silinir, öteki yanıt durur');
+select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-00000000c001', true) = 1
+             and tst.n('00000000-0000-0000-0000-0000000000a3', '00000000-0000-0000-0000-00000000c001', true) = 1, 'izinli yanıtlara dokunulmaz');
+\ir ../ops/5_izinsiz_tanisma_yanitlari_sil.sql
+select tst.check(current_setting('moyo.silinen') = '0', 'ikinci çalıştırma bir şey silmez');
 
 -- defter değiştirilemez; dökümde var; çocuk ve hesap silinince gider
 select tst.fails($$update public.intake_consents set granted = false$$, 'defter satırı değiştirilemez');
