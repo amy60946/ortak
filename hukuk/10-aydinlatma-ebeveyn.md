@@ -1,8 +1,9 @@
 # Moyo Ebeveyn Aydınlatma Metni
-| Anahtar | aydinlatma-ebeveyn | Sürüm | v5 | Durum | Son sürüm (yayın 23 Aralık 2026) |
+| Anahtar | aydinlatma-ebeveyn | Sürüm | v6 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v5 yayında) |
 | Nerede | ParentApp › kayıt ekranı (kayıttan önce bağlantı; onay kutusu yoktur, yalnız "gösterildi" kaydı tutulur, bu kayıt rıza değildir), Aile › Hesap › Yasal ve gizlilik, açık rıza ekranlarının üstündeki "Önce oku" bağlantısı; herkese açık adres (`legal` işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5, 6, 8, 9, 10, 11, 13, 14; Aydınlatma Yükümlülüğü Tebliği; Veri Sorumlusuna Başvuru Usul ve Esasları Tebliği |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Uyarlama ilkeleri: `hukuk/02-ornekler-ve-turk-hukuku.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` (C, I, M). Hukuki görüş değildir.
+> 24 Aralık 2026 (v6 paketi, `hukuk_notlari` AB): uzmanla paylaşım rıza ekranı `uzman-paylasim-v2` oldu ("Yapamam" yanıtları ve nedeni, davranış kaydındaki ses kaydı listede; Moyo davet ekranı). Yasal metinlerde anahtar artık sürümsüz yazılır (`uzman-paylasim`): ekran değişince bu metin değişmesin. Yayımlanmadı; Oguz onayı bekler.
 >
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Tanı/ilaç soruları ve `saglik-yanit-v1` metinden çıktı (14 Kasım 2026'da kaldırıldı); davranış kaydına tek dayanak (md. 5/2-c, avukat dosyası soru 11); uzmanın gördükleri listesine davranış olayları, ebeveyn eğitimi yanıtları, ders uygulama günleri ve randevu yanıtları eklendi; 4. tablonun 8. satırı (eski: tanı ve ilaç yanıtları) ebeveyn eğitimi ve davranış olaylarına verildi, satır numaraları değişmedi; açık rıza atfı 7499 sayılı Kanun sonrası numarayla md. 6/3-a.
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo/Platform tanımı (2), genel ilke (1.4), konum cümlesi (Kısaca, 3), bildirim ayarları (4 satır 14), uzmanın gördükleri listesi `uzman-paylasim-v1` ile eşitlendi (5.3), belge rozeti çıktı (5.3), aktarım amacı (5.6), saklama süreleri dolduruldu ve ailenin kendi kayıtları (3A) yazıldı (7).
@@ -84,8 +85,8 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 5 | Davranış kaydı tutmanız | Davranış kayıtları (davranış kaydı) | md. 5/2-c |
 | 6 | Uygulamayı ailenize göre düzenlemek, destek vermek | Tanışma yanıtları | md. 5/2-c; destek için md. 5/2-f |
 | 7 | Ürünü geliştirmek: yanıtların **kimliksiz toplamları**, "bizi nereden duydunuz" | Tanışma yanıtları | md. 5/2-f |
-| 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim-v1`) |
-| 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim-v1`) |
+| 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
+| 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
 | 10 | Önceki uzmanın kayıtlarını yeni uzmana açmak | Önceki uzman kayıtları | md. 6/3-a açık rıza (`uzman-gecis-v1`) |
 | 11 | Uzman davetini size iletmek ve hesabınızla eşleştirmek | Uzmanın davetle getirdiği bilgiler | md. 5/2-f |
 | 12a | Önceden satın alınmış aboneliğin durumunu yönetmek | Abonelik | md. 5/2-c |
@@ -116,8 +117,8 @@ Verilerinizi reklam için kullanmayız, satmayız, profil çıkarmak için kulla
 
 **5.3. Uzman — yalnız açık rızanızla.** Bir uzmanın davetini onaylar ve çocuğunuzu seçerseniz:
 - **Kim görür:** davet eden uzman; o kliniğin sahibi; klinik sahibinin bu paylaşımı atadığı ekip üyeleri.
-- **Ne görür (uygulamada sizin bıraktığınız kayıtlar):** çocuğun profil bilgileri; rutinleri, adımları ve atamaları; "Yaptım" kayıtları ve onay/ret kararlarınız; davranış kayıtları ve ses kayıtları; uzmanın tanımladığı hedef davranışlar için bildirdiğiniz **davranış olayları**; randevulara verdiğiniz yanıt ve notunuz; takip planı uygulama kayıtlarınız; rutin ve adım önerilerine kararlarınız. Paylaşımdan önceki rutin ve davranış kayıtlarının geçmişi de görünür.
-- **Ne görmez:** mesajlarınız, İnci ve Güneş Taşı hareketleri, ödüller, oyun kaydı, tanışma yanıtlarınız.
+- **Ne görür (uygulamada sizin ve çocuğunuzun bıraktığı kayıtlar):** çocuğun profil bilgileri ve ailedeki ebeveynlerin adı; rutinleri, adımları ve atamaları, adımların durumu ve değişiklik geçmişi; çocuğun "Yaptım" ve "Yapamam" işaretleri ("Yapamam" nedeni, çocuk seçtiyse); onay ve ret kararlarınız (verdiğiniz Güneş Taşı sayısı dahil), adıma eklediğiniz not ve motivasyon yanıtınız; davranış kayıtları (eklediyseniz ses kaydı dahil); uzmanın tanımladığı hedef davranışlar için bildirdiğiniz **davranış olayları** ve "Bugün olmadı" işaretleriniz; randevulara verdiğiniz yanıt ve notunuz; takip planı uygulama kayıtlarınız (zorluk, engel ve not dahil) ve uzmanın önerdiği derslerde uyguladığınız günler; rutin ve adım önerilerine kararlarınız. Paylaşımdan önceki rutin ve davranış kayıtlarının geçmişi de görünür.
+- **Ne görmez:** mesajlarınız (içindeki fotoğraf ve sesler dahil), İnci hareketleri, Güneş Taşı bakiyesi ve harcamaları, ödüller, oyun kaydı, tanışma yanıtlarınız, kendi seçtiğiniz dersler.
 - **Dayanak ve rol:** Bu paylaşımın dayanağı, çocuğunuzun velisi olarak verdiğiniz açık rızadır (KVKK md. 6/3-a); uzmanın kendi tuttuğu notlar ve hedefler bakımından ise veri sorumlusu uzman ya da kliniğidir, biz bu kayıtları onun adına ve talimatıyla saklarız.
 - Uzman bu kayıtları **yalnız okur**, değiştiremez. Size rutin ve adım önerebilir, hedef davranış tanımlayabilir, randevu açabilir ve takip planı gönderebilir; kabul edip etmemek, uygulayıp uygulamamak size kalmıştır.
 - **Durdurma:** Uzmanım bölümünden (uzmanın sayfasında Uzmanı yönet › çocuğu ayır ya da uzmanı kaldır) paylaşımı durdurduğunuz an uzmanın erişimi biter ve uzman o andan sonraki kayıtlarınızı göremez; o uzmanla yürüttüğünüz olay bildirimi ve randevular da size ve uzmana kapanır. Uzmanın o güne kadar Moyo Uzman'a yazdığı kendi notları ve hedefleri kliniğin kayıtlarında kalır; bu kayıtları siz görmezsiniz.
@@ -155,7 +156,7 @@ Moyo Ebeveyn'de bugün satın alma yoktur. Daha önce bir abonelik satın alınd
 
 Verileri elektronik ortamda, otomatik ya da kısmen otomatik yollarla toplarız:
 - Moyo Ebeveyn'e sizin girdiğiniz bilgilerden;
-- çocuğunuzun Moyo Oyun'da yaptığı işlemlerden ("Yaptım", mesaj, ödül isteği);
+- çocuğunuzun Moyo Oyun'da yaptığı işlemlerden ("Yaptım", "Yapamam", mesaj, ödül isteği);
 - uzmanın sizi davet ederken girdiği bilgilerden (e-posta adresiniz, çocuğun adı ve yaş grubu);
 - Google ya da Apple ile girmeyi seçerseniz o sağlayıcının bize ilettiği ad, e-posta, hesap kimliği (ve Google'da profil fotoğrafı adresi; kullanmayız) bilgisinden;
 - Apple'ın ve RevenueCat'in bize ilettiği abonelik durumundan;

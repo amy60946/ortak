@@ -77,7 +77,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 **İnci:** Oyundaki İnci yalnız ebeveynin onayladığı maceralarla kazanılır ve yalnız oyun içi eşyalara harcanır. Para değildir, satın alınamaz, paraya çevrilemez.
 
-**Kim görür?** Ailedeki ebeveynler. Ebeveyn çocuğu bir uzmanla paylaşırsa uzman çocuğun rutinlerini, adımlarını, "Yaptım" ve "Yapamam" kayıtlarını ("Yapamam" nedeni dahil) görür; oyun kaydını, İnci'yi ve aile içi mesajları görmez.
+**Kim görür?** Ailedeki ebeveynler. Ebeveyn çocuğu bir uzmanla paylaşırsa uzman çocuğun rutinlerini, adımlarını, "Yaptım" ve "Yapamam" kayıtlarını ("Yapamam" nedeni dahil) görür; oyun kaydını, İnci'yi, Güneş Taşı bakiyesini ve aile içi mesajları görmez.
 
 ## 3. Moyo Ebeveyn
 
@@ -87,7 +87,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 **Günlük kullanım:** Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri ("Yapamam" nedeni dahil) ve sizin onayınız ya da reddiniz (isteğe bağlı not ve neden); ödüller; Güneş Taşı ve İnci hareketleri (taş düşürdüğünüzde yazdığınız neden dahil).
 
-**Mesajlar:** Çocuğunuzla aranızdaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar ve okundu bilgisi. Fotoğraf ve sesler yalnız ailenize açık, özel bir depolama alanında tutulur.
+**Mesajlar:** Çocuğunuzla aranızdaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar ve okundu bilgisi. Mesajlardaki fotoğraf ve sesler yalnız ailenize açık, özel bir depolama alanında tutulur.
 
 **Davranış kayıtları:** Yaşanan zor bir anın öncesi, davranış ve sonucu; şiddet derecesi; isteğe bağlı ses kaydı.
 
@@ -174,7 +174,7 @@ Her işlemin ayrıntılı dayanağı ilgili aydınlatma metnindedir. Açık rız
 
 - **Uzmanları doğrulamıyoruz.** Uzmanın kimliğini, unvanını ve meslek yetkisini kontrol etmeyiz; uzman hakkında bir doğrulama ya da yetki beyanı göstermeyiz. Uzmanın adı ve unvanı kendi beyanıdır. Paylaşmadan önce uzmanı gerçek hayatta tanıdığınızdan emin olun.
 - **Paylaşımı siz başlatırsınız.** Uzmanın davetini açarsınız, çocuğun bilgisini kontrol edersiniz, "Bu uzmanı tanıyorum ve çocuğun velisiyim" kutusunu işaretler ve açık rıza verirsiniz.
-- **Uzman ne görür?** Paylaştığınız çocuğun profil bilgilerini (ad ya da takma ad, simge, yaş grubu; girdiyseniz doğum günü ve cinsiyet), çocuğa verilen rutin ve adımları, çocuğun "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) ve onay kayıtlarınızı, davranış kayıtlarını (eklediyseniz ses kaydı dahil), bildirdiğiniz davranış olaylarını, randevulara verdiğiniz yanıtları, takip planı uygulama kayıtlarınızı ve uzmanın önerilerine verdiğiniz kararları. Bunlar uygulamada sizin ve çocuğunuzun bıraktığı kayıtlardır. Uzman bu kayıtları yalnız sizin açık rızanızla görür; paylaşımı durdurduğunuz andan sonra yeni kayıtlarınızı göremez. Uzman bunları yalnız okur, değiştiremez. Aile içi mesajları, İnci hareketlerini ve oyun kaydını görmez.
+- **Uzman ne görür?** Paylaştığınız çocuğun profil bilgilerini (ad ya da takma ad, simge, yaş grubu; girdiyseniz doğum günü ve cinsiyet) ve ailedeki ebeveynlerin adını; çocuğa verilen rutin ve adımları, adımların durumunu ve değişiklik geçmişini; çocuğun "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni, çocuk seçtiyse); onay ve ret kararlarınızı (verdiğiniz Güneş Taşı sayısı dahil), adıma eklediğiniz notu ve motivasyon yanıtınızı; davranış kayıtlarını (eklediyseniz ses kaydı dahil), bildirdiğiniz davranış olaylarını ve "Bugün olmadı" işaretlerini; randevulara verdiğiniz yanıt ve notu; takip planı uygulama kayıtlarınızı (zorluk, engel ve not dahil) ve uzmanın önerdiği derslerde uyguladığınız günleri; uzmanın önerilerine verdiğiniz kararları. Paylaşımdan önceki rutin ve davranış geçmişi de görünür. Bunlar uygulamada sizin ve çocuğunuzun bıraktığı kayıtlardır. Bu kayıtları davet eden uzman, kliniğin sahibi ve sahibin bu paylaşımı atadığı ekip üyeleri yalnız sizin açık rızanızla görür; paylaşımı durdurduğunuz an erişimleri biter. Uzman bunları yalnız okur, değiştiremez. Aile içi mesajları (fotoğraf ve sesler dahil), İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını, ödülleri, oyun kaydını ve tanışma yanıtlarınızı görmez.
 - **Siz ne görürsünüz?** Uzmanın gönderdiği rutin ve adım önerilerini, takip planını ve kaydetmenizi istediği hedef davranışları. Uzmanın kendi notlarını görmezsiniz.
 - **Uzman değişirse:** İsterseniz, ayrı bir açık rızayla, önceki uzman(lar)ın kayıtları yeni uzmanınıza yalnız okunur olarak açılır. Önceki uzmanın adı ve iletişim bilgileri gösterilmez.
 - **Geri alma:** Paylaşımı ve önceki kayıtların aktarımını Uzmanım bölümünden istediğiniz an durdurursunuz. Uzmanın erişimi hemen sona erer.
@@ -290,7 +290,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('aydinlatma-ebeveyn', 'v5', 'Moyo Ebeveyn Aydınlatma Metni', '{parent}', true, $md$# Moyo Ebeveyn Aydınlatma Metni
+values ('aydinlatma-ebeveyn', 'v6', 'Moyo Ebeveyn Aydınlatma Metni', '{parent}', true, $md$# Moyo Ebeveyn Aydınlatma Metni
 
 ## Kısaca
 
@@ -361,8 +361,8 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 5 | Davranış kaydı tutmanız | Davranış kayıtları (davranış kaydı) | md. 5/2-c |
 | 6 | Uygulamayı ailenize göre düzenlemek, destek vermek | Tanışma yanıtları | md. 5/2-c; destek için md. 5/2-f |
 | 7 | Ürünü geliştirmek: yanıtların **kimliksiz toplamları**, "bizi nereden duydunuz" | Tanışma yanıtları | md. 5/2-f |
-| 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim-v1`) |
-| 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim-v1`) |
+| 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
+| 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
 | 10 | Önceki uzmanın kayıtlarını yeni uzmana açmak | Önceki uzman kayıtları | md. 6/3-a açık rıza (`uzman-gecis-v1`) |
 | 11 | Uzman davetini size iletmek ve hesabınızla eşleştirmek | Uzmanın davetle getirdiği bilgiler | md. 5/2-f |
 | 12a | Önceden satın alınmış aboneliğin durumunu yönetmek | Abonelik | md. 5/2-c |
@@ -393,8 +393,8 @@ Verilerinizi reklam için kullanmayız, satmayız, profil çıkarmak için kulla
 
 **5.3. Uzman — yalnız açık rızanızla.** Bir uzmanın davetini onaylar ve çocuğunuzu seçerseniz:
 - **Kim görür:** davet eden uzman; o kliniğin sahibi; klinik sahibinin bu paylaşımı atadığı ekip üyeleri.
-- **Ne görür (uygulamada sizin bıraktığınız kayıtlar):** çocuğun profil bilgileri; rutinleri, adımları ve atamaları; "Yaptım" kayıtları ve onay/ret kararlarınız; davranış kayıtları ve ses kayıtları; uzmanın tanımladığı hedef davranışlar için bildirdiğiniz **davranış olayları**; randevulara verdiğiniz yanıt ve notunuz; takip planı uygulama kayıtlarınız; rutin ve adım önerilerine kararlarınız. Paylaşımdan önceki rutin ve davranış kayıtlarının geçmişi de görünür.
-- **Ne görmez:** mesajlarınız, İnci ve Güneş Taşı hareketleri, ödüller, oyun kaydı, tanışma yanıtlarınız.
+- **Ne görür (uygulamada sizin ve çocuğunuzun bıraktığı kayıtlar):** çocuğun profil bilgileri ve ailedeki ebeveynlerin adı; rutinleri, adımları ve atamaları, adımların durumu ve değişiklik geçmişi; çocuğun "Yaptım" ve "Yapamam" işaretleri ("Yapamam" nedeni, çocuk seçtiyse); onay ve ret kararlarınız (verdiğiniz Güneş Taşı sayısı dahil), adıma eklediğiniz not ve motivasyon yanıtınız; davranış kayıtları (eklediyseniz ses kaydı dahil); uzmanın tanımladığı hedef davranışlar için bildirdiğiniz **davranış olayları** ve "Bugün olmadı" işaretleriniz; randevulara verdiğiniz yanıt ve notunuz; takip planı uygulama kayıtlarınız (zorluk, engel ve not dahil) ve uzmanın önerdiği derslerde uyguladığınız günler; rutin ve adım önerilerine kararlarınız. Paylaşımdan önceki rutin ve davranış kayıtlarının geçmişi de görünür.
+- **Ne görmez:** mesajlarınız (içindeki fotoğraf ve sesler dahil), İnci hareketleri, Güneş Taşı bakiyesi ve harcamaları, ödüller, oyun kaydı, tanışma yanıtlarınız, kendi seçtiğiniz dersler.
 - **Dayanak ve rol:** Bu paylaşımın dayanağı, çocuğunuzun velisi olarak verdiğiniz açık rızadır (KVKK md. 6/3-a); uzmanın kendi tuttuğu notlar ve hedefler bakımından ise veri sorumlusu uzman ya da kliniğidir, biz bu kayıtları onun adına ve talimatıyla saklarız.
 - Uzman bu kayıtları **yalnız okur**, değiştiremez. Size rutin ve adım önerebilir, hedef davranış tanımlayabilir, randevu açabilir ve takip planı gönderebilir; kabul edip etmemek, uygulayıp uygulamamak size kalmıştır.
 - **Durdurma:** Uzmanım bölümünden (uzmanın sayfasında Uzmanı yönet › çocuğu ayır ya da uzmanı kaldır) paylaşımı durdurduğunuz an uzmanın erişimi biter ve uzman o andan sonraki kayıtlarınızı göremez; o uzmanla yürüttüğünüz olay bildirimi ve randevular da size ve uzmana kapanır. Uzmanın o güne kadar Moyo Uzman'a yazdığı kendi notları ve hedefleri kliniğin kayıtlarında kalır; bu kayıtları siz görmezsiniz.
@@ -432,7 +432,7 @@ Moyo Ebeveyn'de bugün satın alma yoktur. Daha önce bir abonelik satın alınd
 
 Verileri elektronik ortamda, otomatik ya da kısmen otomatik yollarla toplarız:
 - Moyo Ebeveyn'e sizin girdiğiniz bilgilerden;
-- çocuğunuzun Moyo Oyun'da yaptığı işlemlerden ("Yaptım", mesaj, ödül isteği);
+- çocuğunuzun Moyo Oyun'da yaptığı işlemlerden ("Yaptım", "Yapamam", mesaj, ödül isteği);
 - uzmanın sizi davet ederken girdiği bilgilerden (e-posta adresiniz, çocuğun adı ve yaş grubu);
 - Google ya da Apple ile girmeyi seçerseniz o sağlayıcının bize ilettiği ad, e-posta, hesap kimliği (ve Google'da profil fotoğrafı adresi; kullanmayız) bilgisinden;
 - Apple'ın ve RevenueCat'in bize ilettiği abonelik durumundan;
@@ -514,7 +514,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('aydinlatma-cocuk', 'v4', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)', '{child}', true, $md$# Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
+values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)', '{child}', true, $md$# Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
 
 ## Kısaca
 
@@ -595,9 +595,9 @@ values ('aydinlatma-cocuk', 'v4', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 
 ### 6. Verileri kim görür
 
-- **Siz ve ailenizdeki diğer ebeveyn:** maceraları, "Yaptım"ları, İnci ve Güneş Taşı bakiyesini, mesajları, ödül isteklerini görürsünüz.
+- **Siz ve ailenizdeki diğer ebeveyn:** maceraları, "Yaptım" ve "Yapamam"ları, İnci ve Güneş Taşı bakiyesini, mesajları, ödül isteklerini görürsünüz.
 - **Kardeşler:** birbirinin mesajlarını ve hesabını görmez. Her cihaz yalnız kendi çocuğunun profilini görür.
-- **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları) ve "Yaptım" kayıtlarını **yalnız okur**. Oyun kaydını, mesajları, İnci ve Güneş Taşı hareketlerini göremez. Paylaşımı istediğiniz an durdurursunuz.
+- **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları), "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) **yalnız okur**. Oyun kaydını, mesajları, İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını göremez. Paylaşımı istediğiniz an durdurursunuz.
 - **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs), Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) gönderilir. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
 - **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Mesaj içerikleri ekip ekranlarında gösterilmez.
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.
@@ -835,7 +835,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('kosullar-parentapp', 'v4', 'Moyo Ebeveyn Kullanım Koşulları', '{parent}', true, $md$# Moyo Ebeveyn Kullanım Koşulları
+values ('kosullar-parentapp', 'v5', 'Moyo Ebeveyn Kullanım Koşulları', '{parent}', true, $md$# Moyo Ebeveyn Kullanım Koşulları
 
 ## Kısaca
 
@@ -857,7 +857,7 @@ values ('kosullar-parentapp', 'v4', 'Moyo Ebeveyn Kullanım Koşulları', '{pare
 
 1.2. Kişisel verilerinizin nasıl işlendiği **Moyo Ebeveyn Aydınlatma Metni**'nde ([Moyo Ebeveyn Aydınlatma Metni](/yasal/aydinlatma-ebeveyn)) anlatılır. Aydınlatma metni bu sözleşmenin parçası değildir; bilgi verir.
 
-1.3. Açık rıza gerektiren işlemler (uzmanla paylaşım `uzman-paylasim-v1`, önceki uzman kayıtlarının aktarımı `uzman-gecis-v1`) bu koşulların içinde değildir. Ayrı ekranlarda, ayrı metinlerle sorulur. Reddetmeniz Moyo Ebeveyn'i kullanmanızı engellemez.
+1.3. Açık rıza gerektiren işlemler (uzmanla paylaşım `uzman-paylasim`, önceki uzman kayıtlarının aktarımı `uzman-gecis-v1`) bu koşulların içinde değildir. Ayrı ekranlarda, ayrı metinlerle sorulur. Reddetmeniz Moyo Ebeveyn'i kullanmanızı engellemez.
 
 1.4. Çocuğunuzun kullandığı Moyo Oyun için ayrıca **Moyo Oyun Kullanım Koşulları** ([Moyo Oyun Kullanım Koşulları](/yasal/kosullar-gameapp)) geçerlidir. Onları da veli olarak siz kabul edersiniz.
 
@@ -914,11 +914,11 @@ values ('kosullar-parentapp', 'v4', 'Moyo Ebeveyn Kullanım Koşulları', '{pare
 
 ### 6. Uzmanla paylaşım
 
-6.1. **Paylaşım sizin kararınızdır.** Çocuğunuzun kayıtları bir uzmanla yalnız siz davet kodunu ya da bağlantısını onaylayıp çocuğu seçtiğinizde ve açık rıza verdiğinizde (`uzman-paylasim-v1`) paylaşılır. Paylaşılanlar, uygulamada sizin bıraktığınız kayıtlardır; neyin paylaşıldığı ve kimin gördüğü Aydınlatma Metni 5.3'te yazılıdır.
+6.1. **Paylaşım sizin kararınızdır.** Çocuğunuzun kayıtları bir uzmanla yalnız siz davet kodunu ya da bağlantısını onaylayıp çocuğu seçtiğinizde ve açık rıza verdiğinizde (`uzman-paylasim`) paylaşılır. Paylaşılanlar, uygulamada sizin bıraktığınız kayıtlardır; neyin paylaşıldığı ve kimin gördüğü Aydınlatma Metni 5.3'te yazılıdır.
 
 6.2. **Uzmanı tanıma yükümlülüğü.** Platform uzmanların kimliğini ve mesleki belgelerini doğrulamaz. Çocuğunuzun verisini paylaşmadan önce uzmanı gerçek hayatta tanıdığınızı ve davetin ondan geldiğini kendiniz teyit edersiniz. Paylaşım kararı ve uzman seçimi tamamen sizindir. Emin değilseniz paylaşmayın; uzmanınızı bildiğiniz bir yoldan arayıp sorun.
 
-6.3. **Açık rıza ekranı.** Bir uzmana bağlanırken uygulama ayrı bir açık rıza ekranı gösterir (`uzman-paylasim-v1`); ekranda neyin, kiminle paylaşılacağı yazar. Bu koşulları kabul ederek bu ekranın varlığını ve kapsamını bildiğinizi kabul edersiniz. Açık rıza bu koşulların parçası değildir ve hizmetin şartı yapılmaz: uzmana bağlandığınız anda ayrıca alınır ve istediğiniz an geri alınır (6.5). Rıza vermezseniz uzman çocuğunuzun hiçbir kaydını göremez.
+6.3. **Açık rıza ekranı.** Bir uzmana bağlanırken uygulama ayrı bir açık rıza ekranı gösterir (`uzman-paylasim`); ekranda neyin, kiminle paylaşılacağı yazar. Bu koşulları kabul ederek bu ekranın varlığını ve kapsamını bildiğinizi kabul edersiniz. Açık rıza bu koşulların parçası değildir ve hizmetin şartı yapılmaz: uzmana bağlandığınız anda ayrıca alınır ve istediğiniz an geri alınır (6.5). Rıza vermezseniz uzman çocuğunuzun hiçbir kaydını göremez.
 
 6.4. **Uzmanın davetindeki çocuk bilgisi.** Uzman sizi davet ederken çocuğunuzun adını ve yaş grubunu girmiş olabilir. Bu bilgi siz kontrol edip onaylayana kadar yalnız davet kaydında tutulur; onaylamazsanız ya da davet süresi dolarsa silinir. Davet size ait değilse "Bu davet bana ait değil" deyin.
 
@@ -1043,7 +1043,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 16.4. **Tanışma yanıtları.** İlk kurulumda verdiğiniz yanıtlar uygulamayı ailenize göre düzenlemek, destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanılır. Tanı ya da ilaç sorulmaz. Yanıtlarınızı kişi bazında ekip ekranında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür. Yanıtlar uzmanla paylaşılmaz. Yanıtlarınızı değiştirmek ya da silmek için uygulamada ayrı bir ekran yoktur; düzeltilmesini ya da silinmesini KVKK başvurusuyla isteyebilirsiniz (14.1).
 
-16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim-v1`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
+16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
 
 16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak ve ürünü geliştirmek için işlenir. Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam ya da izleme aracı kullanılmaz.
 
@@ -1205,7 +1205,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('sozlesme-uzman', 'v4', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clinic}', true, $md$# Moyo Mercek Uzman Hizmet Sözleşmesi
+values ('sozlesme-uzman', 'v5', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clinic}', true, $md$# Moyo Mercek Uzman Hizmet Sözleşmesi
 
 ## Kısaca
 
@@ -1312,7 +1312,7 @@ values ('sozlesme-uzman', 'v4', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clini
 
 6.1. **Mesleki kararlar uzmanındır.** Kayıtlara dayanarak verilen her karar kullanıcının kendi kararıdır. Moyo kayıtları değerlendirmez, yorumlamaz, kimseyi yönlendirmez. Uzman kayıtlarının, rutin ve adım önerilerinin, hedef davranışların ve takip planının içeriği uzmanın mesleki kararıdır. Uzman girdiği her kaydı kendi beyanıyla ve kendi sorumluluğunda girer; Moyo bu içeriği denetlemez, doğrulamaz, onaylamaz ve bunun için bir sorumluluk ya da yükümlülük üstlenmez.
 
-6.2. **Meslek etiği ve onam.** Uzman, bağlı olduğu meslek kuruluşunun etik kurallarına (ör. Türk Psikologlar Derneği Etik Yönetmeliği) uyar. Ebeveyni Moyo Mercek'i kullanacağı konusunda bilgilendirmek ve meslek kurallarının gerektirdiği onamı almak uzmanın yükümlülüğüdür. Ebeveynin Moyo Ebeveyn'de verdiği paylaşım onayı (`uzman-paylasim-v1`) ve önceki uzman kayıtlarına ilişkin açık rızası (`uzman-gecis-v1`), Platformun sistemindeki paylaşımın dayanağıdır; uzmanın meslek kurallarından doğan bilgilendirme ve onam yükümlülüğünün yerine geçmez.
+6.2. **Meslek etiği ve onam.** Uzman, bağlı olduğu meslek kuruluşunun etik kurallarına (ör. Türk Psikologlar Derneği Etik Yönetmeliği) uyar. Ebeveyni Moyo Mercek'i kullanacağı konusunda bilgilendirmek ve meslek kurallarının gerektirdiği onamı almak uzmanın yükümlülüğüdür. Ebeveynin Moyo Ebeveyn'de verdiği paylaşım onayı (`uzman-paylasim`) ve önceki uzman kayıtlarına ilişkin açık rızası (`uzman-gecis-v1`), Platformun sistemindeki paylaşımın dayanağıdır; uzmanın meslek kurallarından doğan bilgilendirme ve onam yükümlülüğünün yerine geçmez.
 
 6.3. **Meslek sırrı ve gizlilik.** Uzman, Moyo Mercek'te öğrendiği bilgiler bakımından meslek sırrı yükümlülüğü altındadır. Yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu), ekran görüntülerini ve Moyo Mercek'e eriştiği cihazları korur; ortak kullanılan bilgisayarda oturumunu kapatır; aileye ilişkin bilgiyi yalnız mesleki gereklilik ölçüsünde paylaşır. Raporu ya da ilerleme notunu e-postayla gönderecekse şifreli bir dosya olarak ya da kayıtlı elektronik posta (KEP) ile gönderir; taşınabilir bir ortama (USB bellek gibi) aktarıyorsa dosyayı şifreler.
 
@@ -1334,9 +1334,9 @@ values ('sozlesme-uzman', 'v4', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clini
 
 7.3. **Davet e-postası.** Uzman, ebeveynin e-posta adresini ebeveynin bilgisi dahilinde ve yalnız o aileyi davet etmek için girer. Platform bu adresi uzman adına yalnız davet e-postasını (sınırlı sayıda yeniden gönderimle) iletmek ve ebeveyn kayıt olup e-postasını doğruladığında daveti eşleştirmek için kullanır; pazarlama ya da başka bir amaçla kullanmaz. E-posta yalnız hizmet bilgisi içerir (reklam, fiyat, kampanya içermez); konu satırında unvan, metinde çocuğun adı, uzmanın notu ve sağlık bilgisi yer almaz. E-postada gönderen adı olarak uzmanın adı görünür, yanıtlar uzmanın e-posta adresine gider; altta kimin adına gönderildiği ve aydınlatma metni bağlantısı bulunur. Uzman, daveti kodu kopyalayarak kendisi iletirse doğru kişiye ve güvenli bir yoldan iletilmesinden kendisi sorumludur.
 
-7.4. **Paylaşım yalnız ebeveynin onayıyla.** Çocuğun aile verisi uzmana, ancak ebeveyn uzmanın kim olduğunu görüp çocuğu seçerek açık rızasını verdiğinde açılır. Uzman, ailenin açık rızası olmadan ailenin hiçbir kaydını göremez. Bu rıza ebeveynden Moyo Ebeveyn'de ayrı bir ekranda alınır (`uzman-paylasim-v1`) ve ebeveyn tarafından her an geri alınabilir. Platform uzmanların kimliğini ve mesleki belgelerini doğrulamadığını ebeveyne açıkça bildirir ve ondan uzmanı tanıdığını ve çocuğun velisi olduğunu beyan etmesini ister.
+7.4. **Paylaşım yalnız ebeveynin onayıyla.** Çocuğun aile verisi uzmana, ancak ebeveyn uzmanın kim olduğunu görüp çocuğu seçerek açık rızasını verdiğinde açılır. Uzman, ailenin açık rızası olmadan ailenin hiçbir kaydını göremez. Bu rıza ebeveynden Moyo Ebeveyn'de ayrı bir ekranda alınır (`uzman-paylasim`) ve ebeveyn tarafından her an geri alınabilir. Platform uzmanların kimliğini ve mesleki belgelerini doğrulamadığını ebeveyne açıkça bildirir ve ondan uzmanı tanıdığını ve çocuğun velisi olduğunu beyan etmesini ister.
 
-7.5. **Uzmanın gördüğü aile verisi.** Paylaşım etkin olduğu sürece uzman çocuğun rutin ve adımlarını, atamalarını, tamamlamalarını, "Yapamam" nedenlerini, ebeveynin notlarını, davranış kayıtlarını (ses kaydı dahil), ebeveynin bildirdiği davranış olaylarını, randevulara verilen yanıtları ve takip planı uygulama kayıtlarını **salt okur**. Aile içi mesajlar, İnci (oyun içi puan) defteri ve oyun kaydı uzmana gösterilmez. Uzman bu verileri yalnız aileye verdiği mesleki hizmet için kullanır; başka amaçla kopyalamaz, üçüncü kişilere vermez.
+7.5. **Uzmanın gördüğü aile verisi.** Paylaşım etkin olduğu sürece uzman çocuğun profil bilgilerini ve ailedeki ebeveynlerin adını, rutin ve adımlarını, atamalarını, tamamlamalarını ve bunların durum geçmişini, "Yaptım" ve "Yapamam" işaretlerini ve "Yapamam" nedenlerini, ebeveynin onay ve ret kararlarını, notlarını ve motivasyon yanıtlarını, davranış kayıtlarını (ses kaydı dahil), ebeveynin bildirdiği davranış olaylarını ve "Bugün olmadı" işaretlerini, randevulara verilen yanıtları ve takip planı uygulama kayıtlarını (zorluk, engel ve not dahil) **salt okur**; liste, ebeveynin Moyo'da onayladığı rıza metniyle aynıdır. Aile içi mesajlar, İnci (oyun içi puan) defteri, Güneş Taşı bakiyesi ve oyun kaydı uzmana gösterilmez. Uzman bu verileri yalnız aileye verdiği mesleki hizmet için kullanır; başka amaçla kopyalamaz, üçüncü kişilere vermez.
 
 7.6. **Paylaşımın sona ermesi.** Ebeveyn paylaşımı istediği an durdurabilir; uzman da görebildiği aile için paylaşımı sonlandırabilir. Paylaşım sona erince uzmanın o çocuğun aile verisine erişimi hemen biter; uzman o andan sonraki kayıtları göremez. Bugünkü sistemde uzman, üyeliği etkin olduğu sürece sona ermiş paylaşıma ait kendi uzman kayıtlarını okuyabilir ve silebilir; ancak yeni kayıt ekleyemez ve mevcut kayıtları değiştiremez.
 
@@ -1540,7 +1540,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('veri-isleme-eki', 'v3', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)', '{clinic}', true, $md$# Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)
+values ('veri-isleme-eki', 'v4', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)', '{clinic}', true, $md$# Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)
 
 ## Kısaca
 
@@ -1612,7 +1612,7 @@ values ('veri-isleme-eki', 'v3', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet S�
 
 ## 5. Uzmanın (veri sorumlusunun) yükümlülükleri
 
-5.1. **Hukuki sebep ve aydınlatma.** Uzman kayıtlarının işlenmesi için gerekli hukuki sebebin bulunması, gerektiğinde açık rızanın alınması ve ilgili kişilerin aydınlatılması Uzmanın yükümlülüğüdür (KVKK md. 5, 6, 10). Ebeveynin Moyo Ebeveyn'de verdiği paylaşım onayı (`uzman-paylasim-v1`) ve önceki uzman kayıtlarına ilişkin açık rızası (`uzman-gecis-v1`) Platformun sistemindeki paylaşımın ve aktarımın dayanağıdır; Uzmanın kendi mesleki kayıtları için aydınlatma ve onam yükümlülüğünü kaldırmaz.
+5.1. **Hukuki sebep ve aydınlatma.** Uzman kayıtlarının işlenmesi için gerekli hukuki sebebin bulunması, gerektiğinde açık rızanın alınması ve ilgili kişilerin aydınlatılması Uzmanın yükümlülüğüdür (KVKK md. 5, 6, 10). Ebeveynin Moyo Ebeveyn'de verdiği paylaşım onayı (`uzman-paylasim`) ve önceki uzman kayıtlarına ilişkin açık rızası (`uzman-gecis-v1`) Platformun sistemindeki paylaşımın ve aktarımın dayanağıdır; Uzmanın kendi mesleki kayıtları için aydınlatma ve onam yükümlülüğünü kaldırmaz.
 
 5.2. **Talimatların hukuka uygunluğu.** Uzman, Platforma verdiği talimatların mevzuata ve meslek kurallarına uygun olmasını sağlar.
 
@@ -1791,7 +1791,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('acik-riza-metinleri', 'v3', 'Moyo Ebeveyn Açık Rıza Metinleri', '{parent,web}', false, $md$# Moyo Ebeveyn Açık Rıza Metinleri
+values ('acik-riza-metinleri', 'v4', 'Moyo Ebeveyn Açık Rıza Metinleri', '{parent,web}', false, $md$# Moyo Ebeveyn Açık Rıza Metinleri
 
 ## Kısaca
 
@@ -1818,16 +1818,16 @@ values ('acik-riza-metinleri', 'v3', 'Moyo Ebeveyn Açık Rıza Metinleri', '{pa
 ---
 
 ## 1. Uzmanla paylaşım
-| Anahtar | uzman-paylasim-v1 | Sürüm | v1 | Durum | Yürürlükte |
-| Nerede | Moyo Ebeveyn › bekleyen davet ekranı ("[Uzman], [çocuk] ([yaş grubu]) için seni davet etti. Bilgiler doğru mu?") ve Uzmanım › kod gir › çocuk seçme ekranı | Dayanak | KVKK md. 5/1, md. 6/3-a, md. 3/1-a, md. 10 |
+| Anahtar | uzman-paylasim-v2 | Sürüm | v2 | Durum | Yürürlükte (önceki onaylar `uzman-paylasim-v1` adıyla kayıtlı kalır) |
+| Nerede | Moyo Ebeveyn › bekleyen davet ekranı ("[Uzman], [çocuk] ([yaş grubu]) için seni davet etti. Bilgiler doğru mu?") Uzmanım › kod gir › çocuk seçme ekranı ve Uzmanım › [uzman] › başka çocuk ekleme (aynı ekran, o çocuk seçili açılır) | Dayanak | KVKK md. 5/1, md. 6/3-a, md. 3/1-a, md. 10 |
 
 ### 1.1 Önce gösterilecek kısa aydınlatma
 
 > **Uzmanla paylaşım hakkında kısa bilgi**
 > - **Kim işler:** Moyo'yu işleten `[AD SOYAD]`; paylaşınca çocuğunun kayıtları seçtiğin uzmanın kliniğinde (Moyo Uzman) de görünür.
 > - **Neden:** uzmanın çocuğunun takibini yapabilmesi.
-> - **Ne paylaşılır:** uygulamada bıraktığın kayıtlar: çocuğun profil bilgileri; rutinleri, adımları ve atamaları; "Yaptım" kayıtları ve onay ve ret kararların; davranış kayıtları ve ses kayıtları; uzmanın tanımladığı hedef davranışlar için bildirdiğin davranış olayları; randevulara verdiğin yanıt ve notun; takip planı uygulama kayıtların; rutin ve adım önerilerine kararların. Paylaşımdan önceki rutin ve davranış kayıtlarının geçmişi de görünür.
-> - **Ne paylaşılmaz:** mesajlarınız, İnci (oyun içi puan) ve Güneş Taşı hareketleri, ödüller, oyun kaydı, tanışma yanıtların, kendi seçtiğin dersler.
+> - **Ne paylaşılır:** uygulamada senin ve çocuğunun bıraktığı kayıtlar: çocuğun profil bilgileri ve ailedeki ebeveynlerin adı; rutinleri, adımları ve atamaları, adımların durumu ve değişiklik geçmişi (geri alma ve "Tekrar dene" dahil); "Yaptım" ve "Yapamam" yanıtları ve "Yapamam" nedeni (çocuk seçtiyse); onay ve ret kararların (verdiğin Güneş Taşı sayısı dahil), adıma eklediğin not ve "Motive etmek ne kadar zordu?" yanıtın; davranış kayıtları (eklediysen ses kaydı dahil); uzmanın tanımladığı hedef davranışlar için bildirdiğin davranış olayları ve "Bugün olmadı" işaretlerin; randevulara verdiğin yanıt ve notun; takip planında uyguladığın günler, zorluk, engel ve notların; uzmanının önerdiği derslerde uyguladığın günler; rutin ve adım önerilerine kararların. Paylaşımdan önceki rutin ve davranış kayıtlarının geçmişi de görünür.
+> - **Ne paylaşılmaz:** mesajlarınız (içindeki fotoğraf ve sesler dahil), İnci (oyun içi puan) hareketleri, Güneş Taşı bakiyesi ve harcamaları, ödüller, oyun kaydı, tanışma yanıtların, kendi seçtiğin dersler.
 > - **Kim görür:** davet eden uzman, kliniğin sahibi ve sahibin bu paylaşımı atadığı ekip üyeleri. Uzman kayıtları yalnız okur, değiştiremez.
 > - **Ne kadar:** sen durdurana kadar. Durdurunca uzmanın erişimi hemen biter; o uzmanla yürüttüğün olay bildirimi ve randevular da kapanır. Uzmanın o güne kadar yazdığı kendi notları ve hedefleri kliniğin kayıtlarında kalır.
 > - **Haklar:** `destek@moyoapp.com.tr`. [Aydınlatma Metni'nin tamamı]
@@ -1842,13 +1842,14 @@ Uyarı:
 
 Açık rıza beyanı (rıza cümlesi, yeni):
 
-> *Çocuğum [seçilen çocukların adları] ile ilgili, uygulamada bıraktığım ve yukarıda yazan kayıtların, takibini yapabilmesi için [unvan] [uzman adı] ve onun kliniğinde bu paylaşımı görmeye yetkili kişilerle (klinik sahibi ve onun görevlendirdiği ekip üyeleri) yalnız okunur olarak paylaşılmasına açık rıza veriyorum. Mesajlarımız, İnci ve Güneş Taşı hareketleri, ödüller, oyun kaydı, tanışma yanıtlarım ve kendi seçtiğim dersler paylaşılmaz. Paylaşımı Uzmanım bölümünden istediğim an durdurabilirim; durdurduğumda erişim hemen sona erer.*
+> *Çocuğum [seçilen çocukların adları] ile ilgili şu kayıtların, takibini yapabilmesi için [unvan] [uzman adı] ve kliniğinde bu paylaşımı görmeye yetkili kişilerle (klinik sahibi ve onun görevlendirdiği ekip üyeleri) yalnız okunur olarak paylaşılmasına açık rıza veriyorum: profil bilgileri ve ailedeki ebeveynlerin adı; rutinler, adımlar, atamalar ve adımların durum geçmişi; "Yaptım" ve "Yapamam" yanıtları ("Yapamam" nedeni dahil); onay ve ret kararlarım (verdiğim Güneş Taşı sayısı dahil), adıma eklediğim not ve motivasyon yanıtım; davranış kayıtları (eklediysem ses kaydı dahil), bildirdiğim davranış olayları ve "Bugün olmadı" işaretlerim; randevu yanıtlarım; takip planında uyguladığım günler, zorluk, engel ve notlarım; uzmanımın önerdiği derslerde uyguladığım günler; önerilere verdiğim kararlar. Paylaşımdan önceki rutin ve davranış geçmişi de görünür. Mesajlarımız (içindeki fotoğraf ve sesler dahil), İnci hareketleri, Güneş Taşı bakiyesi ve harcamaları, ödüller, oyun kaydı, tanışma yanıtlarım ve kendi seçtiğim dersler paylaşılmaz. Paylaşımı Uzmanım bölümünden istediğim an durdurabilirim; durdurduğumda erişim hemen sona erer.*
 
 ### 1.3 Onay kutusu ve düğmeler
 
 - ☐ **Bu uzmanı tanıyorum ve çocuğun velisiyim (yasal temsilcisiyim).**
 - Düğme: **"Onayla ve paylaş"** — kutu işaretlenmeden açılmaz. Düğmeye basmak, üstteki rıza cümlesinin onayıdır.
 - Alt bağlantı: **"Bu davet bana ait değil"**.
+- Aynı uzmana sonradan başka bir çocuk eklenirken de bu ekran, o çocuk seçili olarak açılır (kısa bilgi kutusu, rıza cümlesi, onay kutusu ve düğme aynen); ayrı bir kısa soru kullanılmaz.
 - Çocuk daha önce başka bir uzmanla paylaşıldıysa aynı ekranda, **ayrı ve işaretsiz** olarak 2. bölümdeki seçenek çıkar.
 
 ### 1.4 Ret ya da vazgeç sonucu

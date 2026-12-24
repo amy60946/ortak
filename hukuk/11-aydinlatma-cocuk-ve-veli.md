@@ -1,8 +1,9 @@
 # Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
-| Anahtar | aydinlatma-cocuk | Sürüm | v4 | Durum | Toplu güncelleme taslağı (22 Aralık 2026) |
+| Anahtar | aydinlatma-cocuk | Sürüm | v5 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v4 yayında) |
 | Nerede | Kısım A: Moyo Ebeveyn › çocuğu oyuna bağlama ekranı (giriş kodu / QR üretilmeden önce bağlantı), Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik, Moyo Oyun › ebeveyn kapısı › Bilgi. Kısım B: Moyo Oyun › ebeveyn kapısı › Bilgi (en üstte, büyük yazı, sesli okumalı). Herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 9, 10, 11; Aydınlatma Yükümlülüğü Tebliği; TMK md. 335 vd. (velayet) |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §1–2, §5–7. Ebeveyn tarafı: `10-aydinlatma-ebeveyn.md`. Hukuki görüş değildir.
+> 24 Aralık 2026 (v6 paketi, `hukuk_notlari` AB): uzmanla paylaşım rıza ekranı `uzman-paylasim-v2` oldu ("Yapamam" yanıtları ve nedeni, davranış kaydındaki ses kaydı listede; Moyo davet ekranı). Yasal metinlerde anahtar artık sürümsüz yazılır (`uzman-paylasim`): ekran değişince bu metin değişmesin. Yayımlanmadı; Oguz onayı bekler.
 >
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Oyun metninde iş nesnesi "macera" (ebeveynin Moyo Ebeveyn'de verdiği adımlar). Kısım B'nin metni değişti (oyun adı, "maceraları"): sesli okuma dosyası Oyun penceresinde yeniden üretilmeli.
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): çocuğun hak ve yükümlülükleri (1.4), genel ilke (1.5), Moyo/Platform tanımı (2), kullanım kayıtları süresi (9). Kısım B değişmedi.
@@ -89,9 +90,9 @@
 
 ### 6. Verileri kim görür
 
-- **Siz ve ailenizdeki diğer ebeveyn:** maceraları, "Yaptım"ları, İnci ve Güneş Taşı bakiyesini, mesajları, ödül isteklerini görürsünüz.
+- **Siz ve ailenizdeki diğer ebeveyn:** maceraları, "Yaptım" ve "Yapamam"ları, İnci ve Güneş Taşı bakiyesini, mesajları, ödül isteklerini görürsünüz.
 - **Kardeşler:** birbirinin mesajlarını ve hesabını görmez. Her cihaz yalnız kendi çocuğunun profilini görür.
-- **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları) ve "Yaptım" kayıtlarını **yalnız okur**. Oyun kaydını, mesajları, İnci ve Güneş Taşı hareketlerini göremez. Paylaşımı istediğiniz an durdurursunuz.
+- **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları), "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) **yalnız okur**. Oyun kaydını, mesajları, İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını göremez. Paylaşımı istediğiniz an durdurursunuz.
 - **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs), Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) gönderilir. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
 - **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Mesaj içerikleri ekip ekranlarında gösterilmez.
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.

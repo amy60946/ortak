@@ -12,7 +12,7 @@
 > 14 Aralık 2026: Expo yolu kaldırıldı (5. ve 10. bölüm), sağlık verisi dayanağı notlarda çözüldü (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 22 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari 32 Ek; araştırma hukuk/surumler/arastirma-2026-12-22.md): 7. bölüm çocuğa hatırlatma (sayısız), 5. bölüm hatırlatma kaydı ve 5651 trafik kaydı, 6. ve 12. bölüm, 2. bölüm kamera (okuma cihaz içinde), 16. bölüm sürüm yerine yürürlük tarihi. Koordinatör kararı, Oguz'un 21 Aralık yetkisiyle.
 > 23 Aralık 2026: v5 toplu güncelleme taslağı (hukuk_notlari Y; akislar 33): Google ve Apple ile giriş: 3. ve 4. bölüm alınan veri, 10. bölüm sağlayıcı satırları ve bağımsız sorumluluk cümlesi, 13. bölüm Apple izni. Yayımlanmadı; Oguz onayı bekler.
-> 24 Aralık 2026: v6 taslağı (yalnız bilgi, yeniden onay yok): 3. bölümde ve 12. bölüm saklama tablosunda tamamlanmamış Google / Apple kaydının kendiliğinden silinmesi (`migrations/20261223210000_social_signup_cleanup.sql`; süre `hukuk/42`'de, metinde "kısa süre": değişebilecek sayı yazılmaz). Aynı taslağa 24 Aralık öğleden sonra eklendi: çocuğun "Yapamam" işaretleri ve nedeni (2., 3. ve 8. bölüm; uzman bunu görür: rıza ekranı `uzman-paylasim-v1` listesi, Uzman Hizmet Sözleşmesi 7.5, clinic-app `src/lib/clinic.ts` `decline_reason`) ve uzmanın gördüğü davranış kaydında ses kaydı (clinic-app `AbcVoice`). Yayımlanmadı; Oguz onayı bekler.
+> 24 Aralık 2026: v6 taslağı (yalnız bilgi, yeniden onay yok): 3. bölümde ve 12. bölüm saklama tablosunda tamamlanmamış Google / Apple kaydının kendiliğinden silinmesi (`migrations/20261223210000_social_signup_cleanup.sql`; süre `hukuk/42`'de, metinde "kısa süre": değişebilecek sayı yazılmaz). Aynı taslağa 24 Aralık öğleden sonra eklendi: çocuğun "Yapamam" işaretleri ve nedeni (2., 3. ve 8. bölüm; uzman bunu görür: Moyo'daki rıza ekranının "Paylaşılır" listesi `clinicTexts.ts`, Uzman Hizmet Sözleşmesi 7.5, clinic-app `src/lib/clinic.ts` `decline_reason`) ve uzmanın gördüğü davranış kaydında ses kaydı (clinic-app `AbcVoice`); 8. bölümdeki uzman listesi, uzmanın koddaki erişimiyle bire bir yazıldı (ebeveyn adları, adım notu ve motivasyon, "Bugün olmadı", takip planı zorluk/engel/not, adım durum geçmişi `completion_events`, onayda verilen Güneş Taşı sayısı `completions.stones`). Yayımlanmadı; Oguz onayı bekler.
 
 ## Kısaca
 
@@ -87,7 +87,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 **İnci:** Oyundaki İnci yalnız ebeveynin onayladığı maceralarla kazanılır ve yalnız oyun içi eşyalara harcanır. Para değildir, satın alınamaz, paraya çevrilemez.
 
-**Kim görür?** Ailedeki ebeveynler. Ebeveyn çocuğu bir uzmanla paylaşırsa uzman çocuğun rutinlerini, adımlarını, "Yaptım" ve "Yapamam" kayıtlarını ("Yapamam" nedeni dahil) görür; oyun kaydını, İnci'yi ve aile içi mesajları görmez.
+**Kim görür?** Ailedeki ebeveynler. Ebeveyn çocuğu bir uzmanla paylaşırsa uzman çocuğun rutinlerini, adımlarını, "Yaptım" ve "Yapamam" kayıtlarını ("Yapamam" nedeni dahil) görür; oyun kaydını, İnci'yi, Güneş Taşı bakiyesini ve aile içi mesajları görmez.
 
 ## 3. Moyo Ebeveyn
 
@@ -97,7 +97,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 **Günlük kullanım:** Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri ("Yapamam" nedeni dahil) ve sizin onayınız ya da reddiniz (isteğe bağlı not ve neden); ödüller; Güneş Taşı ve İnci hareketleri (taş düşürdüğünüzde yazdığınız neden dahil).
 
-**Mesajlar:** Çocuğunuzla aranızdaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar ve okundu bilgisi. Fotoğraf ve sesler yalnız ailenize açık, özel bir depolama alanında tutulur.
+**Mesajlar:** Çocuğunuzla aranızdaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar ve okundu bilgisi. Mesajlardaki fotoğraf ve sesler yalnız ailenize açık, özel bir depolama alanında tutulur.
 
 **Davranış kayıtları:** Yaşanan zor bir anın öncesi, davranış ve sonucu; şiddet derecesi; isteğe bağlı ses kaydı.
 
@@ -184,7 +184,7 @@ Her işlemin ayrıntılı dayanağı ilgili aydınlatma metnindedir. Açık rız
 
 - **Uzmanları doğrulamıyoruz.** Uzmanın kimliğini, unvanını ve meslek yetkisini kontrol etmeyiz; uzman hakkında bir doğrulama ya da yetki beyanı göstermeyiz. Uzmanın adı ve unvanı kendi beyanıdır. Paylaşmadan önce uzmanı gerçek hayatta tanıdığınızdan emin olun.
 - **Paylaşımı siz başlatırsınız.** Uzmanın davetini açarsınız, çocuğun bilgisini kontrol edersiniz, "Bu uzmanı tanıyorum ve çocuğun velisiyim" kutusunu işaretler ve açık rıza verirsiniz.
-- **Uzman ne görür?** Paylaştığınız çocuğun profil bilgilerini (ad ya da takma ad, simge, yaş grubu; girdiyseniz doğum günü ve cinsiyet), çocuğa verilen rutin ve adımları, çocuğun "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) ve onay kayıtlarınızı, davranış kayıtlarını (eklediyseniz ses kaydı dahil), bildirdiğiniz davranış olaylarını, randevulara verdiğiniz yanıtları, takip planı uygulama kayıtlarınızı ve uzmanın önerilerine verdiğiniz kararları. Bunlar uygulamada sizin ve çocuğunuzun bıraktığı kayıtlardır. Uzman bu kayıtları yalnız sizin açık rızanızla görür; paylaşımı durdurduğunuz andan sonra yeni kayıtlarınızı göremez. Uzman bunları yalnız okur, değiştiremez. Aile içi mesajları, İnci hareketlerini ve oyun kaydını görmez.
+- **Uzman ne görür?** Paylaştığınız çocuğun profil bilgilerini (ad ya da takma ad, simge, yaş grubu; girdiyseniz doğum günü ve cinsiyet) ve ailedeki ebeveynlerin adını; çocuğa verilen rutin ve adımları, adımların durumunu ve değişiklik geçmişini; çocuğun "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni, çocuk seçtiyse); onay ve ret kararlarınızı (verdiğiniz Güneş Taşı sayısı dahil), adıma eklediğiniz notu ve motivasyon yanıtınızı; davranış kayıtlarını (eklediyseniz ses kaydı dahil), bildirdiğiniz davranış olaylarını ve "Bugün olmadı" işaretlerini; randevulara verdiğiniz yanıt ve notu; takip planı uygulama kayıtlarınızı (zorluk, engel ve not dahil) ve uzmanın önerdiği derslerde uyguladığınız günleri; uzmanın önerilerine verdiğiniz kararları. Paylaşımdan önceki rutin ve davranış geçmişi de görünür. Bunlar uygulamada sizin ve çocuğunuzun bıraktığı kayıtlardır. Bu kayıtları davet eden uzman, kliniğin sahibi ve sahibin bu paylaşımı atadığı ekip üyeleri yalnız sizin açık rızanızla görür; paylaşımı durdurduğunuz an erişimleri biter. Uzman bunları yalnız okur, değiştiremez. Aile içi mesajları (fotoğraf ve sesler dahil), İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını, ödülleri, oyun kaydını ve tanışma yanıtlarınızı görmez.
 - **Siz ne görürsünüz?** Uzmanın gönderdiği rutin ve adım önerilerini, takip planını ve kaydetmenizi istediği hedef davranışları. Uzmanın kendi notlarını görmezsiniz.
 - **Uzman değişirse:** İsterseniz, ayrı bir açık rızayla, önceki uzman(lar)ın kayıtları yeni uzmanınıza yalnız okunur olarak açılır. Önceki uzmanın adı ve iletişim bilgileri gösterilmez.
 - **Geri alma:** Paylaşımı ve önceki kayıtların aktarımını Uzmanım bölümünden istediğiniz an durdurursunuz. Uzmanın erişimi hemen sona erer.

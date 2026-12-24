@@ -1,8 +1,9 @@
 # Moyo Ebeveyn Kullanım Koşulları
-| Anahtar | kosullar-parentapp | Sürüm | v4 | Durum | Son sürüm (yayın 23 Aralık 2026) |
+| Anahtar | kosullar-parentapp | Sürüm | v5 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v4 yayında) |
 | Nerede | Moyo Ebeveyn › kayıt ekranı (önceden işaretli olmayan kabul kutusu + metin bağlantısı), Aile › Hesap › Yasal ve gizlilik; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı (Android sürümünde Google Play mağaza sayfası); herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5, 48, 68, 73, 73/A; Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ğ; Abonelik Sözleşmeleri Yönetmeliği; KVKK md. 5, 6, 9, 12; TMK md. 335 vd. |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` D, F, G, I (bu metne "siz" diliyle yerleştirildi). Sürüm adları korunmuştur: `uzman-paylasim-v1`, `uzman-gecis-v1` (`saglik-yanit-v1` 14 Kasım 2026'da kalktı). Hukuki görüş değildir.
+> 24 Aralık 2026 (v6 paketi, `hukuk_notlari` AB): uzmanla paylaşım rıza ekranı `uzman-paylasim-v2` oldu ("Yapamam" yanıtları ve nedeni, davranış kaydındaki ses kaydı listede; Moyo davet ekranı). Yasal metinlerde anahtar artık sürümsüz yazılır (`uzman-paylasim`): ekran değişince bu metin değişmesin. Yayımlanmadı; Oguz onayı bekler.
 >
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Çekirdek maddelerin yeri: 2 → 3.3; 3 → 3.2; 4 → 3.5; 5 → 11.2; 6 → 15.3; 8 → 13.2; 9 → 15.4; 10 → 1.1. Moyo'nun içeriği maddesi 3.4; davet kodu ve davet ödülü 4.5, 8.2, 8.10 (`hukuk_notlari.md` J3, O). Deneme değişikliği kullanıcının lehine; metin yayımlanmadığı için sürüm artırılmadı (`hukuk_notlari.md` O soru 1).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo/Platform tanımı 1.1; tıbbi cihaz cümlesi 3.2; konum cümlesi 3.3; içerik sorumluluğu 3.4; genel ilke 3.6 (yeni); çocuğun hak ve yükümlülükleri 5.2; açık rıza ekranı 6.3 (eski rozet maddesinin yerine; belge yükleme kaldırıldı); uzman–aile ilişkisi 6.7; indirim teklifleri 8.11 (yeni); hesap silmede uzman kayıtları 14.1; tanıtım iletisi izni 16.10 (yeni).
@@ -33,7 +34,7 @@
 
 1.2. Kişisel verilerinizin nasıl işlendiği **Moyo Ebeveyn Aydınlatma Metni**'nde (`aydinlatma-ebeveyn`) anlatılır. Aydınlatma metni bu sözleşmenin parçası değildir; bilgi verir.
 
-1.3. Açık rıza gerektiren işlemler (uzmanla paylaşım `uzman-paylasim-v1`, önceki uzman kayıtlarının aktarımı `uzman-gecis-v1`) bu koşulların içinde değildir. Ayrı ekranlarda, ayrı metinlerle sorulur. Reddetmeniz Moyo Ebeveyn'i kullanmanızı engellemez.
+1.3. Açık rıza gerektiren işlemler (uzmanla paylaşım `uzman-paylasim`, önceki uzman kayıtlarının aktarımı `uzman-gecis-v1`) bu koşulların içinde değildir. Ayrı ekranlarda, ayrı metinlerle sorulur. Reddetmeniz Moyo Ebeveyn'i kullanmanızı engellemez.
 
 1.4. Çocuğunuzun kullandığı Moyo Oyun için ayrıca **Moyo Oyun Kullanım Koşulları** (`kosullar-gameapp`) geçerlidir. Onları da veli olarak siz kabul edersiniz.
 
@@ -90,11 +91,11 @@
 
 ### 6. Uzmanla paylaşım
 
-6.1. **Paylaşım sizin kararınızdır.** Çocuğunuzun kayıtları bir uzmanla yalnız siz davet kodunu ya da bağlantısını onaylayıp çocuğu seçtiğinizde ve açık rıza verdiğinizde (`uzman-paylasim-v1`) paylaşılır. Paylaşılanlar, uygulamada sizin bıraktığınız kayıtlardır; neyin paylaşıldığı ve kimin gördüğü Aydınlatma Metni 5.3'te yazılıdır.
+6.1. **Paylaşım sizin kararınızdır.** Çocuğunuzun kayıtları bir uzmanla yalnız siz davet kodunu ya da bağlantısını onaylayıp çocuğu seçtiğinizde ve açık rıza verdiğinizde (`uzman-paylasim`) paylaşılır. Paylaşılanlar, uygulamada sizin bıraktığınız kayıtlardır; neyin paylaşıldığı ve kimin gördüğü Aydınlatma Metni 5.3'te yazılıdır.
 
 6.2. **Uzmanı tanıma yükümlülüğü.** Platform uzmanların kimliğini ve mesleki belgelerini doğrulamaz. Çocuğunuzun verisini paylaşmadan önce uzmanı gerçek hayatta tanıdığınızı ve davetin ondan geldiğini kendiniz teyit edersiniz. Paylaşım kararı ve uzman seçimi tamamen sizindir. Emin değilseniz paylaşmayın; uzmanınızı bildiğiniz bir yoldan arayıp sorun.
 
-6.3. **Açık rıza ekranı.** Bir uzmana bağlanırken uygulama ayrı bir açık rıza ekranı gösterir (`uzman-paylasim-v1`); ekranda neyin, kiminle paylaşılacağı yazar. Bu koşulları kabul ederek bu ekranın varlığını ve kapsamını bildiğinizi kabul edersiniz. Açık rıza bu koşulların parçası değildir ve hizmetin şartı yapılmaz: uzmana bağlandığınız anda ayrıca alınır ve istediğiniz an geri alınır (6.5). Rıza vermezseniz uzman çocuğunuzun hiçbir kaydını göremez.
+6.3. **Açık rıza ekranı.** Bir uzmana bağlanırken uygulama ayrı bir açık rıza ekranı gösterir (`uzman-paylasim`); ekranda neyin, kiminle paylaşılacağı yazar. Bu koşulları kabul ederek bu ekranın varlığını ve kapsamını bildiğinizi kabul edersiniz. Açık rıza bu koşulların parçası değildir ve hizmetin şartı yapılmaz: uzmana bağlandığınız anda ayrıca alınır ve istediğiniz an geri alınır (6.5). Rıza vermezseniz uzman çocuğunuzun hiçbir kaydını göremez.
 
 6.4. **Uzmanın davetindeki çocuk bilgisi.** Uzman sizi davet ederken çocuğunuzun adını ve yaş grubunu girmiş olabilir. Bu bilgi siz kontrol edip onaylayana kadar yalnız davet kaydında tutulur; onaylamazsanız ya da davet süresi dolarsa silinir. Davet size ait değilse "Bu davet bana ait değil" deyin.
 
@@ -219,7 +220,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 16.4. **Tanışma yanıtları.** İlk kurulumda verdiğiniz yanıtlar uygulamayı ailenize göre düzenlemek, destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanılır. Tanı ya da ilaç sorulmaz. Yanıtlarınızı kişi bazında ekip ekranında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür. Yanıtlar uzmanla paylaşılmaz. Yanıtlarınızı değiştirmek ya da silmek için uygulamada ayrı bir ekran yoktur; düzeltilmesini ya da silinmesini KVKK başvurusuyla isteyebilirsiniz (14.1).
 
-16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim-v1`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
+16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
 
 16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak ve ürünü geliştirmek için işlenir. Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam ya da izleme aracı kullanılmaz.
 
