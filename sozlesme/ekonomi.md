@@ -263,6 +263,16 @@ ClinicApp önerileri aynı kuralı izler. Şablon kataloğu: `sozlesme/gorev_sab
 - **Hediye seviye kilidini aşar** (kullanıcı kararı 27 Ekim 2026, GameApp penceresi aracılığıyla; game-app 2bd61af): hediye edilen eşya hemen giyilir ya da yerleştirilir; hediye ev eşyası "Süsle" bölümünü Sv 4'ten önce açar. Dükkânda satın alma kilidi değişmez.
 - **Ders uygulaması (`migrations/20261105200000_parent_lessons.sql`, uygulandı 5 Kasım 2026; kullanıcı kararı; `akislar.md` 22):** Gelişim › Ben'de "Bugün uyguladım" **uygulanan güne** 1 taş; aynı gün birden çok ders ya da ikinci dokunuş ek taş getirmez; **haftada (Pzt–Paz, Türkiye saati) en çok 3**. Dersi açmak ve "Öğrendim" taş getirmez. Hesap her işaretten sonra hafta için yeniden yapılır: hafta taşı = min(3, o hafta uygulanan farklı gün) (`parent_stone_ledger` `lesson` / `lesson_undo`); geri alınan gün düşer, hak boşalırsa haftanın başka günü sayılır. Gün en çok 6 gün geriye işaretlenir, ileri tarih yok. Taş ebeveynin cüzdanına gider; çocuğa hediyeyi ebeveyn bugünkü dükkândan kendisi seçer. Gerekçe: haftada 3 taş ≈ ayda bir orta boy hediye; görev taşının yanında küçük kalır, "uygulamak" ödüllenir, "okumak" değil.
 
+## 5D. Arkadaşlar onaylanan maceralarla gelir (yalnız oyun; Oguz'un kararı 24 Aralık 2026)
+
+- İlk arkadaş beşi arasından serbest seçilir (Seki önde). Öteki dördü sabit sırayla (Seki, Okti, Çıt, Tını, Kömür; seçilen atlanır)
+  **toplam 3, 10, 20 ve 35 onaylı macerada** adaya gelir. Gelenler arasında geçiş her zaman serbest.
+- İnci ve Güneş Taşı harcanmaz; süre, şans ve satın alma yok. Gelen arkadaş geri gitmez (ebeveyn onayı geri alsa da).
+- Sayaç zorluktan bağımsız: her onaylı macera 1 sayılır. Hoş geldin görevi sayılmaz. Çocuk kaç macera kaldığını seçim ekranında ve
+  Maceralar sayfasında görür.
+- Yalnız oyun kaydında (`GameState.Friends`, `SkillState.Approved`); sunucu, Moyo Ebeveyn ve Moyo Mercek değişmez. Bu sürümden önce
+  onaylanmış maceralar sayılır; o anda başka arkadaşla oynayan çocuk onu kaybetmez.
+
 ## 6. Seviye tablosu (`levels.json`, yalnız oyun)
 
 En fazla seviye **15**. Büyüme evresi: Yavru Sv1, Genç **Sv5**, Yetişkin **Sv10**.
