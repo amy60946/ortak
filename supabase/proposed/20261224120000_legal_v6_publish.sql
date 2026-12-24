@@ -40,7 +40,7 @@ begin
   get diagnostics cnt = row_count;
   if cnt <> 1 then raise exception 'gizlilik v6 yayımlanamadı; değişiklik geri alındı'; end if;
   perform public.admin_log(owner, 'legal.publish', 'config', 'gizlilik:v6',
-    'v6: tamamlanmamış Google / Apple kaydının silinmesi (saklama tablosu); SQL Editor');
+    'v6: tamamlanmamış Google / Apple kaydının silinmesi; uzmanın gördüğü "Yapamam" nedeni ve ses kaydı; SQL Editor');
 end $$;
 
 -- Sonuç: tek satır; gizlilik v6, published, bugünün tarihi, yeniden_onay "hayır".
