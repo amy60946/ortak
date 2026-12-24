@@ -478,6 +478,9 @@ Edge Function `invite-info` (Verify JWT kapalı): `GET ?t=<token>` → `{status,
 | `parent_setup_complete()` | ebeveyn | Kurulumu bitti olarak işaretler (bir kez) |
 | `admin_intake(aile, gerekçe)` | admin owner (2FA; 14 Kasım 2026'ya kadar support da; `20261114200000`, uygulandı) | Kişi bazlı yanıtlar (üye adı/takma adı, çocuk adı, soru, yanıt, sürüm); her açılış `admin_audit` (`intake.view`) |
 | `admin_intake_summary(gün=90)` | her admin rolü | Soru × seçenek başına yanıt ve aile sayısı; kimlik yok, sağlık soruları (`child_diagnosis`, `child_medication`) hariç (hukuk_notlari I4) |
+| `child_recommendation_profile(çocuk)` | aile üyesi (kendi çocuğu) | Çocuk profili (`durumlar.md` P16.1); bayrak `intake_recommendations` kapalıyken `null`. Bugün çağıran yok (`proposed/20261224190000_child_intake_profile.sql`, uygulanmadı) |
+| `clinic_child_profile(çocuk)` | çocuğu gören uzman | Aynı profil, aile yanıtları hariç; bayrak `intake_for_clinician` + onay `uzman-paylasim-v3` yoksa `null`. Bugün çağıran yok (`proposed/20261224190000_child_intake_profile.sql`, uygulanmadı) |
+| `admin_child_profile(çocuk, gerekçe)` | admin owner (2FA) | Çocuk profili, aile yanıtlarıyla; her açılış `admin_audit` (`intake.child_view`, aile kaydında) (`proposed/20261224190000_child_intake_profile.sql`, uygulanmadı) |
 
 ## 18. Yasal metinler, onay kaydı, KVKK başvuruları (`migrations/20261027200000_legal.sql` + `20261027210000_legal_seed.sql`, uygulandı 27 Ekim 2026; Edge Function `legal` yayında; metinler `hukuk/`)
 
