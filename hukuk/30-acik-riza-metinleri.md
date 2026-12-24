@@ -152,7 +152,7 @@ Açıklama: "İleride kişisel öneriler için davranışı ve aldığı destekl
 
 Rıza cümlesi (düğmelerin hemen üstünde):
 
-> *Yanıtlarımın, kişisel öneriler ve Moyo'yu geliştirmek için saklanıp kullanılmasına **açık rıza** veriyorum.*
+> *Yanıtlarımın, kişisel öneriler için saklanıp kullanılmasına **açık rıza** veriyorum.*
 
 Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında: "Reddetmen uygulamayı kullanmanı engellemez."
 
@@ -162,7 +162,7 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 > - **Hangi yanıtlar:** çocuğunun bir uzmanla çalışıp çalışmadığı ve geçen hafta bazı davranışların ne sıklıkta olduğu (dokuz soru).
 > - **Bugün:** bu yanıtlar yalnız saklanır; öneriler bunları henüz kullanmaz. Kullanmaya başlamadan önce sana haber veririz.
-> - **Kim görür:** Moyo ekibinde yalnız yetkili tek kişi, gerekçe yazarak; her erişim kayda geçer. Ürünü geliştirmek için yalnız kimliksiz toplamlar kullanılır. Uzmanın görmesi için ayrıca onayın istenir.
+> - **Kim görür:** Moyo ekibinde yalnız yetkili tek kişi, gerekçe yazarak ve yalnız öneri sistemini hazırlamak için; her erişim kayda geçer. Bu yanıtlar başka bir amaçla (ör. genel istatistik ya da pazarlama) kullanılmaz. Uzmanın görmesi için ayrıca onayın istenir.
 > - **Ne kadar:** onayını geri alana ya da hesabını silene kadar. **Aile › Hesap**'tan istediğin an geri alırsın; geri alınca bu yanıtlar silinir.
 
 ### 3.3 Ret, geri alma ve kayıt
