@@ -161,16 +161,17 @@ Moyo Oyun bir oyundur; sağlık hizmeti sunmaz, tanı koymaz.
 
 | Google veri türü | Moyo | Moyo Mercek | Moyo Oyun |
 |---|---|---|---|
-| Ad | evet | evet | hayır (adı ebeveyn girer) |
+| Ad | evet | evet (uzmanın adı, davetteki ebeveynin adı) | hayır (adı ebeveyn girer) |
 | E-posta | evet | evet | hayır |
 | Kullanıcı kimliği | evet | evet | evet (anonim) |
 | Telefon numarası | hayır (SMS bayrağı kapalı; açılırsa evet) | hayır | hayır |
 | Diğer kişisel bilgi | evet (çocuğun doğum günü ve cinsiyeti, isteğe bağlı) | evet (unvan, klinik) | hayır |
 | Uygulama içi mesajlar | evet | evet | evet |
-| Fotoğraflar | evet (isteğe bağlı) | hayır | hayır |
-| Ses kaydı | evet (isteğe bağlı) | hayır | hayır |
-| Diğer kullanıcı içeriği | evet | evet | evet (oyun kaydı) |
+| Fotoğraflar | evet (isteğe bağlı: mesaja eklenen fotoğraf, çocuğun profil fotoğrafı) | hayır | hayır |
+| Ses kaydı | evet (isteğe bağlı: sesli mesaj, davranış kaydındaki ses) | hayır | hayır |
+| Diğer kullanıcı içeriği | evet | evet (notlar, aileye gönderilen rapor) | evet (oyun kaydı, zor macera yanıtı, haftalık hedef) |
 | Uygulama etkileşimleri | evet | evet | evet |
+| Tanılama (uygulama bilgileri ve performansı) | hayır | hayır | evet (açılıştan ilk dokunuşa kadar geçen süre; amaç analiz) |
 | Cihaz ya da diğer kimlikler | evet (bildirim anahtarı) | evet (bildirim anahtarı) | evet (bildirim anahtarı) |
 | Satın alma geçmişi | hayır | hayır (Android'de satış açılınca evet) | hayır |
 | Konum, rehber, sağlık, finans | hayır | hayır | hayır |
