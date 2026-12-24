@@ -292,6 +292,30 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 
 **Açmadan önce:** yeni yasal metinler yayında (`legal_ready`), Moyo Mercek'te izin düğmesi (Klinik penceresi: `support_grant_create`, `support_grant_revoke`, `support_grants_mine`), Moyo ve Moyo Mercek'te "Destek tarafından düzeltildi (tarih)" satırı (`support_edited_at`).
 
+## Karar bekleyen seçenekler (öneri `proposed/20261225130000_panel_options.sql`, `…140000_option_children.sql`, `…150000_option_clinician_direct.sql`, 25 Aralık 2026; testler `test_option_children.sql`, `test_option_clinician_direct.sql`)
+
+Oguz, 25 Aralık 2026: iki kararın A ve B hâli de geliştirilsin, seçim sonra. A hâlleri yukarıdaki bölümdür. B hâlleri `app_config.panel_options` altında ayrı ayrı durur; her biri **kendi** yasal metnini ister (`legal`, yalnız o metnin yayın SQL'i yazar) ve ayrıca açılır (`on`). Seçilmeyen B'nin SQL'i çalıştırılmaz, kodu ana dala alınmaz.
+
+| | A (önerilen) | B |
+|---|---|---|
+| **1. Kimlikli analiz** | Aile grupları: kullanım günlerine göre, ad ile. Çocuk verisi yalnız kimliksiz toplam | Çocuk listeleri: çocuğun adı, tamamlama oranı, "Yapamam", bekleyen onay, davranış kaydı sayısı ve 12 haftalık gidiş |
+| Şart | v7 metinleri | v7 + ebeveynden çocuk başına ayrı açık rıza (`child_analysis_consents`) + Moyo'da izin ekranı + avukat onayı |
+| **2. Uzman kaydı** | Kaydı yazan uzman 72 saatlik izin verir | Owner en az 15 harflik gerekçeyle açar: 30 dakika, günde en çok 20 kayıt, uzmana anında bildirim |
+| Şart | v7 + Moyo Mercek'te izin düğmesi | v7 + uzman sözleşmesi 2.3 ve 13.4-ç ile veri işleme eki değişikliği + uzmanlara önceden duyuru + avukat onayı |
+| Düzeltme | Uzmanın düzeltme izni + yazılı isteği | Uzmanın yazılı isteği + "siz mi gönderdiniz" yanıtı |
+
+**İkisinde de değişmeyenler:** aileye gönderilmiş rapor yalnız okunur; ailenin isteğiyle uzman kaydı değişmez; mesaj, ses, fotoğraf ve tanışma yanıtları okunmaz; çocuk için puan, tanı ya da risk derecesi üretilmez; listeler tanıtım, fiyat ya da erişim farkı için kullanılmaz.
+
+**1B kuralları:** yalnız güncel metin sürümüne onay vermiş ebeveyni olan çocuk okunur; ailede bir ebeveyn geri aldıysa ya da "hayır" dediyse çocuk çıkar. Geri alma her zaman çalışır ve anında geçerlidir (sonuç saklanmaz). Uzmanla ilgili davranış takibi (`behavior_incidents`) ve uzman bağlantısı hiç okunmaz. Dışa aktarma yok.
+
+| Fonksiyon | Rol | Ne yapar |
+|---|---|---|
+| `admin_panel_options()` / `admin_panel_option_set(key, on, reason)` | owner | `children`, `clinician_direct`: metin yayında mı, açık mı |
+| `admin_children_lists()` / `admin_children_list(key, reason, limit, offset)` / `admin_child_trend(child, reason)` | owner | Yedi liste ve sayıları; listenin çocukları; bir çocuğun 12 haftası (ikisi de gerekçeyle, kayda yazılır) |
+| `admin_clinic_record_index(family)` | owner | Ailenin uzman kayıtlarının içeriksiz listesi |
+| `admin_clinic_direct_open(kind, record, ref, reason)` | owner | Kaydı 30 dakika açar; okuma ve düzeltme 2A'nın işlevleriyle |
+| `child_analysis_consent()` / `child_analysis_consent_set(child, on, version, platform)` | ebeveyn (Moyo) | İzin durumu; ver / geri al (sürüm `cocuk-analiz-vN`, hint `version_changed`) |
+
 ## Eşzamanlı işlem (uygulandı 22 Aralık 2026; `migrations/20261222210000_conflict_guards.sql`)
 - `admin_support_update(…, p_expected_updated_at)`: talep panelde açıldıktan sonra değiştiyse yazmaz, hint `support_conflict`; panel konuşmayı yeniler. Göndermeyen eski panel aynen çalışır.
 - `admin_offer_codes_remove(p_batch, p_reason, p_billing)`: aylık ve yıllık kodlar aynı parti adını taşıyorsa yalnız seçilen tür silinir.
