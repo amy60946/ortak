@@ -1140,3 +1140,23 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 6. Hesabın e-postası değişince izin kapanır (kayda yazılır); eski adrese dönülse de kendiliğinden açılmaz.
 
 **Bayrak açılmadan önce (sıra):** İYS hizmet sağlayıcı kaydı ve onayların 3 iş günü içinde İYS'ye yazılması; onay bilgisinin 24 saat içinde ret yoluyla birlikte e-postayla iletilmesi; yasal metinlere bu kaydın eklenmesi. Gerekçe `hukuk_notlari.md` "Tanıtım e-postası izni". **Henüz yok:** toplu gönderim ekranı, İYS bağlantısı, e-posta gönderimi, "listeden çık" sayfası.
+
+## 35. E-postalar: marka kalıbı, hangi e-posta ne zaman (ÖNERİ, 24 Aralık 2026; Oguz: "email içeriklerini marka tasarım diliyle yapılandır, logo iconu ve marka ismi yer etsin, üyelik ayrıntıları olsun")
+
+**Tek kalıp.** Üstte uygulama simgesi + marka adı, bir başlık, kısa metin, tek düğme, altta neden geldiği + site, destek, gizlilik. Kaynak `supabase/functions/_marka/marka.ts`; `tools/eposta/uret.mjs` şablonları ve işlevlerdeki kopyayı üretir, CI farkı ve Auth şablonlarını gerçek motorda (Go `html/template`) denetler. Simge kendi sitemizdeki sabit PNG'dir (`moyoapp.com.tr/img/apple-touch-icon.png`, `mercek.moyoapp.com.tr/assets/icon.png`; **bu iki adres kaldırılmaz**); kişiye özel adres ve izleme pikseli yoktur.
+
+| E-posta | Marka | Gönderen | Ne zaman |
+|---|---|---|---|
+| Onay, davet, giriş bağlantısı, şifre yenileme, e-posta değişikliği, doğrulama kodu, şifren değişti | Moyo ya da Moyo Mercek | Supabase Auth (`templates/auth/`) | Hesap işlemi |
+| Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince |
+| Destek "alındı" ve ekip yanıtı | Moyo Destek | `support` | destek@ yazışması |
+| Üyelik: başladı, plan değişti, iptal edildi, iptal geri alındı, ödeme alınamadı, bitti, iade edildi | Moyo Mercek | `billing-webhook` (`mail.ts`) | RevenueCat olayı; secret `MEMBERSHIP_EMAILS` (`1` gerçek alımlar, `test` deneme alımları da, yoksa **kapalı**) |
+| Tanıtım | Moyo | yok, yalnız kalıp (`templates/tanitim/kalip.html`) | Gönderilmez; koşullar §34 |
+
+1. **Marka seçimi (Auth).** Dönüş adresi `uzman.moyoapp.com.tr/auth` ise Moyo Mercek, `ebeveyn.moyoapp.com.tr/auth` ise Moyo; dönüş adresi bunlardan biri değilse hesabın türü (`account = clinician` → Moyo Mercek). Supabase'te gönderen adı projede tektir: "Moyo".
+2. **Bağlantı (§30 satır 2, 6).** Bu iki adreste `token_hash` bağlantısı; başka her dönüşte (yönetim paneli, eski derlemeler) `{{ .ConfirmationURL }}` kalır.
+3. **Üyelik ayrıntısı.** Plan, dönem, mağazadan gelen gerçek tutar (gelmezse satır yok, tahmin edilmez), sonraki yenileme ya da son gün, ödemenin alındığı mağaza, "Üyeliği yönet" düğmesi ve iptal yolu. Makbuzu mağaza gönderir; e-posta makbuz ya da fatura olmadığını yazar. Yenilemede e-posta gitmez.
+4. Üyelik e-postası satın alan klinik sahibine gider; abonelik kaydı yazılmadan ve başka süren ücretli abonelik varken "bitti" e-postası gitmez. Aynı olay iki kez gelirse ikinci e-posta gitmez (Resend `Idempotency-Key`). Yanıtlar destek@ kutusuna düşer.
+5. Moyo (ebeveyn) ücretsizdir; üyelik e-postası yoktur.
+
+Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberleri (https://postmarkapp.com/guides/password-reset-email-best-practices, https://postmarkapp.com/guides/receipt-and-invoice-email-best-practices, https://postmarkapp.com/guides/dunning/email-examples), Google gönderen kuralları (https://support.google.com/a/answer/81126), Apple abonelik iptali (https://support.apple.com/en-us/118428).
