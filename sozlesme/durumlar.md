@@ -399,7 +399,7 @@ Türkçe soru ve seçenek adları, sırası ve sağlık/çoklu seçim bilgisi: `
 
 Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç soruları `saglik-yanit-v1` rızasıyla isteğe bağlıydı). Yeni iki madde (kullanıcı kararı): `child_waiting` "yerinde durmakta ya da sırasını beklemekte zorlandı", `child_transitions` "plan değişince ya da bir işten ötekine geçerken zorlandı". Hiçbir yanıt tanı, zekâ ya da dikkat puanı değildir; ebeveynin beyanıdır.
 
-### P16.1 Çocuk profili (`cocuk-profili-v1`; `proposed/20261224190000_child_intake_profile.sql`, uygulanmadı)
+### P16.1 Çocuk profili (`cocuk-profili-v1`; `migrations/20261224190000_child_intake_profile.sql`, uygulandı 25 Aralık 2026)
 
 Tanışma yanıtlarından her çocuk için okunabilir tek kayıt (Oguz, 24 Aralık 2026). Yanıtlar `intake_answers`'ta durur, profil her okumada oradan üretilir; ikinci kopya yoktur. İki ebeveyn aynı soruyu yanıtladıysa en yenisi geçerlidir. `heard_from` profile girmez.
 
