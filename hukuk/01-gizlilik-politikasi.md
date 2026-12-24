@@ -238,7 +238,7 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Veri | Süre |
 |---|---|
 | Hesap, aile ve klinik verisi | Hesap silinene kadar; silince gecikmeden silinir |
-| Uzmanın aile kayıtları | Klinik ya da (tek kişilik klinikte) uzman hesabı silinene kadar. Ebeveyn paylaşımı geri alınca uzmanın erişimi biter; uzman o andan sonraki kayıtları göremez. Aile ya da çocuk profili silinince o çocuğa ait uzman kayıtları da silinir. Kliniğin ücretli paketi bitince kayıtlar silinmez; ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına uzmanın erişimi kapanır, ücretli paket alınınca açılır |
+| Uzmanın aile kayıtları | Klinik ya da (tek kişilik klinikte) uzman hesabı silinene kadar. Ebeveyn paylaşımı geri alınca uzmanın aile kayıtlarına erişimi biter (önceki kayıtlar dahil); uzmanın kendi notları onda kalır. Aile ya da çocuk profili silinince o çocuğa ait uzman kayıtları da silinir. Kliniğin ücretli paketi bitince kayıtlar silinmez; ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına uzmanın erişimi kapanır, ücretli paket alınınca açılır |
 | Kullanılmayan davet bilgisi | 3 gün; bağlanmış ama onaylanmamış davet en geç 30 gün |
 | Tamamlanmamış kayıt (Google ya da Apple ile başlayıp Kullanım Koşullarını kabul etmeden bırakılan) | Kısa süre; kendiliğinden silinir |
 | Giriş kodu deneme kayıtları | 15 dakika ile 1 gün arası |
