@@ -24,7 +24,7 @@ Bu dosyaya deneme hesabı, şifre ve inceleme kodu yazılmaz.
 | Destek e-postası | destek@moyoapp.com.tr | aynı | aynı |
 | Web sitesi | https://moyoapp.com.tr | https://mercek.moyoapp.com.tr | https://moyoapp.com.tr/oyun/ |
 | Gizlilik politikası | https://moyoapp.com.tr/yasal/gizlilik | aynı | aynı |
-| Görseller | telefon 7, tablet 7, üst görsel | telefon 6, tablet 6, üst görsel | 24 Aralık seti hazır (telefon 8, tablet 8, üst görsel; ilk karakter kertenkele Seki) |
+| Görseller | telefon 7, tablet 7, üst görsel | telefon 6, tablet 6, üst görsel | 24 Aralık seti hazır (telefon 8, tablet 8; ilk karakter kertenkele Seki). Üst görsel seçim bekliyor, eski `ust-gorsel.png` yüklenmez |
 | Simge 512 × 512 | `play-ikon-moyo-512.png` | `play-ikon-mercek-512.png` | yeni simge gelince |
 
 ### Kısa açıklama (en çok 80)
