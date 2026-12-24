@@ -401,7 +401,7 @@ Testler: `test_fancy_items.sql` (19 eşyanın fiyat/seviyesi, bağlı çocuğun 
 |---|---|---|
 | W2-1 · `redeem_child_code`, `join_family`, `redeem_clinic_invite_children`, `clinic_join_team` | RPC (değişti) | Başarılı kod kullanımı artık `code_attempts` satırlarını **silmez**. Önce siliyordu; satırlar IP damgasını da taşıdığı için oturum (10), IP (30) ve genel (200) sınırlar birlikte sıfırlanıyordu: kendi ailesine sınırsız kod üretebilen biri her 9 hatalı denemeden sonra kendi koduyla girip sayacı temizleyerek başka ailelerin kodlarını sınırsız deneyebiliyordu. Gövdelerin geri kalanı aynı; eski denemeler `code_throttled` içindeki 1 günlük temizlikle gider, 15 dakikalık pencere kendiliğinden kayar. Gerçek kullanıcı etkilenmez (yalnız hatalı denemeler sayılır). |
 
-Canlıda girişsiz denemeler (24 Ekim 2026, yalnız okuma): 49 tablonun hiçbirinden satır okunamadı, 143 fonksiyonun hepsi `42501` ile reddetti, `mail`/`abc` kovaları listelenemedi. Ayar notu: e-posta doğrulaması kapalı (`mailer_autoconfirm`), anonim giriş açık (çocuk cihazı için gerekli) — doğrulama SMTP ile birlikte açılmalı (`CANLIYA_ALMA.md`).
+Canlıda girişsiz denemeler (24 Ekim 2026, yalnız okuma): 49 tablonun hiçbirinden satır okunamadı, 143 fonksiyonun hepsi `42501` ile reddetti, `mail`/`abc` kovaları listelenemedi. Ayar notu (24 Ekim; **e-posta doğrulaması 24 Aralık 2026'da açıldı**): e-posta doğrulaması kapalı (`mailer_autoconfirm`), anonim giriş açık (çocuk cihazı için gerekli) — doğrulama SMTP ile birlikte açılmalı (`CANLIYA_ALMA.md`).
 ## 15. Aile davet bağlantısı, geçmiş aktarımı, takip planı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
 Akışlar: `akislar.md` 10–13. Durum adları: `durumlar.md` P15.
