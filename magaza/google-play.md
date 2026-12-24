@@ -105,9 +105,9 @@ Kullanım Koşulları: https://moyoapp.com.tr/yasal/sozlesme-uzman
 Gizlilik: https://moyoapp.com.tr/yasal/gizlilik
 ```
 
-### Tam açıklama · Moyo Oyun (2124 karakter; taslak)
+### Tam açıklama · Moyo Oyun (2200 karakter; taslak)
 
-İlk karakter kertenkele (güneş gekosu Seki) olacak (Oguz, 24 Aralık). Arkadaş listesi oyunun son hâliyle doğrulanınca App Store açıklaması da aynı üç satırla değişir; App Store anahtar kelimesindeki "ahtapot" kalabilir, çünkü Okti oyunda duruyor.
+Oyunun son koduyla karşılaştırıldı (game-app ce18b5d4, 24 Aralık): ekranda önce güneş gekosu Seki görünür, çocuk beş arkadaştan birini seçer, ötekiler 3, 10, 20 ve 35 onaylı macerada gelir. App Store açıklaması oyunun yeni mağaza derlemesiyle birlikte bu metne geçer; tanıtım metnindeki "Okti'nin adası büyür" de "ada büyür" olur. App Store anahtar kelimesindeki "ahtapot" kalabilir, çünkü Okti oyunda duruyor.
 
 ```text
 Moyo Oyun'da ev rutinleri bir ada macerasına dönüşür. Ebeveynin Moyo'da eklediği her rutin adada bir macera olarak görünür; "Yaptım" işaretlenen adım ebeveyn onaylayınca adaya İnci ve Güneş Taşı olarak döner. Ada büyür, sisli yerler açılır.
@@ -115,7 +115,7 @@ Moyo Oyun'da ev rutinleri bir ada macerasına dönüşür. Ebeveynin Moyo'da ekl
 Moyo Oyun, ebeveyn uygulaması Moyo ile birlikte çalışır. Reklam ve uygulama içi satın alma yoktur.
 
 ADADA NELER VAR
-• Ada arkadaşları: güneş gekosu Seki, ahtapot Okti, orman faresi Çıt, yankı dostu Tını ve tünel kazıcısı Kömür. Beslenir, yıkanır, giydirilir, birlikte oyun oynanır.
+• Ada arkadaşları: güneş gekosu Seki, ahtapot Okti, orman faresi Çıt, yankı dostu Tını ve tünel kazıcısı Kömür. İlk arkadaş seçilir, ötekiler ebeveynin onayladığı maceralarla adaya gelir. Beslenir, yıkanır, giydirilir, birlikte oyun oynanır.
 • Ada: dokunarak gezilen geniş bir ada. Seviyelerle bahçe gibi yeni yerler açılır; yolculuğun sonunda deniz feneri bekler.
 • Güneş Taşları: adadaki sisli yerlere ve onarım noktalarına yerleştirilir; adanın kapalı yerleri yeniden açılır.
 • Dükkân: yiyecek, kıyafet, şapka, ev eşyası ve süsler. İnci yalnız oyun içinde kullanılır.
