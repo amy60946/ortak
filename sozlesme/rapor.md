@@ -89,7 +89,7 @@ Yer:
 - **Ortanca:** sıralı dizinin ortası; çift sayıda iki ortadakinin ortalaması.
 - **Seyir (Theil–Sen eğimi):** bütün hafta çiftlerinin eğimlerinin ortancası (birim/hafta).
 - **Göreli değişim:** (sonra − önce) ÷ önce × 100. Yalnız R2'de ve önce ≥ 2 iken yazılır; küçük tabanda abartır.
-- **Puan farkı:** oranlarda sonra − önce, yüzde puanı.
+- **Puan farkı:** oranlarda sonra − önce, yüzde puanı. Eşikte ve sayı tablosunda kullanılır; cümlede iki uç yazılır (§17).
 - **Yuvarlama:** yalnız yazarken yapılır, hesap yuvarlanmamış değerle.
   - Yüzde ve puan tam sayı (yarım yukarı).
   - Ortanca ve dakika 0,5 adımla ("13,5").
@@ -198,7 +198,7 @@ Raporda her yüzde ve sayı listesi başlıklı, hizalı sütunlarda gösterilir
 | Haftalık değer tablosu (Ayrıntı) | Hafta 1 … N; müdahale sütununda kesikli sol çizgi; eksik kayıt `*` |
 | R2 durum tablosu | Ölçüm · Son {N} gün · Önceki {N} gün · Yön |
 
-- **Tanım dipnotu:** her sütunlu listenin altında, kısaltmasız. Örnek: "**Olumlu tepki payı:** çocuğun tepkisinin 4 (iyi) ya da 5 (çok iyi) işaretlendiği olayların, o satırdaki olaylara oranı. **Olay:** stratejinin uygulandığı olay sayısı. Kesikli çizgi: bütün olaylarda olumlu tepki payı. —: 5 olaydan az, oran yazılmaz."
+- **Tanım dipnotu:** her sütunlu listenin altında, kısaltmasız. Örnek: "**Olumlu tepki payı:** çocuğun tepkisinin 4 (iyi) ya da 5 (çok iyi) işaretlendiği olayların, o satırda tepkisi işaretlenen olaylara oranı. **Olay:** stratejinin uygulandığı olay sayısı. Kesikli çizgi: bütün olaylarda olumlu tepki payı. —: 5 olaydan az, oran yazılmaz."
 - **"—":** eşik altında oran yazılmaz; satır soluk gösterilir.
 - **Metinde sayı dizisi yok.** "7, 8, 6 …" gibi diziler haftalık değer tablosunda durur.
 - **Telefon (≤ 560 px):**
@@ -265,14 +265,14 @@ Her satır bir etiket ve karşısında kısa bir listedir; satır yalnız içeri
 | Etiket | Ne girer | Biçim |
 |---|---|---|
 | **Olumlu** | Sonucu olumlu hedef davranışlar (R2, yoksa R2a; R4 olumsuz olan girmez) ve onay oranı artan rutinler (R7 dönem karşılaştırması) | Adlar virgülle. Rutinde arada azalma olduysa not: "({h1}.–{h2}. haftalarda azaldı, yeniden artıyor)" |
-| **Olumsuz** | R4 olumsuz hedef davranış: "({k}. haftadan beri artıyor / azalıyor)", başlangıç haftası yoksa "(başlangıç aralığının üstünde / altında)" · R2 ya da R2a olumsuz hedef davranış: "(daha sık kaydedildi / daha uzun sürdü)" · onay oranı azalan rutin: "(onay azaldı)" · son haftaya kadar süren azalma (R7): "(onay son haftalarda azalıyor)" · "Gerileyen" adım ve en az 10 puan düşen "Desteğe ihtiyaç duyan" adım: "{adım} adımı" | Ad + parantez içinde kısa not |
+| **Olumsuz** | R4 olumsuz hedef davranış: "({k}. haftadan beri artıyor / azalıyor)", başlangıç haftası yoksa "(başlangıç aralığının üstünde / altında)" · R2 ya da R2a olumsuz hedef davranış: "(daha sık kaydedildi / daha uzun sürdü)" · onay oranı azalan rutin: "(onay oranı %{a}'den %{b}'e düştü)", sığmıyorsa "(onay oranı düştü)" · son haftaya kadar süren azalma (R7): "(onay oranı son haftalarda düşüyor)" · "Gerileyen" adım ve en az 10 puan düşen "Desteğe ihtiyaç duyan" adım: "{adım} adımı" | Ad + parantez içinde kısa not |
 | **Değişmedi** | Belirgin değişim olmayan hedef davranışlar ve 10 puandan az değişen "Desteğe ihtiyaç duyan" adımlar ("{adım} adımı") | Adlar virgülle |
 | **Kayıt az** | Karşılaştırma için kaydı yetmeyen hedef davranışlar; eksik kayıt haftası ≥ N/2 ise sonuna "Haftaların yarısından çoğunda kayıt az; değerlendirmeler temkinli okunmalı." | Yalnız böyle bir durum varsa |
 | **Örüntü** | R10 yoğunlaşma: "Olaylar en çok {küme} {bölüm}." · R11 "genelin üzerinde" stratejisi: ""{strateji}" olumlu tepkiyle genelden daha sık birlikte görüldü." | Hangisi varsa; ikisi de yoksa satır yok |
 | **Seansta** | Dikkat gereken ilk iki konunun eylemi. Öncelik: (a) R4 olumsuz, (b) R2 ya da R2a olumsuz, (c) desteğe ihtiyaç duyan adım, (d) rutinde son haftaya kadar süren azalma. Hiçbiri yoksa olumlu ilk davranış için ""{davranış}" için müdahaleyi / bugünkü yaklaşımı sürdürmeyi konuşun." O da yoksa "Kayıtları aileyle birlikte gözden geçirin." | En çok iki cümle; ekranda ve baskıda açık zeminli son satır |
 
 Kurallar:
-- **Sayı:** özetin tamamında en çok **bir** anahtar sayı, ait olduğu adın yanında parantez içinde: en güçlü R2 sonucu ("(%40 azaldı)"), R2 yoksa en büyük rutin farkı ("(19 yüzde puan arttı)"). Hafta numaraları sayı sayılmaz. Özet yeni sayı üretmez; her sayı bölümünde de vardır.
+- **Sayı:** özetin tamamında en çok **bir** anahtar sayı, ait olduğu adın yanında parantez içinde: en güçlü R2 sonucu ("(haftada 7,5'tan 4,5 olaya düştü)", sürede "(olay başına 24,5'tan 16 dakikaya kısaldı)"), R2 yoksa en büyük rutin farkı ("(onay oranı %56'dan %75'e çıktı)"). Anahtar sayı iki ucuyla yazılır, tek sayı sayılır (§17). Hafta numaraları sayı sayılmaz. Özet yeni sayı üretmez; her sayı bölümünde de vardır.
 - **Uzunluk:** bir satırda en çok 5 ad; fazlası "ve {n} konu daha".
 - **Bağlantı:** ekranda hedef davranış adı bölüm 1'e, rutin ve adım adı bölüm 2'ye, zaman kümesi bölüm 3'e, strateji adı bölüm 4'e götürür (web'de ve iPhone / iPad'de o bölüme kaydırır). Kâğıtta bağlantı olmadan okunur; "bölüm n" yazısı yoktur.
 - **Dil:** §2.7 geçerlidir. Etiketler kaydın yönünü söyler ("Olumlu" = kayıt hedeflenen yönde değişti); çocuk ya da aile için hüküm değildir.
@@ -289,7 +289,7 @@ Kurallar:
 
 Şablonlar:
 - A1: "{davranışlar} azaldı{; {süre davranışı} artık daha kısa sürüyor}."
-- A2: "{rutin} {N} haftada {çok daha sık / daha sık} tamamlandı. {desteğe ihtiyaç duyan adım} adımı hâlâ en zorlayıcı adım."
+- A2: "{rutin} {N} haftada {çok daha sık / daha sık} tamamlandı. {desteğe ihtiyaç duyan adım} adımı hâlâ en çok desteğe ihtiyacı olan adım."
 - A3: "{davranış} son haftalarda daha sık kaydedildi; uzmanınız bunu seansta sizinle konuşacak."
 - A4: "Zorlanmalar en çok {küme} {bölüm}ları kaydedildi."
 
@@ -324,13 +324,13 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
 
 | Kod | Ne zaman | Değerlendirme şablonu | Değişkenler |
 |---|---|---|---|
-| R2 | Müdahale var; önce ≥ 3, sonra ≥ 5 hafta; fark eşiği aşar (§2.4) | "Haftalık {ölçü} ortancası müdahale öncesi {a} haftada {m0}, müdahale sonrası {b} haftada {m1}: %{p} {azaldı/arttı} ({olumlu/olumsuz} yönde)." | ölçü: "olay sayısının" · "olay başına süre" (süre: "{m0} dakika") |
-| R2a | Müdahale yok; ≥ 6 hafta; fark eşiği aşar | "Haftalık {ölçü} ortancası ilk {h} haftada {m0}, son {h} haftada {m1}: {azaldı/arttı} ({olumlu/olumsuz} yönde)." | h = ⌊N/2⌋ |
+| R2 | Müdahale var; önce ≥ 3, sonra ≥ 5 hafta; fark eşiği aşar (§2.4) | "Haftalık {ölçü} ortancası müdahale öncesi {a} haftada {m0} iken müdahale sonrası {b} haftada {m1}'e {düştü/çıktı} (%{p} {azalma/artış}; {olumlu/olumsuz} yönde)." | ölçü: "olay sayısının" · "olay başına süre" (süre: "{m0} dakika") |
+| R2a | Müdahale yok; ≥ 6 hafta; fark eşiği aşar | "Haftalık {ölçü} ortancası ilk {h} haftada {m0} iken son {h} haftada {m1}'e {düştü/çıktı} ({olumlu/olumsuz} yönde)." Sürede "{m1} dakikaya {kısaldı/uzadı}". | h = ⌊N/2⌋ |
 | R2 / R2a eşik altı | Fark eşiğin altında | "Haftalık {ölçü} ortancası {m0} ve {m1}: belirgin değişim yok." | |
 | R4 | ≥ 8 hafta; son 4 haftanın en az 3'ü, ilk 4 haftanın en küçük–en büyük aralığı dışında | Değerlendirmeye eklenir: "Son 4 haftanın {k}'si başlangıç aralığının {üstünde/altında}." | Bant grafikte gri |
-| Süre eki | Süre davranışında olay sayısı da eşiği aşarak değişti | "Haftalık olay sayısı da {önce aralığı}'ten {sonra aralığı}'e {azaldı/arttı}." | Aralık: dönemin en küçük–en büyük haftalık sayısı |
+| Süre eki | Süre davranışında olay sayısı da eşiği aşarak değişti | "Haftalık olay sayısının ortancası da {c0}'ten {c1}'e {düştü/çıktı}." | c0, c1: iki dönemin ortancası (24 Aralık 2026'ya kadar aralık yazılıyordu; yön ortancadan geldiği için çelişebiliyordu) |
 | Az veri | Kural için en az veri yok | "Kayıt {n} hafta; karşılaştırma için en az 6 hafta gerekir." | Öneri yazılmaz |
-| Kanıt düzeyi (CDC, 13 Aralık 2026) | R2 ya da R2a olumlu, sonraki dönem ≥ 5 hafta, muhafazakâr çift ölçüt (Fisher, Kelley ve Lomas 2003) karşılanmadı | Değerlendirmeye eklenir: önceki dönemde de aynı yönde eğilim varsa "Bu {azalma/artış/kısalma/uzama} henüz kesin değil: {müdahale öncesinde de / ilk haftalarda da} {…} vardı; o eğilimin sürmesi olabilir.", yoksa "Bu {…} henüz kesin değil: {müdahale sonrası/son} {n} haftanın {k}'si önceki düzeyin ve eğilimin ötesinde (en az {g} gerekir)." Öneri: "{Müdahaleyi / Bugünkü yaklaşımı} sürdürün; değişimin oturduğunu görmek için kaydı 2–3 hafta daha izleyin." Özet "Olumlu" satırında ad "(henüz kesin değil)" notuyla. Olumsuz bulgu çekincesiz kalır; ölçüt her karşılaştırmada Ayrıntı'da: "Çift ölçüt (CDC): …" | Önceki dönemin ortalama ve en küçük kareler eğilim çizgileri, beklenen yöne 0,25 SD kaydırılır; sonraki dönemde ikisinin de ötesindeki hafta sayısı tek yönlü binom (p = ,5) ile p < ,05. Rutin onay oranında uygulanmaz (oran %100'le sınırlı; ilk haftalar öğrenme dönemi). Kod `trendCore.ts` `cdc`, `binomNeed` |
+| Kanıt düzeyi (CDC, 13 Aralık 2026) | R2 ya da R2a olumlu, sonraki dönem ≥ 5 hafta, muhafazakâr çift ölçüt (Fisher, Kelley ve Lomas 2003) karşılanmadı | Değerlendirmeye eklenir: önceki dönemde de aynı yönde eğilim varsa "Bu {azalma/artış/kısalma/uzama} henüz kesin değil: {müdahale öncesinde de / ilk haftalarda da} {…} vardı; o eğilimin sürmesi olabilir.", yoksa "Bu {…} henüz kesin değil: {müdahale sonrası/son} {n} haftanın {k}'si önceki düzeyin ve eğilimin ötesinde (en az {g} gerekir)." Öneri: "{Müdahaleyi / Bugünkü yaklaşımı} sürdürün; değişimin oturduğunu görmek için kaydı 2–3 hafta daha izleyin." Özet "Olumlu" satırında ad "(henüz kesin değil)" notuyla. Olumsuz bulgu çekincesiz kalır; ölçüt her karşılaştırmada Ayrıntı'da: "Değişim ölçütü (çift ölçüt, CDC): …" | Önceki dönemin ortalama ve en küçük kareler eğilim çizgileri, beklenen yöne 0,25 SD kaydırılır; sonraki dönemde ikisinin de ötesindeki hafta sayısı tek yönlü binom (p = ,5) ile p < ,05. Rutin onay oranında uygulanmaz (oran %100'le sınırlı; ilk haftalar öğrenme dönemi). Kod `trendCore.ts` `cdc`, `binomNeed` |
 
 **Öneri kuralları:**
 
@@ -343,7 +343,7 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
 
 **Ayrıntı** (yalnız uzman):
 1. Haftalık değer tablosu: satırlar ana dizi ve varsa olay sayısı; müdahale sütunu ve `*` işaretli.
-2. Seyir: "{dönem} {yatay / azalma sürüyor / artış sürüyor} (haftada yaklaşık {eğim} {birim})" (R3).
+2. Seyir: "{dönem} {yatay / azalma eğilimi / artış eğilimi} (haftada yaklaşık {eğim} {birim})" (R3).
 3. Oynama: önce ve sonra aralıkları, son 4 haftanın aralığı (R5).
 4. Yalnız R2'de: ilk değişim (R6: önceki son 3 ile sonraki ilk 3 haftanın ortancaları) ve örtüşmeyen hafta ("müdahale sonrası {b} haftanın {k}'si, önceki dönemin en düşük haftasından ({x}) daha düşük").
 5. Eksik kayıt haftaları.
@@ -388,8 +388,8 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
   - **Geri aldı (R9):** `completion_events` `event = 'undo'` ve `old_status = 'pending'` olay sayısıdır; günün son durumundan ayrıdır. İzden önceki günlerde "—" yazılır.
 
 **Değerlendirme şablonları:**
-- Dönem: "{rutin} rutininin onay oranı ilk 4 haftada %{a}, son 4 haftada %{b}: {arttı/azaldı} ({olumlu/olumsuz})." Eşik altıysa "… : belirgin değişim yok."
-- R7: "{rutin} {"{adım} eklendikten sonra "}{h1}.–{h2}. haftalarda {d} puan {azaldı/arttı} ({olumsuz/olumlu})." Seyir son haftada bitiyorsa "son {k} haftada" yazılır.
+- Dönem: "{rutin} rutininin onay oranı ilk 4 haftada %{a} iken son 4 haftada %{b}'e {çıktı/düştü} ({olumlu/olumsuz})." Eşik altıysa "… : belirgin değişim yok."
+- R7: "{rutin}in onay oranı {"{adım} eklendikten sonra "}{h1}.–{h2}. haftalarda %{a}'den %{b}'e {düştü/çıktı} ({olumsuz/olumlu})." Seyir son haftada bitiyorsa "son {k} haftada" yazılır.
 - R8 ve R9: "Yerleşen adım: {adlar}. Gelişen adımlar: {adlar}. Gerileyen adım: {ad}. Desteğe ihtiyaç duyan adım: {ad}; belirgin değişim yok (10 puan ve üstü düşen varsa bu söz yazılmaz){ ve "Yaptım"ı geri alma en çok bu adımda (Ayrıntı)}." Boş sınıf yazılmaz.
 
 **Öneri:**
@@ -413,7 +413,7 @@ Her hedef davranış ve her rutin bir **konu**dur ve dört yerde **aynı kapalı
 **Aile:**
 - "Bu dönemde" cümleleri:
   - Rutin yönü A2 diliyle yazılır. R7 olumsuz ve sonra olumlu seyirde: "{rutin} {adım} eklendikten sonra birkaç hafta daha az tamamlandı, son haftalarda yeniden artıyor."
-  - Adım: ""{yerleşen adım}" adımı artık neredeyse her gün yapılıyor. "{desteğe ihtiyaç duyan}" adımı hâlâ en zorlayıcı adım."
+  - Adım: ""{yerleşen adım}" adımı artık neredeyse her gün yapılıyor. "{desteğe ihtiyaç duyan}" adımı hâlâ en çok desteğe ihtiyacı olan adım."
 - Dambıl ailede görünür. Sayım tablosu görünmez.
 
 ### 3.3a Ev Rutinleri ekranı: rutin kartları (kullanıcı kararı 2 Aralık 2026, "R2" + dikkat satırı)
@@ -910,7 +910,7 @@ Kişisel veri, metin ve sayı değeri kaydedilmez.
 **Onaylanan uyarlamalar (Moyo Mercek, dal 74a26dd):**
 - **a.** R2a olumlu ve seyir aynı yönde, müdahale işareti yokken (Aşama 1): "Bugünkü yaklaşımı sürdürün." Aşama 2'de müdahale işareti varsa "Müdahaleyi sürdürün."
 - (b ve c'deki Ö2 / Ö3 cümleleri 2 Aralık 2026'da etiketli satırlara dönüştü, §3.1; "yüzde puan" ifadesi ve kayıt az kuralı aynı.)
-- **b.** Ö2, R2 yokken rutin cümlesi: "{rutin}in onay oranı ilk 4 haftadan son 4 haftaya {d} yüzde puan arttı / azaldı (bölüm 2)." ("puan" yerine "yüzde puan": oran farkı.)
+- **b.** Ö2, R2 yokken rutin cümlesi: "{rutin}in onay oranı ilk 4 haftadan son 4 haftaya {d} yüzde puan arttı / azaldı (bölüm 2)." **Bu kalıp 24 Aralık 2026'da kalktı, yerine §17.** ("puan" yerine "yüzde puan": oran farkı.)
 - **c.** Ö3 (b), R2a olumsuz: "{davranış} son haftalarda daha sık kaydedildi / daha uzun sürdü (bölüm 1)." Bütün davranışlarda kayıt azsa Ö3: "{n} hedef davranışta karşılaştırma için kayıt az; dikkat gereken alan için erken."
 - **d.** Aile strateji cümlesinin paydası tepkisi işaretlenmiş olaylardır (yüzdeyle aynı taban): "{strateji} uyguladığınız ve tepki işaretlediğiniz {n} olayın {k}'sinde {çocuk}'un tepkisi "iyi" ya da "çok iyi" oldu."
 - **e.** R4 tek başına olumsuzsa (ortanca farkı eşiğin altında) etiket: "↑ Başlangıç aralığının üstünde · olumsuz". Aynı kartta "Arttı" ile "belirgin değişim yok" birlikte yazılmaz.
@@ -1128,3 +1128,33 @@ Yalnız uzman ekranı ve uzman baskısı. **Aileye giden içerik (v1, v2), aile 
 - Haftalık değeri en az 2 olan hedef davranışta çizgi yerine her hafta bir sütundur; değer sütunun üstünde yazar (dar grafikte sığmıyorsa yalnız en yüksek ve son değer). Sütun nötr gridir (HD1 ile aynı); kayıt türü başlıkta adı ve işaretiyle durur.
 - 0 olay = tabanda nokta (eksik kayıt haftasında içi boş). Kayıt yok = tabanda kısa çizgi. Eksik kayıt haftası = taralı sütun (sayısı durur).
 - Dönem ortancası, başlangıç aralığı bandı, müdahale başlangıcı, evre adı, seans ▲, sayısal hedef çizgisi (§15) ve yatay eksen (§14.4) aynen kalır. §14.4'teki "çizgi müdahalede kesilir" kuralı sütunda gerekmez: evreleri dikey çizgi ayırır.
+
+## 17. Değişim dili (Oguz'un isteği 24 Aralık 2026: "(40 yüzde puan arttı)" bu ne demek? … "Literatür ve rapor diliyle güncelle."; yukarıdaki şablonlarla çelişen yerde bu bölüm geçerli)
+
+Uygulama clinic-app `src/lib/trendText.ts` `pctMove`, `trendCore.ts`, `reportPlan.ts`, `trendHtml.ts`; kaynaklar `clinic-app/docs/arastirma/rapor-literatur-2026-12.md` §6. Moyo'nun kendi hesapladığı metinler `parent-app/docs/arastirma/veri-dili-2026-12.md`.
+
+### 17.1 Uzman metni
+
+1. **Oran değişimi iki ucuyla yazılır:** "onay oranı %56'dan %75'e çıktı / düştü". Yalnız fark ("19 yüzde puan", "57 puan") cümlede yazılmaz.
+2. **Ne değiştiği söylenir:** "onay oranı düştü"; "onay azaldı" değil.
+3. **Sayı ve süre birimiyle:** "haftada 7,5'tan 4,5 olaya düştü", "olay başına 23'ten 16 dakikaya kısaldı". Göreli yüzde tek başına yazılmaz; yalnız iki değerin yanında, parantezde: "(%40 azalma; olumlu yönde)".
+4. **Dönem karşılaştırması tek kalıp:** "{önceki dönem} {değer} iken {sonraki dönem} {değer}'e çıktı / düştü ({olumlu / olumsuz})".
+5. **"Yüzde puan"** yalnız eşik tanımında ("en az 10 yüzde puan, ör. %60'tan %70'e") ve sayı tablosunun "Fark (yüzde puan)" sütununda; tanımı yöntem notunda.
+6. **"Değişim ölçütü"** CDC'nin kullanıcıya görünen adıdır; "çift ölçüt, CDC" yalnız Ayrıntı ve yöntem notunda. **"Ortanca"** yöntem notunda bir kez tanımlanır (değerler sıralandığında ortada kalan).
+7. Sonuç payı (veri kiti): "Müdahaleden sonra sonuçların olaylardaki payı değişti: "{sonuç}" %43'ten %19'a düştü."
+8. **İki sayı yan yana yazılıyorsa etiket onlarla çelişmez** (24 Aralık 2026): sayılar farklı ama fark eşiğin altında ya da rastlantıyla açıklanabiliyorsa "Değişmedi" yerine **"Belirgin değişim yok"** ("önceki 14 gün 7, son 14 gün 10"). "Değişmedi" yalnız sayılar eşitse. Yer: HD1 kartı (Gelişim › Özet, Davranış, iğneli hap) ve Seans › Hazırlık. Raporun dönem etiketi ("= Değişmedi") aynı; HD1 kartı 14 günü, rapor seçili dönemi karşılaştırır, ikisi farklı sonuç verebilir.
+9. **Başlık rozetinde olay sayısı:** hedef davranışa bağlanmamış ("Hiçbiri") olay varsa bağlı olanların sayısı da yazılır: "103 olay, 97'si üç hedef davranışta". Burada yalnız dönemde olayı olan hedef davranışlar sayılır. Bölümler yalnız bağlı olayları sayar; bağlı olmayan yoksa eski yazım ("36 olay, dört hedef davranış").
+10. **Süresi yazılmamış olay "kayıt yok" değildir:** süre türünde ebeveyn olayı kaydetmiş ama süre yazmamışsa gün sütunu boş kalır, ortalamaya girmez, ama "{m} gün kayıt yok" sayısına da girmez; o günün yazısı "olay var, süre yazılmamış". Kısa çizginin açıklaması süre türünde "kayıt yok ya da süre yazılmamış".
+8. **Yazan kesir yazan yüzdeyi verir:** durum tablosunda payda tepkisi işaretlenen olaydır ("8 / 10 · %80"). Yuvarlama farkı tablo notunda söylenir ("yazan iki oranın farkından 1 değişebilir").
+9. NAP: "NAP %{v}: {n} önce-sonra hafta çiftinden sonraki haftası hedef yönünde olanların payı (%50 fark yok, %100 tam ayrışma; eşitlik yarım sayılır)."
+
+### 17.2 Aileye giden metin (Moyo'nun terimleriyle aynı)
+
+| Yazılır | Yazılmaz |
+|---|---|
+| "tamamlandı", "Haftalık tamamlama oranı" | "onaylandı", "onay oranı" |
+| "en çok desteğe ihtiyacı olan adım" | "en zorlayıcı adım", "sık aksadı" |
+| "tipik bir haftanın değeri", "bir olayın tipik süresi" | "ortanca" |
+| "daha sık / daha az tamamlandı", "azaldı", "daha kısa sürüyor" | "puan", "yüzde puan", "başarı", CDC, NAP |
+
+Aralık ("önce 7–8 kez, sonra 3–6 kez") yalnız iki ucu da söylenen yönde değiştiyse yazılır; değilse "tipik bir haftada 9 kez, … 2 kez". "En çok desteğe ihtiyacı olan adım" son 4 haftada oranı en düşük olan "Desteğe ihtiyaç duyan" adımdır. "Kısaca" cümlelerinde oran yoktur. Grafiklerin ekseni ve adım tablosu yüzde kalır: haftaların plan sayısı farklı olduğu için sayılar yan yana karşılaştırılamaz, ortak ölçek gerekir; ne olduğu grafiğin altında tek cümleyle yazar.
