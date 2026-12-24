@@ -1917,11 +1917,11 @@ Yalnız şu dokuz soru: çocuğun bir uzmanla (davranış terapisti, dil-konuşm
 
 Başlık: **"[Çocuğun adı] için kişisel öneriler"**
 
-Açıklama: "İleride kişiselleştirilmiş önerilerde bulunabilmemiz için geçen haftası ve aldığı destek hakkında dokuz kısa soru soracağız."
+Açıklama: "İleride kişisel öneriler için davranışı ve aldığı destekle ilgili dokuz soru soracağız."
 
 Rıza cümlesi (düğmelerin hemen üstünde):
 
-> *Yanıtlarımın, önerileri kişiselleştirmek ve Moyo'yu geliştirmek için saklanıp kullanılmasına **açık rıza** veriyorum.*
+> *Yanıtlarımın, kişisel öneriler ve Moyo'yu geliştirmek için saklanıp kullanılmasına **açık rıza** veriyorum.*
 
 Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında: "Reddetmen uygulamayı kullanmanı engellemez."
 
