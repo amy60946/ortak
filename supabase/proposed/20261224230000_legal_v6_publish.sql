@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Yasal metinler v6 paketi (hukuk_notlari AB): yürürlük tarihini bugüne çeker ve yedi taslağı TEK ADIMDA yayımlar
--- (taslak 24 Aralık 2026). Önkoşul: 20261224120804_legal_seed.sql (taslaklar; yayın sayfasında aynı kopyada önce gelir).
+-- (taslak 24 Aralık 2026). Önkoşul: 20261224121109_legal_seed.sql (taslaklar; yayın sayfasında aynı kopyada önce gelir).
 -- Yalnız Oguz çalıştırır; çalıştırmak yayın kararıdır.
 -- Yayımlananlar: gizlilik v6, acik-riza-metinleri v4, aydinlatma-ebeveyn v6, aydinlatma-cocuk v5, kosullar-parentapp v5,
 -- sozlesme-uzman v5, veri-isleme-eki v4.

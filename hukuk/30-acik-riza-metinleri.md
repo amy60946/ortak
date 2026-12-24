@@ -61,12 +61,14 @@ Açık rıza beyanı (rıza cümlesi, yeni):
 
 > *Çocuğum [seçilen çocukların adları] ile ilgili şu kayıtların, takibini yapabilmesi için [unvan] [uzman adı] ve kliniğinde bu paylaşımı görmeye yetkili kişilerle (klinik sahibi ve onun görevlendirdiği ekip üyeleri) yalnız okunur olarak paylaşılmasına açık rıza veriyorum: profil bilgileri ve ailedeki ebeveynlerin adı; rutinler, adımlar, atamalar ve adımların durum geçmişi; "Yaptım" ve "Yapamam" yanıtları ("Yapamam" nedeni dahil); onay ve ret kararlarım (verdiğim Güneş Taşı sayısı dahil), adıma eklediğim not ve motivasyon yanıtım; davranış kayıtları (eklediysem ses kaydı dahil), bildirdiğim davranış olayları ve "Bugün olmadı" işaretlerim; randevu yanıtlarım; takip planında uyguladığım günler, zorluk, engel ve notlarım; uzmanımın önerdiği derslerde uyguladığım günler; önerilere verdiğim kararlar. Paylaşımdan önceki rutin ve davranış geçmişi de görünür. Mesajlarımız (içindeki fotoğraf ve sesler dahil), İnci hareketleri, Güneş Taşı bakiyesi ve harcamaları, ödüller, oyun kaydı, tanışma yanıtlarım ve kendi seçtiğim dersler paylaşılmaz. Paylaşımı Uzmanım bölümünden istediğim an durdurabilirim; durdurduğumda erişim hemen sona erer.*
 
+Birden çok çocuk seçildiğinde cümle "Çocuklarım [ad] ve [ad] ile ilgili…" diye başlar; geri kalanı aynıdır.
+
 ### 1.3 Onay kutusu ve düğmeler
 
 - ☐ **Bu uzmanı tanıyorum ve çocuğun velisiyim (yasal temsilcisiyim).** (`hukuk_notlari.md` E, aynen)
 - Düğme: **"Onayla ve paylaş"** — kutu işaretlenmeden açılmaz. Düğmeye basmak, üstteki rıza cümlesinin onayıdır.
 - Alt bağlantı: **"Bu davet bana ait değil"**.
-- Aynı uzmana sonradan başka bir çocuk eklenirken de bu ekran, o çocuk seçili olarak açılır (kısa bilgi kutusu, rıza cümlesi, onay kutusu ve düğme aynen); ayrı bir kısa soru kullanılmaz.
+- Aynı uzmana sonradan başka bir çocuk eklenirken de bu ekran, o çocuk seçili olarak açılır (kısa bilgi kutusu, rıza cümlesi, onay kutusu ve düğme aynen); ayrı bir kısa soru kullanılmaz. Bu durumda alt bağlantı **"Vazgeç"**tir; ret cümlesi aynen durur.
 - Çocuk daha önce başka bir uzmanla paylaşıldıysa aynı ekranda, **ayrı ve işaretsiz** olarak 2. bölümdeki seçenek çıkar.
 
 ### 1.4 Ret ya da vazgeç sonucu
@@ -75,6 +77,7 @@ Açık rıza beyanı (rıza cümlesi, yeni):
 
 - **"Bu davet bana ait değil":** davet kapanır; uzmana "Aile davetini kabul etmedi" bildirimi gider; uzmanın girdiği çocuk bilgisi ve taslak plan silinir. Hiçbir kayıt paylaşılmaz.
 - **Ekrandan çıkmak:** paylaşım olmaz. Davet, ailene bağlıysa 30 gün içinde yeniden açılabilir; süre dolunca uzmanın girdiği bilgiler silinir.
+- **"Vazgeç" (başka çocuk eklerken):** o çocuk paylaşılmaz; daha önce paylaştığın çocuklar etkilenmez.
 
 ### 1.5 Geri alma
 
@@ -83,14 +86,14 @@ Açık rıza beyanı (rıza cümlesi, yeni):
 <!-- iç -->
 ### 1.6 Kayıt ve sürüm
 
-`clinic_links.consent_version`, `consent_by`, `consent_at`. 24 Aralık 2026'dan sonra verilen onaylar `uzman-paylasim-v2` adıyla kaydedilir (Moyo davet ekranı; önceki onaylar v1 adıyla kalır). v2 ile ekrana kısa bilgi kutusu, rıza cümlesi ve ret cümlesi eklendi; listeye "Yapamam" yanıtları ve nedeni ile davranış kaydındaki ses kaydı yazıldı; düğme "Onayla ve paylaş". Uygulamada kısa bilgi kutusu, uyarının kısa satırı, rıza cümlesinin tamamı, onay kutusu, düğme ve ret cümlesi ekranda açık durur; tam liste ("Uzman ne görür?") ve uyarının tam metni bilgi düğmesinde kalabilir. 1.1'deki liste Ebeveyn Aydınlatma Metni 5.3 ve Uzman Hizmet Sözleşmesi 7.5 ile aynıdır.
+`clinic_links.consent_version`, `consent_by`, `consent_at`. 24 Aralık 2026'dan sonra verilen onaylar `uzman-paylasim-v2` adıyla kaydedilir (Moyo davet ekranı; önceki onaylar v1 adıyla kalır). v2 ile ekrana kısa bilgi kutusu, rıza cümlesi ve ret cümlesi eklendi; listeye "Yapamam" yanıtları ve nedeni ile davranış kaydındaki ses kaydı yazıldı; düğme "Onayla ve paylaş". Uygulamada kısa bilgi kutusu, uyarının kısa satırı, rıza cümlesinin tamamı, onay kutusu, düğme ve ret cümlesi ekranda açık durur; tam liste ("Uzman ne görür?") ve uyarının tam metni bilgi düğmesinde kalabilir. 1.1'deki liste Ebeveyn Aydınlatma Metni 5.3 ve Uzman Hizmet Sözleşmesi 7.5 ile aynıdır. Uygulamadaki biçim (parent-app PR 122): kısa bilgi kutusunda "Kim işler" yerine "Veri sorumlusu ve hakların: Aydınlatma Metni'nde." satırı ve bağlantı (katmanlı bilgilendirme; tam metin bir dokunuşta); kısa liste (`SCOPE_SHORT`) kullanılmıyor.
 
 <!-- /iç -->
 ---
 
 ## 2. Önceki uzman kayıtlarının yeni uzmana açılması
 | Anahtar | uzman-gecis-v1 | Sürüm | v1 | Durum | Yürürlükte |
-| Nerede | Moyo Ebeveyn › davet onayı / çocuk seçme ekranı (çocuk daha önce başka bir uzmanla paylaşıldıysa) ve Uzmanım › [yeni uzman] › "Önceki uzmanın kayıtları" anahtarı | Dayanak | KVKK md. 6/3-a, md. 3/1-a, md. 4, md. 10; uzmanın sözleşmeyle önceden verdiği izin (`hukuk_notlari.md` A2–A3) |
+| Nerede | Moyo Ebeveyn › davet onayı / çocuk seçme ekranı (ailede var olan bir çocuk seçildiğinde; çocuk daha önce bir uzmanla paylaşılmadıysa açılacak kayıt yoktur ve bilgi düğmesinde bu yazar) ve Uzmanım › [yeni uzman] › "Önceki uzmanın kayıtları" anahtarı | Dayanak | KVKK md. 6/3-a, md. 3/1-a, md. 4, md. 10; uzmanın sözleşmeyle önceden verdiği izin (`hukuk_notlari.md` A2–A3) |
 
 ### 2.1 Önce gösterilecek kısa aydınlatma
 
