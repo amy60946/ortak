@@ -361,7 +361,7 @@ Görselleri her uygulama kendi çizer (anahtar ortak). `read_at`: karşı taraf 
 | `clinician_surveys.intent` | `trial`, `family`, `team`, `org` | denemek · bir aileyi bağlamak · ekibe katılmak · klinikte tek düzen (yalnız klinik sahibine sorulur) |
 | `clinician_verifications.status` | `pending`, `auto_rejected`, `approved`, `rejected`, `withdrawn`, `suspended` | incelemede · ön kontrol geri çevirdi · belgesi incelendi · reddedildi · yerine yenisi geldi · askıya alındı |
 | `clinician_verifications.profession` / `clinicians.verified_profession` | `psikolog`, `klinik_psikolog`, `pdr`, `ergoterapist`, `dil_konusma`, `ozel_egitim`, `cocuk_gelisimi`, `bcba`, `hekim`, `diger` | Türkçe ad `clinician_profession_label()`; eşleme `veri/uzman_meslekleri.json` |
-| onay metni sürümleri | `uzman-paylasim-v1` (`clinic_links.consent_version`), `uzman-gecis-v1` (`clinic_link_history.consent_version`) | metin değişince sürüm adı artar (`hukuk_notlari.md`) |
+| onay metni sürümleri | `uzman-paylasim-v1` (`clinic_links.consent_version`), `uzman-gecis-v1` (`clinic_link_history.consent_version`), `tanisma-yanitlari-v1` (`intake_consents.text_version`; metin `hukuk/30` bölüm 3) | metin değişince sürüm adı artar (`hukuk_notlari.md`) |
 | `clinic_invites.channel` | `whatsapp`, `email`, `sms`, `copy`, `other` | uzmanın paylaşım yolu (istatistik); sistem e-postası da `email` yazar (ayrımı `email_status`) |
 | `clinic_invites.email_status` | `sending`, `sent`, `failed` / boş | sistem e-postası: gönderiliyor · gönderildi · gönderilemedi · hiç gönderilmedi (`20261027000000`, uygulandı) |
 | `invite-email` yanıtı (`reason`) | `not_configured`, `not_found`, `no_email`, `closed`, `expired`, `no_access`, `limit_invite`, `too_soon`, `limit_day`, `send_failed` (+ `detail`, ör. `EAUTH`) | e-posta ayarı yok · davet yok/yetki yok · davette e-posta yok · aile bağladı/iptal/ret/kullanıldı · süresi doldu · üyelik etkin değil · davet başına 3 · 60 sn dolmadı · günde 30 davet · gönderilemedi (SMTP kullanıcı/uygulama şifresi hatalıysa `EAUTH`) |
@@ -419,7 +419,7 @@ Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. To
 |---|---|---|
 | `intake_recommendations` | kapalı | `child_recommendation_profile` veri döndürür |
 | `intake_for_clinician` | kapalı | `clinic_child_profile` veri döndürür; ayrıca `uzman-paylasim-v3` onayı ister (v3 = tanışma yanıtlarını kapsayan onay, metni henüz yok; v1 ve v2 kapsamaz) |
-| `intake_sensitive_consent` | kapalı (karar bekliyor) | dokuz hassas soru (`child_therapists` + sekiz sıklık) yalnız `intake_answers.consent_version` doluysa tutulur; rızasız eski yanıt profile girmez |
+| `intake_sensitive_consent` | kapalı | izin ekranı (`akislar.md` 36) ve kuralı: dokuz soru (`child_therapists` + sekiz sıklık) yalnız ebeveynin o çocuk için geçerli izniyle (`intake_consents`) tutulur; izinsiz eski yanıt profile girmez. Yeni Moyo sürümü testçilere ulaşınca ve yasal metin yayımlanınca açılır |
 
 **Bugünkü öneriler değişmez:** `main_goal`, `other_goals`, `child_goals`, `child_routine` eskisi gibi doğrudan okunur (parent-app `src/lib/plan.ts`). İki bayrağı açma kararı 21 Ocak 2027'de Oguz'a hatırlatılır; ondan önce yasal metinler (aydınlatma, uzman için rıza listesi) güncellenir.
 
