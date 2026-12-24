@@ -210,7 +210,7 @@ Hizmeti sunmak için bizim adımıza ve talimatımızla çalışan hizmet sağla
 | Apple | App Store satışı ve aboneliği (satıcı Apple'dır), anlık bildirim (APNs) | ABD / AB |
 | Google | Android sürümünde: anlık bildirim (Firebase Cloud Messaging; Google Analytics kapalı) ve Moyo Mercek üyeliğinin Google Play'de satışı (satıcı Google'dır) | Küresel |
 | RevenueCat | Moyo Mercek üyelik durumunun doğrulanması. Moyo Ebeveyn'de bugün satış olmasa da uygulama iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliğini RevenueCat'e iletir | ABD |
-| Resend | İşlem e-postaları (doğrulama, şifre sıfırlama, uzman daveti) ve destek yazışmalarına giden yanıtlar | ABD / AB |
+| Resend | İşlem e-postaları (hesap doğrulama, şifre sıfırlama ve e-posta değişikliği, uzman daveti, Moyo Mercek üyelik bildirimleri) ve destek yazışmalarına giden yanıtlar | ABD / AB |
 | Cloudflare | Alan adı; ekip yönetim panelinin, Moyo Mercek ve Moyo Ebeveyn web sürümlerinin ve tanıtım sitelerinin barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Küresel ağ |
 
 Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Listesi** (`alt-isleyenler`). Yeni bir sağlayıcı eklemeden önce listeyi güncelleriz. Tanıtım sitelerindeki ölçüm ve reklam araçları 5A. bölümdedir.
