@@ -587,7 +587,7 @@ Kullanıcı kararları (27 Ekim 2026): önce kayıt, sonra sorular; akış kısa
 | 4 | Aile soruları | Giriş ekranı ("Seni ve aileni tanıyalım", ne kadar sürer, ne işe yarar), ana hedef, diğer hedefler (ana hedef burada tekrar edilmez), bizi nereden duydun, kısa giriş, üç sıklık sorusu (araya bir "yalnız değilsin" ekranı). Her yanıt hemen kaydedilir. **Her soru atlanabilir** (kullanıcı kararı 20 Kasım 2026, `hukuk_notlari.md` "Kullanıcının hukuk kararları" 7): sağ üst köşede küçük "Geç"; atlanan soru yanıtsız kalır (satır yazılmaz), olay `intake.skip`. 7a ve 11 için de geçerli. | `intake_answers` (`child_id` boş) |
 | 5 | Sıradaki | "Çocuğunu ekle" · "Kodla aileye katıl". | — |
 | 6a | Çocuk ekle | Uzman daveti bekliyorsa davet ekranı (öneri dolu, uyarı + veli beyanı, `family_accept_invite`); yoksa ad, cinsiyet, doğum günü, simge ya da ebeveynin fotoğraflarından fotoğraf (`photo:<yol>`, durumlar.md). | `children` (+ Storage `mail/<aile>/avatars/`) |
-| 7a | Çocuk soruları | Çocuğu ekleyen ebeveyn yanıtlar (düzen, uzmanlar, geçen hafta 8 sıklık sorusu, hedefler, ilgi alanları, motive edenler). 14 Kasım 2026'dan önce tanı ve ilaç soruları da vardı (isteğe bağlı, rıza satırı); kalktı, sunucu bu iki soruya yanıt yazmaz. | `intake_answers` (`child_id`) |
+| 7a | Çocuk soruları | Çocuğu ekleyen ebeveyn yanıtlar (düzen, uzmanlar, geçen hafta 8 sıklık sorusu, hedefler, ilgi alanları, motive edenler). Bayrak `intake_sensitive_consent` açıkken uzman ve sıklık sorularından önce izin ekranı gelir (bölüm 36). 14 Kasım 2026'dan önce tanı ve ilaç soruları da vardı (isteğe bağlı, rıza satırı); kalktı, sunucu bu iki soruya yanıt yazmaz. | `intake_answers` (`child_id`) |
 | 8a | Çocukların | Adlar (düzenlenebilir), "Sonra başka çocuk da ekleyebilirsin", Devam · Başka çocuk ekle (6a'ya döner). | `children.name` |
 | 9 | Hazırlanıyor | ~1,5 sn "Her çocuk için odak alanlarını belirliyoruz". | — |
 | 6b | Kodla katıl | Tek kutu (`CodeEntry`: önce uzman daveti, değilse `join_family`); uzman koduysa 6a'nın davet ekranına geçer. Aileye katılan 7a–8a'yı görmez. | `join_family` |
@@ -597,7 +597,7 @@ Kullanıcı kararları (27 Ekim 2026): önce kayıt, sonra sorular; akış kısa
 | 13 | Çocuğun cihazını kur | Uygulamada ilk iş: çocuk seç → "Başka cihaz" (Pofi Adası indirme bağlantısı paylaş + giriş kodu QR/yazılı) · "Bu cihaz" (App Store) · "Kurdum" / "Sonra yaparım". | `create_invite_code('child')` |
 | 14 | Rehber ve İlk adımlar (3 Kasım 2026, kullanıcı kararı; benchmark: kısa ve kullanıcının açtığı turlar daha çok bitiriliyor) | Önce sorulur: "ParentApp nasıl çalışır?" → **Göster** / **Şimdi değil**. Göster → kısa tur (3 kart: görev ver → çocuk oyunda "Yaptım" der, ebeveyne bildirim → onayla, coin + Güneş Taşı). Aile › Hesap › "Nasıl kullanılır?" tam turu açar (+ ödüller, mesajlar, gelişim, sen de katıl, uzmanım). Ben'de **İlk adımlar** kartı (hesabın ilk 30 günü): çocuğunu ekle · oyuna bağla · ilk görevi ver · ilk onayı yap · bir ödül belirle; uzmanını bağla isteğe bağlı. Satır ilgili ekranı açar, yapılınca kendiliğinden işaretlenir; beşi bitince kaybolur. Başlıktaki ok kartı daraltır/açar (3 Kasım 2026, kullanıcı isteği: çarpı yok, kalan adımlar hep görülebilsin). Rehber kartlarında ilk kart dışında geri tuşu. | — (yalnız istemci; ödül sayısı `rewards`) |
 
-Kurallar: Yanıt satırı kişi + çocuk + soru başına tek (`unique nulls not distinct`); her ebeveyn kendi yanıtını yazar, aile üyeleri okur, başka aile göremez. Uzman bu sürümde yanıtları görmez (ileride ebeveyn izniyle; paylaşım onay metni sürümü değişir). Yönetim paneli: `admin_intake(aile, gerekçe)` kişi bazlı (14 Kasım 2026'dan beri yalnız owner, denetim kaydı), `admin_intake_summary(gün)` yalnız sayılar. Bu göçten önceki ebeveynler kurulumu yapmış sayılır (`setup_completed_at` dolu).
+Kurallar: Yanıt satırı kişi + çocuk + soru başına tek (`unique nulls not distinct`); her ebeveyn kendi yanıtını yazar, aile üyeleri okur, başka aile göremez. Uzman bu sürümde yanıtları görmez (ileride ebeveyn izniyle; paylaşım onay metni sürümü değişir). Çocuk profili (24 Aralık 2026, `durumlar.md` P16.1): yanıtlar öneri sistemi ve uzman için okunabilir hale getirildi, ikisi de bayrakla kapalı; bugünkü öneriler aynı dört soruyu kullanmayı sürdürür. Yönetim paneli: `admin_intake(aile, gerekçe)` kişi bazlı (14 Kasım 2026'dan beri yalnız owner, denetim kaydı), `admin_intake_summary(gün)` yalnız sayılar. Bu göçten önceki ebeveynler kurulumu yapmış sayılır (`setup_completed_at` dolu).
 
 ## 18. Ebeveyn görevleri, ebeveynin Güneş Taşı, hediye dükkânı (`migrations/20261027140000_parent_tasks_gifts.sql`, uygulandı 27 Ekim 2026; kullanıcı isteği 27 Ekim 2026)
 
@@ -1148,7 +1148,7 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 | E-posta | Marka | Gönderen | Ne zaman |
 |---|---|---|---|
 | Onay, davet, giriş bağlantısı, şifre yenileme, e-posta değişikliği, doğrulama kodu, şifren değişti | Moyo ya da Moyo Mercek | Supabase Auth (`templates/auth/`) | Hesap işlemi |
-| Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince |
+| Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince. Altında ebeveyn aydınlatma metni bağlantısı her zaman var (Uzman Sözleşmesi 7.3); ayara bağlı değil |
 | Destek "alındı" ve ekip yanıtı | Moyo Destek | `support` | destek@ yazışması |
 | Üyelik: başladı, plan değişti, iptal edildi, iptal geri alındı, ödeme alınamadı, bitti, iade edildi | Moyo Mercek | `billing-webhook` (`mail.ts`) | RevenueCat olayı; secret `MEMBERSHIP_EMAILS` (`1` gerçek alımlar, `test` deneme alımları da, yoksa **kapalı**) |
 | Tanıtım | Moyo | yok, yalnız kalıp (`templates/tanitim/kalip.html`) | Gönderilmez; koşullar §34 |
@@ -1160,3 +1160,15 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 5. Moyo (ebeveyn) ücretsizdir; üyelik e-postası yoktur.
 
 Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberleri (https://postmarkapp.com/guides/password-reset-email-best-practices, https://postmarkapp.com/guides/receipt-and-invoice-email-best-practices, https://postmarkapp.com/guides/dunning/email-examples), Google gönderen kuralları (https://support.google.com/a/answer/81126), Apple abonelik iptali (https://support.apple.com/en-us/118428).
+
+## 36. Tanışmadaki dokuz sorunun izni (ÖNERİ, 24 Aralık 2026; Oguz "C ile ilerleyelim"; yalnız Moyo Ebeveyn; `proposed/20261224200000_intake_consent.sql`, `veritabani.md` 17, metin `hukuk/30` bölüm 3)
+
+1. **Yer:** çocuk soruları, `child_routine`'den sonra ve `child_therapists`'ten hemen önce. Ebeveyn × çocuk başına bir kez; geçerli izin varsa ekran gelmez. Kayıt ekranına kutu eklenmez.
+2. **Ekran:** başlık "[Ad] için kişisel öneriler", amaç cümlesi, rıza cümlesi; "açık rıza" altı çizili, dokununca ayrıntı penceresi. **Atla** ve **Onayla** aynı büyüklükte, yan yana; altta "Reddetmen uygulamayı kullanmanı engellemez." Metin `hukuk/30` bölüm 3 ile aynıdır; değişirse `tanisma-yanitlari-vN` artar.
+3. **Onayla:** `intake_consent_set(çocuk, true, sürüm, platform)`; kayıt kesinleşince dokuz soru sorulur. Hata olursa ekran kalır, hata görünür.
+4. **Atla:** dokuz soru sorulmaz, `child_goals`'a geçilir. Hiçbir özellik kapanmaz, kayıt yazılmaz.
+5. **Geri alma:** Aile › Hesap › "Kişisel öneri izni" (yalnız geçerli izin varken görünür), çocuk çocuk; onay penceresinden sonra `intake_consent_set(çocuk, false)`. Dokuz yanıt aynı işlemde silinir, öteki yanıtlar ve bugünkü öneriler değişmez.
+6. **Bayrak** `intake_sensitive_consent` kapalıyken ya da işlev yokken akış bugünkü gibidir. Eski sürümde bayrak açıkken sorular görünür, izinsiz yanıtları yazılmaz (var olan eski yanıt da değişmez), hata çıkmaz, öteki sorular ve kurulum sürer (`test_intake_consent.sql`).
+7. **İzinden önce verilmiş yanıtlar** (Oguz kararı, 25 Aralık 2026): deneme kayıtlarıdır, silinmez; yeniden izin istenmez. `supabase/ops/5_izinsiz_tanisma_yanitlari_sil.sql` **çalıştırılmayacak** (göç değildir, kendiliğinden çalışmaz); `ops/4_izinsiz_tanisma_yanitlari_onizleme.sql` yalnız sayar. Bayrak açılmadan önce gerçek bir aile bu soruları yanıtlarsa karar Oguz'a yeniden sorulur.
+
+**Bayrak açma sırası:** SQL (önce `20261224190000`, sonra `20261224200000`) → yeni Moyo sürümü → tek oturumda: yasal metnin yayımlanması, bayrak. Eski yanıtların silinmesi adım değildir (madde 7).
