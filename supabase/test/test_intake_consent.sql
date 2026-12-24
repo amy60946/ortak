@@ -149,7 +149,8 @@ select tst.fails($$select count(*) from public.intake_consents$$, 'defter istemc
 select tst.fails($$select public.intake_consent_version('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-00000000c001')$$, 'iç işlev istemciye kapalı');
 reset role;
 
--- izinden önce verilmiş yanıtların tek seferlik silinmesi (ops/4 önizleme, ops/5 silme)
+-- izinden önce verilmiş yanıtlar: ops/4 sayar; ops/5 çalıştırılmaz (Oguz kararı, 25 Aralık 2026), kilidi ve korumaları denetlenir
+set moyo.silme_kilidi = 'acik';
 update public.feature_flags set enabled = false where key = 'intake_sensitive_consent';
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000a2');
@@ -173,6 +174,13 @@ update public.feature_flags set enabled = true, rollout_pct = 50 where key = 'in
 \set ON_ERROR_STOP on
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-00000000c003', true) = 2, 'bayrak herkese açık değil: silme durur');
 update public.feature_flags set rollout_pct = 100 where key = 'intake_sensitive_consent';
+reset moyo.silme_kilidi;
+\echo 'beklenen hata (dosya kilitli):'
+\set ON_ERROR_STOP off
+\ir ../ops/5_izinsiz_tanisma_yanitlari_sil.sql
+\set ON_ERROR_STOP on
+select tst.check(current_setting('moyo.silinen', true) is distinct from '2' and tst.n('00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-00000000c003', true) = 2, 'kilitli: bayrak açıkken bile silme durur');
+set moyo.silme_kilidi = 'acik';
 \ir ../ops/5_izinsiz_tanisma_yanitlari_sil.sql
 select tst.check(current_setting('moyo.silinen') = '2' and tst.n('00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-00000000c003', true) = 0
              and tst.n('00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-00000000c003', false) = 1, 'izinsiz iki yanıt silinir, öteki yanıt durur');
