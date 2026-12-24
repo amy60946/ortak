@@ -1,8 +1,8 @@
 -- =====================================================================
--- İZİNSİZ TANIŞMA YANITLARI — 1) ÖNİZLEME (hiçbir şeyi değiştirmez)
+-- İZİNSİZ TANIŞMA YANITLARI: SAYIM (hiçbir şeyi değiştirmez)
 -- Tanışmadaki dokuz sorunun izin ekranı gelmeden önce verilmiş yanıtları sayar (akislar.md 36; hukuk/30 bölüm 3).
 -- Yanıtların kendisi ve kime ait olduğu gösterilmez, yalnız sayılar. Önkoşul: 20261224200000_intake_consent.sql uygulanmış.
--- Kullanım: Supabase → SQL Editor → New query → tümünü yapıştır → Run. Yalnız sayar; 5_izinsiz_tanisma_yanitlari_sil.sql çalıştırılmayacak (Oguz kararı, 25 Aralık 2026).
+-- Kullanım: Supabase → SQL Editor → New query → tümünü yapıştır → Run. Ardından yapılacak bir adım yoktur: eski yanıtlar silinmez (Oguz kararı, 25 Aralık 2026).
 -- =====================================================================
 with y as (
   select a.user_id, a.child_id, a.updated_at, public.intake_sensitive(a.question_key) as dokuz_soru,
