@@ -130,7 +130,10 @@ select tst.check(public.child_recommendation_profile('00000000-0000-0000-0000-00
   and public.child_recommendation_profile('00000000-0000-0000-0000-00000000c001') ->> 'routine' = 'struggle', 'rızasız eski yanıt profile girmez, ötekiler durur');
 insert into public.intake_answers (child_id, question_key, answer) values ('00000000-0000-0000-0000-00000000c002', 'child_worry', '["every_day"]');
 select tst.check(not exists (select 1 from public.intake_answers where child_id = '00000000-0000-0000-0000-00000000c002' and question_key = 'child_worry'), 'rızasız yanıt yazılmaz, hata da vermez');
-insert into public.intake_answers (child_id, question_key, answer, consent_version) values ('00000000-0000-0000-0000-00000000c002', 'child_worry', '["every_day"]', 'tanisma-hassas-v1');
+insert into public.intake_answers (child_id, question_key, answer, consent_version) values ('00000000-0000-0000-0000-00000000c002', 'child_worry', '["every_day"]', 'tanisma-yanitlari-v1');
+select tst.check(not exists (select 1 from public.intake_answers where child_id = '00000000-0000-0000-0000-00000000c002' and question_key = 'child_worry'), 'istemcinin yazdığı sürüm izin sayılmaz');
+select public.intake_consent_set('00000000-0000-0000-0000-00000000c002', true, 'tanisma-yanitlari-v1', 'ios');
+insert into public.intake_answers (child_id, question_key, answer) values ('00000000-0000-0000-0000-00000000c002', 'child_worry', '["every_day"]');
 select tst.check(public.child_recommendation_profile('00000000-0000-0000-0000-00000000c002') -> 'often' = '["worry"]', 'rızalı yanıt yazılır ve profile girer');
 insert into public.intake_answers (child_id, question_key, answer) values ('00000000-0000-0000-0000-00000000c002', 'child_goals', '["bedtime"]');
 select tst.check(public.child_recommendation_profile('00000000-0000-0000-0000-00000000c002') -> 'goals' = '["bedtime"]', 'öteki sorular rıza istemez');

@@ -470,12 +470,15 @@ Edge Function `invite-info` (Verify JWT kapalı): `GET ?t=<token>` → `{status,
 
 | Tablo / alan | Kim okur | Kim yazar | Not |
 |---|---|---|---|
-| `intake_answers` (`family_id`, `user_id`, `child_id?`, `question_key`, `answer` jsonb dizi, `version`, `consent_version?`) | aile üyeleri | yalnız yanıtlayan (kendi satırı; aile/kişi kimliği sunucudan) | Kişi + çocuk + soru başına tek satır (`unique nulls not distinct`), upsert `onConflict: user_id,child_id,question_key`. Çocuk aileye ait olmalı; seçenekler `^[a-z0-9_]{1,40}$`; sağlık sorularında rıza sürümü (durumlar.md P16). Uzman erişimi yok. |
+| `intake_answers` (`family_id`, `user_id`, `child_id?`, `question_key`, `answer` jsonb dizi, `version`, `consent_version?`) | aile üyeleri | yalnız yanıtlayan (kendi satırı; aile/kişi kimliği sunucudan) | Kişi + çocuk + soru başına tek satır (`unique nulls not distinct`), upsert `onConflict: user_id,child_id,question_key`. Çocuk aileye ait olmalı; seçenekler `^[a-z0-9_]{1,40}$`. `consent_version` yalnız dokuz hassas soruda dolar ve istemciden alınmaz, `intake_consents`'ten yazılır (`proposed/20261224200000_intake_consent.sql`, uygulanmadı). Uzman erişimi yok. |
+| `intake_consents` (`user_id`, `child_id`, `granted`, `text_version`, `platform`, `created_at`) | kimse (yalnız RPC) | `intake_consent_set` | Dokuz sorunun izin defteri, ebeveyn × çocuk; yalnız eklenir (onay ve geri alma ayrı satır), geçerli durum son satır. Hesap ya da çocuk silinince gider. Veri dökümünde `tanisma_izinleri` (`proposed/20261224200000_intake_consent.sql`, uygulanmadı) |
 | `profiles.setup_completed_at` | aile | `parent_setup_complete()` | İlk kurulum bitti mi; göçten önceki ebeveynler dolu. İstemci doğrudan yazamaz (sütun izni yok). |
 
 | Fonksiyon | Kim | Ne yapar |
 |---|---|---|
 | `parent_setup_complete()` | ebeveyn | Kurulumu bitti olarak işaretler (bir kez) |
+| `intake_consents()` | ebeveyn | `{available, children: [{child_id, version, at}]}`: `available` = bayrak `intake_sensitive_consent` (izin ekranı gösterilsin mi), `children` = kendi geçerli izinleri (`proposed/20261224200000_intake_consent.sql`, uygulanmadı) |
+| `intake_consent_set(çocuk, açık, sürüm?, platform?)` | ebeveyn (kendi çocuğu) | İzin verir (sürüm `tanisma-yanitlari-vN` zorunlu, bayrak açık olmalı) ya da geri alır; geri alınca kendi verdiği dokuz yanıt aynı işlemde silinir. Geri alma bayraktan bağımsızdır. Yanıtı `intake_consents()` (`proposed/20261224200000_intake_consent.sql`, uygulanmadı) |
 | `admin_intake(aile, gerekçe)` | admin owner (2FA; 14 Kasım 2026'ya kadar support da; `20261114200000`, uygulandı) | Kişi bazlı yanıtlar (üye adı/takma adı, çocuk adı, soru, yanıt, sürüm); her açılış `admin_audit` (`intake.view`) |
 | `admin_intake_summary(gün=90)` | her admin rolü | Soru × seçenek başına yanıt ve aile sayısı; kimlik yok, sağlık soruları (`child_diagnosis`, `child_medication`) hariç (hukuk_notlari I4) |
 | `child_recommendation_profile(çocuk)` | aile üyesi (kendi çocuğu) | Çocuk profili (`durumlar.md` P16.1); bayrak `intake_recommendations` kapalıyken `null`. Bugün çağıran yok (`proposed/20261224190000_child_intake_profile.sql`, uygulanmadı) |
