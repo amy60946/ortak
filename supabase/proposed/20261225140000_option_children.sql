@@ -131,7 +131,7 @@ returns table (ord integer, key text, label text, meaning text, action text) lan
          (2, 'low_rate', 'Az tamamlanan', 'Son 28 günde planlı rutinlerin yarısından azı yapıldı (en az 14 planlı rutin)', 'Daha az ve daha kısa rutinle başlamayı öner.'),
          (3, 'declined', '"Yapamam" çok olan', 'Yanıtların en az dörtte biri "Yapamam" (en az 8 yanıt)', 'Rutinin zorluğunu düşürmeyi ya da adımlara bölmeyi öner.'),
          (4, 'waiting', 'Onay bekleyen', 'En az 5 "Yaptım" 48 saatten uzun süredir onay bekliyor', 'Ebeveyne onay hatırlatmasının ulaşıp ulaşmadığına bak.'),
-         (5, 'behavior_up', 'Davranış kaydı artan', 'Ebeveynin günlüğünde son 28 günde önceki döneme göre en az 3 kayıt ve yarı yarıya artış', 'Kayıt sayısı artmış olabilir, davranış artmamış olabilir. Yalnız destek isterse yardım et.'),
+         (5, 'behavior_up', 'Davranış kaydı artan', 'Ebeveynin günlüğünde son 28 günde önceki döneme göre en az 3 kayıt ve %50 artış', 'Kayıt sayısı artmış olabilir, davranış artmamış olabilir. Yalnız destek isterse yardım et.'),
          (6, 'quiet', 'Rutini duran', 'Planlı rutini var, 14 gündür hiçbiri yapılmadı', 'Cihaz bağlantısını ve bildirimleri kontrol et.'),
          (7, 'steady', 'Düzenli giden', 'Son 28 günde planlı rutinlerin en az %80''i yapıldı (en az 14 planlı rutin)', 'Neyin işe yaradığını öğrenmek için görüş iste.')
 $$;

@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Seçenek 2B: uzman kaydını uzmanın izni olmadan, yalnız gerekçeyle açma (KAPALI gelir; karar Oguz'da)
 -- Kurallar (sozlesme/admin.md "Karar bekleyen seçenekler"):
---   * Yalnız owner; en az 15 harflik gerekçe; tek kayıt, 30 dakika; günde en çok 20 kayıt. Toplu okuma ve arama yok: liste içeriksizdir.
+--   * Yalnız owner; en az 15 karakterlik gerekçe; tek kayıt, 30 dakika; günde en çok 20 kayıt. Toplu okuma ve arama yok: liste içeriksizdir.
 --   * Kaydı yazan uzmana anında bildirim gider ve açılış kendi listesinde görünür (içerik ve gerekçe yazılmaz).
 --   * Düzeltme yalnız kaydı YAZAN uzmanın yazılı isteğiyle: kayıtlı adresinden doğrulanmış e-posta + "bu talebi siz mi gönderdiniz" sorusuna yanıt.
 --     Ailenin isteğiyle uzman kaydı değişmez. Aileye gönderilmiş rapor yalnız okunur.
@@ -94,7 +94,7 @@ returns uuid language plpgsql security definer set search_path = '' as $$
 declare me uuid := public.admin_require(array['owner']); w record; r public.support_requests%rowtype; gid uuid; own boolean := false;
 begin
   perform public.panel_option_gate('clinician_direct');
-  if char_length(btrim(coalesce(p_reason, ''))) < 15 then raise exception 'Gerekçeyi açık yaz (en az 15 harf)'; end if;
+  if char_length(btrim(coalesce(p_reason, ''))) < 15 then raise exception 'Gerekçeyi açık yaz (en az 15 karakter)'; end if;
   select * into w from public.clinic_record_author(p_kind, p_record);
   if not found then raise exception 'Kayıt bulunamadı'; end if;
   if nullif(btrim(coalesce(p_ref, '')), '') is not null then
