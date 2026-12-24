@@ -80,7 +80,7 @@
 
 3.4-a. **Sınırların bildirimi.** 3.2–3.4'teki sınırlar Moyo Mercek ekranlarında ayrıca uyarı olarak tekrarlanmaz; Uzman bu sözleşmeyi kabul ederek bunları bildiğini kabul eder. Uzmanın dışa aktardığı belgelerin (rapor, ilerleme notu) altında tek satır yer alır: "Ailenin uygulamada bıraktığı kayıtların özetidir; tanı ya da değerlendirme değildir." (Ek-3).
 
-3.5. **Uzaktan sağlık hizmeti aracı değildir.** Moyo Mercek'te uzman ile aile arasında görüntülü ya da sesli görüşme ve serbest mesajlaşma özelliği yoktur. Uzman aileye yalnız rutin ve adım önerisi (kısa not dahil), hedef davranış, takip planı, randevu bilgisi ve hatırlatma gönderebilir; ebeveyn yalnız bunlara bağlı kısa yanıt ve not bırakabilir.
+3.5. **Uzaktan sağlık hizmeti aracı değildir.** Moyo Mercek'te uzman ile aile arasında görüntülü ya da sesli görüşme ve serbest mesajlaşma özelliği yoktur. Uzman aileye yalnız rutin ve adım önerisi (kısa not dahil), hedef davranış, takip planı, randevu bilgisi (girdiyse seans ücreti dahil), hatırlatma ve rapor (en çok 2000 karakterlik "Uzmanınızın notu" dahil; gönderilen rapor düzeltilemez ve geri çekilemez) gönderebilir; ebeveyn yalnız bunlara bağlı kısa yanıt ve not bırakabilir.
 
 3.6. **Hizmetin sunumu.** Hizmet olduğu gibi sunulur; kesintisiz ya da hatasız olacağı taahhüt edilmez. Bakım, güncelleme, hizmet sağlayıcı kesintisi ya da mücbir sebep nedeniyle hizmet geçici olarak durabilir. Platform özellik ekleyebilir; bir özelliği yalnız haklı bir sebeple (mevzuat ya da yetkili makam kararı, güvenlik ve veri koruma gereği, uygulama mağazası ya da hizmet sağlayıcı kuralının değişmesi, teknik zorunluluk ya da hizmetin iyileştirilmesi) değiştirebilir ya da kaldırabilir; uzmanın ödediği hizmetin esaslı bir bölümünü kaldıracaksa bunu en az 30 gün önce bildirir ve uzman o dönemin sonunda üyeliğini yenilememe hakkına sahiptir.
 
@@ -101,7 +101,7 @@
    - ç) kliniğinden ayrılan bir ekip üyesini derhal ekipten çıkarmayı ya da çıkarılması için Platforma başvurmayı
    üstlenir. Klinik sahibi, ekip üyelerinin bu sözleşmeye aykırı davranışlarından doğan zararlardan, borcun ifasında yardımcı kişi kullananın sorumluluğuna ilişkin genel hükümler (TBK md. 116) çerçevesinde Platforma karşı sorumludur. Her ekip üyesi ayrıca kendi eylemlerinden bizzat sorumludur.
 
-4.5. **Hesabın silinmesi ve ekip.** Uzman hesabını sildiğinde: tek kişilik klinik bütün uzman kayıtları, paylaşımları, davetleri ve üyelik kayıtlarıyla birlikte silinir; ekipte başka uzman varsa klinik ve kayıtları kalır, hesabını silen klinik sahibiyse sahiplik kliniğin en eski üyesine geçer, ekip üyesiyse sorumlusu olduğu aileler klinik sahibine kalır. Klinik silindiğinde ailelerin Moyo Ebeveyn'deki kendi kayıtları silinmez: ailenin bildirdiği davranış olayları ailede salt okunur kalır; Uzmanın ve kliniğin bunlara erişimi kapanır. App Store üyeliği Apple hesabından ayrıca iptal edilir.
+4.5. **Hesabın silinmesi ve ekip.** Uzman hesabını sildiğinde: tek kişilik klinik bütün uzman kayıtları, paylaşımları, davetleri ve üyelik kayıtlarıyla birlikte silinir (aileye daha önce gönderilmiş raporlar, gönderim anındaki ad ve unvanla birlikte ailenin uygulamasında kalır); ekipte başka uzman varsa klinik ve kayıtları kalır, hesabını silen klinik sahibiyse sahiplik kliniğin en eski üyesine geçer, ekip üyesiyse sorumlusu olduğu aileler klinik sahibine kalır. Klinik silindiğinde ailelerin Moyo Ebeveyn'deki kendi kayıtları silinmez: ailenin bildirdiği davranış olayları ailede salt okunur kalır; Uzmanın ve kliniğin bunlara erişimi kapanır. App Store üyeliği Apple hesabından ayrıca iptal edilir.
 
 ## 5. Uzmanın beyan ve taahhütleri
 
@@ -116,7 +116,7 @@
 
 ## 6. Mesleki sorumluluk ve etik
 
-6.1. **Mesleki kararlar uzmanındır.** Kayıtlara dayanarak verilen her karar kullanıcının kendi kararıdır. Moyo kayıtları değerlendirmez, yorumlamaz, kimseyi yönlendirmez. Uzman kayıtlarının, rutin ve adım önerilerinin, hedef davranışların ve takip planının içeriği uzmanın mesleki kararıdır. Uzman girdiği her kaydı kendi beyanıyla ve kendi sorumluluğunda girer; Moyo bu içeriği denetlemez, doğrulamaz, onaylamaz ve bunun için bir sorumluluk ya da yükümlülük üstlenmez.
+6.1. **Mesleki kararlar uzmanındır.** Kayıtlara dayanarak verilen her karar kullanıcının kendi kararıdır. Moyo kayıtları mesleki olarak değerlendirmez ve kimseyi yönlendirmez; Moyo Mercek'in kayıtlardan kurallara göre otomatik ürettiği özet, "Bulgu", "Erken sinyal" ve öneri cümleleri yalnız yardımcıdır, bağlayıcı değildir, kararı uzman verir. Uzman kayıtlarının, rutin ve adım önerilerinin, hedef davranışların ve takip planının içeriği uzmanın mesleki kararıdır. Uzman girdiği her kaydı kendi beyanıyla ve kendi sorumluluğunda girer; Moyo bu içeriği denetlemez, doğrulamaz, onaylamaz ve bunun için bir sorumluluk ya da yükümlülük üstlenmez.
 
 6.2. **Meslek etiği ve onam.** Uzman, bağlı olduğu meslek kuruluşunun etik kurallarına (ör. Türk Psikologlar Derneği Etik Yönetmeliği) uyar. Ebeveyni Moyo Mercek'i kullanacağı konusunda bilgilendirmek ve meslek kurallarının gerektirdiği onamı almak uzmanın yükümlülüğüdür. Ebeveynin Moyo Ebeveyn'de verdiği paylaşım onayı (`uzman-paylasim`) ve önceki uzman kayıtlarına ilişkin açık rızası (`uzman-gecis-v1`), Platformun sistemindeki paylaşımın dayanağıdır; uzmanın meslek kurallarından doğan bilgilendirme ve onam yükümlülüğünün yerine geçmez.
 
@@ -134,7 +134,7 @@
 
 ## 7. Aile daveti, çocuk bilgisi ve paylaşım
 
-7.1. **Davet.** Uzman, "Aileyi davet et" ekranında ebeveynin e-posta adresini, isterse çocuğun adını ya da takma adını ve yaş grubunu ve yalnız kendisinin göreceği bir not girer. Davet 3 gün geçerlidir; ebeveyn daveti bu sürede hesabına bağlarsa çocuk paylaşımı için 30 gün içinde kullanılabilir. Uzman isterse davete taslak bir takip planı ekleyebilir; aile daveti kabul etmezse taslak plan silinir.
+7.1. **Davet.** Uzman, "Aileyi davet et" ekranında ebeveynin adını (yalnız uzmanın davet listesinde görünür) ve e-posta adresini, isterse çocuğun adını ya da takma adını ve yaş grubunu ve yalnız kendisinin göreceği bir not girer. Davet 3 gün geçerlidir; ebeveyn daveti bu sürede hesabına bağlarsa çocuk paylaşımı için 30 gün içinde kullanılabilir. Uzman isterse davete taslak bir takip planı ekleyebilir; aile daveti kabul etmezse taslak plan silinir.
 
 7.2. **Davette çocuk bilgisi (aile onayından önce).** Uzman, aileyi davet ederken çocuğun yalnız adını ya da takma adını ve yaş grubunu girebilir; doğum tarihi, tanı, sağlık bilgisi ya da fotoğraf girmez. Uzman, bu bilgiyi girmeden önce ebeveynle görüştüğünü ve daveti onun bilgisiyle gönderdiğini beyan eder. Platform bu bilgiyi uzman adına ve yalnız daveti iletmek ve ebeveynin onayına sunmak amacıyla tutar; ebeveyn onaylayana kadar başka hiçbir amaçla işlemez ve yalnız daveti kendi ailesine bağlamış ebeveyne gösterir. Ebeveyn bilgiyi düzeltebilir; düzeltme uzmana bildirilir ve aile listesine yansır. Ebeveyn onaylamaz, reddeder ya da davet süresi dolarsa bilgi silinir (bağlanmamış davette 3 gün, bağlanmış ama onaylanmamış davette en geç 30 gün). Bilginin yanlış ya da hukuka aykırı girilmesinden uzman sorumludur.
 

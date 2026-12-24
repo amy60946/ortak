@@ -18,7 +18,7 @@
 
 > **Bir bakışta**
 >
-> **Ne topluyoruz?** Ebeveynin hesabı (ad, e-posta), ebeveynin eklediği çocuk profili (ad ya da takma ad, simge, yaş grubu), rutinler, adımlar ve onaylar, aile içi mesajlar, oyun kaydı, uzmanın ve ebeveynin girdiği takip kayıtları, abonelik durumu ve içeriği olmayan kullanım kayıtları.
+> **Ne topluyoruz?** Ebeveynin hesabı (ad, e-posta), ebeveynin eklediği çocuk profili (ad ya da takma ad, simge ya da ebeveynin seçtiği fotoğraf, yaş grubu), rutinler, adımlar ve onaylar, aile içi mesajlar, oyun kaydı, uzmanın ve ebeveynin girdiği takip kayıtları, abonelik durumu ve içeriği olmayan kullanım kayıtları.
 >
 > **Neden?** Uygulamaları çalıştırmak: çocuğun rutinlerini ve oyununu ebeveyne bağlamak, ebeveynin isterse uzmanıyla paylaşmasını sağlamak, aboneliği yönetmek, hizmeti güvenli tutmak ve iyileştirmek.
 >
@@ -39,7 +39,7 @@
 "İşleten": Moyo'yu işleten gerçek kişi **[AD SOYAD]** (adres ve iletişim aşağıda); bütün yasal metinlerimizde bu kişi "İşleten" diye anılır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu politika Moyo'nun üç uygulamasını, bu uygulamaların internet sayfalarını ve gönderdiği e-postaları kapsar:
 
 - **Moyo Ebeveyn**: ebeveyn uygulaması (iPhone ve iPad; telefonda "Moyo" adıyla görünür),
-- **Moyo Oyun**: çocuğun oyunu (iPhone ve iPad),
+- **Moyo Oyun**: çocuğun oyunu (iPhone, iPad ve Android),
 - **Moyo Mercek (ailelere dönük ekranlarda Moyo Uzman)**: uzman uygulaması (iPhone, iPad ve web).
 
 Uygulamaların Android sürümleri yayımlandığında bu politika onları da kapsar; Android'e özgü farklar ilgili bölümlerde "Android sürümünde" diye yazılıdır. Moyo'yu tanıtan internet sitelerimiz 5A. bölümdedir.
@@ -71,7 +71,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 **Nasıl bağlanır?** Çocuğun e-postası ya da şifresi yoktur. Ebeveyn, Moyo Ebeveyn'de çocuğu için bir profil oluşturur. Sonra Moyo Ebeveyn'in gösterdiği 15 dakika geçerli, tek kullanımlık kodu ya da QR kodu çocuğun cihazına girer. Cihaz bu profile bağlanır ve cihazda kimliği belirsiz bir oturum açılır.
 
 **İşlediğimiz veriler:**
-- Ebeveynin girdiği bilgiler: çocuğun adı ya da takma adı, simgesi, yaş grubu.
+- Ebeveynin girdiği bilgiler: çocuğun adı ya da takma adı, simgesi ya da ebeveynin profil resmi olarak seçtiği fotoğrafı, yaş grubu.
 - Cihazın oturum kimliği (rastgele bir kimlik).
 - Oyun kaydı: seviye, deneyim puanı, evcil hayvanın durumu, eşyalar, ada düzeni, İnci (oyun içi puan) harcamaları.
 - Ebeveynin eklediği rutin ve adımlar (oyunda "macera" olarak görünür) ve çocuğun "Yaptım" ve "Yapamam" işaretleri ("Yapamam" dediğinde seçtiği neden dahil).
@@ -93,7 +93,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 **Hesap:** Ad, takma ad, simge, e-posta. Şifreniz bizde açık hâlde durmaz; yalnız kimlik doğrulama sağlayıcımızda geri çevrilemez biçimde (özetlenmiş) saklanır. Google ya da Apple ile girerseniz (isteğe bağlı; Apple yalnız iPhone ve iPad'de): o hesaptaki adınız, e-posta adresiniz (Apple'da isterseniz Apple'ın verdiği gizli iletme adresi) ve sağlayıcının o hesap için verdiği kimlik. Google profil fotoğrafının adresini de gönderir; onu kullanmayız ve göstermeyiz. Şifreniz bize gelmez; rehber, takvim ya da dosyalarınıza erişim istemeyiz. Kullanım Koşullarını kabul edip kaydı tamamlamadan hesap açılmaz; vazgeçerseniz bu bilgiler silinir, kaydı yarıda bırakırsanız da kısa süre içinde kendiliğinden silinir.
 
-**Aile ve çocuklar:** Aile adı; çocuk profilleri (ad ya da takma ad, simge, yaş grubu; isteğe bağlı cinsiyet ve doğum günü). Ailenize ikinci bir ebeveyn davet edebilirsiniz; o da aile verisini görür.
+**Aile ve çocuklar:** Aile adı; çocuk profilleri (ad ya da takma ad, simge ya da isteğe bağlı profil fotoğrafı, yaş grubu; isteğe bağlı cinsiyet ve doğum günü). Çocuğun fotoğrafını profil resmi olarak eklerseniz fotoğraf yalnız ailenize ve çocuğunuzun cihazına açık, özel bir depolama alanında durur; uzman görmez (ona hazır simge gösterilir). Ailenize ikinci bir ebeveyn davet edebilirsiniz; o da aile verisini görür.
 
 **Günlük kullanım:** Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri ("Yapamam" nedeni dahil) ve sizin onayınız ya da reddiniz (isteğe bağlı not ve neden); ödüller; Güneş Taşı ve İnci hareketleri (taş düşürdüğünüzde yazdığınız neden dahil).
 
@@ -111,7 +111,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 
 **Ücret:** Moyo Ebeveyn ücretsizdir; uygulamada satın alma ya da abonelik yoktur. Daha önce App Store'dan bir abonelik satın alındıysa satıcı Apple'dır; kart bilgileriniz bize gelmez, biz yalnız aboneliğin durumunu (ürün, dönem sonu, işlem kimliği) görürüz.
 
-**İzinler:** Mikrofon (sesli mesaj ve davranış kaydındaki ses kaydı için, yalnız siz kayda bastığınızda), fotoğraflar (mesaja fotoğraf eklemek için), bildirimler. İzinleri telefonunuzun ayarlarından istediğiniz an kapatabilirsiniz.
+**İzinler:** Mikrofon (sesli mesaj ve davranış kaydındaki ses kaydı için, yalnız siz kayda bastığınızda), fotoğraflar (mesaja fotoğraf eklemek ve isterseniz çocuğun profil fotoğrafını seçmek için), bildirimler. İzinleri telefonunuzun ayarlarından istediğiniz an kapatabilirsiniz.
 
 **Kim görür?** Ailenizdeki diğer ebeveyn(ler). Çocuğunuz oyunda kendi maceralarını, sizinle yazışmalarını ve ödüllerini görür. Uzman yalnız sizin izninizle (8. bölüm).
 
@@ -134,7 +134,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 ## 5. Üç uygulamada ortak kayıtlar
 
 - **Kullanım kayıtları:** Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform ve hangi ekranın ya da özelliğin kullanıldığını gösteren olay adları. Bu kayıtlarda serbest metin, mesaj içeriği ya da sağlık bilgisi yoktur. Kendi sunucumuzda tutulur; üçüncü taraf analiz aracına gitmez. Amaç: hizmetin çalıştığını ölçmek, hataları bulmak, ürünü geliştirmek.
-- **Bildirim kayıtları:** Size giden uygulama içi bildirimler ve okunup okunmadığı. Anlık bildirimin başlığında ya da metninde çocuğunuzun adı geçebilir (ör. "Efe adımı tamamladı"); bu metin Apple'ın bildirim hizmetiyle, Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) telefona iletilir. Bildirim metnine sağlık bilgisi konmaz. Çocuğa giden hatırlatmaların kaydı da tutulur (hangi adım, hangi gün, gönderildi mi ya da neden atlandı).
+- **Bildirim kayıtları:** Size giden uygulama içi bildirimler ve okunup okunmadığı. Anlık bildirimin başlığında ya da metninde çocuğunuzun adı, adımın ya da ödülün adı, uzman önerisinin başlığı ve çocuğunuzun yazdığı mesajın başı (en çok 120 karakter) görünebilir (ör. "Efe adımı tamamladı: Diş fırçala"); bu metin Apple'ın bildirim hizmetiyle, Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) telefona iletilir. Bildirim metnine sağlık bilgisi konmaz. Çocuğa giden hatırlatmaların kaydı da tutulur (hangi adım, hangi gün, gönderildi mi ya da neden atlandı).
 - **Trafik kaydı:** Moyo Ebeveyn ve Moyo Oyun'un açıldığı ve aile mesajı gönderildiği zaman ile o andaki IP adresi. Mesajın içeriği bu kayda yazılmaz. Aile içi mesajları barındırdığımız için 5651 sayılı Kanun'un istediği kayıttır; yalnız yetkili makamın usulüne uygun talebinde kullanılır.
 - **Giriş kodu deneme kayıtları:** Kod tahminiyle kötüye kullanımı önlemek için hatalı denemeler IP adresiyle birlikte kısa süre (15 dakika ile 1 gün arası) tutulur.
 - **Onay kayıtları:** Hangi metni (Kullanım Koşulları, aydınlatma metni, açık rızalar) hangi sürümüyle ve ne zaman onayladığınız.
@@ -227,7 +227,7 @@ Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 
 - Bütün bağlantılar şifrelidir (TLS).
 - Veritabanında her kullanıcı yalnız kendi ailesini ya da kliniğini görebilir (satır düzeyi güvenlik). Çocuğun cihazı yalnız kendi profilini görür.
-- Mesaj fotoğrafları ve ses kayıtları özel depolama alanlarında durur; yalnız kısa süreli, imzalı bağlantıyla açılır.
+- Mesaj fotoğrafları, çocuk profil fotoğrafları ve ses kayıtları özel depolama alanlarında durur; yalnız kısa süreli, imzalı bağlantıyla açılır.
 - Ekip paneli iki adımlı doğrulama, rol, gerekçe ve silinemez kayıtla korunur.
 - Bir veri ihlali olursa yasal süreler içinde Kişisel Verileri Koruma Kurulu'na ve etkilenen kişilere bildiririz.
 
@@ -256,7 +256,7 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 ## 13. Hesabınızı silmek
 
 - **Moyo Ebeveyn ve Moyo Mercek:** Moyo Ebeveyn'de Aile › Hesap › Hesabımı sil, Moyo Mercek'te Hesap › Hesabı sil. Ailede başka ebeveyn yoksa aile, çocuk profilleri ve onlara bağlı her şey (rutinler ve adımlar, mesajlar, fotoğraflar, ses kayıtları, İnci ve taş hareketleri, oyun yedekleri, uzman paylaşımları ve uzmanın bu çocuklar için tuttuğu notlar, hedefler ve takip planı) silinir. Başka ebeveyn varsa aile onda kalır, yalnız sizin hesabınız silinir. Tek kişilik klinikte klinik ve kayıtları silinir; ekipte başka uzman varsa klinik kalır.
-- **Moyo Oyun:** Çocuğun ayrı hesabı yoktur. Ebeveyn, Moyo Ebeveyn'den çocuğun cihaz bağlantısını kaldırabilir ya da hesabını silerek (ailede başka ebeveyn yoksa) aileyi silebilir; oyunun bağlantısı kapanır. Bir çocuğun profilini ya da yalnız oyun yedeğini silmek isterseniz aşağıdaki yoldan başvurabilirsiniz; en geç 30 gün içinde sileriz.
+- **Moyo Oyun:** Çocuğun ayrı hesabı yoktur. Ebeveyn, Moyo Ebeveyn'den çocuğun cihaz bağlantısını kaldırabilir ya da hesabını silerek (ailede başka ebeveyn yoksa) aileyi silebilir; oyunun bağlantısı kapanır ve oyun bu cihazdaki kaydı siler (sunucudaki yedek, aile silinmedikçe kalır ve yeni kodla geri gelir). Bir çocuğun profilini ya da yalnız oyun yedeğini silmek isterseniz aşağıdaki yoldan başvurabilirsiniz; en geç 30 gün içinde sileriz.
 - **Google ya da Apple ile girdiyseniz:** şifreniz yoksa silmeden önce kimliğinizi doğrulamak için aynı yolla yeniden giriş istenir. Apple ile girdiyseniz silerken uygulamamızın Apple'daki giriş iznini de kaldırmaya çalışırız; kaldırılamazsa hesabınız yine silinir, izni Apple Kimliği ayarlarınızdan da kaldırabilirsiniz.
 - **Uygulamayı kaldırmak silmez:** Uygulamayı telefonunuzdan kaldırmak hesabınızı ve kayıtlarınızı silmez. Silmek için yukarıdaki hesap silme yolunu kullanın.
 - **Uygulamayı açmadan:** Uygulamayı açamıyorsanız hesabınıza kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://moyoapp.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz. Saklamak zorunda olduğumuz kayıtları ve sürelerini 12. bölümde yazdık.

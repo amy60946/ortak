@@ -24,13 +24,13 @@
 
 ## Bütün rıza ekranları için ortak kurallar
 
-1. Rıza ekranından **önce**, aynı ekranın üstünde kısa bir aydınlatma kutusu ve "Aydınlatma Metni'nin tamamı" bağlantısı (`aydinlatma-ebeveyn`) gösterilir. Aydınlatmayı okumak rıza sayılmaz. Kısa bilgi kutusu Aydınlatma Metni'nin bu konuya ilişkin özetidir; ayrıntı tekrar edilmez, tam metne bağlantı verilir. Kısa bilgi kutusu ile rıza beyanı ekranda ayrı başlıkla durur.
+1. Aydınlatma ile açık rıza **ayrı** düzenlenir. Bu rızaların konusu olan işleme Ebeveyn Aydınlatma Metni'nde (`aydinlatma-ebeveyn`, 5.3) anlatılır; metin kayıt sırasında gösterilir ve Aile › Hesap › Yasal ve gizlilik'te her zaman açıktır. Rıza ekranı ayrıca bir aydınlatma kutusu ya da bağlantı göstermek zorunda değildir; rıza cümlesi neyin, kimle, ne için paylaşıldığını ve nasıl geri alınacağını kendi içinde söyler. Aydınlatmayı okumak rıza sayılmaz.
 2. Onay kutusu **önceden işaretli gelmez.** Onay düğmesi kutu işaretlenmeden açılmaz.
 3. Ret ya da vazgeç seçeneği onay düğmesi kadar görünür olur. Her ekranda şu cümle bulunur: **"Reddetmen uygulamayı kullanmanı engellemez."**
 4. Rıza, Kullanım Koşulları onayının içine gömülmez; hizmet koşulu yapılmaz.
 5. Onayın sürümü, onaylayan ebeveyn ve zaman kaydedilir. **Ekrandaki metin değişirse sürüm adı da değişir** (`…-v2`); sistem hangi sürümün onaylandığını tutar.
 6. Geri alma yolu her zaman uygulamanın içindedir ve onay vermek kadar kolaydır. Geri alma, o ana kadar yapılan işlemleri geçersiz kılmaz.
-7. Her rıza **tek ve belirli bir konuya** ilişkindir (1. ve 2. bölüm ayrı sorulur), **bilgilendirmeye dayanır** (kısa bilgi kutusu ve tam aydınlatma bağlantısı) ve **özgür iradeyle** verilir (isteğe bağlıdır, hizmet koşulu yapılmaz, vermemenin bir sonucu yoktur).
+7. Her rıza **tek ve belirli bir konuya** ilişkindir (1. ve 2. bölüm ayrı sorulur), **bilgilendirmeye dayanır** (daha önce verilen Aydınlatma Metni ve konusunu, alıcısını ve amacını kendi içinde söyleyen rıza cümlesi) ve **özgür iradeyle** verilir (isteğe bağlıdır, hizmet koşulu yapılmaz, vermemenin bir sonucu yoktur).
 
 ---
 
@@ -38,7 +38,9 @@
 | Anahtar | uzman-paylasim-v2 | Sürüm | v2 | Durum | Yürürlükte (önceki onaylar `uzman-paylasim-v1` adıyla kayıtlı kalır) |
 | Nerede | Moyo Ebeveyn › bekleyen davet ekranı ("[Uzman], [çocuk] ([yaş grubu]) için seni davet etti. Bilgiler doğru mu?") Uzmanım › kod gir › çocuk seçme ekranı ve Uzmanım › [uzman] › başka çocuk ekleme (aynı ekran, o çocuk seçili açılır) | Dayanak | KVKK md. 5/1, md. 6/3-a, md. 3/1-a, md. 10 |
 
-### 1.1 Önce gösterilecek kısa aydınlatma
+### 1.1 Bu paylaşımın aydınlatması (özet)
+
+Aşağıdaki özet Ebeveyn Aydınlatma Metni 5.3'tedir; rıza ekranında ayrıca gösterilmez. Uzmanın okuduğu her kayıt önce 5.3'e ve bu özete yazılır, ancak ondan sonra uygulamada uzmana açılır.
 
 > **Uzmanla paylaşım hakkında kısa bilgi**
 > - **Kim işler:** Moyo'yu işleten `[AD SOYAD]`; paylaşınca çocuğunun kayıtları seçtiğin uzmanın kliniğinde (Moyo Uzman) de görünür.
@@ -95,7 +97,9 @@ Birden çok çocuk seçildiğinde cümle "Çocuklarım [ad] ve [ad] ile ilgili�
 | Anahtar | uzman-gecis-v1 | Sürüm | v1 | Durum | Yürürlükte |
 | Nerede | Moyo Ebeveyn › davet onayı / çocuk seçme ekranı (ailede var olan bir çocuk seçildiğinde; çocuk daha önce bir uzmanla paylaşılmadıysa açılacak kayıt yoktur ve bilgi düğmesinde bu yazar) ve Uzmanım › [yeni uzman] › "Önceki uzmanın kayıtları" anahtarı | Dayanak | KVKK md. 6/3-a, md. 3/1-a, md. 4, md. 10; uzmanın sözleşmeyle önceden verdiği izin (`hukuk_notlari.md` A2–A3) |
 
-### 2.1 Önce gösterilecek kısa aydınlatma
+### 2.1 Bu iznin aydınlatması (özet)
+
+Aşağıdaki özet Ebeveyn Aydınlatma Metni 5.3'tedir; uygulamada kutunun bilgi düğmesinde de görünebilir.
 
 > **Önceki uzmanın kayıtları hakkında kısa bilgi**
 > - **Neden:** takibin yeni uzmanla kesintisiz sürmesi.

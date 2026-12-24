@@ -40,8 +40,8 @@
 
 ### 2. Tanımlar
 
-- **Moyo Ebeveyn:** ebeveynler için iOS uygulaması (telefonda görünen adı "Moyo").
-- **Moyo Oyun:** çocuklar için iOS oyunu.
+- **Moyo Ebeveyn:** ebeveynler için iPhone, iPad, Android ve web uygulaması (telefonda görünen adı "Moyo").
+- **Moyo Oyun:** çocuklar için iPhone, iPad ve Android oyunu.
 - **Moyo Uzman:** uzmanların kullandığı uygulama (iPhone, iPad ve web).
 - **Uzman:** Moyo Uzman'ı kullanan psikolog, terapist, özel eğitim uzmanı gibi meslek mensubu. Uzman bizim çalışanımız değildir.
 - **Aile:** Moyo Ebeveyn'de sizin, varsa diğer ebeveynin ve çocuk profillerinin bulunduğu ortak alan.

@@ -1,22 +1,25 @@
 -- =====================================================================
--- Yasal metinler v6 paketi (hukuk_notlari AB): yürürlük tarihini bugüne çeker ve yedi taslağı TEK ADIMDA yayımlar
--- (taslak 24 Aralık 2026). Önkoşul: 20261224121109_legal_seed.sql (taslaklar; yayın sayfasında aynı kopyada önce gelir).
+-- Yasal metinler v6 paketi (hukuk_notlari AB): yürürlük tarihini bugüne çeker ve dokuz taslağı TEK ADIMDA yayımlar
+-- (taslak 24 Aralık 2026). Önkoşul: 20261224142622_legal_seed.sql (taslaklar; yayın sayfasında aynı kopyada önce gelir).
 -- Yalnız Oguz çalıştırır; çalıştırmak yayın kararıdır.
 -- Yayımlananlar: gizlilik v6, acik-riza-metinleri v4, aydinlatma-ebeveyn v6, aydinlatma-cocuk v5, kosullar-parentapp v5,
--- sozlesme-uzman v5, veri-isleme-eki v4.
+-- sozlesme-uzman v5, veri-isleme-eki v4, aydinlatma-uzman v5, kosullar-gameapp v4.
 -- Değişen: (1) tamamlanmamış Google / Apple kaydının kendiliğinden silinmesi (gizlilik 3. ve 12. bölüm);
 -- (2) uzmanın gördüğü liste koddaki erişimle bire bir: "Yapamam" ve nedeni, davranış kaydındaki ses kaydı, ebeveyn adları,
 -- adım notu ve motivasyon, "Bugün olmadı", takip planı zorluk/engel/not, adım durum geçmişi, onaydaki Güneş Taşı sayısı;
--- (3) Moyo rıza ekranı `uzman-paylasim-v2` (açık rıza metinleri 1. bölüm); öteki metinlerde anahtar sürümsüz yazıldı.
--- Yeniden onay: Moyo'da aydinlatma-ebeveyn ve kosullar-parentapp (tek ekranda); Mercek'te sozlesme-uzman.
--- Öteki dört metin yalnız bilgi.
+-- (3) Moyo rıza ekranı `uzman-paylasim-v2` (açık rıza metinleri 1. bölüm); öteki metinlerde anahtar sürümsüz yazıldı;
+-- (4) uygulamaların gerçek davranışıyla karşılaştırma: çocuk profil fotoğrafı, bildirim içeriği, oyunun bağlantı kapanınca
+-- cihazdaki kaydı silmesi, uzmanın aileye rapor ve seans ücreti göndermesi, otomatik özet cümleleri, davette ebeveyn adı.
+-- Yeniden onay ya da yeniden gösterim, her metnin kendi ayarıyla (requires_acceptance): gizlilik ve açık rıza metinleri
+-- yalnız bilgi; öteki yedi metnin yeni sürümü ilgili uygulamada bir kez yeniden gösterilir ya da onaylatılır.
 -- Taslaklardan biri yoksa hiçbir şey yapmadan durur; owner yoksa (test veritabanı) dokunmaz; ikinci kez çalışırsa
 -- "zaten yayında" der, değişiklik yapmaz.
 -- =====================================================================
 do $$
 declare
   docs text[][] := array[['gizlilik','v6'],['acik-riza-metinleri','v4'],['aydinlatma-ebeveyn','v6'],['aydinlatma-cocuk','v5'],
-                         ['kosullar-parentapp','v5'],['sozlesme-uzman','v5'],['veri-isleme-eki','v4']];
+                         ['kosullar-parentapp','v5'],['sozlesme-uzman','v5'],['veri-isleme-eki','v4'],
+                         ['aydinlatma-uzman','v5'],['kosullar-gameapp','v4']];
   n int := array_length(docs, 1);
   i int;
   owner uuid;
@@ -25,9 +28,9 @@ declare
   cnt int;
   today text := public.legal_date_tr((now() at time zone 'Europe/Istanbul')::date);
 begin
-  -- Aynı anda başka bir yayın ya da düzenleme araya girmesin: yedi metnin bütün satırlarını kilitle
+  -- Aynı anda başka bir yayın ya da düzenleme araya girmesin: dokuz metnin bütün satırlarını kilitle
   perform 1 from public.legal_documents
-   where key in ('gizlilik','acik-riza-metinleri','aydinlatma-ebeveyn','aydinlatma-cocuk','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki')
+   where key in ('gizlilik','acik-riza-metinleri','aydinlatma-ebeveyn','aydinlatma-cocuk','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki','aydinlatma-uzman','kosullar-gameapp')
    for update;
   for i in 1..n loop
     ready := ready + (select count(*) from public.legal_documents where key = docs[i][1] and version = docs[i][2] and status = 'draft');
@@ -68,11 +71,11 @@ begin
   end loop;
 end $$;
 
--- Sonuç: yedi satır, her biri "published"; yeniden_onay üç metinde "evet" (aydinlatma-ebeveyn, kosullar-parentapp, sozlesme-uzman).
+-- Sonuç: dokuz satır, her biri "published"; yeniden_onay sütunu metnin kendi ayarını gösterir.
 select d.key as metin, d.version as surum, d.status as durum,
        to_char(d.published_at at time zone 'Europe/Istanbul', 'DD.MM.YYYY') as yayin,
        case when d.requires_acceptance then 'evet' else 'hayır' end as yeniden_onay
   from public.legal_documents d
- where d.key in ('gizlilik','acik-riza-metinleri','aydinlatma-ebeveyn','aydinlatma-cocuk','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki')
+ where d.key in ('gizlilik','acik-riza-metinleri','aydinlatma-ebeveyn','aydinlatma-cocuk','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki','aydinlatma-uzman','kosullar-gameapp')
    and d.status = 'published'
  order by d.key;

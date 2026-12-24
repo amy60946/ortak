@@ -1,8 +1,9 @@
 # Moyo Oyun Kullanım Koşulları
-| Anahtar | kosullar-gameapp | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | kosullar-gameapp | Sürüm | v4 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v3 yayında, 14 Aralık 2026) |
 | Nerede | Moyo Ebeveyn › çocuğu oyuna ilk kez bağlarken ("Giriş kodu üret" öncesi; önceden işaretli olmayan veli onay kutusu + metin bağlantısı), Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik; Moyo Oyun › ebeveyn kapısı › Bilgi; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı (Android sürümünde Google Play mağaza sayfası); herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5; TMK md. 335 vd. (velayet; md. 342 temsil); KVKK md. 10 |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §1, §2, §4. Ana sözleşme: `20-kullanim-kosullari-parentapp.md`. Hukuki görüş değildir.
+> 24 Aralık 2026 (v6 paketi, `hukuk_notlari` AB, kod karşılaştırması): 7.2 ve 8.2, bağlantı kapanınca oyunun cihazdaki kaydı sildiği gerçek davranışa göre yazıldı (game-app `ForgetDevice`).
 >
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Çekirdek 3 → 2.4 (2.3'teki "tanı ya da puan değildir" oraya taşındı), çekirdek 9 → 11 (yeni; İletişim 12 oldu), çekirdek 10 → 1.1. Oyun metninde iş nesnesi "macera" (aile tarafında rutin ve adım).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo/Platform tanımı 1.1; tıbbi cihaz cümlesi 2.4; çocuğun hak ve yükümlülükleri 3.4; genel ilke ve uzman–aile ilişkisi 11 (kısa biçim).
@@ -80,13 +81,13 @@
 
 7.1. Moyo Ebeveyn'de çocuğun "Cihaz bağlantısını kaldır" seçeneğiyle bir cihazın erişimini istediğiniz an kapatırsınız. Oyun "Bağlantın kapatıldı" der ve hesaba erişemez.
 
-7.2. Cihazdaki oyun kaydı bu işlemle silinmez. Yeniden bağlanmak için yeni bir kod üretirsiniz.
+7.2. Bağlantı kapanınca oyun bu cihazdaki kaydı ve oturumu siler; sunucudaki yedek kalır. Yeniden bağlanmak için yeni bir kod üretirsiniz; yedek varsa oyun kaldığı yerden sürer.
 
 ### 8. Hesabın ve oyun kaydının silinmesi
 
 8.1. Moyo Ebeveyn'de hesabınızı sildiğinizde, ailede başka ebeveyn yoksa çocuğunuzun sunucudaki bütün verisi (profil, maceralar, mesajlar, İnci ve Güneş Taşı hareketleri, oyun yedeği) silinir. Ailede başka ebeveyn varsa veriler onun hesabında kalır.
 
-8.2. Cihazdaki oyun kaydını silmek için oyunu cihazdan kaldırın.
+8.2. Bağlantı kapanınca cihazdaki oyun kaydı silinir; oyunu cihazdan kaldırmak da kaydı siler.
 
 8.3. Silme geri alınamaz.
 
