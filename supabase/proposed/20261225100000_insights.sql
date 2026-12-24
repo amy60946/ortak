@@ -57,8 +57,8 @@ revoke all on public.insight_rules, public.insights, public.insight_runs from an
 -- Sahibin açık/kapalı ve eşik seçimi yeniden çalıştırmada korunur
 insert into public.insight_rules (key, label, category, min_n, note, sort) values
   ('health', 'Sistem sağlığı uyarısı', 'fault', 1, 'Sistem sağlığı ekranındaki sarı ve kırmızı satırlar', 10),
-  ('volume_drop', 'Kayıt akışında ani düşüş', 'fault', 30, 'Dün, önceki dört haftanın aynı günlerinin ortancasının %40''ının altında; en az = o ortanca', 20),
-  ('version_drop', 'Yeni sürümde kullanım düşüşü', 'fault', 20, 'Yeni sürümde kişi başı işlem öncekinin %60''ının altında; en az = her sürümdeki kişi', 30),
+  ('volume_drop', 'Kayıt akışında ani düşüş', 'fault', 30, 'Dün, önceki dört haftanın aynı günlerinde genelde gelenin %40''ının altında (örnek: günlük kayıt)', 20),
+  ('version_drop', 'Yeni sürümde kullanım düşüşü', 'fault', 20, 'Yeni sürümde kişi başı işlem öncekinin %60''ının altında (örnek: her sürümdeki kişi)', 30),
   ('coin_missing', 'İncisi yazılmamış onaylı adım', 'fault', 1, 'Son 30 gün', 40),
   ('coin_negative', 'Eksiye düşen İnci bakiyesi', 'fault', 1, '', 50),
   ('link_mismatch', 'Aile kaydı uyuşmayan uzman paylaşımı', 'fault', 1, '', 60),
@@ -66,12 +66,12 @@ insert into public.insight_rules (key, label, category, min_n, note, sort) value
   ('clinic_quiet', 'Sessizleşen üye klinik', 'risk', 1, 'Üyeliği süren klinikte 14 gündür giriş yok', 110),
   ('family_quiet', 'Ayrılan aile oranı', 'risk', 30, 'Önceki iki hafta etkin olup son iki hafta hiç girmeyen', 120),
   ('activation_gap', 'Başlangıçta en çok kaybedilen adım', 'product', 30, '7–60 gün önce kayıt olan aileler', 210),
-  ('skill_gap', 'Geride kalan beceri alanı', 'product', 10, 'Tamamlama oranı ortalamadan en az 15 puan düşük; en az = aile', 220),
-  ('part_gap', 'Geride kalan gün bölümü', 'product', 10, 'En iyi bölümden en az 15 puan düşük; en az = aile', 230),
-  ('approval_slow', 'Yavaş ebeveyn onayı', 'product', 10, 'Ortanca onay 24 saatten uzun; en az = aile', 240),
-  ('declined_reason', 'Öne çıkan "Yapamam" nedeni', 'product', 50, 'Bir neden %40 ve üstünde; en az = cevap', 250),
-  ('feature_retention', 'Kalıcılıkla birlikte görülen özellik', 'product', 30, 'İlk hafta kullanan ve kullanmayanın 4. hafta farkı; en az = iki grupta da aile', 260),
-  ('suggestion_low', 'Uzman önerisinin düşük kabulü', 'product', 30, 'Kabul oranı %50''nin altında; en az = karar', 270),
+  ('skill_gap', 'Geride kalan beceri alanı', 'product', 10, 'Tamamlama oranı ortalamadan en az 15 puan düşük (örnek: aile)', 220),
+  ('part_gap', 'Geride kalan gün bölümü', 'product', 10, 'En iyi bölümden en az 15 puan düşük (örnek: aile)', 230),
+  ('approval_slow', 'Yavaş ebeveyn onayı', 'product', 10, 'Ortanca onay 24 saatten uzun (örnek: aile)', 240),
+  ('declined_reason', 'Öne çıkan "Yapamam" nedeni', 'product', 50, 'Bir neden %40 ve üstünde (örnek: cevap)', 250),
+  ('feature_retention', 'Kalıcılıkla birlikte görülen özellik', 'product', 30, 'İlk hafta kullanan ve kullanmayanın 4. hafta farkı (örnek: iki grupta da aile)', 260),
+  ('suggestion_low', 'Uzman önerisinin düşük kabulü', 'product', 30, 'Kabul oranı %50''nin altında (örnek: karar)', 270),
   ('family_limit', 'Aile sınırına gelen ücretsiz klinik', 'revenue', 1, 'Pro için aday', 310)
 on conflict (key) do update set label = excluded.label, category = excluded.category, note = excluded.note, sort = excluded.sort;
 
@@ -149,7 +149,7 @@ begin
     loop
       perform public.insight_put(p_rule, r.k, case when r.last = 0 then 'high' else 'medium' end,
         case when r.last = 0 then r.label || ' dün hiç gelmedi' else r.label || ' dün belirgin düştü' end,
-        format('Dün %s kayıt geldi. Önceki dört haftanın aynı günlerinde ortanca %s.', r.last, round(r.med)),
+        format('Dün %s kayıt geldi. Önceki dört haftanın aynı günlerinde genelde %s geliyordu.', r.last, round(r.med)),
         'Önce uygulamayı kendin dene, sonra son yayınlanan sürüme ve Sistem sağlığı ekranına bak.',
         jsonb_build_object('Dün', r.last, 'Olağan', round(r.med)), round(r.med)::integer, 100 * (1 - r.last / r.med), 'saglik');
     end loop;
@@ -297,7 +297,7 @@ begin
       perform public.insight_put(p_rule, '', 'medium', 'Ebeveyn onayı bir günden uzun sürüyor',
         format('Son 4 haftada onayların yarısı %s saatten uzun bekledi. Çocuk ödülü geç görünce hevesi azalabilir.', round(a)),
         'Akşam tek bildirimle "bugünün onayları" özetini dene ya da güvenilen rutinlerde onaysız tamamlamayı öner.',
-        jsonb_build_object('Ortanca', round(a) || ' saat', 'Aile', n / 5 * 5 || '+'), n::integer, least(40, a / 2), 'analiz');
+        jsonb_build_object('Süre', round(a) || ' saat', 'Aile', n / 5 * 5 || '+'), n::integer, least(40, a / 2), 'analiz');
     end if;
 
   elsif p_rule = 'declined_reason' then
