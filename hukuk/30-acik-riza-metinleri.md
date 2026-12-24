@@ -148,7 +148,7 @@ Yalnız şu dokuz soru: çocuğun bir uzmanla (davranış terapisti, dil-konuşm
 
 Başlık: **"[Çocuğun adı] için kişisel öneriler"**
 
-Açıklama: "İleride kişisel öneriler için davranışı ve aldığı destekle ilgili dokuz soru soracağız."
+Açıklama: "İleride kişisel öneriler için çocuğunla ilgili dokuz soru soracağız."
 
 Rıza cümlesi (düğmelerin hemen üstünde):
 
