@@ -391,8 +391,8 @@ Türkçe soru ve seçenek adları, sırası ve sağlık/çoklu seçim bilgisi: `
 | `relate_reminding`, `relate_rewards_fade`, `relate_no_energy` | ebeveyn | tek | `yes`, `no` |
 | `child_routine` | çocuk | tek | `yes`, `struggle`, `not_really` |
 | ~~`child_diagnosis`~~, ~~`child_medication`~~ (14 Kasım 2026'da kalktı; sunucu yazmaz, eski yanıtlar silinir) | çocuk | | |
-| `child_therapists` | çocuk | çoklu | `behavior`, `speech_ot`, `psych`, `other`, `none` — **kaldırıldı 24 Aralık 2026** (`20261224150000_intake_minimize.sql`: sunucu yazmaz; Moyo soruyu çıkarır) |
-| `child_organizing`, `child_effort_avoid`, `child_waiting`, `child_rules_argue`, `child_tantrums`, `child_feelings`, `child_worry`, `child_transitions` | çocuk | tek | `every_day`, `most_days`, `some_days`, `never` (geçen hafta) — **kaldırıldı 24 Aralık 2026** (`20261224150000_intake_minimize.sql`: sunucu yazmaz; Moyo soruyu çıkarır) |
+| `child_therapists` | çocuk | çoklu | `behavior`, `speech_ot`, `psych`, `other`, `none` |
+| `child_organizing`, `child_effort_avoid`, `child_waiting`, `child_rules_argue`, `child_tantrums`, `child_feelings`, `child_worry`, `child_transitions` | çocuk | tek | `every_day`, `most_days`, `some_days`, `never` (geçen hafta) |
 | `child_goals` | çocuk | çoklu | `chores`, `focus`, `impulses`, `bedtime`, `siblings`, `emotions`, `other` |
 | `child_interests` | çocuk | çoklu | `sports`, `books`, `games_tech`, `arts`, `music_dance`, `animals_nature`, `other` |
 | `child_motivators` | çocuk | çoklu | `screen_time`, `allowance`, `family_activity`, `friends_time`, `treats`, `other` |

@@ -81,11 +81,7 @@ insert into public.intake_answers (child_id, question_key, answer, consent_versi
 select tst.check(not exists (select 1 from public.intake_answers where question_key in ('child_diagnosis', 'child_medication')),
   'tanı ve ilaç yanıtı yazılmaz (sorular kalktı)');
 insert into public.intake_answers (child_id, question_key, answer) values ('00000000-0000-0000-0000-00000000c001', 'child_waiting', '["some_days"]');
-select tst.check(not exists (select 1 from public.intake_answers where question_key = 'child_waiting'), 'kaldırılan gözlem sorusu yazılmaz (20261224150000)');
-insert into public.intake_answers (child_id, question_key, answer) values ('00000000-0000-0000-0000-00000000c001', 'child_therapists', '["psych"]');
-select tst.check(not exists (select 1 from public.intake_answers where question_key = 'child_therapists'), 'uzman sorusu yazılmaz');
-insert into public.intake_answers (child_id, question_key, answer) values ('00000000-0000-0000-0000-00000000c001', 'child_goals', '["focus"]');
-select tst.check(exists (select 1 from public.intake_answers where question_key = 'child_goals'), 'hedef sorusu yazılmaya devam eder');
+select tst.check((select answer from public.intake_answers where question_key = 'child_waiting') = '["some_days"]', 'yeni gözlem sorusu yazılır');
 -- diğer ebeveyn okur ama değiştiremez
 select tst.as_user('00000000-0000-0000-0000-0000000000a3');
 select tst.check((select count(*) from public.intake_answers) = 3, 'aynı ailedeki ebeveyn okur');
