@@ -419,6 +419,7 @@ Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. To
 |---|---|---|
 | `intake_recommendations` | kapalı | `child_recommendation_profile` veri döndürür |
 | `intake_for_clinician` | kapalı | `clinic_child_profile` veri döndürür; ayrıca `uzman-paylasim-v3` onayı ister (v3 = tanışma yanıtlarını kapsayan onay, metni henüz yok; v1 ve v2 kapsamaz) |
+| `intake_sensitive_consent` | kapalı (karar bekliyor) | dokuz hassas soru (`child_therapists` + sekiz sıklık) yalnız `intake_answers.consent_version` doluysa tutulur; rızasız eski yanıt profile girmez |
 
 **Bugünkü öneriler değişmez:** `main_goal`, `other_goals`, `child_goals`, `child_routine` eskisi gibi doğrudan okunur (parent-app `src/lib/plan.ts`). İki bayrağı açma kararı 21 Ocak 2027'de Oguz'a hatırlatılır; ondan önce yasal metinler (aydınlatma, uzman için rıza listesi) güncellenir.
 

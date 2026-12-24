@@ -121,3 +121,16 @@ select tst.fails($$select public.admin_child_profile('00000000-0000-0000-0000-00
 select tst.check(public.admin_child_profile('00000000-0000-0000-0000-00000000c001', 'inceleme') ->> 'routine' = 'struggle', 'owner görür');
 reset role;
 select tst.check(exists (select 1 from public.admin_audit where action = 'intake.child_view' and target_id = tst.v('fam')::text), 'denetim kaydı yazıldı');
+
+-- ayrı açık rıza bayrağı: kapalıyken her şey yukarıdaki gibi; açılınca rızasız dokuz soru tutulmaz ve profile girmez
+update public.feature_flags set enabled = true where key = 'intake_sensitive_consent';
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000a1');
+select tst.check(public.child_recommendation_profile('00000000-0000-0000-0000-00000000c001') -> 'often' = '[]'
+  and public.child_recommendation_profile('00000000-0000-0000-0000-00000000c001') ->> 'routine' = 'struggle', 'rızasız eski yanıt profile girmez, ötekiler durur');
+insert into public.intake_answers (child_id, question_key, answer) values ('00000000-0000-0000-0000-00000000c002', 'child_worry', '["every_day"]');
+select tst.check(not exists (select 1 from public.intake_answers where child_id = '00000000-0000-0000-0000-00000000c002' and question_key = 'child_worry'), 'rızasız yanıt yazılmaz, hata da vermez');
+insert into public.intake_answers (child_id, question_key, answer, consent_version) values ('00000000-0000-0000-0000-00000000c002', 'child_worry', '["every_day"]', 'tanisma-hassas-v1');
+select tst.check(public.child_recommendation_profile('00000000-0000-0000-0000-00000000c002') -> 'often' = '["worry"]', 'rızalı yanıt yazılır ve profile girer');
+insert into public.intake_answers (child_id, question_key, answer) values ('00000000-0000-0000-0000-00000000c002', 'child_goals', '["bedtime"]');
+select tst.check(public.child_recommendation_profile('00000000-0000-0000-0000-00000000c002') -> 'goals' = '["bedtime"]', 'öteki sorular rıza istemez');
