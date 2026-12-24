@@ -81,7 +81,7 @@
 | Aile içi mesajlaşma, ödül istekleri ve hediyeler | md. 5/2-c |
 | Bildirim göndermek (cihazda izin verilmişse ve siz Moyo Ebeveyn'den açtıysanız): genel haber ve seçtiğiniz saatte adım hatırlatması | md. 5/2-c |
 | İnternette içerik barındıran hizmetler için kanunun istediği trafik kaydını tutmak (5651 sayılı Kanun md. 5) | md. 5/2-ç — kanuni yükümlülük |
-| Oyunun işleyişini ölçmek ve hataları bulmak | md. 5/2-f — meşru menfaat |
+| Oyunun işleyişini ölçmek, hataları bulmak ve oyunu geliştirmek (kullanım ve açılış süresi kayıtları; kendi sunucumuzda, üçüncü tarafa gitmez) | md. 5/2-f — meşru menfaat |
 | Kod deneme sınırı ve kötüye kullanımı önleme | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) ve md. 5/2-f |
 | Yetkili kurumların usulüne uygun talepleri | md. 5/2-a ve md. 5/2-ç |
 
@@ -141,11 +141,12 @@ Yürürlük tarihi: [TARİH]
 > **Merhaba!**
 >
 > Moyo Oyun'da oynarken oyun bazı şeyleri hatırlar: seviyeni, eşyalarını ve ailenin verdiği maceraları.
-> Bunları sadece oyun çalışsın diye saklarız; kimseye satmayız.
+> Bunları oyun çalışsın ve daha iyi olsun diye saklarız; kimseye satmayız.
+> Maceralarını ailen görür; ailen izin verirse bir uzman da görebilir.
 > Bu oyunda sadece ailen seninle konuşabilir; başka kimse sana yazamaz.
 > Oyunda reklam yok ve oyun senden hiç para istemez.
 > Kamerayı sadece ailenin gösterdiği kodu okutmak için açarız; fotoğrafını çekmeyiz.
-> Oyunda dışarıya açılan her bağlantı ve ayar, büyüğünün çözebileceği bir soruyla korunur.
+> Ayarlar sayfası ve dışarıya açılan her bağlantı, büyüğünün çözebileceği bir soruyla korunur.
 > Merak ettiğin ya da canını sıkan bir şey olursa ailene söyle.
 
 <!-- iç -->Gösterim: büyük yazı, kısa satırlar, oyunun sesli okumasıyla (ses dosyası eksik kalmasın: game-app `build_voice.py --missing`). Altta veliler için "Velilere tam metin" bağlantısı (Kısım A).<!-- /iç -->
