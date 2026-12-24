@@ -1,5 +1,6 @@
 -- =====================================================================
 -- İZİNSİZ TANIŞMA YANITLARI — 2) SİL (GERİ ALINAMAZ)
+-- ÇALIŞTIRILMAYACAK (Oguz kararı, 25 Aralık 2026: eski yanıtlar deneme kaydıdır, kalır; akislar.md 36, madde 7). Karar değişmedikçe yayın adımı değildir.
 -- Kullanıcının açık onayı olmadan ÇALIŞTIRILMAZ. Göç değildir: proposed/ ya da migrations/ klasörüne taşınmaz, kendiliğinden çalışmaz.
 --   * Silinen: tanışmadaki dokuz sorunun (intake_sensitive) izin kaydı olmayan yanıtları.
 --   * Kalan: izinli yanıtlar, öteki tanışma yanıtları (child_routine, hedefler, ilgi alanları, aile soruları), çocuk, aile ve izin defteri.
