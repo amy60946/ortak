@@ -1,4 +1,4 @@
--- Tanışmadaki dokuz sorunun izni (proposed/20261224200000_intake_consent.sql): kayıt, geri alma, silme, dışa aktarma
+-- Tanışmadaki dokuz sorunun izni (migrations/20261224200000_intake_consent.sql): kayıt, geri alma, silme, dışa aktarma
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
