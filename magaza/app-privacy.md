@@ -47,4 +47,4 @@ Mikrofon, kamera, fotoğraf, telefon numarası, konum yok. 24 Aralık 2026 karş
 
 Çocuktan ad, e-posta, konum, fotoğraf, ses alınmaz; kamera yalnız QR okur, görüntü saklanmaz.
 
-24 Aralık 2026 karşılaştırması: etiket değişmiyor. Oyunun içindeki gizlilik bildiriminde (`IosPostBuild.cs`, `PrivacyInfo.xcprivacy`) "Device ID" (bildirim jetonu) ve "Emails or Text Messages" (ebeveyne mesaj) eksik; ikisi mağaza derlemesinden önce Oyun penceresinde eklenir.
+24 Aralık 2026 karşılaştırması: etiket değişmiyor. Oyunun içindeki gizlilik bildiriminde (`IosPostBuild.cs`, `PrivacyInfo.xcprivacy`) "Device ID" (bildirim jetonu) ve "Emails or Text Messages" (ebeveyne mesaj) eksikti; game-app PR 50 ile eklendi, 59 numaralı derlemede var.
