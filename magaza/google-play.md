@@ -9,7 +9,7 @@ Bu dosyaya deneme hesabı, şifre ve inceleme kodu yazılmaz.
 |---|---|
 | Kapalı test: 13 Kasım 2023'ten sonra açılan kişisel hesapta en az 12 testçi, kesintisiz 14 gün; sonra "üretim erişimi" başvurusu (Google yanıtı çoğunlukla 7 gün içinde). Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465 | **Yapılmadı.** Üç uygulama yalnız dahili testte; dahili test bu şarta sayılmaz. Şart her uygulama için ayrı. |
 | Hedef API 36 (31 Ağustos 2026'dan beri): https://support.google.com/googleplay/android-developer/answer/11926878 | Moyo ve Mercek 36 (derleme günlüğü). Oyun "yüklü en yüksek"; Play Console'da görülecek. |
-| Hesap silme web adresi: https://support.google.com/googleplay/android-developer/answer/13327111 | **Eksik.** `/destek` sayfasında yalnız bir satır var; ayrı sayfa gerekir (taslak: 5. bölüm; Moyo penceresi). |
+| Hesap silme web adresi: https://support.google.com/googleplay/android-developer/answer/13327111 | **Hazır** (24 Aralık 2026, parent-app PR 116): https://moyoapp.com.tr/hesap-silme/ açılıyor. Forma girilecek yanıtlar 5. bölümde. |
 | Mercek'te satış | Android'de satış yok, düğmeler "Yakında". Metinde ücretli paket anılmaz, başka ödeme yoluna yönlendirilmez. |
 | Moyo Oyun mağaza derlemesi (deneme kodları kapalı, yedek kapalı) | game-app PR 37 birleşince, "Mağaza sürümü" işaretli derleme. |
 
@@ -179,16 +179,19 @@ Moyo Oyun bir oyundur; sağlık hizmeti sunmaz, tanı koymaz.
 - Dış bağlantılar ebeveyn kapısının arkasında; mesajlaşma yalnız çocuğun kendi ebeveyniyle, hesabı ebeveyn açar.
 - Bildirim anahtarı yalnız ebeveyn izniyle alınır.
 
-## 5. Hesap silme sayfası taslağı (moyoapp.com.tr/hesap-silme)
+## 5. Hesap silme (canlı: https://moyoapp.com.tr/hesap-silme/)
 
-> **Moyo hesabını silme** (Moyo ve Moyo Mercek)
->
-> **Uygulamadan:** Moyo'da Aile › Hesap › Hesabımı sil. Moyo Mercek'te Hesap › Hesabı sil.
->
-> **Uygulamaya giremiyorsanız:** hesabınızın e-posta adresinden destek@moyoapp.com.tr'ye "Hesabımı silin" yazın ya da destek formunu gönderin.
->
-> **Silinenler:** hesabınız ve profiliniz; ailede başka ebeveyn yoksa çocuk profilleri, rutinler, mesajlar ve oyun kaydı. Moyo Mercek'te klinik verisi.
->
-> **Kalanlar:** yedeklerdeki kopyalar en çok 30 gün içinde kendiliğinden silinir. Kanunun saklamamızı istediği kayıtlar Gizlilik Politikası'ndaki süreler kadar tutulur.
->
-> Moyo Oyun'da ayrı hesap yoktur; oyunun kaydı Moyo'daki çocuk profiliyle birlikte silinir.
+Sayfanın metni parent-app deposundadır, burada kopyası tutulmaz. Aşağısı Play Console › Veri güvenliği formundaki hesap ve silme sorularının yanıtıdır; 24 Aralık 2026'da canlı sayfadan okundu.
+
+| Soru | Moyo | Moyo Mercek | Moyo Oyun |
+|---|---|---|---|
+| Hesap oluşturma yolu | E-posta ve şifre; Google ya da Apple ile giriş | E-posta ve şifre; Google ya da Apple ile giriş | Uygulamada hesap açılmaz; Moyo'dan alınan kodla girilir |
+| Hesap silme adresi | https://moyoapp.com.tr/hesap-silme/ | https://moyoapp.com.tr/hesap-silme/ | Hesap yok; istenirse aynı adres |
+| Uygulama içi yol | Aile › Hesap › Hesabımı sil (SİL yazılır, yeniden giriş istenir) | Hesap sayfasının en altı › Hesabı sil (yeniden giriş istenir) | Yok; aile silinince oyun kaydı da silinir |
+| Hesabı silmeden bazı verileri silme isteği | Evet: bir çocuğun profili ya da oyun kaydı için aynı sayfadaki yoldan yazılır | Sayfada ayrı bir yol yazmıyor; formu doldurmadan önce karar verilir | Evet: aynı sayfadaki yoldan |
+
+**Uygulamaya giremeyen kullanıcı:** kayıtlı adresinden destek@moyoapp.com.tr'ye "KVKK başvurusu: hesap silme" konusuyla yazar ya da destek formunda "Kişisel verilerim (KVKK)" konusunu seçer; en geç 30 gün içinde sonuçlanır.
+
+**Silinenler:** ailede başka ebeveyn yoksa hesap, aile, çocuk profilleri ve bütün kayıtları; varsa yalnız kişinin hesabı. Mercek'te tek başına çalışan uzmanın hesabı ve kliniği; ekipte başka uzman varsa yalnız kişinin hesabı.
+
+**Saklananlar:** yedekler en geç 30 gün; trafik kaydı 1 yıl; abonelik ve ödeme kayıtları (varsa) 10 yıl; ekip işlemleri kaydı 5 yıl; KVKK başvuruları kapandıktan sonra 3 yıl; destek talepleri 2 yıl.
