@@ -169,7 +169,7 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 - **"Atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
 - **Geri alma:** Aile › Hesap. Rızaya bağlı yanıtlar silinir; daha sonra yeniden onay verilirse sorular yeniden sorulabilir.
-- **Kayıt:** onaylayan ebeveyn, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır (Moyo veri yapısı: ortak PR 470, `intake_sensitive`).
+- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır (`intake_consents`, ortak PR 473). Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
 
 ---
 
