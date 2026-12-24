@@ -240,6 +240,32 @@ Kullanıcı isteği (20 Kasım 2026): App Store'u görmekten ödemeye kadar nere
 
 Zamanlama: `nudge_run()` (istemciye kapalı; `service_role` ve zamanlayıcı). pg_cron açıksa iş `nudge-run` her 15 dakikada (`7,22,37,52 * * * *`); `ops_health` "Zamanlayıcı" satırı bu işi de denetler.
 
+## Analiz ve öneriler (öneri `proposed/20261225090000_analysis.sql` ve `proposed/20261225100000_insights.sql`, 25 Aralık 2026; testler `test_analysis.sql`, `test_insights.sql`)
+
+Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle analiz, arkada veriyi okuyup iş önerisi ve hata bildirimi üreten bir sistem. Plan: https://claude.ai/artifact/1yL5g3P6Pey14H4gvat1g4. Bu iki dosya **yalnız kimliksiz toplam** üretir ve bugünkü yasal metinlere uyar; aile grupları ve destek erişimi ayrı dosyada, yasal metin yayımlanana kadar kapalıdır.
+
+**Gizlilik kuralları (sunucuda; panel değiştiremez)**
+- Dönen her hücre en az 10 ayrı aileye (Moyo Mercek ölçümlerinde uzmana) dayanır; altı `hidden = true`, değeri boş. Eşik `app_config.analysis.min_cell` ile yükseltilir, 10'un altına inmez.
+- Tek hücre gizliyse toplamdan çıkarılarak bulunamasın diye en küçük ikinci hücre de gizlenir. Kişi sayısı 5'in katına aşağı yuvarlanır.
+- En çok 3 süzgeç. Süzgecin dışında 1–9 aile kalıyorsa sonuç hiç verilmez (`blocked`); hafta seçimi pazartesiye yaslanır (iki sorgunun farkından kişi bulunamaz).
+- Başlık, açıklama, not, ileti, ad ve e-posta okunmaz. Tanışmadaki dokuz hassas yanıt ve uzmanın davranış ölçümleri (`behavior_incidents`) hiçbir ölçümde yoktur.
+- Ebeveynin davranış kaydı ölçümü (`behavior_count`) `app_config.analysis.behavior = true` olana kadar kilitlidir (hint `legal_pending`); yeni aydınlatma metni yayımlanınca açılır.
+- Ekip ve deneme hesapları sayılmaz: panel yöneticisinin üyesi olduğu ya da elle işaretlenen (`internal_accounts`) aile ve klinik.
+
+| Fonksiyon | Rol | Ne yapar |
+|---|---|---|
+| `admin_analysis_catalog()` | owner | `{min_cell, metrics:[{metric, label, unit (pct / count / hours / people), who (family / clinician), dims, locked}]}` |
+| `admin_analysis(metric, by, split, filters, from, to)` | owner | `{metric, label, unit, who, by, split, from, to, min_cell, blocked, total:{value, people, hidden}, rows:[{b, s, value, people, hidden}]}`; `filters` `{"boyut": "değer"}` |
+| `admin_set_internal(kind, id, on, reason)` / `admin_is_internal(kind, id)` | owner / okur | "Test hesabı" işareti (`family` / `clinic`); `{marked, internal}` |
+| `admin_insights(view)` | owner | `open` / `closed`: `{items:[{id, rule_key, rule, category, level, title, body, action, evidence, n, link, status, note, first_seen, last_seen, seen_count, resolved_at, reopened_at, snooze_until, rank}], last_run, data:{families, clinicians, days}}` |
+| `admin_insight_set(id, status, reason, days)` | owner | `new` / `planned` / `done` / `snoozed` (gün) / `dismissed` (yararsız; bir daha çıkmaz) |
+| `admin_insight_run(reason)` | owner | Şimdi çalıştır (dakikada en çok bir) |
+| `admin_insight_rules()` / `admin_insight_rule_set(key, enabled, min, reason)` | owner | Kural listesi; aç/kapat, en az örnek |
+
+**Ölçümler:** rutin tamamlama (bugün hariç, biten günler), tamamlanan adım, "Yapamam" payı ve nedenleri, onay süresi (ortanca saat), ödül isteği, etkin aile, özellik kullanımı, uzman önerisi kabulü, etkin uzman, Moyo Mercek özellik kullanımı. **Kırılımlar:** hafta, ay, haftanın günü, saat dilimi, gün bölümü, yaş grubu, beceri, zorluk, çocuk sayısı, ailenin yaşı (`tenure`), uzman bağlı mı, tür, uygulama, platform, sürüm. Uygun kırılımlar ölçüme göre katalogdan gelir.
+
+**Öneri motoru:** `insight_run()` her gece 04.13'te (pg_cron `insight-nightly`, `13 1 * * *` UTC) açık kuralları tek tek çalıştırır; bir kuralın hatası ötekileri durdurmaz ve `last_run.errors` içinde görünür. Aynı bulgu ikinci satır açmaz, sayacı artar; sorun düzelince kendiliğinden kapanır, geri gelirse yeniden açılır. Türler: `fault` (sağlık uyarısı, kayıt kesilmesi, sürümde düşüş, yazılmayan İnci, eksi bakiye, uyuşmayan paylaşım, destek artışı), `risk` (giren aile ve klinik kaybı), `product` (kurulumda kayıp, geride kalan beceri ve gün bölümü, geç onay, "Yapamam" nedeni, kalıcılıkla ilişkili özellik, düşük öneri kabulü), `revenue` (ücretsiz sınıra gelen klinik). Metin ve kanıt yalnız sayı taşır. Eşik altında öneri çıkmaz; "ilişki, neden değil" ayrımı metinde yazılır. Dış yapay zekâ servisi kullanılmaz, veri Supabase'den çıkmaz.
+
 ## Eşzamanlı işlem (uygulandı 22 Aralık 2026; `migrations/20261222210000_conflict_guards.sql`)
 - `admin_support_update(…, p_expected_updated_at)`: talep panelde açıldıktan sonra değiştiyse yazmaz, hint `support_conflict`; panel konuşmayı yeniler. Göndermeyen eski panel aynen çalışır.
 - `admin_offer_codes_remove(p_batch, p_reason, p_billing)`: aylık ve yıllık kodlar aynı parti adını taşıyorsa yalnız seçilen tür silinir.

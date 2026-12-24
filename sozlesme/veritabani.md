@@ -822,6 +822,17 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_funnel`, `admin_funnel_people`, `admin_subscription_health`, `admin_benchmarks`, `admin_benchmark_set`, `admin_store_funnel_set` | panel (`admin.md`) | JSON biçimleri `admin.md` |
 | İç: `funnel_step_defs(ürün)` (sıra, anahtar, ad), `funnel_parent_steps(aile, an)` / `funnel_clinic_steps(uzman, an)` (`{adım: ilk zaman}`; anlık değerden sonrası yok), `funnel_depth(ürün, adımlar)` (art arda ulaşılan son adımın sırası), `funnel_cohort(ürün, başlangıç, bitiş, an)`, `funnel_person_trace(ürün, kimlik)` (son olay, son `screen.*`, son görülme), `clinic_billing_state(klinik)` (`paid` / `manual` / `trial` / `expired`), `funnel_kpi(pay, payda)` (`{value, n}`), `funnel_check_args`, `kpi_benchmark_keys()`, `kpi_benchmark_meta(anahtar)`, tetikleyici `kpi_benchmarks_fill` | — | İstemci çağıramaz (bildirim motoru da adım işlevlerini kullanır) |
 
+### Analiz ve öneriler (öneri `proposed/20261225090000_analysis.sql`, `proposed/20261225100000_insights.sql`, 25 Aralık 2026)
+
+| Tablo / fonksiyon | Ne tutar | Erişim |
+|---|---|---|
+| `internal_accounts` | Ekip ve deneme hesabı işareti: PK (`kind` family / clinic, `id`), `added_by`, `created_at`; hesap silinince tetikleyici siler | istemciye kapalı; `admin_set_internal` |
+| `insight_rules` | Kural ayarı: `key`, tür, ad, açık mı, en az örnek | istemciye kapalı; `admin_insight_rules`, `admin_insight_rule_set` |
+| `insights` | Bulgu: `rule_key` + `ref` tek, `level`, `title`, `body`, `action`, `evidence` (yalnız sayı), `status`, ilk/son görülme, sayaç | istemciye kapalı; `admin_insights`, `admin_insight_set` |
+| `insight_runs` | Çalışma kaydı: zaman, kural ve bulgu sayısı, hatalar | istemciye kapalı |
+| `admin_analysis_catalog`, `admin_analysis` | Kimliksiz toplamlar, en az 10 aile | panel, owner (`admin.md`) |
+| İç: `is_internal`, `analysis_min_cell`, `analysis_behavior_on`, `analysis_metrics`, `analysis_facts`, `insight_run`, `insight_rule_run`, `insight_put`, `insight_name` | | istemciye kapalı; `insight_run` `service_role` ve zamanlayıcı |
+
 ## 36. Sunucu bildirim motoru (uygulandı 22 Kasım 2026, `migrations/20261120230000_nudge_engine.sql`, 20 Kasım 2026; akış `akislar.md` 25 "Sunucu motoru", panel `admin.md` "Otomatik bildirim motoru", durumlar `durumlar.md` 8; test `test_nudge_engine.sql`)
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |

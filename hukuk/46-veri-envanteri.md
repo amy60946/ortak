@@ -167,6 +167,10 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `support_canned_replies` | — | ekibin hazır yanıt metinleri (başlık, metin, sıra); kişisel veri yok. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |
 | `support_inbound_drops` | — | sınır nedeniyle alınmayan gelen e-posta sayısı (saat, sayı); kişisel veri yok; 8 gün. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |
 | `usage_daily_totals` | — | anonim günlük toplamlar |
+| `internal_accounts` | K13 | ekip ve deneme hesabı işareti (aile ya da klinik kimliği, kim işaretledi); toplamlardan çıkarılır, hesap silinince satır da silinir |
+| `insight_rules` | — | öneri motorunun kural ayarları |
+| `insights` | — | öneri ve hata bulguları: yalnız toplam sayı, oran ve sistem adı; ad, başlık, ileti ve kişi kimliği yok |
+| `insight_runs` | — | öneri motorunun çalışma kaydı, yalnız sayı |
 | `retention_runs` | — | imha kaydı, yalnız sayı |
 | `offer_code_pool` | — | davet ödülü Apple teklif kodu havuzu: kod, ürün, son tarih, atanma zamanı (aileye bağ yok; atanan kod `referral_rewards`te) |
 | `storage_trash` | — | silinecek dosya yolları (geçici; yol aile kimliği içerir) |
