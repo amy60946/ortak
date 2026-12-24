@@ -583,7 +583,7 @@ Kullanıcı kararları (27 Ekim 2026): önce kayıt, sonra sorular; akış kısa
 | 4 | Aile soruları | Giriş ekranı ("Seni ve aileni tanıyalım", ne kadar sürer, ne işe yarar), ana hedef, diğer hedefler (ana hedef burada tekrar edilmez), bizi nereden duydun, kısa giriş, üç sıklık sorusu (araya bir "yalnız değilsin" ekranı). Her yanıt hemen kaydedilir. **Her soru atlanabilir** (kullanıcı kararı 20 Kasım 2026, `hukuk_notlari.md` "Kullanıcının hukuk kararları" 7): sağ üst köşede küçük "Geç"; atlanan soru yanıtsız kalır (satır yazılmaz), olay `intake.skip`. 7a ve 11 için de geçerli. | `intake_answers` (`child_id` boş) |
 | 5 | Sıradaki | "Çocuğunu ekle" · "Kodla aileye katıl". | — |
 | 6a | Çocuk ekle | Uzman daveti bekliyorsa davet ekranı (öneri dolu, uyarı + veli beyanı, `family_accept_invite`); yoksa ad, cinsiyet, doğum günü, simge ya da ebeveynin fotoğraflarından fotoğraf (`photo:<yol>`, durumlar.md). | `children` (+ Storage `mail/<aile>/avatars/`) |
-| 7a | Çocuk soruları | Çocuğu ekleyen ebeveyn yanıtlar (düzen, uzmanlar, geçen hafta 8 sıklık sorusu, hedefler, ilgi alanları, motive edenler). Bayrak `intake_sensitive_consent` açıkken uzman ve sıklık sorularından önce izin ekranı gelir (bölüm 35). 14 Kasım 2026'dan önce tanı ve ilaç soruları da vardı (isteğe bağlı, rıza satırı); kalktı, sunucu bu iki soruya yanıt yazmaz. | `intake_answers` (`child_id`) |
+| 7a | Çocuk soruları | Çocuğu ekleyen ebeveyn yanıtlar (düzen, uzmanlar, geçen hafta 8 sıklık sorusu, hedefler, ilgi alanları, motive edenler). Bayrak `intake_sensitive_consent` açıkken uzman ve sıklık sorularından önce izin ekranı gelir (bölüm 36). 14 Kasım 2026'dan önce tanı ve ilaç soruları da vardı (isteğe bağlı, rıza satırı); kalktı, sunucu bu iki soruya yanıt yazmaz. | `intake_answers` (`child_id`) |
 | 8a | Çocukların | Adlar (düzenlenebilir), "Sonra başka çocuk da ekleyebilirsin", Devam · Başka çocuk ekle (6a'ya döner). | `children.name` |
 | 9 | Hazırlanıyor | ~1,5 sn "Her çocuk için odak alanlarını belirliyoruz". | — |
 | 6b | Kodla katıl | Tek kutu (`CodeEntry`: önce uzman daveti, değilse `join_family`); uzman koduysa 6a'nın davet ekranına geçer. Aileye katılan 7a–8a'yı görmez. | `join_family` |
@@ -1137,7 +1137,27 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 
 **Bayrak açılmadan önce (sıra):** İYS hizmet sağlayıcı kaydı ve onayların 3 iş günü içinde İYS'ye yazılması; onay bilgisinin 24 saat içinde ret yoluyla birlikte e-postayla iletilmesi; yasal metinlere bu kaydın eklenmesi. Gerekçe `hukuk_notlari.md` "Tanıtım e-postası izni". **Henüz yok:** toplu gönderim ekranı, İYS bağlantısı, e-posta gönderimi, "listeden çık" sayfası.
 
-## 35. Tanışmadaki dokuz sorunun izni (ÖNERİ, 24 Aralık 2026; Oguz "C ile ilerleyelim"; yalnız Moyo Ebeveyn; `proposed/20261224200000_intake_consent.sql`, `veritabani.md` 17, metin `hukuk/30` bölüm 3)
+## 35. E-postalar: marka kalıbı, hangi e-posta ne zaman (ÖNERİ, 24 Aralık 2026; Oguz: "email içeriklerini marka tasarım diliyle yapılandır, logo iconu ve marka ismi yer etsin, üyelik ayrıntıları olsun")
+
+**Tek kalıp.** Üstte uygulama simgesi + marka adı, bir başlık, kısa metin, tek düğme, altta neden geldiği + site, destek, gizlilik. Kaynak `supabase/functions/_marka/marka.ts`; `tools/eposta/uret.mjs` şablonları ve işlevlerdeki kopyayı üretir, CI farkı ve Auth şablonlarını gerçek motorda (Go `html/template`) denetler. Simge kendi sitemizdeki sabit PNG'dir (`moyoapp.com.tr/img/apple-touch-icon.png`, `mercek.moyoapp.com.tr/assets/icon.png`; **bu iki adres kaldırılmaz**); kişiye özel adres ve izleme pikseli yoktur.
+
+| E-posta | Marka | Gönderen | Ne zaman |
+|---|---|---|---|
+| Onay, davet, giriş bağlantısı, şifre yenileme, e-posta değişikliği, doğrulama kodu, şifren değişti | Moyo ya da Moyo Mercek | Supabase Auth (`templates/auth/`) | Hesap işlemi |
+| Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince |
+| Destek "alındı" ve ekip yanıtı | Moyo Destek | `support` | destek@ yazışması |
+| Üyelik: başladı, plan değişti, iptal edildi, iptal geri alındı, ödeme alınamadı, bitti, iade edildi | Moyo Mercek | `billing-webhook` (`mail.ts`) | RevenueCat olayı; secret `MEMBERSHIP_EMAILS` (`1` gerçek alımlar, `test` deneme alımları da, yoksa **kapalı**) |
+| Tanıtım | Moyo | yok, yalnız kalıp (`templates/tanitim/kalip.html`) | Gönderilmez; koşullar §34 |
+
+1. **Marka seçimi (Auth).** Dönüş adresi `uzman.moyoapp.com.tr/auth` ise Moyo Mercek, `ebeveyn.moyoapp.com.tr/auth` ise Moyo; dönüş adresi bunlardan biri değilse hesabın türü (`account = clinician` → Moyo Mercek). Supabase'te gönderen adı projede tektir: "Moyo".
+2. **Bağlantı (§30 satır 2, 6).** Bu iki adreste `token_hash` bağlantısı; başka her dönüşte (yönetim paneli, eski derlemeler) `{{ .ConfirmationURL }}` kalır.
+3. **Üyelik ayrıntısı.** Plan, dönem, mağazadan gelen gerçek tutar (gelmezse satır yok, tahmin edilmez), sonraki yenileme ya da son gün, ödemenin alındığı mağaza, "Üyeliği yönet" düğmesi ve iptal yolu. Makbuzu mağaza gönderir; e-posta makbuz ya da fatura olmadığını yazar. Yenilemede e-posta gitmez.
+4. Üyelik e-postası satın alan klinik sahibine gider; abonelik kaydı yazılmadan ve başka süren ücretli abonelik varken "bitti" e-postası gitmez. Aynı olay iki kez gelirse ikinci e-posta gitmez (Resend `Idempotency-Key`). Yanıtlar destek@ kutusuna düşer.
+5. Moyo (ebeveyn) ücretsizdir; üyelik e-postası yoktur.
+
+Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberleri (https://postmarkapp.com/guides/password-reset-email-best-practices, https://postmarkapp.com/guides/receipt-and-invoice-email-best-practices, https://postmarkapp.com/guides/dunning/email-examples), Google gönderen kuralları (https://support.google.com/a/answer/81126), Apple abonelik iptali (https://support.apple.com/en-us/118428).
+
+## 36. Tanışmadaki dokuz sorunun izni (ÖNERİ, 24 Aralık 2026; Oguz "C ile ilerleyelim"; yalnız Moyo Ebeveyn; `proposed/20261224200000_intake_consent.sql`, `veritabani.md` 17, metin `hukuk/30` bölüm 3)
 
 1. **Yer:** çocuk soruları, `child_routine`'den sonra ve `child_therapists`'ten hemen önce. Ebeveyn × çocuk başına bir kez; geçerli izin varsa ekran gelmez. Kayıt ekranına kutu eklenmez.
 2. **Ekran:** başlık "[Ad] için kişisel öneriler", amaç cümlesi, rıza cümlesi; "açık rıza" altı çizili, dokununca ayrıntı penceresi. **Atla** ve **Onayla** aynı büyüklükte, yan yana; altta "Reddetmen uygulamayı kullanmanı engellemez." Metin `hukuk/30` bölüm 3 ile aynıdır; değişirse `tanisma-yanitlari-vN` artar.

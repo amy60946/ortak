@@ -419,7 +419,7 @@ Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. To
 |---|---|---|
 | `intake_recommendations` | kapalı | `child_recommendation_profile` veri döndürür |
 | `intake_for_clinician` | kapalı | `clinic_child_profile` veri döndürür; ayrıca `uzman-paylasim-v3` onayı ister (v3 = tanışma yanıtlarını kapsayan onay, metni henüz yok; v1 ve v2 kapsamaz) |
-| `intake_sensitive_consent` | kapalı | izin ekranı (`akislar.md` 35) ve kuralı: dokuz soru (`child_therapists` + sekiz sıklık) yalnız ebeveynin o çocuk için geçerli izniyle (`intake_consents`) tutulur; izinsiz eski yanıt profile girmez. Yeni Moyo sürümü testçilere ulaşınca ve yasal metin yayımlanınca açılır |
+| `intake_sensitive_consent` | kapalı | izin ekranı (`akislar.md` 36) ve kuralı: dokuz soru (`child_therapists` + sekiz sıklık) yalnız ebeveynin o çocuk için geçerli izniyle (`intake_consents`) tutulur; izinsiz eski yanıt profile girmez. Yeni Moyo sürümü testçilere ulaşınca ve yasal metin yayımlanınca açılır |
 
 **Bugünkü öneriler değişmez:** `main_goal`, `other_goals`, `child_goals`, `child_routine` eskisi gibi doğrudan okunur (parent-app `src/lib/plan.ts`). İki bayrağı açma kararı 21 Ocak 2027'de Oguz'a hatırlatılır; ondan önce yasal metinler (aydınlatma, uzman için rıza listesi) güncellenir.
 

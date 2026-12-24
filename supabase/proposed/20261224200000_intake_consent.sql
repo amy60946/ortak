@@ -1,7 +1,7 @@
 -- Tanışmadaki dokuz sorunun açık rızası: kayıt, geri alma ve geri alınca silme (Oguz, 24 Aralık 2026: "C ile ilerleyelim").
 -- UYGULANMADI. Önkoşul: 20261224190000_child_intake_profile.sql (önce o çalıştırılır). Tekrar çalıştırılabilir.
 --
--- Kural (hukuk/30 bölüm 3, akislar.md 35):
+-- Kural (hukuk/30 bölüm 3, akislar.md 36):
 --   * İzin ebeveyn × çocuk başınadır; kayıt yoksa KAPALI. Kapsam kapalı liste: intake_sensitive() dokuz soru.
 --   * intake_consents yalnız eklenen bir defterdir: onay ve geri alma ayrı satır (zaman, gösterilen metnin sürümü, platform).
 --     Hesap ya da çocuk silinince satırlar da silinir.
@@ -12,7 +12,7 @@
 --     sorulur, onay verilemez. Açıkken izinsiz hassas yanıt yazılmaz (eski uygulama sürümü hata görmez). Geri alma bayraktan
 --     bağımsız her zaman mümkündür.
 -- RPC (authenticated): intake_consents(), intake_consent_set(p_child, p_on, p_version, p_platform).
--- Sözleşme: veritabani.md 17, akislar.md 35. Test: test_intake_consent.sql.
+-- Sözleşme: veritabani.md 17, akislar.md 36. Test: test_intake_consent.sql.
 
 -- ---------------------------------------------------------------- 1. izin defteri
 create table if not exists public.intake_consents (

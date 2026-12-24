@@ -1,6 +1,6 @@
 -- =====================================================================
 -- İZİNSİZ TANIŞMA YANITLARI — 1) ÖNİZLEME (hiçbir şeyi değiştirmez)
--- Tanışmadaki dokuz sorunun izin ekranı gelmeden önce verilmiş yanıtları sayar (akislar.md 35; hukuk/30 bölüm 3).
+-- Tanışmadaki dokuz sorunun izin ekranı gelmeden önce verilmiş yanıtları sayar (akislar.md 36; hukuk/30 bölüm 3).
 -- Yanıtların kendisi ve kime ait olduğu gösterilmez, yalnız sayılar. Önkoşul: 20261224200000_intake_consent.sql uygulanmış.
 -- Kullanım: Supabase → SQL Editor → New query → tümünü yapıştır → Run. Sonraki adım: 5_izinsiz_tanisma_yanitlari_sil.sql
 -- =====================================================================

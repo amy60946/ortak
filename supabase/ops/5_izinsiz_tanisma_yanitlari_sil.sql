@@ -4,7 +4,7 @@
 --   * Silinen: tanışmadaki dokuz sorunun (intake_sensitive) izin kaydı olmayan yanıtları.
 --   * Kalan: izinli yanıtlar, öteki tanışma yanıtları (child_routine, hedefler, ilgi alanları, aile soruları), çocuk, aile ve izin defteri.
 --   * Bayrak intake_sensitive_consent herkese açık değilse durur ve hiçbir şey silmez: kapalıyken sorular izinsiz sorulmaya
---     devam eder, silinenlerin yerine yenileri gelir. Sıra: akislar.md 35.
+--     devam eder, silinenlerin yerine yenileri gelir. Sıra: akislar.md 36.
 -- Önce 4_izinsiz_tanisma_yanitlari_onizleme.sql. Tekrar çalıştırmak zarar vermez. Tek işlem: hata olursa hiçbir şey silinmez.
 -- Kullanım: Supabase → SQL Editor → New query → tümünü yapıştır → Run. Sonuç: silinen ve kalan izinsiz yanıt sayısı (kalan 0 olmalı).
 -- =====================================================================

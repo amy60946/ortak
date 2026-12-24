@@ -313,7 +313,9 @@ test('posta kurucuları: Kimden, Message-ID başlığı, HTML kaçışı, panel 
   assert.deepEqual(a.headers, { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' });
   assert.equal(a.subject, 'Re: Destek talebiniz [D-ABC234]');
   assert.ok(!/[–—]/.test(ackBody('D-X')), 'tire yok');
-  assert.equal(textToHtml('<script>a</script>\n\nb & c'), '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#0f1b3d"><p>&lt;script&gt;a&lt;/script&gt;</p><p>b &amp; c</p></div>');
+  const html = textToHtml('<script>a</script>\n\nb & c');
+  assert.ok(html.includes('&lt;script&gt;a&lt;/script&gt;</p>') && html.includes('b &amp; c</p>') && !html.includes('<script'));
+  assert.ok(html.includes('https://moyoapp.com.tr/img/apple-touch-icon.png') && html.includes('>Moyo Destek</td>'));
   const r = replyMail({ message_id: 'o1', to: 'veli@example.com', subject: 'Re: Abonelik [D-ABC234]', ref: 'D-ABC234', body: 'Merhaba <b>', name: 'Ayşe "x" <Örnek>' }, () => '');
   assert.equal(r.to, '"Ayşe x Örnek" <veli@example.com>'); assert.equal(r.replyTo, 'destek@moyoapp.com.tr');
   assert.equal(r.subject, 'Re: Abonelik [D-ABC234]'); assert.equal(r.headers, undefined, 'In-Reply-To yok');
