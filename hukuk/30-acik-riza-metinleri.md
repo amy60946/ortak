@@ -13,10 +13,11 @@
 ## Kısaca
 
 - Bu metin **açık rıza metnidir.** Aydınlatma Metni ayrı bir metindir ve senden onay istemez. Rızanı ayrı bir ekranda, ayrı bir beyanla verirsin.
-- Bu iki onay **isteğe bağlıdır.** Vermezsen Moyo Ebeveyn'i kullanmaya devam edersin.
+- Bu onaylar **isteğe bağlıdır.** Vermezsen Moyo Ebeveyn'i kullanmaya devam edersin.
 - Onay kutuları **hiçbir zaman önceden işaretli gelmez.** Her onay kendi ekranında, kendi metniyle sorulur.
 - **Uzmanla paylaşım:** yalnız seçtiğin uzman ve seçtiğin çocuk. Paylaşılanlar uygulamada bıraktığın ve "Takip Bilgileri" diye tek tek sayılan kayıtlardır. Uzman kayıtları yalnız okur.
 - **Önceki uzman kayıtları:** yeni uzmana yalnız okunur açılır; önceki uzmanın adı gizlenir.
+- **Tanışmadaki dokuz soru:** çocuğun bir uzmanla çalışıp çalışmadığı ve geçen haftaki bazı davranışların sıklığı yalnız onay verirsen sorulur ve saklanır; vermezsen atlanır.
 - Her onayı **istediğin an geri alırsın;** erişim hemen biter.
 - Hangi rızayı ne zaman verdiğin, metnin sürümüyle birlikte kaydedilir.
 
@@ -133,6 +134,41 @@ Kutu boş bırakılırsa yeni uzmanla paylaşım yine olur (1. bölüm), ama ön
 `clinic_link_history.consent_version = 'uzman-gecis-v1'`, `granted_by`, `granted_at`. B metninde yalnız ürün adı ve iş nesnesi adı değiştiği için sürüm değişmez; 2.1'deki kısa aydınlatma rıza metninin parçası değildir.
 
 <!-- /iç -->
+---
+
+## 3. Tanışmadaki sorular
+| Anahtar | tanisma-hassas-v1 | Sürüm | v1 | Durum | Taslak (ekran Moyo'da hazırlanıyor; Oguz kararı 24 Aralık 2026: C seçeneği) |
+| Nerede | Moyo Ebeveyn › ilk kurulum › tanışma, bu dokuz sorudan hemen önce (bir kez) | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
+
+### 3.1 Kapsam
+
+Yalnız şu dokuz soru: çocuğun bir uzmanla (davranış terapisti, dil-konuşma terapisti ya da ergoterapist, psikolog ya da psikiyatrist) çalışıp çalışmadığı ve "Geçen hafta ne sıklıkla…" diye başlayan sekiz davranış sıklığı sorusu. Liste kapalıdır; yeni bir soru eklenirse sürüm değişir ve rıza yeniden istenir. Tanışmanın öteki soruları (hedefler, çocuğun günlük düzeni, ilgi alanları, motive edenler) bu rızaya bağlı değildir.
+
+### 3.2 Ekranda gösterilecek metin
+
+Başlık: **"Önerileri çocuğuna göre kişiselleştirelim"**
+
+Açıklama: "Sıradaki sorular çocuğunun davranışı ve aldığı destekle ilgili. Yanıtlarını, ileride sana kişiselleştirilmiş öneriler sunabilmemiz için saklarız."
+
+Rıza cümlesi (düğmelerin hemen üstünde):
+
+> *Bu yanıtlarımın kişiselleştirilmiş öneriler ve Moyo'yu geliştirmek için saklanmasına **açık rıza** veriyorum.*
+
+Düğmeler (aynı büyüklükte, yan yana): **"Onayla ve devam et"** · **"Bu soruları atla"**. Altında: "Reddetmen uygulamayı kullanmanı engellemez."
+
+"açık rıza" bağlantısı dokununca şunu açar:
+
+> - **Hangi yanıtlar:** çocuğunun bir uzmanla çalışıp çalışmadığı ve geçen hafta bazı davranışların ne sıklıkta olduğu (dokuz soru).
+> - **Bugün:** bu yanıtlar yalnız saklanır; öneriler bunları henüz kullanmaz. Kullanmaya başlamadan önce sana haber veririz.
+> - **Kim görür:** Moyo ekibinde yalnız yetkili tek kişi, gerekçe yazarak; her erişim kayda geçer. Ürünü geliştirmek için yalnız kimliksiz toplamlar kullanılır. Uzmanın görmesi için ayrıca onayın istenir.
+> - **Ne kadar:** onayını geri alana ya da hesabını silene kadar. **Aile › Hesap**'tan istediğin an geri alırsın; geri alınca bu yanıtlar silinir.
+
+### 3.3 Ret, geri alma ve kayıt
+
+- **"Bu soruları atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
+- **Geri alma:** Aile › Hesap. Rızaya bağlı yanıtlar silinir; daha sonra yeniden onay verilirse sorular yeniden sorulabilir.
+- **Kayıt:** onaylayan ebeveyn, zaman ve sürüm (`tanisma-hassas-v1`) saklanır (Moyo veri yapısı: ortak PR 470, `intake_sensitive`).
+
 ---
 
 ## Avukata notlar
