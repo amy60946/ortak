@@ -1,4 +1,4 @@
--- Çocuk profili (proposed/20261224190000_child_intake_profile.sql): kapalı bayraklar, onay sürümü, owner sınırı
+-- Çocuk profili (migrations/20261224190000_child_intake_profile.sql): kapalı bayraklar, onay sürümü, owner sınırı
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
