@@ -185,6 +185,8 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 | Moyo Ebeveyn, Moyo Mercek | Ayarlar › KVKK başvurusu (Moyo Mercek'te Hesap (eski sürümlerde Ayarlar) › "Yasal ve gizlilik" sayfasının içinde; Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › "KVKK başvurusu ve başvurularım") | `kvkk-basvuru` | `kvkk_request_create(app, kind, detail[, child])`, `my_kvkk_requests()` |
 
 **Üst metin:**
+Moyo Mercek'te bu üst metin ve alt bilgiler kalkar (Oguz kararı 24 Aralık 2026; 30 gün, ücretsizlik ve kimlik doğrulama Uzman Aydınlatma Metni'nde); Moyo Ebeveyn'de kalır.
+
 > Kişisel verilerinle ilgili taleplerini buradan iletebilirsin. En geç 30 gün içinde, ücretsiz yanıt veririz. Yanıt {e-posta} adresine gelir. <u>Başvuru usulü</u>
 
 **Alanlar:**
@@ -414,7 +416,9 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 |---|---|---|
 | Moyo Mercek | Aileyi davet et › "Çocuğun adı" + yaş grubu alanının altı ve "i" | `sozlesme-uzman` (A9, A13) |
 
-> Yalnız daveti kabul eden ebeveyn görür. Sağlık bilgisi yazma.
+**Moyo Mercek'te ekrandan kalktı (Oguz kararı 24 Aralık 2026); karşılığı Uzman Hizmet Sözleşmesi 7.1. Aşağıdaki eski metin yalnız kayıt içindir.**
+
+> ~~Yalnız daveti kabul eden ebeveyn görür. Sağlık bilgisi yazma.~~
 
 "i" ayrıntısı:
 > Çocuğun adını ve yaş grubunu yazarsan yalnız daveti kabul eden ebeveyn görür; kontrol edip onaylar, düzeltirse sana bildirim gelir. Mesajda görünmez, davet bitince silinir.
@@ -423,7 +427,9 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 |---|---|---|
 | Moyo Mercek | Aileyi davet et › ebeveynin e-posta alanının altı | `sozlesme-uzman` (A13) |
 
-> Bu adrese senin adına davet e-postası gider; çocuğun adı ve notun e-postada yer almaz. Aile yanıtlarsa yanıt senin e-posta adresine gelir. Daveti yalnız tanıdığın ve hizmet verdiğin aileye gönder.
+**Moyo Mercek'te ekrandan kalktı (Oguz kararı 24 Aralık 2026); karşılığı Uzman Hizmet Sözleşmesi 7.3 ve Kısaca "Davet".**
+
+> Eski: Bu adrese senin adına davet e-postası gider; çocuğun adı ve notun e-postada yer almaz. Aile yanıtlarsa yanıt senin e-posta adresine gelir. Daveti yalnız tanıdığın ve hizmet verdiğin aileye gönder.
 
 | Uygulama | Ekran | Bağlı belge |
 |---|---|---|
