@@ -1,3 +1,4 @@
+-- ONAY BEKLİYOR (ürün kararı, var olan yanıtları kalıcı siler): Oguz onaylamadan çalıştırılmaz.
 -- Tanışma soruları: çocuğun çalıştığı uzman ve haftalık davranış sıklığı soruları artık saklanmaz (veri en aza indirme).
 -- Taslak 24 Aralık 2026 (Koordinatör; hukuk_notlari AC, koordinatör isteği aynı gün: "en temkinli uygulanabilir çözümü öner").
 -- Neden: (a) "Psikolog ya da psikiyatrist", "davranış terapisti", "dil-konuşma terapisti ya da ergoterapist" ile çalışıp
