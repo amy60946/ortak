@@ -24,7 +24,7 @@ Bu dosyaya deneme hesabı, şifre ve inceleme kodu yazılmaz.
 | Destek e-postası | destek@moyoapp.com.tr | aynı | aynı |
 | Web sitesi | https://moyoapp.com.tr | https://mercek.moyoapp.com.tr | https://moyoapp.com.tr/oyun/ |
 | Gizlilik politikası | https://moyoapp.com.tr/yasal/gizlilik | aynı | aynı |
-| Görseller | telefon 7, tablet 7, üst görsel | telefon 6, tablet 6, üst görsel | karakter değişince yeniden (telefon 8, tablet 8, üst görsel) |
+| Görseller | telefon 7, tablet 7, üst görsel | telefon 6, tablet 6, üst görsel | 24 Aralık seti hazır (telefon 8, tablet 8, üst görsel; ilk karakter kertenkele Seki) |
 | Simge 512 × 512 | `play-ikon-moyo-512.png` | `play-ikon-mercek-512.png` | yeni simge gelince |
 
 ### Kısa açıklama (en çok 80)
@@ -147,7 +147,7 @@ Moyo Oyun bir oyundur; sağlık hizmeti sunmaz, tanı koymaz.
 | Reklam | Yok | Yok | Yok |
 | Uygulama erişimi | Kısıtlı: deneme hesabı (Oguz girer) | Kısıtlı: deneme hesabı (Oguz girer) | Kısıtlı: kalıcı inceleme kodu (Oguz girer) |
 | Hedef kitle | 18 ve üstü | 18 ve üstü | 6–8 ve 9–12; Aileler politikası geçerli |
-| İçerik derecelendirme | Kullanıcılar arası mesaj var (yalnız aile içi) | Kullanıcılar arası mesaj var (uzmandan aileye) | Mesaj var (yalnız kendi ebeveyniyle); şiddet, korku, kumar, satın alma yok |
+| İçerik derecelendirme | Kullanıcılar arası mesaj var (yalnız aile içi) | Kullanıcılar arası mesaj var (uzmandan aileye) | Mesaj var (yalnız kendi ebeveyniyle); şiddet, korku, kumar, satın alma yok. Rastgele öğe sorusu: günlük sandık yalnız görev bitirince açılır, parayla ya da satın alınan bir birimle alınmaz, bu yüzden "satın alınabilen rastgele öğe" yok |
 | Reklam kimliği | Kullanılmıyor | Kullanılmıyor | Kullanılmıyor |
 | Finansal özellikler | Yok | Yok | Yok |
 | Haber, devlet uygulaması | Hayır | Hayır | Hayır |
