@@ -11,7 +11,7 @@ Bu dosyaya deneme hesabı, şifre ve inceleme kodu yazılmaz.
 | Hedef API 36 (31 Ağustos 2026'dan beri): https://support.google.com/googleplay/android-developer/answer/11926878 | Moyo ve Mercek 36 (derleme günlüğü). Oyun "yüklü en yüksek"; Play Console'da görülecek. |
 | Hesap silme web adresi: https://support.google.com/googleplay/android-developer/answer/13327111 | **Hazır** (24 Aralık 2026, parent-app PR 116): https://moyoapp.com.tr/hesap-silme/ açılıyor. Forma girilecek yanıtlar 5. bölümde. |
 | Mercek'te satış | Android'de satış yok, düğmeler "Yakında". Metinde ücretli paket anılmaz, başka ödeme yoluna yönlendirilmez. |
-| Moyo Oyun mağaza derlemesi (deneme kodları kapalı, yedek kapalı) | game-app PR 37 birleşince, "Mağaza sürümü" işaretli derleme. |
+| Moyo Oyun mağaza derlemesi (deneme kodları kapalı, yedek kapalı) | Seçenek ana dalda (game-app PR 37, cdff9c31). Kertenkeleli son sürümden "Mağaza sürümü" işaretli derleme yapılacak. |
 
 ## 1. Mağaza kaydı
 
