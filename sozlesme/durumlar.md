@@ -399,6 +399,30 @@ Türkçe soru ve seçenek adları, sırası ve sağlık/çoklu seçim bilgisi: `
 
 Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç soruları `saglik-yanit-v1` rızasıyla isteğe bağlıydı). Yeni iki madde (kullanıcı kararı): `child_waiting` "yerinde durmakta ya da sırasını beklemekte zorlandı", `child_transitions` "plan değişince ya da bir işten ötekine geçerken zorlandı". Hiçbir yanıt tanı, zekâ ya da dikkat puanı değildir; ebeveynin beyanıdır.
 
+### P16.1 Çocuk profili (`cocuk-profili-v1`; `proposed/20261224190000_child_intake_profile.sql`, uygulanmadı)
+
+Tanışma yanıtlarından her çocuk için okunabilir tek kayıt (Oguz, 24 Aralık 2026). Yanıtlar `intake_answers`'ta durur, profil her okumada oradan üretilir; ikinci kopya yoktur. İki ebeveyn aynı soruyu yanıtladıysa en yenisi geçerlidir. `heard_from` profile girmez.
+
+| Alan | Kaynak soru | Anlamı |
+|---|---|---|
+| `routine` | `child_routine` | günlük düzen: `yes`, `struggle`, `not_really` |
+| `goals`, `interests`, `motivators` | `child_goals`, `child_interests`, `child_motivators` | seçenek anahtarları dizisi |
+| `works_with` | `child_therapists` | çalıştığı uzman türleri (`none` = yok) |
+| `frequency.<konu>` | sekiz "Geçen hafta…" sorusu (`organizing`, `effort_avoid`, `waiting`, `rules_argue`, `tantrums`, `feelings`, `worry`, `transitions`) | `value` (seçenek) + `level`: `never` 0, `some_days` 1, `most_days` 2, `every_day` 3 |
+| `often` | aynı sekiz soru | düzeyi 2 ve üstü olan konular, sıktan seyreğe |
+| `family` | `main_goal`, `other_goals`, `*_freq`, `relate_*` | aile yanıtları (uzmana verilmez) |
+| `answered`, `updated_at`, `answered_at` | hepsi | kaç çocuk sorusu yanıtlandı (13 soru), son yanıt, soru başına zaman |
+
+Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. Toplam puan, tarama sonucu ya da tanı üretilmez. Türkçe adlar `veri/tanisma_sorulari.json`.
+
+| Bayrak | Varsayılan | Açar |
+|---|---|---|
+| `intake_recommendations` | kapalı | `child_recommendation_profile` veri döndürür |
+| `intake_for_clinician` | kapalı | `clinic_child_profile` veri döndürür; ayrıca `uzman-paylasim-v3` onayı ister (v3 = tanışma yanıtlarını kapsayan onay, metni henüz yok; v1 ve v2 kapsamaz) |
+| `intake_sensitive_consent` | kapalı (karar bekliyor) | dokuz hassas soru (`child_therapists` + sekiz sıklık) yalnız `intake_answers.consent_version` doluysa tutulur; rızasız eski yanıt profile girmez |
+
+**Bugünkü öneriler değişmez:** `main_goal`, `other_goals`, `child_goals`, `child_routine` eskisi gibi doğrudan okunur (parent-app `src/lib/plan.ts`). İki bayrağı açma kararı 21 Ocak 2027'de Oguz'a hatırlatılır; ondan önce yasal metinler (aydınlatma, uzman için rıza listesi) güncellenir.
+
 ## P17. Yasal metinler ve KVKK başvuruları (`migrations/20261027200000_legal.sql`, uygulandı 27 Ekim 2026)
 
 | Alan | Değerler | Anlam |
