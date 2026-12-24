@@ -1144,7 +1144,7 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 | E-posta | Marka | Gönderen | Ne zaman |
 |---|---|---|---|
 | Onay, davet, giriş bağlantısı, şifre yenileme, e-posta değişikliği, doğrulama kodu, şifren değişti | Moyo ya da Moyo Mercek | Supabase Auth (`templates/auth/`) | Hesap işlemi |
-| Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince |
+| Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince. Altında ebeveyn aydınlatma metni bağlantısı her zaman var (Uzman Sözleşmesi 7.3); ayara bağlı değil |
 | Destek "alındı" ve ekip yanıtı | Moyo Destek | `support` | destek@ yazışması |
 | Üyelik: başladı, plan değişti, iptal edildi, iptal geri alındı, ödeme alınamadı, bitti, iade edildi | Moyo Mercek | `billing-webhook` (`mail.ts`) | RevenueCat olayı; secret `MEMBERSHIP_EMAILS` (`1` gerçek alımlar, `test` deneme alımları da, yoksa **kapalı**) |
 | Tanıtım | Moyo | yok, yalnız kalıp (`templates/tanitim/kalip.html`) | Gönderilmez; koşullar §34 |
