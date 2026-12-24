@@ -1,11 +1,11 @@
 // Çalıştır: node --experimental-strip-types --test supabase/functions/invite-email/email.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildInviteEmail, headerSafe } from './index.ts';
+import { buildInviteEmail, INVITE_PRIVACY_URL, headerSafe } from './index.ts';
 
 const inv = { code: 'ABC123', token: 'f'.repeat(32), expires_at: '2026-10-29T15:30:00Z', to: 'aile@ornek.com',
               clinician: 'Ece Kaya', title: 'Klinik Psikolog', clinic: 'Mavi Çocuk Merkezi' };
-const env = { brand: '', baseUrl: '', storeUrl: '', privacyUrl: '' };
+const env = { brand: '', baseUrl: '', storeUrl: '' };
 
 test('konu: ad var, unvan yok; gövdede unvan + ad + kod', () => {
   const b = buildInviteEmail(inv, env);
@@ -29,16 +29,23 @@ test('bireysel uzman: klinik adı = uzmanın adı ise tekrar edilmez', () => {
 
 test('alan adı yokken bağlantı yok, kod adımları var; varken bağlantı', () => {
   const a = buildInviteEmail(inv, env);
-  assert.ok(!a.html.includes('Daveti aç') && !a.text.includes('https://'));
+  assert.ok(!a.html.includes('Daveti aç') && !a.text.replace(INVITE_PRIVACY_URL, '').includes('https://'));
   assert.ok(a.text.includes('davet kodu sorulduğunda') && a.text.includes('Aile › Hesap › Kod gir'));
-  const b = buildInviteEmail(inv, { ...env, baseUrl: 'https://ornek.com/d', storeUrl: 'https://apps.apple.com/x', privacyUrl: 'https://ornek.com/kvkk' });
+  const b = buildInviteEmail(inv, { ...env, baseUrl: 'https://ornek.com/d', storeUrl: 'https://apps.apple.com/x' });
   assert.ok(b.text.includes(`https://ornek.com/d/${'f'.repeat(32)}`));
-  assert.ok(b.html.includes('Daveti aç') && b.html.includes('https://ornek.com/kvkk'));
+  assert.ok(b.html.includes('Daveti aç'));
+});
+
+test('aydınlatma metni bağlantısı ayar olmadan da her davette var (Uzman Sözleşmesi 7.3)', () => {
+  const a = buildInviteEmail(inv, env);
+  assert.equal(INVITE_PRIVACY_URL, 'https://moyoapp.com.tr/yasal/aydinlatma-ebeveyn');
+  assert.ok(a.text.includes(`Kişisel verileriniz: ${INVITE_PRIVACY_URL}`));
+  assert.ok(a.html.includes(`href="${INVITE_PRIVACY_URL}"`) && a.html.includes('Kişisel verileriniz</a>'));
 });
 
 test('mağaza bağlantısı varken 1. adım App Store sayfasına bağlanır', () => {
   const b = buildInviteEmail(inv, { ...env, storeUrl: 'https://apps.apple.com/tr/app/x' });
-  assert.ok(b.html.includes(`<a href="https://apps.apple.com/tr/app/x"`) && b.html.includes('uygulamasını yükleyin</a>'));
+  assert.ok(/<a [^>]*href="https:\/\/apps\.apple\.com\/tr\/app\/x"/.test(b.html) && b.html.includes('uygulamasını yükleyin</a>'));
   assert.ok(b.text.includes('uygulamasını yükleyin: https://apps.apple.com/tr/app/x'));
 });
 
@@ -76,7 +83,7 @@ test('uzmanın yazdığı ad, unvan ve klinik adından bağlantı ve adres çık
   for (const x of ['a.b.c.d', 'x.y/z', 'evil.example', 'b\u00ADit.ly']) assert.ok(!/\S\.\S/.test(nameSafe(x)), nameSafe(x));
   const m = buildInviteEmail({ code: 'ABC234', token: null, expires_at: '2026-11-25T10:00:00Z', to: 'a@b.co',
     clinician: 'Ece https://kotu.example', title: 'Psikolog www.x.com', clinic: 'Klinik kotu@x.com' },
-    { brand: 'Moyo', baseUrl: '', storeUrl: '', privacyUrl: '' });
+    { brand: 'Moyo', baseUrl: '', storeUrl: '' });
   for (const part of [m.subject, m.text, m.html, m.fromName]) assert.ok(!/kotu\.example|www\.x|kotu@x/.test(part), part);
 });
 
@@ -173,4 +180,10 @@ test('ad, unvan ya da klinik adı temizlikten sonra boşsa yansız metin (yenide
   assert.equal(d.subject, 'destek sizi Moyo uygulamasına davet ediyor');
   assert.equal(d.fromName, 'destek · Moyo');
   for (const part of [d.subject, d.fromName, d.text, d.html]) assert.ok(!/evil|\uA78F|\u0660/.test(part), part);
+});
+
+test('marka: simge (sabit PNG) ve ad üstte; izleme adresi yok', () => {
+  const b = buildInviteEmail(inv, env);
+  assert.ok(b.html.includes('src="https://moyoapp.com.tr/img/apple-touch-icon.png"') && b.html.includes('>Moyo</td>'));
+  assert.equal((b.html.match(/<img /g) ?? []).length, 1);
 });

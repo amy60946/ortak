@@ -78,6 +78,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `messages` | K5 | medya `mail` kovasında |
 | `abc_events` | K6 | ses `abc` kovasında; isteğe bağlı uzman hedefi (`goal_id`, 3 Kasım 2026) |
 | `intake_answers` | K2, K6 | tanışma yanıtları (aile ve çocuk; hazır seçenek anahtarları, serbest metin yok): hedefler, düzen, çalışılan uzmanlar, haftalık gözlem soruları (günlük davranış maddeleri dahil); özel nitelikli veri içerebilir. Tanı/ilaç soruları ve açık rıza `saglik-yanit-v1` 14 Kasım 2026'da kalktı, var olan yanıtlar silindi; `consent_version` sütunu doldurulmuyor. Kişi bazlı yanıtları panelde yalnız owner görür (`admin_intake`), toplamlar kimliksiz |
+| `intake_consents` | K14 | tanışmadaki dokuz sorunun açık rıza defteri: ebeveyn, çocuk, onay / geri alma, zaman, gösterilen metnin sürümü, platform; hesapla ya da çocukla birlikte silinir; geri alınca dokuz yanıt (`intake_answers`) silinir; öneri `20261224200000_intake_consent.sql`, uygulanmadı |
 | `parent_assignments` | K3 | ebeveynin kendi görevleri (kime, zorluk) |
 | `parent_completions` | K3 | ebeveynin "Yaptım" işaretleri |
 | `parent_stone_ledger` | K3 | ebeveynin Güneş Taşı defteri (görev, hediye, ders uygulaması) |

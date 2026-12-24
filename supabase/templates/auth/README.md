@@ -1,27 +1,23 @@
-# Supabase Auth e-posta şablonları (Türkçe, iki uygulamada ortak)
+# Supabase Auth e-posta şablonları (Moyo ve Moyo Mercek)
 
-Kullanıcı isteği 10 Kasım 2026 (`CANLIYA_ALMA.md` 1.3 adım 5; ParentApp ve Klinik pencereleri hizalı). Supabase projesi tek
-olduğu için bu şablonlar **Moyo (ParentApp) ve Moyo Mercek (ClinicApp) hesaplarına aynı gider**: metin nötr, gönderen "Moyo"
-<noreply@moyoapp.com.tr> (Resend SMTP). Hangi uygulamanın açılacağını onay bağlantısı (`{{ .ConfirmationURL }}`) kendisi taşır
-(uygulamanın verdiği dönüş adresi: `parentapp://`, `https://ebeveyn.moyoapp.com.tr`, `clinicapp://`, `https://uzman.moyoapp.com.tr`);
-şablonda uygulamaya göre dal yok. Akış değişmez: Supabase'in varsayılan şablonları da aynı bağlantıyı kullanır, yalnız dil ve
-görünüm değişti (davet e-postası `functions/invite-email` ile aynı düzen). Hitap "sen" (iki uygulamanın içindeki gibi).
+**Elle düzenlenmez:** metin `tools/eposta/uret.mjs`, görünüm `supabase/functions/_marka/marka.ts`. Üretim:
+`node --experimental-strip-types tools/eposta/uret.mjs`. Kurallar `sozlesme/akislar.md` 35 (marka) ve 30 (bağlantı).
+
+Supabase projesi tek olduğu için şablon da tektir; simge, ad ve bağlantı dönüş adresine, o yoksa hesabın türüne göre Moyo ya da
+Moyo Mercek olur. Gönderen adı iki uygulamada da "Moyo" <noreply@moyoapp.com.tr> (Resend SMTP). Hitap "sen".
 
 Yapıştırma: Supabase → **Authentication → Emails → Templates** → şablonu seç → **Subject** kutusuna konu, **Message body**
-kutusuna dosyanın tamamı (raw bağlantı → Ctrl+A → kopyala) → **Save changes**.
+kutusuna dosyanın tamamı → **Save changes**.
 
-| Supabase'teki ad | Dosya | Konu (Subject) | Değişkenler |
-|---|---|---|---|
-| Confirm sign up | `confirm.html` | `Moyo hesabını onayla` | `.ConfirmationURL`, `.Email` |
-| Invite user | `invite.html` | `Moyo’ya davet edildin` | `.ConfirmationURL`, `.Email` |
-| Magic link | `magic_link.html` | `Moyo giriş bağlantın` | `.ConfirmationURL`, `.Email` |
-| Change email address | `email_change.html` | `Yeni e-posta adresini onayla` | `.ConfirmationURL`, `.Email` (eski), `.NewEmail` |
-| Reset password | `recovery.html` | `Moyo şifreni sıfırla` | `.ConfirmationURL`, `.Email` |
-| Reauthentication | `reauthentication.html` | `Moyo doğrulama kodun` | `.Token`, `.Email` |
-| Security › Password changed (ÖNERİ, 14 Aralık 2026; `akislar.md` §31; açılması kullanıcıda) | `password_changed.html` | `Moyo şifren değişti` | `.Email` |
+| Supabase'teki ad | Dosya | Konu (Subject) |
+|---|---|---|
+| Confirm sign up | `confirm.html` | `E-posta adresini onayla` |
+| Invite user | `invite.html` | `Davetin hazır` |
+| Magic link | `magic_link.html` | `Giriş bağlantın` |
+| Change email address | `email_change.html` | `Yeni e-posta adresini onayla` |
+| Reset password | `recovery.html` | `Yeni şifreni belirle` |
+| Reauthentication | `reauthentication.html` | `Doğrulama kodun` |
+| Security › Password changed | `password_changed.html` | `Şifren değişti` |
 
-Kural: tek düğme + düğme açılmazsa bağlantının kendisi, kısa süre uyarısı, "sen istemediysen yok say" satırı, destek bağlantısı;
-izleme pikseli ve dış görsel yok (yalnız satır içi stil). Metin değişirse bu klasör tek kaynaktır; Supabase'e yeniden yapıştırılır.
-"Confirm email" açılması iki uygulamayı birden etkiler; açılış anı ParentApp + Klinik + koordinatörle birlikte (takip sayfası).
-
-**Bağlantı biçimi değişecek (ÖNERİ, 14 Aralık 2026, `akislar.md` §30):** iki uygulama `token_hash` karşılayan sürüme geçince bu klasördeki beş şablonda `{{ .ConfirmationURL }}` yerine `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=<tür>` yazılır; o zamana kadar şablonlar bugünkü gibi kalır.
+Bağlantı: iki uygulamanın bilinen `/auth` adresinde `token_hash` (her cihazda açılır), başka her dönüşte `{{ .ConfirmationURL }}`.
+Test: `cd supabase/test/eposta && go test ./...` (CI'da her değişiklikte). Tek görsel marka simgesidir; izleme yoktur.

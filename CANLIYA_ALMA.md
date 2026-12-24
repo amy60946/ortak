@@ -53,7 +53,9 @@ Karar: Resend ücretsiz (22 Ekim). Ücretsiz plan 1 alan adı verir; ikimize `mo
 - (Claude, iki pencere) 8. Gmail / Outlook / iCloud uçtan uca deneme (kayıt onayı, şifremi unuttum: ParentApp + ClinicApp; davet e-postası)
 - ✓ (Siz, 24 Aralık 2026: açıldı, onay e-postası denendi) 9. Authentication › Providers › Email › **Confirm email açık** — iki uygulamayı birden etkiler; App Review deneme hesapları önceden onaylı olmalı
 - (Claude) Şifremi unuttum akışı (ParentApp, ClinicApp; `parentapp://`, `clinicapp://`) — ekranlar var, 8. adımda denenir
-- (Claude) İşlem e-postaları: hoş geldin, deneme bitiyor, ödeme + fatura, hesap silindi (sonra; Resend Edge Function'dan)
+- (Siz, `akislar.md` 35, öneri 24 Aralık 2026) Markalı e-postalar: 7 Auth şablonu yapıştırılır, `invite-email`, `support`, `billing-webhook` (tek dosya `_tek-dosya/billing-webhook.ts`) yeniden yayınlanır; üyelik e-postaları secret `MEMBERSHIP_EMAILS` ile açılır (önce `test`, denenince `1`)
+- (Siz) Apple Developer › Sign in with Apple for Email Communication: `moyoapp.com.tr` ve `noreply@moyoapp.com.tr` kayıtlı mı (e-postasını gizleyen kişiye ulaşması için; `akislar.md` 33)
+- (Claude) Hesap silindi e-postası (sonra)
 
 ### 1.4 Destek
 - ✓ (Siz, 22 Kasım 2026: SQL, `SUPPORT_NOTIFY_TO`, `support` işlevi, Email Routing kuralı yapıldı; deneme e-postası, otomatik yanıt, uyarı, panelden yanıt ve yeniden açılma çalıştı) **Destek kutusu** (22 Kasım 2026, kullanıcı kararları 1A–5A; `sozlesme/admin.md` Destek, `sozlesme/veritabani.md` §39): `destek@moyoapp.com.tr`'ye gelen e-posta panelin Destek ekranına düşer, yanıt panelden `destek@` adresinden gider, kişinin yanıtı aynı konuşmaya eklenir. Gmail'deki "Farklı bir adresten posta gönder" ayarı **gerekmez** (yapıldıysa kalabilir, kullanılmaz). Sıra:
