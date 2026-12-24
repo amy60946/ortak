@@ -1161,7 +1161,7 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 
 Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberleri (https://postmarkapp.com/guides/password-reset-email-best-practices, https://postmarkapp.com/guides/receipt-and-invoice-email-best-practices, https://postmarkapp.com/guides/dunning/email-examples), Google gönderen kuralları (https://support.google.com/a/answer/81126), Apple abonelik iptali (https://support.apple.com/en-us/118428).
 
-## 36. Tanışmadaki dokuz sorunun izni (ÖNERİ, 24 Aralık 2026; Oguz "C ile ilerleyelim"; yalnız Moyo Ebeveyn; `proposed/20261224200000_intake_consent.sql`, `veritabani.md` 17, metin `hukuk/30` bölüm 3)
+## 36. Tanışmadaki dokuz sorunun izni (24 Aralık 2026, Oguz "C ile ilerleyelim"; SQL uygulandı 25 Aralık 2026, bayrak kapalı; yalnız Moyo Ebeveyn; `migrations/20261224200000_intake_consent.sql`, `veritabani.md` 17, metin `hukuk/30` bölüm 3)
 
 1. **Yer:** çocuk soruları, `child_routine`'den sonra ve `child_therapists`'ten hemen önce. Ebeveyn × çocuk başına bir kez; geçerli izin varsa ekran gelmez. Kayıt ekranına kutu eklenmez.
 2. **Ekran:** başlık "[Ad] için kişisel öneriler", amaç cümlesi, rıza cümlesi; "açık rıza" altı çizili, dokununca ayrıntı penceresi. **Atla** ve **Onayla** aynı büyüklükte, yan yana; altta "Reddetmen uygulamayı kullanmanı engellemez." Metin `hukuk/30` bölüm 3 ile aynıdır; değişirse `tanisma-yanitlari-vN` artar.
@@ -1169,6 +1169,6 @@ Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberl
 4. **Atla:** dokuz soru sorulmaz, `child_goals`'a geçilir. Hiçbir özellik kapanmaz, kayıt yazılmaz.
 5. **Geri alma:** Aile › Hesap › "Kişisel öneri izni" (yalnız geçerli izin varken görünür), çocuk çocuk; onay penceresinden sonra `intake_consent_set(çocuk, false)`. Dokuz yanıt aynı işlemde silinir, öteki yanıtlar ve bugünkü öneriler değişmez.
 6. **Bayrak** `intake_sensitive_consent` kapalıyken ya da işlev yokken akış bugünkü gibidir. Eski sürümde bayrak açıkken sorular görünür, izinsiz yanıtları yazılmaz (var olan eski yanıt da değişmez), hata çıkmaz, öteki sorular ve kurulum sürer (`test_intake_consent.sql`).
-7. **İzinden önce verilmiş yanıtlar** (Oguz kararı, 25 Aralık 2026): deneme kayıtlarıdır, silinmez; yeniden izin istenmez. `supabase/ops/5_izinsiz_tanisma_yanitlari_sil.sql` **çalıştırılmayacak** (göç değildir, kendiliğinden çalışmaz); `ops/4_izinsiz_tanisma_yanitlari_onizleme.sql` yalnız sayar. Bayrak açılmadan önce gerçek bir aile bu soruları yanıtlarsa karar Oguz'a yeniden sorulur.
+7. **İzinden önce verilmiş yanıtlar** (Oguz kararı, 25 Aralık 2026): deneme kayıtlarıdır, silinmez; yeniden izin istenmez. `supabase/ops/5_izinsiz_tanisma_yanitlari_sil.sql` **çalıştırılmaz** ve kilitlidir (çalıştırılırsa hata verir, silmez); `ops/4_izinsiz_tanisma_yanitlari_onizleme.sql` yalnız sayar. Bayrak açılmadan önce gerçek bir aile bu soruları yanıtlarsa karar Oguz'a yeniden sorulur.
 
-**Bayrak açma sırası:** SQL (önce `20261224190000`, sonra `20261224200000`) → yeni Moyo sürümü → tek oturumda: yasal metnin yayımlanması, bayrak. Eski yanıtların silinmesi adım değildir (madde 7).
+**Bayrak açma sırası:** SQL (`20261224190000`, `20261224200000`; uygulandı 25 Aralık 2026) → yeni Moyo sürümü → tek oturumda: yasal metnin yayımlanması, bayrak. Eski yanıtların silinmesi adım değildir (madde 7).
