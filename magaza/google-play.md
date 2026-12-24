@@ -33,7 +33,7 @@ Bu dosyaya deneme hesabı, şifre ve inceleme kodu yazılmaz.
 - **Moyo Mercek:** Aileyle çalışan uzmanlar için ev programı, davranış takibi ve raporlar.
 - **Moyo Oyun:** Ev rutinleri adada maceraya dönüşür; ada, onaylanan her adımla büyür.
 
-### Tam açıklama · Moyo (2558 karakter; App Store ile aynı)
+### Tam açıklama · Moyo (2619 karakter; App Store ile aynı)
 
 ```text
 Ev rutinlerini oyunlaştırın: rutinleri ve adımları siz ekleyin, her biri Moyo Oyun'da bir maceraya dönüşsün. Adım yapılınca oyunda "Yaptım" işaretlenir, siz tek dokunuşla onaylarsınız.
@@ -54,7 +54,7 @@ NELER YAPABİLİRSİNİZ
 • Aile: ikinci ebeveyni davet edin; birden çok çocuğu ayrı ayrı takip edin.
 
 UZMANINIZLA PAYLAŞIM (İSTERSENİZ)
-Bir uzmanla çalışıyorsanız, uzmanınızın davetiyle bağlanabilirsiniz. Paylaşmadan önce uzmanın adını ve unvanını görürsünüz; hangi çocuğun paylaşılacağını siz seçer, açık rızanızı verirsiniz. İzninizi istediğiniz an geri alabilirsiniz; geri alınınca uzmanın erişimi hemen biter.
+Bir uzmanla çalışıyorsanız, uzmanınızın davetiyle bağlanabilirsiniz. Paylaşmadan önce uzmanın yazdığı adı ve unvanı görürsünüz; Moyo uzmanları doğrulamaz, tanıdığınız uzmanla paylaşın. Hangi çocuğun paylaşılacağını siz seçer, açık rızanızı verirsiniz. İzninizi istediğiniz an geri alabilirsiniz; geri alınınca uzmanın erişimi hemen biter.
 Paylaşım sürerken:
 • Uzmanınızın önerdiği rutin ve adımlar, ancak siz eklerseniz oyuna gider.
 • Uzmanınızın tanımladığı davranışlar için evden olay bildirebilirsiniz.
@@ -72,6 +72,8 @@ Moyo bir takip aracıdır; sağlık hizmeti sunmaz, tanı koymaz.
 ```
 
 ### Tam açıklama · Moyo Mercek (2505 karakter; App Store metninden ücretli paketler ve cihaz adları çıktı)
+
+Mercek'in ücretli paketi Google Play'de açılırsa buraya abonelik ve yenileme cümlesi eklenir ve Google Play'e göre yazılır (Apple'ın yenileme cümlesi kullanılmaz).
 
 ```text
 Aileyle çalışan uzmanlar için ev programı aracı: ailenin izinle paylaştığı ev rutinlerini ve evden bildirdiği davranış olaylarını tek yerde görün, aileye rutin önerin, seanslarınızı ve raporlarınızı buradan yönetin.
@@ -105,9 +107,9 @@ Kullanım Koşulları: https://moyoapp.com.tr/yasal/sozlesme-uzman
 Gizlilik: https://moyoapp.com.tr/yasal/gizlilik
 ```
 
-### Tam açıklama · Moyo Oyun (2200 karakter; taslak)
+### Tam açıklama · Moyo Oyun (2200 karakter; App Store ile aynı)
 
-Oyunun son koduyla karşılaştırıldı (game-app ce18b5d4, 24 Aralık): ekranda önce güneş gekosu Seki görünür, çocuk beş arkadaştan birini seçer, ötekiler 3, 10, 20 ve 35 onaylı macerada gelir. App Store açıklaması oyunun yeni mağaza derlemesiyle birlikte bu metne geçer; tanıtım metnindeki "Okti'nin adası büyür" de "ada büyür" olur. App Store anahtar kelimesindeki "ahtapot" kalabilir, çünkü Okti oyunda duruyor.
+Oyunun son koduyla karşılaştırıldı (game-app ce18b5d4, 24 Aralık): ekranda önce güneş gekosu Seki görünür, çocuk beş arkadaştan birini seçer, ötekiler 3, 10, 20 ve 35 onaylı macerada gelir. App Store açıklaması da aynı metindir. App Store anahtar kelimesindeki "ahtapot" kalabilir, çünkü Okti oyunda duruyor.
 
 ```text
 Moyo Oyun'da ev rutinleri bir ada macerasına dönüşür. Ebeveynin Moyo'da eklediği her rutin adada bir macera olarak görünür; "Yaptım" işaretlenen adım ebeveyn onaylayınca adaya İnci ve Güneş Taşı olarak döner. Ada büyür, sisli yerler açılır.
