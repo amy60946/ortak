@@ -1,4 +1,4 @@
--- Aile grupları ve destek erişimi (supabase/proposed/20261225110000_support_access.sql). run.sh çalıştırır.
+-- Aile grupları ve destek erişimi (supabase/migrations/20261225110000_support_access.sql). run.sh çalıştırır.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

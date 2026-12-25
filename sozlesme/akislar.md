@@ -420,7 +420,7 @@ ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu ind
 
 ### 9.2 Yeni sayım (cv 2): alışkanlık ve huni için eksik kayıtlar (25 Aralık 2026; Oguz: "En çok kullanılan ... yetersiz")
 
-> Okuyan taraf: `proposed/20261225190000_usage_habits.sql` (Alışkanlıklar) ve `proposed/20261225200000_funnel_stages.sql` (Huni). Sunucuda yeni tablo ya da RPC gerekmez; olaylar bugünkü `track_events` ile gider. Uygulamalar bunu sonraki sürümlerine koyar; ayrı sürüm çıkarılmaz.
+> Okuyan taraf: `migrations/20261225190000_usage_habits.sql` (Alışkanlıklar) ve `migrations/20261225200000_funnel_stages.sql` (Huni). Sunucuda yeni tablo ya da RPC gerekmez; olaylar bugünkü `track_events` ile gider. Uygulamalar bunu sonraki sürümlerine koyar; ayrı sürüm çıkarılmaz.
 > Neden: Moyo'da bugün Ben, Uzmanım ve onay ekranı hiç kaydedilmiyor (`track.ts` ekran listesinde yeni adları yok); öne gelen uygulamada açık duran ekran da yeniden yazılmıyor. Bu yüzden "Gelişim'e ne sıklıkla bakılıyor" bugün olduğundan az görünür.
 
 **Üç uygulama için ortak kural**

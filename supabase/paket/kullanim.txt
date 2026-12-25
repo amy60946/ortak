@@ -1,5 +1,0 @@
-# Tek seferde çalışan paket: sıra önemli. Üretim: python3 tools/birlesik_sql.py kullanim
-20261225180000_topic_versions.sql
-20261225181000_topic_data.sql
-20261225190000_usage_habits.sql
-20261225200000_funnel_stages.sql

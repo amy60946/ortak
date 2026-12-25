@@ -824,7 +824,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_funnel`, `admin_funnel_people`, `admin_subscription_health`, `admin_benchmarks`, `admin_benchmark_set`, `admin_store_funnel_set` | panel (`admin.md`) | JSON biçimleri `admin.md` |
 | İç: `funnel_step_defs(ürün)` (sıra, anahtar, ad), `funnel_parent_steps(aile, an)` / `funnel_clinic_steps(uzman, an)` (`{adım: ilk zaman}`; anlık değerden sonrası yok), `funnel_depth(ürün, adımlar)` (art arda ulaşılan son adımın sırası), `funnel_cohort(ürün, başlangıç, bitiş, an)`, `funnel_person_trace(ürün, kimlik)` (son olay, son `screen.*`, son görülme), `clinic_billing_state(klinik)` (`paid` / `manual` / `trial` / `expired`), `funnel_kpi(pay, payda)` (`{value, n}`), `funnel_check_args`, `kpi_benchmark_keys()`, `kpi_benchmark_meta(anahtar)`, tetikleyici `kpi_benchmarks_fill` | — | İstemci çağıramaz (bildirim motoru da adım işlevlerini kullanır) |
 
-### Analiz ve öneriler (öneri `proposed/20261225090000_analysis.sql`, `proposed/20261225100000_insights.sql`, `proposed/20261225105000_analysis_engine.sql`, 25 Aralık 2026)
+### Analiz ve öneriler (öneri `migrations/20261225090000_analysis.sql`, `migrations/20261225100000_insights.sql`, `migrations/20261225105000_analysis_engine.sql`, 25 Aralık 2026)
 
 | Tablo / fonksiyon | Ne tutar | Erişim |
 |---|---|---|
@@ -837,7 +837,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_analysis_catalog`, `admin_analysis` | Kimliksiz toplamlar, en az 10 aile | panel, owner (`admin.md`) |
 | İç: `is_internal`, `analysis_min_cell`, `analysis_behavior_on`, `analysis_metrics`, `analysis_facts`, `insight_run`, `insight_rule_run`, `insight_put`, `insight_name` | | istemciye kapalı; `insight_run` `service_role` ve zamanlayıcı |
 
-### Platform analizi (öneri `proposed/20261225170000_platform_analysis.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+### Platform analizi (öneri `migrations/20261225170000_platform_analysis.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
 
 | Tablo / fonksiyon | Ne tutar | Erişim |
 |---|---|---|
@@ -846,7 +846,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_platform`, `admin_platform_groups`, `admin_platform_topics` | İşlev haritası, gruplara göre kullanım, konu kümeleri | panel, owner |
 | İç: `analysis_topics`, `analysis_topic`, `analysis_topics_on`, `platform_functions`, `platform_load`, `platform_map`, `platform_reason`, `platform_hide`, `platform_options`, `platform_advice`, `platform_rule_run`, `platform_signals_save` | | istemciye kapalı |
 
-### Aile grupları, destek erişimi, uzman izni (öneri `proposed/20261225110000_support_access.sql`, `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+### Aile grupları, destek erişimi, uzman izni (öneri `migrations/20261225110000_support_access.sql`, `migrations/20261225120000_clinician_grants.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
 
 | Tablo / fonksiyon | Ne tutar | Erişim |
 |---|---|---|

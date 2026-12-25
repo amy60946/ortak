@@ -20,6 +20,7 @@ ayni() { [ "$1" = "$2" ] || { echo "HATA: $3"; exit 1; }; echo "  geçti: $3"; }
 
 vt paket_bos; dosya paket_bos "$here/supabase_stub.sql"
 vt paket_bugun paket_bos; for f in "$kok"/migrations/*.sql; do dosya paket_bugun "$f"; done
+shopt -s nullglob   # bekleyen paket yoksa denenecek bir şey de yok
 for liste in "$kok"/paket/*.txt; do
   ad="$(basename "$liste" .txt)"; sql="$kok/paket/$ad.sql"; adlar="$(grep -v '^#' "$liste" | grep .)"
   cp "$sql" "$gec/once.sql"; python3 "$kok/../tools/birlesik_sql.py" "$ad" > /dev/null

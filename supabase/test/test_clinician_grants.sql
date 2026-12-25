@@ -1,4 +1,4 @@
--- Uzmanın süreli izniyle uzman kaydı (supabase/proposed/20261225120000_clinician_grants.sql). run.sh çalıştırır.
+-- Uzmanın süreli izniyle uzman kaydı (supabase/migrations/20261225120000_clinician_grants.sql). run.sh çalıştırır.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
