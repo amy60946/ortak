@@ -86,9 +86,9 @@ create or replace function public.analysis_goals()
 returns table (metric text, name text, better text, gap numeric, change numeric, lag integer, only_kind text, trend boolean, scan boolean, dims text[], pairs text[])
 language sql immutable set search_path = '' as $$
   values
-    ('routine_rate', 'Rutin tamamlama', 'up', 10, 5, 0, null, true, true, array['part','skill','difficulty','weekday','age_band','kids','tenure'],
-       array['part|age_band','part|skill','skill|age_band','difficulty|age_band','part|weekday']),
-    ('declined_rate', '"Yapamam" oranı', 'down', 8, 5, 0, null, true, true, array['part','skill','difficulty','age_band','kids','tenure'], array['skill|age_band']),
+    ('routine_rate', 'Rutin tamamlama', 'up', 10, 5, 0, null, true, true, array['topic','part','skill','difficulty','weekday','age_band','kids','tenure'],
+       array['topic|age_band','topic|part','part|age_band','part|skill','skill|age_band','difficulty|age_band','part|weekday']),
+    ('declined_rate', '"Yapamam" oranı', 'down', 8, 5, 0, null, true, true, array['topic','part','skill','difficulty','age_band','kids','tenure'], array['topic|age_band','skill|age_band']),
     ('approval_late', 'Geç onay oranı', 'down', 15, 8, 0, null, true, true, array['part','weekday','hour','kids','tenure'], array[]::text[]),
     ('nudge_open', 'Hatırlatmaya dokunma', 'up', 10, 8, 0, null, true, true, array['kind','weekday','tenure'], array[]::text[]),
     ('suggestion_accept', 'Uzman önerisi kabulü', 'up', 15, 10, 0, null, true, true, array['skill','difficulty','age_band'], array[]::text[]),
@@ -98,13 +98,13 @@ language sql immutable set search_path = '' as $$
     ('active_families', 'Etkin aile', 'up', null, 10, 0, null, true, false, array['app','platform','version','kids'], array[]::text[]),
     ('new_families', 'Yeni aile', 'up', null, 20, 0, null, true, false, array[]::text[], array[]::text[]),
     ('clinic_active', 'Etkin uzman', 'up', null, 10, 0, null, true, false, array['platform','version'], array[]::text[]),
-    ('routine_done', '"Yaptım" sayısı', 'up', null, 10, 0, null, false, false, array['part','skill','age_band','difficulty'], array[]::text[]),
+    ('routine_done', '"Yaptım" sayısı', 'up', null, 10, 0, null, false, false, array['topic','part','skill','age_band','difficulty'], array[]::text[]),
     ('reward_requests', 'Ödül istekleri', 'up', null, 15, 0, null, false, false, array['age_band','kids'], array[]::text[]),
-    ('declined_reasons', '"Yapamam" cevapları', 'down', null, 15, 0, null, false, false, array['kind','part','skill','difficulty','age_band'], array[]::text[]),
+    ('declined_reasons', '"Yapamam" cevapları', 'down', null, 15, 0, null, false, false, array['kind','topic','part','skill','difficulty','age_band'], array[]::text[]),
     ('coin_flow', 'İnci hareketi', 'up', null, 15, 0, null, false, false, array['kind','age_band'], array[]::text[]),
     ('feature_use', 'Özellik kullanan aile', 'up', null, 10, 0, null, false, false, array['kind','platform','version'], array[]::text[]),
     ('clinic_feature_use', 'Özellik kullanan uzman', 'up', null, 10, 0, null, false, false, array['kind','platform','version'], array[]::text[]),
-    ('behavior_count', 'Davranış kaydı sayısı', 'none', null, 15, 0, null, false, false, array['part','age_band','kids'], array[]::text[])
+    ('behavior_count', 'Davranış kaydı sayısı', 'none', null, 15, 0, null, false, false, array['topic','part','age_band','kids'], array[]::text[])
 $$;
 revoke execute on function public.analysis_goals() from public, anon, authenticated;
 
@@ -114,6 +114,7 @@ returns text language sql stable security definer set search_path = '' as $$
   select coalesce(case
     when p_dim is null then ''
     when p_dim = 'part' then public.insight_name(p_val) || ' rutinleri'
+    when p_dim = 'topic' then coalesce('"' || (select t.label from public.analysis_topics() t where t.key = p_val) || '" konusu', 'konusu bulunamayan kayıtlar')
     when p_dim = 'skill' then public.insight_name(p_val) || ' adımları'
     when p_dim = 'difficulty' then case p_val when 'easy' then 'kolay adımlar' when 'medium' then 'orta zorlukta adımlar' when 'hard' then 'zor adımlar' end
     when p_dim = 'weekday' then (array['pazartesi günleri','salı günleri','çarşamba günleri','perşembe günleri','cuma günleri','cumartesi günleri','pazar günleri'])[p_val::integer]
@@ -140,9 +141,9 @@ begin
   drop table if exists pg_temp.ax;
   create temp table ax on commit drop as
     select r.who, case when r.day >= p_cut then 1 when r.day >= p_prev then 0 else -1 end as per, r.week::date as wk, r.weekday, r.hour, r.part, r.skill, r.difficulty, r.kind,
-           r.app, r.platform, r.version, r.age_band, r.kids, r.tenure, r.linked, r.plan, sum(r.num) as n, sum(r.den) as d, false as gone
+           r.app, r.platform, r.version, r.age_band, r.kids, r.tenure, r.linked, r.plan, r.topic, sum(r.num) as n, sum(r.den) as d, false as gone
       from public.analysis_wide(p_metric, p_from, p_to) r where g.only_kind is null or r.kind = g.only_kind
-     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17;
+     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18;
   analyze pg_temp.ax;
 end $$;
 revoke execute on function public.analysis_load(text, date, date, date, date) from public, anon, authenticated;
@@ -247,7 +248,7 @@ begin
     drop table if exists pg_temp.gx;
     create temp table gx on commit drop as
       select s.*, public.stat_p((s.rate - s.rest) / nullif(s.se, 0)) as p, (case g.better when 'up' then s.rest - s.rate else s.rate - s.rest end) as worse
-        from public.analysis_gap_scan(g.dims, g.pairs) s where s.people >= k and s.others >= k and s.obs >= 50;
+        from public.analysis_gap_scan(g.dims, g.pairs) s where s.people >= k and s.others >= k and s.obs >= 50 and s.val not in ('other', 'b_other');   -- konusu bulunamayan kayıtlar bir grup değildir
     select count(*) into m from pg_temp.gx;
     if i = 1 then drop table if exists pg_temp.gx1; create temp table gx1 on commit drop as select * from pg_temp.gx; end if;
     -- Benjamini-Hochberg: p <= 0,02 * sıra / sayı koşulunu sağlayan en büyük p'ye kadar
@@ -564,6 +565,8 @@ returns jsonb language sql immutable set search_path = '' as $$
        array['2 ya da 3 adımlık kısa bir hazır rutin ekle', 'Varsayılan hatırlatmayı 30 dakika öne al'], 'Moyo'),
     (8, p_dim = 'weekday', 'Bu gün için ayrı ve daha hafif bir rutin öner.',
        array['Güne özel hafif bir hazır rutin ekle', 'Rutin kurarken "bu gün farklı olsun mu" diye sor'], 'Moyo'),
+    (8, p_dim = 'topic', 'Bu konuda daha kısa ve kolay bir hazır rutin dene.',
+       array['Aşağıdaki seçeneklerden iş yükü en küçük olanı seç', 'Dört hafta sonra aynı grupta tamamlamaya bak'], 'Moyo'),
     (9, p_dim = 'skill', 'Bu alana daha kısa ve kolay hazır adımlar ekle.',
        array['Alanın en az tamamlanan hazır adımlarını ikiye böl', 'Yaşa göre en az üç kolay adım ekle'], 'Moyo'),
     (10, p_dim = 'difficulty', 'Zorlanılan adımı küçültmeyi öner.',
@@ -593,7 +596,7 @@ begin
     r := public.analysis_read(g.metric);
     insert into pg_temp.scan_read values (g.metric, r);
     if g.scan and r ->> 'state' = 'ok' then
-      insert into pg_temp.scan_gap select g.metric, x.* from public.analysis_gaps(g.metric, mn) x;
+      insert into pg_temp.scan_gap select g.metric, x.* from public.analysis_gaps(g.metric, mn, case when g.metric = 'routine_rate' then 5 else 3 end) x;
     end if;
   end loop;
 end $$;
@@ -604,7 +607,7 @@ returns void language plpgsql security definer set search_path = '' as $$
 declare
   tz constant text := 'Europe/Istanbul';
   d date := (now() at time zone tz)::date; k integer := public.analysis_min_cell(); mn integer := greatest(p_min, k);
-  r record; g record; adv jsonb; n bigint; m bigint; a numeric; b numeric; name text; holiday boolean; gain numeric;
+  r record; g record; adv jsonb; n bigint; m bigint; a numeric; b numeric; name text; holiday boolean; wide boolean; gain numeric;
 begin
   if p_rule in ('group_gap', 'trend_down', 'trend_good', 'week_break') then perform public.analysis_scan(); end if;
 
@@ -613,6 +616,9 @@ begin
               where s.people >= mn and not (s.metric = 'declined_rate' and exists (select 1 from pg_temp.scan_gap o where o.metric = 'routine_rate' and o.dim = s.dim and o.val = s.val)) loop
       name := public.insight_group(r.dim, r.val) || case when r.dim2 is not null then ', ' || public.insight_group(r.dim2, r.val2) else '' end;
       adv := public.insight_advice(r.metric, r.dim, r.val);
+      if to_regprocedure('public.platform_advice(text,text,text,text,text,integer,numeric,boolean)') is not null then
+        adv := adv || coalesce(public.platform_advice(r.metric, r.dim, r.val, r.dim2, r.val2, r.people, abs(r.rest - r.rate), r.p < 0.001), '{}'::jsonb);
+      end if;
       gain := abs(r.rest - r.rate) / 100 * r.obs;
       perform public.insight_put(p_rule, r.metric || ':' || r.dim || '=' || r.val || case when r.dim2 is not null then ';' || r.dim2 || '=' || r.val2 else '' end,
         case when abs(r.rest - r.rate) >= 2.5 * r.gap then 'high' else 'medium' end,
@@ -620,11 +626,11 @@ begin
         format('Son 4 tam haftada bu grupta %%%s, ötekilerde %%%s. ', round(r.rate), round(r.rest))
           || case when r.prev is null then '' when abs(r.rate - r.prev) >= r.gap / 2 and (r.rate < r.prev) = (r.better = 'up') then format('Sorun yeni: önceki 4 haftada %%%s idi. ', round(r.prev))
                   when abs(r.rate - r.prev) >= r.gap / 2 then format('Toparlanıyor: önceki 4 haftada %%%s idi. ', round(r.prev)) else format('Yeni değil: önceki 4 haftada da %%%s idi. ', round(r.prev)) end
-          || format('%s grup karşılaştırıldı; farkı en iyi bu açıklıyor.', r.tested),
+          || coalesce((adv ->> 'why') || ' ', '') || format('%s grup karşılaştırıldı; farkı en iyi bu açıklıyor.', r.tested),
         adv ->> 'action', jsonb_build_object('Aile', r.people / 5 * 5 || '+'),
         r.people, least(40, abs(r.rest - r.rate)), 'analiz/' || r.metric || '/' || r.dim || '/' || coalesce(r.dim2, '-') || '/-/4',
         jsonb_strip_nulls(jsonb_build_object('measure', jsonb_strip_nulls(jsonb_build_object('metric', r.metric, 'dim', r.dim, 'val', r.val, 'dim2', r.dim2, 'val2', r.val2)),
-          'steps', adv -> 'steps', 'team', adv ->> 'team', 'strength', case when r.p < 0.001 then 'strong' else 'medium' end,
+          'steps', adv -> 'steps', 'team', adv ->> 'team', 'options', adv -> 'options', 'rice', adv -> 'rice', 'strength', case when r.p < 0.001 then 'strong' else 'medium' end,
           'gain', case when r.metric = 'routine_rate' and gain >= 10 then format('Bu grup ötekilerin düzeyine gelirse 4 haftada yaklaşık %s adım daha tamamlanır.', floor(gain / 10) * 10) end)));
     end loop;
 
@@ -658,12 +664,14 @@ begin
               where s.j ->> 'state' = 'ok' and (s.j -> 'week' ->> 'out')::boolean and (s.j ->> 'people')::integer >= mn / 5 * 5
                 and ((s.j -> 'week' ->> 'value')::numeric < (s.j -> 'week' ->> 'low')::numeric) = (q.better = 'up')
                 and not (s.metric = 'declined_rate' and exists (select 1 from pg_temp.scan_read o where o.metric = 'routine_rate' and (o.j -> 'week' ->> 'out')::boolean)) loop
+      -- az kayıtta beklenen aralık çok genişler: 40 puanı aşınca "Yüksek" yazmaz
+      wide := r.j ->> 'unit' = 'pct' and least(100, (r.j -> 'week' ->> 'high')::numeric) - greatest(0, (r.j -> 'week' ->> 'low')::numeric) > 40;
       name := format('%s ile %s arası', public.analysis_fmt(r.j ->> 'unit', (r.j -> 'week' ->> 'low')::numeric),
                      public.analysis_fmt(r.j ->> 'unit', case when r.j ->> 'unit' = 'pct' then least(100, (r.j -> 'week' ->> 'high')::numeric) else (r.j -> 'week' ->> 'high')::numeric end));
       holiday := exists (select 1 from jsonb_array_elements(r.j -> 'context') q where q ->> 'kind' in ('school', 'holiday') and (q ->> 'to')::date >= (r.j -> 'week' ->> 'week')::date);
-      perform public.insight_put(p_rule, r.metric, case when holiday then 'low' else 'high' end, format('%s geçen hafta beklenmedik biçimde bozuldu', r.j ->> 'name'),
+      perform public.insight_put(p_rule, r.metric, case when holiday then 'low' when wide then 'medium' else 'high' end, format('%s geçen hafta beklenmedik biçimde bozuldu', r.j ->> 'name'),
         format('Geçen hafta %s; önceki 8 haftadan beklenen %s.%s', public.analysis_fmt(r.j ->> 'unit', (r.j -> 'week' ->> 'value')::numeric), name,
-               case when holiday then ' O hafta okul tatili ya da bayram vardı.' else '' end),
+               case when holiday then ' O hafta okul tatili ya da bayram vardı.' when wide then ' Önceki haftalar da çok oynaktı; tek haftaya göre karar verme.' else '' end),
         case when holiday then 'Tatil bitince kendiliğinden düzelmesi beklenir; gelecek hafta yeniden bak.' else 'Önce uygulamayı kendin dene, sonra Sistem sağlığı ekranına ve o hafta çıkan sürüme bak.' end,
         jsonb_build_object(case r.j ->> 'who' when 'family' then 'Aile' else 'Uzman' end, (r.j ->> 'people') || '+'),
         (r.j ->> 'people')::integer, 30, 'analiz/' || r.metric || '/week/-/-/12',

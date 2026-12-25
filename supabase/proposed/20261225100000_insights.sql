@@ -29,6 +29,8 @@ create table if not exists public.insights (
   steps jsonb,            -- yapılacak adımlar
   team text,              -- hangi pencerenin işi
   gain text check (char_length(gain) <= 300),
+  options jsonb,          -- çözüm seçenekleri: [{type, text, effort, team}] (platform analizi)
+  rice jsonb,             -- öncelik: {reach, impact, confidence, effort, score}
   strength text check (strength in ('strong', 'medium')),
   n integer,
   score numeric not null default 0,
@@ -113,13 +115,13 @@ create or replace function public.insight_put(p_rule text, p_ref text, p_level t
 returns void language plpgsql security definer set search_path = '' as $$
 declare sc numeric := (case p_level when 'high' then 100 when 'medium' then 50 else 20 end) + least(40, greatest(0, coalesce(p_effect, 0)));
 begin
-  insert into public.insights as i (rule_key, ref, level, title, body, action, evidence, n, score, link, measure, steps, team, gain, strength, last_seen)
+  insert into public.insights as i (rule_key, ref, level, title, body, action, evidence, n, score, link, measure, steps, team, gain, strength, options, rice, last_seen)
   values (p_rule, coalesce(p_ref, ''), p_level, left(p_title, 200), left(p_body, 1000), left(p_action, 600), p_evidence, p_n, sc, p_link,
-          p_extra -> 'measure', p_extra -> 'steps', p_extra ->> 'team', p_extra ->> 'gain', p_extra ->> 'strength', clock_timestamp())
+          p_extra -> 'measure', p_extra -> 'steps', p_extra ->> 'team', p_extra ->> 'gain', p_extra ->> 'strength', p_extra -> 'options', p_extra -> 'rice', clock_timestamp())
   on conflict (rule_key, ref) do update set
     level = excluded.level, title = excluded.title, body = excluded.body, action = excluded.action, evidence = excluded.evidence,
     n = excluded.n, score = excluded.score, link = excluded.link,
-    measure = excluded.measure, steps = excluded.steps, team = excluded.team, gain = excluded.gain, strength = excluded.strength, last_seen = excluded.last_seen, seen_count = i.seen_count + 1,
+    measure = excluded.measure, steps = excluded.steps, team = excluded.team, gain = excluded.gain, strength = excluded.strength, options = excluded.options, rice = excluded.rice, last_seen = excluded.last_seen, seen_count = i.seen_count + 1,
     -- düzelip geri gelen, "bitti" denip iki günden sonra hâlâ görülen, ertelemesi dolan bulgu yeniden yeni olur; "yararsız" denen susar
     reopened_at = case when i.status <> 'dismissed' and (i.resolved_at is not null or (i.status = 'done' and i.status_at < now() - interval '2 days' and not public.insight_measuring(i.id)))
                        then now() else i.reopened_at end,
@@ -369,6 +371,8 @@ begin
         'Müşteriler › Mercek › "Sınırı aşan" listesine bak. Uygulamadaki Pro ekranının sınırda çıktığını doğrula.',
         jsonb_build_object('Klinik', n), n::integer, 30, 'musteriler');
     end if;
+  elsif p_rule like 'platform\_%' then
+    perform public.platform_rule_run(p_rule, p_min);     -- platform analizi (20261225170000)
   elsif to_regprocedure('public.insight_engine_run(text,integer)') is not null then
     perform public.insight_engine_run(p_rule, p_min);   -- okuma motorunun kuralları
   end if;
@@ -382,7 +386,7 @@ begin
   if not public.analysis_on() then return jsonb_build_object('off', true); end if;   -- ana anahtar kapalı
   if not pg_try_advisory_xact_lock(hashtext('insight_run')) then return jsonb_build_object('busy', true); end if;
   insert into public.insight_runs (trigger) values (left(coalesce(p_trigger, 'cron'), 20)) returning id into run;
-  drop table if exists pg_temp.scan_read, pg_temp.scan_gap;
+  drop table if exists pg_temp.scan_read, pg_temp.scan_gap, pg_temp.pr;
   if to_regprocedure('public.insight_actions_check()') is not null then
     begin perform public.insight_actions_check(); exception when others then errs := errs || jsonb_build_array(jsonb_build_object('rule', 'actions', 'error', left(sqlerrm, 200))); end;
   end if;
@@ -403,6 +407,9 @@ begin
   if to_regprocedure('public.analysis_brief()') is not null then
     begin br := public.analysis_brief(); exception when others then errs := errs || jsonb_build_array(jsonb_build_object('rule', 'brief', 'error', left(sqlerrm, 200))); end;
   end if;
+  if to_regprocedure('public.platform_signals_save()') is not null then
+    begin perform public.platform_signals_save(); exception when others then errs := errs || jsonb_build_array(jsonb_build_object('rule', 'signals', 'error', left(sqlerrm, 200))); end;
+  end if;
   delete from public.insights where resolved_at < now() - interval '365 days';
   delete from public.insight_runs where started_at < now() - interval '400 days';
   update public.insight_runs set finished_at = clock_timestamp(), found = f, resolved = z, errors = errs, brief = br,
@@ -421,7 +428,7 @@ begin
   return jsonb_build_object(
     'items', coalesce((select jsonb_agg(to_jsonb(q) order by q.rank desc, q.last_seen desc) from (
       select i.id, i.rule_key, u.label as rule, u.category, i.level, i.title, i.body, i.action, i.evidence, i.n, i.link, i.status, i.note,
-             i.measure, i.steps, i.team, i.gain, i.strength, public.insight_measuring(i.id) as measuring,
+             i.measure, i.steps, i.team, i.gain, i.strength, i.options, i.rice, public.insight_measuring(i.id) as measuring,
              i.first_seen, i.last_seen, i.seen_count, i.resolved_at, i.reopened_at, i.snooze_until, i.score as rank
         from public.insights i join public.insight_rules u on u.key = i.rule_key
        where (i.resolved_at is null and i.status in ('new', 'planned')) = (coalesce(p_view, 'open') = 'open')

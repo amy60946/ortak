@@ -71,7 +71,7 @@ create trigger families_internal_drop after delete on public.families for each r
 drop trigger if exists clinics_internal_drop on public.clinics;
 create trigger clinics_internal_drop after delete on public.clinics for each row execute function public.internal_account_drop('clinic');
 
-insert into public.app_config (key, value) values ('analysis', '{"on": false, "min_cell": 10, "behavior": false}'::jsonb) on conflict (key) do nothing;
+insert into public.app_config (key, value) values ('analysis', '{"on": false, "min_cell": 10, "behavior": false, "topics": false, "topics_legal": false}'::jsonb) on conflict (key) do nothing;
 
 -- Eşik ayardan yükseltilebilir, 10'un altına inemez
 create or replace function public.analysis_min_cell()
@@ -106,9 +106,12 @@ create or replace function public.admin_analysis_switch(p_key text, p_on boolean
 returns void language plpgsql security definer set search_path = '' as $$
 declare me uuid := public.admin_require(array['owner']); v jsonb;
 begin
-  if p_key is null or p_key not in ('on', 'behavior') or p_on is null then raise exception 'Geçersiz istek'; end if;
+  if p_key is null or p_key not in ('on', 'behavior', 'topics') or p_on is null then raise exception 'Geçersiz istek'; end if;
   if p_key = 'behavior' and p_on and not coalesce((select (value -> 'legal_ready') = 'true'::jsonb from public.app_config where key = 'panel_access'), false) then
     raise exception 'Yeni yasal metinler yayımlanmadan açılamaz' using errcode = 'P0001', hint = 'legal_pending';
+  end if;
+  if p_key = 'topics' and p_on and not coalesce((select (value -> 'topics_legal') = 'true'::jsonb from public.app_config where key = 'analysis'), false) then
+    raise exception 'Konu sınıflamasını anlatan yasal metin yayımlanmadan açılamaz' using errcode = 'P0001', hint = 'legal_pending';
   end if;
   select value into v from public.app_config where key = 'analysis' for update;
   update public.app_config set value = v || jsonb_build_object(p_key, p_on), updated_at = now() where key = 'analysis';
@@ -117,23 +120,86 @@ end $$;
 revoke execute on function public.admin_analysis_switch(text, boolean, text) from public, anon;
 grant execute on function public.admin_analysis_switch(text, boolean, text) to authenticated;
 
+-- Konu kümeleri: serbest yazılan rutin ve davranış kayıtları aynı konuda toplanır ("diş fırçala", "dişlerini fırçala" → Öz bakım).
+-- Sabit sözlük; dış servis ve yapay zekâ yok. Yazı hiçbir yere kopyalanmaz, dışarı yalnız konu adı çıkar.
+-- * Rutinde konu, anahtar kapalıyken yalnız seçilen simgeden bulunur (yazı okunmaz). app_config.analysis.topics açılınca ad da sınıflanır.
+-- * Davranış kaydında simge yok: topics kapalıyken konu boş kalır.
+-- * topics, bunu anlatan yasal metin yayımlanınca (topics_legal = true) açılabilir.
+create or replace function public.analysis_topics_on()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select coalesce((select (value -> 'topics') = 'true'::jsonb and (value -> 'topics_legal') = 'true'::jsonb from public.app_config where key = 'analysis'), false)
+$$;
+revoke execute on function public.analysis_topics_on() from public, anon, authenticated;
+
+-- words: sadeleştirilmiş (küçük harf, Türkçe harfsiz) ad üzerinde kalıp; ilk uyan konu alınır (sıra önemli)
+create or replace function public.analysis_topics()
+returns table (sort integer, kind text, key text, label text, words text, icons text)
+language sql immutable set search_path = '' as $$
+  values
+    (10, 'routine', 'screen', 'Ekran süresi', '\m(ekran|tablet|televizyon|konsol)|telefonu (birak|kapat)|\moyun(u|dan)? (konsol|suresi)|sure bitince', '📵 📱 🎮 📺'),
+    (20, 'routine', 'care', 'Öz bakım', '\mdis(ler|ini|i|lerini)?\M.*(fircala|ip)|\mdis fir|\meller(ini|i)? yika|\melini yika|yuzunu yika|\mdus\M|\mdus al|\mbanyo (yap|al)|\msac(ini|larini)|deodorant|\mtirnak|tuvalete|krem', '🪥 🦷 🧼 🫧 🧴 💇 🛁 🚿 🩹'),
+    (30, 'routine', 'move', 'Hareket ve spor', 'sinav cek|mekik|\mspor|\mkos(u|uya|mak)?\M|yerinde kos|\mesne|burpee|ziplama|\mip atla|bisiklet|yuzme|havuz|yuruyus|yuruyuse|\mtop yakala|disarida oyna|acik hava|\mfutbol|basketbol|\mdans', '🏃 💪 🏊 🚲 🏋️ 🤸 🏅 🏀 ⚽ ⚾ 🥾 🚶 🙆 🕺 💃'),
+    (40, 'routine', 'homework', 'Ders ve ödev', '\modev|\mders|\msinav|\myazili|carpim|matematik|alfabe|sayilari yaz|harf|calisma sayfa|yeni bir dil|ezberle', '✏️ ➗ ✖️ 🔢 🔤 🔠 ✍️ 📚 📋'),
+    (50, 'routine', 'reading', 'Okuma', '\mkitap|\mkitab|\moku(ma|mak)?\M', '📖 📕'),
+    (60, 'routine', 'school', 'Okul hazırlığı', '\mokul|\mcanta', '🎒 🏫 🍱'),
+    (70, 'routine', 'pet', 'Hayvan ve bitki bakımı', '\mkopeg|\mkopek|\mkedi|evcil|\mmama|cicek|\mbitki', '🐕 🐾 🪴 🐈 🐟'),
+    (80, 'routine', 'tidy', 'Oda ve eşya toplama', '\modan|oyuncak|yatag(ini|i)? (topla|duzelt|yap)|calisma masa|esyalarini|ortalig|dolabini|ayakkabilarini yerine|kiyafetlerini (sepet|yerine|topla)', '🧸 🗂️ 🛏️ 🧹'),
+    (90, 'routine', 'chores', 'Ev işleri', 'bulasik|camasir|\mcop|supur|\msofra|masa(yi|sini)? (kur|sil|topla)|market|temizl|\mtoz|\mcam(lari|i)\M|araba|bahce|garaj|ev is|geri donusum|perde|havlu|posta kutu|tamir|carsaf|tuvalet kagid|mutfak|yemeg?i?n?i? (hazirla|yap)|yardim et', '🍽️ 🧽 🧺 🗑️ 🚗 🌳 🍂 🍁 🧻 🪟 ♻️ 🍴 🙌 🔨 🏠 🧰 🛍️ 🛒 🧃 🪶 📬 🌱 👕 🍲 🥘 🙋 🔧'),
+    (100, 'routine', 'dressing', 'Sabah hazırlığı ve giyinme', 'giyin|ayakkabi|kiyafet|kravat|\malarm|\muyan|\msabah|hazir ol|pijama', '👟 ⏰ 👔 ☀️ ☑️ 👚 🌅 🚪 🩳'),
+    (110, 'routine', 'food', 'Yemek ve su', 'yemeg|yemek|kahvalti|\msu ic|bardak su|sebze|meyve|atistir|vitamin|\milac|\mogun|sandvic|tabag', '🥪 🥣 🍎 💧 🥕 🥗 🥦 💊 😋 🍳 🥄 👩‍🍳'),
+    (120, 'routine', 'sleep', 'Uyku ve yatma', '\myatma|\muyku|\muyu|yatag|\myat\M|butun gece', '🌙 🛌 😴 🦉'),
+    (130, 'routine', 'calm', 'Duygular ve sakinleşme', 'nefes|meditasyon|sakin|duygu|\mhisse|minnet|gunluk|gunlug|endise|olumlu|uzul|kork|mutlu|guzel sey', '🌬️ 🧘 😊 🌈 📓 📔 ✨ ⏸️ 💭 🫂 🦁 🙏'),
+    (140, 'routine', 'plan', 'Planlama ve para', '\mplan|\mhedef|\mliste|kumbara|harclig|biriktir|takvim', '🎯 📅 🗓️ 🐷 💰 💼 ✅ 📆'),
+    (150, 'routine', 'social', 'Aile ve arkadaşlık', 'arkadas|kardes|\manne|\mbaba|\maile|tesekkur|\mlutfen|nazik|iltifat|selam|paylas|buyuk(ler|un)|\mozur|\miyilik|gulumse', '💌 🤗 🤝 👫 💬 🌼 👂 💖 📞 ✉️ 💐 💝 🌸 👋 😄 🤲 💛 🎈 🕊️ 👶 🎁 🧒 ✋ 🤫 ⏳ 🔉'),
+    (160, 'routine', 'create', 'Yaratıcılık ve oyun', 'resim|resm|\mciz|\mboya|muzik|enstruman|piyano|gitar|yapboz|satranc|\moyun|\moyna|\mfilm|\mkart|\mhikaye|lego', '🎨 🖍️ 🧩 ♟️ 🎲 🎹 🎸 🎶 🖼️ 🃏 🍿 🎬 ✈️ 👾 📜 ✒️'),
+    (510, 'behavior', 'b_habit', 'Tırnak yeme, parmak emme', 'tirnak|parmak|sac(ini)? yol', null),
+    (520, 'behavior', 'b_harm', 'Vurma ve zarar verme', '\mvur|\misir|firlat|zarar|tekme|\mitti|\mitme|carp|tukur|\mkir(di|ma)\M', null),
+    (530, 'behavior', 'b_screen', 'Ekran ve oyunu bırakma', '\mekran|tablet|telefon|televizyon|\moyunu (birak|kapat)', null),
+    (540, 'behavior', 'b_sleep', 'Uyku ve yatma', '\myat(ma|ag|ak|ti)|\muyku|\muyu', null),
+    (550, 'behavior', 'b_homework', 'Ders ve ödev', '\modev|\mders', null),
+    (560, 'behavior', 'b_food', 'Yemek', '\myeme|\msofra|yiyece', null),
+    (570, 'behavior', 'b_social', 'Paylaşma, sıra ve kardeş', 'paylas|\msira|kardes|arkadas|akran|kaybed|selam|izin al', null),
+    (580, 'behavior', 'b_calm', 'Duygusunu anlatma ve yardım isteme', 'sakinles|duygu|yardim iste|istegini|tesekkur', null),
+    (590, 'behavior', 'b_care', 'Öz bakım', '\mdis(ler|ini|i|lerini)?\M|tuvalet|banyo|\mel(ler)?ini', null),
+    (600, 'behavior', 'b_talk', 'Bağırma ve kaba söz', 'bagir|\mkaba|kufur|ters cevap|\myalan|farkli anlat|soz(u|unu) kes', null),
+    (610, 'behavior', 'b_upset', 'Öfke ve ağlama', '\mofke|nobet|\magla|\mkriz|tepin|sinir|\mkiz(di|gin|ma)|vedalas', null),
+    (620, 'behavior', 'b_ready', 'Hazırlanma ve oyalanma', 'hazirlan|giyin|oyalan|\mcanta|\msabah|\mokul', null),
+    (630, 'behavior', 'b_rule', 'Yönergeye uymama ve direnme', 'yonerge|dinleme|soz dinle|\minat|itiraz|diren|karsi gel|kacma|kalkma', null)
+$$;
+revoke execute on function public.analysis_topics() from public, anon, authenticated;
+
+create or replace function public.analysis_plain(p_text text)
+returns text language sql immutable set search_path = '' as $$
+  select lower(translate(coalesce(p_text, ''), 'İIıŞşĞğÜüÖöÇçÂâÎîÛû', 'iiissgguuooccaaiiuu'))
+$$;
+revoke execute on function public.analysis_plain(text) from public, anon, authenticated;
+
+create or replace function public.analysis_topic(p_kind text, p_text text, p_icon text)
+returns text language sql stable security definer set search_path = '' as $$
+  select coalesce(
+    (select t.key from public.analysis_topics() t, (select public.analysis_plain(p_text) as x) q where t.kind = p_kind and q.x <> '' and q.x ~ t.words order by t.sort limit 1),
+    (select t.key from public.analysis_topics() t where t.kind = p_kind and replace(p_icon, U&'\FE0F', '') = any (string_to_array(replace(t.icons, U&'\FE0F', ''), ' ')) order by t.sort limit 1),
+    case p_kind when 'behavior' then 'b_other' else 'other' end)
+$$;
+revoke execute on function public.analysis_topic(text, text, text) from public, anon, authenticated;
+
 -- Göstergeler ve izinli kırılımlar (panel ve sunucu aynı listeyi kullanır)
 create or replace function public.analysis_metrics()
 returns table (metric text, label text, unit text, agg text, who text, dims text[])
 language sql immutable set search_path = '' as $$
   values
     ('routine_rate', 'Rutin tamamlama oranı', 'pct', 'ratio', 'family',
-      array['week','month','weekday','part','age_band','skill','difficulty','kids','tenure','linked','plan']),
+      array['week','month','weekday','part','age_band','topic','skill','difficulty','kids','tenure','linked','plan']),
     ('routine_done', '"Yaptım" sayısı', 'count', 'sum', 'family',
-      array['week','month','weekday','hour','part','age_band','skill','difficulty','kids','tenure','linked','plan']),
+      array['week','month','weekday','hour','part','age_band','topic','skill','difficulty','kids','tenure','linked','plan']),
     ('declined_rate', '"Yapamam" oranı', 'pct', 'ratio', 'family',
-      array['week','month','weekday','part','age_band','skill','difficulty','kids','tenure','linked']),
+      array['week','month','weekday','part','age_band','topic','skill','difficulty','kids','tenure','linked']),
     ('declined_reasons', '"Yapamam" nedenleri', 'count', 'sum', 'family',
-      array['kind','week','month','weekday','part','age_band','skill','difficulty','kids','tenure']),
+      array['kind','week','month','weekday','part','age_band','topic','skill','difficulty','kids','tenure']),
     ('approval_hours', 'Onay süresi (ortanca)', 'hours', 'median', 'family',
-      array['week','month','weekday','hour','part','skill','kids','tenure']),
+      array['week','month','weekday','hour','part','topic','skill','kids','tenure']),
     ('approval_late', 'Bir günden geç onay oranı', 'pct', 'ratio', 'family',
-      array['week','month','weekday','hour','part','skill','kids','tenure']),
+      array['week','month','weekday','hour','part','topic','skill','kids','tenure']),
     ('reward_requests', 'Ödül istekleri', 'count', 'sum', 'family',
       array['week','month','weekday','kind','age_band','kids','tenure']),
     ('coin_flow', 'İnci hareketi', 'count', 'sum', 'family',
@@ -159,7 +225,7 @@ language sql immutable set search_path = '' as $$
     ('clinic_feature_use', 'Moyo Mercek özellik kullanımı', 'people', 'people', 'clinician',
       array['kind','week','month','platform','version','tenure']),
     ('behavior_count', 'Ebeveynin davranış kaydı sayısı', 'count', 'sum', 'family',
-      array['week','month','weekday','hour','part','kind','age_band','kids','tenure'])
+      array['week','month','weekday','hour','part','kind','topic','age_band','kids','tenure'])
 $$;
 revoke execute on function public.analysis_metrics() from public, anon, authenticated;
 
@@ -168,6 +234,8 @@ returns jsonb language plpgsql stable security definer set search_path = '' as $
 begin
   perform public.admin_require(array['owner']);
   return jsonb_build_object('on', public.analysis_on(), 'min_cell', public.analysis_min_cell(),
+    'topics', (select jsonb_object_agg(t.key, t.label) from public.analysis_topics() t), 'topics_on', public.analysis_topics_on(),
+    'topics_legal', coalesce((select (c.value -> 'topics_legal') = 'true'::jsonb from public.app_config c where c.key = 'analysis'), false),
     'nudges', (select jsonb_object_agg(r.key, r.label) from public.nudge_rules r where r.product = 'parent'), 'metrics', (
     select jsonb_agg(jsonb_build_object('metric', m.metric, 'label', m.label, 'unit', m.unit, 'who', m.who, 'dims', m.dims,
                                         'locked', m.metric = 'behavior_count' and not public.analysis_behavior_on()))
@@ -179,16 +247,18 @@ grant execute on function public.admin_analysis_catalog() to authenticated;
 -- Göstergenin ham satırları (istemciye kapalı). who = aile ya da uzman kimliği; yalnız eşik sayımı için.
 create or replace function public.analysis_facts(p_metric text, p_from date, p_to date)
 returns table (who uuid, child uuid, day date, hr integer, num numeric, den numeric,
-               skill text, difficulty text, part text, kind text, app text, platform text, version text)
+               skill text, difficulty text, part text, kind text, app text, platform text, version text, topic text)
 language plpgsql stable security definer set search_path = '' as $$
 declare tz constant text := 'Europe/Istanbul';
 begin
   if p_metric = 'routine_rate' then   -- bugün sayılmaz: gün bitmeden oran düşük görünür
     return query
+      with tk as materialized (select x.id, public.analysis_topic('routine', case when o.ok then x.title end, x.emoji) as topic from public.tasks x cross join (select public.analysis_topics_on() as ok) o)
       select a.family_id, a.child_id, g.d::date, null::integer,
              (case when c.status in ('pending', 'approved') then 1 else 0 end)::numeric, 1::numeric,
-             t.skill, a.difficulty, t.day_part, null::text, null::text, null::text, null::text
+             t.skill, a.difficulty, t.day_part, null::text, null::text, null::text, null::text, tk.topic
         from public.tasks t
+        join tk on tk.id = t.id
         join public.task_assignments a on a.task_id = t.id
         cross join lateral generate_series(greatest(p_from, t.start_date, (t.created_at at time zone tz)::date)::timestamp,
                                            least(p_to, coalesce(t.end_date, p_to), (now() at time zone tz)::date - 1)::timestamp, interval '1 day') g(d)
@@ -196,15 +266,17 @@ begin
        where (t.recurring and t.repeat_kind = 'daily') or public.task_occurs_on(t, g.d::date);   -- her gün olanda başlangıç/bitiş yukarıda; işlev çağrısı pahalı
   elsif p_metric in ('routine_done', 'declined_rate', 'declined_reasons', 'approval_hours', 'approval_late') then
     return query
+      with tk as materialized (select x.id, public.analysis_topic('routine', case when o.ok then x.title end, x.emoji) as topic from public.tasks x cross join (select public.analysis_topics_on() as ok) o)
       select c.family_id, c.child_id, c.date, extract(hour from c.child_done_at at time zone tz)::integer,
              case p_metric when 'declined_rate' then (c.status = 'declined')::integer::numeric
                            when 'approval_hours' then (extract(epoch from c.reviewed_at - c.child_done_at) / 3600)::numeric
                            when 'approval_late' then (c.reviewed_at - c.child_done_at > interval '24 hours')::integer::numeric
                            else 1::numeric end,
              1::numeric, t.skill, a.difficulty, t.day_part,
-             case when p_metric = 'declined_reasons' then coalesce(c.decline_reason, 'none') end, null::text, null::text, null::text
+             case when p_metric = 'declined_reasons' then coalesce(c.decline_reason, 'none') end, null::text, null::text, null::text, tk.topic
         from public.completions c
         join public.tasks t on t.id = c.task_id
+        join tk on tk.id = t.id
         left join public.task_assignments a on a.task_id = c.task_id and a.child_id = c.child_id
        where c.date between p_from and p_to
          and case p_metric when 'routine_done' then c.status in ('pending', 'approved')
@@ -215,23 +287,23 @@ begin
   elsif p_metric = 'reward_requests' then
     return query
       select r.family_id, r.child_id, (r.created_at at time zone tz)::date, null::integer, r.quantity::numeric, 1::numeric,
-             null::text, null::text, null::text, r.status, null::text, null::text, null::text
+             null::text, null::text, null::text, r.status, null::text, null::text, null::text, null::text
         from public.reward_requests r
        where (r.created_at at time zone tz)::date between p_from and p_to;
   elsif p_metric = 'coin_flow' then   -- kazanılan ve harcanan İnci; miktarın kendisi, yön kind'da
     return query
       select l.family_id, l.child_id, (l.created_at at time zone tz)::date, null::integer, abs(l.amount)::numeric, 1::numeric,
-             null::text, null::text, null::text, l.reason, null::text, null::text, null::text
+             null::text, null::text, null::text, l.reason, null::text, null::text, null::text, null::text
         from public.coin_ledger l where (l.created_at at time zone tz)::date between p_from and p_to;
   elsif p_metric = 'new_families' then
     return query
       select f.id, null::uuid, (f.created_at at time zone tz)::date, null::integer, 1::numeric, 1::numeric,
-             null::text, null::text, null::text, null::text, null::text, null::text, null::text
+             null::text, null::text, null::text, null::text, null::text, null::text, null::text, null::text
         from public.families f where (f.created_at at time zone tz)::date between p_from and p_to;
   elsif p_metric = 'activation' then   -- gün = kayıt günü; yalnız ilk 7 günü dolan aile. Adımlar birbirinden bağımsız sayılır
     return query
       select f.id, null::uuid, f.since, null::integer, s.ok::integer::numeric, 1::numeric,
-             null::text, null::text, null::text, s.k, null::text, null::text, null::text
+             null::text, null::text, null::text, s.k, null::text, null::text, null::text, null::text
         from (select x.id, x.created_at, (x.created_at at time zone tz)::date as since from public.families x) f
        cross join lateral (values
          ('1_child', exists (select 1 from public.children c where c.family_id = f.id and c.created_at < f.created_at + interval '7 days')),
@@ -246,7 +318,7 @@ begin
       select f.id, null::uuid, f.since, null::integer,
              (exists (select 1 from public.profiles p join public.activity_days y on y.user_id = p.id and y.app = 'parent'
                        where p.family_id = f.id and y.day between f.since + 7 * w.n - 7 and f.since + 7 * w.n - 1))::integer::numeric, 1::numeric,
-             null::text, null::text, null::text, 'w' || lpad(w.n::text, 2, '0'), null::text, null::text, null::text
+             null::text, null::text, null::text, 'w' || lpad(w.n::text, 2, '0'), null::text, null::text, null::text, null::text
         from (select x.id, (x.created_at at time zone tz)::date as since from public.families x) f
        cross join (values (2), (4), (8), (12)) w(n)
        where f.since between p_from and p_to and f.since + 7 * w.n - 1 < (now() at time zone tz)::date;
@@ -254,19 +326,19 @@ begin
     return query
       select f.id, null::uuid, f.since, null::integer,
              (exists (select 1 from public.family_subscriptions s where s.family_id = f.id and s.source <> 'manual' and (s.plan = 'premium' or s.started_at is not null)))::integer::numeric,
-             1::numeric, null::text, null::text, null::text, null::text, null::text, null::text, null::text
+             1::numeric, null::text, null::text, null::text, null::text, null::text, null::text, null::text, null::text
         from (select x.id, (x.created_at at time zone tz)::date as since from public.families x) f
        where f.since between p_from and least(p_to, (now() at time zone tz)::date - 14);
   elsif p_metric = 'nudge_open' then
     return query
       select p.family_id, null::uuid, l.day, null::integer, (l.opened_at is not null)::integer::numeric, 1::numeric,
-             null::text, null::text, null::text, l.rule_key, null::text, null::text, null::text
+             null::text, null::text, null::text, l.rule_key, null::text, null::text, null::text, null::text
         from public.nudge_log l join public.profiles p on p.id = l.user_id
        where l.product = 'parent' and l.result = 'sent' and l.day between p_from and least(p_to, (now() at time zone tz)::date - 2);
   elsif p_metric = 'active_families' then
     return query
       select coalesce(p.family_id, c.family_id), c.id, d.day, null::integer, 1::numeric, 1::numeric,
-             null::text, null::text, null::text, null::text, d.app, u.platform, u.app_version
+             null::text, null::text, null::text, null::text, d.app, u.platform, u.app_version, null::text
         from public.activity_days d
         left join public.profiles p on p.id = d.user_id and d.app = 'parent'
         left join public.children c on c.user_id = d.user_id and d.app = 'child'
@@ -275,19 +347,19 @@ begin
   elsif p_metric = 'feature_use' then
     return query
       select p.family_id, null::uuid, (e.occurred_at at time zone tz)::date, null::integer, 1::numeric, 1::numeric,
-             null::text, null::text, null::text, e.event, e.app, e.platform, e.app_version
+             null::text, null::text, null::text, e.event, e.app, e.platform, e.app_version, null::text
         from public.app_events e join public.profiles p on p.id = e.user_id
        where e.app = 'parent' and e.event <> 'app.open' and (e.occurred_at at time zone tz)::date between p_from and p_to;
   elsif p_metric = 'suggestion_accept' then
     return query
       select s.family_id, s.child_id, (s.decided_at at time zone tz)::date, null::integer,
-             (s.status = 'accepted')::integer::numeric, 1::numeric, s.skill, s.difficulty, null::text, null::text, null::text, null::text, null::text
+             (s.status = 'accepted')::integer::numeric, 1::numeric, s.skill, s.difficulty, null::text, null::text, null::text, null::text, null::text, null::text
         from public.clinic_task_suggestions s
        where s.status in ('accepted', 'declined') and (s.decided_at at time zone tz)::date between p_from and p_to;
   elsif p_metric = 'clinic_active' then
     return query
       select d.user_id, null::uuid, d.day, null::integer, 1::numeric, 1::numeric,
-             null::text, null::text, null::text, null::text, d.app, u.platform, u.app_version
+             null::text, null::text, null::text, null::text, d.app, u.platform, u.app_version, null::text
         from public.activity_days d
         join public.clinicians c on c.id = d.user_id
         left join public.user_activity u on u.user_id = d.user_id and u.app = d.app
@@ -295,14 +367,14 @@ begin
   elsif p_metric = 'clinic_feature_use' then
     return query
       select e.user_id, null::uuid, (e.occurred_at at time zone tz)::date, null::integer, 1::numeric, 1::numeric,
-             null::text, null::text, null::text, e.event, e.app, e.platform, e.app_version
+             null::text, null::text, null::text, e.event, e.app, e.platform, e.app_version, null::text
         from public.app_events e join public.clinicians c on c.id = e.user_id
        where e.app = 'clinic' and e.event <> 'app.open' and (e.occurred_at at time zone tz)::date between p_from and p_to;
   elsif p_metric = 'behavior_count' and public.analysis_behavior_on() then
     -- yalnız ebeveynin kendi kaydı; metin alanları ve ses okunmaz
     return query
       select b.family_id, b.child_id, (b.occurred_at at time zone tz)::date, extract(hour from b.occurred_at at time zone tz)::integer,
-             1::numeric, 1::numeric, null::text, null::text, b.day_part, b.intensity::text, null::text, null::text, null::text
+             1::numeric, 1::numeric, null::text, null::text, b.day_part, b.intensity::text, null::text, null::text, null::text, case when public.analysis_topics_on() then public.analysis_topic('behavior', b.behavior, null) end
         from public.abc_events b
        where (b.occurred_at at time zone tz)::date between p_from and p_to;
   end if;
@@ -319,7 +391,7 @@ revoke execute on function public.analysis_hour(integer) from public, anon, auth
 -- Ham satır + bütün kırılımlar (istemciye kapalı). Ekip ve deneme hesapları burada düşer. Aile bilgisi bir kez hesaplanır, satıra eklenir.
 create or replace function public.analysis_wide(p_metric text, p_from date, p_to date)
 returns table (who uuid, child uuid, day date, num numeric, den numeric, week text, month text, weekday text, hour text, part text, skill text,
-               difficulty text, kind text, app text, platform text, version text, age_band text, kids text, tenure text, linked text, plan text)
+               difficulty text, kind text, app text, platform text, version text, age_band text, kids text, tenure text, linked text, plan text, topic text)
 language plpgsql stable security definer set search_path = '' as $$
 declare
   tz constant text := 'Europe/Istanbul';
@@ -343,7 +415,7 @@ begin
       select r.who, r.child, r.day, r.num, r.den, (r.day - (extract(isodow from r.day)::integer - 1))::text, to_char(r.day, 'YYYY-MM'), extract(isodow from r.day)::text,
              public.analysis_hour(r.hr), r.part, r.skill, r.difficulty, r.kind, r.app, r.platform, r.version, kid.band, fam.kids,
              case when r.day - fam.since < 7 then '1' when r.day - fam.since < 28 then '2' when r.day - fam.since < 91 then '3' else '4' end,
-             case when coalesce(fam.spans @> r.day, false) then 'yes' else 'no' end, fam.plan
+             case when coalesce(fam.spans @> r.day, false) then 'yes' else 'no' end, fam.plan, r.topic
         from public.analysis_facts(p_metric, p_from, p_to) r join fam on fam.id = r.who left join kid on kid.id = r.child;
   else
     return query
@@ -351,7 +423,7 @@ begin
         select c.id, (c.created_at at time zone tz)::date as since from public.clinicians c where not public.is_internal('clinic', c.clinic_id))
       select r.who, r.child, r.day, r.num, r.den, (r.day - (extract(isodow from r.day)::integer - 1))::text, to_char(r.day, 'YYYY-MM'), extract(isodow from r.day)::text,
              public.analysis_hour(r.hr), r.part, r.skill, r.difficulty, r.kind, r.app, r.platform, r.version, null::text, null::text,
-             case when r.day - ok.since < 7 then '1' when r.day - ok.since < 28 then '2' when r.day - ok.since < 91 then '3' else '4' end, null::text, null::text
+             case when r.day - ok.since < 7 then '1' when r.day - ok.since < 28 then '2' when r.day - ok.since < 91 then '3' else '4' end, null::text, null::text, null::text
         from public.analysis_facts(p_metric, p_from, p_to) r join ok on ok.id = r.who;
   end if;
 end $$;

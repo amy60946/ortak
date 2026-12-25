@@ -250,7 +250,7 @@ Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle an
 - Dönen her hücre en az 10 ayrı aileye (Moyo Mercek ölçümlerinde uzmana) dayanır; altı `hidden = true`, değeri boş. Eşik `app_config.analysis.min_cell` ile yükseltilir, 10'un altına inmez.
 - Tek hücre gizliyse toplamdan çıkarılarak bulunamasın diye en küçük ikinci hücre de gizlenir. Kişi sayısı 5'in katına aşağı yuvarlanır.
 - En çok 3 süzgeç. Süzgecin dışında 1–9 aile kalıyorsa sonuç hiç verilmez (`blocked`); hafta seçimi pazartesiye yaslanır (iki sorgunun farkından kişi bulunamaz).
-- Başlık, açıklama, not, ileti, ad ve e-posta okunmaz. Tanışmadaki dokuz hassas yanıt ve uzmanın davranış ölçümleri (`behavior_incidents`) hiçbir ölçümde yoktur.
+- Açıklama, not, ileti, ad ve e-posta okunmaz. Rutin başlığı ve ebeveynin davranış yazısı da okunmaz; yalnız `topics` kilidi açılırsa konu adına çevrilir (bkz. "Platform analizi"). Tanışmadaki dokuz hassas yanıt ve uzmanın davranış ölçümleri (`behavior_incidents`) hiçbir ölçümde yoktur.
 - Ebeveynin davranış kaydı ölçümü (`behavior_count`) `app_config.analysis.behavior = true` olana kadar kilitlidir (hint `legal_pending`); yeni aydınlatma metni yayımlanınca açılır.
 - Ekip ve deneme hesapları sayılmaz: panel yöneticisinin üyesi olduğu ya da elle işaretlenen (`internal_accounts`) aile ve klinik.
 
@@ -259,11 +259,11 @@ Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle an
 | `admin_analysis_catalog()` | owner | `{on, min_cell, nudges:{anahtar: ad}, metrics:[{metric, label, unit (pct / count / hours / people), who (family / clinician), dims, locked}]}` |
 | `admin_analysis(metric, by, split, filters, from, to)` | owner | `{metric, label, unit, who, by, split, from, to, min_cell, blocked, total:{value, people, hidden}, rows:[{b, s, value, people, hidden}]}`; `filters` `{"boyut": "değer"}` |
 | `admin_set_internal(kind, id, on, reason)` / `admin_is_internal(kind, id)` | owner / okur | "Test hesabı" işareti (`family` / `clinic`); `{marked, internal}` |
-| `admin_insights(view)` | owner | `open` / `closed`: `{items:[{id, rule_key, rule, category, level, title, body, action, evidence, n, link, status, note, first_seen, last_seen, seen_count, resolved_at, reopened_at, snooze_until, rank, measure, steps, team, gain, strength, measuring}], last_run (+ `ms`, `brief`), data:{families, clinicians, days}}` |
+| `admin_insights(view)` | owner | `open` / `closed`: `{items:[{id, rule_key, rule, category, level, title, body, action, evidence, n, link, status, note, first_seen, last_seen, seen_count, resolved_at, reopened_at, snooze_until, rank, measure, steps, team, gain, strength, measuring, options, rice}], last_run (+ `ms`, `brief`), data:{families, clinicians, days}}` |
 | `admin_insight_set(id, status, reason, days)` | owner | `new` / `planned` / `done` / `snoozed` (gün) / `dismissed` (yararsız; bir daha çıkmaz) |
 | `admin_insight_run(reason)` | owner | Şimdi çalıştır (dakikada en çok bir) |
 | `admin_insight_rules()` / `admin_insight_rule_set(key, enabled, min, reason)` | owner | Kural listesi (`useful`, `dismissed` sayılarıyla); aç/kapat, en az örnek |
-| `admin_analysis_switch(key, on, reason)` | owner | `on` ana anahtar; `behavior` davranış sayıları (yalnız `panel_access.legal_ready` iken) |
+| `admin_analysis_switch(key, on, reason)` | owner | `on` ana anahtar; `behavior` davranış sayıları (yalnız `panel_access.legal_ready` iken); `topics` konu sınıflamasında yazının okunması (yalnız `analysis.topics_legal` iken) |
 | `admin_analysis_read(metric)` | owner | Okuma: `{state ok/few, size flat/small/clear, tone, now, before, diff, text, driver, mix, week, weeks, dims:[{dim, rows:[{val, before, now, effect, mix, people, hidden}]}], gaps, context}` |
 | `admin_analysis_sources()` | owner | Veri haritası: okunan tablolar ve satır sayıları, eksik alan oranları, hiç okunmayanlar, neyin hazır olduğu, kapasite |
 | `admin_insight_action(insight, done_on, reason)` / `admin_insight_actions()` / `admin_insight_action_cancel(id, reason)` | owner | Uygulanan iş ve dört hafta sonraki sonucu: `waiting` / `better` / `same` / `worse` / `no_data` |
@@ -287,7 +287,56 @@ Kayıt haftasına bağlı göstergelerde (kurulum, kalıcılık, satın alma) s�
 
 **Kapasite:** 3.000 aile ve 84 günlük kayıtla denendi (tarayıcıda çalışan deneme veritabanı): tablo 10 sn, okuma 15 sn, gece motoru 39 sn. Panel uçlarının süre sınırı 50 sn, gece işinin 120 sn. Veri haritası %70'te uyarır; o noktada günlük özet tablosuna geçilir.
 
-**Açma adımları (ertesi gün):** (1) PR'lar sırayla ana dala alınır, panel kendiliğinden yayına çıkar. (2) SQL Editor'de sırayla: `20261225090000_analysis.sql`, `20261225100000_insights.sql`, `20261225105000_analysis_engine.sql`, ardından destek dosyaları. (3) Panel → Ayarlar → "Analiz ve öneriler" → Aç. (4) Öneriler → "Şimdi çalıştır". (5) Panel → Analiz → Veri haritası: okunan kayıtlar ve hazır olanlar. Davranış sayıları v7 metinleri yayımlanana kadar açılamaz. Kapatmak aynı düğmeyle; öneriler silinmez.
+**Açma adımları (ertesi gün):** (1) PR'lar sırayla ana dala alınır, panel kendiliğinden yayına çıkar. (2) SQL Editor'de sırayla: `20261225090000_analysis.sql`, `20261225100000_insights.sql`, `20261225105000_analysis_engine.sql`, `20261225170000_platform_analysis.sql`, ardından destek dosyaları. (3) Panel → Ayarlar → "Analiz ve öneriler" → Aç. (4) Öneriler → "Şimdi çalıştır". (5) Panel → Analiz → Veri haritası: okunan kayıtlar ve hazır olanlar. Davranış sayıları v7 metinleri yayımlanana kadar açılamaz. Kapatmak aynı düğmeyle; öneriler silinmez.
+
+### Platform analizi (öneri `proposed/20261225170000_platform_analysis.sql`, 25 Aralık 2026; test `test_platform_analysis.sql`; **kapalı gelir**, ana anahtar `analysis.on`)
+
+Kullanıcı isteği (25 Aralık 2026): kullanıcı analizine ek olarak işlevlerin (rutin, hedef davranış ve ötekiler) ayrıntılı analizi, girdilerin kümelenmesi, toplu görünüm ve yorumdan öncelikli eylem planı. İleride öneri sisteminin kaynağı olacak; **şimdi değil**, hiçbir uygulama bu veriyi okumaz.
+
+**Panel:** Analiz → İşlevler (`analiz/islev/parent|clinic`), Konular (`analiz/konu/<konu>`), Eylem planı (`analiz/plan`).
+
+| Fonksiyon (owner) | Ne verir |
+|---|---|
+| `admin_platform(app)` | `{app, from, to, min_cell, enough, people, functions:[{key, label, kind habit/setup, needs, place, people, reach, prev, moved, again, days, stay, buy}], breadth:[{n, people, stay}]}`; app `parent` / `clinic` |
+| `admin_platform_groups(app, by)` | `{app, by, cells:[{fn, g, reach}]}`; `by` Moyo'da tenure / kids / linked, Moyo Mercek'te tenure |
+| `admin_platform_topics()` | `{from, to, min_cell, names, legal, labels, routines:[{topic, people, reach, rate, rest, state, prev, cells:[{age_band, part, rate, people, state}], why:{main, mix}, options}], behaviors}` |
+
+**İşlev haritası (dün biten 28 gün ve önceki 28 gün; konular Sayılar ve Öneriler ile aynı dönemi, son 4 tam haftayı okur):** *kullanan* = giren her 100 aile ya da uzmandan işlevi en az bir kez kullanan; *geri dönen* = ilk iki haftada kullananlardan sonraki iki haftada yine kullanan. Sınırlar %40 ve %50:
+
+| Kutu (`place`) | Kullanan | Geri dönen | Ne demek |
+|---|---|---|---|
+| `core` | yüksek | yüksek | koru |
+| `gem` | düşük | yüksek | görünür yap |
+| `drop` | yüksek | düşük | ikinci kullanım için neden koy ya da sadeleştir |
+| `weak` | düşük | düşük | gerekli mi diye bak, birleştir ya da kaldır |
+| `setup` / `few` / `none` / `off` | | | ara sıra gereken işlev / 10'dan az kullanan (sayı gizli) / tabanı yetersiz / özellik kapalı |
+
+Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban yalnız uzmanı olan ailelerdir; grup tablosu da aynı tabanı kullanır. Eğitim özelliği (`parent_training` bayrağı, 23 Kasım 2026'da kapatıldı) kapalıyken kısa dersler ve uzmanın verdiği eğitim `off` olur ve öneri üretmez; eğitim türündeki seçenekler "önce açılması gerekir" notuyla ve büyük iş olarak yazılır.
+
+`stay` ve `buy`: aynı sıklıkta giren hesaplar içinde, işlevi kullananla kullanmayan arasındaki kalma ve satın alma farkı. Birlikteliktir, neden sayılmaz; panel de öyle yazar.
+
+**Konu kümeleri:** `analysis_topics()` sabit sözlüğü rutinleri 16, davranış kayıtlarını 13 konuya ayırır; bulunamayan "Konusu bulunamayan" olur ve öneri üretmez. Dışarıya veri gitmez, yapay zekâ servisi kullanılmaz.
+- Kilit kapalıyken (`analysis.topics` = false) yalnız ailenin seçtiği **simge** kullanılır; rutin adı okunmaz, davranış konusu boştur.
+- Kilit açılınca rutin adı ve ebeveynin kendi davranış yazısı veritabanında konu adına çevrilir. Yazı saklanmaz, kopyalanmaz, hiçbir ekranda görünmez. Kilit, bunu anlatan yasal metin yayımlanmadan açılamaz (`analysis.topics_legal`; hint `legal_pending`). Davranış konuları ayrıca `analysis.behavior` ister.
+- Uzmanın yazdığı hedef davranışların **adı okunmaz**, yalnız kullanım sayısı vardır (`hukuk/23` 2.3). Konu düzeyi istenirse uzman eki değişmelidir.
+- Moyo Oyun'da oyun içi kullanım kaydı yoktur; ölçülen yalnız oyunun açılması, "Yaptım" ve çocuğun ödül isteğidir.
+
+**Sorun ve neden:** konu × yaş ve konu × gün bölümü öteki kırılımlarla birlikte denenir (aynı çoklu karşılaştırma düzeltmesi). Neden, yapılmayan adımların cevabından gelir: `hard`, `no_time`, `did_not_want`, `silent`. Bulgu `options` ile çıkar: yeni işlev, içerik, ebeveyn eğitimi, uzman tarafı, gelir fikri; her biri iş yükü ve ilgili pencereyle.
+
+**Öncelik (`rice`):** etkilenen hesap yüzdesi × etki (0,5–3) × güven (0,5 / 0,8 / 1) ÷ iş yükü (1 / 2 / 4). Kaynak: Intercom RICE. İş yükü tahmindir; karar kullanıcınındır. Panelde "Şimdi": iş yükü 1 ve puan ≥ 20; "Sırada": puan ≥ 10; gerisi "Sonra".
+
+**Kurallar:** `platform_gem`, `platform_drop`, `platform_fade`, `platform_unused`, `platform_value`, `platform_demand`, `platform_behavior`.
+
+**Sınırlar**
+- Hiçbir çıktı çocuğu değerlendirmez; tanı, puan ya da sıralama yoktur. Çıktı içeriğin ve ekranın nerede iyileşeceğini söyler.
+- Gelir fikirleri bütün ailelere aynı biçimde sunulacak paketlerdir. Zorlanan çocuğa ya da aileye göre satış, fiyat ya da reklam yapılmaz.
+- En az 10 aile kuralı, 5'in katına yuvarlama ve ekip hesaplarının çıkarılması yukarıdakiyle aynıdır.
+
+**Öneri sistemi için kayıt:** `platform_signals` her hafta konu × yaş için yalnız toplamı tutar (aile sayısı ≥ 10, oran, ötekilerin oranı, durum, neden). Kişi bilgisi yoktur, istemciye kapalıdır.
+
+**Doğruluk denemesi (25 Aralık 2026, uydurma veri, 400 aile):** yerleştirilen "ödev, 7–9 yaş" sorunu, az bulunan ama bırakılmayan işlev, denenip bırakılan işlev, satın almayla birlikte görülen işlev ve artan davranış konusu 14 denemenin 14'ünde bulundu; zayıf yerleştirilen azalma 14'te yaklaşık 8. Eşikler sıkılaştırıldıktan sonra sorunsuz 8 veri kümesinin hiçbirinde yanlış öneri çıkmadı. 3.000 ailede işlev haritası 0,6 sn, konular 21 sn, bütün gece motoru 78 sn (tarayıcıda çalışan deneme veritabanı).
+
+**Örnek alınan yöntemler:** Pendo (işlev benimseme genişliği ve derinliği) https://www.pendo.io/glossary/feature-adoption/ · Productboard ("gizli değer": az benimsenen, çok tutulan işlev) https://www.productboard.com/skills/feature-usage-deep-dive · Contentsquare (bulma ile değer ayrımı) https://contentsquare.com/guides/product-adoption/feature/ · Intercom RICE https://intercom.com/blog/rice-simple-prioritization-for-product-managers/ · Amplitude Personas (kümeleme) https://amplitude.com/docs/analytics/charts/personas/personas-clustering. Kendiliğinden kümeleme yerine sabit sözlük seçildi: aynı girdi hep aynı konuya düşer, adı okunur ve metin dışarı çıkmaz.
 
 ## Aile grupları ve destek erişimi (öneri `proposed/20261225110000_support_access.sql` ve `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; testler `test_support_access.sql`, `test_clinician_grants.sql`)
 

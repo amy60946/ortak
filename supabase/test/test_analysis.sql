@@ -115,8 +115,9 @@ select tst.check(public.analysis_min_cell() = 10, 'eşik 10''un altına inmez');
 -- işlevler hassas kaynaklara hiç bakmaz
 select tst.check(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and p.proname in ('analysis_facts', 'admin_analysis', 'analysis_metrics')
-    and p.prosrc ~ 'intake_answers|behavior_incidents|clinic_notes|clinic_shared_reports|clinic_session_records|public\.messages|audio_path|\.title|\.name'),
-  'tanışma yanıtı, uzman kaydı, mesaj ve ad okunmaz');
+    and replace(replace(p.prosrc, 'case when o.ok then x.title end', ''), 'case when public.analysis_topics_on() then public.analysis_topic(''behavior'', b.behavior, null) end', '')
+        ~ 'b\.behavior\M|intake_answers|behavior_incidents|clinic_notes|clinic_shared_reports|clinic_session_records|public\.messages|audio_path|\.title|\.name'),
+  'tanışma yanıtı, uzman kaydı, mesaj ve ad okunmaz; rutin adı ve davranış yazısı yalnız konu anahtarı açıkken');
 
 -- hesap silinince işaret kalmaz
 insert into public.families (id, name) values ('00000000-0000-4000-8000-00000000dead', 'Silinecek') on conflict do nothing;
