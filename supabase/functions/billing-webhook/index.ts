@@ -7,6 +7,7 @@
 // Secret'lar (Supabase → Edge Functions → Secrets): BILLING_WEBHOOK_SECRET (≥ 24 karakter),
 //   REVENUECAT_API_KEY (RevenueCat gizli anahtarı, sk_…; önerilir: durum her olayda RevenueCat'ten yeniden okunur,
 //   böylece olay sırası karışsa da ve "geri yükle" başka hesaba geçse de (TRANSFER) doğru yazılır),
+//   MEMBERSHIP_EMAILS=1 Moyo Mercek üyelik e-postalarını açar ("test": deneme satın almaları da; yoksa kapalı; RESEND_API_KEY + MAIL_FROM ister),
 //   BILLING_ALLOW_SANDBOX=1 yalnız denemede. "Verify JWT" kapalı (çağıran RevenueCat).
 // Ürün kimlikleri: parentapp.premium.monthly / parentapp.premium.yearly; ClinicApp com.clinicapp.uzman.{solo,clinic}.{monthly,yearly}
 //   (yalnız klinik sahibi; klinik yolu REVENUECAT_API_KEY ister; klinik = abone niteliği `clinic_id`, yoksa varsayılan alan).
@@ -14,6 +15,7 @@
 //   mağaza aboneliği bitince ezilmez.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { affectedUsers, clinicAttribute, clinicSubs, fromEvent, fromSubscriber, UUID, type Sub } from './state.ts';
+import { mailAllowed, mailRequest, membershipMail, priceNote } from './mail.ts';
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
@@ -114,6 +116,44 @@ async function apply(userId: string, sub: Sub | null): Promise<boolean> {
   return !error;
 }
 
+// Son ödenen tutar ve bekleyen plan değişikliği (yıllık yenileme bilgisi için, akislar.md 35.6). Hata ödeme kaydını bozmaz.
+async function notePrice(e: any): Promise<void> {
+  const n = priceNote(e);
+  if (!n || !UUID.test(String(e.app_user_id ?? ''))) return;
+  const { error } = await db.rpc('billing_price_note', {
+    p_external_id: `${e.app_user_id}:${n.productId}`, p_amount: n.amount, p_currency: n.currency, p_next_product: n.nextProduct,
+  });
+  if (error) console.error('tutar kaydı', error.code);
+}
+
+// Üyelik e-postası (sozlesme/akislar.md 35): kayıt başarıyla yazıldıktan sonra, yalnız kliniğe gerçekten bağlı abonelik için.
+// Hata webhook'u bozmaz: yalnız kod günlüğe düşer (adres ve içerik yazılmaz).
+async function sendMembershipMail(e: any): Promise<void> {
+  try {
+    const key = Deno.env.get('RESEND_API_KEY') ?? '', mailFrom = Deno.env.get('MAIL_FROM') ?? '';
+    if (!key || !mailFrom.includes('@') || !e.id || !mailAllowed(Deno.env.get('MEMBERSHIP_EMAILS') ?? '', e.environment)) return;
+    const mail = membershipMail(e, Date.now());
+    if (!mail || !UUID.test(String(e.app_user_id ?? ''))) return;
+    const { data: row } = await db.from('billing_subscriptions').select('clinic_id')
+      .eq('source', 'revenuecat').eq('external_id', `${e.app_user_id}:${mail.productId}`).maybeSingle();
+    if (!row) return;
+    if (mail.kind === 'ended' || mail.kind === 'refunded') {
+      // Klinikte süren başka bir ücretli abonelik varsa (ör. Pro'dan Klinik'e geçiş) "ücretsiz plana geçtin" denmez
+      const { data: other, error } = await db.from('billing_subscriptions').select('id').eq('clinic_id', row.clinic_id)
+        .in('status', ['active', 'canceled']).gt('period_end', new Date().toISOString()).limit(1);
+      if (error || other?.length) return;
+    }
+    const { data: owner } = await db.auth.admin.getUserById(e.app_user_id);
+    const to = owner?.user?.email;
+    if (!to) return;
+    const q = mailRequest(mail, { to, mailFrom, eventId: String(e.id), key });
+    const r = await fetch(q.url, { method: 'POST', headers: q.headers, body: JSON.stringify(q.body), signal: AbortSignal.timeout(10000) });
+    if (!r.ok) console.error('üyelik e-postası', mail.kind, r.status);
+  } catch (x) {
+    console.error('üyelik e-postası', (x as Error)?.name ?? 'hata');
+  }
+}
+
 Deno.serve(async (req) => {
   const secret = Deno.env.get('BILLING_WEBHOOK_SECRET') ?? '';
   if (req.method !== 'POST') return new Response('POST', { status: 405 });
@@ -144,6 +184,10 @@ Deno.serve(async (req) => {
       if (!sub) continue;
     }
     ok = (await apply(userId, sub)) && ok;
+  }
+  if (ok) {
+    await notePrice(e).catch(() => console.error('tutar kaydı'));
+    await sendMembershipMail(e);
   }
   return ok ? Response.json({ ok: true }) : Response.json({ error: 'kaydedilemedi' }, { status: 500 });
 });

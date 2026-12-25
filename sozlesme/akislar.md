@@ -375,7 +375,7 @@ ParentApp olayları (22 Ekim 2026): `app.open`, `screen.<tasks|review|progress|f
 
 ClinicApp olayları (ilk sürüm): `app.open`, `screen.home`, `screen.client` (`tab`), `screen.notifications`, `notification.open` (`kind`), `suggestion.send` (`n`), `suggestion.update`, `report.print`, `invite.family`, `invite.team`, `team.join`, `abc.play`, `onboarding.done` / `onboarding.skip` (`step`; ilk kullanım rehberi, 26 Ekim 2026), `invite.share` (`channel`), `invite.email` (`sent`, `reason`; sistem e-postası, 26 Ekim 2026), `survey.done` (`intent`, `profession`) / `survey.skip` (`step`) (karşılama anketi, 27 Ekim 2026), `plan.goal` (`edit`), `plan.module` (`edit`), `plan.package`, `plan.publish`, `verification.submit` (`profession`, `check`) (26 Ekim 2026); `sample.open`, `sample.tour` (`step`, kapatıldığı adım), `sample.hide` (listeden kaldırıldı), `start.hide` (örnek aile ve "Başlarken"), `export.abc` / `export.routine` (`rows`; CSV, dosya cihazda oluşur), `report.note_copy` (ilerleme notu), `settings.profile`, `settings.clinic`, `client.label` (28 Ekim 2026, Joon referanslı yeniden düzen). Takip planı yeniden tasarımı (2 Kasım 2026): `plan.routine_goal` (`link`), `plan.template_save` (`shared`, `modules`), `plan.template_apply` (`modules`, `routines`), `suggestion.change` (`n`, `remove`); `plan.publish`'e `drafts`, `plan`; `suggestion.routine` / `suggestion.send`'e `draft`, `from`. `screen.client`'te örnek ailede `sample: true`.
 
-GameApp olayları (`track_events('child', …)`, 2 Kasım 2026; çocuk oyunu, anonim çocuk oturumu; **görev başlığı, ebeveyn notu, mesaj, ad gibi serbest metin gönderilmez** — istemci süzgeci `Logic/Analytics/Telemetry`: özellik değeri yalnız sayı, doğru/yanlış ya da `^[a-z0-9_.:-]{1,40}$` kimlik; aynı olay aynı oturumda tek satırda `n` ile sayılır; çağrı ≤ 50, istemci günlük üst sınırı 500; oturum `track_session('child', ios|web, sürüm)` açılışta ve 5 dk'dan uzun aradan sonra öne gelişte): `app.open` (`first_screen_ms`, `signed_in`; ilk ekrana kadar süre), `app.first_touch` (`ms`), `screen.<ad>` (`login`, `petselect`, `map`, `home`, `tasks`, `shop`, `wardrobe`, `minigame`, `garden`, `album`, `settings`, `decorate`, `festival`, `lighthouse`, `mail` …), `act.<sayaç>` (`n`; oyun içi eylem sayaçlarıyla aynı adlar: `pet_fed`, `pet_washed`, `pet_played` (K2 B: tamamlanan top oyunu), `pet_petted` (okşama), `quest_claimed` (K1 A), `home_entered`, `item_bought`, `minigames_played`, `runner_played`, `runner_finished`, `reward_requested`, `mail_sent`, `stone_placed`, `hut_built`, `gift_opened`, `tasks_approved` …), `guide.step` (`step`: rehber adımı kimliği, ör. `feed`), `level.up` (`level`), `task.done` / `task.cant` (`routine`: rutin adımı mı), `tips.off` / `tips.on` (K6 A: ipuçlarını kapatma/açma), `quest.claim` (`quest`: oyun görevi kimliği, ör. `dq_wash_1`; K1 A: biten görevin ödülü "Al" ile alındı). Sahte arka uçta (deneme kodları) hiçbir şey gönderilmez.
+GameApp olayları (`track_events('child', …)`, 2 Kasım 2026; çocuk oyunu, anonim çocuk oturumu; **görev başlığı, ebeveyn notu, mesaj, ad gibi serbest metin gönderilmez** — istemci süzgeci `Logic/Analytics/Telemetry`: özellik değeri yalnız sayı, doğru/yanlış ya da `^[a-z0-9_.:-]{1,40}$` kimlik; aynı olay aynı oturumda tek satırda `n` ile sayılır; çağrı ≤ 50, istemci günlük üst sınırı 500; oturum `track_session('child', ios|web, sürüm)` açılışta ve 5 dk'dan uzun aradan sonra öne gelişte): `app.open` (`first_screen_ms`, `signed_in`; ilk ekrana kadar süre), `app.first_touch` (`ms`), `screen.<ad>` (`login`, `petselect`, `map`, `home`, `tasks`, `shop`, `wardrobe`, `minigame`, `garden`, `album`, `settings`, `decorate`, `festival`, `lighthouse`, `mail`, `cards`, `friend` …), `act.<sayaç>` (`n`; oyun içi eylem sayaçlarıyla aynı adlar: `pet_fed`, `pet_washed`, `pet_played` (K2 B: tamamlanan top oyunu), `pet_petted` (okşama), `quest_claimed` (K1 A), `home_entered`, `item_bought`, `minigames_played`, `runner_played`, `runner_finished`, `reward_requested`, `mail_sent`, `stone_placed`, `hut_built`, `gift_opened`, `tasks_approved` …), `guide.step` (`step`: rehber adımı kimliği, ör. `feed`), `level.up` (`level`), `task.done` / `task.cant` (`routine`: rutin adımı mı), `tips.off` / `tips.on` (K6 A: ipuçlarını kapatma/açma), `quest.claim` (`quest`: oyun görevi kimliği, ör. `dq_wash_1`; K1 A: biten görevin ödülü "Al" ile alındı). Sahte arka uçta (deneme kodları) hiçbir şey gönderilmez.
 
 ClinicApp olayları (18 Kasım 2026; yüzen alt menü, iptal öncesi akış ve cihazda hatırlatmalar; bölüm 25–26 aşama 1): `tabbar.switch` (`to`: clients/calendar/library/settings); `membership.cancel_open`, `membership.cancel_reason` (`reason`: few_clients/expensive/team_small/families/pause/feature/switching/problem/other), `membership.cancel_alt` (`reason`, `action`: solo/monthly/yearly/help/support), `membership.cancel_exit` (`step`: reason/alt, `reason`; soru atlandıysa boş), `membership.resume`, `membership.billing_fix`; `nudge.plan` (`n`), `nudge.open` (`type`: invite_none/invite_expiring/training_none/training_draft/trial_ending), `nudge.pause`, `nudge.holdout`. Serbest metin toplanmaz; neden yalnız listedeki anahtardır.
 
@@ -390,6 +390,85 @@ ClinicApp olayları (7 Aralık 2026; kullanıcının 03&06-12 listesi, önizleme
 ClinicApp olayları (7 Aralık 2026; yeni görünüm: çekmece, yan panel, açılış, görünüm ayarı, takvim görünümleri; çalışma dalında): `drawer.open`, `drawer.go` (`to`: clients / calendar / library / settings / client / sample / invites / invite / help / search; yan panelde de aynı olay), `drawer.quick` (`open`; "Hızlı erişim" daraltıldı / açıldı), `panel.toggle` (`open`; web yan paneli), `launch.open` (`to`: client / clients / sample; uygulama açılışında gidilen yer), `invite.drawer` (çekmecedeki "+"; `invite.header` Danışanlar başlığındaki düğme, 1 Aralık), `starter.invite`, `starter.tour` (danışanı olmayan hesapta örnek aile kartı), `settings.appearance` (`mode`: system / light / dark), `settings.accounts` (Hesap'ta hesap seçici), `calendar.view` (`view`: list / day / multi / month / week; `wide`). `tabbar.switch` artık gönderilmez (alt ana menü kalktı). Hiçbirinde ad, e-posta ya da danışan kimliği yok.
 
 ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu indirme bağlantısı paylaşım menüsüyle), `device.download_here` ("Bu cihaza indir"), `device.code_qr` (giriş kodunun QR'ı açıldı), `device.more` (bağlı çocukta "Başka bir cihaza da kur"), `settings.password` (şifre değişti), `settings.feedback` (Aile › Hesap › Geri bildirim gönder; destek sayfası açıldı, 15 Aralık 2026).
+
+### 9.1 Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
+
+> Oguz onayladı (25 Aralık 2026): Sentry gibi yeni bir şirket yerine kendi hata kaydımız. Amaç: Moyo ya da Moyo Mercek'te bir ekran bozulunca panelde görmek. Panel tarafı `admin.md` "Uygulama hata kaydı", sabit değerler `durumlar.md` P25.
+
+**Ne gönderilir:** `track_app_errors(p_app, p_platform, p_errors)`; `p_app` `parent` / `clinic`, `p_platform` `ios` / `android` / `web`, `p_errors` en çok 20 satır:
+`{"day", "version", "build", "os", "screen", "kind", "cls", "place"}`. Hepsi hatanın **olduğu andaki** değerdir (gönderim sonraki açılışta olabilir).
+
+| Alan | Uygulama nereden alır |
+|---|---|
+| `day` | Türkiye günü `YYYY-AA-GG`. Saat gönderilmez |
+| `version`, `build` | Mağaza sürümü ve derleme numarası. Web'de `build` = yayın günü `YYYYAAGG` (derlerken yazılır). Okunamazsa `build` 0 |
+| `os` | Yalnız ana sürüm: iOS `parseInt(Platform.Version)`, Android `Platform.constants.Release`'in ilk sayısı (API düzeyi değil). Web'de gönderilmez |
+| `screen` | O an açık ekranın adı, parametresiz; yalnız `app_error_screens()` listesindekiler (Moyo: rota adı, Türkçe harfsiz `Uzmanim`, `Gelisim`; Mercek: `clients`, `client_report` …). Liste dışı `other` yazılır; yeni ekran eklenince liste küçük bir SQL ile uzar |
+| `kind` | `screen` = `ScreenGuard` yakaladı; `uncaught` = yakalanmamış hata (`ErrorUtils.setGlobalHandler`, web'de `error` ve `unhandledrejection`; önceki işleyici çağrılmaya devam eder); `server` = beklenmeyen sunucu hatası |
+| `cls` | `error.name` listedeyse o; değilse `other`. Sunucu çağrısında `timeout` (57014, 408, 504, iptal), `permission` (42501, 401, 403), `missing` (PGRST202, PGRST205, 42883, 42P01, 404), `invalid` (22…, 23…, 400, 422), `rate_limit` (429), `server` (kalanlar) |
+| `place` | Kendi kodumuzdaki ilk işlev ya da bileşen adı (`RoutineCard`, `saveTask`); React ve React Native adları ve `anonymous` atlanır. Sunucu çağrısında işlevin ya da tablonun adı, Edge Function için `edge_<ad>` (tire yerine alt çizgi) |
+
+**Gönderilmez:** hata iletisi (`error.message`), yığının kendisi, adres ve parametre, istek ya da yanıt içeriği, ekran görüntüsü, kullanıcı / aile / çocuk / danışan / klinik / oturum / cihaz kimliği. Sunucu başka alan gelse de okumaz; IP yazmaz.
+
+**Kurallar**
+1. Bayrak `app_errors` (`client_config().flags`; yoksa kapalı). Kapalıyken uygulama hiçbir şey biriktirmez ve göndermez; bekleyen kuyruğu siler.
+2. Aynı hata (`kind` + `cls` + `place` + `screen`) bir açılışta **bir kez** gönderilir; sayaç bu yüzden "kaç açılışta görüldü" demektir.
+3. Önce cihaza yazılır (en çok 20 satır), sonra gönderilir: uygulama kapanırsa kayıt sonraki açılışta gider. Girişten önceki hata girişten sonra gider. 7 günden eski satır atılır. Dönüş ne olursa olsun (0 dahil) gönderilen satır silinir; yalnız bağlantı hatasında kalır.
+4. Bağlantı yokluğu ve sunucunun bilerek döndürdüğü iletiler (P0001, "kota doldu" gibi) hata sayılmaz, gönderilmez. Kaydın kendi hatası kaydedilmez ve kullanıcıya gösterilmez.
+5. İşlev adları korunmalı: mağaza derlemelerinde korunur (Hermes, `--minify false`). **Web'de** Metro ayarına `keep_fnames` ve `keep_classnames` konur; yoksa adlar her yayında değişir ve her hata yeni sayılır.
+6. "Bu ekran açılamadı" ekranı ve metni değişmez.
+
+### 9.2 Yeni sayım (cv 2): alışkanlık ve huni için eksik kayıtlar (25 Aralık 2026; Oguz: "En çok kullanılan ... yetersiz")
+
+> Okuyan taraf: `migrations/20261225190000_usage_habits.sql` (Alışkanlıklar) ve `migrations/20261225200000_funnel_stages.sql` (Huni). Sunucuda yeni tablo ya da RPC gerekmez; olaylar bugünkü `track_events` ile gider. Uygulamalar bunu sonraki sürümlerine koyar; ayrı sürüm çıkarılmaz.
+> Neden: Moyo'da bugün Ben, Uzmanım ve onay ekranı hiç kaydedilmiyor (`track.ts` ekran listesinde yeni adları yok); öne gelen uygulamada açık duran ekran da yeniden yazılmıyor. Bu yüzden "Gelişim'e ne sıklıkla bakılıyor" bugün olduğundan az görünür.
+
+**Üç uygulama için ortak kural**
+
+1. `app.open` olayına `cv: 2` eklenir (sayı). Panel yeni satırların oranını yalnız bunu gönderen hesaplara böler; eski sürümde kalan hesap oranı düşürmez. Sözleşme ileride büyürse `cv: 3` olur.
+2. Uygulama **arka plandan** öne döndüğünde açık olan ekran yeniden `screen.<ad>` olarak yazılır. Yalnız izin penceresi, bildirim merkezi ya da uygulama değiştirici açılıp kapandıysa (iPhone'da `inactive`, arka plana hiç geçmeden) hiçbir şey yazılmaz; yoksa sahte ziyaret oluşur. Aynı oturumda aynı ekran üst üste yazılmaz (bugünkü gibi).
+   **Ziyareti uygulama değil panel tanımlar, üç üründe aynı:** aynı hesabın iki kaydı arasında 30 dakikadan uzun ara varsa yeni ziyaret. Uygulamaların kendi `session_id` yenileme süresi (Moyo 60 saniye, Moyo Oyun 5 dakika) ve `app.open` sayısı ziyaret sayımında kullanılmaz; bu yüzden değiştirilmesi gerekmez.
+3. Oturum açıldıktan sonraki gezinmede her ekranın bir adı olur (karşılama, giriş ve kayıt ekranları sayılmaz; hesap yokken kayıt gönderilmez). Listede olmayan ekran sessizce atlanmaz: test, gezinmedeki adlarla listeyi karşılaştırır ve eksikte kırılır.
+4. Ad, başlık, not, ileti, çocuk adı, rapor içeriği yazılmaz. Özellik yalnız sayı, doğru/yanlış ya da kısa sabit kimliktir. Dış araç ve reklam kimliği yoktur.
+5. Örnek veride gezerken (`sample`) olay ya hiç yazılmaz ya da `sample: true` taşır; panel bunları saymaz.
+
+**Moyo (`parent`)**
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `screen.me` | Ben sekmesi | |
+| `screen.expert` | Uzmanım sekmesi | |
+| `screen.review` | Onay ekranı (gezinmede `Review`; listede hâlâ `İnceleme` yazıyor) | |
+| `screen.routine`, `screen.routine_chart` | Hazır rutin ayrıntısı, rutin tablosu | |
+| `screen.care_plan`, `screen.report` | Takip planı, uzmanın gönderdiği rapor | |
+| `screen.stones`, `screen.gift_shop`, `screen.clinician`, `screen.training`, `screen.lesson`, `screen.incident`, `screen.intake`, `screen.invite`, `screen.notification_settings`, `screen.setup`, `screen.device_setup`, `screen.guest_pass`, `screen.password_change`, `screen.delete_account`, `screen.legal` | Kalan ekranlar (alt ekranlar bir üst adla: `TrainingPlayer`, `TrainingTask`, `TrainingTodo` → `training`; `LegalDocs`, `LegalText`, `LegalUpdate`, `Kvkk` → `legal`) | |
+| `progress.week` | Gelişim'de hafta değişti | `dir`: -1 / 1 |
+
+Üyelik ekranı bugün kapalı bayrakta. Açılacağı sürümde şunlar da eklenir: `paywall.plan` (`plan`), `paywall.checkout`, `paywall.checkout_cancel`, `paywall.checkout_fail` (`code`).
+
+**Moyo Mercek (`clinic`)**
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `membership.checkout` | Paket seçildi, mağaza ödeme penceresi açılıyor | `plan` |
+| `membership.checkout_cancel` | Kullanıcı mağaza penceresini kapattı | `plan` |
+| `membership.checkout_fail` | Mağaza hata döndürdü ya da pencere hiç açılamadı; bu yüzden önünde `membership.checkout` olmayabilir. Onay bekleyen ödeme hata yazmaz | `plan`, `code` (mağaza kütüphanesinin kısa hata kimliği ya da `not_connected` / `unavailable`; hata metni yazılmaz) |
+| `screen.onboarding` | Yasal onay ve karşılama anketi | |
+| `screen.home` | Danışanlar ekranı gerçekten göründü (cv 1 her açılışta yazıyordu; ikisi kıyaslanmaz) | |
+| `screen.library`, `screen.settings` | Alt menü ya da çekmeceden bu bölüme geçildi | |
+
+`membership.choose` ve `membership.purchased` aynen kalır. `membership.checkout` yalnız mağaza penceresi gerçekten açılırken yazılır; huninin ödeme adımı yalnız onu sayar. Telefonda Seanslar ve Danışan bilgileri (`screen.client` `tab`: sessions, details) cv 2'den önce yazılmıyordu, eski sürümle kıyaslanmaz. Örnek ailede danışan işleri `sample: true` taşır; davet, üyelik, ayar ve menü olayları taşımaz çünkü örnek aileye bağlı değildir.
+
+**Moyo Oyun (`child`)**
+
+Çocuk uygulaması: yalnız kimliksiz toplam için, dış araç yok, yeni kişisel alan yok.
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `app.open` | bugünkü gibi | + `cv`: 2 |
+| `game.play` | Bir küçük oyun başladı | `game`: oyunun sabit kimliği. Liste: `runner`, `cards`, `coconut`, `cave`, `swim`, `dive`, `hike`, `ski`, `surf`, `fishing`, `sand`, `lighthouse`, `festival`. Skor, süre ve başarı yazılmaz. Yeni oyun eklenince önce buraya ve `usage_games()` listesine eklenir |
+
+Rehber, bakım, coin ve görev kayıtları bugün yeterli; başka ek istenmiyor.
 
 ## 10. Uzman başlatır: aile davet bağlantısı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
@@ -416,9 +495,13 @@ Karar (kullanıcı isteği 26 Ekim): akışı uzman başlatır. Uzman isterse ö
 | 8 | [S] | 3 günde kimse bağlamadıysa uzmana bir kez `invite_expired`. Zamanlayıcı (pg_cron, 15 dk) ya da ClinicApp açılışında. | `clinic_invites_expire()` / `clinic_invites_sweep()` |
 | 9 | [K] | Davetlerim: durum (gönderildi / açıldı / kayıt oldu / paylaşıldı / süresi doldu / iptal / aile reddetti; kayıt olup 30 günde paylaşmayan da "süresi doldu") + e-posta durumu (gönderildi / gönderilemedi), e-postayı yeniden gönder, iptal. Sahip bütün ekibin istatistiğini görür (reddeden aile "kayıt" sayılmaz). | `clinic_invites_list(gün)`, `clinic_invite_stats(gün)`, `clinic_invite_mark(code, null, true)` |
 
-**Uzman doğrulanmaz uyarısı (ParentApp, davet ekranında, kullanıcı kararı 26 Ekim 2026; metin sürümü `uzman-paylasim-v1`, `hukuk_notlari.md` 3F):**
-> ClinicApp uzmanların kimliğini ve mesleki belgelerini doğrulamaz. Çocuğunun bilgilerini paylaşmadan önce bu uzmanı gerçek hayatta tanıdığından ve davetin ondan geldiğinden emin ol. Emin değilsen paylaşma; uzmanını bildiğin bir yoldan arayıp sor. Paylaşımı istediğin an Uzmanım bölümünden durdurabilirsin.
+**Uzman doğrulanmaz uyarısı (ParentApp, davet ekranında, kullanıcı kararı 26 Ekim 2026; metin sürümü `uzman-paylasim-v2`, 24 Aralık 2026'ya kadar `-v1`, `hukuk_notlari.md` 3F):**
 > ☐ Bu uzmanı tanıyorum ve çocuğun velisiyim (yasal temsilcisiyim).
+> Moyo uzmanın kimliğini ve mesleki yetkisini doğrulamaz; davet edenin uzmanın olduğundan emin ol.
+
+v2'de ayrı uyarı kutusu yok, cümle rıza ayrıntısının sonundadır (parent-app#122); zaten bağlı uzmana başka çocuk eklerken yalnız ilk yarısı görünür. Ekranda açık duranlar: açık rıza cümlesi, işaretsiz veli kutusu ("Bu uzmanı tanıyorum ve çocuğun velisiyim (yasal temsilcisiyim)."), "Onayla ve paylaş", ret yolu. Cümle: "[Çocuk]'ın takibi için Takip Bilgileri'ni [uzman] ve kliniğiyle paylaşmaya açık rıza veriyorum." (ek ada göre değişir). **"Takip Bilgileri" tanımlı terimdir:** cümlede düz metin gibi yazılır; tanımı cümledeki altı çizili "açık rıza"ya dokununca, kutudan ve düğmeden önce açılır (ayrı "Ayrıntılı liste" bağlantısı yok; Oguz, 24 Aralık 2026); tanım "Uzman görür" altında yazanlarla sınırlı kapalı listedir, "bunlarla sınırlı olmamak üzere" yazılmaz (Kurul 20.05.2020, 2020/404). Sesli notlar cümlede değil tanımda yazar: "Davranış kaydına senin eklediğin sesli notlar. Moyo kendiliğinden ses kaydetmez; mikrofon yalnız sen kayda bastığında açılır." İçinde: tanım, kim görür, uzman ne görür / görmez / yapabilir, paylaşımı durdurma, uzmanın kimliği; liste rızanın parçasıdır, değişirse sürüm artar.
+
+Davetteki çocuk (24 Aralık 2026): otomatik eşleştirme yok, seçim ebeveynin. Uzmanın yazdığı ad kayıtlı bir çocukla aynıysa o çocuk seçili gelir, değilse hiçbiri seçili gelmez; ailede çocuk yoksa "yeni çocuk" açık gelir. Aynı adla yeni kayıt istenirse sunucu durdurur (`duplicate_child`), ebeveyn kayıtlı olanı seçer ya da yine de ekler. "Önceki uzmanın kayıtlarını da paylaş" yalnız daha önce başka uzmanla paylaşılmış çocukta sorulur.
 
 Çocuk önerisi (kullanıcı kararı 26 Ekim 2026): yalnız ad/takma ad (≤ 40) + yaş grubu; doğum günü, cinsiyet, fotoğraf alınmaz. Açılış sayfası (`invite-info`), mesaj metni ve daveti bağlamamış aile göremez; yalnız daveti kendi ailesine bağlamış ebeveyn (`claim_clinic_invite`, `family_pending_invites`, `clinic_invite_preview`). Davet kullanılınca, iptal edilince, 3 günde bağlanmayınca ya da bağlandıktan 30 gün sonra silinir; kullanılmadan biten davetin taslak planı bir hafta sonra silinir. Davetle oluşan çocukta yaş grubu (`age_band`): doğum günü verildiyse boş (doğum gününden otomatik), verilmediyse önerilen grup aynen (K/A/B/C; 26 Ekim denetimi, eskiden K→A, C→B). Uzmanın kendi notu (`label`) hiçbir aile yanıtında dönmez; paylaşımdaki not yalnız kliniğin okuyabildiği `clinic_link_labels` tablosundadır (aile `clinic_links`'ten okuyamaz).
 
@@ -583,7 +666,7 @@ Kullanıcı kararları (27 Ekim 2026): önce kayıt, sonra sorular; akış kısa
 | 4 | Aile soruları | Giriş ekranı ("Seni ve aileni tanıyalım", ne kadar sürer, ne işe yarar), ana hedef, diğer hedefler (ana hedef burada tekrar edilmez), bizi nereden duydun, kısa giriş, üç sıklık sorusu (araya bir "yalnız değilsin" ekranı). Her yanıt hemen kaydedilir. **Her soru atlanabilir** (kullanıcı kararı 20 Kasım 2026, `hukuk_notlari.md` "Kullanıcının hukuk kararları" 7): sağ üst köşede küçük "Geç"; atlanan soru yanıtsız kalır (satır yazılmaz), olay `intake.skip`. 7a ve 11 için de geçerli. | `intake_answers` (`child_id` boş) |
 | 5 | Sıradaki | "Çocuğunu ekle" · "Kodla aileye katıl". | — |
 | 6a | Çocuk ekle | Uzman daveti bekliyorsa davet ekranı (öneri dolu, uyarı + veli beyanı, `family_accept_invite`); yoksa ad, cinsiyet, doğum günü, simge ya da ebeveynin fotoğraflarından fotoğraf (`photo:<yol>`, durumlar.md). | `children` (+ Storage `mail/<aile>/avatars/`) |
-| 7a | Çocuk soruları | Çocuğu ekleyen ebeveyn yanıtlar (düzen, uzmanlar, geçen hafta 8 sıklık sorusu, hedefler, ilgi alanları, motive edenler). 14 Kasım 2026'dan önce tanı ve ilaç soruları da vardı (isteğe bağlı, rıza satırı); kalktı, sunucu bu iki soruya yanıt yazmaz. | `intake_answers` (`child_id`) |
+| 7a | Çocuk soruları | Çocuğu ekleyen ebeveyn yanıtlar (düzen, uzmanlar, geçen hafta 8 sıklık sorusu, hedefler, ilgi alanları, motive edenler). Bayrak `intake_sensitive_consent` açıkken uzman ve sıklık sorularından önce izin ekranı gelir (bölüm 36). 14 Kasım 2026'dan önce tanı ve ilaç soruları da vardı (isteğe bağlı, rıza satırı); kalktı, sunucu bu iki soruya yanıt yazmaz. | `intake_answers` (`child_id`) |
 | 8a | Çocukların | Adlar (düzenlenebilir), "Sonra başka çocuk da ekleyebilirsin", Devam · Başka çocuk ekle (6a'ya döner). | `children.name` |
 | 9 | Hazırlanıyor | ~1,5 sn "Her çocuk için odak alanlarını belirliyoruz". | — |
 | 6b | Kodla katıl | Tek kutu (`CodeEntry`: önce uzman daveti, değilse `join_family`); uzman koduysa 6a'nın davet ekranına geçer. Aileye katılan 7a–8a'yı görmez. | `join_family` |
@@ -593,7 +676,7 @@ Kullanıcı kararları (27 Ekim 2026): önce kayıt, sonra sorular; akış kısa
 | 13 | Çocuğun cihazını kur | Uygulamada ilk iş: çocuk seç → "Başka cihaz" (Pofi Adası indirme bağlantısı paylaş + giriş kodu QR/yazılı) · "Bu cihaz" (App Store) · "Kurdum" / "Sonra yaparım". | `create_invite_code('child')` |
 | 14 | Rehber ve İlk adımlar (3 Kasım 2026, kullanıcı kararı; benchmark: kısa ve kullanıcının açtığı turlar daha çok bitiriliyor) | Önce sorulur: "ParentApp nasıl çalışır?" → **Göster** / **Şimdi değil**. Göster → kısa tur (3 kart: görev ver → çocuk oyunda "Yaptım" der, ebeveyne bildirim → onayla, coin + Güneş Taşı). Aile › Hesap › "Nasıl kullanılır?" tam turu açar (+ ödüller, mesajlar, gelişim, sen de katıl, uzmanım). Ben'de **İlk adımlar** kartı (hesabın ilk 30 günü): çocuğunu ekle · oyuna bağla · ilk görevi ver · ilk onayı yap · bir ödül belirle; uzmanını bağla isteğe bağlı. Satır ilgili ekranı açar, yapılınca kendiliğinden işaretlenir; beşi bitince kaybolur. Başlıktaki ok kartı daraltır/açar (3 Kasım 2026, kullanıcı isteği: çarpı yok, kalan adımlar hep görülebilsin). Rehber kartlarında ilk kart dışında geri tuşu. | — (yalnız istemci; ödül sayısı `rewards`) |
 
-Kurallar: Yanıt satırı kişi + çocuk + soru başına tek (`unique nulls not distinct`); her ebeveyn kendi yanıtını yazar, aile üyeleri okur, başka aile göremez. Uzman bu sürümde yanıtları görmez (ileride ebeveyn izniyle; paylaşım onay metni sürümü değişir). Yönetim paneli: `admin_intake(aile, gerekçe)` kişi bazlı (14 Kasım 2026'dan beri yalnız owner, denetim kaydı), `admin_intake_summary(gün)` yalnız sayılar. Bu göçten önceki ebeveynler kurulumu yapmış sayılır (`setup_completed_at` dolu).
+Kurallar: Yanıt satırı kişi + çocuk + soru başına tek (`unique nulls not distinct`); her ebeveyn kendi yanıtını yazar, aile üyeleri okur, başka aile göremez. Uzman bu sürümde yanıtları görmez (ileride ebeveyn izniyle; paylaşım onay metni sürümü değişir). Çocuk profili (24 Aralık 2026, `durumlar.md` P16.1): yanıtlar öneri sistemi ve uzman için okunabilir hale getirildi, ikisi de bayrakla kapalı; bugünkü öneriler aynı dört soruyu kullanmayı sürdürür. Yönetim paneli: `admin_intake(aile, gerekçe)` kişi bazlı (14 Kasım 2026'dan beri yalnız owner, denetim kaydı), `admin_intake_summary(gün)` yalnız sayılar. Bu göçten önceki ebeveynler kurulumu yapmış sayılır (`setup_completed_at` dolu).
 
 ## 18. Ebeveyn görevleri, ebeveynin Güneş Taşı, hediye dükkânı (`migrations/20261027140000_parent_tasks_gifts.sql`, uygulandı 27 Ekim 2026; kullanıcı isteği 27 Ekim 2026)
 
@@ -915,10 +998,18 @@ Belge (benchmark, iki ürünün mesaj tabloları, sınırlar, hukuk, plan): http
 
 | Anahtar | Ne | Varsayılan |
 |---|---|---|
-| `step_done` | Çocuk oyunda bir adımı işaretleyince ("Yaptım" `task_done`, "Yapamam" `task_declined`) her seferinde anlık bildirim | **kapalı** |
+| `step_done` | Çocuk oyunda bir adımı işaretleyince ("Yaptım" `task_done`, "Yapamam" `task_declined`) her seferinde anlık bildirim (rutin adımında tek tek değil, aşağıdaki yeni kural) | **açık** (26 Aralık 2026'dan beri, `20261225230000`; önce kapalıydı) |
 | `day_complete` | Çocuğun bugün planlı bütün adımları işaretlenince (son adımla, onay beklemeden) tek bildirim `day_complete`: "<ad> bugünün adımlarını tamamladı" · "Onayını bekleyen n adım var." (hepsi onaylıysa metin boş); çocuk başına günde en çok bir; geri alıp yeniden işaretlemek, sonradan eklenen adım ya da onay ikinci kez göndermez; "Yapamam" denen adım varsa o gün gitmez; dünün geç işareti göndermez | **açık** |
 
 > `day_complete` ve "Yapamam": **19 Aralık 2026 (`migrations/20261219100000_day_complete_declined.sql`, uygulandı; kullanıcı 21 Aralık 2026 bildirdi):** "Yapamam" (`declined`) da yanıt sayılır; çocuk günün her adımına Yaptım ya da Yapamam dediyse gün biter. Yapamam varsa başlık "<ad> bugünün adımlarını bitirdi", gövdeye "n adımı yapamadı." eklenir, `data.declined`. Hepsi Yapamam ise başlık "<ad> bugün adımlarını yapamadı", gövde "n adımı yapamadı." (adım başı `task_declined` varsayılanda yalnız uygulama içi; telefona giden bu özet).
+
+> **Adım ve rutin bildirimleri: yeni kural (Oguz, 25 Aralık 2026: "bu limitlemeyi kaldıralım … rutindeki adımlar tamamlanınca tek bildirim halinde gitsin"; `migrations/20261225230000_routine_notifications.sql`, uygulandı 26 Aralık 2026; test `test_routine_notifications.sql`).** 20 Kasım'daki "günde bir bildirimi geçmeme" hedefi çocuğun adımları için kalktı. Ebeveynin telefonuna:
+> 1. **Rutin dışındaki adım:** çocuk işaretleyince hemen (`task_done` / `task_declined`).
+> 2. **Rutin adımı:** tek tek gitmez, yalnız uygulama içi listede (`data.routine_id`). Rutinin o günkü adımlarının hepsi yanıtlanınca (Yaptım ya da Yapamam) **tek** `routine_done`: "<ad> rutini tamamladı: <rutin>" (Yapamam varsa "rutini bitirdi", hepsi Yapamam ise "rutini yapamadı") · "Onayını bekleyen n adım var. m adımı yapamadı." Çocuk, rutin ve gün başına bir; geri alıp yeniden işaretlemek ikinciyi üretmez.
+> 3. **Yarım kalan rutin:** çocuk başladı ama bütün adımları yanıtlamadıysa akşam **tek** `routine_left` (bütün yarım rutinler bir arada): "<ad> için yarım kalan rutin: <rutin>" · "3 adım yapıldı, 2 adım yanıtsız. Onayını bekleyen 3 adım var." 21.30'dan sonra ve çocuk 20 dakikadır işaret koymuyorsa; en geç 22.30 (`routine_left_run`, `pg_cron` `routine-left`, 10 dakikada bir). Hiç başlanmamış rutin için gitmez. Sonradan bitirirse 2. madde yine gider.
+> 4. **Günün son işareti:** telefona yalnız `day_complete` gider; aynı işaretin adım ve rutin bildirimi listede kalır. "Bir daha denedi" (`retry_done`) eskisi gibi. "Geri al" (`task_undone`) yalnız listede.
+> 5. **Ayar:** 1–3 `step_done` anahtarında ("Adım ve rutin bildirimleri"), varsayılan **açık** oldu; kayıtlı tercihler öneri ilk uygulanınca bir kez açılır. Sel koruması: çocuğun adım haberleri saatte 30.
+> 6. **Moyo:** `routine_done` ve `routine_left` dokununca onay bekleyen varsa İnceleme, yoksa o günün adımları. Rutinin bekleyen adımları karara bağlanınca bildirim kendiliğinden okunur. Eski sürümde bildirim gelir, dokununca liste açılır.
 
 Yer: **Moyo Ebeveyn › Ayarlar › Bildirimler** (bugün Aile › Hesap › Bildirimler bildirim listesini açar; iki anahtar o ekranda ya da onun ayar sayfasında). Okuma `parent_notification_prefs()`, yazma `parent_notification_prefs_set(anahtar, açık)`; `day_complete` bildirimine dokununca İnceleme açılır (`task_done` gibi). Öteki türler (haftalık hedef, posta, ödül isteği, uzman, üyelik) bu ayardan etkilenmez; sınırları yukarıdaki öneride. Başlıkta çocuğun adı var (`task_done` ile aynı; `hukuk/00` "Bildirim metinleri"); aşağıdaki N.2 kuralı bütün türlere uygulanırsa bu başlık da değişir.
 
@@ -1126,6 +1217,8 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 
 **Yarım kayıt temizliği (canlıda, 23 Aralık 2026; `migrations/20261223210000_social_signup_cleanup.sql`, test `test_social_signup_cleanup.sql`):** uygulama "Kaydını tamamla" ekranında kapatılıp bir daha açılmazsa yarım kayıt (e-posta, Google adı) `auth.users`'ta kalır. Günlük iş `social_signup_cleanup()` 7 gündür tamamlanmamış ve bu sürede yeniden giriş yapılmamış Google / Apple kayıtlarını kalıcı olarak siler; ailesi, uzman hesabı, ekip rolü ya da koşul kabul kaydı olana dokunmaz. Uygulamalarda değişiklik gerekmez.
 
+**Onaylanmamış kayıt (öneri, 26 Aralık 2026, uygulanmadı; `proposed/20261226100000_unconfirmed_signup_release.sql`, test `test_unconfirmed_signup_release.sql`):** şifreli kayıtta aile / klinik e-posta onayından önce açılır; onaylanmayan kayıt adresi o türde tutar ve kişi öteki uygulamada hesap açamazdı. Adres ilk kez Google / Apple ile onaylanınca hiç giriş yapılmamış boş hesap kalkar, kişi "Kaydını tamamla"yı görür; kayıtta bağlanan uzman daveti serbest kalır. Çocuğu, başka ebeveyni, başka uzmanı ya da danışanı olan hesaba, ekip hesaplarına dokunulmaz. Hiç dönmeyen onaysız kayıtların hatırlatması ve silinmesi ayrı karar. "Confirm email" kapalıyken açılmış kayıtlar onaylı sayılır, kapsam dışıdır. Uygulamalar değişmez.
+
 ## 34. Tanıtım e-postası izni (SQL uygulandı 23 Aralık 2026, bayrak kapalı; Oguz "önerini uygula", ilk karar 20 Kasım 2026 D.16; Moyo Ebeveyn ve Moyo Mercek; `migrations/20261223140000_marketing_consent.sql`, `veritabani.md` 55)
 
 1. Yer: Moyo › Bildirim ayarları ve Moyo Mercek › Hesap › Bildirimler, bildirim anahtarlarından **ayrı kart**. Kapalı başlar.
@@ -1136,3 +1229,41 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 6. Hesabın e-postası değişince izin kapanır (kayda yazılır); eski adrese dönülse de kendiliğinden açılmaz.
 
 **Bayrak açılmadan önce (sıra):** İYS hizmet sağlayıcı kaydı ve onayların 3 iş günü içinde İYS'ye yazılması; onay bilgisinin 24 saat içinde ret yoluyla birlikte e-postayla iletilmesi; yasal metinlere bu kaydın eklenmesi. Gerekçe `hukuk_notlari.md` "Tanıtım e-postası izni". **Henüz yok:** toplu gönderim ekranı, İYS bağlantısı, e-posta gönderimi, "listeden çık" sayfası.
+
+## 35. E-postalar: marka kalıbı, hangi e-posta ne zaman (ÖNERİ, 24 Aralık 2026; Oguz: "email içeriklerini marka tasarım diliyle yapılandır, logo iconu ve marka ismi yer etsin, üyelik ayrıntıları olsun")
+
+**Tek kalıp.** Üstte uygulama simgesi + marka adı, bir başlık, kısa metin, tek düğme, altta neden geldiği + site, destek, gizlilik. Kaynak `supabase/functions/_marka/marka.ts`; `tools/eposta/uret.mjs` şablonları ve işlevlerdeki kopyayı üretir, CI farkı ve Auth şablonlarını gerçek motorda (Go `html/template`) denetler. Simge kendi sitemizdeki sabit PNG'dir (`moyoapp.com.tr/img/apple-touch-icon.png`, `mercek.moyoapp.com.tr/assets/icon.png`; **bu iki adres kaldırılmaz**); kişiye özel adres ve izleme pikseli yoktur.
+
+| E-posta | Marka | Gönderen | Ne zaman |
+|---|---|---|---|
+| Onay, davet, giriş bağlantısı, şifre yenileme, e-posta değişikliği, doğrulama kodu, şifren değişti | Moyo ya da Moyo Mercek | Supabase Auth (`templates/auth/`) | Hesap işlemi |
+| Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince. Altında ebeveyn aydınlatma metni bağlantısı her zaman var (Uzman Sözleşmesi 7.3); ayara bağlı değil |
+| Destek "alındı" ve ekip yanıtı | Moyo Destek | `support` | destek@ yazışması |
+| Üyelik: başladı, plan değişti, iptal edildi, iptal geri alındı, ödeme alınamadı, bitti, iade edildi | Moyo Mercek | `billing-webhook` (`mail.ts`) | RevenueCat olayı; secret `MEMBERSHIP_EMAILS` (`1` gerçek alımlar, `test` deneme alımları da, yoksa **kapalı**) |
+| Yıllık üyelik yenileme bilgisi (canlıda, 26 Aralık 2026) | Moyo Mercek | `renewal-notice` | Yenilemeden 30 gün önce, dönem başına bir kez; secret `RENEWAL_EMAILS` (`1` gerçek üyelikler, `test` deneme alımları da, yoksa **kapalı**) |
+| Tanıtım | Moyo | yok, yalnız kalıp (`templates/tanitim/kalip.html`) | Gönderilmez; koşullar §34 |
+
+1. **Marka seçimi (Auth).** Dönüş adresi `uzman.moyoapp.com.tr/auth` ise Moyo Mercek, `ebeveyn.moyoapp.com.tr/auth` ise Moyo; dönüş adresi bunlardan biri değilse hesabın türü (`account = clinician` → Moyo Mercek). Supabase'te gönderen adı projede tektir: "Moyo".
+2. **Bağlantı (§30 satır 2, 6).** Bu iki adreste `token_hash` bağlantısı; başka her dönüşte (yönetim paneli, eski derlemeler) `{{ .ConfirmationURL }}` kalır.
+3. **Üyelik ayrıntısı.** Plan, dönem, mağazadan gelen gerçek tutar (gelmezse satır yok, tahmin edilmez), sonraki yenileme ya da son gün, ödemenin alındığı mağaza, "Üyeliği yönet" düğmesi ve iptal yolu. Makbuzu mağaza gönderir; e-posta makbuz ya da fatura olmadığını yazar. Yenileme anında e-posta gitmez. Yıllık üyelikte yenilemeden önceki bilgi 6. maddede.
+4. Üyelik e-postası satın alan klinik sahibine gider; abonelik kaydı yazılmadan ve başka süren ücretli abonelik varken "bitti" e-postası gitmez. Aynı olay iki kez gelirse ikinci e-posta gitmez (Resend `Idempotency-Key`). Yanıtlar destek@ kutusuna düşer.
+5. Moyo (ebeveyn) ücretsizdir; üyelik e-postası yoktur.
+6. **Yıllık yenileme bilgisi (Oguz, 25 Aralık 2026: "Yillik yenileme icin son 30gun email atma ve onay istememe ok uygula"; `migrations/20261225180000_renewal_notice.sql`, canlıda 26 Aralık 2026).** Yenilemede yeni onay istenmez; yenilemeden 30 gün önce klinik sahibine tek bilgi e-postası gider: plan, yenileme tarihi, son ödenen tutar, iptal ve değiştirme yolu. Tanıtım içeriği yoktur, bu yüzden tanıtım izni aranmaz.
+   - *Kime:* yalnız App Store / Google Play'den alınmış, süren, kendiliğinden yenilenecek yıllık üyelik. İptal etmiş, aylık, sonraki dönemi aylığa dönecek, iade edilmiş, ödeme sorunu olan ve deneme üyeliğine gitmez. Göndermeden hemen önce durum RevenueCat'ten yeniden okunur.
+   - *Bir kez:* abonelik başına 180 günde en çok bir kayıt (`renewal_notices`). Sonucu belirsiz gönderim 20 saat içinde aynı kimlikle denenir, Resend ikinciyi göndermez. Özellik geç açılırsa yenilemeye 2 günden fazla kalmış olana yine gider.
+   - *Tutar:* `billing-webhook` her olağan ödemede mağazanın bildirdiği tutarı `billing_subscriptions.paid_amount` alanına yazar. Bilinmiyorsa, ilk dönem indirimliyse ya da plan değişecekse tutar yazılmaz, mağazadaki abonelikler sayfası gösterilir.
+   - *Çift bildirim:* Apple ve Google'ın okunan resmî sayfalarında olağan (aynı fiyatlı) yenileme öncesi bildirim yok; önceden bildirdikleri fiyat değişikliğidir. E-posta bu yüzden iki mağazada da gider.
+
+Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberleri (https://postmarkapp.com/guides/password-reset-email-best-practices, https://postmarkapp.com/guides/receipt-and-invoice-email-best-practices, https://postmarkapp.com/guides/dunning/email-examples), Google gönderen kuralları (https://support.google.com/a/answer/81126), Apple abonelik iptali (https://support.apple.com/en-us/118428).
+
+## 36. Tanışmadaki dokuz sorunun izni (24 Aralık 2026, Oguz "C ile ilerleyelim"; SQL uygulandı 25 Aralık 2026, bayrak kapalı; yalnız Moyo Ebeveyn; `migrations/20261224200000_intake_consent.sql`, `veritabani.md` 17, metin `hukuk/30` bölüm 3)
+
+1. **Yer:** çocuk soruları, `child_routine`'den sonra ve `child_therapists`'ten hemen önce. Ebeveyn × çocuk başına bir kez; geçerli izin varsa ekran gelmez. Kayıt ekranına kutu eklenmez.
+2. **Ekran:** başlık "[Ad] için kişisel öneriler", amaç cümlesi, rıza cümlesi; "açık rıza" altı çizili, dokununca ayrıntı penceresi. **Atla** ve **Onayla** aynı büyüklükte, yan yana; altta "Reddetmen uygulamayı kullanmanı engellemez." Metin `hukuk/30` bölüm 3 ile aynıdır; değişirse `tanisma-yanitlari-vN` artar.
+3. **Onayla:** `intake_consent_set(çocuk, true, sürüm, platform)`; kayıt kesinleşince dokuz soru sorulur. Hata olursa ekran kalır, hata görünür.
+4. **Atla:** dokuz soru sorulmaz, `child_goals`'a geçilir. Hiçbir özellik kapanmaz, kayıt yazılmaz.
+5. **Geri alma:** Aile › Hesap › "Kişisel öneri izni" (yalnız geçerli izin varken görünür), çocuk çocuk; onay penceresinden sonra `intake_consent_set(çocuk, false)`. Dokuz yanıt aynı işlemde silinir, öteki yanıtlar ve bugünkü öneriler değişmez.
+6. **Bayrak** `intake_sensitive_consent` kapalıyken ya da işlev yokken akış bugünkü gibidir. Eski sürümde bayrak açıkken sorular görünür, izinsiz yanıtları yazılmaz (var olan eski yanıt da değişmez), hata çıkmaz, öteki sorular ve kurulum sürer (`test_intake_consent.sql`).
+7. **İzinden önce verilmiş yanıtlar** (Oguz kararı, 25 Aralık 2026): deneme kayıtlarıdır, silinmez; yeniden izin istenmez. `supabase/ops/5_izinsiz_tanisma_yanitlari_sil.sql` **çalıştırılmaz** ve kilitlidir (çalıştırılırsa hata verir, silmez); `ops/4_izinsiz_tanisma_yanitlari_onizleme.sql` yalnız sayar. Bayrak açılmadan önce gerçek bir aile bu soruları yanıtlarsa karar Oguz'a yeniden sorulur.
+
+**Bayrak açma sırası:** SQL (`20261224190000`, `20261224200000`; uygulandı 25 Aralık 2026) → yeni Moyo sürümü → tek oturumda: yasal metnin yayımlanması, bayrak. Eski yanıtların silinmesi adım değildir (madde 7).

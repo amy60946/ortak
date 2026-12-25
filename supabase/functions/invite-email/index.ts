@@ -13,7 +13,7 @@
 // Gönderim yolu (Supabase → Edge Functions → Secrets; anahtar sohbete ya da depoya yazılmaz):
 //   Canlı: RESEND_API_KEY + MAIL_FROM (alan adındaki adres, ör. davet@alanadi.com)
 //   Test:  SMTP_USER + SMTP_PASS (Gmail adresi + Google "uygulama şifresi"; SMTP_HOST varsayılan smtp.gmail.com, SMTP_PORT 465)
-//   İsteğe bağlı: INVITE_BASE_URL (ör. https://alanadi.com/d/), PARENTAPP_STORE_URL, PRIVACY_URL, BRAND_NAME (varsayılan Moyo)
+//   İsteğe bağlı: INVITE_BASE_URL (ör. https://alanadi.com/d/), PARENTAPP_STORE_URL, BRAND_NAME (varsayılan Moyo)
 // İçerik: uzmanın unvanı + adı, kod, yükleme adımları, son geçerlilik. Çocuğun adı ve uzmanın notu e-postaya girmez; konu satırında
 // unvan yok (sağlık çağrışımı bildirim ekranında görünmesin). Yanıtlar uzmanın e-postasına gider (Reply-To).
 // Kod adımı ParentApp'in iki akışında da doğru (27 Ekim): yeni ilk kurulumda kod kayıttan önce sorulur ("Bir uzmandan davet kodu
@@ -21,7 +21,10 @@
 // Saf işlevlerin testi: email.test.ts.
 
 export type InviteMail = { code: string; token: string | null; expires_at: string; to: string; clinician: string; title: string; clinic: string };
-export type MailEnv = { brand: string; baseUrl: string; storeUrl: string; privacyUrl: string };
+export type MailEnv = { brand: string; baseUrl: string; storeUrl: string };
+
+// Davet alan ebeveynin aydınlatma metni. Uzman sözleşmesi 7.3 bu bağlantıyı söz verir; ayara bağlı değildir, her davette çıkar.
+export const INVITE_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/aydinlatma-ebeveyn';
 export type Built = { subject: string; text: string; html: string; fromName: string };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -67,6 +70,79 @@ export const nameSafe = (s: string) => headerSafe(String(s ?? '')
 // Temizlenmiş alan bir ad mı (en az bir harf ya da rakam)? Değilse boş: kişi için "Uzmanınız", klinik adı hiç yazılmaz.
 export const realText = (s: string) => (/[\p{L}\p{N}]/u.test(s) ? s : '');
 
+// MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
+// E-posta kalıbı: Moyo ve Moyo Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
+// Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
+// Auth şablon motoru (Go html/template) yorumları siler.
+export type MkBrand = { name: string; icon: string; tint: string; accent: string; site: string; siteName: string };
+export const MK_MOYO: MkBrand = {
+  name: 'Moyo', icon: 'https://moyoapp.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
+  site: 'https://moyoapp.com.tr', siteName: 'moyoapp.com.tr',
+};
+export const MK_MERCEK: MkBrand = {
+  name: 'Moyo Mercek', icon: 'https://mercek.moyoapp.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://mercek.moyoapp.com.tr', siteName: 'mercek.moyoapp.com.tr',
+};
+export const MK_SUPPORT_URL = 'https://moyoapp.com.tr/destek';
+export const MK_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/gizlilik';
+const MK_FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
+export const mkEsc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+// Parçalar: metin HTML olarak verilir (dışarıdan gelen değer önce mkEsc'ten geçer)
+export const mkP = (html: string) => `<p class="mk-t" style="margin:0 0 16px;font-size:16px;line-height:24px;color:#171717">${html}</p>`;
+export const mkNote = (html: string) => `<p class="mk-m" style="margin:0 0 12px;font-size:14px;line-height:21px;color:#5C5C5C">${html}</p>`;
+export const mkButton = (href: string, label: string) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td class="mk-b" style="background:#171717;border-radius:999px">` +
+  `<a class="mk-bt" href="${href}" style="display:inline-block;padding:15px 30px;font-size:16px;line-height:20px;font-weight:700;color:#ffffff;text-decoration:none">${label}</a></td></tr></table>`;
+export const mkCode = (label: string, code: string, sub: string) =>
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td class="mk-i" align="center" style="background:#F4F4F6;border-radius:16px;padding:20px 12px">` +
+  `<div class="mk-m" style="font-size:13px;line-height:18px;color:#5C5C5C">${label}</div>` +
+  `<div class="mk-t" style="font-size:32px;line-height:44px;font-weight:800;letter-spacing:6px;color:#171717;font-family:Menlo,Consolas,monospace">${code}</div>` +
+  (sub ? `<div class="mk-m" style="font-size:13px;line-height:18px;color:#5C5C5C">${sub}</div>` : '') + `</td></tr></table>`;
+export const mkRows = (rows: [string, string][]) =>
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td class="mk-i" style="background:#F4F4F6;border-radius:16px;padding:8px 18px">` +
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">` + rows.map(([k, v], i) => {
+    const line = i ? 'border-top:1px solid #E4E4E7;' : '';
+    return `<tr><td class="mk-m mk-l" valign="top" style="${line}padding:11px 12px 11px 0;font-size:14px;line-height:20px;color:#5C5C5C">${k}</td>` +
+      `<td class="mk-t mk-l" align="right" valign="top" style="${line}padding:11px 0;font-size:14px;line-height:20px;font-weight:700;color:#171717">${v}</td></tr>`;
+  }).join('') + `</table></td></tr></table>`;
+export const mkSteps = (steps: string[]) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px">` + steps.map((s, i) =>
+    `<tr><td valign="top" style="padding:6px 12px 6px 0"><div class="mk-i mk-t" style="width:26px;height:26px;border-radius:13px;background:#F4F4F6;color:#171717;font-weight:700;font-size:13px;line-height:26px;text-align:center">${i + 1}</div></td>` +
+    `<td class="mk-t" style="padding:7px 0;font-size:16px;line-height:24px;color:#171717">${s}</td></tr>`).join('') + `</table>`;
+export const mkLink = (href: string, label: string) => `<a class="mk-t" href="${href}" style="color:#171717;font-weight:700">${label}</a>`;
+// Kalıp: ön izleme satırı, simge + ad, başlık, gövde, alt bilgi (neden geldi + destek + gizlilik; tanıtımda listeden çıkma)
+export function mkShell(o: { brand: MkBrand; label?: string; title: string; pre: string; heading?: string; body: string; foot: string; unsubscribe?: string }): string {
+  const b = o.brand;
+  const small = (href: string, label: string) => `<a class="mk-m" href="${href}" style="color:#5C5C5C;text-decoration:underline">${label}</a>`;
+  return `<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${o.title}</title>
+<style>
+@media (max-width:480px){.mk-p{padding-left:22px !important;padding-right:22px !important}}
+@media (prefers-color-scheme:dark){.mk-bg{background:#0E0E10 !important}.mk-c{background:#1B1B1E !important}.mk-h,.mk-i{background:#27272B !important}.mk-t{color:#F2F2F3 !important}.mk-m{color:#A6A6AC !important}.mk-l{border-color:#3A3A3E !important}.mk-ic{box-shadow:0 0 0 1px #55555C !important}.mk-b{background:#F2F2F3 !important}.mk-bt{color:#171717 !important}}
+</style></head>
+<body class="mk-bg" style="margin:0;padding:0;background:#EFEFF2;font-family:${MK_FONT}">
+<div style="display:none;max-height:0;overflow:hidden">${o.pre}</div>
+<table role="presentation" class="mk-bg" width="100%" cellpadding="0" cellspacing="0" style="background:#EFEFF2"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+<tr><td class="mk-h mk-p" style="background:${b.tint};border-radius:22px 22px 0 0;padding:20px 32px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:12px"><img class="mk-ic" src="${b.icon}" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0;border-radius:10px"></td>
+<td class="mk-t" style="font-size:20px;line-height:26px;font-weight:800;letter-spacing:-.2px;color:#171717">${o.label ?? b.name}</td>
+</tr></table>
+</td></tr>
+<tr><td class="mk-c mk-p" style="background:#ffffff;border-radius:0 0 22px 22px;padding:32px 32px 22px">
+${o.heading ? `<h1 class="mk-t" style="margin:0 0 16px;font-size:25px;line-height:31px;font-weight:800;letter-spacing:-.4px;color:#171717">${o.heading}</h1>\n` : ''}${o.body}
+</td></tr>
+<tr><td class="mk-m mk-p" style="padding:20px 32px;font-size:12px;line-height:19px;color:#5C5C5C">
+${o.foot}<br>
+${o.unsubscribe ? `${small(o.unsubscribe, 'Listeden çık')} &nbsp;·&nbsp; ` : ''}${small(b.site, b.siteName)} &nbsp;·&nbsp; ${small(MK_SUPPORT_URL, 'Destek')} &nbsp;·&nbsp; ${small(MK_PRIVACY_URL, 'Gizlilik')}
+</td></tr>
+</table></td></tr></table></body></html>
+`;
+}
+// MARKA-SON
+
 export function untilText(iso: string) {
   return new Date(iso).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 }
@@ -97,47 +173,26 @@ export function buildInviteEmail(m: InviteMail, e: MailEnv): Built {
     '',
     `Bu e-postayı ${name} sizin için ${brand} üzerinden gönderdi. Yanıtlarsanız yanıtınız doğrudan uzmanınıza gider.`,
     'Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.',
-    ...(e.privacyUrl ? [`Kişisel verileriniz: ${e.privacyUrl}`] : []),
+    `Kişisel verileriniz: ${INVITE_PRIVACY_URL}`,
   ].join('\n');
 
-  const navy = '#0F1B3D';
-  const btn = (href: string, label: string, primary: boolean) =>
-    `<a href="${esc(href)}" style="display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;` +
-    (primary ? `background:${navy};color:#ffffff;` : `background:#ffffff;color:${navy};border:1px solid #E8EAEF;`) + `">${esc(label)}</a>`;
-  const step = (n: number, body: string) =>
-    `<tr><td valign="top" style="padding:6px 10px 6px 0;width:26px"><div style="width:24px;height:24px;border-radius:12px;background:#E6EAF5;color:${navy};font-weight:700;font-size:13px;line-height:24px;text-align:center">${n}</div></td>` +
-    `<td style="padding:6px 0;font-size:15px;line-height:22px;color:${navy}">${body}</td></tr>`;
-  const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#F5F6F8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<div style="display:none;max-height:0;overflow:hidden">Davet kodunuz: ${esc(m.code)} · ${esc(until)} tarihine kadar geçerli</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F6F8"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="background:${navy};border-radius:18px 18px 0 0;padding:20px 28px">
-  <span style="color:#ffffff;font-size:20px;font-weight:800;letter-spacing:.3px">${esc(brand)}</span><span style="display:inline-block;width:8px;height:8px;border-radius:4px;background:#E9B22B;margin-left:6px"></span>
-</td></tr>
-<tr><td style="background:#ffffff;border-radius:0 0 18px 18px;padding:28px">
-  <p style="margin:0 0 14px;font-size:15px;line-height:22px;color:${navy}">Merhaba,</p>
-  <p style="margin:0 0 22px;font-size:17px;line-height:25px;color:${navy}"><strong>${esc(who)}</strong>${esc(from)} sizi <strong>${esc(brand)}</strong> uygulamasına davet ediyor.</p>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F6F8;border-radius:14px"><tr><td align="center" style="padding:18px">
-    <div style="font-size:12px;color:#8A91A3;margin-bottom:6px">Davet kodunuz</div>
-    <div style="font-size:32px;font-weight:800;letter-spacing:6px;color:${navy};font-family:Menlo,Consolas,monospace">${esc(m.code)}</div>
-    <div style="font-size:12px;color:#8A91A3;margin-top:6px">${esc(until)} tarihine kadar geçerli</div>
-  </td></tr></table>
-  <table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 8px">
-    ${link ? step(1, `Aşağıdaki düğmeyle daveti açın.`) : step(1, e.storeUrl
-      ? `<a href="${esc(e.storeUrl)}" style="color:${navy};font-weight:700">App Store'dan ${esc(brand)} uygulamasını yükleyin</a>.`
-      : `App Store'dan ${esc(brand)} uygulamasını yükleyin.`)}
-    ${step(2, `Uygulamayı açın; <strong>davet kodu sorulduğunda</strong> bu kodu yazın.`)}
-    ${step(3, `Hesabınız varsa: <strong>Aile › Hesap › Kod gir</strong> bölümüne kodu yazın.`)}
-  </table>
-  ${link || e.storeUrl ? `<p style="margin:18px 0 6px">${link ? btn(link, 'Daveti aç', true) : btn(e.storeUrl, `${brand} uygulamasını yükle`, true)}</p>` : ''}
-  <p style="margin:22px 0 0;font-size:14px;line-height:21px;color:#5B6275">Hangi çocuğunuzu paylaşacağınıza siz karar verirsiniz; paylaşımı istediğiniz an durdurabilirsiniz.</p>
-</td></tr>
-<tr><td style="padding:18px 28px;font-size:12px;line-height:18px;color:#8A91A3">
-  Bu e-postayı ${esc(name)} sizin için ${esc(brand)} üzerinden gönderdi. Yanıtlarsanız yanıtınız doğrudan uzmanınıza gider.
-  Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz.${e.privacyUrl ? ` <a href="${esc(e.privacyUrl)}" style="color:#8A91A3">Kişisel verileriniz</a>` : ''}
-</td></tr>
-</table></td></tr></table></body></html>`;
+  const strong = (v: string) => `<strong>${esc(v)}</strong>`;
+  const install = e.storeUrl
+    ? `${mkLink(esc(e.storeUrl), `App Store’dan ${esc(brand)} uygulamasını yükleyin`)}.`
+    : `App Store’dan ${esc(brand)} uygulamasını yükleyin.`;
+  const html = mkShell({
+    brand: { ...MK_MOYO, name: esc(brand) }, title: esc(subject), pre: `Davet kodunuz: ${esc(m.code)} · ${esc(until)} tarihine kadar geçerli`,
+    heading: 'Uzmanınızdan davet var',
+    body: mkP('Merhaba,') + mkP(`${strong(who)}${esc(from)} sizi ${strong(brand)} uygulamasına davet ediyor.`) +
+      mkCode('Davet kodunuz', esc(m.code), `${esc(until)} tarihine kadar geçerli`) +
+      mkSteps([link ? 'Aşağıdaki düğmeyle daveti açın.' : install,
+        'Uygulamayı açın; <strong>davet kodu sorulduğunda</strong> bu kodu yazın.',
+        'Hesabınız varsa: <strong>Aile\u00A0›\u00A0Hesap\u00A0›\u00A0Kod\u00A0gir</strong> bölümüne kodu yazın.']) +
+      (link ? mkButton(esc(link), 'Daveti aç') : e.storeUrl ? mkButton(esc(e.storeUrl), `${esc(brand)} uygulamasını yükle`) : '') +
+      mkNote('Hangi çocuğunuzu paylaşacağınıza siz karar verirsiniz; paylaşımı istediğiniz an durdurabilirsiniz.'),
+    foot: `Bu e-postayı ${esc(name)} sizin için ${esc(brand)} üzerinden gönderdi. Yanıtlarsanız yanıtınız doğrudan uzmanınıza gider. ` +
+      `Bu daveti beklemiyorsanız e-postayı yok sayabilirsiniz. <a class="mk-m" href="${INVITE_PRIVACY_URL}" style="color:#5C5C5C">Kişisel verileriniz</a>`,
+  });
   return { subject, text, html, fromName: `${name} · ${brand}` };
 }
 
@@ -219,7 +274,7 @@ if (typeof Deno !== 'undefined') {
     if (error) return reply({ error: 'take' }, 500);
     if (inv?.error) return reply({ sent: false, reason: inv.error });
     const b = buildInviteEmail(inv as InviteMail, {
-      brand: env('BRAND_NAME'), baseUrl: env('INVITE_BASE_URL'), storeUrl: env('PARENTAPP_STORE_URL'), privacyUrl: env('PRIVACY_URL'),
+      brand: env('BRAND_NAME'), baseUrl: env('INVITE_BASE_URL'), storeUrl: env('PARENTAPP_STORE_URL'),
     });
     const mail: Mail = { fromName: b.fromName, to: String(inv.to), replyTo: who.user.email ?? undefined, subject: b.subject, text: b.text, html: b.html };
     let ok = true;

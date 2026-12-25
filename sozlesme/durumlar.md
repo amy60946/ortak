@@ -248,8 +248,9 @@ Eski hayvan kimlikleri (veri değiştirilmez, gösterirken eşlenir): sıra `mar
 | `notifications.kind` | `task_done`, `task_declined`, `task_approved`, `task_rejected`, `task_retry` (27 Ekim 2026), `gift` (çocuğa: hediye geldi; `20261027140000`, uygulandı), `task_assigned`, `message`, `device_linked`, `parent_joined`, `clinic_shared`, `clinic_revoked`, `clinic_suggestion`, `suggestion_decided`, `abc_event`, `team_joined`, `client_assigned`, `admin_message`; `20261026100000` (uygulandı): `invite_claimed` (uzmana: aile daveti kabul etti), `invite_expired` (uzmana: 48 saatte kullanılmadı), `care_plan_shared` (ebeveyne: takip planı paylaşıldı/güncellendi), `invite_child_updated` (uzmana: ebeveyn önerilen çocuk bilgisini düzeltti; `child_id` dolu), `invite_declined` (uzmana: aile daveti kabul etmedi); `20261026050000` (uygulandı): `verification_approved`, `verification_rejected` (`data.reason`), `verification_suspended` (uzmana); `migrations/20261028120000_guest_pass.sql` (uygulandı 3 Kasım 2026): `guest_pass_used` (kodu veren ailenin ebeveynlerine: davetin kullanıldı; `data.code`, kullananın kimliği yok), `referral_reward` (davet edene: davet ettiğin aile abone oldu, 1 ay; `data.status` `applied` / `code_pending`); uygulandı 22 Kasım 2026, `migrations/20261120210000_parent_notification_prefs.sql`: `day_complete` (ebeveynlere: çocuğun bugün planlı bütün adımları işaretlendi, günde en çok bir; `data` `{child_id, date, steps, pending}`); `migrations/20261123100000_mercek_updates.sql`, uygulandı 23 Kasım 2026: `report_shared` (ebeveynlere: uzman sistem içinden rapor gönderdi; "Uzmanınızdan yeni rapor" · "Uzmanınız bir rapor paylaştı. Moyo'da açabilirsiniz."; `data` `{report_id, link_id}`, `child_id` dolu; olağan anlık bildirim sınırına tabi) (anlamları: `akislar.md` 7, 10, 12, 14, 19, 25, 27); ÖNERİ 7 Aralık 2026, `migrations/20261207200000_target_behavior_notify.sql` (uygulanmadı): `target_behavior_added` (ebeveynlere: uzman hedef davranış ekledi; P22) |
 | Toplu ve yeni bildirimler (`20261201110000`, uygulandı 1 Aralık 2026; `akislar.md` 7.1) | `retry_done` (ebeveyne: "<ad> bir daha denedi: <adım>"; "Tekrar dene" denen adım yeniden yapıldı; `data` = `task_done` alanları + `retry: true`) · `clinic_suggestion` artık eklemede çocuk başına tek satır: `data.suggestion_ids` (hepsi), `data.suggestion_id` (ilki, eski sürümler için), rutin paketinde `data.routine_group` · `suggestion_decided` artık danışan + öneren uzman başına tek satır: `data.suggestion_ids`, `accepted`, `declined`, rutinde `routine_group`. `20261201100000` seans türleri `durumlar.md` P18'de |
 | Oyun iletileri (uygulandı 17 Aralık 2026, `migrations/20261217100000_game_messages_complete.sql`; `akislar.md` 7.2) | `task_undone` (ebeveyne: "<ad> geri aldı: <adım>" · "Artık onayını beklemiyor." ya da "\"Yapamam\" işaretini kaldırdı."; `data` = `task_id`, `child_id`, `date`, `undone` = geri alınan durum) · `reward_canceled` (ebeveyne: "<ad> ödül isteğini geri çekti" · ödülün adı; `data.request_id`, `child_id`; hep yalnız uygulama içi) · `task_declined` `data.reason` (`hard` / `no_time` / `did_not_want` / `other`; metin "Nedeni: zor geldi / vakti yoktu / istemedi / başka bir neden.") |
+| Rutin bildirimleri (`migrations/20261225230000_routine_notifications.sql`, uygulandı 26 Aralık 2026; `akislar.md` 25 "yeni kural") | `routine_done` (rutinin o günkü bütün adımları yanıtlandı; `data` = `child_id`, `date`, `routine_id`, `steps`, `pending`, varsa `declined`) · `routine_left` (yarım kalan rutinlerin akşam özeti; `data` = `child_id`, `date`, `routines` [kimlikler], `pending`, `unanswered`) · rutin adımının `task_done` / `task_declined` satırında `data.routine_id` |
 | `notifications.push` (uygulandı 22 Kasım 2026, `20261120210000`) | `true` telefona da gider (varsayılan) / `false` yalnız uygulama içi (ebeveynin tercihi) |
-| Ebeveyn bildirim anahtarı (`parent_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120210000`) | `step_done` (adım bildirimi: `task_done`, `task_declined`; varsayılan kapalı) · `day_complete` (gün bildirimi; varsayılan açık) · `tips` ("Hatırlatmalar ve ipuçları": sunucu motorunun ipuçları; varsayılan açık; uygulandı 22 Kasım 2026, `20261120230000`) · `20261201110000`: `retry_done` ("bir daha denedi"; varsayılan açık) |
+| Ebeveyn bildirim anahtarı (`parent_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120210000`) | `step_done` (adım bildirimi: `task_done`, `task_declined`; önce varsayılan kapalı; `20261225230000` ile `routine_done`, `routine_left` de bunda ve varsayılan açık) · `day_complete` (gün bildirimi; varsayılan açık) · `tips` ("Hatırlatmalar ve ipuçları": sunucu motorunun ipuçları; varsayılan açık; uygulandı 22 Kasım 2026, `20261120230000`) · `20261201110000`: `retry_done` ("bir daha denedi"; varsayılan açık) |
 | Tanıtım e-postası izni (uygulandı 23 Aralık 2026, `20261223140000`) | bayrak `marketing_consent` (kapalı) · `app` `parent` / `clinic` · `channel` `email` · `source` `settings` / `unsubscribe_link` / `email_change` · metin sürümü `tanitim-eposta-v1` |
 | Uzman bildirim anahtarı (`clinician_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120230000`) | `tips` ("Hatırlatmalar ve ipuçları"; varsayılan açık) |
 | `notifications.kind` `nudge` (uygulandı 22 Kasım 2026, `20261120230000`) | Sunucu motorunun hatırlatması (Moyo ve Moyo Mercek); `data.nudge` açılacak yer: Moyo `child_none`, `game_link`, `routine_none`, `done_none`, `review_waiting`, `trial_ending`, `inactive`; Moyo Mercek `invite_none`, `invite_expiring`, `training_none`, `training_draft`, `trial_ending` (cihaz içi türlerle aynı); `data.rule` kural anahtarı, `data.ref`, `data.id` (`nudge.<tür>[.<ref>]`) |
@@ -361,7 +362,7 @@ Görselleri her uygulama kendi çizer (anahtar ortak). `read_at`: karşı taraf 
 | `clinician_surveys.intent` | `trial`, `family`, `team`, `org` | denemek · bir aileyi bağlamak · ekibe katılmak · klinikte tek düzen (yalnız klinik sahibine sorulur) |
 | `clinician_verifications.status` | `pending`, `auto_rejected`, `approved`, `rejected`, `withdrawn`, `suspended` | incelemede · ön kontrol geri çevirdi · belgesi incelendi · reddedildi · yerine yenisi geldi · askıya alındı |
 | `clinician_verifications.profession` / `clinicians.verified_profession` | `psikolog`, `klinik_psikolog`, `pdr`, `ergoterapist`, `dil_konusma`, `ozel_egitim`, `cocuk_gelisimi`, `bcba`, `hekim`, `diger` | Türkçe ad `clinician_profession_label()`; eşleme `veri/uzman_meslekleri.json` |
-| onay metni sürümleri | `uzman-paylasim-v1` (`clinic_links.consent_version`), `uzman-gecis-v1` (`clinic_link_history.consent_version`) | metin değişince sürüm adı artar (`hukuk_notlari.md`) |
+| onay metni sürümleri | `uzman-paylasim-v2` (`clinic_links.consent_version`; v2 24 Aralık 2026, parent-app#122: "Paylaşılır" listesinde ses kaydı; eski onaylar `uzman-paylasim-v1` kalır), `uzman-gecis-v1` (`clinic_link_history.consent_version`), `tanisma-yanitlari-v1` (`intake_consents.text_version`; metin `hukuk/30` bölüm 3) | metin değişince sürüm adı artar (`hukuk_notlari.md`) |
 | `clinic_invites.channel` | `whatsapp`, `email`, `sms`, `copy`, `other` | uzmanın paylaşım yolu (istatistik); sistem e-postası da `email` yazar (ayrımı `email_status`) |
 | `clinic_invites.email_status` | `sending`, `sent`, `failed` / boş | sistem e-postası: gönderiliyor · gönderildi · gönderilemedi · hiç gönderilmedi (`20261027000000`, uygulandı) |
 | `invite-email` yanıtı (`reason`) | `not_configured`, `not_found`, `no_email`, `closed`, `expired`, `no_access`, `limit_invite`, `too_soon`, `limit_day`, `send_failed` (+ `detail`, ör. `EAUTH`) | e-posta ayarı yok · davet yok/yetki yok · davette e-posta yok · aile bağladı/iptal/ret/kullanıldı · süresi doldu · üyelik etkin değil · davet başına 3 · 60 sn dolmadı · günde 30 davet · gönderilemedi (SMTP kullanıcı/uygulama şifresi hatalıysa `EAUTH`) |
@@ -398,6 +399,30 @@ Türkçe soru ve seçenek adları, sırası ve sağlık/çoklu seçim bilgisi: `
 | `child_motivators` | çocuk | çoklu | `screen_time`, `allowance`, `family_activity`, `friends_time`, `treats`, `other` |
 
 Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç soruları `saglik-yanit-v1` rızasıyla isteğe bağlıydı). Yeni iki madde (kullanıcı kararı): `child_waiting` "yerinde durmakta ya da sırasını beklemekte zorlandı", `child_transitions` "plan değişince ya da bir işten ötekine geçerken zorlandı". Hiçbir yanıt tanı, zekâ ya da dikkat puanı değildir; ebeveynin beyanıdır.
+
+### P16.1 Çocuk profili (`cocuk-profili-v1`; `migrations/20261224190000_child_intake_profile.sql`, uygulandı 25 Aralık 2026)
+
+Tanışma yanıtlarından her çocuk için okunabilir tek kayıt (Oguz, 24 Aralık 2026). Yanıtlar `intake_answers`'ta durur, profil her okumada oradan üretilir; ikinci kopya yoktur. İki ebeveyn aynı soruyu yanıtladıysa en yenisi geçerlidir. `heard_from` profile girmez.
+
+| Alan | Kaynak soru | Anlamı |
+|---|---|---|
+| `routine` | `child_routine` | günlük düzen: `yes`, `struggle`, `not_really` |
+| `goals`, `interests`, `motivators` | `child_goals`, `child_interests`, `child_motivators` | seçenek anahtarları dizisi |
+| `works_with` | `child_therapists` | çalıştığı uzman türleri (`none` = yok) |
+| `frequency.<konu>` | sekiz "Geçen hafta…" sorusu (`organizing`, `effort_avoid`, `waiting`, `rules_argue`, `tantrums`, `feelings`, `worry`, `transitions`) | `value` (seçenek) + `level`: `never` 0, `some_days` 1, `most_days` 2, `every_day` 3 |
+| `often` | aynı sekiz soru | düzeyi 2 ve üstü olan konular, sıktan seyreğe |
+| `family` | `main_goal`, `other_goals`, `*_freq`, `relate_*` | aile yanıtları (uzmana verilmez) |
+| `answered`, `updated_at`, `answered_at` | hepsi | kaç çocuk sorusu yanıtlandı (13 soru), son yanıt, soru başına zaman |
+
+Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. Toplam puan, tarama sonucu ya da tanı üretilmez. Türkçe adlar `veri/tanisma_sorulari.json`.
+
+| Bayrak | Varsayılan | Açar |
+|---|---|---|
+| `intake_recommendations` | kapalı | `child_recommendation_profile` veri döndürür |
+| `intake_for_clinician` | kapalı | `clinic_child_profile` veri döndürür; ayrıca `uzman-paylasim-v3` onayı ister (v3 = tanışma yanıtlarını kapsayan onay, metni henüz yok; v1 ve v2 kapsamaz) |
+| `intake_sensitive_consent` | kapalı | izin ekranı (`akislar.md` 36) ve kuralı: dokuz soru (`child_therapists` + sekiz sıklık) yalnız ebeveynin o çocuk için geçerli izniyle (`intake_consents`) tutulur; izinsiz eski yanıt profile girmez. Yeni Moyo sürümü testçilere ulaşınca ve yasal metin yayımlanınca açılır |
+
+**Bugünkü öneriler değişmez:** `main_goal`, `other_goals`, `child_goals`, `child_routine` eskisi gibi doğrudan okunur (parent-app `src/lib/plan.ts`). İki bayrağı açma kararı 21 Ocak 2027'de Oguz'a hatırlatılır; ondan önce yasal metinler (aydınlatma, uzman için rıza listesi) güncellenir.
 
 ## P17. Yasal metinler ve KVKK başvuruları (`migrations/20261027200000_legal.sql`, uygulandı 27 Ekim 2026)
 
@@ -517,3 +542,12 @@ Tanışma sorularında sağlık sorusu yok (14 Kasım 2026; önce tanı ve ilaç
 | Ayarlar | `app_config.clinic_free.max_families` = 3 (7 Aralık 2026; önceki 5) · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
 | Bayrak | `parent_paywall` (yoksa kapalı) | Moyo üyelik ve kilitleri gizli |
 
+## P25. Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; `akislar.md` 9.1)
+
+| Ne | Değer | Anlamı |
+|---|---|---|
+| `kind` | `screen` / `uncaught` / `server` | Ekran bozuldu / Yakalanmamış hata / Sunucu çağrısı |
+| `cls` (uygulama) | `Error`, `TypeError`, `RangeError`, `ReferenceError`, `SyntaxError`, `URIError`, `EvalError`, `AggregateError`, `Invariant`, `NotFoundError`, `QuotaExceededError`, `SecurityError`, `ChunkLoadError`, `other` | Hata sınıfı; React'in "Invariant Violation"ı `Invariant` |
+| `cls` (sunucu) | `timeout`, `permission`, `missing`, `invalid`, `rate_limit`, `server`, `other` | Zaman aşımı, yetki, işlev ya da tablo yok, geçersiz veri, çok sık istek, sunucu hatası, başka |
+| durum | `new` / `back` / `spike` / `known` / `seen` | Yeni / Yeni sürümde yine görüldü / Arttı / Bilinen / Bakıldı |
+| Bayrak | `app_errors` (kapalı); kilit `app_config.app_errors.legal_ready` | Metin yayımlanmadan açılamaz |

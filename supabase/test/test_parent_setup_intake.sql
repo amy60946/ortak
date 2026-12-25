@@ -122,3 +122,20 @@ select tst.check(not exists (select 1 from json_array_elements(public.admin_inta
   where e ->> 'question' in ('child_diagnosis', 'child_medication')), 'kişi bazlı görünümde sağlık yanıtı yok (sorular kalktı)');
 reset role;
 select tst.check((select count(*) from public.admin_audit where action = 'intake.view') = 3, 'her açılış denetim kaydında');
+
+-- Açık rızaya bağlı dokuz yanıt toplamlara girmez (20261224230000); öteki sorular etkilenmez
+alter table public.intake_answers disable trigger user;
+insert into public.intake_answers (user_id, family_id, child_id, question_key, answer)
+  select '00000000-0000-0000-0000-0000000000a1', tst.v('fam')::uuid, '00000000-0000-0000-0000-00000000c001', k, v::jsonb
+    from (values ('child_therapists', '["behavior"]'), ('child_organizing', '["never"]'), ('child_effort_avoid', '["never"]'),
+      ('child_waiting', '["never"]'), ('child_rules_argue', '["never"]'), ('child_tantrums', '["never"]'), ('child_feelings', '["never"]'),
+      ('child_worry', '["never"]'), ('child_transitions', '["never"]'), ('child_interests', '["sports"]')) x(k, v)
+  on conflict do nothing;
+alter table public.intake_answers enable trigger user;
+select tst.as_mfa('00000000-0000-0000-0000-0000000000f1');
+select tst.check(not exists (select 1 from json_array_elements(public.admin_intake_summary(30)) e
+  where e ->> 'question' in ('child_therapists', 'child_organizing', 'child_effort_avoid', 'child_waiting', 'child_rules_argue',
+    'child_tantrums', 'child_feelings', 'child_worry', 'child_transitions')), 'özette rızaya bağlı dokuz soru yok');
+select tst.check(exists (select 1 from json_array_elements(public.admin_intake_summary(30)) e
+  where e ->> 'question' = 'child_interests'), 'öteki tanışma soruları özette kalır');
+reset role;

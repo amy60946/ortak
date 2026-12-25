@@ -133,7 +133,7 @@ update public.clinics set trial_ends_at = tst.at(3, '15:00') where created_by = 
 -- a5 ipuçlarını kapatır (RPC yeni anahtarı kabul eder)
 set role authenticated;
 select tst.as_user(tst.u('a5'));
-select tst.check(public.parent_notification_prefs_set('tips', false)::jsonb = '{"step_done": false, "day_complete": true, "tips": false, "retry_done": true}',
+select tst.check(public.parent_notification_prefs_set('tips', false)::jsonb = '{"step_done": true, "day_complete": true, "tips": false, "retry_done": true}',
                  'Moyo tercihi: tips anahtarı (varsayılan açık)');
 select tst.as_user(tst.u('a1'));
 select tst.check(public.parent_notification_prefs()::jsonb ->> 'tips' = 'true', 'tips varsayılan açık');

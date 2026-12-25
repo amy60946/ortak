@@ -78,6 +78,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `messages` | K5 | medya `mail` kovasında |
 | `abc_events` | K6 | ses `abc` kovasında; isteğe bağlı uzman hedefi (`goal_id`, 3 Kasım 2026) |
 | `intake_answers` | K2, K6 | tanışma yanıtları (aile ve çocuk; hazır seçenek anahtarları, serbest metin yok): hedefler, düzen, çalışılan uzmanlar, haftalık gözlem soruları (günlük davranış maddeleri dahil); özel nitelikli veri içerebilir. Tanı/ilaç soruları ve açık rıza `saglik-yanit-v1` 14 Kasım 2026'da kalktı, var olan yanıtlar silindi; `consent_version` sütunu doldurulmuyor. Kişi bazlı yanıtları panelde yalnız owner görür (`admin_intake`), toplamlar kimliksiz |
+| `intake_consents` | K14 | tanışmadaki dokuz sorunun açık rıza defteri: ebeveyn, çocuk, onay / geri alma, zaman, gösterilen metnin sürümü, platform; hesapla ya da çocukla birlikte silinir; geri alınca dokuz yanıt (`intake_answers`) silinir; `20261224200000_intake_consent.sql`, uygulandı 25 Aralık 2026 |
 | `parent_assignments` | K3 | ebeveynin kendi görevleri (kime, zorluk) |
 | `parent_completions` | K3 | ebeveynin "Yaptım" işaretleri |
 | `parent_stone_ledger` | K3 | ebeveynin Güneş Taşı defteri (görev, hediye, ders uygulaması) |
@@ -136,9 +137,12 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `family_subscriptions` | K11 | |
 | `billing_subscriptions` | K11 | |
 | `billing_events` | K11 | |
+| `renewal_notices` | K11 | yıllık üyelik yenileme bilgisinin gönderim kaydı: abonelik, dönem sonu, gönderim zamanı; adres ve içerik yok; abonelikle silinir (`migrations/20261225180000_renewal_notice.sql`) |
 | `billing_checkouts` | K11 | |
 | `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`) |
 | `app_events` | K12 | |
+| `app_errors` | K12 | uygulama hata sayacı: kişi, cihaz, IP, saat ve hata iletisi yok; en çok 90 gün (uygulandı 25 Aralık 2026, `20261225160000`; kapalı) |
+| `app_error_marks` | — | hata satırının "Bakıldı" işareti (parmak izi, platform, sürüm); kişisel veri yok |
 | `activity_days` | K12 | |
 | `user_activity` | K12 | |
 | `push_tokens` | K12 | |
@@ -166,6 +170,22 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `support_canned_replies` | — | ekibin hazır yanıt metinleri (başlık, metin, sıra); kişisel veri yok. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |
 | `support_inbound_drops` | — | sınır nedeniyle alınmayan gelen e-posta sayısı (saat, sayı); kişisel veri yok; 8 gün. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |
 | `usage_daily_totals` | — | anonim günlük toplamlar |
+| `internal_accounts` | K13 | ekip ve deneme hesabı işareti (aile ya da klinik kimliği, kim işaretledi); toplamlardan çıkarılır, hesap silinince satır da silinir |
+| `support_access` | K13 | destek için açılan aile kaydı erişimi: talep, gerekçe, kim, ne zaman (öneri, kapalı); aile silinince silinir; 3 yıl |
+| `support_edits` | K13 | yazılı istekle yapılan destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); aile silinince değer ve kimlikler boşalır; 3 yıl |
+| `clinic_support_grants` | K13 | uzmanın kendi kaydı için desteğe verdiği 72 saatlik izin (öneri, kapalı); 3 yıl |
+| `clinic_support_edits` | K13 | uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); kayıt silinince boşalır; 3 yıl |
+| `child_analysis_consents` | K14 | ebeveynin çocuk bazında analiz izni (onay ve geri alma, metin sürümü; seçenek 1B, öneri, kapalı); hesap ya da çocuk silinince silinir |
+| `insight_rules` | — | öneri motorunun kural ayarları |
+| `insights` | — | öneri ve hata bulguları: yalnız toplam sayı, oran ve sistem adı; ad, başlık, ileti ve kişi kimliği yok |
+| `insight_runs` | — | öneri motorunun çalışma kaydı ve haftanın özeti, yalnız sayı ve oran |
+| `insight_actions` | — | uygulanan işler ve ölçülen sonucu: gösterge, tarih, iki dönemin toplam oranı; kişi kimliği yok |
+| `analysis_calendar` | — | okul tatili ve bayram takvimi; kişi bilgisi yok |
+| `platform_signals` | — | haftalık konu × yaş toplamı (en az 10 aile, 5'in katına yuvarlı); ad, başlık ve kişi kimliği yok (öneri `20261225170000`, kapalı) |
+| `topic_versions` | — | konu sınıflamasının kural sürümleri; aile verisi yok, yalnız yayına alan yöneticinin kimliği (öneri `20261225180000`) |
+| `topic_gold` | — | sınıflamanın deneme seti; bütün metinleri biz yazdık, aile yazısı yok (öneri `20261225181000`) |
+| `behavior_topic_weeks` | — | hafta × davranış konusu toplamı (en az 10 aile, 5'in katına yuvarlı); kişi, çocuk ve yazı yok; kilit kapalıyken boş (öneri `20261225180000`) |
+| `usage_cache` | — | kullanım toplamlarının gün içi kopyası (en az 10 hesap, 5'in katına yuvarlı); kişi kimliği yok (öneri `20261225190000`) |
 | `retention_runs` | — | imha kaydı, yalnız sayı |
 | `offer_code_pool` | — | davet ödülü Apple teklif kodu havuzu: kod, ürün, son tarih, atanma zamanı (aileye bağ yok; atanan kod `referral_rewards`te) |
 | `storage_trash` | — | silinecek dosya yolları (geçici; yol aile kimliği içerir) |
