@@ -64,6 +64,7 @@ language sql stable security definer set search_path = '' as $$
     ('clinic', 240, 'Yan adımlar', 'report_used', 'Rapor yazdırdı ya da paylaştı', false, 0, null, false, null),
     ('clinic', 250, 'Yan adımlar', 'team_invited', 'Ekip arkadaşı çağırdı', false, 0, null, false, null),
     ('clinic', 260, 'Yan adımlar', 'checkout_left', 'Ödeme penceresinden vazgeçti', false, 0, null, true, null),
+    ('clinic', 265, 'Yan adımlar', 'checkout_failed', 'Ödeme penceresi açılamadı ya da hata verdi', false, 0, null, true, 'Pencere hiç açılmadan da olabilir; ödeme adımına sayılmaz'),
     ('clinic', 270, 'Yan adımlar', 'renewed', 'Üyelik yenilendi', false, 0, null, false, 'Yıllık üyelikte bir yıl sonra görünür'),
     ('clinic', 280, 'Yan adımlar', 'cancel_opened', 'İptal ekranını açtı', false, 0, null, false, null),
 
@@ -185,7 +186,7 @@ begin
       union all select z.id, 'kept', z.at + interval '90 days' from (select c.id, c.owned, min(y.created_at) as at from pg_temp.fc c join public.billing_subscriptions y on y.clinic_id = any (c.owned) and y.source <> 'manual' and y.status <> 'pending' group by 1, 2) z
                  where exists (select 1 from public.billing_subscriptions y where y.clinic_id = any (z.owned) and y.source <> 'manual' and y.status <> 'pending' and y.status <> 'refunded' and y.created_at <= z.at + interval '90 days' and y.period_end > z.at + interval '90 days')
       union all select z.id, e.key, min(v.occurred_at) from public.app_events v join pg_temp.fu z on z.uid = v.user_id
-                 join (values ('screen.membership', 'membership_seen'), ('membership.choose', 'plan_chosen'), ('membership.checkout', 'checkout_open'), ('membership.checkout_cancel', 'checkout_left'),
+                 join (values ('screen.membership', 'membership_seen'), ('membership.choose', 'plan_chosen'), ('membership.checkout', 'checkout_open'), ('membership.checkout_cancel', 'checkout_left'), ('membership.checkout_fail', 'checkout_failed'),
                               ('membership.cancel_open', 'cancel_opened'), ('report.print', 'report_used'), ('report.share', 'report_used')) e(ev, key) on e.ev = v.event
                  where v.app = 'clinic' and (v.props -> 'sample') is distinct from 'true'::jsonb group by 1, 2;
   end if;
@@ -252,7 +253,7 @@ begin
           where c.at + make_interval(days => goal.due + case when c.per = 0 then len else 0 end) <= now()
             and not exists (select 1 from pg_temp.fs s where s.id = c.id and s.key = goal.key and s.at <= c.at + interval '14 days')),   -- ilk 14 günde zaten ulaşan karşılaştırmaya girmez
   x as (select d.key, s.id is not null as y, count(*)::numeric as n, count(*) filter (where b.hit)::numeric as h
-          from public.funnel_stage_defs(p_product) d cross join b left join pg_temp.fs s on s.id = b.id and s.key = d.key and s.at <= b.at + interval '14 days' where not d.main and d.key not in ('renewed', 'cancel_opened', 'checkout_left') group by 1, 2),
+          from public.funnel_stage_defs(p_product) d cross join b left join pg_temp.fs s on s.id = b.id and s.key = d.key and s.at <= b.at + interval '14 days' where not d.main and d.key not in ('renewed', 'cancel_opened', 'checkout_left', 'checkout_failed') group by 1, 2),
   z as (select y.key, y.n as n1, y.h as h1, w.n as n0, w.h as h0 from x y join x w on w.key = y.key and not w.y where y.y and y.n >= 20 and w.n >= 20 and (k = 1 or (y.h >= k and w.h >= k)))
   select coalesce(jsonb_object_agg(z.key, jsonb_build_object('with', round(100 * z.h1 / z.n1), 'without', round(100 * z.h0 / z.n0),
            'sure', coalesce(public.stat_p((z.h1 / z.n1 - z.h0 / z.n0) / nullif(sqrt((z.h1 + z.h0) / (z.n1 + z.n0) * (1 - (z.h1 + z.h0) / (z.n1 + z.n0)) * (1 / z.n1 + 1 / z.n0)), 0)), 1) < 0.01)), '{}'::jsonb) into lift from z;

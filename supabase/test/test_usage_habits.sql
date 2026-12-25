@@ -151,3 +151,24 @@ select tst.check(x -> 'rhythm' ->> 'visits_week' = '2.0', '30 dakikadan uzun ara
 select tst.check(x -> 'games' = '[{"key": "swim", "label": "Yüzme", "reach": 100}]', 'küçük oyunlar: 9 çocuğun oynadığı ve listede olmayan görünmez: ' || (x -> 'games')::text) from public.admin_usage('child', 4, false) x;
 reset role;
 select tst.check(not has_function_privilege('authenticated', 'public.usage_load(text, date, date)', 'execute') and not has_function_privilege('anon', 'public.admin_usage(text, integer, boolean)', 'execute'), 'iç işlevler kapalı');
+
+-- 8. Mercek: Danışanlar ekranı eski sürümde her açılışta yazılıyordu; yeni sürüm gelene kadar sayı gösterilmez, gelince eskiyle kıyaslanmaz
+reset role;
+insert into auth.users (id, is_anonymous, email) select tst.u(6000 + n), false, 'uz' || n || '@example.com' from generate_series(1, 15) n;
+insert into public.clinics (id, name, plan, created_by, created_at) values (tst.u(6900), 'Gizli Klinik', 'free', tst.u(6001), now() - interval '200 days');
+insert into public.clinicians (id, clinic_id, name, created_at) select tst.u(6000 + n), tst.u(6900), 'Gizli Uzman', now() - interval '200 days' from generate_series(1, 15) n;
+insert into public.app_events (user_id, app, event, props, occurred_at, created_at)
+  select tst.u(6000 + n), 'clinic', e.ev, e.p, tst.at((select max(day) - e.ago from g), 10 + e.o), now() - interval '1 day' from generate_series(1, 15) n
+    cross join (values ('app.open', '{}'::jsonb, 3, 0), ('screen.home', '{}', 3, 0.1), ('screen.notifications', '{}', 3, 0.2), ('screen.home', '{}', 31, 0.1), ('screen.notifications', '{}', 31, 0.2), ('screen.client', '{"tab": "notes", "sample": true}', 3, 0.3)) e(ev, p, ago, o);
+set role authenticated;
+select tst.check(tst.item(x, 'home') ->> 'state' = 'update' and tst.item(x, 'notifications') @> '{"state": "ok", "reach": 100, "prev": 100}' and tst.item(x, 't_notes') ->> 'state' = 'none', 'eski sürümde Danışanlar gösterilmez, öteki ekran gösterilir, örnek ailedeki kayıt sayılmaz')
+  from public.admin_usage('clinic', 4, true) x;
+reset role;
+insert into public.app_events (user_id, app, event, props, occurred_at, created_at)
+  select tst.u(6000 + n), 'clinic', e.ev, e.p, tst.at((select max(day) - 2 from g), 10 + e.o), now() - interval '1 day' from generate_series(1, 15) n
+    cross join (values ('app.open', '{"cv": 2}'::jsonb, 0), ('screen.home', '{}', 0.1), ('screen.onboarding', '{}', 0.2)) e(ev, p, o) where e.ev <> 'screen.onboarding' or n <= 12;
+delete from public.usage_cache;
+set role authenticated;
+select tst.check(tst.item(x, 'home') @> '{"state": "ok", "reach": 100, "prev": null}' and tst.item(x, 'onboarding') @> '{"state": "ok", "reach": 80, "people": 10}', 'yeni sürümle açılır, önceki dönemle kıyaslanmaz: ' || tst.item(x, 'home')::text)
+  from public.admin_usage('clinic', 4, true) x;
+reset role;

@@ -96,6 +96,13 @@ insert into public.app_events (user_id, app, event, props, occurred_at, created_
 set role authenticated;
 select tst.check((select tst.s(x, 'checkout_open') @> '{"did": 6, "n": 7, "state": "ok"}' and tst.n(x, 'plan_chosen') = 7 from (select public.admin_funnel_stages('clinic', z.d - 1, z.d + 1) as x from z) q), 'yeni sayım gelince adım kendiliğinden açılır');
 reset role;
+-- pencere hiç açılamadan gelen hata ödeme adımına sayılmaz, ayrı görünür; örnek ailedeki kayıt hiç sayılmaz
+insert into public.app_events (user_id, app, event, props, occurred_at, created_at) values
+  (tst.u(8), 'clinic', 'membership.checkout_fail', '{"plan": "solo_monthly", "code": "not_connected"}', now() - interval '167 days', now() - interval '160 days'),
+  (tst.u(9), 'clinic', 'membership.checkout_fail', '{"sample": true}', now() - interval '167 days', now() - interval '160 days');
+set role authenticated;
+select tst.check((select tst.s(x, 'checkout_open') @> '{"did": 6, "n": 7}' and tst.s(x, 'checkout_failed') @> '{"n": 1, "main": false}' and not (tst.s(x, 'checkout_failed') ? 'lift') from (select public.admin_funnel_stages('clinic', z.d - 1, z.d + 1) as x from z) q), 'açılamayan ödeme penceresi ödeme adımına sayılmaz');
+reset role;
 
 -- 2. Süresi dolmayan kişi ve önceki dönem: 30 aile 5 gün önce, 30 aile 40 gün önce katıldı; önceki dönem aynı süreyle ölçülür
 set session_replication_role = replica;

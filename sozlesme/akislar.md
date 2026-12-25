@@ -452,10 +452,12 @@ ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu ind
 |---|---|---|
 | `membership.checkout` | Paket seçildi, mağaza ödeme penceresi açılıyor | `plan` |
 | `membership.checkout_cancel` | Kullanıcı mağaza penceresini kapattı | `plan` |
-| `membership.checkout_fail` | Mağaza hata döndürdü | `plan`, `code` (mağaza kütüphanesinin kısa hata kimliği; hata metni yazılmaz) |
+| `membership.checkout_fail` | Mağaza hata döndürdü ya da pencere hiç açılamadı; bu yüzden önünde `membership.checkout` olmayabilir. Onay bekleyen ödeme hata yazmaz | `plan`, `code` (mağaza kütüphanesinin kısa hata kimliği ya da `not_connected` / `unavailable`; hata metni yazılmaz) |
+| `screen.onboarding` | Yasal onay ve karşılama anketi | |
+| `screen.home` | Danışanlar ekranı gerçekten göründü (cv 1 her açılışta yazıyordu; ikisi kıyaslanmaz) | |
 | `screen.library`, `screen.settings` | Alt menü ya da çekmeceden bu bölüme geçildi | |
 
-`membership.choose` ve `membership.purchased` aynen kalır.
+`membership.choose` ve `membership.purchased` aynen kalır. `membership.checkout` yalnız mağaza penceresi gerçekten açılırken yazılır; huninin ödeme adımı yalnız onu sayar. Telefonda Seanslar ve Danışan bilgileri (`screen.client` `tab`: sessions, details) cv 2'den önce yazılmıyordu, eski sürümle kıyaslanmaz. Örnek ailede danışan işleri `sample: true` taşır; davet, üyelik, ayar ve menü olayları taşımaz çünkü örnek aileye bağlı değildir.
 
 **Moyo Oyun (`child`)**
 
