@@ -125,9 +125,9 @@ returns text language sql stable security definer set search_path = '' as $$
     when p_dim = 'platform' then case p_val when 'ios' then 'iPhone ve iPad' when 'android' then 'Android' when 'web' then 'web' end
     when p_dim = 'version' then p_val || ' sürümü'
     when p_dim = 'app' then public.insight_name(p_val)
-    when p_dim = 'kind' then coalesce('"' || (select r.label from public.nudge_rules r where r.key = p_val) || '"',
+    when p_dim = 'kind' then coalesce((select r.label from public.nudge_rules r where r.key = p_val) || ' hatırlatması',
       case p_val when '1_child' then 'çocuk ekleme' when '2_routine' then 'ilk rutini kurma' when '3_game' then 'oyunu bağlama' when '4_done' then 'ilk "Yaptım"' when '5_approve' then 'ilk onay'
-                 when 'task' then 'kazanılan İnci' when 'spend' then 'harcanan İnci' when 'adjust' then 'elle düzeltilen İnci' when 'task_undo' then 'geri alınan İnci' end, public.insight_name(p_val)) end, 'bilinmeyen')
+                 when 'task' then 'kazanılan İnci' when 'spend' then 'harcanan İnci' when 'adjust' then 'elle düzeltilen İnci' when 'task_undo' then 'geri alınan İnci' when 'welcome' then 'hoş geldin İncisi' end, public.insight_name(p_val)) end, 'bilinmeyen')
 $$;
 revoke execute on function public.insight_group(text, text) from public, anon, authenticated;
 
@@ -296,7 +296,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('kind', q.kind, 'label', q.label, 'from', q.a, 'to', q.b) order by q.a), '[]'::jsonb) from (
     select c.kind, c.label, c.day_from as a, c.day_to as b from public.analysis_calendar c where c.day_from <= p_to and c.day_to >= p_from
     union all
-    select 'release', public.insight_name(v.app) || ' ' || v.app_version || ' (' || case v.platform when 'ios' then 'iPhone' when 'android' then 'Android' else v.platform end || ')', v.first, v.first
+    select 'release', public.insight_name(v.app) || ' ' || v.app_version || ' sürümü (' || case v.platform when 'ios' then 'iPhone' when 'android' then 'Android' else v.platform end || ')', v.first, v.first
       from (select e.app, e.platform, e.app_version, min((e.occurred_at at time zone 'Europe/Istanbul')::date) as first, count(distinct e.user_id) as n from public.app_events e
              where e.app_version is not null and e.platform in ('ios', 'android') and e.app = any (case p_who when 'family' then array['parent', 'child'] else array['clinic'] end)
                and e.occurred_at > p_from - interval '60 days' group by 1, 2, 3) v
