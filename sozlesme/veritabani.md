@@ -795,7 +795,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
-| `parent_notification_prefs` | Ebeveyn başına anlık bildirim tercihi; satır yoksa varsayılan | `user_id` (PK → `profiles`, hesapla silinir), `step_done` (varsayılan **false**), `day_complete` (varsayılan **true**), `updated_at` | Yalnız RPC | Kendi satırı (P); aynı ailedeki öteki ebeveyn de göremez |
+| `parent_notification_prefs` | Ebeveyn başına anlık bildirim tercihi; satır yoksa varsayılan | `user_id` (PK → `profiles`, hesapla silinir), `step_done` (varsayılan **true**, 26 Aralık 2026'dan beri), `day_complete` (varsayılan **true**), `updated_at` | Yalnız RPC | Kendi satırı (P); aynı ailedeki öteki ebeveyn de göremez |
 | `notifications.push` | Telefona gönderilsin mi | boolean, varsayılan true. Tetikleyici `notifications_push_pref` (insert öncesi): app `parent` ve kind `task_done` / `task_declined` → `step_done`, kind `day_complete` → `day_complete`; öteki türler true kalır | sunucu | P, O, K (kendi satırı) |
 | `children.day_complete_on` | Çocuk için son gönderilen "günün adımları tamamlandı" günü (günde bir kez) | date | sunucu (istemciye yazma yetkisi yok) | aile, çocuk, bağlı klinik (satırın öteki alanları gibi) |
 
@@ -1249,7 +1249,7 @@ Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `appl
 
 Bayrak `marketing_consent` (varsayılan kapalı): yalnız **açmayı** ve görünürlüğü yönetir; kapatmak her zaman mümkündür. Veri dökümünde `tanitim_izinleri`.
 
-## 56. Adım ve rutin bildirimleri (`proposed/20261225230000_routine_notifications.sql`, uygulanmadı; test `test_routine_notifications.sql`; akış `akislar.md` 25 "yeni kural")
+## 56. Adım ve rutin bildirimleri (`migrations/20261225230000_routine_notifications.sql`, uygulandı 26 Aralık 2026; test `test_routine_notifications.sql`; akış `akislar.md` 25 "yeni kural")
 
 Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `true` olur; kayıtlı satırlar yalnız ilk uygulamada bir kez açılır.
 

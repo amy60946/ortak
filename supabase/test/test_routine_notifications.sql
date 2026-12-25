@@ -1,4 +1,4 @@
--- Adım ve rutin bildirimleri (20261225230000_routine_notifications.sql): tekli adım hemen, rutin bitince tek, yarım kalan rutin akşam.
+-- Adım ve rutin bildirimleri (migrations/20261225230000_routine_notifications.sql): tekli adım hemen, rutin bitince tek, yarım kalan rutin akşam.
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;
