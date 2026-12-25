@@ -8,6 +8,7 @@
 -- Değişen: aile grupları (md. 5/2-f), kimliksiz toplamlar (rutin ve davranış sayıları), destek için kayıtlara bakma
 --   ve yazılı istekle düzeltme, uzman kaydına uzmanın 72 saatlik izniyle erişim (seçenek 2A).
 -- Sonunda app_config.panel_access.legal_ready = true yazar: panel bölümlerini açan tek yol budur.
+-- app_config.app_errors.legal_ready = true da yazar (hata kaydı maddesi); bayrağı ayrıca owner açar.
 -- Davranış kayıtlarının kimliksiz toplamı (app_config 'analysis' içinde behavior; önkoşul 20261225090000_analysis.sql) bu dosyada
 --   AÇILMAZ: metin kapsıyor, açma kararı Oguz'un (hukuk_notlari AD).
 -- Seçenek 1B ve 2B bu dosyada KAPALIDIR: yalnız seçilen B'nin metni yayına girdiyse aşağıdaki işaretli blok açılır.
@@ -79,6 +80,12 @@ begin
   update public.app_config set value = jsonb_set(value, '{legal_ready}', 'true'::jsonb, true) where key = 'panel_access';
   perform public.admin_log(owner, 'panel_access.legal_ready', 'config', 'panel_access', 'v7 metinleri yayında');
 
+  -- Hata kaydının yasal önkoşulu (Moyo ve Moyo Mercek; 20261225160000_app_errors.sql). O dosyadan önce de çalışabilir:
+  -- satır yoksa eklenir; o dosya kendi satırını "on conflict do nothing" ile yazdığı için bu değeri ezmez.
+  insert into public.app_config (key, value) values ('app_errors', '{"legal_ready": true}'::jsonb)
+  on conflict (key) do update set value = jsonb_set(public.app_config.value, '{legal_ready}', 'true'::jsonb, true), updated_at = now();
+  perform public.admin_log(owner, 'app_errors.legal_ready', 'config', 'app_errors', 'v7 metinleri yayında (hata kaydı maddesi)');
+
   -- ---- Seçenek 1B: YALNIZ 1B seçildi ve acik-riza-metinleri 4. bölümü (cocuk-analiz-v1) yayına girdiyse açılır ----
   -- update public.app_config set value = jsonb_set(jsonb_set(value, '{children,legal}', 'true'::jsonb, true),
   --        '{children,version}', '"cocuk-analiz-v1"'::jsonb, true) where key = 'panel_options';
@@ -94,4 +101,4 @@ select d.key as metin, d.version as surum, d.status as durum,
  where d.key in ('gizlilik','aydinlatma-ebeveyn','aydinlatma-cocuk','aydinlatma-uzman','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki')
    and d.status = 'published'
  order by d.key;
-select value -> 'legal_ready' as panel_yasal_hazir from public.app_config where key = 'panel_access';
+select key as ayar, value -> 'legal_ready' as yasal_hazir from public.app_config where key in ('panel_access','app_errors') order by key;
