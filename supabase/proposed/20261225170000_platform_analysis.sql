@@ -189,13 +189,18 @@ begin
   if to_regclass('pg_temp.pr') is null then perform public.platform_reasons_load(); end if;
   cond := format('coalesce(r.%I = %L, false)', p_dim, p_val) || case when p_dim2 is null then '' else format(' and coalesce(r.%I = %L, false)', p_dim2, p_val2) end;
   execute format($q$
-    with x as (select r.reason, (%s) as g, r.who, r.n from pg_temp.pr r),
-    t as (select sum(x.n) filter (where x.g) as a, sum(x.n) filter (where not x.g) as b, count(distinct x.who) filter (where x.g) as p from x),
-    s as (select x.reason, 100 * coalesce(sum(x.n) filter (where x.g), 0) / nullif(max(t.a), 0) as a, 100 * coalesce(sum(x.n) filter (where not x.g), 0) / nullif(max(t.b), 0) as b,
+    with x0 as materialized (select r.reason, (%s) as g, r.who, r.n from pg_temp.pr r),
+    c as (select x0.reason, count(distinct x0.who) as p from x0 where x0.g group by 1),
+    low as (select c.reason from c where c.p < $1),   -- 10 aileden az neden "Başka"ya katılır; o da küçük kalırsa en küçük görünen neden de
+    o as (select count(distinct x0.who) as p from x0 where x0.g and (x0.reason = 'other' or x0.reason in (select low.reason from low))),
+    more as (select c.reason from c cross join o where o.p between 1 and $1 - 1 and c.reason <> 'other' and c.p >= $1 order by c.p, c.reason limit 1),
+    x as (select case when x0.reason in (select low.reason from low union select more.reason from more) then 'other' else x0.reason end as reason, x0.g, x0.who, x0.n from x0),
+    t as (select sum(x.n) filter (where x.g) as a, sum(x.n) filter (where not x.g) as b, count(distinct x.who) filter (where x.g) as p, count(distinct x.who) filter (where not x.g) as pb from x),
+    s as (select x.reason, 100 * coalesce(sum(x.n) filter (where x.g), 0) / nullif(max(t.a), 0) as a, case when max(t.pb) >= $1 then 100 * coalesce(sum(x.n) filter (where not x.g), 0) / nullif(max(t.b), 0) end as b,
                  count(distinct x.who) filter (where x.g) as p from x cross join t group by 1)
     select case when (select t.p from t) >= $1 then jsonb_build_object(
       'main', (select s.reason from s where s.reason <> 'other' and s.p >= $1 and s.a - coalesce(s.b, 0) >= 5 order by s.a - coalesce(s.b, 0) desc limit 1),
-      'mix', (select jsonb_object_agg(s.reason, jsonb_build_object('share', round(s.a), 'rest', round(s.b))) from s where s.p >= $1)) end $q$, cond) into j using k;
+      'mix', (select jsonb_object_agg(s.reason, jsonb_build_object('share', round(s.a), 'rest', round(s.b))) from s where s.p >= $1 having bool_or(s.reason <> 'other'))) end $q$, cond) into j using k;
   return j;
 end $$;
 revoke execute on function public.platform_reason(text, text, text, text) from public, anon, authenticated;
@@ -286,7 +291,7 @@ insert into public.insight_rules (key, label, category, min_n, note, sort) value
   ('platform_unused', 'Neredeyse hiç kullanılmayan işlev', 'product', 100, 'Girenlerin %5''inden azı kullanıyor (en az {n} etkin hesap)', 233),
   ('platform_value', 'Satın almayla birlikte görülen işlev', 'revenue', 20, 'Bu işlevi kullananlar, aynı sıklıkta giren ötekilerden daha çok satın alıyor (en az {n} kullanan)', 325),
   ('platform_demand', 'Çok kurulan rutin konusu', 'revenue', 30, 'Ailelerin en çok rutin kurduğu üç konu: paket ve iş birliği adayı (en az {n} aile)', 326),
-  ('platform_behavior', 'Artan davranış konusu', 'product', 20, 'Ebeveynin bir konudaki davranış kaydı arttı; davranış ve konu anahtarları açıkken (en az {n} aile)', 234)
+  ('platform_behavior', 'Artan davranış kaydı', 'product', 20, 'Bir yaş grubunda ya da gün bölümünde ebeveynin davranış kaydı arttı; davranış anahtarı açıkken (en az {n} aile)', 234)
 on conflict (key) do update set label = excluded.label, category = excluded.category, note = excluded.note, sort = excluded.sort;
 
 create or replace function public.platform_rule_run(p_rule text, p_min integer)
@@ -353,20 +358,23 @@ begin
           'options', public.platform_options(r.topic, null), 'rice', public.platform_rice(r.p, base, 1, 0.5, 4)));
     end loop;
 
-  elsif p_rule = 'platform_behavior' and public.analysis_behavior_on() and public.analysis_topics_on() then
+  elsif p_rule = 'platform_behavior' and public.analysis_behavior_on() then   -- yazı okunmaz: yalnız sayı, yaş, gün bölümü ve şiddet
     base := public.platform_base('parent');
     for r in
-      with x as (select w.who, w.topic, sum(w.num) filter (where w.day > e - 28) as n1, sum(w.num) filter (where w.day <= e - 28) as n0
-                   from public.analysis_wide('behavior_count', e - 55, e) w where w.topic <> 'b_other' group by 1, 2),
-      y as (select x.topic, count(*)::integer as p, count(*) filter (where x.n1 > 0)::integer as p1, sum(coalesce(x.n1, 0)) as n1, sum(coalesce(x.n0, 0)) as n0,
-                   sum(coalesce(x.n1, 0) - coalesce(x.n0, 0)) / nullif(sqrt(sum((coalesce(x.n1, 0) - coalesce(x.n0, 0)) ^ 2)), 0) as z from x group by 1)
-      select y.*, t.label from y join public.analysis_topics() t on t.key = y.topic where y.p1 >= k and y.n0 >= 10 and y.n1 >= 1.25 * y.n0 and y.z >= 3
+      with w as materialized (select q.who, q.age_band, q.part, q.num, q.day > e - 28 as cur from public.analysis_wide('behavior_count', e - 55, e) q),
+      x as (select w.who, d.dim, d.val, sum(w.num) filter (where w.cur) as n1, sum(w.num) filter (where not w.cur) as n0
+              from w cross join lateral (values ('age_band', w.age_band), ('part', w.part)) d(dim, val) where d.val is not null group by 1, 2, 3),
+      y as (select x.dim, x.val, count(*) filter (where x.n1 > 0)::integer as p1, count(*) filter (where x.n0 > 0)::integer as p0, sum(coalesce(x.n1, 0)) as n1, sum(coalesce(x.n0, 0)) as n0,
+                   sum(coalesce(x.n1, 0) - coalesce(x.n0, 0)) / nullif(sqrt(sum((coalesce(x.n1, 0) - coalesce(x.n0, 0)) ^ 2)), 0) as z from x group by 1, 2)
+      select y.*, case y.val when 'K' then '4-6 yaş' when 'A' then '7-9 yaş' when 'B' then '10-12 yaş' when 'C' then '13 yaş ve üstü'
+                             when 'morning' then 'sabah saatleri' when 'noon' then 'öğle saatleri' when 'evening' then 'akşam saatleri' when 'night' then 'gece' end as label
+        from y where y.p1 >= k and y.p0 >= 10 and y.n0 >= 10 and y.n1 >= 1.25 * y.n0 and y.z >= 3 order by y.z desc, y.dim, y.val limit 1
     loop
-      perform public.insight_put(p_rule, r.topic, 'medium', format('"%s" konusunda davranış kaydı arttı', r.label),
+      perform public.insight_put(p_rule, r.dim || ':' || r.val, 'medium', format('Davranış kaydı en çok burada arttı: %s', r.label),
         format('Son 28 günde kayıt sayısı önceki döneme göre yaklaşık %%%s arttı. Kayıt artışı, davranışın arttığını tek başına göstermez; daha çok kayıt tutuluyor da olabilir.', round(100 * (r.n1 / r.n0 - 1) / 5) * 5),
-        'Bu konu için ebeveyne hazır rutin öner.', jsonb_build_object('Aile', r.p1 / 5 * 5 || '+'), r.p1, 20, 'analiz/konu/' || r.topic,
-        jsonb_build_object('team', 'Moyo', 'options', jsonb_build_array(jsonb_build_object('type', 'content', 'text', 'Bu konuya hazır rutin ekle', 'effort', 2, 'team', 'Moyo'),
-            jsonb_build_object('type', 'clinic', 'text', 'Moyo Mercek hedef davranış listesinde bu konunun hazır metinlerini gözden geçir', 'effort', 1, 'team', 'Moyo Mercek')),
+        'Bu gruba uygun hazır rutin öner.', jsonb_build_object('Aile', r.p1 / 5 * 5 || '+'), r.p1, 20, 'analiz/konu',
+        jsonb_build_object('team', 'Moyo', 'options', jsonb_build_array(jsonb_build_object('type', 'content', 'text', 'Bu gruba uygun hazır rutin ekle', 'effort', 2, 'team', 'Moyo'),
+            jsonb_build_object('type', 'function', 'text', 'Kayıt ekranına sabit konu seçimi ekle; hangi konunun arttığı ancak böyle görülür', 'effort', 2, 'team', 'Moyo')),
           'rice', public.platform_rice(r.p1, base, 1, 0.8, 2)));
     end loop;
   end if;
@@ -390,20 +398,54 @@ alter table public.platform_signals enable row level security;
 revoke all on public.platform_signals from public, anon, authenticated;
 
 -- Konu × yaş: son 28 gün; ötekilerle karşılaştırma. Çok sayıda karşılaştırma olduğu için p sınırı Benjamini-Hochberg ile.
+-- Küçük kutu gizleme. Girdi pg_temp.tw (r satır, c sütun, who aile); çıktı pg_temp.tc (r, c, people, hid).
+-- Her kutu ayrı ayrı en az k aile ister. Satır ya da sütun toplamından çıkarılarak bulunabilecek gizli kutu kalmasın diye,
+-- gizliler tek başınaysa ya da birlikte k aileden azsa en küçük görünen kutu da gizlenir.
+create or replace function public.platform_hide(k integer)
+returns void language plpgsql security definer set search_path = '' as $$
+declare i integer;
+begin
+  drop table if exists pg_temp.tc;
+  create temp table tc on commit drop as select w.r, w.c, count(distinct w.who)::integer as people, count(distinct w.who) < k as hid from pg_temp.tw w group by 1, 2;
+  for i in 1..100 loop
+    with hw as materialized (select w.r, w.c, w.who from pg_temp.tc x join pg_temp.tw w on w.r = x.r and w.c = x.c where x.hid),
+    g as (select 'r' as axis, x.r as v, count(*) filter (where x.hid) as h, (select count(distinct hw.who) from hw where hw.r = x.r) as hp, count(*) filter (where not x.hid) as vis from pg_temp.tc x group by x.r
+          union all
+          select 'c', x.c, count(*) filter (where x.hid), (select count(distinct hw.who) from hw where hw.c = x.c), count(*) filter (where not x.hid) from pg_temp.tc x group by x.c),
+    pick as (select y.r, y.c from g join lateral (select x.r, x.c from pg_temp.tc x where not x.hid and case g.axis when 'r' then x.r = g.v else x.c = g.v end order by x.people, x.r, x.c limit 1) y on true
+              where g.vis > 0 and g.h > 0 and (g.h = 1 or g.hp < k))
+    update pg_temp.tc x set hid = true from pick p where x.r = p.r and x.c = p.c;
+    exit when not found;
+  end loop;
+end $$;
+revoke execute on function public.platform_hide(integer) from public, anon, authenticated;
+
+-- Konu, konu × yaş ve konu × gün bölümü. 10 aileden az konu "Konusu bulunamayan"a katılır (o da küçükse en küçük görünen konu da).
 create or replace function public.platform_topic_scan()
 returns table (topic text, age_band text, part text, people integer, rate numeric, rest numeric, obs numeric, state text)
 language plpgsql security definer set search_path = '' as $$
 declare e date := date_trunc('week', now() at time zone 'Europe/Istanbul')::date - 1;   -- son 4 tam hafta: Sayılar ve Öneriler ile aynı dönem
-  k integer := public.analysis_min_cell();
+  k integer := public.analysis_min_cell(); n integer;
 begin
   perform public.analysis_load('routine_rate', e - 55, e, e - 55, e - 27);
+  update pg_temp.ax x set topic = 'other' where x.topic <> 'other' and not x.topic in (select q.topic from pg_temp.ax q where q.per = 1 and q.topic is not null group by 1 having count(distinct q.who) >= k);
+  select count(distinct x.who) into n from pg_temp.ax x where x.per = 1 and x.topic = 'other';
+  if n between 1 and k - 1 then
+    update pg_temp.ax x set topic = 'other' where x.topic = (select q.topic from pg_temp.ax q where q.per = 1 and q.topic <> 'other' group by 1 order by count(distinct q.who), 1 limit 1);
+  end if;
+  drop table if exists pg_temp.tw;
+  create temp table tw on commit drop as
+    select distinct x.topic || '|a' as r, 'a|' || coalesce(x.age_band, '?') as c, x.who from pg_temp.ax x where x.per = 1
+    union select distinct x.topic || '|p', 'p|' || coalesce(x.part, '?'), x.who from pg_temp.ax x where x.per = 1;
+  perform public.platform_hide(k);
   return query
-    with s as (select x.*, public.stat_p((x.rate - x.rest) / nullif(x.se, 0)) as p from public.analysis_gap_scan(array['topic'], array['topic|age_band', 'topic|part']) x where x.others >= k),
+    with s as (select x.*, public.stat_p((x.rate - x.rest) / nullif(x.se, 0)) as p from public.analysis_gap_scan(array['topic'], array['topic|age_band', 'topic|part']) x where x.people >= k and x.others >= k),
     o as (select s.*, row_number() over (order by s.p) as rn, count(*) over () as c from s where s.obs >= 50 and s.people >= 15),
     lim as (select max(o.p) as p from o where o.p <= 0.05 * o.rn / o.c)
     select s.val, case when s.dim2 = 'age_band' then s.val2 end, case when s.dim2 = 'part' then s.val2 end, s.people, round(s.rate), round(s.rest), s.obs,
            case when s.obs >= 50 and s.people >= 15 and s.p <= (select lim.p from lim) and abs(s.rate - s.rest) >= 8 then case when s.rate < s.rest then 'behind' else 'ahead' end else 'same' end
-      from s;
+      from s where coalesce(s.dim2, '') = ''
+         or exists (select 1 from pg_temp.tc x where not x.hid and x.r = s.val || case s.dim2 when 'age_band' then '|a' else '|p' end and x.c = case s.dim2 when 'age_band' then 'a|' else 'p|' end || s.val2);
 end $$;
 revoke execute on function public.platform_topic_scan() from public, anon, authenticated;
 
@@ -485,14 +527,22 @@ begin
     left join lateral (select case when count(distinct x.who) >= k then round(100 * sum(x.n) / nullif(sum(x.d), 0)) end as v from pg_temp.ax x where x.per = 0 and x.topic = t.topic) p on true
     left join lateral (select public.platform_reason('topic', t.topic) as j) w on true
    where t.age_band is null and t.part is null;
-  if public.analysis_behavior_on() and public.analysis_topics_on() then
-    select coalesce(jsonb_agg(jsonb_build_object('topic', q.topic, 'people', q.p / 5 * 5, 'records', round(q.n1 / 5) * 5, 'prev', case when q.p0 >= k then round(q.n0 / 5) * 5 end, 'strong', round(100 * q.hi / nullif(q.n1, 0))) order by q.p desc, q.topic), '[]'::jsonb) into beh from (
-      select w.topic, count(distinct w.who) filter (where w.day > e - 28) as p, count(distinct w.who) filter (where w.day <= e - 28) as p0, sum(w.num) filter (where w.day > e - 28) as n1,
-             sum(w.num) filter (where w.day <= e - 28) as n0, sum(w.num) filter (where w.day > e - 28 and w.kind in ('4', '5')) as hi
-        from public.analysis_wide('behavior_count', e - 55, e) w group by 1) q where q.p >= k;
+  if public.analysis_behavior_on() then   -- yalnız sayı: yaş, gün bölümü ve şiddet; yazı okunmaz
+    drop table if exists pg_temp.bh, pg_temp.tw;
+    create temp table bh on commit drop as
+      select w.who, w.day > e - 28 as cur, coalesce(w.age_band, '?') as a, coalesce(w.part, '?') as p, w.kind in ('4', '5') as hi, w.num from public.analysis_wide('behavior_count', e - 55, e) w;
+    create temp table tw on commit drop as select distinct 'age_band' as r, b.a as c, b.who from pg_temp.bh b where b.cur union select distinct 'part', b.p, b.who from pg_temp.bh b where b.cur;
+    perform public.platform_hide(k);
+    select jsonb_build_object('people', q.p / 5 * 5, 'records', round(q.n / 5) * 5, 'strong', round(100 * q.hi / q.n),
+             'prev', (select case when count(distinct b.who) >= k then round(sum(b.num) / 5) * 5 end from pg_temp.bh b where not b.cur),
+             'cells', (select coalesce(jsonb_agg(jsonb_build_object('dim', x.r, 'val', x.c, 'people', x.people / 5 * 5, 'records', round(v.n / 5) * 5, 'strong', round(100 * v.hi / v.n)) order by x.r, x.c), '[]'::jsonb)
+                         from pg_temp.tc x join lateral (select sum(b.num) as n, coalesce(sum(b.num) filter (where b.hi), 0) as hi from pg_temp.bh b where b.cur and case x.r when 'part' then b.p else b.a end = x.c) v on true
+                        where not x.hid and x.c <> '?'))
+      into beh from (select count(distinct b.who) as p, sum(b.num) as n, coalesce(sum(b.num) filter (where b.hi), 0) as hi from pg_temp.bh b where b.cur) q where q.p >= k;
+    beh := coalesce(beh, '{"people": null}'::jsonb);
   end if;
   return jsonb_build_object('from', e - 27, 'to', e, 'min_cell', k, 'names', public.analysis_topics_on(),
-    'legal', coalesce((select (c.value -> 'topics_legal') = 'true'::jsonb from public.app_config c where c.key = 'analysis'), false),
+    'legal', coalesce((select (c.value -> 'topics_routine_legal') = 'true'::jsonb from public.app_config c where c.key = 'analysis'), false),
     'labels', (select jsonb_object_agg(x.key, x.label) from public.analysis_topics() x), 'routines', res, 'behaviors', beh);
 end $$;
 revoke execute on function public.admin_platform_topics() from public, anon;

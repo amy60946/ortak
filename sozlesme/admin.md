@@ -250,7 +250,7 @@ Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle an
 - Dönen her hücre en az 10 ayrı aileye (Moyo Mercek ölçümlerinde uzmana) dayanır; altı `hidden = true`, değeri boş. Eşik `app_config.analysis.min_cell` ile yükseltilir, 10'un altına inmez.
 - Tek hücre gizliyse toplamdan çıkarılarak bulunamasın diye en küçük ikinci hücre de gizlenir. Kişi sayısı 5'in katına aşağı yuvarlanır.
 - En çok 3 süzgeç. Süzgecin dışında 1–9 aile kalıyorsa sonuç hiç verilmez (`blocked`); hafta seçimi pazartesiye yaslanır (iki sorgunun farkından kişi bulunamaz).
-- Açıklama, not, ileti, ad ve e-posta okunmaz. Rutin başlığı ve ebeveynin davranış yazısı da okunmaz; yalnız `topics` kilidi açılırsa konu adına çevrilir (bkz. "Platform analizi"). Tanışmadaki dokuz hassas yanıt ve uzmanın davranış ölçümleri (`behavior_incidents`) hiçbir ölçümde yoktur.
+- Açıklama, not, ileti, ad ve e-posta okunmaz. Ebeveynin davranış yazısı hiçbir koşulda okunmaz. Rutin başlığı da okunmaz; yalnız `topics` kilidi açılırsa konu adına çevrilir (bkz. "Platform analizi"). Tanışmadaki dokuz hassas yanıt ve uzmanın davranış ölçümleri (`behavior_incidents`) hiçbir ölçümde yoktur.
 - Ebeveynin davranış kaydı ölçümü (`behavior_count`) `app_config.analysis.behavior = true` olana kadar kilitlidir (hint `legal_pending`); yeni aydınlatma metni yayımlanınca açılır.
 - Ekip ve deneme hesapları sayılmaz: panel yöneticisinin üyesi olduğu ya da elle işaretlenen (`internal_accounts`) aile ve klinik.
 
@@ -263,7 +263,7 @@ Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle an
 | `admin_insight_set(id, status, reason, days)` | owner | `new` / `planned` / `done` / `snoozed` (gün) / `dismissed` (yararsız; bir daha çıkmaz) |
 | `admin_insight_run(reason)` | owner | Şimdi çalıştır (dakikada en çok bir) |
 | `admin_insight_rules()` / `admin_insight_rule_set(key, enabled, min, reason)` | owner | Kural listesi (`useful`, `dismissed` sayılarıyla); aç/kapat, en az örnek |
-| `admin_analysis_switch(key, on, reason)` | owner | `on` ana anahtar; `behavior` davranış sayıları (yalnız `panel_access.legal_ready` iken); `topics` konu sınıflamasında yazının okunması (yalnız `analysis.topics_legal` iken) |
+| `admin_analysis_switch(key, on, reason)` | owner | `on` ana anahtar; `behavior` davranış sayıları (yalnız `panel_access.legal_ready` iken); `topics` konu sınıflamasında rutin adının okunması (yalnız `analysis.topics_routine_legal` iken) |
 | `admin_analysis_read(metric)` | owner | Okuma: `{state ok/few, size flat/small/clear, tone, now, before, diff, text, driver, mix, week, weeks, dims:[{dim, rows:[{val, before, now, effect, mix, people, hidden}]}], gaps, context}` |
 | `admin_analysis_sources()` | owner | Veri haritası: okunan tablolar ve satır sayıları, eksik alan oranları, hiç okunmayanlar, neyin hazır olduğu, kapasite |
 | `admin_insight_action(insight, done_on, reason)` / `admin_insight_actions()` / `admin_insight_action_cancel(id, reason)` | owner | Uygulanan iş ve dört hafta sonraki sonucu: `waiting` / `better` / `same` / `worse` / `no_data` |
@@ -299,7 +299,7 @@ Kullanıcı isteği (25 Aralık 2026): kullanıcı analizine ek olarak işlevler
 |---|---|
 | `admin_platform(app)` | `{app, from, to, min_cell, enough, people, functions:[{key, label, kind habit/setup, needs, place, people, reach, prev, moved, again, days, stay, buy}], breadth:[{n, people, stay}]}`; app `parent` / `clinic` |
 | `admin_platform_groups(app, by)` | `{app, by, cells:[{fn, g, reach}]}`; `by` Moyo'da tenure / kids / linked, Moyo Mercek'te tenure |
-| `admin_platform_topics()` | `{from, to, min_cell, names, legal, labels, routines:[{topic, people, reach, rate, rest, state, prev, cells:[{age_band, part, rate, people, state}], why:{main, mix}, options}], behaviors}` |
+| `admin_platform_topics()` | `{from, to, min_cell, names, legal, labels, routines:[{topic, people, reach, rate, rest, state, prev, cells:[{age_band, part, rate, people, state}], why:{main, mix}, options}], behaviors:{people, records, prev, strong, cells:[{dim, val, people, records, strong}]}}` (`behaviors` davranış anahtarı kapalıyken null; `legal` = rutin adı kilidi) |
 
 **İşlev haritası (dün biten 28 gün ve önceki 28 gün; konular Sayılar ve Öneriler ile aynı dönemi, son 4 tam haftayı okur):** *kullanan* = giren her 100 aile ya da uzmandan işlevi en az bir kez kullanan; *geri dönen* = ilk iki haftada kullananlardan sonraki iki haftada yine kullanan. Sınırlar %40 ve %50:
 
@@ -315,9 +315,11 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 
 `stay` ve `buy`: aynı sıklıkta giren hesaplar içinde, işlevi kullananla kullanmayan arasındaki kalma ve satın alma farkı. Birlikteliktir, neden sayılmaz; panel de öyle yazar.
 
-**Konu kümeleri:** `analysis_topics()` sabit sözlüğü rutinleri 16, davranış kayıtlarını 13 konuya ayırır; bulunamayan "Konusu bulunamayan" olur ve öneri üretmez. Dışarıya veri gitmez, yapay zekâ servisi kullanılmaz.
-- Kilit kapalıyken (`analysis.topics` = false) yalnız ailenin seçtiği **simge** kullanılır; rutin adı okunmaz, davranış konusu boştur.
-- Kilit açılınca rutin adı ve ebeveynin kendi davranış yazısı veritabanında konu adına çevrilir. Yazı saklanmaz, kopyalanmaz, hiçbir ekranda görünmez. Kilit, bunu anlatan yasal metin yayımlanmadan açılamaz (`analysis.topics_legal`; hint `legal_pending`). Davranış konuları ayrıca `analysis.behavior` ister.
+**Konu kümeleri:** `analysis_topics()` sabit sözlüğü rutinleri 16 konuya ayırır; bulunamayan "Konusu bulunamayan" olur ve öneri üretmez. Dışarıya veri gitmez, yapay zekâ servisi kullanılmaz.
+- Kilit kapalıyken (`analysis.topics` = false) yalnız ailenin seçtiği **simge** kullanılır; rutin adı okunmaz.
+- Kilit açılınca **yalnız rutin adı** veritabanında konu adına çevrilir. Ad saklanmaz, kopyalanmaz, hiçbir ekranda görünmez. Kilit, bunu anlatan yasal metin yayımlanmadan açılamaz (`analysis.topics_routine_legal`; hint `legal_pending`; v7 yayın SQL'i yazar). Eski tek `topics_legal` kullanılmaz.
+- **Davranış yazısı hiçbir koşulda okunmaz** (`hukuk_notlari.md` AD: sağlık bilgisi içerebilir, KVKK md. 6). `analysis.topics_behavior_legal` bugün hiçbir yerde okunmaz ve yazılmaz. Davranış kaydında ailenin seçtiği simge alanı yoktur (`abc_events`), bu yüzden davranışın konusu bugün üretilemez; ileride Moyo'nun kayıt ekranına sabit konu seçimi eklenirse önce sözleşme değişir. Panel davranışı yalnız sayıyla gösterir: yaş, gün bölümü, şiddet (`analysis.behavior` açıkken).
+- **Küçük kutu gizleme** (`platform_hide`): her konu × yaş ve konu × gün bölümü kutusu ayrı ayrı en az 10 aile ister. Satırda ya da sütunda tek gizli kutu kalırsa ya da gizli kutularda toplam 10'dan az ayrı aile varsa en küçük görünen kutu da gizlenir; toplamdan çıkarılarak bulunamaz. 10 aileden az konu "Konusu bulunamayan"a, 10 aileden az neden "Başka"ya katılır. Sayılar ekranındaki kırılımlar da aynı kuralla gizlenir.
 - Uzmanın yazdığı hedef davranışların **adı okunmaz**, yalnız kullanım sayısı vardır (`hukuk/23` 2.3). Konu düzeyi istenirse uzman eki değişmelidir.
 - Moyo Oyun'da oyun içi kullanım kaydı yoktur; ölçülen yalnız oyunun açılması, "Yaptım" ve çocuğun ödül isteğidir.
 

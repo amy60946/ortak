@@ -115,12 +115,20 @@ select tst.check(public.analysis_min_cell() = 10, 'eşik 10''un altına inmez');
 -- işlevler hassas kaynaklara hiç bakmaz
 select tst.check(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and p.proname in ('analysis_facts', 'admin_analysis', 'analysis_metrics')
-    and replace(replace(p.prosrc, 'case when o.ok then x.title end', ''), 'case when public.analysis_topics_on() then public.analysis_topic(''behavior'', b.behavior, null) end', '')
+    and replace(p.prosrc, 'case when o.ok then x.title end', '')
         ~ 'b\.behavior\M|intake_answers|behavior_incidents|clinic_notes|clinic_shared_reports|clinic_session_records|public\.messages|audio_path|\.title|\.name'),
-  'tanışma yanıtı, uzman kaydı, mesaj ve ad okunmaz; rutin adı ve davranış yazısı yalnız konu anahtarı açıkken');
+  'tanışma yanıtı, uzman kaydı, mesaj ve ad okunmaz; davranış yazısı hiç; rutin adı yalnız konu anahtarı açıkken');
 
 -- hesap silinince işaret kalmaz
 insert into public.families (id, name) values ('00000000-0000-4000-8000-00000000dead', 'Silinecek') on conflict do nothing;
 insert into public.internal_accounts (kind, id) values ('family', '00000000-0000-4000-8000-00000000dead');
 delete from public.families where id = '00000000-0000-4000-8000-00000000dead';
 select tst.check(not exists (select 1 from public.internal_accounts where id = '00000000-0000-4000-8000-00000000dead'), 'silinen ailenin işareti de silinir');
+
+-- yasal yayın SQL'i önce çalıştıysa yazdığı izin, dosya yeniden çalışınca kaybolmaz (eklemenin aynısı)
+begin;
+update public.app_config set value = '{"topics_routine_legal": true, "on": true}' where key = 'analysis';
+insert into public.app_config (key, value) values ('analysis', '{"on": false, "min_cell": 10, "behavior": false, "topics": false, "topics_routine_legal": false}'::jsonb)
+  on conflict (key) do update set value = excluded.value || public.app_config.value;
+select tst.check((select value = '{"on": true, "min_cell": 10, "behavior": false, "topics": false, "topics_routine_legal": true}'::jsonb from public.app_config where key = 'analysis'), 'ayar satırı birleşir: izin kalır, eksikler tamamlanır');
+rollback;

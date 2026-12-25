@@ -71,7 +71,8 @@ create trigger families_internal_drop after delete on public.families for each r
 drop trigger if exists clinics_internal_drop on public.clinics;
 create trigger clinics_internal_drop after delete on public.clinics for each row execute function public.internal_account_drop('clinic');
 
-insert into public.app_config (key, value) values ('analysis', '{"on": false, "min_cell": 10, "behavior": false, "topics": false, "topics_legal": false}'::jsonb) on conflict (key) do nothing;
+insert into public.app_config (key, value) values ('analysis', '{"on": false, "min_cell": 10, "behavior": false, "topics": false, "topics_routine_legal": false}'::jsonb)
+  on conflict (key) do update set value = excluded.value || public.app_config.value;   -- yasal yayın SQL'i önce çalıştıysa yazdığı izin korunur
 
 -- Eşik ayardan yükseltilebilir, 10'un altına inemez
 create or replace function public.analysis_min_cell()
@@ -110,7 +111,7 @@ begin
   if p_key = 'behavior' and p_on and not coalesce((select (value -> 'legal_ready') = 'true'::jsonb from public.app_config where key = 'panel_access'), false) then
     raise exception 'Yeni yasal metinler yayımlanmadan açılamaz' using errcode = 'P0001', hint = 'legal_pending';
   end if;
-  if p_key = 'topics' and p_on and not coalesce((select (value -> 'topics_legal') = 'true'::jsonb from public.app_config where key = 'analysis'), false) then
+  if p_key = 'topics' and p_on and not coalesce((select (value -> 'topics_routine_legal') = 'true'::jsonb from public.app_config where key = 'analysis'), false) then
     raise exception 'Konu sınıflamasını anlatan yasal metin yayımlanmadan açılamaz' using errcode = 'P0001', hint = 'legal_pending';
   end if;
   select value into v from public.app_config where key = 'analysis' for update;
@@ -124,47 +125,34 @@ grant execute on function public.admin_analysis_switch(text, boolean, text) to a
 -- Sabit sözlük; dış servis ve yapay zekâ yok. Yazı hiçbir yere kopyalanmaz, dışarı yalnız konu adı çıkar.
 -- * Rutinde konu, anahtar kapalıyken yalnız seçilen simgeden bulunur (yazı okunmaz). app_config.analysis.topics açılınca ad da sınıflanır.
 -- * Davranış kaydında simge yok: topics kapalıyken konu boş kalır.
--- * topics, bunu anlatan yasal metin yayımlanınca (topics_legal = true) açılabilir.
+-- * topics, bunu anlatan yasal metin yayımlanınca (topics_routine_legal = true) açılabilir.
 create or replace function public.analysis_topics_on()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select coalesce((select (value -> 'topics') = 'true'::jsonb and (value -> 'topics_legal') = 'true'::jsonb from public.app_config where key = 'analysis'), false)
+  select coalesce((select (value -> 'topics') = 'true'::jsonb and (value -> 'topics_routine_legal') = 'true'::jsonb from public.app_config where key = 'analysis'), false)
 $$;
 revoke execute on function public.analysis_topics_on() from public, anon, authenticated;
 
 -- words: sadeleştirilmiş (küçük harf, Türkçe harfsiz) ad üzerinde kalıp; ilk uyan konu alınır (sıra önemli)
 create or replace function public.analysis_topics()
-returns table (sort integer, kind text, key text, label text, words text, icons text)
+returns table (sort integer, key text, label text, words text, icons text)
 language sql immutable set search_path = '' as $$
   values
-    (10, 'routine', 'screen', 'Ekran süresi', '\m(ekran|tablet|televizyon|konsol)|telefonu (birak|kapat)|\moyun(u|dan)? (konsol|suresi)|sure bitince', '📵 📱 🎮 📺'),
-    (20, 'routine', 'care', 'Öz bakım', '\mdis(ler|ini|i|lerini)?\M.*(fircala|ip)|\mdis fir|\meller(ini|i)? yika|\melini yika|yuzunu yika|\mdus\M|\mdus al|\mbanyo (yap|al)|\msac(ini|larini)|deodorant|\mtirnak|tuvalete|krem', '🪥 🦷 🧼 🫧 🧴 💇 🛁 🚿 🩹'),
-    (30, 'routine', 'move', 'Hareket ve spor', 'sinav cek|mekik|\mspor|\mkos(u|uya|mak)?\M|yerinde kos|\mesne|burpee|ziplama|\mip atla|bisiklet|yuzme|havuz|yuruyus|yuruyuse|\mtop yakala|disarida oyna|acik hava|\mfutbol|basketbol|\mdans', '🏃 💪 🏊 🚲 🏋️ 🤸 🏅 🏀 ⚽ ⚾ 🥾 🚶 🙆 🕺 💃'),
-    (40, 'routine', 'homework', 'Ders ve ödev', '\modev|\mders|\msinav|\myazili|carpim|matematik|alfabe|sayilari yaz|harf|calisma sayfa|yeni bir dil|ezberle', '✏️ ➗ ✖️ 🔢 🔤 🔠 ✍️ 📚 📋'),
-    (50, 'routine', 'reading', 'Okuma', '\mkitap|\mkitab|\moku(ma|mak)?\M', '📖 📕'),
-    (60, 'routine', 'school', 'Okul hazırlığı', '\mokul|\mcanta', '🎒 🏫 🍱'),
-    (70, 'routine', 'pet', 'Hayvan ve bitki bakımı', '\mkopeg|\mkopek|\mkedi|evcil|\mmama|cicek|\mbitki', '🐕 🐾 🪴 🐈 🐟'),
-    (80, 'routine', 'tidy', 'Oda ve eşya toplama', '\modan|oyuncak|yatag(ini|i)? (topla|duzelt|yap)|calisma masa|esyalarini|ortalig|dolabini|ayakkabilarini yerine|kiyafetlerini (sepet|yerine|topla)', '🧸 🗂️ 🛏️ 🧹'),
-    (90, 'routine', 'chores', 'Ev işleri', 'bulasik|camasir|\mcop|supur|\msofra|masa(yi|sini)? (kur|sil|topla)|market|temizl|\mtoz|\mcam(lari|i)\M|araba|bahce|garaj|ev is|geri donusum|perde|havlu|posta kutu|tamir|carsaf|tuvalet kagid|mutfak|yemeg?i?n?i? (hazirla|yap)|yardim et', '🍽️ 🧽 🧺 🗑️ 🚗 🌳 🍂 🍁 🧻 🪟 ♻️ 🍴 🙌 🔨 🏠 🧰 🛍️ 🛒 🧃 🪶 📬 🌱 👕 🍲 🥘 🙋 🔧'),
-    (100, 'routine', 'dressing', 'Sabah hazırlığı ve giyinme', 'giyin|ayakkabi|kiyafet|kravat|\malarm|\muyan|\msabah|hazir ol|pijama', '👟 ⏰ 👔 ☀️ ☑️ 👚 🌅 🚪 🩳'),
-    (110, 'routine', 'food', 'Yemek ve su', 'yemeg|yemek|kahvalti|\msu ic|bardak su|sebze|meyve|atistir|vitamin|\milac|\mogun|sandvic|tabag', '🥪 🥣 🍎 💧 🥕 🥗 🥦 💊 😋 🍳 🥄 👩‍🍳'),
-    (120, 'routine', 'sleep', 'Uyku ve yatma', '\myatma|\muyku|\muyu|yatag|\myat\M|butun gece', '🌙 🛌 😴 🦉'),
-    (130, 'routine', 'calm', 'Duygular ve sakinleşme', 'nefes|meditasyon|sakin|duygu|\mhisse|minnet|gunluk|gunlug|endise|olumlu|uzul|kork|mutlu|guzel sey', '🌬️ 🧘 😊 🌈 📓 📔 ✨ ⏸️ 💭 🫂 🦁 🙏'),
-    (140, 'routine', 'plan', 'Planlama ve para', '\mplan|\mhedef|\mliste|kumbara|harclig|biriktir|takvim', '🎯 📅 🗓️ 🐷 💰 💼 ✅ 📆'),
-    (150, 'routine', 'social', 'Aile ve arkadaşlık', 'arkadas|kardes|\manne|\mbaba|\maile|tesekkur|\mlutfen|nazik|iltifat|selam|paylas|buyuk(ler|un)|\mozur|\miyilik|gulumse', '💌 🤗 🤝 👫 💬 🌼 👂 💖 📞 ✉️ 💐 💝 🌸 👋 😄 🤲 💛 🎈 🕊️ 👶 🎁 🧒 ✋ 🤫 ⏳ 🔉'),
-    (160, 'routine', 'create', 'Yaratıcılık ve oyun', 'resim|resm|\mciz|\mboya|muzik|enstruman|piyano|gitar|yapboz|satranc|\moyun|\moyna|\mfilm|\mkart|\mhikaye|lego', '🎨 🖍️ 🧩 ♟️ 🎲 🎹 🎸 🎶 🖼️ 🃏 🍿 🎬 ✈️ 👾 📜 ✒️'),
-    (510, 'behavior', 'b_habit', 'Tırnak yeme, parmak emme', 'tirnak|parmak|sac(ini)? yol', null),
-    (520, 'behavior', 'b_harm', 'Vurma ve zarar verme', '\mvur|\misir|firlat|zarar|tekme|\mitti|\mitme|carp|tukur|\mkir(di|ma)\M', null),
-    (530, 'behavior', 'b_screen', 'Ekran ve oyunu bırakma', '\mekran|tablet|telefon|televizyon|\moyunu (birak|kapat)', null),
-    (540, 'behavior', 'b_sleep', 'Uyku ve yatma', '\myat(ma|ag|ak|ti)|\muyku|\muyu', null),
-    (550, 'behavior', 'b_homework', 'Ders ve ödev', '\modev|\mders', null),
-    (560, 'behavior', 'b_food', 'Yemek', '\myeme|\msofra|yiyece', null),
-    (570, 'behavior', 'b_social', 'Paylaşma, sıra ve kardeş', 'paylas|\msira|kardes|arkadas|akran|kaybed|selam|izin al', null),
-    (580, 'behavior', 'b_calm', 'Duygusunu anlatma ve yardım isteme', 'sakinles|duygu|yardim iste|istegini|tesekkur', null),
-    (590, 'behavior', 'b_care', 'Öz bakım', '\mdis(ler|ini|i|lerini)?\M|tuvalet|banyo|\mel(ler)?ini', null),
-    (600, 'behavior', 'b_talk', 'Bağırma ve kaba söz', 'bagir|\mkaba|kufur|ters cevap|\myalan|farkli anlat|soz(u|unu) kes', null),
-    (610, 'behavior', 'b_upset', 'Öfke ve ağlama', '\mofke|nobet|\magla|\mkriz|tepin|sinir|\mkiz(di|gin|ma)|vedalas', null),
-    (620, 'behavior', 'b_ready', 'Hazırlanma ve oyalanma', 'hazirlan|giyin|oyalan|\mcanta|\msabah|\mokul', null),
-    (630, 'behavior', 'b_rule', 'Yönergeye uymama ve direnme', 'yonerge|dinleme|soz dinle|\minat|itiraz|diren|karsi gel|kacma|kalkma', null)
+    (10, 'screen', 'Ekran süresi', '\m(ekran|tablet|televizyon|konsol)|telefonu (birak|kapat)|\moyun(u|dan)? (konsol|suresi)|sure bitince', '📵 📱 🎮 📺'),
+    (20, 'care', 'Öz bakım', '\mdis(ler|ini|i|lerini)?\M.*(fircala|ip)|\mdis fir|\meller(ini|i)? yika|\melini yika|yuzunu yika|\mdus\M|\mdus al|\mbanyo (yap|al)|\msac(ini|larini)|deodorant|\mtirnak|tuvalete|krem', '🪥 🦷 🧼 🫧 🧴 💇 🛁 🚿 🩹'),
+    (30, 'move', 'Hareket ve spor', 'sinav cek|mekik|\mspor|\mkos(u|uya|mak)?\M|yerinde kos|\mesne|burpee|ziplama|\mip atla|bisiklet|yuzme|havuz|yuruyus|yuruyuse|\mtop yakala|disarida oyna|acik hava|\mfutbol|basketbol|\mdans', '🏃 💪 🏊 🚲 🏋️ 🤸 🏅 🏀 ⚽ ⚾ 🥾 🚶 🙆 🕺 💃'),
+    (40, 'homework', 'Ders ve ödev', '\modev|\mders|\msinav|\myazili|carpim|matematik|alfabe|sayilari yaz|harf|calisma sayfa|yeni bir dil|ezberle', '✏️ ➗ ✖️ 🔢 🔤 🔠 ✍️ 📚 📋'),
+    (50, 'reading', 'Okuma', '\mkitap|\mkitab|\moku(ma|mak)?\M', '📖 📕'),
+    (60, 'school', 'Okul hazırlığı', '\mokul|\mcanta', '🎒 🏫 🍱'),
+    (70, 'pet', 'Hayvan ve bitki bakımı', '\mkopeg|\mkopek|\mkedi|evcil|\mmama|cicek|\mbitki', '🐕 🐾 🪴 🐈 🐟'),
+    (80, 'tidy', 'Oda ve eşya toplama', '\modan|oyuncak|yatag(ini|i)? (topla|duzelt|yap)|calisma masa|esyalarini|ortalig|dolabini|ayakkabilarini yerine|kiyafetlerini (sepet|yerine|topla)', '🧸 🗂️ 🛏️ 🧹'),
+    (90, 'chores', 'Ev işleri', 'bulasik|camasir|\mcop|supur|\msofra|masa(yi|sini)? (kur|sil|topla)|market|temizl|\mtoz|\mcam(lari|i)\M|araba|bahce|garaj|ev is|geri donusum|perde|havlu|posta kutu|tamir|carsaf|tuvalet kagid|mutfak|yemeg?i?n?i? (hazirla|yap)|yardim et', '🍽️ 🧽 🧺 🗑️ 🚗 🌳 🍂 🍁 🧻 🪟 ♻️ 🍴 🙌 🔨 🏠 🧰 🛍️ 🛒 🧃 🪶 📬 🌱 👕 🍲 🥘 🙋 🔧'),
+    (100, 'dressing', 'Sabah hazırlığı ve giyinme', 'giyin|ayakkabi|kiyafet|kravat|\malarm|\muyan|\msabah|hazir ol|pijama', '👟 ⏰ 👔 ☀️ ☑️ 👚 🌅 🚪 🩳'),
+    (110, 'food', 'Yemek ve su', 'yemeg|yemek|kahvalti|\msu ic|bardak su|sebze|meyve|atistir|vitamin|\milac|\mogun|sandvic|tabag', '🥪 🥣 🍎 💧 🥕 🥗 🥦 💊 😋 🍳 🥄 👩‍🍳'),
+    (120, 'sleep', 'Uyku ve yatma', '\myatma|\muyku|\muyu|yatag|\myat\M|butun gece', '🌙 🛌 😴 🦉'),
+    (130, 'calm', 'Duygular ve sakinleşme', 'nefes|meditasyon|sakin|duygu|\mhisse|minnet|gunluk|gunlug|endise|olumlu|uzul|kork|mutlu|guzel sey', '🌬️ 🧘 😊 🌈 📓 📔 ✨ ⏸️ 💭 🫂 🦁 🙏'),
+    (140, 'plan', 'Planlama ve para', '\mplan|\mhedef|\mliste|kumbara|harclig|biriktir|takvim', '🎯 📅 🗓️ 🐷 💰 💼 ✅ 📆'),
+    (150, 'social', 'Aile ve arkadaşlık', 'arkadas|kardes|\manne|\mbaba|\maile|tesekkur|\mlutfen|nazik|iltifat|selam|paylas|buyuk(ler|un)|\mozur|\miyilik|gulumse', '💌 🤗 🤝 👫 💬 🌼 👂 💖 📞 ✉️ 💐 💝 🌸 👋 😄 🤲 💛 🎈 🕊️ 👶 🎁 🧒 ✋ 🤫 ⏳ 🔉'),
+    (160, 'create', 'Yaratıcılık ve oyun', 'resim|resm|\mciz|\mboya|muzik|enstruman|piyano|gitar|yapboz|satranc|\moyun|\moyna|\mfilm|\mkart|\mhikaye|lego', '🎨 🖍️ 🧩 ♟️ 🎲 🎹 🎸 🎶 🖼️ 🃏 🍿 🎬 ✈️ 👾 📜 ✒️')
 $$;
 revoke execute on function public.analysis_topics() from public, anon, authenticated;
 
@@ -174,14 +162,14 @@ returns text language sql immutable set search_path = '' as $$
 $$;
 revoke execute on function public.analysis_plain(text) from public, anon, authenticated;
 
-create or replace function public.analysis_topic(p_kind text, p_text text, p_icon text)
+create or replace function public.analysis_topic(p_text text, p_icon text)
 returns text language sql stable security definer set search_path = '' as $$
   select coalesce(
-    (select t.key from public.analysis_topics() t, (select public.analysis_plain(p_text) as x) q where t.kind = p_kind and q.x <> '' and q.x ~ t.words order by t.sort limit 1),
-    (select t.key from public.analysis_topics() t where t.kind = p_kind and replace(p_icon, U&'\FE0F', '') = any (string_to_array(replace(t.icons, U&'\FE0F', ''), ' ')) order by t.sort limit 1),
-    case p_kind when 'behavior' then 'b_other' else 'other' end)
+    (select t.key from public.analysis_topics() t, (select public.analysis_plain(p_text) as x) q where q.x <> '' and q.x ~ t.words order by t.sort limit 1),
+    (select t.key from public.analysis_topics() t where replace(p_icon, U&'\FE0F', '') = any (string_to_array(replace(t.icons, U&'\FE0F', ''), ' ')) order by t.sort limit 1),
+    'other')
 $$;
-revoke execute on function public.analysis_topic(text, text, text) from public, anon, authenticated;
+revoke execute on function public.analysis_topic(text, text) from public, anon, authenticated;
 
 -- Göstergeler ve izinli kırılımlar (panel ve sunucu aynı listeyi kullanır)
 create or replace function public.analysis_metrics()
@@ -235,7 +223,7 @@ begin
   perform public.admin_require(array['owner']);
   return jsonb_build_object('on', public.analysis_on(), 'min_cell', public.analysis_min_cell(),
     'topics', (select jsonb_object_agg(t.key, t.label) from public.analysis_topics() t), 'topics_on', public.analysis_topics_on(),
-    'topics_legal', coalesce((select (c.value -> 'topics_legal') = 'true'::jsonb from public.app_config c where c.key = 'analysis'), false),
+    'topics_routine_legal', coalesce((select (c.value -> 'topics_routine_legal') = 'true'::jsonb from public.app_config c where c.key = 'analysis'), false),
     'nudges', (select jsonb_object_agg(r.key, r.label) from public.nudge_rules r where r.product = 'parent'), 'metrics', (
     select jsonb_agg(jsonb_build_object('metric', m.metric, 'label', m.label, 'unit', m.unit, 'who', m.who, 'dims', m.dims,
                                         'locked', m.metric = 'behavior_count' and not public.analysis_behavior_on()))
@@ -253,7 +241,7 @@ declare tz constant text := 'Europe/Istanbul';
 begin
   if p_metric = 'routine_rate' then   -- bugün sayılmaz: gün bitmeden oran düşük görünür
     return query
-      with tk as materialized (select x.id, public.analysis_topic('routine', case when o.ok then x.title end, x.emoji) as topic from public.tasks x cross join (select public.analysis_topics_on() as ok) o)
+      with tk as materialized (select x.id, public.analysis_topic(case when o.ok then x.title end, x.emoji) as topic from public.tasks x cross join (select public.analysis_topics_on() as ok) o)
       select a.family_id, a.child_id, g.d::date, null::integer,
              (case when c.status in ('pending', 'approved') then 1 else 0 end)::numeric, 1::numeric,
              t.skill, a.difficulty, t.day_part, null::text, null::text, null::text, null::text, tk.topic
@@ -266,7 +254,7 @@ begin
        where (t.recurring and t.repeat_kind = 'daily') or public.task_occurs_on(t, g.d::date);   -- her gün olanda başlangıç/bitiş yukarıda; işlev çağrısı pahalı
   elsif p_metric in ('routine_done', 'declined_rate', 'declined_reasons', 'approval_hours', 'approval_late') then
     return query
-      with tk as materialized (select x.id, public.analysis_topic('routine', case when o.ok then x.title end, x.emoji) as topic from public.tasks x cross join (select public.analysis_topics_on() as ok) o)
+      with tk as materialized (select x.id, public.analysis_topic(case when o.ok then x.title end, x.emoji) as topic from public.tasks x cross join (select public.analysis_topics_on() as ok) o)
       select c.family_id, c.child_id, c.date, extract(hour from c.child_done_at at time zone tz)::integer,
              case p_metric when 'declined_rate' then (c.status = 'declined')::integer::numeric
                            when 'approval_hours' then (extract(epoch from c.reviewed_at - c.child_done_at) / 3600)::numeric
@@ -374,7 +362,7 @@ begin
     -- yalnız ebeveynin kendi kaydı; metin alanları ve ses okunmaz
     return query
       select b.family_id, b.child_id, (b.occurred_at at time zone tz)::date, extract(hour from b.occurred_at at time zone tz)::integer,
-             1::numeric, 1::numeric, null::text, null::text, b.day_part, b.intensity::text, null::text, null::text, null::text, case when public.analysis_topics_on() then public.analysis_topic('behavior', b.behavior, null) end
+             1::numeric, 1::numeric, null::text, null::text, b.day_part, b.intensity::text, null::text, null::text, null::text, null::text   -- davranış yazısı hiç okunmaz (hukuk_notlari AD)
         from public.abc_events b
        where (b.occurred_at at time zone tz)::date between p_from and p_to;
   end if;
@@ -499,12 +487,15 @@ begin
            count(distinct r.who) < k as hidden
       from pg_temp.analysis_rows r where not blocked group by 1, 2;
   -- ikincil gizleme: satır ya da sütun toplamından bulunabilen tek (ya da birlikte küçük) gizli hücre varsa en küçük görünen de gizlenir
+  drop table if exists pg_temp.analysis_who;
+  create temp table analysis_who on commit drop as select distinct r.b, r.s, r.who from pg_temp.analysis_rows r where not blocked;
   for i in 1..50 loop
-    with g as (
-      select 'b' as axis, c.b as v, count(*) filter (where c.hidden) as h, coalesce(sum(c.people) filter (where c.hidden), 0) as hp,
+    with hw as materialized (select w.b, w.s, w.who from pg_temp.analysis_cells c join pg_temp.analysis_who w on w.b is not distinct from c.b and w.s is not distinct from c.s where c.hidden),
+    g as (   -- hp: gizli kutulardaki ayrı aile sayısı (aynı aile iki kutuda olabilir)
+      select 'b' as axis, c.b as v, count(*) filter (where c.hidden) as h, (select count(distinct hw.who) from hw where hw.b = c.b) as hp,
              count(*) filter (where not c.hidden) as vis from pg_temp.analysis_cells c where p_split is not null group by c.b
       union all
-      select 's', c.s, count(*) filter (where c.hidden), coalesce(sum(c.people) filter (where c.hidden), 0),
+      select 's', c.s, count(*) filter (where c.hidden), (select count(distinct hw.who) from hw where hw.s = c.s),
              count(*) filter (where not c.hidden) from pg_temp.analysis_cells c group by c.s
     ), pick as (
       select x.b, x.s from g join lateral (

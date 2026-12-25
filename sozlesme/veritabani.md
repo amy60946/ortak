@@ -842,7 +842,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `platform_signals` | Haftalık toplam: `week`, `topic`, `age_band`, `people` (≥ 10, 5'in katı), `rate`, `rest`, `state`, `reason`; kişi bilgisi yok | istemciye kapalı; ileride öneri sisteminin kaynağı |
 | `insights.options`, `insights.rice` | Bulgunun seçenekleri ve öncelik hesabı (`reach`, `impact`, `confidence`, `effort`, `score`) | `admin_insights` ile |
 | `admin_platform`, `admin_platform_groups`, `admin_platform_topics` | İşlev haritası, gruplara göre kullanım, konu kümeleri | panel, owner |
-| İç: `analysis_topics`, `analysis_topic`, `analysis_topics_on`, `platform_functions`, `platform_load`, `platform_map`, `platform_reason`, `platform_options`, `platform_advice`, `platform_rule_run`, `platform_signals_save` | | istemciye kapalı |
+| İç: `analysis_topics`, `analysis_topic`, `analysis_topics_on`, `platform_functions`, `platform_load`, `platform_map`, `platform_reason`, `platform_hide`, `platform_options`, `platform_advice`, `platform_rule_run`, `platform_signals_save` | | istemciye kapalı |
 
 ### Aile grupları, destek erişimi, uzman izni (öneri `proposed/20261225110000_support_access.sql`, `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
 

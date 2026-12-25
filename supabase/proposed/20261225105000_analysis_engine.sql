@@ -236,6 +236,24 @@ begin
 end $$;
 revoke execute on function public.analysis_gap_scan(text[], text[]) from public, anon, authenticated;
 
+-- İki kırılımlı kutunun yanında 10'dan az ailelik kalan varsa (aynı satırda ya da sütunda) kutu yazılmaz: kalan, toplamdan çıkarılarak bulunurdu
+create or replace function public.analysis_pairs_unsafe(p_pairs text[], p_min integer)
+returns table (dim text, val text, dim2 text, val2 text)
+language plpgsql security definer set search_path = '' as $$
+declare k text;
+begin
+  foreach k in array coalesce(p_pairs, array[]::text[]) loop
+    return query execute format($q$
+      with q as (select distinct x.who, coalesce(x.%1$I::text, '?') as v, coalesce(x.%2$I::text, '?') as w from pg_temp.ax x where x.per = 1),
+      o as (select q.*, count(*) over (partition by q.who, q.v) as nr, count(*) over (partition by q.who, q.w) as nc from q),
+      rt as (select q.v, count(distinct q.who) as n from q group by 1), ct as (select q.w, count(distinct q.who) as n from q group by 1),
+      c as (select o.v, o.w, rt.n - count(*) filter (where o.nr = 1) as rr, ct.n - count(*) filter (where o.nc = 1) as cr
+              from o join rt on rt.v = o.v join ct on ct.w = o.w group by o.v, o.w, rt.n, ct.n)
+      select %1$L::text, c.v, %2$L::text, c.w from c where c.rr between 1 and $1 - 1 or c.cr between 1 and $1 - 1 $q$, split_part(k, '|', 1), split_part(k, '|', 2)) using p_min;
+  end loop;
+end $$;
+revoke execute on function public.analysis_pairs_unsafe(text[], integer) from public, anon, authenticated;
+
 -- En açıklayıcı gruplar: en güçlü bulgu alınır, satırları çıkarılır, kalan yeniden taranır. Böylece aynı sorunun yan görünümleri ayrı öneri olmaz.
 create or replace function public.analysis_gaps(p_metric text, p_min integer, p_max integer default 3)
 returns table (dim text, val text, dim2 text, val2 text, people integer, others integer, rate numeric, rest numeric, obs numeric, p numeric, tested integer, prev numeric)
@@ -244,11 +262,14 @@ declare g record; c record; k integer := greatest(p_min, public.analysis_min_cel
 begin
   select * into g from public.analysis_goals() x where x.metric = p_metric;
   update pg_temp.ax set gone = false where gone;
+  drop table if exists pg_temp.gu;
+  create temp table gu on commit drop as select * from public.analysis_pairs_unsafe(g.pairs, k);
   for i in 1..p_max loop
     drop table if exists pg_temp.gx;
     create temp table gx on commit drop as
       select s.*, public.stat_p((s.rate - s.rest) / nullif(s.se, 0)) as p, (case g.better when 'up' then s.rest - s.rate else s.rate - s.rest end) as worse
-        from public.analysis_gap_scan(g.dims, g.pairs) s where s.people >= k and s.others >= k and s.obs >= 50 and s.val not in ('other', 'b_other');   -- konusu bulunamayan kayıtlar bir grup değildir
+        from public.analysis_gap_scan(g.dims, g.pairs) s where s.people >= k and s.others >= k and s.obs >= 50 and s.val <> 'other'   -- konusu bulunamayan kayıtlar bir grup değildir
+          and not exists (select 1 from pg_temp.gu u where u.dim = s.dim and u.val = s.val and u.dim2 = s.dim2 and u.val2 = s.val2);
     select count(*) into m from pg_temp.gx;
     if i = 1 then drop table if exists pg_temp.gx1; create temp table gx1 on commit drop as select * from pg_temp.gx; end if;
     -- Benjamini-Hochberg: p <= 0,02 * sıra / sayı koşulunu sağlayan en büyük p'ye kadar

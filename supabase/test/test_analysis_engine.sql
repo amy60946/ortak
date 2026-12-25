@@ -138,3 +138,10 @@ select tst.check((select jsonb_array_length(j -> 'never') = 6 and (j -> 'capacit
 select tst.check(not has_function_privilege('authenticated', f, 'execute') and not has_function_privilege('anon', f, 'execute'), 'kapalı: ' || f)
   from unnest(array['public.analysis_read(text)', 'public.analysis_scan()', 'public.analysis_brief()', 'public.insight_engine_run(text,integer)', 'public.insight_actions_check()', 'public.analysis_gaps(text,integer,integer)', 'public.analysis_load(text,date,date,date,date)']) f;
 select tst.check(not has_table_privilege('authenticated', t, 'select'), 'tablo kapalı: ' || t) from unnest(array['public.insight_actions', 'public.analysis_calendar']) t;
+
+-- iki kırılımlı kutu: yanında 10'dan az aile kalıyorsa yazılmaz
+drop table if exists pg_temp.ax;
+create temp table ax (who uuid, per integer, age_band text, part text);
+insert into ax select tst.u(n), 1, 'A', case when n <= 30 then 'morning' else 'noon' end from generate_series(1, 34) n;     -- A: 30 sabah, 4 öğle
+insert into ax select tst.u(n), 1, 'B', case when n <= 130 then 'morning' else 'noon' end from generate_series(101, 150) n;  -- B: 30 sabah, 20 öğle
+select tst.check((select string_agg(val || '/' || val2, ' ' order by val, val2) from public.analysis_pairs_unsafe(array['age_band|part'], 10)) = 'A/morning B/noon', 'kalanı 4 aile olan iki kutu yazılmaz, ötekiler yazılır');

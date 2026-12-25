@@ -41,11 +41,10 @@ insert into auth.users (id, is_anonymous, email, raw_user_meta_data) values
 insert into public.admin_users (user_id, role) values (tst.u(901), 'support'), (tst.u(902), 'owner');
 
 -- 1. Konu bulma
-select tst.check(public.analysis_topic('routine', 'Dişlerini fırçala', '⭐') = 'care' and public.analysis_topic('routine', 'YATAĞINI TOPLA', '⭐') = 'tidy'
-  and public.analysis_topic('routine', '20 şınav çek', '⭐') = 'move' and public.analysis_topic('routine', 'Sınava hazırlan', '⭐') = 'homework', 'ad konuya düşer (Türkçe harf, büyük harf, şınav ve sınav ayrı)');
-select tst.check(public.analysis_topic('routine', null, '🪥') = 'care' and public.analysis_topic('routine', null, '🛏️') = 'tidy' and public.analysis_topic('routine', null, '⭐') = 'other', 'ad okunmadan simgeden');
-select tst.check(public.analysis_topic('behavior', 'Sabah hazırlanırken oyalanıyor', null) = 'b_ready' and public.analysis_topic('behavior', 'Kardeşine vurdu', null) = 'b_harm'
-  and public.analysis_topic('behavior', 'zzz', null) = 'b_other', 'davranış yazısı konuya düşer');
+select tst.check(public.analysis_topic('Dişlerini fırçala', '⭐') = 'care' and public.analysis_topic('YATAĞINI TOPLA', '⭐') = 'tidy'
+  and public.analysis_topic('20 şınav çek', '⭐') = 'move' and public.analysis_topic('Sınava hazırlan', '⭐') = 'homework', 'ad konuya düşer (Türkçe harf, büyük harf, şınav ve sınav ayrı)');
+select tst.check(public.analysis_topic(null, '🪥') = 'care' and public.analysis_topic(null, '🛏️') = 'tidy' and public.analysis_topic(null, '⭐') = 'other', 'ad okunmadan simgeden');
+select tst.check(not exists (select 1 from public.analysis_topics() t where t.key like 'b\_%'), 'davranış için konu listesi yok');
 select tst.check((select count(*) = count(distinct t.key) from public.analysis_topics() t) and not exists (select 1 from public.platform_offers() f where not exists (select 1 from public.analysis_topics() t where t.key = f.topic)), 'konu anahtarları tek; her fikir var olan bir konuya');
 
 -- 2. Uydurma aileler: 60 aile, yarısı 7-9 yaş (A), yarısı 10-12 (B); 60 gündür kayıtlı
@@ -78,6 +77,9 @@ select tst.fails($$select public.admin_platform('parent')$$, 'analiz kapalıyken
 select tst.fails($$select public.admin_platform_topics()$$, 'analiz kapalıyken konu yok');
 select public.admin_analysis_switch('on', true, 'deneme gerekçesi');
 select tst.fails($$select public.admin_analysis_switch('topics', true, 'deneme gerekçesi')$$, 'ad sınıflaması yasal metin olmadan açılmaz');
+update public.app_config set value = value || '{"topics_legal": true, "topics_behavior_legal": true}' where key = 'analysis';
+select tst.fails($$select public.admin_analysis_switch('topics', true, 'deneme gerekçesi')$$, 'eski tek kilit ve davranış kilidi rutin adını açmaz');
+update public.app_config set value = value - 'topics_legal' - 'topics_behavior_legal' where key = 'analysis';
 select tst.as_mfa(tst.u(901));
 select tst.fails($$select public.admin_platform('parent')$$, 'destek rolü göremez');
 select tst.fails($$select public.admin_platform_groups('parent', 'tenure')$$, 'destek rolü grupları göremez');
@@ -132,20 +134,41 @@ select tst.check((select s.state = 'behind' and s.reason = 'hard' from public.pl
 select tst.check((select count(*) from public.platform_signals) = (select public.platform_signals_save()), 'aynı hafta ikinci kez yazılınca çoğalmaz');
 select tst.check((public.admin_insights() -> 'items')::text like '%"rice"%', 'panel önceliği alır');
 
--- 7. Yasal metin yayımlanınca: ad sınıflanır, davranış konuları gelir; yazı yine dönmez
-insert into public.abc_events (family_id, child_id, occurred_at, behavior, intensity) select tst.u(1000 + n), tst.u(2000 + n), (date_trunc('week', tst.d()::timestamp) + interval '12 hours') at time zone 'Europe/Istanbul' - make_interval(days => g), 'Gizli: kardeşine vurdu', 4 from generate_series(1, 14) n cross join generate_series(2, 4) g;
-insert into public.abc_events (family_id, child_id, occurred_at, behavior, intensity) select tst.u(1000 + n), tst.u(2000 + n), (date_trunc('week', tst.d()::timestamp) + interval '12 hours') at time zone 'Europe/Istanbul' - make_interval(days => 2), 'Gizli tırnak yeme', 2 from generate_series(1, 6) n;
-update public.app_config set value = value || '{"topics_legal": true}' where key = 'analysis';
+-- 7. Yasal metin yayımlanınca: rutin adı sınıflanır. Davranış yalnız sayıyla: yaş, gün bölümü, şiddet; yazı hiç okunmaz
+insert into public.abc_events (family_id, child_id, occurred_at, behavior, intensity, day_part)
+  select tst.u(1000 + n), tst.u(2000 + n), (date_trunc('week', tst.d()::timestamp) + interval '12 hours') at time zone 'Europe/Istanbul' - make_interval(days => g), 'Gizli: kardeşine vurdu', 4, 'evening' from generate_series(1, 14) n cross join generate_series(2, 4) g;
+insert into public.abc_events (family_id, child_id, occurred_at, behavior, intensity, day_part)
+  select tst.u(1000 + n), tst.u(2000 + n), (date_trunc('week', tst.d()::timestamp) + interval '12 hours') at time zone 'Europe/Istanbul' - make_interval(days => 2), 'Gizli tırnak yeme', 2, 'morning' from generate_series(1, 6) n;
+update public.app_config set value = value || '{"topics_routine_legal": true}' where key = 'analysis';
 select public.admin_analysis_switch('topics', true, 'deneme gerekçesi');
 select tst.check(public.admin_platform_topics() -> 'behaviors' = 'null'::jsonb, 'davranış anahtarı ayrıca açılmalı');
 update public.app_config set value = value || '{"behavior": true}' where key = 'analysis';
 drop view r; drop table t;
 create temp table t as select public.admin_platform_topics() as x;
 select tst.check((select exists (select 1 from jsonb_array_elements(x -> 'routines') q where q ->> 'topic' = 'care') from t), 'ad okununca diş rutini Öz bakım''a gider');
-select tst.check((select jsonb_array_length(x -> 'behaviors') = 1 and x #>> '{behaviors,0,topic}' = 'b_harm' and x #>> '{behaviors,0,records}' = '40' and x #>> '{behaviors,0,strong}' = '100' from t), 'davranış: 14 aile, 42 kayıt 40 görünür; 6 ailelik konu gizli');
+select tst.check((select x #>> '{behaviors,people}' = '10' and x #>> '{behaviors,records}' = '50' from t), 'davranış: 14 aile 10, 48 kayıt 50 görünür');
+select tst.check((select not exists (select 1 from jsonb_array_elements(x #> '{behaviors,cells}') c where c ->> 'dim' = 'part' and c ->> 'val' = 'morning') from t), '6 ailelik sabah gizli');
+select tst.check((select not exists (select 1 from jsonb_array_elements(x #> '{behaviors,cells}') c where (c ->> 'people')::integer < 10) from t), 'görünen her kutuda en az 10 aile');
 select tst.check((select x::text !~* 'gizli' from t), 'davranış yazısı dönmez');
+select tst.check(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and (p.proname like 'platform\_%' or p.proname like 'admin\_platform%' or p.proname like 'analysis\_%')
+  and p.prosrc ~ '\mb\.(behavior|antecedent|consequence|audio_path)\M'), 'hiçbir analiz işlevi davranış yazısını okumaz');
 
--- 7. Uzman gerektiren işlevde taban yalnız uzmanı olan aileler (harita ile grup tablosu aynı)
+-- 8. Küçük kutu gizleme: toplamdan çıkarılarak bulunamaz
+drop table if exists pg_temp.tw;
+create temp table tw (r text, c text, who uuid);
+insert into tw select 'x', 'a', tst.u(n) from generate_series(1, 40) n;
+insert into tw select 'x', 'b', tst.u(n) from generate_series(101, 115) n;
+insert into tw select 'x', 'c', tst.u(n) from generate_series(201, 204) n;
+insert into tw select 'y', v.c, tst.u(300 + n) from generate_series(1, 20) n cross join (values ('d'), ('e')) v(c);
+insert into tw select 'z', 'f', tst.u(n) from generate_series(401, 420) n;
+insert into tw select 'z', v.c, tst.u(n) from generate_series(501, 506) n cross join (values ('g'), ('h')) v(c);
+select public.platform_hide(10);
+select tst.check((select string_agg(c, '' order by c) from tc where hid and r = 'x') = 'bc', 'tek gizli kutu varsa en küçük görünen de gizlenir');
+select tst.check((select count(*) from tc where hid and r = 'y') = 0, 'küçük kutu yoksa hiçbir şey gizlenmez');
+select tst.check((select string_agg(c, '' order by c) from tc where hid and r = 'z') = 'fgh', 'iki gizli kutu aynı 6 aileyse birlikte de küçük sayılır');
+drop table tw;
+
+-- 9. Uzman gerektiren işlevde taban yalnız uzmanı olan aileler (harita ile grup tablosu aynı)
 insert into public.app_events (user_id, app, event, platform, app_version, occurred_at)
   select tst.u(n), 'parent', 'message.send', 'ios', '1.0', now() - make_interval(days => 2) from generate_series(1, 60) n;
 select tst.check((select v ->> 'place' = 'none' and v ->> 'reach' is null from jsonb_array_elements(public.admin_platform('parent') -> 'functions') v where v ->> 'key' = 'message'), 'uzmanı olan 10 aile yokken mesajlaşma sayısı gizli');
