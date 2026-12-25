@@ -18,7 +18,6 @@ create table auth.users (
   created_at timestamptz not null default now(),
   last_sign_in_at timestamptz,
   confirmation_sent_at timestamptz,
-  invited_at timestamptz,
   banned_until timestamptz
 );
 create or replace function auth.uid() returns uuid language sql stable as

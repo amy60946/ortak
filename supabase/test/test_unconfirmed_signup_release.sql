@@ -74,33 +74,16 @@ update auth.users set last_sign_in_at = now() - interval '20 days' where id = ts
 select tst.kayit(9, '{"name":"Ekip"}', 30);
 insert into public.admin_users (user_id, role) values (tst.id(9), 'viewer');
 
--- 4) Süreli silme
-select tst.kayit(10, '{"name":"Eski yarım"}', 8);
-select tst.kayit(11, '{"account":"clinician","name":"Eski yarım uzman"}', 8);
-select tst.kayit(12, '{"name":"Altı günlük"}', 6);
-select tst.kayit(13, '{"name":"Yeniden istedi"}', 30);
-update auth.users set confirmation_sent_at = now() - interval '1 day' where id = tst.id(13);
-select tst.kayit(14, '{"name":"Davetli"}', 30);
-update auth.users set invited_at = now() - interval '30 days' where id = tst.id(14);
-insert into auth.users (id, is_anonymous, created_at) values (tst.id(15), true, now() - interval '30 days');
-update public.clinic_invites set claimed_at = null, claimed_family = null where code = 'ABC234';
-update public.clinic_invites set claimed_at = now(), claimed_family = (select family_id from public.profiles where id = tst.id(10)) where code = 'ABC234';
-select set_config('tst.aile', (select family_id::text from public.profiles where id = tst.id(10)), false);
-select tst.check(public.unconfirmed_signup_cleanup() = 2, 'yalnız 7 günü geçen iki boş onaysız kayıt silinir');
-select tst.check(not exists (select 1 from auth.users where id in (tst.id(10), tst.id(11))), 'kayıtlar silindi');
-select tst.check(not exists (select 1 from public.families where id = current_setting('tst.aile')::uuid)
-  and not exists (select 1 from public.clinicians where id = tst.id(11)), 'aile ve uzman satırı kalmadı');
-select tst.check((select claimed_at is null from public.clinic_invites where code = 'ABC234'), 'silinen kaydın daveti serbest kaldı');
-select tst.check((select count(*) = 13 from auth.users where id = any (array(select tst.id(n) from unnest(array[1,2,3,4,5,6,7,8,9,12,13,14,15]) n))), 'öteki hesaplar durur');
-select tst.check((select count(*) = 1 from public.children where name = 'Nazlı') and tst.tur(4) = 'parent', 'çocuklu aile durur');
-select tst.check(tst.tur(5) = 'parent' and tst.tur(6) = 'parent' and tst.tur(7) = 'clinician', 'iki ebeveynli aile ve ekipli klinik durur');
-select tst.check(public.unconfirmed_signup_cleanup() = 0, 'ikinci çalışma bir şey silmez');
-
 -- Çocuklu onaysız aile Google ile onaylansa da kalkmaz
 select tst.google(4);
 select tst.check(tst.tur(4) = 'parent', 'çocuklu aileye Google onayında dokunulmaz');
 select tst.google(8);
 select tst.check(tst.tur(8) = 'parent', 'daha önce giriş yapılmış hesaba dokunulmaz');
+select tst.google(5);
+select tst.google(7);
+select tst.google(9);
+select tst.check(tst.tur(5) = 'parent' and tst.tur(6) = 'parent' and tst.tur(7) = 'clinician', 'iki ebeveynli aile ve ekipli klinik durur');
+select tst.check(tst.tur(9) = 'parent', 'ekip hesabına dokunulmaz');
 
 select tst.check(not has_function_privilege('anon', f, 'execute') and not has_function_privilege('authenticated', f, 'execute'), f || ' dışarıya kapalı')
-from unnest(array['public.signup_shell_drop(uuid)', 'public.unconfirmed_signup_cleanup()', 'public.auth_user_claimed()']) f;
+from unnest(array['public.signup_shell_drop(uuid)', 'public.auth_user_claimed()']) f;
