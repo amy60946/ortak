@@ -488,7 +488,7 @@ create or replace function public.insight_actions_check()
 returns integer language plpgsql security definer set search_path = '' as $$
 declare
   a record; g record; m record; c record; t record; k integer := public.analysis_min_cell(); n integer := 0; today date := (now() at time zone 'Europe/Istanbul')::date;
-  eff numeric; z numeric; v text; r jsonb;
+  eff numeric; own numeric; z numeric; v text; r jsonb;
 begin
   for a in select * from public.insight_actions q where q.verdict = 'waiting' order by q.done_on loop
     select * into g from public.analysis_goals() q where q.metric = a.measure ->> 'metric';
@@ -506,20 +506,21 @@ begin
         v := 'no_data'; r := jsonb_build_object('people', case when coalesce(t.people1, 0) >= k then t.people1 / 5 * 5 end);
       else
         select q.v0, q.v1 into c from public.analysis_drivers('ratio', array['kind']) q where q.val = 'öteki';
-        eff := (t.v1 - t.v0) - (c.v1 - c.v0); z := t.zd;
+        own := t.v1 - t.v0; eff := own - (c.v1 - c.v0); z := t.zd;
         r := jsonb_build_object('before', round(t.v0), 'after', round(t.v1), 'rest_before', round(c.v0), 'rest_after', round(c.v1), 'effect', round(eff, 1), 'people', t.people1 / 5 * 5);
       end if;
     else
       select * into c from public.analysis_change(m.agg);
       if coalesce(c.people0, 0) < k or coalesce(c.people1, 0) < k then v := 'no_data'; r := '{}'::jsonb;
       else
-        eff := case when m.agg = 'ratio' then c.diff else 100 * c.diff / nullif(c.v0, 0) end; z := c.z;
+        eff := case when m.agg = 'ratio' then c.diff else 100 * c.diff / nullif(c.v0, 0) end; own := eff; z := c.z;
         r := jsonb_build_object('before', case when m.unit = 'pct' then round(c.v0) else floor(c.v0 / 5) * 5 end, 'after', case when m.unit = 'pct' then round(c.v1) else floor(c.v1 / 5) * 5 end,
                                 'effect', round(eff, 1), 'people', c.people1 / 5 * 5);
       end if;
     end if;
     if r ? 'effect' then
-      v := case when abs(coalesce(z, 0)) < 1.96 or abs(eff) < 2 then 'same' when (eff > 0) = (g.better = 'up') then 'better' else 'worse' end;
+      -- yalnız ötekiler değişti diye "işe yaradı" denmez: grubun kendisi de aynı yönde değişmiş olmalı
+      v := case when abs(coalesce(z, 0)) < 1.96 or abs(eff) < 2 or own * eff <= 0 or abs(own) < 2 then 'same' when (eff > 0) = (g.better = 'up') then 'better' else 'worse' end;
     end if;
     update public.insight_actions set verdict = v, result = r || jsonb_build_object('context', public.analysis_context(a.done_on, a.done_on + a.check_days, m.who)), verdict_at = now() where id = a.id;
     n := n + 1;
@@ -619,8 +620,8 @@ begin
         format('Son 4 tam haftada bu grupta %%%s, ötekilerde %%%s. ', round(r.rate), round(r.rest))
           || case when r.prev is null then '' when abs(r.rate - r.prev) >= r.gap / 2 and (r.rate < r.prev) = (r.better = 'up') then format('Sorun yeni: önceki 4 haftada %%%s idi. ', round(r.prev))
                   when abs(r.rate - r.prev) >= r.gap / 2 then format('Toparlanıyor: önceki 4 haftada %%%s idi. ', round(r.prev)) else format('Yeni değil: önceki 4 haftada da %%%s idi. ', round(r.prev)) end
-          || format('%s kırılım denendi; farkı en iyi açıklayan grup bu.', r.tested),
-        adv ->> 'action', jsonb_build_object('Bu grupta', '%' || round(r.rate), 'Ötekilerde', '%' || round(r.rest), 'Aile', r.people / 5 * 5 || '+'),
+          || format('%s grup karşılaştırıldı; farkı en iyi bu açıklıyor.', r.tested),
+        adv ->> 'action', jsonb_build_object('Aile', r.people / 5 * 5 || '+'),
         r.people, least(40, abs(r.rest - r.rate)), 'analiz/' || r.metric || '/' || r.dim || '/' || coalesce(r.dim2, '-') || '/-/4',
         jsonb_strip_nulls(jsonb_build_object('measure', jsonb_strip_nulls(jsonb_build_object('metric', r.metric, 'dim', r.dim, 'val', r.val, 'dim2', r.dim2, 'val2', r.val2)),
           'steps', adv -> 'steps', 'team', adv ->> 'team', 'strength', case when r.p < 0.001 then 'strong' else 'medium' end,
@@ -645,7 +646,7 @@ begin
         r.j ->> 'text',
         case when p_rule = 'trend_good' then 'Neyin işe yaradığını not al ve öteki gruplarda da dene.'
              when holiday then 'Dönemde tatil var. İki hafta bekle, sürerse şunu yap: ' || (adv ->> 'action') else adv ->> 'action' end,
-        jsonb_build_object('Şimdi', public.analysis_fmt(r.j ->> 'unit', (r.j ->> 'now')::numeric), 'Önce', public.analysis_fmt(r.j ->> 'unit', (r.j ->> 'before')::numeric), case r.j ->> 'who' when 'family' then 'Aile' else 'Uzman' end, (r.j ->> 'reach') || '+'),
+        jsonb_build_object(case r.j ->> 'who' when 'family' then 'Aile' else 'Uzman' end, (r.j ->> 'reach') || '+'),
         (r.j ->> 'people')::integer, least(40, abs((r.j ->> 'diff')::numeric)), 'analiz/' || r.metric || '/week/-/-/12',
         jsonb_strip_nulls(jsonb_build_object('measure', jsonb_strip_nulls(jsonb_build_object('metric', r.metric, 'dim', case when r.j ->> 'unit' = 'pct' then r.j -> 'driver' ->> 'dim' end, 'val', case when r.j ->> 'unit' = 'pct' then r.j -> 'driver' ->> 'val' end)),
           'steps', case when p_rule = 'trend_down' then adv -> 'steps' end, 'team', case when p_rule = 'trend_down' then adv ->> 'team' end,
@@ -664,7 +665,7 @@ begin
         format('Geçen hafta %s; önceki 8 haftadan beklenen %s.%s', public.analysis_fmt(r.j ->> 'unit', (r.j -> 'week' ->> 'value')::numeric), name,
                case when holiday then ' O hafta okul tatili ya da bayram vardı.' else '' end),
         case when holiday then 'Tatil bitince kendiliğinden düzelmesi beklenir; gelecek hafta yeniden bak.' else 'Önce uygulamayı kendin dene, sonra Sistem sağlığı ekranına ve o hafta çıkan sürüme bak.' end,
-        jsonb_build_object('Geçen hafta', public.analysis_fmt(r.j ->> 'unit', (r.j -> 'week' ->> 'value')::numeric), 'Beklenen', name),
+        jsonb_build_object(case r.j ->> 'who' when 'family' then 'Aile' else 'Uzman' end, (r.j ->> 'people') || '+'),
         (r.j ->> 'people')::integer, 30, 'analiz/' || r.metric || '/week/-/-/12',
         jsonb_build_object('team', 'Koordinatör', 'steps', jsonb_build_array('Uygulamayı gerçek cihazda baştan sona dene', 'Sistem sağlığında o haftanın uyarılarına bak', 'O hafta çıkan sürümle önceki sürümü Analiz ekranında karşılaştır')));
     end loop;
@@ -736,9 +737,9 @@ begin
       from public.app_events e join public.clinicians c on c.id = e.user_id
      where e.app = 'clinic' and e.event in ('screen.membership', 'membership.purchased') and e.occurred_at >= now() - interval '56 days' and not public.is_internal('clinic', c.clinic_id);
     if n >= mn and m < 0.1 * n then
-      perform public.insight_put(p_rule, '', 'medium', format('Üyelik ekranını açan uzmanların çoğu satın almadan dönüyor (%%%s aldı)', round(100.0 * m / n)),
+      perform public.insight_put(p_rule, '', 'medium', case when m = 0 then 'Üyelik ekranını açan uzmanlardan hiçbiri satın almadı' else format('Üyelik ekranını açan uzmanların çoğu satın almadan dönüyor (%%%s aldı)', round(100.0 * m / n)) end,
         format('Son 8 haftada %s uzman üyelik ekranını açtı.', n / 5 * 5 || '+'), 'Üyelik ekranında tek bir şeyi değiştirip dene: ya ilk cümle ya da öne çıkan paket.',
-        jsonb_build_object('Açan', n / 5 * 5 || '+', 'Alan pay', '%' || round(100.0 * m / n)), n::integer, 25, 'huni',
+        jsonb_build_object('Uzman', n / 5 * 5 || '+'), n::integer, 25, 'huni',
         jsonb_build_object('measure', jsonb_build_object('metric', 'clinic_active'), 'team', 'Moyo Mercek', 'steps', jsonb_build_array('Ekranın ilk cümlesini uzmanın kazanacağı süre üzerine yaz', 'Yıllık ve aylık paketi yan yana, tek düğmeyle göster', 'Dört hafta sonra alan payı karşılaştır')));
     end if;
 
