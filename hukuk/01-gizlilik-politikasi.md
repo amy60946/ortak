@@ -147,7 +147,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.tr`) yetişkinlere yöneliktir. Ayrıntı: **Tanıtım Siteleri Çerez Politikası** (`cerez-tanitim`).
 
 - **Çerezsiz sayım:** Kaç kişinin hangi sayfayı açtığını, çerez kullanmadan ve IP adresinizi kaydetmeden toplu olarak sayarız: açılan sayfa, sizi gönderen sitenin adı, kampanya etiketi, dokunulan düğmenin türü ve cihaz türü (telefon, tablet, bilgisayar). Tarayıcınız izlenmek istemediğinizi bildiriyorsa (Do Not Track ya da Global Privacy Control) sayım yapılmaz. Sayım kişiyi tanıtmaz, kendi sunucumuzda tutulur.
-- **Ölçüm ve reklam araçları:** Google Analytics ve Meta pikseli şu an sitelerimizde yüklenmez. İleride kullanırsak yalnız tanıtım sitelerinde ve yalnız çerez bandında onay verirseniz çalışır; onay vermezseniz hiç yüklenmez. Bu araçlar Moyo uygulamalarında ve çocuğa ait verilerde kullanılmaz.
+- **Ölçüm aracı:** Google Analytics yalnız tanıtım sitelerinde ve yalnız çerez bandında onay verirseniz yüklenir; onay vermezseniz hiç yüklenmez. Hangi verinin kime ve hangi ülkeye gittiği ve dayanağı Tanıtım Siteleri Çerez Politikası'ndadır. Meta pikseli yüklenmez. Bu araçlar Moyo uygulamalarında ve çocuğa ait verilerde kullanılmaz.
 - **Önizleme kilidi:** Yayına hazırlanan sayfalar ekibimize kilitlidir. Kilit, giriş yapanı tanımak için zorunlu bir güvenlik çerezi kullanır.
 
 ## 6. Hangi amaçla ve hangi hukuki sebeple?
