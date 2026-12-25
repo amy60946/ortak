@@ -141,7 +141,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `billing_checkouts` | K11 | |
 | `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`) |
 | `app_events` | K12 | |
-| `app_errors` | K12 | uygulama hata sayacı: kişi, cihaz, IP, saat ve hata iletisi yok; en çok 90 gün (öneri `20261225160000`, kapalı) |
+| `app_errors` | K12 | uygulama hata sayacı: kişi, cihaz, IP, saat ve hata iletisi yok; en çok 90 gün (uygulandı 25 Aralık 2026, `20261225160000`; kapalı) |
 | `app_error_marks` | — | hata satırının "Bakıldı" işareti (parmak izi, platform, sürüm); kişisel veri yok |
 | `activity_days` | K12 | |
 | `user_activity` | K12 | |

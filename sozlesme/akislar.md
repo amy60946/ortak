@@ -391,7 +391,7 @@ ClinicApp olayları (7 Aralık 2026; yeni görünüm: çekmece, yan panel, açı
 
 ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu indirme bağlantısı paylaşım menüsüyle), `device.download_here` ("Bu cihaza indir"), `device.code_qr` (giriş kodunun QR'ı açıldı), `device.more` (bağlı çocukta "Başka bir cihaza da kur"), `settings.password` (şifre değişti), `settings.feedback` (Aile › Hesap › Geri bildirim gönder; destek sayfası açıldı, 15 Aralık 2026).
 
-### 9.1 Uygulama hata kaydı (öneri `proposed/20261225160000_app_errors.sql`, 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
+### 9.1 Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
 
 > Oguz onayladı (25 Aralık 2026): Sentry gibi yeni bir şirket yerine kendi hata kaydımız. Amaç: Moyo ya da Moyo Mercek'te bir ekran bozulunca panelde görmek. Panel tarafı `admin.md` "Uygulama hata kaydı", sabit değerler `durumlar.md` P25.
 

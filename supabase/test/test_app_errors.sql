@@ -1,4 +1,4 @@
--- Uygulama hata kaydı (proposed/20261225160000_app_errors.sql): kapalıyken yazmaz, metin yayımlanmadan açılmaz, kimlik ve serbest metin giremez,
+-- Uygulama hata kaydı (migrations/20261225160000_app_errors.sql): kapalıyken yazmaz, metin yayımlanmadan açılmaz, kimlik ve serbest metin giremez,
 -- sınırlar, uyarı durumları, panel ve 90 gün saklama
 \set ON_ERROR_STOP on
 create schema if not exists tst;
