@@ -47,7 +47,7 @@ select tst.check(public.analysis_topic(null, '🪥') = 'care' and public.analysi
 select tst.check(not exists (select 1 from public.analysis_topics() t where t.key like 'b\_%'), 'davranış için konu listesi yok');
 select tst.check((select count(*) = count(distinct t.key) from public.analysis_topics() t) and not exists (select 1 from public.platform_offers() f where not exists (select 1 from public.analysis_topics() t where t.key = f.topic)), 'konu anahtarları tek; her fikir var olan bir konuya');
 
--- 2. Uydurma aileler: 60 aile, yarısı 7-9 yaş (A), yarısı 10-12 (B); 60 gündür kayıtlı
+-- 2. Uydurma aileler: 60 aile, yarısı 6-8 yaş (A), yarısı 9-12 (B); 60 gündür kayıtlı
 insert into auth.users (id, is_anonymous, email, raw_user_meta_data) select tst.u(n), false, 'v' || n || '@example.com', '{"nickname":"V"}' from generate_series(1, 61) n;
 set session_replication_role = replica;
 insert into public.families (id, name, created_at) select tst.u(1000 + n), 'Gizli Aile', now() - interval '60 days' from generate_series(1, 61) n;
@@ -116,8 +116,8 @@ select tst.check((select array_agg(topic order by topic) = array['homework', 'ot
 select tst.check((select (x ->> 'names')::boolean = false and x -> 'behaviors' = 'null'::jsonb from t), 'davranış konuları kapalı');
 select tst.check((select (v ->> 'rate')::numeric = (select round(100.0 * count(*) filter (where c.status = 'approved') / (60 * 28)) from public.tasks k left join public.completions c on c.task_id = k.id and c.date between date_trunc('week', tst.d())::date - 28 and date_trunc('week', tst.d())::date - 1
     where k.emoji = '✏️' and k.family_id <> tst.u(1061)) from r where topic = 'homework'), 'konunun oranı doğrudan sayımla aynı');
-select tst.check((select c ->> 'state' = 'behind' and (c ->> 'people')::integer = 30 from r cross join lateral jsonb_array_elements(v -> 'cells') c where topic = 'homework' and c ->> 'age_band' = 'A'), '7-9 yaş ödevde geride');
-select tst.check((select c ->> 'state' = 'ahead' or c ->> 'state' = 'same' from r cross join lateral jsonb_array_elements(v -> 'cells') c where topic = 'homework' and c ->> 'age_band' = 'B'), '10-12 yaş ödevde geride değil');
+select tst.check((select c ->> 'state' = 'behind' and (c ->> 'people')::integer = 30 from r cross join lateral jsonb_array_elements(v -> 'cells') c where topic = 'homework' and c ->> 'age_band' = 'A'), '6-8 yaş ödevde geride');
+select tst.check((select c ->> 'state' = 'ahead' or c ->> 'state' = 'same' from r cross join lateral jsonb_array_elements(v -> 'cells') c where topic = 'homework' and c ->> 'age_band' = 'B'), '9-12 yaş ödevde geride değil');
 select tst.check((select v #>> '{why,main}' = 'hard' from r where topic = 'homework') and public.platform_reason('topic', 'reading') ->> 'main' = 'silent', 'neden: ödevde zor geliyor, okumada cevap yok');
 select tst.check((select exists (select 1 from jsonb_array_elements(v -> 'options') o where o ->> 'type' = 'revenue') and exists (select 1 from jsonb_array_elements(v -> 'options') o where o ->> 'text' like '%ikiye böl%') from r where topic = 'homework'), 'seçenekler: çözüm ve gelir fikri');
 select tst.check((select x::text !~* 'gizli' from t) and (select x::text !~* 'gizli' from j), 'ad, aile ve çocuk adı dönmez');

@@ -399,7 +399,7 @@ begin
           left join (select x.family_id, range_agg(daterange((x.consent_at at time zone tz)::date, (x.revoked_at at time zone tz)::date)) as spans
                        from public.clinic_links x where x.consent_at is not null and (x.revoked_at is null or x.revoked_at >= x.consent_at) group by 1) l on l.family_id = f.id
          where f.id not in (select s.id from skip s)
-      ), kid as materialized (select c.id, coalesce(c.age_band, public.suggest_age_band(c.birthday)) as band from public.children c)
+      ), kid as materialized (select c.id, coalesce(c.age_band, case when c.birthday is not null then public.suggest_age_band(c.birthday) end) as band from public.children c)
       select r.who, r.child, r.day, r.num, r.den, (r.day - (extract(isodow from r.day)::integer - 1))::text, to_char(r.day, 'YYYY-MM'), extract(isodow from r.day)::text,
              public.analysis_hour(r.hr), r.part, r.skill, r.difficulty, r.kind, r.app, r.platform, r.version, kid.band, fam.kids,
              case when r.day - fam.since < 7 then '1' when r.day - fam.since < 28 then '2' when r.day - fam.since < 91 then '3' else '4' end,

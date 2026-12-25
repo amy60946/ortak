@@ -366,7 +366,7 @@ begin
               from w cross join lateral (values ('age_band', w.age_band), ('part', w.part)) d(dim, val) where d.val is not null group by 1, 2, 3),
       y as (select x.dim, x.val, count(*) filter (where x.n1 > 0)::integer as p1, count(*) filter (where x.n0 > 0)::integer as p0, sum(coalesce(x.n1, 0)) as n1, sum(coalesce(x.n0, 0)) as n0,
                    sum(coalesce(x.n1, 0) - coalesce(x.n0, 0)) / nullif(sqrt(sum((coalesce(x.n1, 0) - coalesce(x.n0, 0)) ^ 2)), 0) as z from x group by 1, 2)
-      select y.*, case y.val when 'K' then '4-6 yaş' when 'A' then '7-9 yaş' when 'B' then '10-12 yaş' when 'C' then '13 yaş ve üstü'
+      select y.*, case y.val when 'K' then '5 yaş ve altı' when 'A' then '6-8 yaş' when 'B' then '9-12 yaş' when 'C' then '13 yaş ve üstü'
                              when 'morning' then 'sabah saatleri' when 'noon' then 'öğle saatleri' when 'evening' then 'akşam saatleri' when 'night' then 'gece' end as label
         from y where y.p1 >= k and y.p0 >= 10 and y.n0 >= 10 and y.n1 >= 1.25 * y.n0 and y.z >= 3 order by y.z desc, y.dim, y.val limit 1
     loop
