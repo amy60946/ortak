@@ -1,5 +1,5 @@
 # Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası
-| Anahtar | cerez-clinicapp-web | Sürüm | v4 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v3 yayında, 14 Aralık 2026) |
+| Anahtar | cerez-clinicapp-web | Sürüm | v5 | Durum | Taslak (25 Aralık 2026; hata kaydının tarayıcıdaki bekleme alanı, hukuk_notlari AD; yayımlanmadı; v4 taslağı önce yayımlanır) |
 | Nerede | Moyo Mercek web sürümü (`uzman.moyoapp.com.tr`) ve Moyo Ebeveyn web sürümü (`ebeveyn.moyoapp.com.tr`); tanıtım siteleri ayrı politikadadır (`cerez-tanitim`): giriş, kayıt ve Hesap sayfalarının alt bilgisinde "Çerez Politikası" bağlantısı (bilgilendirme bandı yok); giriş yapıldıktan sonra Ayarlar › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 10, 12; KVKK Kurumu "Çerez Uygulamaları Hakkında Rehber" (2022); Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Hukuki görüş değildir.
@@ -48,6 +48,7 @@
 | Sayıların gösterim biçimi (`clinic.count.v1`): yüzde ya da kesir | Yerel depolama | Sayıları seçtiğiniz biçimde göstermek; kişiyi tanıtmaz | Siz silene kadar | Birinci taraf | Zorunlu (sizin seçiminiz) |
 | Gizlenen öneriler (`clinic.rec.hidden.v1.<paylaşım kimliği>`): "Gösterme" dediğiniz önerilerin anahtarları ve tarihleri | Yerel depolama | Gizlediğiniz öneriyi yeniden göstermemek | 90 gün sonra dikkate alınmaz; siz silene kadar cihazda kalır | Birinci taraf | Zorunlu (sizin seçiminiz) |
 | Google ya da Apple ile yeniden doğrulama (`clinic.google.delete.v1`, `clinic.google.done.v1`): hesap kimliği ve zaman | Yerel depolama | Şifresiz hesapta hesabı silerken sağlayıcıya gidip dönen doğrulamayı tamamlamak (güvenlik) | 5 dakika sonra geçersiz; doğrulama penceresi kapanınca ya da hesap silinince temizlenir | Birinci taraf | Zorunlu |
+| Gönderilmeyi bekleyen hata kayıtları (`clinic.errors.v1`): hatanın türü, ekran adı, uygulama sürümü ve platform; hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yok | Yerel depolama | Bağlantı yokken oluşan hata kaydını sonra kendi sunucumuza göndermek; kişiyi tanıtmaz | Gönderilince silinir; gönderilemezse kısa süre sonra kendiliğinden silinir; hata kaydı kapatılınca silinir | Birinci taraf | Kişisel veri içermez (hata düzeltme) |
 
 Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işaretler yalnız rastgele kimlikler ve zaman bilgisi içerir. Uzman kayıtları ve aile verisi tarayıcınızda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır. Kullanım ölçümünün oturum kimliği yalnız sayfa açıkken bellekte tutulur, tarayıcıya yazılmaz.
 
@@ -58,6 +59,7 @@ Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işa
 | Oturum bilgisi (`sb-<proje>-auth-token`) ve e-posta bağlantısı doğrulama kodu (`sb-<proje>-auth-token-code-verifier`) | Yerel depolama | 3.1'deki ilk iki satırla aynı | 3.1'deki ilk iki satırla aynı | Birinci taraf | Zorunlu |
 | Kayıt sırasında bekleyen bilgiler: girdiğiniz davet ya da misafir kodu (`pending-invite`, `pending-clinic-invite`, `pending-guest-code`), kayıtta onayladığınız metin sürümleri (`legal-signup`), kayıttan sonraki ilk açılış işareti (`after-signup`) | Yerel depolama | Kaydınızı ve daveti e-posta doğrulamasından sonra tamamlamak | İş bitince ya da çıkış yapınca silinir | Birinci taraf | Zorunlu |
 | Görünüm tercihi (`moyo.appearance.v1`) ve ekran işaretleri: gösterilen tanıtım ve ipuçları, kapattığınız duyuru, açık bıraktığınız bölüm (`onboarding-v1`, `intro-rewards-v2`, `hint-plus-longpress-v2`, `hint-reward-new`, `tip-review-detail`, `first-approval-seen`, `banner-dismissed`, `sessions-open` ve hesap kimliğiyle tutulan benzer işaretler) | Yerel depolama | Ekranı sizin bıraktığınız gibi açmak; kapattığınız ipucunu yeniden göstermemek. Bu kayıtlar kişisel içerik taşımaz ve sunucuya gitmez | Siz silene kadar | Birinci taraf | Zorunlu (sizin yaptığınız seçimin hatırlanması) |
+| Gönderilmeyi bekleyen hata kayıtları (`app-errors`): hatanın türü, ekran adı, uygulama sürümü ve platform; hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yok | Yerel depolama | Bağlantı yokken oluşan hata kaydını sonra kendi sunucumuza göndermek; kişiyi tanıtmaz | Gönderilince silinir; gönderilemezse kısa süre sonra kendiliğinden silinir; hata kaydı kapatılınca silinir | Birinci taraf | Kişisel veri içermez (hata düzeltme) |
 
 Moyo Ebeveyn web'de de aile verisi, mesaj ya da not tarayıcıda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır.
 
@@ -73,9 +75,11 @@ Moyo Ebeveyn web'de de aile verisi, mesaj ya da not tarayıcıda kalıcı olarak
 
 4.2. **Kullanım ölçümü:** Hangi ekranın ve özelliğin kullanıldığını, sürüm ve platform bilgisini, içerik ve serbest metin yazmadan, **kendi sunucumuzda** ve hesabınıza bağlı olarak kaydederiz (Uzman Aydınlatma Metni, kullanım kayıtları). Bu ölçüm için tarayıcınıza izleme çerezi yerleştirilmez ve üçüncü taraf bir araç kullanılmaz.
 
+4.3. **Hata kaydı:** Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü ve platform, sizinle ilişkilendirilmeden kendi sunucumuza gönderilir; bağlantı yoksa gönderilene kadar tarayıcınızın yerel deposunda kısa süre bekler (3.1 ve 3.2). Hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz; üçüncü taraf hata izleme aracı kullanılmaz.
+
 ## 5. Hukuki sebep ve onay
 
-5.1. Kullandığımız depolamanın tamamı, açıkça talep ettiğiniz hizmetin (web sürümüne giriş yapıp çalışmanın) sunulması için zorunludur. Bu depolama yoluyla yapılan işleme KVKK md. 5/2-c (sözleşmenin ifası) ve md. 5/2-f (meşru menfaat: hesabın ve verinin güvenliği) hukuki sebeplerine dayanır.
+5.1. Kullandığımız depolamanın tamamı, açıkça talep ettiğiniz hizmetin (web sürümüne giriş yapıp çalışmanın) sunulması için zorunludur. Hata kaydının bekleme alanı (4.3) ise kişisel veri içermez; kimseyle ilişkilendirilmediği için onay gerektirmez. Bu depolama yoluyla yapılan işleme KVKK md. 5/2-c (sözleşmenin ifası) ve md. 5/2-f (meşru menfaat: hesabın ve verinin güvenliği) hukuki sebeplerine dayanır.
 
 5.2. KVKK Kurumu'nun çerez rehberine göre zorunlu çerezler için açık rıza aranmaz; ancak aydınlatma yapılır. Bu politika bu amaçla sunulur; bağlantısı giriş, kayıt ve Hesap sayfalarının alt bilgisinde her zaman görünür.
 

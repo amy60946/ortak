@@ -4,7 +4,7 @@
 -- Önkoşullar: (1) v6 yayında; (2) bu daldan üretilen yeni yasal tohum (v7 taslakları); (3) panel SQL'leri
 --   (20261225110000_support_access.sql, 20261225120000_clinician_grants.sql; app_config 'panel_access').
 -- Yayımlananlar: gizlilik v7, aydinlatma-ebeveyn v7, aydinlatma-cocuk v6, aydinlatma-uzman v6, kosullar-parentapp v6,
---   sozlesme-uzman v6, veri-isleme-eki v5.
+--   sozlesme-uzman v6, veri-isleme-eki v5, cerez-clinicapp-web v5.
 -- Değişen: aile grupları (md. 5/2-f), kimliksiz toplamlar (rutin ve davranış sayıları), destek için kayıtlara bakma
 --   ve yazılı istekle düzeltme, uzman kaydına uzmanın 72 saatlik izniyle erişim (seçenek 2A).
 -- Sonunda app_config.panel_access.legal_ready = true yazar: panel bölümlerini açan tek yol budur.
@@ -18,7 +18,8 @@
 do $$
 declare
   docs text[][] := array[['gizlilik','v7'],['aydinlatma-ebeveyn','v7'],['aydinlatma-cocuk','v6'],['aydinlatma-uzman','v6'],
-                         ['kosullar-parentapp','v6'],['sozlesme-uzman','v6'],['veri-isleme-eki','v5']];
+                         ['kosullar-parentapp','v6'],['sozlesme-uzman','v6'],['veri-isleme-eki','v5'],
+                         ['cerez-clinicapp-web','v5']];
   n int := array_length(docs, 1);
   i int;
   owner uuid;
@@ -34,7 +35,7 @@ begin
   end if;
 
   perform 1 from public.legal_documents
-   where key in ('gizlilik','aydinlatma-ebeveyn','aydinlatma-cocuk','aydinlatma-uzman','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki')
+   where key in ('gizlilik','aydinlatma-ebeveyn','aydinlatma-cocuk','aydinlatma-uzman','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki','cerez-clinicapp-web')
    for update;
   for i in 1..n loop
     ready := ready + (select count(*) from public.legal_documents where key = docs[i][1] and version = docs[i][2] and status = 'draft');
@@ -42,7 +43,7 @@ begin
   end loop;
   if ready = 0 and live = n then raise notice 'v7 paketi zaten yayında; değişiklik yapılmadı'; return; end if;
   if ready <> n then
-    raise exception 'Yedi taslaktan % tanesi hazır; yayın yapılmadı. Önce v7 yasal tohumu çalıştırılmalı.', ready;
+    raise exception 'Sekiz taslaktan % tanesi hazır; yayın yapılmadı. Önce v7 yasal tohumu çalıştırılmalı.', ready;
   end if;
   if exists (select 1 from public.legal_documents where key = 'gizlilik' and version = 'v6' and status = 'draft') then
     raise exception 'v6 paketi henüz yayımlanmamış; önce v6 yayımlanır';
@@ -93,12 +94,12 @@ begin
   -- update public.app_config set value = jsonb_set(value, '{clinician_direct,legal}', 'true'::jsonb, true) where key = 'panel_options';
 end $$;
 
--- Sonuç: yedi satır "published"; panel_access.legal_ready = true.
+-- Sonuç: sekiz satır "published"; panel_access.legal_ready = true.
 select d.key as metin, d.version as surum, d.status as durum,
        to_char(d.published_at at time zone 'Europe/Istanbul', 'DD.MM.YYYY') as yayin,
        case when d.requires_acceptance then 'evet' else 'hayır' end as yeniden_onay
   from public.legal_documents d
- where d.key in ('gizlilik','aydinlatma-ebeveyn','aydinlatma-cocuk','aydinlatma-uzman','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki')
+ where d.key in ('gizlilik','aydinlatma-ebeveyn','aydinlatma-cocuk','aydinlatma-uzman','kosullar-parentapp','sozlesme-uzman','veri-isleme-eki','cerez-clinicapp-web')
    and d.status = 'published'
  order by d.key;
 select key as ayar, value -> 'legal_ready' as yasal_hazir from public.app_config where key in ('panel_access','app_errors') order by key;
