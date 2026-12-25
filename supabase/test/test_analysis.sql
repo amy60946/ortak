@@ -37,6 +37,7 @@ insert into auth.users (id, is_anonymous, email, raw_user_meta_data)
   select tst.u(n), false, 'veli' || n || '@example.com', '{"nickname":"Veli"}' from generate_series(1, 14) n;
 insert into auth.users (id, is_anonymous, email, raw_user_meta_data) values
   (tst.u(901), false, 'destek@example.com', '{"nickname":"Destek"}'), (tst.u(902), false, 'sahip@example.com', '{"nickname":"Sahip"}');
+update public.app_config set value = value || '{"on": true}' where key = 'analysis';   -- anahtar açık
 insert into public.admin_users (user_id, role) values (tst.u(901), 'support'), (tst.u(902), 'owner');
 insert into public.children (id, family_id, name, avatar, age_band)
   select tst.u(100 + n), tst.fam(n), 'Gizliad' || n, 'kedi', case when n <= 12 then 'A' else 'B' end from generate_series(1, 14) n;

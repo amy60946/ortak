@@ -10,7 +10,7 @@
 create table if not exists public.insight_rules (
   key text primary key check (key ~ '^[a-z][a-z_]{1,39}$'),
   label text not null,
-  category text not null check (category in ('fault', 'risk', 'product', 'revenue')),
+  category text not null check (category in ('fault', 'risk', 'product', 'revenue', 'good')),
   enabled boolean not null default true,
   min_n integer not null check (min_n between 1 and 100000),
   note text not null default '',
@@ -25,6 +25,11 @@ create table if not exists public.insights (
   body text not null default '' check (char_length(body) <= 1000),
   action text not null default '' check (char_length(action) <= 600),
   evidence jsonb not null default '{}'::jsonb,
+  measure jsonb,          -- işin sonucu neyle ölçülür: {metric, dim, val, dim2, val2}
+  steps jsonb,            -- yapılacak adımlar
+  team text,              -- hangi pencerenin işi
+  gain text check (char_length(gain) <= 300),
+  strength text check (strength in ('strong', 'medium')),
   n integer,
   score numeric not null default 0,
   link text,
@@ -47,7 +52,9 @@ create table if not exists public.insight_runs (
   trigger text not null default 'cron',
   found integer not null default 0,
   resolved integer not null default 0,
-  errors jsonb not null default '[]'::jsonb
+  errors jsonb not null default '[]'::jsonb,
+  brief jsonb,            -- haftanın özeti (yalnız gösterilebilir toplamlar)
+  ms integer              -- çalışma süresi; kapasite takibi
 );
 alter table public.insight_rules enable row level security;
 alter table public.insights enable row level security;
@@ -66,8 +73,6 @@ insert into public.insight_rules (key, label, category, min_n, note, sort) value
   ('clinic_quiet', 'Sessizleşen üye klinik', 'risk', 1, 'Üyeliği süren klinikte 14 gündür giriş yok', 110),
   ('family_quiet', 'Ayrılan aile oranı', 'risk', 30, 'Önceki iki hafta etkin olup son iki hafta hiç girmeyen', 120),
   ('activation_gap', 'Başlangıçta en çok kaybedilen adım', 'product', 30, '7–60 gün önce kayıt olan aileler', 210),
-  ('skill_gap', 'Geride kalan beceri alanı', 'product', 10, 'Tamamlama oranı ortalamadan en az 15 puan düşük (örnek: aile)', 220),
-  ('part_gap', 'Geride kalan gün bölümü', 'product', 10, 'En iyi bölümden en az 15 puan düşük (örnek: aile)', 230),
   ('approval_slow', 'Yavaş ebeveyn onayı', 'product', 10, 'Ortanca onay 24 saatten uzun (örnek: aile)', 240),
   ('declined_reason', 'Öne çıkan "Yapamam" nedeni', 'product', 50, 'Bir neden %40 ve üstünde (örnek: cevap)', 250),
   ('feature_retention', 'Kalıcılıkla birlikte görülen özellik', 'product', 30, 'İlk hafta kullanan ve kullanmayanın 4. hafta farkı (örnek: iki grupta da aile)', 260),
@@ -92,27 +97,40 @@ returns text language sql immutable set search_path = '' as $$
 $$;
 revoke execute on function public.insight_name(text) from public, anon, authenticated;
 
+-- Uygulandı denip sonucu beklenen öneri (insight_actions: 20261225105000_analysis_engine.sql)
+create or replace function public.insight_measuring(p_id uuid)
+returns boolean language plpgsql stable security definer set search_path = '' as $$
+begin
+  if to_regclass('public.insight_actions') is null then return false; end if;
+  return exists (select 1 from public.insight_actions a where a.insight_id = p_id and a.verdict = 'waiting');
+end $$;
+revoke execute on function public.insight_measuring(uuid) from public, anon, authenticated;
+
 -- Bulguyu yaz: aynı (kural, ref) tek satır
+drop function if exists public.insight_put(text, text, text, text, text, text, jsonb, integer, numeric, text);
 create or replace function public.insight_put(p_rule text, p_ref text, p_level text, p_title text, p_body text, p_action text,
-                                              p_evidence jsonb, p_n integer, p_effect numeric, p_link text)
+                                              p_evidence jsonb, p_n integer, p_effect numeric, p_link text, p_extra jsonb default '{}'::jsonb)
 returns void language plpgsql security definer set search_path = '' as $$
 declare sc numeric := (case p_level when 'high' then 100 when 'medium' then 50 else 20 end) + least(40, greatest(0, coalesce(p_effect, 0)));
 begin
-  insert into public.insights as i (rule_key, ref, level, title, body, action, evidence, n, score, link, last_seen)
-  values (p_rule, coalesce(p_ref, ''), p_level, left(p_title, 200), left(p_body, 1000), left(p_action, 600), p_evidence, p_n, sc, p_link, clock_timestamp())
+  insert into public.insights as i (rule_key, ref, level, title, body, action, evidence, n, score, link, measure, steps, team, gain, strength, last_seen)
+  values (p_rule, coalesce(p_ref, ''), p_level, left(p_title, 200), left(p_body, 1000), left(p_action, 600), p_evidence, p_n, sc, p_link,
+          p_extra -> 'measure', p_extra -> 'steps', p_extra ->> 'team', p_extra ->> 'gain', p_extra ->> 'strength', clock_timestamp())
   on conflict (rule_key, ref) do update set
     level = excluded.level, title = excluded.title, body = excluded.body, action = excluded.action, evidence = excluded.evidence,
-    n = excluded.n, score = excluded.score, link = excluded.link, last_seen = excluded.last_seen, seen_count = i.seen_count + 1,
+    n = excluded.n, score = excluded.score, link = excluded.link,
+    measure = excluded.measure, steps = excluded.steps, team = excluded.team, gain = excluded.gain, strength = excluded.strength, last_seen = excluded.last_seen, seen_count = i.seen_count + 1,
     -- düzelip geri gelen, "bitti" denip iki günden sonra hâlâ görülen, ertelemesi dolan bulgu yeniden yeni olur; "yararsız" denen susar
-    reopened_at = case when i.status <> 'dismissed' and (i.resolved_at is not null or (i.status = 'done' and i.status_at < now() - interval '2 days'))
+    reopened_at = case when i.status <> 'dismissed' and (i.resolved_at is not null or (i.status = 'done' and i.status_at < now() - interval '2 days' and not public.insight_measuring(i.id)))
                        then now() else i.reopened_at end,
     status = case when i.status = 'dismissed' then 'dismissed'
+                  when i.status = 'done' and public.insight_measuring(i.id) then 'done'   -- sonucu ölçülüyor, bekle
                   when i.resolved_at is not null and i.status <> 'planned' then 'new'
                   when i.status = 'done' and i.status_at < now() - interval '2 days' then 'new'
                   when i.status = 'snoozed' and i.snooze_until <= now() then 'new' else i.status end,
     resolved_at = null;
 end $$;
-revoke execute on function public.insight_put(text, text, text, text, text, text, jsonb, integer, numeric, text) from public, anon, authenticated;
+revoke execute on function public.insight_put(text, text, text, text, text, text, jsonb, integer, numeric, text, jsonb) from public, anon, authenticated;
 
 -- Tek kural. Kendi alt işlemi içinde çağrılır: biri hata verirse ötekiler sürer.
 create or replace function public.insight_rule_run(p_rule text, p_min integer)
@@ -264,32 +282,6 @@ begin
         jsonb_build_object('Gelen', r.was, 'Geçen', r.went), r.was::integer, a / 2, 'huni');
     end loop;
 
-  elsif p_rule in ('skill_gap', 'part_gap') then
-    for r in
-      with f as (
-        select case p_rule when 'skill_gap' then x.skill else x.part end as k, x.who, x.num, x.den
-          from public.analysis_facts('routine_rate', d - 28, d - 1) x where not public.is_internal('family', x.who)
-      ), g as (
-        select f.k, count(distinct f.who) as fam, sum(f.den) as planned, 100 * sum(f.num) / sum(f.den) as rate from f where f.k is not null group by f.k
-         having count(distinct f.who) >= fam_min and sum(f.den) >= 100)
-      select g.*, q.ref_rate, q.best from g cross join (
-        select case p_rule when 'skill_gap' then sum(z.rate * z.planned) / sum(z.planned) else max(z.rate) end as ref_rate,
-               (array_agg(z.k order by z.rate desc))[1] as best from g z) q
-       where g.rate <= q.ref_rate - 15
-    loop
-      if p_rule = 'skill_gap' then
-        perform public.insight_put(p_rule, r.k, 'medium', format('%s adımları geride kalıyor', public.insight_name(r.k)),
-          format('Son 4 haftada tamamlama %%%s, ortalama %%%s.', round(r.rate), round(r.ref_rate)),
-          'Bu alan için daha kısa ve kolay hazır adımlar ekle; iki hafta sonra oranı yeniden karşılaştır.',
-          jsonb_build_object('Tamamlama', '%' || round(r.rate), 'Ortalama', '%' || round(r.ref_rate), 'Aile', r.fam / 5 * 5 || '+'), r.fam::integer, r.ref_rate - r.rate, 'analiz');
-      else
-        perform public.insight_put(p_rule, r.k, 'medium', format('%s rutinleri daha az tamamlanıyor', initcap(public.insight_name(r.k))),
-          format('Son 4 haftada %s rutinlerinde tamamlama %%%s, en iyi bölüm olan %s için %%%s.', public.insight_name(r.k), round(r.rate), public.insight_name(r.best), round(r.ref_rate)),
-          'Bu bölüm için daha kısa bir hazır rutin ve daha erken bir hatırlatma saati dene.',
-          jsonb_build_object('Tamamlama', '%' || round(r.rate), 'En iyi', '%' || round(r.ref_rate), 'Aile', r.fam / 5 * 5 || '+'), r.fam::integer, r.ref_rate - r.rate, 'analiz');
-      end if;
-    end loop;
-
   elsif p_rule = 'approval_slow' then
     select count(distinct x.who), percentile_cont(0.5) within group (order by x.num) into n, a
       from public.analysis_facts('approval_hours', d - 28, d) x where not public.is_internal('family', x.who);
@@ -317,30 +309,43 @@ begin
     end loop;
 
   elsif p_rule = 'feature_retention' then
+    -- İlk hafta zaten çok giren aile hem özelliği dener hem kalır. Bu yüzden aileler ilk haftada girilen gün sayısına göre kümelere ayrılır,
+    -- fark kümelerin içinde ölçülür ve birleştirilir (Mantel-Haenszel). İstekli aile her özelliği biraz daha çok denediği için, fark öteki
+    -- özelliklerin ortanca farkından da belirgin yüksek olmalı. Yalnız bu iki elemeden geçen yazılır.
     for r in
       with fam as (
         select x.id, (x.created_at at time zone tz)::date as since from public.families x
          where x.created_at between now() - interval '120 days' and now() - interval '29 days' and not public.is_internal('family', x.id)
+      ), ad as (
+        select f.id, count(distinct y.day) filter (where y.day between f.since and f.since + 6) as first_week,
+               coalesce(bool_or(y.day between f.since + 21 and f.since + 27), false) as kept
+          from fam f left join public.profiles p on p.family_id = f.id
+          left join public.activity_days y on y.user_id = p.id and y.app = 'parent' and y.day between f.since and f.since + 27 group by f.id
       ), k as (
-        select f.id, f.since, exists (select 1 from public.activity_days y join public.profiles p on p.id = y.user_id
-                                       where p.family_id = f.id and y.app = 'parent' and y.day between f.since + 21 and f.since + 27) as kept from fam f
+        select f.id, f.since, ad.kept, ad.first_week as band from fam f join ad on ad.id = f.id
       ), used as (
         select distinct k.id, e.event from k join public.profiles p on p.family_id = k.id
           join public.app_events e on e.user_id = p.id and e.app = 'parent' and e.event !~ '^(app|screen|notification|push|nudge)\.'
            and (e.occurred_at at time zone tz)::date between k.since and k.since + 6
-      ), s as (
-        select u.event, count(*) as n1, count(*) filter (where k.kept) as x1, (select count(*) from k) - count(*) as n0,
-               (select count(*) from k q where q.kept) - count(*) filter (where k.kept) as x0 from used u join k on k.id = u.id group by u.event
-      ), z as (
-        select s.*, x1::numeric / n1 as p1, x0::numeric / n0 as p0, (x1 + x0)::numeric / (n1 + n0) as p from s where n1 >= fam_min and n0 >= fam_min
+      ), c as (   -- her olay ve küme için dört gözlü tablo
+        select v.event, k.band, count(*) as n, count(*) filter (where u.id is not null) as n1, count(*) filter (where k.kept) as x,
+               count(*) filter (where u.id is not null and k.kept) as x1
+          from (select distinct u.event from used u) v cross join k left join used u on u.event = v.event and u.id = k.id group by 1, 2
       ), t as (
-        select z.*, (z.p1 - z.p0) / nullif(sqrt(z.p * (1 - z.p) * (1.0 / z.n1 + 1.0 / z.n0)), 0) as score from z)
-      select t.* from t where t.p1 - t.p0 >= 0.15 and t.score >= 3 order by t.score desc limit 3
+        select c.event, sum(c.n1) as n1, sum(c.n - c.n1) as n0,
+               sum(case when c.n1 > 0 and c.n > c.n1 then (c.x1::numeric / c.n1 - (c.x - c.x1)::numeric / (c.n - c.n1)) * c.n1 * (c.n - c.n1) / c.n end)
+                 / nullif(sum(c.n1 * (c.n - c.n1)::numeric / c.n), 0) as diff,
+               sum(c.x1 - c.n1::numeric * c.x / c.n) / nullif(sqrt(sum(case when c.n > 1 then c.n1::numeric * (c.n - c.n1) * c.x * (c.n - c.x) / (c.n::numeric * c.n * (c.n - 1)) end)), 0) as score,
+               sum(c.x1)::numeric / nullif(sum(c.n1), 0) as p1, count(*) over () as tried
+          from c group by c.event), md as (select percentile_cont(0.5) within group (order by t.diff) as usual, count(*) as c from t where t.n1 >= fam_min and t.n0 >= fam_min)
+      select t.* from t, md where t.n1 >= fam_min and t.n0 >= fam_min and t.diff >= 0.12 and t.score >= 3 and (md.c < 3 or (t.diff - md.usual >= 0.1 and t.score * (t.diff - md.usual) / t.diff >= 2.6)) order by t.score desc limit 3
     loop
       perform public.insight_put(p_rule, r.event, 'low', format('İlk hafta "%s" yapan aileler daha çok kalıyor', public.insight_name(r.event)),
-        format('4. haftada etkin kalma: yapanlarda %%%s, yapmayanlarda %%%s. Bu bir ilişki; neden olduğu kesin değil.', round(100 * r.p1), round(100 * r.p0)),
+        format('4. haftada etkin kalma: yapanlarda %%%s; aynı sıklıkta giren ama yapmayanlardan %s puan yüksek. Bu bir ilişki; neden olduğu kesin değil.', round(100 * r.p1), round(100 * r.diff)),
         'Bu özelliği ilk hafta yeni ailelerin yarısına öne çıkar, dört hafta sonra iki yarıyı karşılaştır.',
-        jsonb_build_object('Yapan aile', r.n1 / 5 * 5 || '+', 'Yapmayan aile', r.n0 / 5 * 5 || '+'), (r.n1 + r.n0)::integer, 100 * (r.p1 - r.p0), 'analiz');
+        jsonb_build_object('Yapan aile', floor(r.n1 / 5) * 5 || '+', 'Yapmayan aile', floor(r.n0 / 5) * 5 || '+', 'Fark', round(100 * r.diff) || ' puan'), (r.n1 + r.n0)::integer, 100 * r.diff, 'analiz/retention/week/-/-/26',
+        jsonb_build_object('measure', jsonb_build_object('metric', 'retention'), 'team', 'Moyo', 'steps', jsonb_build_array(
+          'İlk hafta ana ekranda bu özelliğe tek dokunuşla giden bir kart göster', 'Kartı ailelerin yarısına aç', 'Dört hafta sonra iki yarının kalıcılığını karşılaştır')));
     end loop;
 
   elsif p_rule = 'suggestion_low' then
@@ -364,16 +369,23 @@ begin
         'Müşteriler › Mercek › "Sınırı aşan" listesine bak. Uygulamadaki Pro ekranının sınırda çıktığını doğrula.',
         jsonb_build_object('Klinik', n), n::integer, 30, 'musteriler');
     end if;
+  elsif to_regprocedure('public.insight_engine_run(text,integer)') is not null then
+    perform public.insight_engine_run(p_rule, p_min);   -- okuma motorunun kuralları
   end if;
 end $$;
 revoke execute on function public.insight_rule_run(text, integer) from public, anon, authenticated;
 
 create or replace function public.insight_run(p_trigger text default 'cron')
 returns jsonb language plpgsql security definer set search_path = '' as $$
-declare r record; run bigint; t0 timestamptz; errs jsonb := '[]'::jsonb; f integer := 0; z integer := 0; c integer;
+declare r record; run bigint; t0 timestamptz; errs jsonb := '[]'::jsonb; f integer := 0; z integer := 0; c integer; br jsonb; start timestamptz := clock_timestamp();
 begin
+  if not public.analysis_on() then return jsonb_build_object('off', true); end if;   -- ana anahtar kapalı
   if not pg_try_advisory_xact_lock(hashtext('insight_run')) then return jsonb_build_object('busy', true); end if;
   insert into public.insight_runs (trigger) values (left(coalesce(p_trigger, 'cron'), 20)) returning id into run;
+  drop table if exists pg_temp.scan_read, pg_temp.scan_gap;
+  if to_regprocedure('public.insight_actions_check()') is not null then
+    begin perform public.insight_actions_check(); exception when others then errs := errs || jsonb_build_array(jsonb_build_object('rule', 'actions', 'error', left(sqlerrm, 200))); end;
+  end if;
   for r in select * from public.insight_rules order by sort loop
     t0 := clock_timestamp();
     begin
@@ -388,9 +400,13 @@ begin
       errs := errs || jsonb_build_array(jsonb_build_object('rule', r.key, 'error', left(sqlerrm, 200)));
     end;
   end loop;
+  if to_regprocedure('public.analysis_brief()') is not null then
+    begin br := public.analysis_brief(); exception when others then errs := errs || jsonb_build_array(jsonb_build_object('rule', 'brief', 'error', left(sqlerrm, 200))); end;
+  end if;
   delete from public.insights where resolved_at < now() - interval '365 days';
   delete from public.insight_runs where started_at < now() - interval '400 days';
-  update public.insight_runs set finished_at = clock_timestamp(), found = f, resolved = z, errors = errs where id = run;
+  update public.insight_runs set finished_at = clock_timestamp(), found = f, resolved = z, errors = errs, brief = br,
+         ms = extract(epoch from clock_timestamp() - start) * 1000 where id = run;
   return jsonb_build_object('found', f, 'resolved', z, 'errors', errs);
 end $$;
 revoke execute on function public.insight_run(text) from public, anon, authenticated;
@@ -401,14 +417,16 @@ create or replace function public.admin_insights(p_view text default 'open')
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
   perform public.admin_require(array['owner']);
+  perform public.analysis_gate();
   return jsonb_build_object(
     'items', coalesce((select jsonb_agg(to_jsonb(q) order by q.rank desc, q.last_seen desc) from (
       select i.id, i.rule_key, u.label as rule, u.category, i.level, i.title, i.body, i.action, i.evidence, i.n, i.link, i.status, i.note,
+             i.measure, i.steps, i.team, i.gain, i.strength, public.insight_measuring(i.id) as measuring,
              i.first_seen, i.last_seen, i.seen_count, i.resolved_at, i.reopened_at, i.snooze_until, i.score as rank
         from public.insights i join public.insight_rules u on u.key = i.rule_key
        where (i.resolved_at is null and i.status in ('new', 'planned')) = (coalesce(p_view, 'open') = 'open')
        order by case when p_view = 'closed' then extract(epoch from i.last_seen) else i.score end desc limit 200) q), '[]'::jsonb),
-    'last_run', (select to_jsonb(x) from (select v.started_at, v.finished_at, v.trigger, v.found, v.resolved, v.errors from public.insight_runs v order by v.id desc limit 1) x),
+    'last_run', (select to_jsonb(x) from (select v.started_at, v.finished_at, v.trigger, v.found, v.resolved, v.errors, v.ms, v.brief from public.insight_runs v order by v.id desc limit 1) x),
     -- az veride neden sessiz olduğunu göstermek için
     'data', jsonb_build_object(
       'families', (select count(*) from public.families f where not public.is_internal('family', f.id)),
@@ -435,9 +453,10 @@ revoke execute on function public.admin_insight_set(uuid, text, text, integer) f
 grant execute on function public.admin_insight_set(uuid, text, text, integer) to authenticated;
 
 create or replace function public.admin_insight_run(p_reason text)
-returns jsonb language plpgsql security definer set search_path = '' as $$
+returns jsonb language plpgsql security definer set search_path = '' set statement_timeout = '50s' as $$
 declare me uuid := public.admin_require(array['owner']); res jsonb;
 begin
+  perform public.analysis_gate();
   if exists (select 1 from public.insight_runs where started_at > now() - interval '1 minute') then raise exception 'Az önce çalıştı, bir dakika sonra yeniden dene'; end if;
   res := public.insight_run('manual');
   perform public.admin_log(me, 'insight.run', 'system', 'insights', p_reason, null, res - 'errors');
@@ -452,7 +471,8 @@ begin
   perform public.admin_require(array['owner']);
   return coalesce((select jsonb_agg(jsonb_build_object('key', r.key, 'label', r.label, 'category', r.category, 'enabled', r.enabled, 'min_n', r.min_n, 'note', r.note,
       'open', (select count(*) from public.insights i where i.rule_key = r.key and i.resolved_at is null and i.status in ('new', 'planned')),
-      'dismissed', (select count(*) from public.insights i where i.rule_key = r.key and i.status = 'dismissed')) order by r.sort) from public.insight_rules r), '[]'::jsonb);
+      'dismissed', (select count(*) from public.insights i where i.rule_key = r.key and i.status = 'dismissed'),
+      'useful', (select count(*) from public.insights i where i.rule_key = r.key and i.status in ('planned', 'done'))) order by r.sort) from public.insight_rules r), '[]'::jsonb);
 end $$;
 revoke execute on function public.admin_insight_rules() from public, anon;
 grant execute on function public.admin_insight_rules() to authenticated;

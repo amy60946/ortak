@@ -240,9 +240,11 @@ Kullanıcı isteği (20 Kasım 2026): App Store'u görmekten ödemeye kadar nere
 
 Zamanlama: `nudge_run()` (istemciye kapalı; `service_role` ve zamanlayıcı). pg_cron açıksa iş `nudge-run` her 15 dakikada (`7,22,37,52 * * * *`); `ops_health` "Zamanlayıcı" satırı bu işi de denetler.
 
-## Analiz ve öneriler (öneri `proposed/20261225090000_analysis.sql` ve `proposed/20261225100000_insights.sql`, 25 Aralık 2026; testler `test_analysis.sql`, `test_insights.sql`)
+## Analiz ve öneriler (öneri `proposed/20261225090000_analysis.sql`, `proposed/20261225100000_insights.sql` ve `proposed/20261225105000_analysis_engine.sql`, 25 Aralık 2026; testler `test_analysis.sql`, `test_insights.sql`, `test_analysis_engine.sql`)
 
 Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle analiz, arkada veriyi okuyup iş önerisi ve hata bildirimi üreten bir sistem. Plan: https://claude.ai/artifact/1yL5g3P6Pey14H4gvat1g4. Bu iki dosya **yalnız kimliksiz toplam** üretir ve bugünkü yasal metinlere uyar; aile grupları ve destek erişimi ayrı dosyada, yasal metin yayımlanana kadar kapalıdır.
+
+**Kapalı gelir (kullanıcı kararı 25 Aralık 2026: "hepsi şu anlık canlıda olmayacak, ancak ertesi gün açabilir gibi").** Ana anahtar `app_config.analysis.on` = false: bütün uçlar `analysis_off` ipucuyla durur, gece motoru hiçbir şey okumaz. Açma adımları bölümün sonunda.
 
 **Gizlilik kuralları (sunucuda; panel değiştiremez)**
 - Dönen her hücre en az 10 ayrı aileye (Moyo Mercek ölçümlerinde uzmana) dayanır; altı `hidden = true`, değeri boş. Eşik `app_config.analysis.min_cell` ile yükseltilir, 10'un altına inmez.
@@ -254,17 +256,38 @@ Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle an
 
 | Fonksiyon | Rol | Ne yapar |
 |---|---|---|
-| `admin_analysis_catalog()` | owner | `{min_cell, metrics:[{metric, label, unit (pct / count / hours / people), who (family / clinician), dims, locked}]}` |
+| `admin_analysis_catalog()` | owner | `{on, min_cell, nudges:{anahtar: ad}, metrics:[{metric, label, unit (pct / count / hours / people), who (family / clinician), dims, locked}]}` |
 | `admin_analysis(metric, by, split, filters, from, to)` | owner | `{metric, label, unit, who, by, split, from, to, min_cell, blocked, total:{value, people, hidden}, rows:[{b, s, value, people, hidden}]}`; `filters` `{"boyut": "değer"}` |
 | `admin_set_internal(kind, id, on, reason)` / `admin_is_internal(kind, id)` | owner / okur | "Test hesabı" işareti (`family` / `clinic`); `{marked, internal}` |
-| `admin_insights(view)` | owner | `open` / `closed`: `{items:[{id, rule_key, rule, category, level, title, body, action, evidence, n, link, status, note, first_seen, last_seen, seen_count, resolved_at, reopened_at, snooze_until, rank}], last_run, data:{families, clinicians, days}}` |
+| `admin_insights(view)` | owner | `open` / `closed`: `{items:[{id, rule_key, rule, category, level, title, body, action, evidence, n, link, status, note, first_seen, last_seen, seen_count, resolved_at, reopened_at, snooze_until, rank, measure, steps, team, gain, strength, measuring}], last_run (+ `ms`, `brief`), data:{families, clinicians, days}}` |
 | `admin_insight_set(id, status, reason, days)` | owner | `new` / `planned` / `done` / `snoozed` (gün) / `dismissed` (yararsız; bir daha çıkmaz) |
 | `admin_insight_run(reason)` | owner | Şimdi çalıştır (dakikada en çok bir) |
-| `admin_insight_rules()` / `admin_insight_rule_set(key, enabled, min, reason)` | owner | Kural listesi; aç/kapat, en az örnek |
+| `admin_insight_rules()` / `admin_insight_rule_set(key, enabled, min, reason)` | owner | Kural listesi (`useful`, `dismissed` sayılarıyla); aç/kapat, en az örnek |
+| `admin_analysis_switch(key, on, reason)` | owner | `on` ana anahtar; `behavior` davranış sayıları (yalnız `panel_access.legal_ready` iken) |
+| `admin_analysis_read(metric)` | owner | Okuma: `{state ok/few, size flat/small/clear, tone, now, before, diff, text, driver, mix, week, weeks, dims:[{dim, rows:[{val, before, now, effect, mix, people, hidden}]}], gaps, context}` |
+| `admin_analysis_sources()` | owner | Veri haritası: okunan tablolar ve satır sayıları, eksik alan oranları, hiç okunmayanlar, neyin hazır olduğu, kapasite |
+| `admin_insight_action(insight, done_on, reason)` / `admin_insight_actions()` / `admin_insight_action_cancel(id, reason)` | owner | Uygulanan iş ve dört hafta sonraki sonucu: `waiting` / `better` / `same` / `worse` / `no_data` |
+| `admin_calendar()` / `admin_calendar_add(label, from, to, reason)` / `admin_calendar_remove(id, reason)` | owner | Okul tatili, bayram ve elle eklenen günler; okumada bağlam olarak yazar |
 
-**Ölçümler:** rutin tamamlama (bugün hariç, biten günler), tamamlanan adım, "Yapamam" payı ve nedenleri, onay süresi (ortanca saat), ödül isteği, etkin aile, özellik kullanımı, uzman önerisi kabulü, etkin uzman, Moyo Mercek özellik kullanımı. **Kırılımlar:** hafta, ay, haftanın günü, saat dilimi, gün bölümü, yaş grubu, beceri, zorluk, çocuk sayısı, ailenin yaşı (`tenure`), uzman bağlı mı, tür, uygulama, platform, sürüm. Uygun kırılımlar ölçüme göre katalogdan gelir.
+**Ölçümler:** rutin tamamlama (bugün hariç, biten günler), tamamlanan adım, "Yapamam" payı ve nedenleri, onay süresi (ortanca saat), bir günden geç onay payı, ödül isteği, İnci hareketi, yeni aile, ilk 7 günde kurulum (beş adım), kalıcılık (2., 4., 8., 12. hafta), satın alan aile oranı, hatırlatmaya dokunma, etkin aile, özellik kullanımı, uzman önerisi kabulü, etkin uzman, Moyo Mercek özellik kullanımı. **Kırılımlar:** hafta, ay, haftanın günü, saat dilimi, gün bölümü, yaş grubu, beceri, zorluk, çocuk sayısı, ailenin yaşı (`tenure`), uzman bağlı mı, tür, uygulama, platform, sürüm. Uygun kırılımlar ölçüme göre katalogdan gelir.
 
 **Öneri motoru:** `insight_run()` her gece 04.13'te (pg_cron `insight-nightly`, `13 1 * * *` UTC) açık kuralları tek tek çalıştırır; bir kuralın hatası ötekileri durdurmaz ve `last_run.errors` içinde görünür. Aynı bulgu ikinci satır açmaz, sayacı artar; sorun düzelince kendiliğinden kapanır, geri gelirse yeniden açılır. Türler: `fault` (sağlık uyarısı, kayıt kesilmesi, sürümde düşüş, yazılmayan İnci, eksi bakiye, uyuşmayan paylaşım, destek artışı), `risk` (giren aile ve klinik kaybı), `product` (kurulumda kayıp, geride kalan beceri ve gün bölümü, geç onay, "Yapamam" nedeni, kalıcılıkla ilişkili özellik, düşük öneri kabulü), `revenue` (ücretsiz sınıra gelen klinik). Metin ve kanıt yalnız sayı taşır. Eşik altında öneri çıkmaz; "ilişki, neden değil" ayrımı metinde yazılır. Dış yapay zekâ servisi kullanılmaz, veri Supabase'den çıkmaz.
+
+**Okuma motoru (`analysis_read`, yalnız biten haftalar):**
+1. *Değişim gerçek mi?* Son 4 tam hafta, önceki 4 haftayla karşılaştırılır; belirsizlik aile düzeyinde hesaplanır (aynı ailenin kayıtları bağımsız sayılmaz). p < 0,01 ve göstergenin en küçük anlamlı değişimi aşılırsa "belirgin", p < 0,05 ise "küçük", yoksa "değişti denemez".
+2. *Nereden geliyor?* Oranlarda her kırılım "grubun kendi değişimi" ve "dağılım" diye ikiye ayrılır; ikisinin toplamı genel değişimi verir. Bir grup payından belirgin fazlasını taşıyorsa adı yazılır, yoksa "tek gruba bağlanmıyor" ya da "dağılım değişti" denir.
+3. *Hangi grup geride?* Tekli ve seçilmiş ikili bütün kırılımlar birlikte denenir (Benjamini-Hochberg, 0,02). En iyi açıklayan grup seçilir, çıkarılır, kalan yeniden denenir: aynı sorunun görünümleri tek satır olur.
+4. *Beklenmedik hafta:* önceki 8 haftanın eğilimi ve oynaması dışında kalan son hafta.
+5. *Bağlam:* takvim ve en az 10 ailede görülen yeni sürüm. Tatile denk gelen düşüşün önceliği düşer.
+Kayıt haftasına bağlı göstergelerde (kurulum, kalıcılık, satın alma) süresi dolmayan aileler beklenir. Kişi sayılı göstergelerde kullanım süresi kaynak sayılmaz.
+
+**Uygulanan işin sonucu:** uygulamadan önceki ve sonraki 28 gün; grup belliyse grubun değişiminden ötekilerin değişimi düşülür. Bu karşılaştırmadır, kontrollü deney değildir. "Özellik kullanan daha çok kalıyor" kuralı aileleri ilk haftada girilen gün sayısına göre eşleyerek ölçer (Mantel-Haenszel) ve öteki özelliklerin olağan farkını da aşmasını ister.
+
+**Doğruluk denetimi (25 Aralık 2026, uydurma veri):** panelin gösterdiği 4.815 değer ayrı yazılmış bir hesapla karşılaştırıldı, fark yok. Hiçbir sorun yerleştirilmemiş 64 veri kümesinin 2'sinde yanlış grup önerisi çıktı. Yerleştirilen 11 sorun (tek grup, ikili grup, karışan iki kırılım, iki ayrı sorun, genel düşüş, tek hafta, dağılım kayması, geç onay, bırakma, kayıt çöküşü, yeni sorun) doğru adla bulundu. Yalnız istekli ailelerin kullandığı özellik 72 denemenin hiçbirinde "tutuyor" diye yazılmadı; gerçek etkisi olan 72'de 61 kez bulundu. Gerçek veriyle ilk hafta sonuçları elle bir kez daha okunmalı.
+
+**Kapasite:** 3.000 aile ve 84 günlük kayıtla denendi (tarayıcıda çalışan deneme veritabanı): tablo 10 sn, okuma 15 sn, gece motoru 39 sn. Panel uçlarının süre sınırı 50 sn, gece işinin 120 sn. Veri haritası %70'te uyarır; o noktada günlük özet tablosuna geçilir.
+
+**Açma adımları (ertesi gün):** (1) PR'lar sırayla ana dala alınır, panel kendiliğinden yayına çıkar. (2) SQL Editor'de sırayla: `20261225090000_analysis.sql`, `20261225100000_insights.sql`, `20261225105000_analysis_engine.sql`, ardından destek dosyaları. (3) Panel → Ayarlar → "Analiz ve öneriler" → Aç. (4) Öneriler → "Şimdi çalıştır". (5) Panel → Analiz → Veri haritası: okunan kayıtlar ve hazır olanlar. Davranış sayıları v7 metinleri yayımlanana kadar açılamaz. Kapatmak aynı düğmeyle; öneriler silinmez.
 
 ## Aile grupları ve destek erişimi (öneri `proposed/20261225110000_support_access.sql` ve `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; testler `test_support_access.sql`, `test_clinician_grants.sql`)
 

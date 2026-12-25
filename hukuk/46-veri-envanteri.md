@@ -175,7 +175,9 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `child_analysis_consents` | K14 | ebeveynin çocuk bazında analiz izni (onay ve geri alma, metin sürümü; seçenek 1B, öneri, kapalı); hesap ya da çocuk silinince silinir |
 | `insight_rules` | — | öneri motorunun kural ayarları |
 | `insights` | — | öneri ve hata bulguları: yalnız toplam sayı, oran ve sistem adı; ad, başlık, ileti ve kişi kimliği yok |
-| `insight_runs` | — | öneri motorunun çalışma kaydı, yalnız sayı |
+| `insight_runs` | — | öneri motorunun çalışma kaydı ve haftanın özeti, yalnız sayı ve oran |
+| `insight_actions` | — | uygulanan işler ve ölçülen sonucu: gösterge, tarih, iki dönemin toplam oranı; kişi kimliği yok |
+| `analysis_calendar` | — | okul tatili ve bayram takvimi; kişi bilgisi yok |
 | `retention_runs` | — | imha kaydı, yalnız sayı |
 | `offer_code_pool` | — | davet ödülü Apple teklif kodu havuzu: kod, ürün, son tarih, atanma zamanı (aileye bağ yok; atanan kod `referral_rewards`te) |
 | `storage_trash` | — | silinecek dosya yolları (geçici; yol aile kimliği içerir) |
