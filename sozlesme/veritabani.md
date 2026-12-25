@@ -824,6 +824,45 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_funnel`, `admin_funnel_people`, `admin_subscription_health`, `admin_benchmarks`, `admin_benchmark_set`, `admin_store_funnel_set` | panel (`admin.md`) | JSON biçimleri `admin.md` |
 | İç: `funnel_step_defs(ürün)` (sıra, anahtar, ad), `funnel_parent_steps(aile, an)` / `funnel_clinic_steps(uzman, an)` (`{adım: ilk zaman}`; anlık değerden sonrası yok), `funnel_depth(ürün, adımlar)` (art arda ulaşılan son adımın sırası), `funnel_cohort(ürün, başlangıç, bitiş, an)`, `funnel_person_trace(ürün, kimlik)` (son olay, son `screen.*`, son görülme), `clinic_billing_state(klinik)` (`paid` / `manual` / `trial` / `expired`), `funnel_kpi(pay, payda)` (`{value, n}`), `funnel_check_args`, `kpi_benchmark_keys()`, `kpi_benchmark_meta(anahtar)`, tetikleyici `kpi_benchmarks_fill` | — | İstemci çağıramaz (bildirim motoru da adım işlevlerini kullanır) |
 
+### Analiz ve öneriler (öneri `proposed/20261225090000_analysis.sql`, `proposed/20261225100000_insights.sql`, `proposed/20261225105000_analysis_engine.sql`, 25 Aralık 2026)
+
+| Tablo / fonksiyon | Ne tutar | Erişim |
+|---|---|---|
+| `internal_accounts` | Ekip ve deneme hesabı işareti: PK (`kind` family / clinic, `id`), `added_by`, `created_at`; hesap silinince tetikleyici siler | istemciye kapalı; `admin_set_internal` |
+| `insight_rules` | Kural ayarı: `key`, tür, ad, açık mı, en az örnek | istemciye kapalı; `admin_insight_rules`, `admin_insight_rule_set` |
+| `insights` | Bulgu: `rule_key` + `ref` tek, `level`, `title`, `body`, `action`, `evidence` (yalnız sayı), `status`, ilk/son görülme, sayaç | istemciye kapalı; `admin_insights`, `admin_insight_set` |
+| `insight_runs` | Çalışma kaydı: zaman, kural ve bulgu sayısı, hatalar, süre, haftanın özeti (`brief`) | istemciye kapalı |
+| `insight_actions` | Uygulanan iş: `insight_id`, `measure` (gösterge ve grup), `done_on`, `verdict`, `result` (yalnız toplam) | istemciye kapalı; `admin_insight_action`, `admin_insight_actions`, `admin_insight_action_cancel` |
+| `analysis_calendar` | Tatil, bayram ve elle not: `label`, `day_from`, `day_to` | istemciye kapalı; `admin_calendar`, `admin_calendar_add`, `admin_calendar_remove` |
+| `admin_analysis_catalog`, `admin_analysis` | Kimliksiz toplamlar, en az 10 aile | panel, owner (`admin.md`) |
+| İç: `is_internal`, `analysis_min_cell`, `analysis_behavior_on`, `analysis_metrics`, `analysis_facts`, `insight_run`, `insight_rule_run`, `insight_put`, `insight_name` | | istemciye kapalı; `insight_run` `service_role` ve zamanlayıcı |
+
+### Platform analizi (öneri `proposed/20261225170000_platform_analysis.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+
+| Tablo / fonksiyon | Ne tutar | Erişim |
+|---|---|---|
+| `platform_signals` | Haftalık toplam: `week`, `topic`, `age_band`, `people` (≥ 10, 5'in katı), `rate`, `rest`, `state`, `reason`; kişi bilgisi yok | istemciye kapalı; ileride öneri sisteminin kaynağı |
+| `insights.options`, `insights.rice` | Bulgunun seçenekleri ve öncelik hesabı (`reach`, `impact`, `confidence`, `effort`, `score`) | `admin_insights` ile |
+| `admin_platform`, `admin_platform_groups`, `admin_platform_topics` | İşlev haritası, gruplara göre kullanım, konu kümeleri | panel, owner |
+| İç: `analysis_topics`, `analysis_topic`, `analysis_topics_on`, `platform_functions`, `platform_load`, `platform_map`, `platform_reason`, `platform_hide`, `platform_options`, `platform_advice`, `platform_rule_run`, `platform_signals_save` | | istemciye kapalı |
+
+### Aile grupları, destek erişimi, uzman izni (öneri `proposed/20261225110000_support_access.sql`, `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+
+| Tablo / fonksiyon | Ne tutar | Erişim |
+|---|---|---|
+| `app_config.panel_access` | `{legal_ready, segments, support, clinician}`; hepsi `false` gelir | `admin_panel_access`, `admin_panel_access_set` |
+| `support_access` | Destek erişimi: aile, talep, talebi yazan ebeveyn, davranış metni açık mı, gerekçe, 60 dakika; 3 yıl | istemciye kapalı; `admin_support_*` |
+| `support_edits` | Destek düzeltmesi: kayıt, alan, eski ve yeni değer, talep, gerekçe, dayandığı onay iletisi; yalnız eklenir; 3 yıl; aile silinince değer ve kimlikler boşalır | istemciye kapalı; KVKK dökümünde `destek_duzeltmeleri` |
+| `clinic_support_grants` | Uzmanın süreli izni: tür (`note` / `session` / `report`), kayıt, düzeltme var mı, talep, 72 saat, geri alma, ilk açılış; 3 yıl | istemciye kapalı; KVKK dökümünde `destek_izinleri` |
+| `clinic_support_edits` | Uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer; yalnız eklenir; 3 yıl; kayıt ya da klinik silinince boşalır | istemciye kapalı |
+| `abc_events`, `behavior_incidents`, `clinic_notes`, `clinic_session_records` `.support_edited_at` | Desteğin düzelttiği an; uygulama "Destek tarafından düzeltildi (tarih)" yazar | satırı okuyan okur |
+| `support_grant_create(ref, kind, record, edit)` | **Moyo Mercek:** kaydı yazan uzman izin verir; `ref` kendi e-postasından açılmış talep; hatalar `legal_pending`, `not_author`, `request_not_found` | giriş yapan uzman |
+| `support_grant_revoke(grant)` / `support_grants_mine()` | **Moyo Mercek:** izni geri al; izinlerim ve yapılan düzeltmeler (bölüm kapalıyken de çalışır) | giriş yapan uzman |
+
+İç: `panel_gate_open`, `panel_gate`, `family_segments`, `support_access_of`, `support_edit_state`, `support_edit_fields`, `clinic_record_author`, `clinic_grant_of`; `support_access_prune()` her gece 04.23 (pg_cron `support-access-prune`).
+
+**Karar bekleyen seçenekler** (öneri `…130000_panel_options.sql`, `…140000_option_children.sql`, `…150000_option_clinician_direct.sql`; kapalı, seçilmeyen uygulanmaz; `admin.md` "Karar bekleyen seçenekler"): `app_config.panel_options` (`children`: `legal`, `on`, `version`; `clinician_direct`: `legal`, `on`); `child_analysis_consents` (ebeveyn × çocuk izin defteri, yalnız eklenir, istemciye kapalı, KVKK dökümünde `cocuk_analiz_izinleri`); `clinic_support_grants.basis` (`clinician` / `direct`) ve `admin_id`. İç: `panel_option_legal`, `panel_option_open`, `panel_option_gate`, `child_analysis_version`, `child_analysis_children`, `child_analysis_facts`, `child_analysis_lists`, `child_analysis_members`.
+
 ## 36. Sunucu bildirim motoru (uygulandı 22 Kasım 2026, `migrations/20261120230000_nudge_engine.sql`, 20 Kasım 2026; akış `akislar.md` 25 "Sunucu motoru", panel `admin.md` "Otomatik bildirim motoru", durumlar `durumlar.md` 8; test `test_nudge_engine.sql`)
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |

@@ -169,6 +169,18 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `support_canned_replies` | — | ekibin hazır yanıt metinleri (başlık, metin, sıra); kişisel veri yok. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |
 | `support_inbound_drops` | — | sınır nedeniyle alınmayan gelen e-posta sayısı (saat, sayı); kişisel veri yok; 8 gün. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |
 | `usage_daily_totals` | — | anonim günlük toplamlar |
+| `internal_accounts` | K13 | ekip ve deneme hesabı işareti (aile ya da klinik kimliği, kim işaretledi); toplamlardan çıkarılır, hesap silinince satır da silinir |
+| `support_access` | K13 | destek için açılan aile kaydı erişimi: talep, gerekçe, kim, ne zaman (öneri, kapalı); aile silinince silinir; 3 yıl |
+| `support_edits` | K13 | yazılı istekle yapılan destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); aile silinince değer ve kimlikler boşalır; 3 yıl |
+| `clinic_support_grants` | K13 | uzmanın kendi kaydı için desteğe verdiği 72 saatlik izin (öneri, kapalı); 3 yıl |
+| `clinic_support_edits` | K13 | uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); kayıt silinince boşalır; 3 yıl |
+| `child_analysis_consents` | K14 | ebeveynin çocuk bazında analiz izni (onay ve geri alma, metin sürümü; seçenek 1B, öneri, kapalı); hesap ya da çocuk silinince silinir |
+| `insight_rules` | — | öneri motorunun kural ayarları |
+| `insights` | — | öneri ve hata bulguları: yalnız toplam sayı, oran ve sistem adı; ad, başlık, ileti ve kişi kimliği yok |
+| `insight_runs` | — | öneri motorunun çalışma kaydı ve haftanın özeti, yalnız sayı ve oran |
+| `insight_actions` | — | uygulanan işler ve ölçülen sonucu: gösterge, tarih, iki dönemin toplam oranı; kişi kimliği yok |
+| `analysis_calendar` | — | okul tatili ve bayram takvimi; kişi bilgisi yok |
+| `platform_signals` | — | haftalık konu × yaş toplamı (en az 10 aile, 5'in katına yuvarlı); ad, başlık ve kişi kimliği yok (öneri `20261225170000`, kapalı) |
 | `retention_runs` | — | imha kaydı, yalnız sayı |
 | `offer_code_pool` | — | davet ödülü Apple teklif kodu havuzu: kod, ürün, son tarih, atanma zamanı (aileye bağ yok; atanan kod `referral_rewards`te) |
 | `storage_trash` | — | silinecek dosya yolları (geçici; yol aile kimliği içerir) |
