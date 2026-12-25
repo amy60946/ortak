@@ -1238,13 +1238,19 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 | Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince. Altında ebeveyn aydınlatma metni bağlantısı her zaman var (Uzman Sözleşmesi 7.3); ayara bağlı değil |
 | Destek "alındı" ve ekip yanıtı | Moyo Destek | `support` | destek@ yazışması |
 | Üyelik: başladı, plan değişti, iptal edildi, iptal geri alındı, ödeme alınamadı, bitti, iade edildi | Moyo Mercek | `billing-webhook` (`mail.ts`) | RevenueCat olayı; secret `MEMBERSHIP_EMAILS` (`1` gerçek alımlar, `test` deneme alımları da, yoksa **kapalı**) |
+| Yıllık üyelik yenileme bilgisi (öneri, 25 Aralık 2026) | Moyo Mercek | `renewal-notice` | Yenilemeden 30 gün önce, dönem başına bir kez; secret `RENEWAL_EMAILS` (`1` gerçek üyelikler, `test` deneme alımları da, yoksa **kapalı**) |
 | Tanıtım | Moyo | yok, yalnız kalıp (`templates/tanitim/kalip.html`) | Gönderilmez; koşullar §34 |
 
 1. **Marka seçimi (Auth).** Dönüş adresi `uzman.moyoapp.com.tr/auth` ise Moyo Mercek, `ebeveyn.moyoapp.com.tr/auth` ise Moyo; dönüş adresi bunlardan biri değilse hesabın türü (`account = clinician` → Moyo Mercek). Supabase'te gönderen adı projede tektir: "Moyo".
 2. **Bağlantı (§30 satır 2, 6).** Bu iki adreste `token_hash` bağlantısı; başka her dönüşte (yönetim paneli, eski derlemeler) `{{ .ConfirmationURL }}` kalır.
-3. **Üyelik ayrıntısı.** Plan, dönem, mağazadan gelen gerçek tutar (gelmezse satır yok, tahmin edilmez), sonraki yenileme ya da son gün, ödemenin alındığı mağaza, "Üyeliği yönet" düğmesi ve iptal yolu. Makbuzu mağaza gönderir; e-posta makbuz ya da fatura olmadığını yazar. Yenilemede e-posta gitmez.
+3. **Üyelik ayrıntısı.** Plan, dönem, mağazadan gelen gerçek tutar (gelmezse satır yok, tahmin edilmez), sonraki yenileme ya da son gün, ödemenin alındığı mağaza, "Üyeliği yönet" düğmesi ve iptal yolu. Makbuzu mağaza gönderir; e-posta makbuz ya da fatura olmadığını yazar. Yenileme anında e-posta gitmez. Yıllık üyelikte yenilemeden önceki bilgi 6. maddede.
 4. Üyelik e-postası satın alan klinik sahibine gider; abonelik kaydı yazılmadan ve başka süren ücretli abonelik varken "bitti" e-postası gitmez. Aynı olay iki kez gelirse ikinci e-posta gitmez (Resend `Idempotency-Key`). Yanıtlar destek@ kutusuna düşer.
 5. Moyo (ebeveyn) ücretsizdir; üyelik e-postası yoktur.
+6. **Yıllık yenileme bilgisi (Oguz, 25 Aralık 2026: "Yillik yenileme icin son 30gun email atma ve onay istememe ok uygula"; öneri `proposed/20261225180000_renewal_notice.sql`).** Yenilemede yeni onay istenmez; yenilemeden 30 gün önce klinik sahibine tek bilgi e-postası gider: plan, yenileme tarihi, son ödenen tutar, iptal ve değiştirme yolu. Tanıtım içeriği yoktur, bu yüzden tanıtım izni aranmaz.
+   - *Kime:* yalnız App Store / Google Play'den alınmış, süren, kendiliğinden yenilenecek yıllık üyelik. İptal etmiş, aylık, sonraki dönemi aylığa dönecek, iade edilmiş, ödeme sorunu olan ve deneme üyeliğine gitmez. Göndermeden hemen önce durum RevenueCat'ten yeniden okunur.
+   - *Bir kez:* abonelik başına 180 günde en çok bir kayıt (`renewal_notices`). Sonucu belirsiz gönderim 20 saat içinde aynı kimlikle denenir, Resend ikinciyi göndermez. Özellik geç açılırsa yenilemeye 2 günden fazla kalmış olana yine gider.
+   - *Tutar:* `billing-webhook` her olağan ödemede mağazanın bildirdiği tutarı `billing_subscriptions.paid_amount` alanına yazar. Bilinmiyorsa, ilk dönem indirimliyse ya da plan değişecekse tutar yazılmaz, mağazadaki abonelikler sayfası gösterilir.
+   - *Çift bildirim:* Apple ve Google'ın okunan resmî sayfalarında olağan (aynı fiyatlı) yenileme öncesi bildirim yok; önceden bildirdikleri fiyat değişikliğidir. E-posta bu yüzden iki mağazada da gider.
 
 Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberleri (https://postmarkapp.com/guides/password-reset-email-best-practices, https://postmarkapp.com/guides/receipt-and-invoice-email-best-practices, https://postmarkapp.com/guides/dunning/email-examples), Google gönderen kuralları (https://support.google.com/a/answer/81126), Apple abonelik iptali (https://support.apple.com/en-us/118428).
 
