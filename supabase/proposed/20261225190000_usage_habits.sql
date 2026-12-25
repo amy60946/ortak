@@ -45,17 +45,17 @@ language sql immutable set search_path = '' as $$
     (180, 'parent', 'Rutin', 'chart', 'Rutin tablosu', 'screen', 2, 'screen\.routine_chart'),
     (190, 'parent', 'Rutin', 'delete', 'Rutin silme', 'act', 1, 'task\.delete'),
     (210, 'parent', 'Gelişim', 'week', 'Gelişim''de hafta değiştirme', 'act', 2, 'progress\.week'),
-    (220, 'parent', 'Gelişim', 'report', 'Haftalık rapor', 'screen', 2, 'screen\.report'),
     (310, 'parent', 'Ödül', 'rewards', 'Ödüller ekranı', 'screen', 1, 'screen\.rewards'),
     (320, 'parent', 'Ödül', 'reward_ask', 'Çocuğun ödül istemesi', 'data', 1, null),
     (330, 'parent', 'Ödül', 'reward_give', 'Ödül verme ya da karar', 'act', 1, 'reward\.(give|decide)'),
     (340, 'parent', 'Ödül', 'gift', 'Hediye ve taş', 'act', 1, 'gift\.send|stones\.deduct'),
     (410, 'parent', 'Davranış', 'observe', 'Davranış ve gözlem kaydı', 'act', 1, 'observation\.create|incident\.report|behavior\.none'),
-    (420, 'parent', 'Davranış', 'observe_screen', 'Gözlem ekranı', 'screen', 1, 'screen\.observation'),
+    (420, 'parent', 'Davranış', 'observe_screen', 'Gözlem ekranı', 'screen', 1, 'screen\.(observation|incident)'),
     (510, 'parent', 'Uzman', 'chat', 'Sohbet ekranı', 'screen', 1, 'screen\.chat'),
     (520, 'parent', 'Uzman', 'message', 'Uzmana mesaj yazma', 'act', 1, 'message\.send'),
     (530, 'parent', 'Uzman', 'care', 'Takip planı kaydı', 'act', 1, 'care\.log'),
     (540, 'parent', 'Uzman', 'care_screen', 'Takip planı ekranı', 'screen', 2, 'screen\.care_plan'),
+    (545, 'parent', 'Uzman', 'report', 'Uzman raporu', 'screen', 2, 'screen\.report'),
     (550, 'parent', 'Uzman', 'session', 'Seans ve randevu', 'act', 1, 'session\.[a-z_]+'),
     (560, 'parent', 'Uzman', 'training', 'Uzmanın verdiği eğitim', 'act', 1, 'training\.[a-z_]+'),
     (570, 'parent', 'Uzman', 'link', 'Uzmana bağlanma', 'act', 1, 'code\.redeem|invite\.accept'),
@@ -66,6 +66,7 @@ language sql immutable set search_path = '' as $$
     (650, 'parent', 'Diğer', 'reminders', 'Hatırlatma ayarı', 'act', 1, 'notification\.pref|child\.(push|reminders_[a-z]+)'),
     (660, 'parent', 'Diğer', 'invite', 'Davet etme', 'act', 1, 'invite\.(create|tell|code)|guest_pass\.share|referral\.redeem'),
     (670, 'parent', 'Diğer', 'plans', 'Üyelik ekranı', 'screen', 1, 'screen\.paywall'),
+    (680, 'parent', 'Diğer', 'delete_account', 'Hesap silme ekranı', 'screen', 2, 'screen\.delete_account'),
 
     (10, 'child', 'Ekranlar', 'map', 'Ada', 'screen', 1, 'screen\.map'),
     (20, 'child', 'Ekranlar', 'tasks', 'Görevler ekranı', 'screen', 1, 'screen\.tasks'),
@@ -153,14 +154,18 @@ begin
   end if;
   create temp table uv on commit drop as
     with raw as materialized (
-      select w.who, w.since, (v.occurred_at at time zone tz) as at, v.session_id as sid, case when v.event = 'screen.client' then v.event || ':' || coalesce(v.props ->> 'tab', '') else v.event end as nm, v.id,
+      select w.who, w.uid, w.since, (v.occurred_at at time zone tz) as at, case when v.event = 'screen.client' then v.event || ':' || coalesce(v.props ->> 'tab', '') else v.event end as nm, v.id,
              case when p_app = 'child' and jsonb_typeof(v.props -> 'n') = 'number' then least(greatest((v.props ->> 'n')::numeric, 1), 1000) else 1 end as n,   -- oyun aynı eylemi tek satırda n ile yazar
              case when v.event = 'app.open' and jsonb_typeof(v.props -> 'cv') = 'number' then (v.props ->> 'cv')::numeric end as cv
         from public.app_events v join pg_temp.uw w on w.uid = v.user_id
        where v.app = p_app and v.occurred_at >= a and v.occurred_at < b and v.created_at >= a - interval '1 hour' and (v.props -> 'sample') is distinct from 'true'::jsonb),
+    -- Ziyaret üç uygulamada aynı kuralla burada bulunur: aynı hesabın iki kaydı arasında 30 dakikadan uzun ara varsa yeni ziyaret.
+    -- Uygulamaların kendi oturum kimliği kullanılmaz (Moyo 60 saniye, Oyun 5 dakika sonra yeniliyor; kıyaslanamaz).
+    gap as materialized (select r.*, coalesce(r.at - lag(r.at) over (partition by r.uid order by r.at, r.id) > interval '30 minutes', true) as fresh from raw r),
+    vis as materialized (select g.*, count(*) filter (where g.fresh) over (order by g.uid, g.at, g.id) as sid from gap g),   -- sıra numarası bütün hesaplarda tek
     names as materialized (select distinct r.nm from raw r),
     map as materialized (select distinct on (n.nm) n.nm, i.key, i.kind from names n join public.usage_items() i on i.app = p_app and i.pattern is not null and n.nm ~ ('^(' || i.pattern || ')$') order by n.nm, i.sort)
-    select r.who, r.since, r.at, r.at::date as day, r.sid, r.id, r.n, r.cv, r.nm, m.key, m.kind = 'screen' as scr from raw r left join map m on m.nm = r.nm;
+    select r.who, r.since, r.at, r.at::date as day, r.sid, r.id, r.n, r.cv, r.nm, m.key, m.kind = 'screen' as scr from vis r left join map m on m.nm = r.nm;
   create temp table ua on commit drop as
     select z.who, (z.day - p_from) / 7 as w, count(*)::integer as d, min(z.since) as since
       from (select w.who, d.day, w.since from public.activity_days d join pg_temp.uw w on w.uid = d.user_id where d.app = p_app and d.day between p_from and p_to

@@ -8,8 +8,9 @@
 --   * Davranış konusu (Oguz, 25 Aralık 2026: "Konuyu ebeveyne gösterme, arkada sistemlerimizde biz tanımlayıp assign edelim mass
 --     datamıza"): konu arka planda bulunur, yalnız toplamlara yazılır; kayda, çocuğa ya da aileye bağlanmaz; ebeveyne, uzmana ve
 --     çocuğa hiçbir yerde gösterilmez. Kurallar ve deneme seti hazır, canlı kayda henüz UYGULANMAZ: kilit
---     analysis.topics_behavior_legal yalnız bunu açıkça anlatan yasal metnin yayın SQL'iyle yazılır (hukuk_notlari AD) ve kapsamı da
---     o söyler: "consent" = yalnız izni geçerli çocukların kayıtları · "all" = bütün kayıtlar. Başka her değer (true dahil) kapalıdır.
+--     analysis.topics_behavior_legal = "consent" değerini yalnız bunu açıkça anlatan yasal metnin yayın SQL'i yazar; başka her değer
+--     (true dahil) kapalıdır. Yazıyı okumak ayrı açık rıza ister (KVKK md. 6; anonimleştirmeden önceki okuma md. 28/1-b istisnasına
+--     girmez; hukuk_notlari AD): yalnız topic_behavior_children() çocuklarının kayıtları okunur. Bu izin analiz izninden (1B) ayrıdır.
 -- Önce 20261225170000_platform_analysis.sql; ardından 20261225181000_topic_data.sql (kurallar ve deneme seti).
 -- Tekrar çalıştırılabilir. Test: supabase/test/test_topic_versions.sql
 -- =====================================================================
@@ -202,18 +203,19 @@ grant execute on function public.admin_topic_activate(text, integer, text) to au
 -- ---------------------------------------------------------------------
 -- Davranış konusu: ayrı kilit ve ayrı anahtar. Kilidi panel açamaz; yalnız yasal metnin yayın SQL'i yazar.
 -- ---------------------------------------------------------------------
-create or replace function public.topics_behavior_scope()
-returns text language sql stable security definer set search_path = '' as $$
-  select case when public.analysis_behavior_on() and c.value -> 'topics_behavior' = 'true'::jsonb and c.value ->> 'topics_behavior_legal' in ('consent', 'all') then c.value ->> 'topics_behavior_legal' end
-    from public.app_config c where c.key = 'analysis'
-$$;
-revoke execute on function public.topics_behavior_scope() from public, anon, authenticated;
-
 create or replace function public.topics_behavior_on()
 returns boolean language sql stable security definer set search_path = '' as $$
-  select public.topics_behavior_scope() is not null
+  select coalesce((select public.analysis_behavior_on() and c.value -> 'topics_behavior' = 'true'::jsonb and c.value ->> 'topics_behavior_legal' = 'consent' from public.app_config c where c.key = 'analysis'), false)
 $$;
 revoke execute on function public.topics_behavior_on() from public, anon, authenticated;
+
+-- Davranış konusu için ayrı açık rızası geçerli çocuklar (metin davranis-konu-v1). Rıza defteri ve Moyo ekranı henüz yok: kimse yok.
+-- Defter kurulunca yalnız bu işlev değişir. Genel analiz izni (child_analysis_children) burada KULLANILMAZ.
+create or replace function public.topic_behavior_children()
+returns table (child_id uuid) language sql stable security definer set search_path = '' as $$
+  select c.id from public.children c where false
+$$;
+revoke execute on function public.topic_behavior_children() from public, anon, authenticated;
 
 create or replace function public.admin_analysis_switch(p_key text, p_on boolean, p_reason text)
 returns void language plpgsql security definer set search_path = '' as $$
@@ -224,7 +226,7 @@ begin
     raise exception 'Yeni yasal metinler yayımlanmadan açılamaz' using errcode = 'P0001', hint = 'legal_pending';
   end if;
   if p_key in ('topics', 'topics_behavior') and p_on
-     and not coalesce((select case p_key when 'topics' then value -> 'topics_routine_legal' = 'true'::jsonb else value ->> 'topics_behavior_legal' in ('consent', 'all') end from public.app_config where key = 'analysis'), false) then
+     and not coalesce((select case p_key when 'topics' then value -> 'topics_routine_legal' = 'true'::jsonb else value ->> 'topics_behavior_legal' = 'consent' end from public.app_config where key = 'analysis'), false) then
     raise exception 'Konu sınıflamasını anlatan yasal metin yayımlanmadan açılamaz' using errcode = 'P0001', hint = 'legal_pending';
   end if;
   select value into v from public.app_config where key = 'analysis' for update;
@@ -246,15 +248,15 @@ $$;
 revoke execute on function public.topic_labels(text) from public, anon, authenticated;
 
 -- Davranış yazısının okunduğu TEK yer. Yazı dönmez; yalnız konusu döner ve hiçbir tabloda kayda ya da kişiye bağlanmaz.
--- Kilit kapalıysa hiçbir kayıt okunmaz; kapsam "consent" ise izinsiz çocuğun kaydı sorguya hiç girmez.
+-- Kilit kapalıysa hiçbir kayıt okunmaz; açıkken de ayrı izni olmayan çocuğun kaydı sorguya hiç girmez.
 create or replace function public.topic_behavior_rows(p_from date, p_to date)
 returns table (who uuid, day date, age_band text, part text, hi boolean, topic text)
 language sql stable security definer set search_path = '' as $$
-  with o as materialized (select public.topics_behavior_scope() as scope, public.topic_active('behavior') as no),
-  ok as materialized (select x.child_id from o cross join lateral (select y.child_id from public.child_analysis_children() y where o.scope = 'consent') x),
+  with o as materialized (select public.topics_behavior_on() as acik, public.topic_active('behavior') as no),
+  ok as materialized (select x.child_id from o cross join lateral (select y.child_id from public.topic_behavior_children() y where o.acik) x),
   b as materialized (select x.family_id as who, (x.occurred_at at time zone 'Europe/Istanbul')::date as day, c.age_band, x.day_part as part, x.intensity in (4, 5) as hi, coalesce(x.behavior, '') as t
                        from public.abc_events x join public.children c on c.id = x.child_id cross join o
-                      where o.scope is not null and (o.scope = 'all' or x.child_id in (select ok.child_id from ok))
+                      where o.acik and x.child_id in (select ok.child_id from ok)
                         and x.occurred_at >= p_from::timestamp at time zone 'Europe/Istanbul' and x.occurred_at < (p_to + 1)::timestamp at time zone 'Europe/Istanbul'
                         and not public.is_internal('family', x.family_id)),
   q as materialized (select row_number() over ()::integer as n, y.t from (select distinct b.t from b) y),
@@ -271,7 +273,6 @@ create table if not exists public.behavior_topic_weeks (
   records integer not null check (records % 5 = 0),
   strong  integer not null check (strong between 0 and 100),           -- 4 ve 5 şiddetindekilerin yüzdesi
   rule_no integer not null,
-  scope   text not null check (scope in ('consent', 'all')),
   made_at timestamptz not null default now(),
   primary key (week, topic)
 );
@@ -281,17 +282,17 @@ revoke all on public.behavior_topic_weeks from anon, authenticated;
 -- Son 12 tam haftayı bugünkü kural sürümüyle yeniden yazar (sürüm değişince gidiş çizgisi karışmasın); daha eski haftalar olduğu gibi kalır.
 create or replace function public.topic_behavior_roll()
 returns integer language plpgsql security definer set search_path = '' as $$
-declare e date := date_trunc('week', now() at time zone 'Europe/Istanbul')::date - 1; sc text := public.topics_behavior_scope(); n integer;
+declare e date := date_trunc('week', now() at time zone 'Europe/Istanbul')::date - 1; n integer;
 begin
-  if sc is null then return 0; end if;
+  if not public.topics_behavior_on() then return 0; end if;
   perform pg_advisory_xact_lock(hashtext('topic_behavior_roll'));
   drop table if exists pg_temp.br, pg_temp.tw;
   create temp table br on commit drop as select x.who, date_trunc('week', x.day)::date as week, x.hi, x.topic from public.topic_behavior_rows(e - 83, e) x;
   create temp table tw on commit drop as select distinct x.week::text as r, x.week || '|' || x.topic as c, x.who from pg_temp.br x;   -- haftanın toplamından tek gizli konu çıkarılamasın
   perform public.platform_hide(greatest(public.analysis_min_cell(), 10));
   delete from public.behavior_topic_weeks w where w.week between e - 83 and e;
-  insert into public.behavior_topic_weeks (week, topic, people, records, strong, rule_no, scope)
-    select v.week, v.topic, v.p / 5 * 5, round(v.n / 5.0) * 5, round(100.0 * v.h / v.n), public.topic_active('behavior'), sc
+  insert into public.behavior_topic_weeks (week, topic, people, records, strong, rule_no)
+    select v.week, v.topic, v.p / 5 * 5, round(v.n / 5.0) * 5, round(100.0 * v.h / v.n), public.topic_active('behavior')
       from (select b.week, b.topic, count(distinct b.who) as p, count(*) as n, count(*) filter (where b.hi) as h from pg_temp.br b group by 1, 2) v
       join pg_temp.tc t on t.c = v.week || '|' || v.topic where not t.hid;
   get diagnostics n = row_count;
@@ -316,19 +317,18 @@ revoke execute on function public.topic_behavior_link(text) from public, anon, a
 -- Panel: davranış konuları (yalnız sayı, son 4 tam hafta + 12 haftalık gidiş)
 create or replace function public.admin_topic_behaviors()
 returns jsonb language plpgsql security definer set search_path = '' set statement_timeout = '50s' as $$
-declare k integer := greatest(public.analysis_min_cell(), 10); e date := date_trunc('week', now() at time zone 'Europe/Istanbul')::date - 1; res jsonb; tot integer; bolum jsonb; sc text;
+declare k integer := greatest(public.analysis_min_cell(), 10); e date := date_trunc('week', now() at time zone 'Europe/Istanbul')::date - 1; res jsonb; tot integer; bolum jsonb;
 begin
   perform public.admin_require(array['owner']);
   perform public.analysis_gate();
-  sc := public.topics_behavior_scope();
-  if sc is null then
-    return jsonb_build_object('on', false, 'legal', coalesce((select c.value ->> 'topics_behavior_legal' in ('consent', 'all') from public.app_config c where c.key = 'analysis'), false));
+  if not public.topics_behavior_on() then
+    return jsonb_build_object('on', false, 'legal', coalesce((select c.value ->> 'topics_behavior_legal' = 'consent' from public.app_config c where c.key = 'analysis'), false));
   end if;
   perform public.topic_behavior_roll();
   drop table if exists pg_temp.bt, pg_temp.tw, pg_temp.t1;
   create temp table bt on commit drop as select x.*, x.day > e - 28 as cur from public.topic_behavior_rows(e - 55, e) x;
   select count(distinct x.who) into tot from pg_temp.bt x where x.cur;
-  if tot < k then return jsonb_build_object('on', true, 'scope', sc, 'people', null, 'min_cell', k); end if;
+  if tot < k then return jsonb_build_object('on', true, 'people', null, 'min_cell', k); end if;
   create temp table tw on commit drop as select distinct 'konu' as r, x.topic as c, x.who from pg_temp.bt x where x.cur;
   perform public.platform_hide(k);
   create temp table t1 on commit drop as select t.c as topic, t.people from pg_temp.tc t where not t.hid;
@@ -348,7 +348,7 @@ begin
            order by v.n desc, t.topic), '[]'::jsonb) into res
     from pg_temp.t1 t cross join lateral (select count(*) filter (where b.cur) as n, count(*) filter (where b.cur and b.hi) as hi, count(*) filter (where not b.cur) as n0, count(distinct b.who) filter (where not b.cur) as p0
                                             from pg_temp.bt b where b.topic = t.topic) v;
-  return jsonb_build_object('on', true, 'scope', sc, 'people', tot / 5 * 5, 'min_cell', k, 'from', e - 27, 'to', e, 'cells', res, 'labels', (select jsonb_object_agg(l.key, l.label) from public.topic_labels('behavior') l));
+  return jsonb_build_object('on', true, 'people', tot / 5 * 5, 'min_cell', k, 'from', e - 27, 'to', e, 'cells', res, 'labels', (select jsonb_object_agg(l.key, l.label) from public.topic_labels('behavior') l));
 end $$;
 revoke execute on function public.admin_topic_behaviors() from public, anon;
 grant execute on function public.admin_topic_behaviors() to authenticated;
@@ -373,7 +373,7 @@ begin
   end if;
   return jsonb_build_object('kind', p_kind, 'active', cur, 'min_cell', k, 'live', live,
     'on', case p_kind when 'routine' then public.analysis_topics_on() else public.topics_behavior_on() end,
-    'legal', coalesce(case p_kind when 'routine' then cfg -> 'topics_routine_legal' = 'true'::jsonb else cfg ->> 'topics_behavior_legal' in ('consent', 'all') end, false),
+    'legal', coalesce(case p_kind when 'routine' then cfg -> 'topics_routine_legal' = 'true'::jsonb else cfg ->> 'topics_behavior_legal' = 'consent' end, false),
     'labels', (select jsonb_object_agg(l.key, l.label) from public.topic_labels(p_kind) l),
     'versions', (select coalesce(jsonb_agg(jsonb_build_object('no', v.no, 'title', v.title, 'note', v.note, 'status', v.status, 'created_at', v.created_at, 'activated_at', v.activated_at,
                    'blocked', case when v.status <> 'active' then public.topic_blocked(p_kind, v.no) end, 'check', public.topic_measure(p_kind, v.no) - 'topics' - 'misses') order by v.no desc), '[]'::jsonb)

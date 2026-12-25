@@ -426,8 +426,9 @@ ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu ind
 **Üç uygulama için ortak kural**
 
 1. `app.open` olayına `cv: 2` eklenir (sayı). Panel yeni satırların oranını yalnız bunu gönderen hesaplara böler; eski sürümde kalan hesap oranı düşürmez. Sözleşme ileride büyürse `cv: 3` olur.
-2. Uygulama öne geldiğinde (yeni `session_id`) açık olan ekran yeniden `screen.<ad>` olarak yazılır. Aynı oturumda aynı ekran üst üste yazılmaz (bugünkü gibi).
-3. Gezinmedeki her ekranın bir adı olur. Listede olmayan ekran sessizce atlanmaz: test, gezinmedeki adlarla listeyi karşılaştırır ve eksikte kırılır.
+2. Uygulama **arka plandan** öne döndüğünde açık olan ekran yeniden `screen.<ad>` olarak yazılır. Yalnız izin penceresi, bildirim merkezi ya da uygulama değiştirici açılıp kapandıysa (iPhone'da `inactive`, arka plana hiç geçmeden) hiçbir şey yazılmaz; yoksa sahte ziyaret oluşur. Aynı oturumda aynı ekran üst üste yazılmaz (bugünkü gibi).
+   **Ziyareti uygulama değil panel tanımlar, üç üründe aynı:** aynı hesabın iki kaydı arasında 30 dakikadan uzun ara varsa yeni ziyaret. Uygulamaların kendi `session_id` yenileme süresi (Moyo 60 saniye, Moyo Oyun 5 dakika) ve `app.open` sayısı ziyaret sayımında kullanılmaz; bu yüzden değiştirilmesi gerekmez.
+3. Oturum açıldıktan sonraki gezinmede her ekranın bir adı olur (karşılama, giriş ve kayıt ekranları sayılmaz; hesap yokken kayıt gönderilmez). Listede olmayan ekran sessizce atlanmaz: test, gezinmedeki adlarla listeyi karşılaştırır ve eksikte kırılır.
 4. Ad, başlık, not, ileti, çocuk adı, rapor içeriği yazılmaz. Özellik yalnız sayı, doğru/yanlış ya da kısa sabit kimliktir. Dış araç ve reklam kimliği yoktur.
 5. Örnek veride gezerken (`sample`) olay ya hiç yazılmaz ya da `sample: true` taşır; panel bunları saymaz.
 
@@ -439,8 +440,8 @@ ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu ind
 | `screen.expert` | Uzmanım sekmesi | |
 | `screen.review` | Onay ekranı (gezinmede `Review`; listede hâlâ `İnceleme` yazıyor) | |
 | `screen.routine`, `screen.routine_chart` | Hazır rutin ayrıntısı, rutin tablosu | |
-| `screen.care_plan`, `screen.report` | Takip planı, haftalık rapor | |
-| `screen.stones`, `screen.gift_shop`, `screen.clinician`, `screen.training`, `screen.lesson`, `screen.incident`, `screen.intake`, `screen.invite`, `screen.notification_settings`, `screen.device_setup`, `screen.legal` | Kalan ekranlar (alt ekranlar bir üst adla: `TrainingPlayer`, `TrainingTask`, `TrainingTodo` → `training`; `LegalDocs`, `LegalText`, `LegalUpdate`, `Kvkk` → `legal`) | |
+| `screen.care_plan`, `screen.report` | Takip planı, uzmanın gönderdiği rapor | |
+| `screen.stones`, `screen.gift_shop`, `screen.clinician`, `screen.training`, `screen.lesson`, `screen.incident`, `screen.intake`, `screen.invite`, `screen.notification_settings`, `screen.setup`, `screen.device_setup`, `screen.guest_pass`, `screen.password_change`, `screen.delete_account`, `screen.legal` | Kalan ekranlar (alt ekranlar bir üst adla: `TrainingPlayer`, `TrainingTask`, `TrainingTodo` → `training`; `LegalDocs`, `LegalText`, `LegalUpdate`, `Kvkk` → `legal`) | |
 | `progress.week` | Gelişim'de hafta değişti | `dir`: -1 / 1 |
 
 Üyelik ekranı bugün kapalı bayrakta. Açılacağı sürümde şunlar da eklenir: `paywall.plan` (`plan`), `paywall.checkout`, `paywall.checkout_cancel`, `paywall.checkout_fail` (`code`).

@@ -140,45 +140,49 @@ update public.app_config set value = value || '{"topics_behavior": true, "behavi
 select tst.check(not public.topics_behavior_on(), 'yasal kilit olmadan ayar tek başına yetmez');
 update public.app_config set value = value || '{"topics_behavior_legal": true}' where key = 'analysis';
 select tst.check(not public.topics_behavior_on() and public.topic_behavior_roll() = 0 and not exists (select 1 from public.topic_behavior_rows(current_date - 90, current_date)), 'kapsamı yazılmamış kilit (true) kapalı sayılır, kayıt okunmaz');
-update public.app_config set value = value || '{"topics_behavior_legal": "all", "behavior": false}' where key = 'analysis';
+update public.app_config set value = value || '{"topics_behavior_legal": "all"}' where key = 'analysis';
+select tst.check(not public.topics_behavior_on(), '"all" diye bir kapsam yok: kapalı');
+update public.app_config set value = value || '{"topics_behavior_legal": "consent", "behavior": false}' where key = 'analysis';
 select tst.check(not public.topics_behavior_on(), 'davranış sayıları kapalıysa konu da kapalı');
 update public.app_config set value = value || '{"behavior": true, "topics_behavior": false}' where key = 'analysis';
 select tst.check(not public.topics_behavior_on(), 'kendi anahtarı kapalıysa kapalı');
 set role authenticated; select public.admin_analysis_switch('topics_behavior', true, 'deneme gerekçesi');
+select tst.check((select x ->> 'on' = 'true' and x -> 'people' = 'null' from public.admin_topic_behaviors() x), 'izin defteri yokken kilit açılsa bile kimse girmez');
+reset role;
+select tst.check(not exists (select 1 from public.topic_behavior_rows(current_date - 90, current_date)) and not exists (select 1 from public.behavior_topic_weeks), 'defter yokken hiçbir yazı okunmaz, hiçbir toplam yazılmaz');
+-- defter kurulmuş gibi: izinli çocuklar geçici tablodan (yalnız bu test)
+create table tst.izin (child_id uuid primary key);
+insert into tst.izin select c.id from public.children c;
+create or replace function public.topic_behavior_children() returns table (child_id uuid) language sql stable security definer set search_path = '' as $$ select i.child_id from tst.izin i $$;
+set role authenticated;
 create temp table b as select public.admin_topic_behaviors() as x;
-select tst.check((select x ->> 'people' = '60' and x ->> 'scope' = 'all' and x::text not like '%Gizli%' and x::text not like '%bağırdı%' and x::text not like '%Tablet%' from b), 'yalnız sayı döner: ' || left((select x -> 'cells' from b)::text, 300));
+select tst.check((select x ->> 'people' = '60' and x::text not like '%Gizli%' and x::text not like '%bağırdı%' and x::text not like '%Tablet%' from b), 'yalnız sayı döner: ' || left((select x -> 'cells' from b)::text, 300));
 select tst.check((select not exists (select 1 from jsonb_array_elements(x -> 'cells') c where (c ->> 'people')::integer < 10 or c ->> 'topic' = 'b_habit') from b), '5 ailelik konu görünmez');
 select tst.check((select count(*) = 1 from b, jsonb_array_elements(b.x -> 'cells') c), 'gizli konu toplamdan çıkarılamaz: bir konu daha gizlenir');
 select tst.check((select c @> '{"topic": "b_screen", "people": 30, "reach": 50, "records": 120, "link": "screen"}' and jsonb_array_length(c -> 'options') > 0 and c -> 'cells' @> '[{"dim": "age_band", "val": "A", "people": 30}]' from b, jsonb_array_elements(b.x -> 'cells') c), 'ekran konusu: 30 aile, 120 kayıt, yapılabilecek işler');
 reset role;
 -- toplu veri: hafta × konu; kişi yok
-select tst.check((select count(*) >= 1 and min(people) >= 10 and bool_and(records % 5 = 0 and scope = 'all' and rule_no = 1) from public.behavior_topic_weeks), 'haftalık toplamlar yazıldı');
-select tst.check((select string_agg(c.column_name, ',' order by c.ordinal_position) = 'week,topic,people,records,strong,rule_no,scope,made_at' from information_schema.columns c where c.table_schema = 'public' and c.table_name = 'behavior_topic_weeks'), 'toplam tablosunda kişi, çocuk ya da yazı sütunu yok');
+select tst.check((select count(*) >= 1 and min(people) >= 10 and bool_and(records % 5 = 0 and rule_no = 1) from public.behavior_topic_weeks), 'haftalık toplamlar yazıldı');
+select tst.check((select string_agg(c.column_name, ',' order by c.ordinal_position) = 'week,topic,people,records,strong,rule_no,made_at' from information_schema.columns c where c.table_schema = 'public' and c.table_name = 'behavior_topic_weeks'), 'toplam tablosunda kişi, çocuk ya da yazı sütunu yok');
 select tst.check(not exists (select 1 from information_schema.columns c where c.table_schema = 'public' and c.table_name = 'abc_events' and c.column_name ~ 'topic|konu'), 'konu davranış kaydına yazılmaz');
 -- ebeveyn, uzman ve çocuk konuyu hiçbir yerden alamaz
 select tst.check(not exists (select 1 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname not like 'admin\_%' and p.prosrc ~ 'topic_classify|topic_tasks|topic_behavior|topics_behavior|behavior_topic_weeks'
   and (has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute'))), 'konuyu veren işlevlerin hiçbiri uygulamalardan çağrılamaz');
 select tst.check(not has_table_privilege('authenticated', 'public.behavior_topic_weeks', 'select') and not has_table_privilege('anon', 'public.behavior_topic_weeks', 'select'), 'toplam tablosu istemciye kapalı');
-create or replace function tst.nerede() returns text language sql stable as $$ select coalesce(string_agg(p.proname, ', '), '-') from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc ~ 'topics_behavior_scope\(\)' and p.prosrc ~ 'abc_events' $$;
+create or replace function tst.nerede() returns text language sql stable as $$ select coalesce(string_agg(p.proname, ', '), '-') from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc ~ 'topics_behavior_on\(\)' and p.prosrc ~ 'abc_events' $$;
 select tst.check(tst.nerede() = 'topic_behavior_rows', 'davranış yazısı tek yerde okunur: ' || tst.nerede());
--- kapsam "consent": izin metni yayında değilken kimse girmez; 24 ailenin izni varsa yalnız onlar sayılır; geri alınca hemen çıkar
-update public.app_config set value = value || '{"topics_behavior_legal": "consent"}' where key = 'analysis';
-select tst.check(not exists (select 1 from public.topic_behavior_rows(current_date - 90, current_date)), 'izinli kapsamda izin yoksa hiçbir kayıt okunmaz');
-create or replace function tst.izin(n integer, on_ boolean) returns void language sql as $$ insert into public.child_analysis_consents (user_id, child_id, granted, text_version, platform) values (tst.u(n), tst.u(2000 + n), on_, public.child_analysis_version(), 'ios') $$;
-update public.app_config set value = value || '{"children": {"legal": true, "on": true, "version": "cocuk-analiz-v1"}}' where key = 'panel_options';
-update public.app_config set value = value || '{"legal_ready": true}' where key = 'panel_access';
-select tst.check(public.child_analysis_version() = 'cocuk-analiz-v1', 'izin metni yayında (deneme)');
-select tst.izin(n, true) from generate_series(1, 24) n;
+-- yalnız ayrı izni olanlar; genel analiz izni (1B) bu yazıyı açmaz; izin geri alınınca kayıt hemen ve toplamdan da çıkar
+delete from tst.izin; insert into tst.izin select tst.u(2000 + n) from generate_series(1, 24) n;
 select tst.check((select count(distinct x.who) = 24 and count(distinct x.topic) = 1 from public.topic_behavior_rows(current_date - 90, current_date) x), 'yalnız izinli 24 ailenin kayıtları okunur');
 set role authenticated;
-select tst.check(x ->> 'scope' = 'consent' and x -> 'cells' -> 0 @> '{"people": 20, "reach": 100}', 'izinli kapsam panelde yazar: ' || left((x -> 'cells' -> 0)::text, 90)) from public.admin_topic_behaviors() x;
+select tst.check(x -> 'cells' -> 0 @> '{"people": 20, "reach": 100}', 'panelde yalnız izinliler: ' || left((x -> 'cells' -> 0)::text, 90)) from public.admin_topic_behaviors() x;
 reset role;
-select tst.check((select bool_and(scope = 'consent' and people <= 20) from public.behavior_topic_weeks), 'kapsam daralınca son 12 haftanın toplamı da yeniden yazılır');
-select tst.izin(n, false) from generate_series(1, 20) n;
+select tst.check((select bool_and(people <= 20) from public.behavior_topic_weeks), 'izin azalınca son 12 haftanın toplamı da yeniden yazılır');
+delete from tst.izin where child_id in (select tst.u(2000 + n) from generate_series(1, 20) n);
 select tst.check((select count(distinct x.who) = 4 from public.topic_behavior_rows(current_date - 90, current_date) x), 'izin geri alınınca kayıt hemen çıkar');
 select tst.check(public.topic_behavior_roll() = 0, '4 aile için toplam yazılmaz');
 select tst.check(not exists (select 1 from public.behavior_topic_weeks), 'eski toplam da silinir');
-update public.app_config set value = value || '{"topics_behavior_legal": "all"}' where key = 'analysis';
+select tst.check((select p.prosrc !~ 'child_analysis_children' from pg_proc p where p.proname = 'topic_behavior_rows'), 'genel analiz izni bu yazıyı açmaz');
 set role authenticated;
 select public.admin_analysis_switch('topics_behavior', false, 'deneme gerekçesi');
 select tst.check(public.admin_topic_behaviors() ->> 'on' = 'false', 'anahtar kapanınca hemen kapanır');

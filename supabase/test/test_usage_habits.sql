@@ -142,10 +142,12 @@ insert into public.app_events (user_id, app, event, props, session_id, occurred_
   select tst.u(5000 + n), 'child', e.ev, e.p, md5('c' || n)::uuid, tst.at((select max(day) - 3 from g), 17 + e.o), now() - interval '2 days' from generate_series(1, 12) n
     cross join (values ('act.pet_fed', '{"n": 5}'::jsonb, 0), ('act.pet_washed', '{"n": "çok"}', 0.1), ('screen.map', '{}', 0.2)) e(ev, p, o);
 insert into public.app_events (user_id, app, event, props, session_id, occurred_at, created_at)
-  select tst.u(5000 + n), 'child', 'game.play', jsonb_build_object('game', e.g), md5('c' || n)::uuid, tst.at((select max(day) - 3 from g), 18), now() - interval '2 days' from generate_series(1, 12) n
+  select tst.u(5000 + n), 'child', 'game.play', jsonb_build_object('game', e.g), md5('c' || n || case when e.g = 'cards' then 'x' else '' end)::uuid, tst.at((select max(day) - 3 from g), 18), now() - interval '2 days' from generate_series(1, 12) n
     cross join (values ('swim', 12), ('cards', 9), ('Ali oyunu', 12)) e(g, lim) where n <= e.lim;
 set role authenticated;
 select tst.check(tst.item(x, 'feed') @> '{"state": "ok", "reach": 100, "per_week": 5.0, "people": 10}' and tst.item(x, 'wash') @> '{"per_week": 1.0}' and x -> 'rhythm' ->> 'people' = '10', 'oyunda n toplanır: ' || tst.item(x, 'feed')::text) from public.admin_usage('child', 4, true) x;
+-- ziyaret kuralı: 17.00, 17.06, 17.12 bir ziyaret; 18.00 (48 dk ara) ikinci ziyaret. Uygulamanın oturum kimliği aynı da olsa ayrı da olsa sonuç değişmez; app.open gerekmez
+select tst.check(x -> 'rhythm' ->> 'visits_week' = '2.0', '30 dakikadan uzun ara yeni ziyarettir: ' || (x -> 'rhythm' ->> 'visits_week')) from public.admin_usage('child', 4, false) x;
 select tst.check(x -> 'games' = '[{"key": "swim", "label": "Yüzme", "reach": 100}]', 'küçük oyunlar: 9 çocuğun oynadığı ve listede olmayan görünmez: ' || (x -> 'games')::text) from public.admin_usage('child', 4, false) x;
 reset role;
 select tst.check(not has_function_privilege('authenticated', 'public.usage_load(text, date, date)', 'execute') and not has_function_privilege('anon', 'public.admin_usage(text, integer, boolean)', 'execute'), 'iç işlevler kapalı');
