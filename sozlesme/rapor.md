@@ -1134,4 +1134,5 @@ Yön hedef davranışta §2.4'ten: azaltılacakta "en çok", artırılacakta "en
 - Hedef davranış grafiği ailede de sütundur: Moyo'daki rapor, Mercek'in aile görünümü ve aile baskısı. Sütun, 0 olay, kayıt yok ve eksik kayıt haftası §16.2 ile aynı çizilir.
 - **Ailede farkı:** dönem ortancası, sütunların arkasında düz gri çizgidir ve "o dönemde tipik bir haftanın değeri" diye açıklanır. Başlangıç aralığı bandı ve sayısal hedef çizgisi ailede yoktur.
 - **Veri biçimi değişmez** (§6.3 `series`). Çizim yalnız `lines[].kind` alanına bakar: `frequency`, `abc` ve `duration` haftalık sütun, `rate` çizgi. Eskiden gönderilmiş v2 raporlar da sütunla, v1 raporlar tabloyla açılır. Yeni alan ve SQL yoktur.
+- Konu penceresinde az süre kaydı olunca çıkan günlük çizgi grafik de kalktı; o günleri üstteki HD1 şeridi gösterir. Hedef davranışta çizgi grafik kalmadı.
 - **Genel kural: haftalık sayı sütun, karşılaştırılan oran çizgi.** Rutinlerin haftalık onay oranı (`rate`) çizgi kalır; rutinler aynı eksende karşılaştırılır (§16.1).
