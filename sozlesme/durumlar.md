@@ -541,3 +541,12 @@ Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. To
 | Ayarlar | `app_config.clinic_free.max_families` = 3 (7 Aralık 2026; önceki 5) · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
 | Bayrak | `parent_paywall` (yoksa kapalı) | Moyo üyelik ve kilitleri gizli |
 
+## P25. Uygulama hata kaydı (öneri `proposed/20261225160000_app_errors.sql`, 25 Aralık 2026; `akislar.md` 9.1)
+
+| Ne | Değer | Anlamı |
+|---|---|---|
+| `kind` | `screen` / `uncaught` / `server` | Ekran bozuldu / Yakalanmamış hata / Sunucu çağrısı |
+| `cls` (uygulama) | `Error`, `TypeError`, `RangeError`, `ReferenceError`, `SyntaxError`, `URIError`, `EvalError`, `AggregateError`, `Invariant`, `NotFoundError`, `QuotaExceededError`, `SecurityError`, `ChunkLoadError`, `other` | Hata sınıfı; React'in "Invariant Violation"ı `Invariant` |
+| `cls` (sunucu) | `timeout`, `permission`, `missing`, `invalid`, `rate_limit`, `server`, `other` | Zaman aşımı, yetki, işlev ya da tablo yok, geçersiz veri, çok sık istek, sunucu hatası, başka |
+| durum | `new` / `back` / `spike` / `known` / `seen` | Yeni / Yeni sürümde yine görüldü / Arttı / Bilinen / Bakıldı |
+| Bayrak | `app_errors` (kapalı); kilit `app_config.app_errors.legal_ready` | Metin yayımlanmadan açılamaz |

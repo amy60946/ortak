@@ -239,6 +239,8 @@ Akış: `akislar.md` 5.1 (4a, 5) ve 9.
 | `clinic_join_team(p_code)` | K | Giriş yapmış uzman ekip koduyla katılır (eski klinik boşsa silinir, doluysa hata). `{clinic_id}` |
 | `track_session(p_app, p_platform, p_version)` | O, P, K | Oturum / aktif gün |
 | `track_events(p_app, p_events jsonb, p_platform, p_version)` | O, P, K | Toplu olay; yazılan sayı döner |
+| `app_errors`, `app_error_marks` | istemciye kapalı | Uygulama hata sayacı (gün, uygulama, platform, sürüm, derleme, işletim sistemi ana sürümü, ekran, tür, sınıf, konum, `n`, parmak izi `fp`) ve "Bakıldı" işareti; kimlik, saat ve ileti yok; en çok 90 gün (öneri `proposed/20261225160000_app_errors.sql`, kapalı; `akislar.md` 9.1) |
+| `track_app_errors(p_app, p_platform, p_errors jsonb)` | P, K | Hata sayacı; yazılan satır döner, kapalıyken 0 (aynı öneri) |
 | İç: `clinicians_notify_move` | — | Sonradan katılan uzman için sahibe `team_joined` |
 
 Görünümler (şema `analytics`, anon/authenticated erişemez): `accounts` (her `auth.users` satırı: e-posta, kayıt, son giriş, tür `parent`/`clinician`/`child`/`other`, aile/klinik, son görülme, uygulama sürümleri), `signups_daily`, `daily_active`, `events_daily`, `clinics_overview`, `families_overview`.
