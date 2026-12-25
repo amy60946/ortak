@@ -84,7 +84,8 @@ select tst.check(exists (select 1 from public.retention_runs where results ->> '
 
 -- Hatırlatmadan sonra onaylayan kalır, hatırlatma kaydı durmaz
 update auth.users set email_confirmed_at = now(), confirmation_sent_at = now() - interval '3 days' where id = tst.id(2);
-select tst.check(public.unconfirmed_signup_cleanup() = 0 and tst.var(2) and not exists (select 1 from public.signup_reminders where user_id = tst.id(2)), 'onaylayan hesap durur, hatırlatma kaydı silinir');
+select tst.check(public.unconfirmed_signup_cleanup() = 0, 'onaylayan hesap silinmez');
+select tst.check(tst.var(2) and not exists (select 1 from public.signup_reminders where user_id = tst.id(2)), 'onaylayan hesap durur, hatırlatma kaydı silinir');
 select tst.check(exists (select 1 from public.clinicians where id = tst.id(2)), 'onaylanan uzman hesabı bozulmaz');
 
 -- Hatırlatmadan sonra içi dolan kayıt silinmez
