@@ -150,7 +150,7 @@ Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.t
 | Kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
 | İçeriksiz kullanım ölçümü; kimliksiz toplamlarla ürünü geliştirmek, hatalı çalışan işlevleri bulmak ve yapılan değişikliklerin işe yarayıp yaramadığını ölçmek (tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar; rutin, onay, ödül, İnci, hatırlatma, üyelik ve davranış kayıtlarının yazıları değil, yalnız sayıları; davranış yazıları yalnız ayrıca verdiğiniz açık rızayla konuya çevrilir (aşağıdaki satır); öteki istisna: rutin adı yalnız kendi veritabanımızda otomatik olarak bir konu adına (ör. ödev, uyku) çevrilir; ad kimseye gösterilmez, kopyalanmaz ve yapay zekâ servisine gönderilmez) | Meşru menfaat (md. 5/2-f) |
 | Aileleri Moyo Ebeveyn'i kullanma biçimine göre gruplamak (aile grupları: kayıt tarihi, uygulamaya girilen günler, oyunun bağlı olup olmaması) ve buna göre destek önceliği belirlemek, sorun yaşayan hesapları bulmak, ürünün odağını seçmek. Gruplar fiyat, erişim ya da tanıtım farkı için kullanılmaz; çocuğun verisi, uzman bağlantısı ve tanışma yanıtları gruplara girmez | Meşru menfaat (md. 5/2-f); itiraz hakkınız 14. bölümde |
-| Ebeveynin ayrıca izin verdiği çocuklar için çocuğun Moyo'daki gidişini (rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, ebeveynin davranış günlüğündeki kayıt sayısı, son 12 hafta) çocuğun adıyla izlemek; zorlanan ailelere rutin önerisi ve destek sunmak. Puan, tanı ya da risk derecesi üretilmez | **Açık rıza** (md. 5/1 ve md. 6/3-a), ebeveynden çocuk başına ayrı; isteğe bağlı, istediğiniz an geri alınabilir (Açık Rıza Metinleri 4. bölüm) |
+| Rutini zorlaşan ailelere uygulama içinde rutin önerisi ve destek sunmak için çocuğun Moyo'daki rutin gidişine bakmak (rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta). Ekibimiz çocuğun adını görmez; puan, tanı ya da risk derecesi üretilmez; davranış günlüğü, mesajlar ve uzman kayıtları girmez | **Meşru menfaat** (md. 5/2-f). Moyo Ebeveyn'de **Aile › Hesap**'tan istediğiniz an kapatırsınız; ailede bir ebeveyn kapatınca o çocuğun gidişine bakılmaz |
 | Davranış günlüğüne yazılanları, ürünü geliştirmek için yalnız kendi veritabanımızda otomatik olarak bir konuya (ör. uyku, ödev) çevirmek ve kimliksiz toplamlarda saymak; yazı kimseye gösterilmez, kopyalanmaz, yapay zekâ servisine gönderilmez | **Açık rıza** (md. 5/1 ve md. 6/3-a), ebeveynden bir kez; isteğe bağlı, istediğiniz an geri alınabilir (Açık Rıza Metinleri 5. bölüm) |
 | Ödeme kayıtlarını saklamak, resmî makamların usulüne uygun taleplerini yanıtlamak, KVKK başvurularını yanıtlamak, 5651 sayılı Kanun'un istediği trafik kaydını tutmak | Hukuki yükümlülük (md. 5/2-ç) |
 | Onay kayıtlarını ve ekip işlemleri kaydını hak ve savunmalarımız için saklamak | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e) |
@@ -249,7 +249,7 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | KVKK başvuru kayıtları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl; istenmeyen (spam) iletiler 30 gün |
 | Destek için kayıtlara bakma ve düzeltme kayıtları (uzman kayıtları için verilen izinler dahil) | 3 yıl; hesap ya da aile silinince bakma kaydı silinir, düzeltmenin eski ve yeni değeri boşaltılır, yalnız hangi alanın ne zaman düzeltildiği kalır |
-| Çocuğun gidişinin izlenmesine verilen izin kaydı | Hesabınız ya da çocuğun profili silinene kadar; gidiş sonuçları saklanmaz |
+| Destek önerilerinin kapatıldığını gösteren kayıt | Hesabınız ya da çocuğun profili silinene kadar; gidiş sonuçları saklanmaz |
 
 Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süre dolan veriyi en geç 6 ayda bir yaptığımız periyodik imhayla siler, yok eder ya da kimliksiz hâle getiririz.
 
@@ -267,7 +267,7 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 
 KVKK md. 11 uyarınca şunları isteyebilirsiniz: verinizin işlenip işlenmediğini öğrenmek; işlenmişse bilgi istemek; işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek; yurt içinde ya da yurt dışında kimlere aktarıldığını bilmek; eksik ya da yanlışsa düzeltilmesini, şartları oluşmuşsa silinmesini ya da yok edilmesini ve bunların aktarılan kişilere bildirilmesini istemek; yalnız otomatik sistemlerle yapılan bir analizin aleyhinize sonucuna itiraz etmek; kanuna aykırı işleme yüzünden zarara uğradıysanız zararın giderilmesini istemek.
 
-**Aile gruplarına itiraz:** Aile gruplarına (6. bölüm) md. 11/1-g ve meşru menfaate dayalı işlemeye itiraz yoluyla itiraz edebilirsiniz; itirazınızı 30 gün içinde yanıtlarız. Gruplar hakkınızda hukuki ya da benzeri önemli bir sonuç doğuran otomatik karar vermez.
+**Aile gruplarına ve destek önerilerine itiraz:** Destek önerilerini Moyo Ebeveyn'de **Aile › Hesap**'tan kendiniz hemen kapatabilirsiniz. Aile gruplarına ve destek önerilerine (6. bölüm) md. 11/1-g ve meşru menfaate dayalı işlemeye itiraz yoluyla itiraz edebilirsiniz; itirazınızı 30 gün içinde yanıtlarız. Gruplar hakkınızda hukuki ya da benzeri önemli bir sonuç doğuran otomatik karar vermez.
 
 **Kendiniz hemen yapabilecekleriniz:** profil ve çocuk bilgilerini düzeltmek, uzman paylaşımını geri almak, cihaz bağlantısını kapatmak, hesabınızı silmek.
 
@@ -375,7 +375,7 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 7 | Ürünü geliştirmek: yanıtların **kimliksiz toplamları**, "bizi nereden duydunuz" | Tanışma yanıtları (rızaya bağlı dokuz soru hariç) | md. 5/2-f |
 | 7-b | Ürünü geliştirmek, hatalı çalışan işlevleri bulmak ve yapılan değişikliklerin işe yarayıp yaramadığını ölçmek: rutin, onay, ödül, İnci, hatırlatma, üyelik ve davranış kayıtlarının yalnız sayılarından kimliksiz toplamlar (tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar; rutin adı yalnız kendi veritabanımızda otomatik olarak bir konu adına (ör. ödev, uyku) çevrilir; ad kimseye gösterilmez, kopyalanmaz ve yapay zekâ servisine gönderilmez; davranış kayıtlarının yazıları yalnız ayrıca açık rıza verdiyseniz konuya çevrilir (7-c); rızaya bağlı dokuz yanıt ve uzmana bildirilen davranış olayları girmez) | Kullanım kayıtları; rutin adları (yalnız konuya çevrilir); rutin, ödül ve İnci kayıtları, davranış kayıtları, abonelik (yalnız sayılar) | md. 5/2-f |
 | 7-a | Rızaya bağlı dokuz yanıtı saklamak ve ileride kişisel öneriler için kullanmak; öneri sistemini hazırlamak için yetkili tek kişinin gerekçeyle incelemesi (bugün öneriler bu yanıtları kullanmaz; kullanmaya başlamadan önce size haber verilir). Başka amaçla kullanılmaz | Rızaya bağlı tanışma yanıtları | md. 6/3-a ve md. 5/1 — açık rıza (Açık Rıza Metinleri 3. bölüm) |
-| 7-c | Davranış günlüğüne yazdıklarınızı, ürünü geliştirmek için yalnız kendi veritabanımızda otomatik olarak bir konuya (ör. uyku, ödev) çevirmek ve kimliksiz toplamlarda saymak; yazı kimseye gösterilmez, kopyalanmaz, yapay zekâ servisine gönderilmez, kişiye bağlı sonuç saklanmaz | Davranış kayıtlarındaki yazılar (davranış adı ve açıklama) | md. 5/1 ve md. 6/3-a açık rıza (Açık Rıza Metinleri 5. bölüm) |
+| 7-c | Davranış günlüğüne yazdıklarınızı, ürünü geliştirmek için yalnız kendi veritabanımızda otomatik olarak bir konuya (ör. uyku, ödev) çevirmek ve kimliksiz toplamlarda saymak; yazı kimseye gösterilmez, kopyalanmaz, yapay zekâ servisine gönderilmez, kişiye bağlı sonuç saklanmaz. Bir çocuğun kayıtları, ailedeki her ebeveyn izin verdiyse okunur | Davranış kayıtlarındaki "Davranış" alanı ("Öncesi" ve "Sonucu" okunmaz) | md. 5/1 ve md. 6/3-a açık rıza (Açık Rıza Metinleri 5. bölüm) |
 | 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
 | 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
 | 10 | Önceki uzmanın kayıtlarını yeni uzmana açmak | Önceki uzman kayıtları | md. 6/3-a açık rıza (`uzman-gecis-v1`) |
@@ -386,7 +386,7 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 14 | Bildirim göndermek (cihazınızda izin verdiyseniz; hangi bildirimlerin geleceğini, ör. çocuğun oyunda işaretlediği adım bildirimlerini, Moyo Ebeveyn'in ayarlarından siz açıp kapatırsınız. Şu an tanıtım iletisi göndermiyoruz; başlarsak önce ayrıca izninizi isteriz). Çocuğunuza bildirimi açtıysanız seçtiğiniz saatte ona adım hatırlatması göndermek; bir adımda hatırlatmalar üst üste sonuç vermiyorsa hatırlatmayı seyreltmek ve bunu size uygulama içinde not olarak göstermek (bu not yalnız size gösterilir; tanı ya da değerlendirme değildir) | Bildirim jetonu, rutin kayıtları, hatırlatma kayıtları | md. 5/2-c |
 | 15 | Hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek | Kullanım kayıtları; sizinle ilişkilendirilmeyen hata kayıtları | md. 5/2-f |
 | 15-a | Aile grupları: aileleri Moyo Ebeveyn'i kullanma biçimine göre gruplamak ve buna göre destek önceliği belirlemek, sorun yaşayan hesapları bulmak, ürünün odağını seçmek. Gruplar fiyat, erişim ya da tanıtım farkı için kullanılmaz; çocuğun verisi, uzman bağlantısı ve tanışma yanıtları girmez. Bu işlemeye itiraz edebilirsiniz (6. bölüm) | Kullanım kayıtları (kayıt tarihi, uygulamaya girilen günler, oyunun bağlı olup olmaması), aile adı | md. 5/2-f |
-| 15-b | Ayrıca izin verdiğiniz çocuk için çocuğun Moyo'daki gidişini adıyla izlemek; zorlandığınızda rutin önerisi ve destek sunmak. Puan, tanı ya da risk derecesi üretilmez; sonuç saklanmaz; reklam, fiyat ya da erişim farkı için kullanılmaz | Rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, davranış günlüğünüzdeki kayıt sayısı (yazıları değil), son 12 hafta | md. 5/1 ve md. 6/3-a açık rıza (Açık Rıza Metinleri 4. bölüm) |
+| 15-b | Destek önerileri: çocuğunuzun Moyo'daki rutin gidişine bakarak rutini zorlaşan ailelere uygulama içinde rutin önerisi ve destek sunmak. Ekibimiz çocuğun adını görmez (çocuk yaş grubuyla görünür); yalnız yetkili tek kişi, gerekçe yazarak bakar ve her bakış kayda geçer. Puan, tanı ya da risk derecesi üretilmez; sonuç saklanmaz; reklam, fiyat ya da erişim farkı için kullanılmaz. Davranış günlüğü, mesajlar, tanışma yanıtları ve uzman kayıtları girmez. **Aile › Hesap**'tan istediğiniz an kapatırsınız; ailede bir ebeveyn kapatırsa o çocuğun gidişine bakılmaz. Bu işlemeye ayrıca itiraz da edebilirsiniz (6. bölüm) | Rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son tamamlama tarihi (son 12 hafta); size ulaşmak için aile adı | md. 5/2-f |
 | 16a | Güvenlik: kod deneme sınırı ve hesap güvenliği önlemleri | Hesap güvenliği | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) |
 | 16b | Güvenlik: ekibimizin hesaplarda yaptığı işlemlerin denetim kaydı | Destek ve denetim | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) |
 | 16c | Güvenlik: kötüye kullanım incelemesi | Hesap güvenliği, destek ve denetim | md. 5/2-f |
@@ -401,7 +401,7 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 20 | Hukuki uyuşmazlıklarda hakkımızı korumak | Uyuşmazlıkla ilgili veriler | md. 5/2-e |
 
 
-Verilerinizi reklam için kullanmayız, satmayız. Kullanım biçiminize göre yalnız 15-a satırındaki aile gruplarını oluştururuz; bu gruplar size fiyat, erişim ya da tanıtım farkı olarak yansımaz ve hakkınızda otomatik bir karar doğurmaz. Yapay zekâ hizmetlerine göndermeyiz. Çocuğunuzun gidişi yalnız sizin ayrıca verdiğiniz izinle izlenir (15-b).
+Verilerinizi reklam için kullanmayız, satmayız. Kullanım biçiminize göre yalnız 15-a satırındaki aile gruplarını oluştururuz; bu gruplar size fiyat, erişim ya da tanıtım farkı olarak yansımaz ve hakkınızda otomatik bir karar doğurmaz. Yapay zekâ hizmetlerine göndermeyiz. Çocuğunuzun rutin gidişine yalnız 15-b satırındaki destek önerileri için, adı görülmeden bakılır; **Aile › Hesap**'tan kapatabilirsiniz.
 
 ### 5. Verileriniz kimlerle paylaşılır
 
@@ -478,7 +478,7 @@ Hukuki sebepler 4. maddededir.
 | Destek talepleri | Talep kapandıktan sonra 2 yıl |
 | Destek için kayıtlarınıza bakma kayıtları | 3 yıl; aileniz silinince silinir |
 | Destek düzeltme kayıtları (eski ve yeni değer, isteğiniz, gerekçe) | 3 yıl; hesabınız silinince değerler silinir, yalnız hangi alanın ne zaman düzeltildiği kalır |
-| Çocuğun gidişinin izlenmesine verdiğiniz izin kaydı | Hesabınız ya da çocuğun profili silinene kadar; gidiş sonuçları saklanmaz |
+| Destek önerilerini kapattığınızı gösteren kayıt | Hesabınız ya da çocuğun profili silinene kadar; gidiş sonuçları saklanmaz |
 
 Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süresi dolan veriyi siler, yok eder ya da anonim hâle getiririz. Bunu en geç altı ayda bir yaptığımız periyodik imha ile de denetleriz.
 
@@ -613,7 +613,7 @@ values ('aydinlatma-cocuk', 'v6', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 | Yetkili kurumların usulüne uygun talepleri | md. 5/2-a ve md. 5/2-ç |
 
 
-Çocuğunuzun verisini reklam ya da pazarlama için kullanmayız, satmayız; yalnız sizin ayrıca izin verdiğiniz gidiş izlemesi (6. bölüm, "Gidişin izlenmesi") dışında çocuk hakkında profil çıkarmayız. Tek otomatik ayar şudur: oyun, bir maceranın son 4 haftada yarıdan az yapıldığını cihazın içinde sayar ve o macerada haftada en çok bir kez "çift yıldızla bir daha dene" teklifi gösterir. Bu sayı sunucuya gönderilmez, kimseye gösterilmez, çocuk hakkında bir değerlendirme ya da karar sayılmaz; sunucuya yalnız teklife verilen yanıt gider (4. bölüm).
+Çocuğunuzun verisini reklam ya da pazarlama için kullanmayız, satmayız; çocuk hakkında profil çıkarmayız. Ekibimiz yalnız size destek önerisi sunmak için çocuğun rutin gidişine bakar (6. bölüm, "Destek önerileri"); bu bakış puan, tanı ya da hakkınızda bir karar üretmez. Tek otomatik ayar şudur: oyun, bir maceranın son 4 haftada yarıdan az yapıldığını cihazın içinde sayar ve o macerada haftada en çok bir kez "çift yıldızla bir daha dene" teklifi gösterir. Bu sayı sunucuya gönderilmez, kimseye gösterilmez, çocuk hakkında bir değerlendirme ya da karar sayılmaz; sunucuya yalnız teklife verilen yanıt gider (4. bölüm).
 
 ### 6. Verileri kim görür
 
@@ -622,7 +622,7 @@ values ('aydinlatma-cocuk', 'v6', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 - **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları), "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) **yalnız okur**. Oyun kaydını, mesajları, İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını göremez. Paylaşımı istediğiniz an durdurursunuz.
 - **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs) gönderilir; Android sürümünde çocuğa anlık bildirim gönderilmez. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
 - **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Sizin destek talebinizde çocuğun son 90 günlük rutinlerine ve ödüllerine 60 dakikalığına bakabilir; çocuğun adını ve doğum gününü yalnız hesabınıza kayıtlı e-posta adresinden yazılı isteğinizle düzeltir. Mesaj içerikleri ekip ekranlarında gösterilmez.
-- **Gidişin izlenmesi (ayrı izinle):** ayrıca izin verirseniz ekibimiz çocuğun rutin gidişini (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta) adıyla izler ve zorlandığınızda size öneri sunar. Puan, tanı ya da reklam için değildir; izni istediğiniz an geri alırsınız (Açık Rıza Metinleri 4. bölüm).
+- **Destek önerileri:** ekibimiz, rutin zorlaştığında size uygulama içinde öneri sunabilmek için çocuğun rutin gidişine (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta) bakar; çocuğun adını görmez. Davranış günlüğü, mesajlar ve uzman kayıtları girmez. Puan, tanı ya da reklam için değildir. Dayanak meşru menfaattir (md. 5/2-f); Moyo Ebeveyn'de **Aile › Hesap**'tan istediğiniz an kapatırsınız.
 - **Davranış konuları (ayrı izinle):** ayrıca izin verirseniz davranış günlüğüne yazdıklarınız, yalnız kendi veritabanımızda otomatik olarak bir konuya (ör. uyku, ödev) çevrilir ve yalnız kimliksiz toplamlarda sayılır; yazı kimseye gösterilmez ve başka bir şirkete gönderilmez (Açık Rıza Metinleri 5. bölüm).
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.
 
@@ -642,7 +642,7 @@ values ('aydinlatma-cocuk', 'v6', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 - Uygulama içi satın alma yoktur. Oyunda ödeme ekranı ya da satın alma bağlantısı da yoktur. İnci parayla alınamaz; yalnız sizin onayladığınız maceralarla (ve bir kez hoş geldin hediyesi olarak) kazanılır.
 - Üçüncü taraf analiz, reklam ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez). Kullanım kayıtları yalnız kendi sunucumuzda tutulur.
 - Oyundan dışarıya giden her bağlantı ebeveyn kapısının arkasındadır (7.2).
-- Sizin ayrıca izin verdiğiniz gidiş izlemesi dışında çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
+- Destek önerileri için rutin gidişe bakılması (puan ya da tanı üretmez, kapatılabilir) dışında çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
 
 ### 9. Ne kadar süre saklıyoruz
 
@@ -1065,7 +1065,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
-16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Destek talebinizde ailenizin son 90 günlük rutin, ödül ve davranış kayıtlarına talep numarası ve gerekçeyle 60 dakikalığına bakılabilir; her açılış ailenizdeki bütün ebeveynlere bildirilir. Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez; uzman kayıtları yalnız uzmanın izniyle açılır ve sizin isteğinizle değiştirilmez.
+16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, destek önerileri, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Destek talebinizde ailenizin son 90 günlük rutin, ödül ve davranış kayıtlarına talep numarası ve gerekçeyle 60 dakikalığına bakılabilir; her açılış ailenizdeki bütün ebeveynlere bildirilir. Rutin zorlaştığında size uygulama içinde öneri sunabilmek için ekibimiz çocuğun rutin gidişine (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar; son 12 hafta) adını görmeden bakabilir; bunu **Aile › Hesap**'tan kapatabilirsiniz (Ebeveyn Aydınlatma Metni 15-b). Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez; uzman kayıtları yalnız uzmanın izniyle açılır ve sizin isteğinizle değiştirilmez.
 
 16.3-a. **Destek yoluyla düzeltme.** Bir kaydınızın düzeltilmesini destek ekibinden isteyebilirsiniz. İstek yazılı olmalı ve hesabınıza kayıtlı e-posta adresinden gelmelidir; kimliğinizi doğrulamak için aynı adrese "Bu talebi siz mi gönderdiniz?" diye sorarız ve onay yanıtınızı bekleriz. Yalnız Gizlilik Politikası 9. bölümde sayılan alanlar düzeltilir; silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Düzeltme kayda geçer ve "destek tarafından düzeltildi" diye işaretlenir. Kendiniz uygulamada düzeltebildiğiniz bilgileri önce oradan düzeltmenizi öneririz.
 
@@ -1823,8 +1823,7 @@ values ('acik-riza-metinleri', 'v5', 'Moyo Ebeveyn Açık Rıza Metinleri', '{pa
 - Onay kutuları **hiçbir zaman önceden işaretli gelmez.** Her onay kendi ekranında, kendi metniyle sorulur.
 - **Uzmanla paylaşım:** yalnız seçtiğin uzman ve seçtiğin çocuk. Paylaşılanlar uygulamada bıraktığın ve "Takip Bilgileri" diye tek tek sayılan kayıtlardır. Uzman kayıtları yalnız okur.
 - **Önceki uzman kayıtları:** yeni uzmana yalnız okunur açılır; önceki uzmanın adı gizlenir.
-- **Çocuğun gidişinin izlenmesi:** ekibimiz çocuğunun rutin gidişine yalnız sen ve ailedeki öteki ebeveyn ayrıca izin verirseniz adıyla bakar; puan ya da tanı üretmez.
-- **Davranış konuları:** davranış günlüğüne yazdıkların, yalnız izin verirsen, Moyo'nun kendi veritabanında otomatik olarak bir konuya (ör. uyku, ödev) çevrilir; yazıyı hiçbir kişi görmez.
+- **Davranış konuları:** davranış günlüğüne yazdıkların, yalnız sen ve ailedeki öteki ebeveyn izin verirseniz, Moyo'nun kendi veritabanında otomatik olarak bir konuya (ör. uyku, ödev) çevrilir; yazıyı hiçbir kişi görmez.
 - **Tanışmadaki dokuz soru:** çocuğun bir uzmanla çalışıp çalışmadığı ve geçen haftaki bazı davranışların sıklığı yalnız onay verirsen sorulur ve saklanır; vermezsen atlanır.
 - Her onayı **istediğin an geri alırsın;** erişim hemen biter.
 - Hangi rızayı ne zaman verdiğin, metnin sürümüyle birlikte kaydedilir.
@@ -1970,48 +1969,19 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 ---
 
 
-## 4. Çocuğun gidişinin izlenmesi
+## 4. Bu bölüm kaldırıldı
 
-| Anahtar | cocuk-analiz-v1 | Sürüm | v1 | Durum | Yürürlükte |
-| Nerede | Moyo Ebeveyn › çocuğun profili › "[Çocuğun adı] için destek" (her ebeveyne, her çocuk için ayrı) | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
-
-### 4.1 Kapsam
-
-Her ebeveynden, her çocuk için ayrı izin. Ailede bir ebeveyn izin vermezse ya da geri alırsa çocuk izlenmez (öteki ebeveyn izin vermiş olsa da). Ekran, öteki ebeveynin izni eksikse bunu gösterir: "İzlemenin başlaması için öteki ebeveynin de izni gerekiyor."  İzin, uygulamanın kullanılmasının şartı değildir.
-
-### 4.2 Ekranda gösterilecek metin
-
-Başlık: "[Çocuğun adı] için destek"
-
-Açıklama: "Ekibimiz [çocuğun adı, tamlayan ekiyle] rutin gidişine bakıp zorlandığında sana öneri sunabilir."
-
-Rıza cümlesi (işaretsiz kutu ya da "Onayla" düğmesi):
-
-> *[Çocuğun adı, tamlayan ekiyle] Moyo'daki gidişinin, bana öneri ve destek sunmak için Moyo ekibince adıyla izlenmesine **açık rıza** veriyorum.*
-
-Düğmeler: "Şimdi değil" · "Onayla". Altında: "Reddetmen uygulamayı kullanmanı engellemez." "Şimdi değil" kayıt yazmaz; çocuk izlenmez.
-
-"Açık rıza"ya dokununca açılan ayrıntı:
-
-> - **Neye bakılır:** rutinlerin ne kadarının yapıldığı, "Yapamam" yanıtları, onay bekleyen adımlar, davranış günlüğündeki kayıtların sayısı (yazıları değil); son 12 hafta.
-> - **Neye bakılmaz:** yazılar, mesajlar, ses ve fotoğraflar, tanışma yanıtları, uzmanla ilgili kayıtlar ve uzman bağlantısı.
-> - **Ne yapılmaz:** puan, tanı ya da risk derecesi; reklam, fiyat ya da erişim farkı; dışa aktarma. Sonuçlar saklanmaz, her bakışta yeniden hesaplanır.
-> - **Kim görür:** Moyo ekibinde yalnız yetkili tek kişi, gerekçe yazarak; her bakış kayda geçer.
-> - **Ne kadar:** sen geri alana ya da hesabını veya çocuğun profilini silene kadar. Aynı ekrandan ya da **Aile › Hesap**'tan istediğin an geri alırsın; geri alınca izleme hemen durur.
-
-### 4.3 Kayıt
-
-Saklanan: ebeveyn, çocuk, onay ya da geri alma, zaman, metin sürümü, platform; yalnız eklenir; hesap ya da çocuğun profili silinince silinir. Metin değişirse sürüm artar ve eski izinle çocuk okunmaz, izin yeniden istenir.
+Çocuğun rutin gidişine destek önerileri için bakılması açık rızaya dayanmaz; meşru menfaate dayanır ve Moyo Ebeveyn'de **Aile › Hesap**'tan kapatılabilir (Ebeveyn Aydınlatma Metni 15-b). Başka bir dayanağı olan işleme için açık rıza istenmez.
 
 ---
 
 ## 5. Davranış günlüğü yazılarından konu çıkarılması
 | Anahtar | davranis-konu-v1 | Sürüm | v1 | Durum | Yürürlükte |
-| Nerede | Moyo Ebeveyn › davranış günlüğü, ebeveynin ilk kaydından önce (her ebeveyne bir kez; davranış günlüğü ekranının üstünde) | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
+| Nerede | Moyo Ebeveyn › davranış günlüğü, ebeveynin ilk kaydından önce (her ebeveyne bir kez; davranış günlüğü ekranının üstünde); geri alma **Aile › Hesap** | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
 
 ### 5.1 Kapsam
 
-Ebeveynin davranış günlüğüne yazdığı yazılar (davranış adı ve açıklama), Moyo'nun kendi veritabanında otomatik olarak sabit bir konu listesindeki bir konuya (ör. uyku, ödev, ekran, yemek) çevrilir. Yazı hiçbir kişiye gösterilmez, kopyalanmaz, yapay zekâ servisine ya da başka bir şirkete gönderilmez. Konular yalnız tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar hâlinde sayılır; kişiye bağlı konu sonucu saklanmaz. Yazılar çocuğun sağlığıyla ilgili bilgi içerebileceği için bu işlem yalnız açık rızayla yapılır. Rıza vermeyen ebeveynin yazıları okunmaz; davranış kayıtlarının sayısı, saati ve şiddeti yine kimliksiz toplamlara girer (Ebeveyn Aydınlatma Metni 7-b).
+Davranış günlüğündeki kayıtların "Davranış" alanına yazılanlar ("Öncesi" ve "Sonucu" alanları okunmaz), Moyo'nun kendi veritabanında otomatik olarak sabit bir konu listesindeki bir konuya (ör. uyku, ödev, ekran, yemek) çevrilir. Yazı hiçbir kişiye gösterilmez, kopyalanmaz, yapay zekâ servisine ya da başka bir şirkete gönderilmez. Konular yalnız tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar hâlinde sayılır; kişiye bağlı konu sonucu saklanmaz. Yazılar çocuğun sağlığıyla ilgili bilgi içerebileceği için bu işlem yalnız açık rızayla yapılır. Kaydı hangi ebeveynin yazdığı tutulmadığı için bir çocuğun kayıtları yalnız ailedeki her ebeveyn izin verdiyse okunur; biri izin vermezse ya da geri alırsa o çocuğun yazıları okunmaz; davranış kayıtlarının sayısı, saati ve şiddeti yine kimliksiz toplamlara girer (Ebeveyn Aydınlatma Metni 7-b).
 
 ### 5.2 Ekranda gösterilecek metin
 
@@ -2027,14 +1997,14 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 "açık rıza" bağlantısı dokununca şunu açar:
 
-> - **Neye bakılır:** davranış günlüğüne yazdığın davranış adı ve açıklama; yalnız konusunu bulmak için, bir bilgisayar kuralıyla.
+> - **Neye bakılır:** davranış günlüğündeki kayıtların "Davranış" alanı ("Öncesi" ve "Sonucu" okunmaz); yalnız konusunu bulmak için, bir bilgisayar kuralıyla. Ailede iki ebeveyn varsa ikinizin de izni gerekir.
 > - **Ne yapılmaz:** yazı hiçbir kişiye gösterilmez, kopyalanmaz, yapay zekâ servisine ya da başka bir şirkete gönderilmez; puan, tanı ya da reklam için kullanılmaz; kişiye bağlı sonuç saklanmaz.
 > - **Kim görür:** ekibimiz yalnız konuların sayısını, tek bir aileyi belli etmeyen gruplar hâlinde görür.
-> - **Ne kadar:** sen geri alana ya da hesabını silene kadar. **Aile › Hesap**'tan istediğin an geri alırsın; geri alınca yazıların okunması durur. Daha önce sayılmış toplamlar kimseye bağlı olmadığı için geri çekilemez.
+> - **Ne kadar:** sen geri alana ya da hesabını silene kadar. **Aile › Hesap**'tan istediğin an geri alırsın; geri alınca yazıların okunması durur ve kayıtların son 12 haftanın toplamlarından çıkarılır. Daha eski haftaların toplamları kimseye bağlı olmadığı için değişmez.
 
 ### 5.3 Kayıt
 
-`davranis-konu-v1`: onaylayan ebeveyn, onay ya da geri alma, zaman, metin sürümü ve platform saklanır; hesap silinince silinir. Panel yalnız onayı yürürlükte olan ebeveynin yazdığı kayıtları konuya çevirir. Metin değişirse sürüm artar ve onay yeniden istenir.
+`davranis-konu-v1`: onaylayan ebeveyn, onay ya da geri alma, zaman, metin sürümü ve platform saklanır; hesap silinince silinir. Panel yalnız ailedeki bütün ebeveynlerin onayı yürürlükte olan çocukların kayıtlarını konuya çevirir; bu izin, destek önerilerinden (15-b) ve öteki izinlerden ayrı tutulur. Metin değişirse sürüm artar ve onay yeniden istenir.
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
   requires_acceptance = excluded.requires_acceptance, body_md = excluded.body_md, body_tpl = null

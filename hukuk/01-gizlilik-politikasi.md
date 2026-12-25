@@ -160,7 +160,7 @@ Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.t
 | Kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
 | İçeriksiz kullanım ölçümü; kimliksiz toplamlarla ürünü geliştirmek, hatalı çalışan işlevleri bulmak ve yapılan değişikliklerin işe yarayıp yaramadığını ölçmek (tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar; rutin, onay, ödül, İnci, hatırlatma, üyelik ve davranış kayıtlarının yazıları değil, yalnız sayıları; davranış yazıları yalnız ayrıca verdiğiniz açık rızayla konuya çevrilir (aşağıdaki satır); öteki istisna: rutin adı yalnız kendi veritabanımızda otomatik olarak bir konu adına (ör. ödev, uyku) çevrilir; ad kimseye gösterilmez, kopyalanmaz ve yapay zekâ servisine gönderilmez) | Meşru menfaat (md. 5/2-f) |
 | Aileleri Moyo Ebeveyn'i kullanma biçimine göre gruplamak (aile grupları: kayıt tarihi, uygulamaya girilen günler, oyunun bağlı olup olmaması) ve buna göre destek önceliği belirlemek, sorun yaşayan hesapları bulmak, ürünün odağını seçmek. Gruplar fiyat, erişim ya da tanıtım farkı için kullanılmaz; çocuğun verisi, uzman bağlantısı ve tanışma yanıtları gruplara girmez | Meşru menfaat (md. 5/2-f); itiraz hakkınız 14. bölümde |
-| Ebeveynin ayrıca izin verdiği çocuklar için çocuğun Moyo'daki gidişini (rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, ebeveynin davranış günlüğündeki kayıt sayısı, son 12 hafta) çocuğun adıyla izlemek; zorlanan ailelere rutin önerisi ve destek sunmak. Puan, tanı ya da risk derecesi üretilmez | **Açık rıza** (md. 5/1 ve md. 6/3-a), ebeveynden çocuk başına ayrı; isteğe bağlı, istediğiniz an geri alınabilir (Açık Rıza Metinleri 4. bölüm) |
+| Rutini zorlaşan ailelere uygulama içinde rutin önerisi ve destek sunmak için çocuğun Moyo'daki rutin gidişine bakmak (rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta). Ekibimiz çocuğun adını görmez; puan, tanı ya da risk derecesi üretilmez; davranış günlüğü, mesajlar ve uzman kayıtları girmez | **Meşru menfaat** (md. 5/2-f). Moyo Ebeveyn'de **Aile › Hesap**'tan istediğiniz an kapatırsınız; ailede bir ebeveyn kapatınca o çocuğun gidişine bakılmaz |
 | Davranış günlüğüne yazılanları, ürünü geliştirmek için yalnız kendi veritabanımızda otomatik olarak bir konuya (ör. uyku, ödev) çevirmek ve kimliksiz toplamlarda saymak; yazı kimseye gösterilmez, kopyalanmaz, yapay zekâ servisine gönderilmez | **Açık rıza** (md. 5/1 ve md. 6/3-a), ebeveynden bir kez; isteğe bağlı, istediğiniz an geri alınabilir (Açık Rıza Metinleri 5. bölüm) |
 | Ödeme kayıtlarını saklamak, resmî makamların usulüne uygun taleplerini yanıtlamak, KVKK başvurularını yanıtlamak, 5651 sayılı Kanun'un istediği trafik kaydını tutmak | Hukuki yükümlülük (md. 5/2-ç) |
 | Onay kayıtlarını ve ekip işlemleri kaydını hak ve savunmalarımız için saklamak | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e) |
@@ -259,7 +259,7 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | KVKK başvuru kayıtları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl; istenmeyen (spam) iletiler 30 gün |
 | Destek için kayıtlara bakma ve düzeltme kayıtları (uzman kayıtları için verilen izinler dahil) | 3 yıl; hesap ya da aile silinince bakma kaydı silinir, düzeltmenin eski ve yeni değeri boşaltılır, yalnız hangi alanın ne zaman düzeltildiği kalır |
-| Çocuğun gidişinin izlenmesine verilen izin kaydı | Hesabınız ya da çocuğun profili silinene kadar; gidiş sonuçları saklanmaz |
+| Destek önerilerinin kapatıldığını gösteren kayıt | Hesabınız ya da çocuğun profili silinene kadar; gidiş sonuçları saklanmaz |
 
 Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süre dolan veriyi en geç 6 ayda bir yaptığımız periyodik imhayla siler, yok eder ya da kimliksiz hâle getiririz.
 
@@ -277,7 +277,7 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 
 KVKK md. 11 uyarınca şunları isteyebilirsiniz: verinizin işlenip işlenmediğini öğrenmek; işlenmişse bilgi istemek; işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek; yurt içinde ya da yurt dışında kimlere aktarıldığını bilmek; eksik ya da yanlışsa düzeltilmesini, şartları oluşmuşsa silinmesini ya da yok edilmesini ve bunların aktarılan kişilere bildirilmesini istemek; yalnız otomatik sistemlerle yapılan bir analizin aleyhinize sonucuna itiraz etmek; kanuna aykırı işleme yüzünden zarara uğradıysanız zararın giderilmesini istemek.
 
-**Aile gruplarına itiraz:** Aile gruplarına (6. bölüm) md. 11/1-g ve meşru menfaate dayalı işlemeye itiraz yoluyla itiraz edebilirsiniz; itirazınızı 30 gün içinde yanıtlarız. Gruplar hakkınızda hukuki ya da benzeri önemli bir sonuç doğuran otomatik karar vermez.
+**Aile gruplarına ve destek önerilerine itiraz:** Destek önerilerini Moyo Ebeveyn'de **Aile › Hesap**'tan kendiniz hemen kapatabilirsiniz. Aile gruplarına ve destek önerilerine (6. bölüm) md. 11/1-g ve meşru menfaate dayalı işlemeye itiraz yoluyla itiraz edebilirsiniz; itirazınızı 30 gün içinde yanıtlarız. Gruplar hakkınızda hukuki ya da benzeri önemli bir sonuç doğuran otomatik karar vermez.
 
 **Kendiniz hemen yapabilecekleriniz:** profil ve çocuk bilgilerini düzeltmek, uzman paylaşımını geri almak, cihaz bağlantısını kapatmak, hesabınızı silmek.
 

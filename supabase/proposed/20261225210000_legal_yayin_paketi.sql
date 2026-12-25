@@ -10,14 +10,16 @@
 -- Değişen: v6 paketindekiler (Google/Apple yarım kaydın silinmesi, uzmanın gördüğü liste, uzman-paylasim-v2, olgu
 --   düzeltmeleri) + aile grupları (md. 5/2-f), kimliksiz toplamlar, rutin adından konu, destek için bakma ve yazılı istekle
 --   düzeltme, uzman kaydına uzmanın 72 saatlik izniyle ya da sözleşmedeki talimatıyla 30 dakikalık erişim (2A + 2B),
---   çocuğun gidişinin ayrı izinle izlenmesi (1B, `cocuk-analiz-v1`), davranış yazısından konu için ayrı açık rıza
+--   destek önerileri için çocuğun rutin gidişine adı görülmeden bakma (1B, md. 5/2-f, kapatılabilir), davranış yazısından konu için ayrı açık rıza
 --   (`davranis-konu-v1`), hata kaydı, Google Analytics yalnız çerez onayıyla (alt işleyenler 9. satır), Mercek yıllık
 --   yenileme hatırlatması, adreslerin tek yerde toplanması.
 -- Ayarlar (sonunda): panel_access.legal_ready, analysis.topics_routine_legal, app_errors.legal_ready,
---   panel_options.children.legal (+ sürüm cocuk-analiz-v1), panel_options.clinician_direct.legal. Bunlar yalnız "yasal olarak
---   açılabilir" demektir; bölümleri owner panelden ayrıca açar. 1B yalnız izin veren ebeveynin çocuğunda, 2B yalnız yeni
---   sözleşmeyi onaylamış uzmanda çalışır (o SQL'ler denetler). Davranış yazısından konu (topics_behavior_legal) burada
---   AÇILMAZ: Moyo'daki izin ekranı ve izin defteri hazır olunca kendi SQL'i açar.
+--   panel_options.clinician_direct.legal. Bunlar yalnız "yasal olarak açılabilir" demektir; bölümleri owner panelden ayrıca
+--   açar. 2B yalnız yeni sözleşmeyi onaylamış uzmanda çalışır (o SQL denetler). Burada AÇILMAYANLAR:
+--   1B (panel_options.children): metin artık meşru menfaate dayanıyor; analiz paketinin izin modeli kapatma (itiraz)
+--   modeline, çocuk adı yaş grubuna, davranış sayısı çıkarılmaya çevrilince kendi SQL'i açar.
+--   Davranış yazısından konu (analysis.topics_behavior_legal): 1B'den ayrı davranis-konu-v1 izin defteri ve Moyo ekranı
+--   hazır olunca kendi SQL'i "consent" ile açar; "all" yazılmaz.
 -- Tek işlem: bir taslak eksikse, yer tutucu kaldıysa ya da tarih çevrilemezse hiçbir metin yayımlanmaz, hiçbir ayar değişmez.
 -- owner yoksa (test veritabanı) dokunmaz. İkinci kez çalışırsa "zaten yayında" der. Bir metnin daha yeni sürümü yayındaysa
 -- durur. Yayımlanan metnin eski taslakları 'retired' olur; bu yüzden eski v6 / v7 dosyaları bundan sonra hiçbir şey değiştirmez.
@@ -109,17 +111,15 @@ begin
   on conflict (key) do update set value = jsonb_set(public.app_config.value, '{legal_ready}', 'true'::jsonb, true), updated_at = now();
   perform public.admin_log(owner, 'app_errors.legal_ready', 'config', 'app_errors', 'Hata kaydı maddesi yayında');
 
-  -- 1B ve 2B: metinleri bu pakette. Seçenek SQL'leri sonra çalışırsa "varsayılan || value" ile bu değerleri korur.
+  -- 2B: metni bu pakette. Seçenek SQL'i sonra çalışırsa "varsayılan || value" ile bu değeri korur. 1B burada açılmaz.
   insert into public.app_config (key, value)
-  values ('panel_options', '{"children": {"legal": true, "version": "cocuk-analiz-v1"}, "clinician_direct": {"legal": true}}'::jsonb)
+  values ('panel_options', '{"clinician_direct": {"legal": true}}'::jsonb)
   on conflict (key) do update set value = public.app_config.value
-      || jsonb_build_object('children', coalesce(public.app_config.value -> 'children', '{}'::jsonb)
-                                         || '{"legal": true, "version": "cocuk-analiz-v1"}'::jsonb,
-                            'clinician_direct', coalesce(public.app_config.value -> 'clinician_direct', '{}'::jsonb)
+      || jsonb_build_object('clinician_direct', coalesce(public.app_config.value -> 'clinician_direct', '{}'::jsonb)
                                          || '{"legal": true}'::jsonb),
       updated_at = now();
   perform public.admin_log(owner, 'panel_options.legal', 'config', 'panel_options',
-    '1B (cocuk-analiz-v1) ve 2B metinleri yayında; açma owner kararı');
+    '2B metni yayında; açma owner kararı (1B ayrı SQL ile)');
 end $$;
 
 -- Sonuç: on bir satır "published"; ardından ayarlar.
