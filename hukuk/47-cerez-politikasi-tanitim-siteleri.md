@@ -8,6 +8,7 @@
 > 12 Aralık 2026: tutarlılık düzeltmeleri (sürüm v1 kaldı; araştırma hukuk/surumler/arastirma-2026-12-12.md, değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/): Google Analytics ve Meta pikselinin bugün yüklenmediği, çerezsiz sayımın IP kaydetmediği cümlesi ve dokunulan düğme türü, 4.3'teki dayanak yer tutucusu, 1.2'deki politika adı. clinic-app'teki kopya bu değişikliklerle eşitlenmeli (Moyo Mercek penceresi).
 
 > **Google Analytics açılınca (Oguz 25 Aralık 2026, 14.52: "çerez politikasını hukuki zeminle ... güncelle; Google Analytics aktif ettiğimizde çerez içeriğini de güncel canlıya alırsın"; hukuk_notlari AE):** yayın metninde şu yerler değişir, sürüm v2 olur, clinic-app kopyası (`tools/cati-sayfa/cerez-metin.md`) ve bant metni (`site/assets/cerez.js`, Analiz kategorisi) eşitlenir (Moyo Mercek penceresi); kimlikle aynı derlemede yayına girer:
+> - 1.1 (hemen de yayına alınabilir, GA'dan bağımsız): yer tutucu yok; "Moyo'yu işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde". Site sayfası yer tutucu doldurmaz; bu metne `[...]` yazılmaz.
 > - Kısaca, ölçüm türleri: "… ve **yalnız onayınızla** çalışan analiz çerezleri (Google Analytics). Pazarlama çerezi (Meta pikseli) şu an kullanılmaz."
 > - Kısaca, "Google Analytics ve Meta pikseli şu an sitelerimizde yüklenmez…" yerine: "Google Analytics yalnız onayınızla yüklenir; onay verirseniz ölçüm verileri Google'a, yurt dışına aktarılır (4.3). Meta pikseli yüklenmez; kullanmaya başlarsak bu politikayı önce güncelleriz."
 > - 2.2 yerine: "Çerezleri amaçlarına göre **zorunlu**, **analiz** ve **pazarlama** olarak ayırıyoruz; pazarlama çerezi şu an kullanılmaz ve bantta gösterilmez. Zorunlu çerezler için onay istenmez; analiz çerezleri yalnız açık onayınızla çalışır."
@@ -58,7 +59,7 @@
 
 ## 1. Kapsam ve veri sorumlusu
 
-1.1. Bu politika, İşleten ("biz"; `[ADRES]`; Moyo'yu işleten gerçek kişi, kimlik bilgileri Gizlilik Politikası 1. bölümde) tarafından yayımlanan tanıtım sitelerinde (**moyoapp.com.tr** ve alt sayfaları: Moyo Ebeveyn, Hakkımızda, Güvenlik ve gizlilik, Blog; ve **mercek.moyoapp.com.tr**) kullanılan çerezleri ve benzeri teknolojileri anlatır.
+1.1. Bu politika, İşleten ("biz"; Moyo'yu işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde) tarafından yayımlanan tanıtım sitelerinde (**moyoapp.com.tr** ve alt sayfaları: Moyo Ebeveyn, Hakkımızda, Güvenlik ve gizlilik, Blog; ve **mercek.moyoapp.com.tr**) kullanılan çerezleri ve benzeri teknolojileri anlatır.
 
 1.2. Moyo Ebeveyn ve Moyo Mercek'in web sürümleri (ebeveyn.moyoapp.com.tr, uzman.moyoapp.com.tr) ve uygulamalar bu politikanın kapsamında değildir; onlar için Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası ve aydınlatma metinleri geçerlidir. Uzmanın gönderdiği aile davet sayfası çerez ve ölçüm kullanmaz.
 
