@@ -76,6 +76,7 @@ language sql immutable set search_path = '' as $$
     (70, 'child', 'Ekranlar', 'mail', 'Posta', 'screen', 1, 'screen\.mail'),
     (80, 'child', 'Ekranlar', 'album', 'Albüm ve günlük', 'screen', 1, 'screen\.(album|friend)'),
     (90, 'child', 'Ekranlar', 'cards', 'Kart oyunu ekranı', 'screen', 1, 'screen\.cards'),
+    (95, 'child', 'Ekranlar', 'places', 'Festival ve deniz feneri', 'screen', 1, 'screen\.(festival|lighthouse)'),
     (110, 'child', 'Gerçek görev', 'done', '“Yaptım” deme', 'act', 1, 'task\.done'),
     (120, 'child', 'Gerçek görev', 'cant', '“Yapamam” deme', 'act', 1, 'task\.cant'),
     (130, 'child', 'Gerçek görev', 'reward', 'Ödül isteme', 'act', 1, 'act\.reward_requested'),
@@ -364,6 +365,23 @@ revoke execute on function public.usage_routines(date, integer) from public, ano
 
 -- ---------------------------------------------------------------------
 -- 6. Panel
+-- Moyo Oyun: hangi küçük oyun kaç çocuk tarafından oynandı (akislar.md §9.2 `game.play`). Yalnız bilinen kimlikler; en az 10 çocuk.
+create or replace function public.usage_games(p_to date, p_weeks integer)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare k integer := greatest(public.analysis_min_cell(), 10); tot integer; res jsonb; tz constant text := 'Europe/Istanbul';
+begin
+  select count(distinct a.who) into tot from pg_temp.ua a where a.w >= greatest(12, 2 * p_weeks) - p_weeks;
+  if tot < k then return '[]'::jsonb; end if;
+  select jsonb_agg(jsonb_build_object('key', q.g, 'label', q.l, 'reach', least(round(100.0 * q.p / tot), 100)) order by q.p desc, q.l) into res
+    from (select l.g, l.l, count(distinct w.who) as p from public.app_events v join pg_temp.uw w on w.uid = v.user_id
+            join (values ('runner', 'Koşu'), ('cards', 'Kart oyunu'), ('coconut', 'Hindistan cevizi'), ('cave', 'Mağara'), ('swim', 'Yüzme'), ('dive', 'Dalış'), ('hike', 'Doğa yürüyüşü'), ('ski', 'Kayak'),
+                         ('surf', 'Sörf'), ('fishing', 'Balık tutma'), ('sand', 'Kum'), ('lighthouse', 'Deniz feneri'), ('festival', 'Festival')) l(g, l) on l.g = v.props ->> 'game'
+           where v.app = 'child' and v.event = 'game.play' and v.occurred_at >= (p_to - 7 * p_weeks + 1)::timestamp at time zone tz and v.occurred_at < (p_to + 1)::timestamp at time zone tz
+           group by 1, 2) q where q.p >= k;
+  return coalesce(res, '[]'::jsonb);
+end $$;
+revoke execute on function public.usage_games(date, integer) from public, anon, authenticated;
+
 -- ---------------------------------------------------------------------
 create or replace function public.admin_usage(p_app text, p_weeks integer default 4, p_fresh boolean default false)
 returns jsonb language plpgsql security definer set search_path = '' set statement_timeout = '55s' as $$
@@ -381,7 +399,8 @@ begin
   res := jsonb_build_object('app', p_app, 'weeks', p_weeks, 'from', e - 7 * p_weeks + 1, 'to', e, 'min_cell', public.analysis_min_cell(),
     'rhythm', public.usage_rhythm(e, p_weeks),
     'items', (select coalesce(jsonb_agg(to_jsonb(r) order by r.sort), '[]'::jsonb) from public.usage_rows(p_app, e, p_weeks) r),
-    'routines', case when p_app = 'parent' then public.usage_routines(e, p_weeks) end);
+    'routines', case when p_app = 'parent' then public.usage_routines(e, p_weeks) end,
+    'games', case when p_app = 'child' then public.usage_games(e, p_weeks) end);
   insert into public.usage_cache (app, weeks, sign, day, computed_at, result) values (p_app, p_weeks, sg, today, now(), res)
     on conflict (app, weeks) do update set sign = excluded.sign, day = excluded.day, computed_at = excluded.computed_at, result = excluded.result;
   return res || jsonb_build_object('computed_at', now());

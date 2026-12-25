@@ -380,7 +380,7 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 - `admin_usage(p_app, p_weeks, p_fresh)` (owner; `parent` / `child` / `clinic`; 4 ya da 12 tam hafta). Hesap: Moyo'da aile, Oyun'da çocuk, Mercek'te uzman. Deneme hesapları sayılmaz.
 - Her satır (`usage_items()`): kullanan hesapların payı, önceki döneme göre değişim ve rastlantı olasılığı, kullanan hesap başına haftada kaç kez ve kaç gün, ikinci bir hafta daha kullananlar, kayıttan ilk kullanıma gün, ekran için "oturum burada bitti" payı, 12 haftalık gidiş.
 - `state`: `ok` · `few` (10 hesaba ulaşınca görünür) · `none` (henüz kayıt yok) · `update` (uygulamanın yeni sayımı gerekiyor, `akislar.md` §9.2). Yani veriler kullanım arttıkça kendiliğinden görünür; `update` satırları ayrıca uygulama güncellemesi ister.
-- Giriş düzeni: haftalık etkin hesap, giriş ve süre, haftada kaç gün, gün × saat dilimi, ekrandan ekrana yol. Moyo'da ayrıca rutin gidişi ve öne çıkan konu, hazır paket ve (ad okuma açıksa) bizim hazır rutinlerimiz. Ailenin yazdığı rutin adı hiçbir zaman dönmez.
+- Giriş düzeni: haftalık etkin hesap, giriş ve süre, haftada kaç gün, gün × saat dilimi, ekrandan ekrana yol. Moyo'da ayrıca rutin gidişi ve öne çıkan konu, hazır paket ve (ad okuma açıksa) bizim hazır rutinlerimiz. Moyo Oyun'da ayrıca hangi küçük oyunun kaç çocuk tarafından oynandığı (`game.play`). Ailenin yazdığı rutin adı hiçbir zaman dönmez.
 - Sonuç `usage_cache`'te gün boyu durur (yalnız toplamlar). Yük: 3 bin etkin aile ve 926 bin olayla yerel denemede 23 saniye, ikinci açılış anında.
 
 ### Aşamalı huni (öneri `proposed/20261225200000_funnel_stages.sql`, 25 Aralık 2026; test `test_funnel_stages.sql`)
