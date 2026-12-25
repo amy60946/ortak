@@ -1965,7 +1965,7 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 - **"Atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
 - **Geri alma:** Aile › Hesap. Rızaya bağlı yanıtlar silinir; daha sonra yeniden onay verilirse sorular yeniden sorulabilir.
-- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır (`intake_consents`, ortak PR 473). Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
+- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır.  Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
 
 ---
 
@@ -1977,7 +1977,7 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 ### 4.1 Kapsam
 
-Her ebeveynden, her çocuk için ayrı izin. Ailede bir ebeveyn izin vermezse ya da geri alırsa çocuk izlenmez (öteki ebeveyn izin vermiş olsa da). Ekran, öteki ebeveynin izni eksikse bunu gösterir: "[Çocuğun adı] için izlemenin başlaması için öteki ebeveynin de izni gerekiyor." (`child_analysis_consent()` izin verilen her çocuk için `active` alanını döndürür; `active` yalnız ailedeki bütün ebeveynler izin verdiyse doğrudur. Ekran `active = false` iken bu cümleyi gösterir.) İzin, uygulamanın kullanılmasının şartı değildir.
+Her ebeveynden, her çocuk için ayrı izin. Ailede bir ebeveyn izin vermezse ya da geri alırsa çocuk izlenmez (öteki ebeveyn izin vermiş olsa da). Ekran, öteki ebeveynin izni eksikse bunu gösterir: "İzlemenin başlaması için öteki ebeveynin de izni gerekiyor."  İzin, uygulamanın kullanılmasının şartı değildir.
 
 ### 4.2 Ekranda gösterilecek metin
 
@@ -1989,7 +1989,7 @@ Rıza cümlesi (işaretsiz kutu ya da "Onayla" düğmesi):
 
 > *[Çocuğun adı, tamlayan ekiyle] Moyo'daki gidişinin, bana öneri ve destek sunmak için Moyo ekibince adıyla izlenmesine **açık rıza** veriyorum.*
 
-Düğmeler: "Şimdi değil" · "Onayla". Altında: "Reddetmen uygulamayı kullanmanı engellemez."
+Düğmeler: "Şimdi değil" · "Onayla". Altında: "Reddetmen uygulamayı kullanmanı engellemez." "Şimdi değil" kayıt yazmaz; çocuk izlenmez.
 
 "Açık rıza"ya dokununca açılan ayrıntı:
 
@@ -2001,7 +2001,7 @@ Düğmeler: "Şimdi değil" · "Onayla". Altında: "Reddetmen uygulamayı kullan
 
 ### 4.3 Kayıt
 
-`child_analysis_consents`: ebeveyn, çocuk, onay ya da geri alma, zaman, metin sürümü, platform; yalnız eklenir; hesap ya da çocuğun profili silinince silinir. Metin değişirse sürüm artar ve eski izinle çocuk okunmaz, izin yeniden istenir.
+Saklanan: ebeveyn, çocuk, onay ya da geri alma, zaman, metin sürümü, platform; yalnız eklenir; hesap ya da çocuğun profili silinince silinir. Metin değişirse sürüm artar ve eski izinle çocuk okunmaz, izin yeniden istenir.
 
 ---
 
