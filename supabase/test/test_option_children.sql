@@ -97,6 +97,13 @@ select tst.fails_with($$select public.child_analysis_consent_set(tst.u(101), tru
 select tst.as_user(tst.u(1));
 select tst.fails_with($$select public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v9')$$, 'metni değişti', 'güncel olmayan metne onay alınmaz');
 select tst.check(jsonb_array_length(public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v1', 'ios') -> 'children') = 1, 'ebeveyn izin verir');
+select tst.check(public.child_analysis_consent() #>> '{children,0,active}' = 'false', 'öteki ebeveyn izin vermeden geçerli sayılmaz');
+select tst.as_mfa(tst.u(90));
+select tst.check(public.admin_children_lists() ->> 'consented' = '0', 'bir ebeveynin izni yetmez');
+select tst.as_user(tst.u(3));
+select tst.check(public.child_analysis_consent() -> 'children' = '[]', 'öteki ebeveynin izni benimki gibi görünmez');
+select tst.check(public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v1') #>> '{children,0,active}' = 'true', 'iki ebeveyn de izin verince geçerli');
+select tst.as_user(tst.u(1));
 select tst.fails($$select * from public.child_analysis_consents$$, 'defter istemciye kapalı');
 select tst.fails($$select * from public.child_analysis_children()$$, 'iç işlev istemciye kapalı');
 select tst.fails($$select public.admin_children_lists()$$, 'ebeveyn listeleri göremez');
@@ -118,7 +125,6 @@ select tst.fails($$select public.admin_child_trend(tst.u(101), '')$$, 'gidiş i�
 
 -- ------------------------------------------------ geri alma, ikinci ebeveyn, metin değişikliği
 select tst.as_user(tst.u(3));
-select tst.check(public.child_analysis_consent() -> 'children' = '[]', 'öteki ebeveynin izni benimki gibi görünmez');
 select public.child_analysis_consent_set(tst.u(101), false);
 select tst.as_mfa(tst.u(90));
 select tst.check(public.admin_children_lists() ->> 'consented' = '0', 'ikinci ebeveyn hayır derse çocuk çıkar');

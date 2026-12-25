@@ -2,7 +2,7 @@
 -- Seçenek 1B: çocuk bazında kimlikli analiz (KAPALI gelir; karar Oguz'da)
 -- Kurallar (sozlesme/admin.md "Karar bekleyen seçenekler"):
 --   * Yalnız ebeveynin o çocuk için verdiği AYRI açık rıza geçerliyken; metin sürümü güncel olmalı. Rızasız çocuk hiç okunmaz, sayısı bile yalnız toplamda görünür.
---   * Ailede bir ebeveyn geri aldıysa çocuk listeden çıkar (öteki vermiş olsa da). Geri alma her zaman çalışır ve anında geçerlidir: sonuç saklanmaz.
+--   * Ailedeki her ebeveyn ayrı ayrı izin verir; biri vermezse ya da geri alırsa çocuk listede yoktur. Geri alma her zaman çalışır ve anında geçerlidir: sonuç saklanmaz.
 --   * Okunan: rutin tamamlama, "Yapamam", bekleyen onay, ebeveynin davranış günlüğünün SAYISI. Okunmayan: her türlü yazı, ses, fotoğraf, mesaj,
 --     tanışma yanıtları, davranış takibi (uzmanla ilgili), uzman kaydı ve uzman bağlantısı.
 --   * Puan, tanı, risk derecesi yok. Tanıtım, fiyat ya da erişim farkı için kullanılmaz; dışa aktarma yok.
@@ -43,15 +43,15 @@ returns text language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.child_analysis_version() from public, anon, authenticated;
 
--- Rızası geçerli çocuklar: hâlâ ailede olan en az bir ebeveyn güncel metne onay vermiş, hiçbiri geri almamış
+-- Rızası geçerli çocuklar: ailedeki HER ebeveynin son kaydı güncel metne onay (Açık Rıza Metinleri 4.1). Biri vermediyse ya da geri aldıysa çocuk yok.
 create or replace function public.child_analysis_children()
 returns table (child_id uuid, family_id uuid) language sql stable security definer set search_path = '' as $$
   select c.id, c.family_id from public.children c
-    join lateral (select bool_or(l.granted and l.text_version = public.child_analysis_version()) as yes, bool_or(not l.granted) as no
-                    from (select distinct on (x.user_id) x.granted, x.text_version from public.child_analysis_consents x
-                            join public.profiles p on p.id = x.user_id and p.family_id = c.family_id
-                           where x.child_id = c.id order by x.user_id, x.id desc) l) s on s.yes and not s.no
-   where not public.is_internal('family', c.family_id)
+   where public.child_analysis_version() is not null and not public.is_internal('family', c.family_id)
+     and exists (select 1 from public.profiles p where p.family_id = c.family_id)
+     and not exists (select 1 from public.profiles p where p.family_id = c.family_id
+           and not coalesce((select x.granted and x.text_version = public.child_analysis_version() from public.child_analysis_consents x
+                              where x.user_id = p.id and x.child_id = c.id order by x.id desc limit 1), false))
 $$;
 revoke execute on function public.child_analysis_children() from public, anon, authenticated;
 
@@ -62,7 +62,8 @@ declare uid uuid := auth.uid(); fam uuid := public.my_family_id();
 begin
   if uid is null or fam is null then raise exception 'Yalnız ebeveyn' using errcode = '42501'; end if;
   return jsonb_build_object('available', public.child_analysis_version() is not null, 'version', public.child_analysis_version(),
-    'children', coalesce((select jsonb_agg(jsonb_build_object('child_id', l.child_id, 'version', l.text_version, 'at', l.created_at) order by l.id)
+    'children', coalesce((select jsonb_agg(jsonb_build_object('child_id', l.child_id, 'version', l.text_version, 'at', l.created_at,
+        'active', exists (select 1 from public.child_analysis_children() k where k.child_id = l.child_id)) order by l.id)
       from (select distinct on (c.child_id) c.* from public.child_analysis_consents c join public.children k on k.id = c.child_id and k.family_id = fam
              where c.user_id = uid order by c.child_id, c.id desc) l where l.granted), '[]'::jsonb));
 end $$;
@@ -84,7 +85,7 @@ begin
     if cur.granted is not true or cur.text_version <> p_version then
       insert into public.child_analysis_consents (user_id, child_id, granted, text_version, platform) values (uid, p_child, true, p_version, p_platform);
     end if;
-  elsif cur.granted is not false then   -- hiç vermemiş ebeveynin "hayır"ı da yazılır: öteki ebeveynin onayını geçersiz kılar
+  elsif cur.granted is not false then   -- hiç vermemiş ebeveynin "hayır"ı da yazılır
     if cur.text_version is not null or public.child_analysis_version() is not null then
       insert into public.child_analysis_consents (user_id, child_id, granted, text_version, platform)
       values (uid, p_child, false, coalesce(cur.text_version, public.child_analysis_version()), p_platform);
@@ -112,7 +113,7 @@ language sql stable security definer set search_path = '' as $$
     select k.child_id, count(*) filter (where c.status = 'declined' and c.date > t.d - 29)::integer as declined, count(*) filter (where c.date > t.d - 29)::integer as answered,
            count(*) filter (where c.status = 'pending' and c.child_done_at < now() - interval '48 hours')::integer as waiting,
            max(c.date) filter (where c.status in ('pending', 'approved')) as last_done
-      from k cross join t join public.completions c on c.child_id = k.child_id group by 1),
+      from k cross join t join public.completions c on c.child_id = k.child_id and c.date > t.d - 84 group by 1),   -- metin: yalnız son 12 hafta
   beh as (
     select k.child_id, count(*) filter (where e.occurred_at >= now() - interval '28 days')::integer as n,
            count(*) filter (where e.occurred_at < now() - interval '28 days' and e.occurred_at >= now() - interval '56 days')::integer as prev

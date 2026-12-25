@@ -306,14 +306,14 @@ Oguz, 25 Aralık 2026: iki kararın A ve B hâli de geliştirilsin, seçim sonra
 
 **İkisinde de değişmeyenler:** aileye gönderilmiş rapor yalnız okunur; ailenin isteğiyle uzman kaydı değişmez; mesaj, ses, fotoğraf ve tanışma yanıtları okunmaz; çocuk için puan, tanı ya da risk derecesi üretilmez; listeler tanıtım, fiyat ya da erişim farkı için kullanılmaz.
 
-**1B kuralları:** yalnız güncel metin sürümüne onay vermiş ebeveyni olan çocuk okunur; ailede bir ebeveyn geri aldıysa ya da "hayır" dediyse çocuk çıkar. Geri alma her zaman çalışır ve anında geçerlidir (sonuç saklanmaz). Uzmanla ilgili davranış takibi (`behavior_incidents`) ve uzman bağlantısı hiç okunmaz. Dışa aktarma yok.
+**1B kuralları:** ailedeki her ebeveyn güncel metin sürümüne ayrı ayrı onay vermiş olmalı; biri vermediyse ya da geri aldıysa çocuk okunmaz. Yalnız son 12 hafta okunur. Geri alma her zaman çalışır ve anında geçerlidir (sonuç saklanmaz). Uzmanla ilgili davranış takibi (`behavior_incidents`) ve uzman bağlantısı hiç okunmaz. Dışa aktarma yok.
 
 | Fonksiyon | Rol | Ne yapar |
 |---|---|---|
 | `admin_panel_options()` / `admin_panel_option_set(key, on, reason)` | owner | `children`, `clinician_direct`: metin yayında mı, açık mı |
 | `admin_children_lists()` / `admin_children_list(key, reason, limit, offset)` / `admin_child_trend(child, reason)` | owner | Yedi liste ve sayıları; listenin çocukları; bir çocuğun 12 haftası (ikisi de gerekçeyle, kayda yazılır) |
 | `admin_clinic_record_index(family)` | owner | Ailenin uzman kayıtlarının içeriksiz listesi |
-| `admin_clinic_direct_open(kind, record, ref, reason)` | owner | Kaydı 30 dakika açar; okuma ve düzeltme 2A'nın işlevleriyle |
+| `admin_clinic_direct_open(kind, record, purpose, ref, reason)` | owner | Kaydı 30 dakika açar; `purpose`: `clinician_request`, `family_request` (ikisinde talep numarası şart), `security`, `legal`. Uzman yayındaki `sozlesme-uzman` ve `veri-isleme-eki` sürümlerini onaylamamışsa açılmaz (hint `not_accepted`); okuma ve düzeltme 2A'nın işlevleriyle |
 | `child_analysis_consent()` / `child_analysis_consent_set(child, on, version, platform)` | ebeveyn (Moyo) | İzin durumu; ver / geri al (sürüm `cocuk-analiz-vN`, hint `version_changed`) |
 
 ## Eşzamanlı işlem (uygulandı 22 Aralık 2026; `migrations/20261222210000_conflict_guards.sql`)
