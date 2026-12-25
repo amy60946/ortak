@@ -110,10 +110,11 @@ select tst.check(tst.pushed((tst.last('00000000-0000-0000-0000-0000000000a1', 'd
 
 -- ---------------------------------------------------------------- varsayılanlar, aç / kapat, yetki
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select tst.check(public.parent_notification_prefs()::jsonb = '{"step_done": false, "day_complete": true, "tips": true, "retry_done": true}', 'varsayılan: adım bildirimi kapalı, gün bildirimi açık');
+select tst.check(public.parent_notification_prefs()::jsonb = '{"step_done": true, "day_complete": true, "tips": true, "retry_done": true}', 'varsayılan: adım ve gün bildirimi açık (25 Aralık 2026)');
 select tst.check((select count(*) from public.parent_notification_prefs) = 0, 'okumak satır açmaz');
 
 select tst.as_user('00000000-0000-0000-0000-0000000000a2');
+select tst.check(public.parent_notification_prefs_set('step_done', false)::jsonb = '{"step_done": false, "day_complete": true, "tips": true, "retry_done": true}', 'Baba adım bildirimini kapatır');
 select tst.check(public.parent_notification_prefs_set('step_done', true)::jsonb = '{"step_done": true, "day_complete": true, "tips": true, "retry_done": true}', 'Baba adım bildirimini açar (öteki anahtar varsayılanda kalır)');
 select tst.check(public.parent_notification_prefs()::jsonb ->> 'step_done' = 'true', 'açık kalır');
 select tst.check((select count(*) from public.parent_notification_prefs where user_id = auth.uid()) = 1, 'kendi satırını görür');
@@ -123,11 +124,11 @@ select tst.fails($$insert into public.parent_notification_prefs (user_id, step_d
 select tst.fails($$update public.parent_notification_prefs set step_done = false$$, 'tablo doğrudan güncellenemez');
 
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select tst.check(public.parent_notification_prefs()::jsonb ->> 'step_done' = 'false', 'Baba''nın ayarı Anne''yi etkilemez (ebeveyn başına)');
+select tst.check(public.parent_notification_prefs()::jsonb ->> 'step_done' = 'true', 'Baba''nın ayarı Anne''yi etkilemez (ebeveyn başına)');
 select tst.check((select count(*) from public.parent_notification_prefs) = 0, 'aynı ailedeki öteki ebeveynin tercihi okunamaz');
 select tst.as_user('00000000-0000-0000-0000-0000000000e1');
 select tst.check((select count(*) from public.parent_notification_prefs) = 0, 'başka aile tercih okuyamaz');
-select tst.check(public.parent_notification_prefs()::jsonb ->> 'step_done' = 'false', 'başka aile yalnız kendi (varsayılan) tercihini alır');
+select tst.check(public.parent_notification_prefs()::jsonb ->> 'step_done' = 'true', 'başka aile yalnız kendi (varsayılan) tercihini alır');
 select tst.as_user('00000000-0000-0000-0000-0000000000d1');
 select tst.fails($$select public.parent_notification_prefs()$$, 'uzman hesabı ebeveyn tercihi okuyamaz');
 select tst.fails($$select public.parent_notification_prefs_set('step_done', true)$$, 'uzman hesabı ebeveyn tercihi yazamaz');
@@ -150,14 +151,16 @@ reset role;
 set role authenticated;
 
 -- ---------------------------------------------------------------- adım bildirimi: satır her zaman, push tercihe göre
+select tst.as_user('00000000-0000-0000-0000-0000000000a1');
+select public.parent_notification_prefs_set('step_done', false);   -- Anne kapatır, Baba açık bırakır
 select tst.as_user('00000000-0000-0000-0000-0000000000c1');
 select public.child_set_status('00000000-0000-0000-0000-000000007a01', tst.day(), 'pending');
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'task_done') = 1 and tst.n('00000000-0000-0000-0000-0000000000a2', 'task_done') = 1,
   'adım bildirimi iki ebeveynin listesine yazılır');
-select tst.check(not (tst.last('00000000-0000-0000-0000-0000000000a1', 'task_done')).push, 'Anne (varsayılan): push işareti yok');
+select tst.check(not (tst.last('00000000-0000-0000-0000-0000000000a1', 'task_done')).push, 'Anne (kapattı): push işareti yok');
 select tst.check(not tst.pushed((tst.last('00000000-0000-0000-0000-0000000000a1', 'task_done')).id), 'Anne''ye push gitmedi (Apple ve Expo)');
 select tst.check((tst.last('00000000-0000-0000-0000-0000000000a2', 'task_done')).push
-             and tst.pushed((tst.last('00000000-0000-0000-0000-0000000000a2', 'task_done')).id), 'Baba (açtı): push gitti');
+             and tst.pushed((tst.last('00000000-0000-0000-0000-0000000000a2', 'task_done')).id), 'Baba (açık): push gitti');
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'day_complete') = 0, 'bir adım açıkken gün bildirimi yok');
 
 -- ---------------------------------------------------------------- gün tamam: son işaretle bir kez
