@@ -134,6 +134,23 @@ Benchmark (2 Kasım 2026; kaynaklar DURUM satırında): Supabase Free'de log 1 g
 6. Destek formu kaynağı (`support_source`, "Destek formu kaynak sınırı"): son 24 saatte "istenmeyen" olmayan kaynaksız destek talebi varsa sarı. Anlamı: `SUPPORT_FORWARD_KEY` Worker'da ve Supabase'de yok ya da eski `support` işlevi yayında; o arada bütün form saatte 30 talep (KVKK 10) kaynaksız kovayı paylaşır. Yapılacak: anahtarı iki yere ekle, `support`'u yeniden yayınla (`CANLIYA_ALMA` 1.4); son kaynaksız talep 24 saati geçince yeşile döner.
 7. Destek e-postası (`support_mail`, "Destek e-postası"; destek kutusu, `migrations/20261122100000_support_inbox.sql`, uygulandı 22 Kasım 2026): son 24 saatte gönderilemeyen ya da 15 dakikadır bekleyen giden ileti (otomatik yanıt ya da panelden yanıt) veya sınır nedeniyle alınmayan gelen e-posta varsa sarı; ayrıntıda yalnız sayılar. Yapılacak: gönderilemeyen yanıtı panelde "Yeniden gönder"; sürerse Supabase › Edge Functions › `support` günlüğündeki kısa koda bak (`not_configured` = `RESEND_API_KEY` yok, `resend_403` / `resend_422` = gönderen adres Resend'de doğrulanmamış, `SUPPORT_FROM`). "Destek talepleri" satırı (2 günden uzun yanıtsız) artık son iletiye göre sayılır: yeniden açılan eski talep hemen sarı olmaz.
 
+### Uygulama hata kaydı (öneri `proposed/20261225160000_app_errors.sql`, 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
+
+Moyo ve Moyo Mercek'te bozulan ekran Sistem sağlığı → "Uygulama hataları"nda görünür. Uygulamanın ne gönderdiği `akislar.md` 9.1. Kayıt gün + sürüm + hata satırı ve sayaçtır; kişi, cihaz, IP, saat ve hata iletisi yoktur.
+
+| Fonksiyon | Rol | Ne yapar |
+|---|---|---|
+| `track_app_errors(app, platform, errors)` | giriş yapmış ebeveyn / uzman | Sayaç yazar; kapalıyken 0 döner. Günde uygulama başına en çok 300 farklı satır |
+| `admin_app_errors(days 7/30/90)` | bütün roller | `{on, legal_ready, days, capped, errors:[{fp, state, app, kind, cls, place, n, before, first_day, last_day, screens, releases, os}], releases:[{app, platform, version, build, n, kinds}]}` |
+| `admin_app_error_mark(fp, on, reason)` | owner | "Bakıldı" / geri al; denetim kaydına geçer |
+| `admin_health()` | bütün roller | Açıkken `app_errors` satırı en üste eklenir (en çok sarı) ve Özet uyarı bandına düşer. `ops_health()` ve saatlik dış alarm değişmez |
+
+**Uyarı:** son 7 günde ilk kez görülen hata (`new`); "Bakıldı" denen hatanın daha yeni sürümde ya da işaretlenmemiş platformda yine görülmesi (`back`); dün ve bugün en az 10 kez ve önceki 7 günün ortalamasının 3 katı görülmesi (`spike`). Sunucu çağrısı hatası 5 kez görülmeden `new` ya da `back` olmaz. Aynı hata, sürüm ve satır numarasından bağımsız tek satırda toplanır (uygulama + tür + sınıf + konum).
+Benchmark: gruplama [Sentry](https://docs.sentry.io/concepts/data-management/event-grouping/) (kendi kodundaki işlevler), uyarı türleri [Crashlytics](https://firebase.google.com/docs/crashlytics/alerts-default) (yeni, geri gelen, hızla artan); oradaki "oturumların %1'i ve 25 kullanıcı" eşiği bizim ölçeğimiz için küçültüldü.
+
+**Açma sırası:** (1) SQL çalışır. (2) Moyo ve Moyo Mercek'in gönderen sürümü yayımlanır. (3) Gizlilik metninin hata kaydı maddesi yayımlanır; yayın SQL'i `app_config.app_errors.legal_ready` = true yazar. (4) Panel → Ayarlar → Bayraklar → `app_errors` açılır. (3) olmadan sunucu bayrağı reddeder (hint `legal_pending`), kişiye özel istisna da açılamaz.
+**Saklama:** en çok 90 gün (`app_errors_prune()`, her gece; 89 günü dolan silinir). Uzatmak metin değişikliği ister.
+
 ## Uygulamaların okuması: `client_config(app)`
 
 Her uygulama açılışta (ve ön plana gelince) çağırır: `{"app": {"min_version", "maintenance", "banner"}, "flags": {"<key>": true|false}}`.
