@@ -375,7 +375,7 @@ ParentApp olayları (22 Ekim 2026): `app.open`, `screen.<tasks|review|progress|f
 
 ClinicApp olayları (ilk sürüm): `app.open`, `screen.home`, `screen.client` (`tab`), `screen.notifications`, `notification.open` (`kind`), `suggestion.send` (`n`), `suggestion.update`, `report.print`, `invite.family`, `invite.team`, `team.join`, `abc.play`, `onboarding.done` / `onboarding.skip` (`step`; ilk kullanım rehberi, 26 Ekim 2026), `invite.share` (`channel`), `invite.email` (`sent`, `reason`; sistem e-postası, 26 Ekim 2026), `survey.done` (`intent`, `profession`) / `survey.skip` (`step`) (karşılama anketi, 27 Ekim 2026), `plan.goal` (`edit`), `plan.module` (`edit`), `plan.package`, `plan.publish`, `verification.submit` (`profession`, `check`) (26 Ekim 2026); `sample.open`, `sample.tour` (`step`, kapatıldığı adım), `sample.hide` (listeden kaldırıldı), `start.hide` (örnek aile ve "Başlarken"), `export.abc` / `export.routine` (`rows`; CSV, dosya cihazda oluşur), `report.note_copy` (ilerleme notu), `settings.profile`, `settings.clinic`, `client.label` (28 Ekim 2026, Joon referanslı yeniden düzen). Takip planı yeniden tasarımı (2 Kasım 2026): `plan.routine_goal` (`link`), `plan.template_save` (`shared`, `modules`), `plan.template_apply` (`modules`, `routines`), `suggestion.change` (`n`, `remove`); `plan.publish`'e `drafts`, `plan`; `suggestion.routine` / `suggestion.send`'e `draft`, `from`. `screen.client`'te örnek ailede `sample: true`.
 
-GameApp olayları (`track_events('child', …)`, 2 Kasım 2026; çocuk oyunu, anonim çocuk oturumu; **görev başlığı, ebeveyn notu, mesaj, ad gibi serbest metin gönderilmez** — istemci süzgeci `Logic/Analytics/Telemetry`: özellik değeri yalnız sayı, doğru/yanlış ya da `^[a-z0-9_.:-]{1,40}$` kimlik; aynı olay aynı oturumda tek satırda `n` ile sayılır; çağrı ≤ 50, istemci günlük üst sınırı 500; oturum `track_session('child', ios|web, sürüm)` açılışta ve 5 dk'dan uzun aradan sonra öne gelişte): `app.open` (`first_screen_ms`, `signed_in`; ilk ekrana kadar süre), `app.first_touch` (`ms`), `screen.<ad>` (`login`, `petselect`, `map`, `home`, `tasks`, `shop`, `wardrobe`, `minigame`, `garden`, `album`, `settings`, `decorate`, `festival`, `lighthouse`, `mail` …), `act.<sayaç>` (`n`; oyun içi eylem sayaçlarıyla aynı adlar: `pet_fed`, `pet_washed`, `pet_played` (K2 B: tamamlanan top oyunu), `pet_petted` (okşama), `quest_claimed` (K1 A), `home_entered`, `item_bought`, `minigames_played`, `runner_played`, `runner_finished`, `reward_requested`, `mail_sent`, `stone_placed`, `hut_built`, `gift_opened`, `tasks_approved` …), `guide.step` (`step`: rehber adımı kimliği, ör. `feed`), `level.up` (`level`), `task.done` / `task.cant` (`routine`: rutin adımı mı), `tips.off` / `tips.on` (K6 A: ipuçlarını kapatma/açma), `quest.claim` (`quest`: oyun görevi kimliği, ör. `dq_wash_1`; K1 A: biten görevin ödülü "Al" ile alındı). Sahte arka uçta (deneme kodları) hiçbir şey gönderilmez.
+GameApp olayları (`track_events('child', …)`, 2 Kasım 2026; çocuk oyunu, anonim çocuk oturumu; **görev başlığı, ebeveyn notu, mesaj, ad gibi serbest metin gönderilmez** — istemci süzgeci `Logic/Analytics/Telemetry`: özellik değeri yalnız sayı, doğru/yanlış ya da `^[a-z0-9_.:-]{1,40}$` kimlik; aynı olay aynı oturumda tek satırda `n` ile sayılır; çağrı ≤ 50, istemci günlük üst sınırı 500; oturum `track_session('child', ios|web, sürüm)` açılışta ve 5 dk'dan uzun aradan sonra öne gelişte): `app.open` (`first_screen_ms`, `signed_in`; ilk ekrana kadar süre), `app.first_touch` (`ms`), `screen.<ad>` (`login`, `petselect`, `map`, `home`, `tasks`, `shop`, `wardrobe`, `minigame`, `garden`, `album`, `settings`, `decorate`, `festival`, `lighthouse`, `mail`, `cards`, `friend` …), `act.<sayaç>` (`n`; oyun içi eylem sayaçlarıyla aynı adlar: `pet_fed`, `pet_washed`, `pet_played` (K2 B: tamamlanan top oyunu), `pet_petted` (okşama), `quest_claimed` (K1 A), `home_entered`, `item_bought`, `minigames_played`, `runner_played`, `runner_finished`, `reward_requested`, `mail_sent`, `stone_placed`, `hut_built`, `gift_opened`, `tasks_approved` …), `guide.step` (`step`: rehber adımı kimliği, ör. `feed`), `level.up` (`level`), `task.done` / `task.cant` (`routine`: rutin adımı mı), `tips.off` / `tips.on` (K6 A: ipuçlarını kapatma/açma), `quest.claim` (`quest`: oyun görevi kimliği, ör. `dq_wash_1`; K1 A: biten görevin ödülü "Al" ile alındı). Sahte arka uçta (deneme kodları) hiçbir şey gönderilmez.
 
 ClinicApp olayları (18 Kasım 2026; yüzen alt menü, iptal öncesi akış ve cihazda hatırlatmalar; bölüm 25–26 aşama 1): `tabbar.switch` (`to`: clients/calendar/library/settings); `membership.cancel_open`, `membership.cancel_reason` (`reason`: few_clients/expensive/team_small/families/pause/feature/switching/problem/other), `membership.cancel_alt` (`reason`, `action`: solo/monthly/yearly/help/support), `membership.cancel_exit` (`step`: reason/alt, `reason`; soru atlandıysa boş), `membership.resume`, `membership.billing_fix`; `nudge.plan` (`n`), `nudge.open` (`type`: invite_none/invite_expiring/training_none/training_draft/trial_ending), `nudge.pause`, `nudge.holdout`. Serbest metin toplanmaz; neden yalnız listedeki anahtardır.
 
@@ -417,6 +417,58 @@ ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu ind
 4. Bağlantı yokluğu ve sunucunun bilerek döndürdüğü iletiler (P0001, "kota doldu" gibi) hata sayılmaz, gönderilmez. Kaydın kendi hatası kaydedilmez ve kullanıcıya gösterilmez.
 5. İşlev adları korunmalı: mağaza derlemelerinde korunur (Hermes, `--minify false`). **Web'de** Metro ayarına `keep_fnames` ve `keep_classnames` konur; yoksa adlar her yayında değişir ve her hata yeni sayılır.
 6. "Bu ekran açılamadı" ekranı ve metni değişmez.
+
+### 9.2 Yeni sayım (cv 2): alışkanlık ve huni için eksik kayıtlar (25 Aralık 2026; Oguz: "En çok kullanılan ... yetersiz")
+
+> Okuyan taraf: `proposed/20261225190000_usage_habits.sql` (Alışkanlıklar) ve `proposed/20261225200000_funnel_stages.sql` (Huni). Sunucuda yeni tablo ya da RPC gerekmez; olaylar bugünkü `track_events` ile gider. Uygulamalar bunu sonraki sürümlerine koyar; ayrı sürüm çıkarılmaz.
+> Neden: Moyo'da bugün Ben, Uzmanım ve onay ekranı hiç kaydedilmiyor (`track.ts` ekran listesinde yeni adları yok); öne gelen uygulamada açık duran ekran da yeniden yazılmıyor. Bu yüzden "Gelişim'e ne sıklıkla bakılıyor" bugün olduğundan az görünür.
+
+**Üç uygulama için ortak kural**
+
+1. `app.open` olayına `cv: 2` eklenir (sayı). Panel yeni satırların oranını yalnız bunu gönderen hesaplara böler; eski sürümde kalan hesap oranı düşürmez. Sözleşme ileride büyürse `cv: 3` olur.
+2. Uygulama **arka plandan** öne döndüğünde açık olan ekran yeniden `screen.<ad>` olarak yazılır. Yalnız izin penceresi, bildirim merkezi ya da uygulama değiştirici açılıp kapandıysa (iPhone'da `inactive`, arka plana hiç geçmeden) hiçbir şey yazılmaz; yoksa sahte ziyaret oluşur. Aynı oturumda aynı ekran üst üste yazılmaz (bugünkü gibi).
+   **Ziyareti uygulama değil panel tanımlar, üç üründe aynı:** aynı hesabın iki kaydı arasında 30 dakikadan uzun ara varsa yeni ziyaret. Uygulamaların kendi `session_id` yenileme süresi (Moyo 60 saniye, Moyo Oyun 5 dakika) ve `app.open` sayısı ziyaret sayımında kullanılmaz; bu yüzden değiştirilmesi gerekmez.
+3. Oturum açıldıktan sonraki gezinmede her ekranın bir adı olur (karşılama, giriş ve kayıt ekranları sayılmaz; hesap yokken kayıt gönderilmez). Listede olmayan ekran sessizce atlanmaz: test, gezinmedeki adlarla listeyi karşılaştırır ve eksikte kırılır.
+4. Ad, başlık, not, ileti, çocuk adı, rapor içeriği yazılmaz. Özellik yalnız sayı, doğru/yanlış ya da kısa sabit kimliktir. Dış araç ve reklam kimliği yoktur.
+5. Örnek veride gezerken (`sample`) olay ya hiç yazılmaz ya da `sample: true` taşır; panel bunları saymaz.
+
+**Moyo (`parent`)**
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `screen.me` | Ben sekmesi | |
+| `screen.expert` | Uzmanım sekmesi | |
+| `screen.review` | Onay ekranı (gezinmede `Review`; listede hâlâ `İnceleme` yazıyor) | |
+| `screen.routine`, `screen.routine_chart` | Hazır rutin ayrıntısı, rutin tablosu | |
+| `screen.care_plan`, `screen.report` | Takip planı, uzmanın gönderdiği rapor | |
+| `screen.stones`, `screen.gift_shop`, `screen.clinician`, `screen.training`, `screen.lesson`, `screen.incident`, `screen.intake`, `screen.invite`, `screen.notification_settings`, `screen.setup`, `screen.device_setup`, `screen.guest_pass`, `screen.password_change`, `screen.delete_account`, `screen.legal` | Kalan ekranlar (alt ekranlar bir üst adla: `TrainingPlayer`, `TrainingTask`, `TrainingTodo` → `training`; `LegalDocs`, `LegalText`, `LegalUpdate`, `Kvkk` → `legal`) | |
+| `progress.week` | Gelişim'de hafta değişti | `dir`: -1 / 1 |
+
+Üyelik ekranı bugün kapalı bayrakta. Açılacağı sürümde şunlar da eklenir: `paywall.plan` (`plan`), `paywall.checkout`, `paywall.checkout_cancel`, `paywall.checkout_fail` (`code`).
+
+**Moyo Mercek (`clinic`)**
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `membership.checkout` | Paket seçildi, mağaza ödeme penceresi açılıyor | `plan` |
+| `membership.checkout_cancel` | Kullanıcı mağaza penceresini kapattı | `plan` |
+| `membership.checkout_fail` | Mağaza hata döndürdü ya da pencere hiç açılamadı; bu yüzden önünde `membership.checkout` olmayabilir. Onay bekleyen ödeme hata yazmaz | `plan`, `code` (mağaza kütüphanesinin kısa hata kimliği ya da `not_connected` / `unavailable`; hata metni yazılmaz) |
+| `screen.onboarding` | Yasal onay ve karşılama anketi | |
+| `screen.home` | Danışanlar ekranı gerçekten göründü (cv 1 her açılışta yazıyordu; ikisi kıyaslanmaz) | |
+| `screen.library`, `screen.settings` | Alt menü ya da çekmeceden bu bölüme geçildi | |
+
+`membership.choose` ve `membership.purchased` aynen kalır. `membership.checkout` yalnız mağaza penceresi gerçekten açılırken yazılır; huninin ödeme adımı yalnız onu sayar. Telefonda Seanslar ve Danışan bilgileri (`screen.client` `tab`: sessions, details) cv 2'den önce yazılmıyordu, eski sürümle kıyaslanmaz. Örnek ailede danışan işleri `sample: true` taşır; davet, üyelik, ayar ve menü olayları taşımaz çünkü örnek aileye bağlı değildir.
+
+**Moyo Oyun (`child`)**
+
+Çocuk uygulaması: yalnız kimliksiz toplam için, dış araç yok, yeni kişisel alan yok.
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `app.open` | bugünkü gibi | + `cv`: 2 |
+| `game.play` | Bir küçük oyun başladı | `game`: oyunun sabit kimliği. Liste: `runner`, `cards`, `coconut`, `cave`, `swim`, `dive`, `hike`, `ski`, `surf`, `fishing`, `sand`, `lighthouse`, `festival`. Skor, süre ve başarı yazılmaz. Yeni oyun eklenince önce buraya ve `usage_games()` listesine eklenir |
+
+Rehber, bakım, coin ve görev kayıtları bugün yeterli; başka ek istenmiyor.
 
 ## 10. Uzman başlatır: aile davet bağlantısı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
