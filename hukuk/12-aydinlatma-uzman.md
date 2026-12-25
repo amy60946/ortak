@@ -55,6 +55,7 @@
 | Takvim (isteğe bağlı) | Çalışma saatleriniz ve odalar; takvim aboneliği bağlantınızın belirteci; eklerseniz dış takviminizin (Google, iCloud, Outlook) gizli adresi ve bu takvimden okunan etkinlikler (zaman ve başlık) | Takvim ayarları; eklediğiniz dış takvim |
 | Bildirim | Cihazınızın bildirim jetonu, size gönderilen bildirimler ve okunma bilgisi | Moyo Mercek (iPhone, iPad) |
 | Kullanım kayıtları | Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform, kullandığınız ekran ve özelliklerin olay adları (serbest metin ve içerik yazılmaz) | Moyo Mercek, otomatik |
+| Hata kayıtları | Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü; sizinle ilişkilendirilmez, hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz | Moyo Mercek, otomatik |
 | Destek ve denetim | Destek yazışmalarınız; yetkili ekibimizin hesabınızda yaptığı işlemlerin denetim kaydı (kim, ne, ne zaman, hangi gerekçeyle) | Destek kanalları, yönetim paneli |
 | Yazar bilgisi | Uzman kayıtlarından hangisini sizin yazdığınız | Moyo Mercek, otomatik |
 
@@ -72,7 +73,7 @@
 | Takviminizi ve seanslarınızı göstermek, çakışmaları denetlemek; isterseniz seanslarınızı kendi takviminize aktarmak ve dış takviminizi Moyo Mercek'te göstermek | Takvim verileri, mesleki bilgi | Sözleşmenin ifası (md. 5/2-c) |
 | Güvenlik ve kötüye kullanımın önlenmesi (kod deneme sınırı, e-posta gönderim sınırı, hesabın askıya alınması, denetim kaydı) | Hesap güvenliği, kullanım ve denetim kayıtları | Meşru menfaat (md. 5/2-f); veri güvenliği yükümlülüğü (md. 5/2-ç, md. 12) |
 | Destek taleplerinizi yanıtlamak | Kimlik, iletişim, destek yazışmaları, ilgili hesap bilgileri | Sözleşmenin ifası (md. 5/2-c); meşru menfaat (md. 5/2-f) |
-| Size uygun ilk adımı önermek; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek (kimliksiz toplamlarla) | Kullanım kayıtları, üyelik kayıtları (yalnız sayı), karşılama anketi yanıtları | Meşru menfaat (md. 5/2-f). Anket ilk girişte bir kez sorulur ve her adımı atlanabilir; yanıtlar yönetim ekranında yalnız toplam sayı olarak görünür |
+| Size uygun ilk adımı önermek; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek (kimliksiz toplamlarla) | Kullanım kayıtları, sizinle ilişkilendirilmeyen hata kayıtları, üyelik kayıtları (yalnız sayı), karşılama anketi yanıtları | Meşru menfaat (md. 5/2-f). Anket ilk girişte bir kez sorulur ve her adımı atlanabilir; yanıtlar yönetim ekranında yalnız toplam sayı olarak görünür |
 | Hukuki uyuşmazlıklarda hakların korunması; yetkili mercilerin usulüne uygun taleplerinin karşılanması | İlgili veriler, taleple sınırlı | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e); kanuni yükümlülük (md. 5/2-ç) |
 
 ## 4. Verileriniz kimlere, hangi amaçla aktarılır
@@ -127,6 +128,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 | Dış takvimden okunan etkinlikler | Okuma aralığı: bugünden 14 gün önce ile 60 gün sonrası; eşitlemede yenilenir |
 | Kod deneme kayıtları (IP dahil) | 15 dakika – 1 gün |
 | Kullanım kayıtları | 25 ay; sonra yalnız kimliksiz toplam |
+| Hata kayıtları (kimliksiz) | En çok 90 gün |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
 | Denetim kaydı | 5 yıl; silinen kullanıcının e-postası kayda yazılmaz |
 | Üyelik ve ödeme olayları | 10 yıl (vergi ve ticaret mevzuatındaki süre) |

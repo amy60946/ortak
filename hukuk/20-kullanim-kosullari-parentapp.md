@@ -224,7 +224,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
 
-16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek ve aileleri kullanım biçimine göre gruplayıp destek önceliği belirlemek için işlenir (aile grupları; fiyat, erişim ya da tanıtım farkı için kullanılmaz). Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam ya da izleme aracı kullanılmaz.
+16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek ve aileleri kullanım biçimine göre gruplayıp destek önceliği belirlemek için işlenir (aile grupları; fiyat, erişim ya da tanıtım farkı için kullanılmaz). Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü ve platform, sizinle ilişkilendirilmeden kaydedilir. Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam, izleme ya da hata izleme aracı kullanılmaz.
 
 16.7. **Kanuni zorunluluk.** Mahkeme, savcılık ya da yetkili kamu kurumunun usulüne uygun talebi olursa veriler, talep kapsamıyla sınırlı olarak aktarılabilir. Kanun yasaklamıyorsa sizi bilgilendiririz.
 

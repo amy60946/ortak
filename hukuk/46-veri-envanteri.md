@@ -141,6 +141,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`) |
 | `app_events` | K12 | |
 | `activity_days` | K12 | |
+| hata kaydı (öneri; tablo adı şemayla kesinleşir) | — | Moyo ve Moyo Mercek hata kaydı: gün, uygulama, sürüm, platform, işletim sistemi ana sürümü, sabit listeden ekran adı, hata türü ve sınıfı, kod konumu, sayaç; hata mesajı, kullanıcı/çocuk/oturum/cihaz kimliği ve IP yok, kişisel veri değil; 90 gün |
 | `user_activity` | K12 | |
 | `push_tokens` | K12 | |
 | `child_push_settings` | K12 | çocuğa anlık bildirim ayarı (ebeveyn açar/kapatır, sessiz saatler; K7 B; 19 Aralık 2026 önerisi: günlük hatırlatma sınırı, duraklatma) |
