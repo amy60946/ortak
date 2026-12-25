@@ -104,7 +104,7 @@ language sql immutable set search_path = '' as $$
     ('coin_flow', 'İnci hareketi', 'up', null, 15, 0, null, false, false, array['kind','age_band'], array[]::text[]),
     ('feature_use', 'Özellik kullanan aile', 'up', null, 10, 0, null, false, false, array['kind','platform','version'], array[]::text[]),
     ('clinic_feature_use', 'Özellik kullanan uzman', 'up', null, 10, 0, null, false, false, array['kind','platform','version'], array[]::text[]),
-    ('behavior_count', 'Davranış kaydı sayısı', 'none', null, 15, 0, null, false, false, array['topic','part','age_band','kids'], array[]::text[])
+    ('behavior_count', 'Davranış kaydı sayısı', 'none', null, 15, 0, null, false, false, array['part','age_band','kids'], array[]::text[])
 $$;
 revoke execute on function public.analysis_goals() from public, anon, authenticated;
 
@@ -400,10 +400,10 @@ begin
   s := s || format(case when g.lag = 0 then 'Son 4 tam haftada %s, önceki 4 haftada %s.' else 'Süresi dolan son 4 haftalık kayıt grubunda %s, önceki 4 haftalık grupta %s.' end, public.analysis_fmt(m.unit, c.v1), public.analysis_fmt(m.unit, c.v0));
   s := s || case size when 'clear' then 'Bu fark rastlantıyla açıklanamayacak kadar büyük.' when 'small' then 'Fark küçük ama tutarlı; bir dönem daha izle.' else 'Fark olağan oynama sınırında; değişti denemez.' end;
   if drv.dim is not null then
-    s := s || format('%s tek gruptan geliyor: %s (önce %s, şimdi %s).', word || case when drv.share >= 0.95 then ' tamamına yakını' else format(' yaklaşık %%%s kadarı', round(100 * drv.share)) end, public.insight_group(drv.dim, drv.val),
+    s := s || format('%s tek gruptan geliyor: %s (önce %s, şimdi %s).', word || case when drv.share >= 0.95 then ' tamamına yakını' else format(' yaklaşık %%%s kadarı', round(100 * drv.share)) end, case when p_metric = 'behavior_count' then replace(public.insight_group(drv.dim, drv.val), ' rutinleri', ' kayıtları') else public.insight_group(drv.dim, drv.val) end,
                      public.analysis_fmt(m.unit, drv.v0), public.analysis_fmt(m.unit, drv.v1));
   elsif mx.dim is not null then
-    s := s || format('Grupların kendi oranı pek değişmedi; dağılım değişti%s.', case when mx.val is not null then format(', şu grubun payı %s: %s', case when mx.up then 'arttı' else 'azaldı' end, public.insight_group(mx.dim, mx.val)) else '' end);
+    s := s || format('Grupların kendi oranı pek değişmedi; dağılım değişti%s.', case when mx.val is not null then format(', şu grubun payı %s: %s', case when mx.up then 'arttı' else 'azaldı' end, case when p_metric = 'behavior_count' then replace(public.insight_group(mx.dim, mx.val), ' rutinleri', ' kayıtları') else public.insight_group(mx.dim, mx.val) end) else '' end);
   elsif size = 'clear' and dims is not null then
     s := s || 'Değişim gruplarda benzer; tek bir gruba bağlanmıyor.'::text;
   end if;

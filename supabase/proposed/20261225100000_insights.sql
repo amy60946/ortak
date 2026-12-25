@@ -86,7 +86,7 @@ create or replace function public.insight_name(p_key text)
 returns text language sql immutable set search_path = '' as $$
   select coalesce(jsonb_build_object(
     'teamwork', 'Takım Çalışması', 'stamina', 'Dayanıklılık', 'knowledge', 'Bilgi', 'strength', 'Güç', 'focus', 'Odak', 'kindness', 'Nezaket',
-    'morning', 'sabah', 'noon', 'öğle', 'evening', 'akşam',
+    'morning', 'sabah', 'noon', 'öğle', 'evening', 'akşam', 'night', 'gece',
     'hard', 'zor geldi', 'no_time', 'vakti yoktu', 'did_not_want', 'istemedi', 'other', 'başka',
     'parent', 'Moyo', 'child', 'Moyo Oyun', 'clinic', 'Moyo Mercek',
     -- uygulama işlemleri (ad listesi panelde de var: admin-panel src/lib/events.ts)
