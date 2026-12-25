@@ -134,7 +134,7 @@ Benchmark (2 Kasım 2026; kaynaklar DURUM satırında): Supabase Free'de log 1 g
 6. Destek formu kaynağı (`support_source`, "Destek formu kaynak sınırı"): son 24 saatte "istenmeyen" olmayan kaynaksız destek talebi varsa sarı. Anlamı: `SUPPORT_FORWARD_KEY` Worker'da ve Supabase'de yok ya da eski `support` işlevi yayında; o arada bütün form saatte 30 talep (KVKK 10) kaynaksız kovayı paylaşır. Yapılacak: anahtarı iki yere ekle, `support`'u yeniden yayınla (`CANLIYA_ALMA` 1.4); son kaynaksız talep 24 saati geçince yeşile döner.
 7. Destek e-postası (`support_mail`, "Destek e-postası"; destek kutusu, `migrations/20261122100000_support_inbox.sql`, uygulandı 22 Kasım 2026): son 24 saatte gönderilemeyen ya da 15 dakikadır bekleyen giden ileti (otomatik yanıt ya da panelden yanıt) veya sınır nedeniyle alınmayan gelen e-posta varsa sarı; ayrıntıda yalnız sayılar. Yapılacak: gönderilemeyen yanıtı panelde "Yeniden gönder"; sürerse Supabase › Edge Functions › `support` günlüğündeki kısa koda bak (`not_configured` = `RESEND_API_KEY` yok, `resend_403` / `resend_422` = gönderen adres Resend'de doğrulanmamış, `SUPPORT_FROM`). "Destek talepleri" satırı (2 günden uzun yanıtsız) artık son iletiye göre sayılır: yeniden açılan eski talep hemen sarı olmaz.
 
-### Uygulama hata kaydı (öneri `proposed/20261225160000_app_errors.sql`, 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
+### Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
 
 Moyo ve Moyo Mercek'te bozulan ekran Sistem sağlığı → "Uygulama hataları"nda görünür. Uygulamanın ne gönderdiği `akislar.md` 9.1. Kayıt gün + sürüm + hata satırı ve sayaçtır; kişi, cihaz, IP, saat ve hata iletisi yoktur.
 
