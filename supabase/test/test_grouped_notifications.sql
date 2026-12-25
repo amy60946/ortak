@@ -180,7 +180,7 @@ select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'retry_done') = 1
 -- ayar
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select tst.check(public.parent_notification_prefs()::jsonb = '{"step_done": false, "day_complete": true, "tips": true, "retry_done": true}',
+select tst.check(public.parent_notification_prefs()::jsonb = '{"step_done": true, "day_complete": true, "tips": true, "retry_done": true}',
   '5: yeni ayar varsayılan açık');
 select tst.check(public.parent_notification_prefs_set('retry_done', false)::jsonb ->> 'retry_done' = 'false', '5: ayar kapanır');
 select public.review_completion('00000000-0000-0000-0000-000000007a02', '00000000-0000-0000-0000-00000000c001', public.tr_today(), 'retry', null);
