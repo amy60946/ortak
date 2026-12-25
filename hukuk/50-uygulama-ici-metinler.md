@@ -496,9 +496,9 @@ Kural: Moyo Ebeveyn'de bildirimler günde bir taneyi geçmemeye çalışır. Ço
 | Moyo Ebeveyn | Aile › Ayarlar › Bildirimler | `kosullar-parentapp` (16.10), `aydinlatma-ebeveyn` (4 satır 14) |
 
 > **Bildirimler**
-> Moyo sana günde birden fazla bildirim göndermemeye çalışır.
+> Telefonuna hangi haberlerin geleceğini seç. Hepsi Bildirimler listesinde kalır.
 >
-> **Adım bildirimleri** [anahtar] — {çocuk_adı} oyunda bir adımı işaretleyince haber ver.
+> **Adım ve rutin bildirimleri** [anahtar] — Tek adım işaretlenince hemen, rutin bitince bir kez haber ver. Yarım kalan rutini akşam özetle.
 > **Günün özeti** [anahtar] — Bugünün bütün adımları tamamlanınca tek bildirim: "Bugünün adımları tamamlandı."
 >
 > **Kampanya ve yenilikler** [anahtar, kapalı başlar] — Tanıtım ve kampanya bildirimleri ile e-postaları. İstediğin an kapatabilirsin.

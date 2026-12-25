@@ -797,7 +797,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
-| `parent_notification_prefs` | Ebeveyn başına anlık bildirim tercihi; satır yoksa varsayılan | `user_id` (PK → `profiles`, hesapla silinir), `step_done` (varsayılan **false**), `day_complete` (varsayılan **true**), `updated_at` | Yalnız RPC | Kendi satırı (P); aynı ailedeki öteki ebeveyn de göremez |
+| `parent_notification_prefs` | Ebeveyn başına anlık bildirim tercihi; satır yoksa varsayılan | `user_id` (PK → `profiles`, hesapla silinir), `step_done` (varsayılan **true**, 26 Aralık 2026'dan beri), `day_complete` (varsayılan **true**), `updated_at` | Yalnız RPC | Kendi satırı (P); aynı ailedeki öteki ebeveyn de göremez |
 | `notifications.push` | Telefona gönderilsin mi | boolean, varsayılan true. Tetikleyici `notifications_push_pref` (insert öncesi): app `parent` ve kind `task_done` / `task_declined` → `step_done`, kind `day_complete` → `day_complete`; öteki türler true kalır | sunucu | P, O, K (kendi satırı) |
 | `children.day_complete_on` | Çocuk için son gönderilen "günün adımları tamamlandı" günü (günde bir kez) | date | sunucu (istemciye yazma yetkisi yok) | aile, çocuk, bağlı klinik (satırın öteki alanları gibi) |
 
@@ -826,7 +826,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_funnel`, `admin_funnel_people`, `admin_subscription_health`, `admin_benchmarks`, `admin_benchmark_set`, `admin_store_funnel_set` | panel (`admin.md`) | JSON biçimleri `admin.md` |
 | İç: `funnel_step_defs(ürün)` (sıra, anahtar, ad), `funnel_parent_steps(aile, an)` / `funnel_clinic_steps(uzman, an)` (`{adım: ilk zaman}`; anlık değerden sonrası yok), `funnel_depth(ürün, adımlar)` (art arda ulaşılan son adımın sırası), `funnel_cohort(ürün, başlangıç, bitiş, an)`, `funnel_person_trace(ürün, kimlik)` (son olay, son `screen.*`, son görülme), `clinic_billing_state(klinik)` (`paid` / `manual` / `trial` / `expired`), `funnel_kpi(pay, payda)` (`{value, n}`), `funnel_check_args`, `kpi_benchmark_keys()`, `kpi_benchmark_meta(anahtar)`, tetikleyici `kpi_benchmarks_fill` | — | İstemci çağıramaz (bildirim motoru da adım işlevlerini kullanır) |
 
-### Analiz ve öneriler (öneri `proposed/20261225090000_analysis.sql`, `proposed/20261225100000_insights.sql`, `proposed/20261225105000_analysis_engine.sql`, 25 Aralık 2026)
+### Analiz ve öneriler (öneri `migrations/20261225090000_analysis.sql`, `migrations/20261225100000_insights.sql`, `migrations/20261225105000_analysis_engine.sql`, 25 Aralık 2026)
 
 | Tablo / fonksiyon | Ne tutar | Erişim |
 |---|---|---|
@@ -839,7 +839,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_analysis_catalog`, `admin_analysis` | Kimliksiz toplamlar, en az 10 aile | panel, owner (`admin.md`) |
 | İç: `is_internal`, `analysis_min_cell`, `analysis_behavior_on`, `analysis_metrics`, `analysis_facts`, `insight_run`, `insight_rule_run`, `insight_put`, `insight_name` | | istemciye kapalı; `insight_run` `service_role` ve zamanlayıcı |
 
-### Platform analizi (öneri `proposed/20261225170000_platform_analysis.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+### Platform analizi (öneri `migrations/20261225170000_platform_analysis.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
 
 | Tablo / fonksiyon | Ne tutar | Erişim |
 |---|---|---|
@@ -848,7 +848,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | `admin_platform`, `admin_platform_groups`, `admin_platform_topics` | İşlev haritası, gruplara göre kullanım, konu kümeleri | panel, owner |
 | İç: `analysis_topics`, `analysis_topic`, `analysis_topics_on`, `platform_functions`, `platform_load`, `platform_map`, `platform_reason`, `platform_hide`, `platform_options`, `platform_advice`, `platform_rule_run`, `platform_signals_save` | | istemciye kapalı |
 
-### Aile grupları, destek erişimi, uzman izni (öneri `proposed/20261225110000_support_access.sql`, `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+### Aile grupları, destek erişimi, uzman izni (öneri `migrations/20261225110000_support_access.sql`, `migrations/20261225120000_clinician_grants.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
 
 | Tablo / fonksiyon | Ne tutar | Erişim |
 |---|---|---|
@@ -1250,3 +1250,15 @@ Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `appl
 | `marketing_unsubscribe(p_token)` | e-postadaki "listeden çık"; giriş gerekmez | [S] |
 
 Bayrak `marketing_consent` (varsayılan kapalı): yalnız **açmayı** ve görünürlüğü yönetir; kapatmak her zaman mümkündür. Veri dökümünde `tanitim_izinleri`.
+
+## 56. Adım ve rutin bildirimleri (`migrations/20261225230000_routine_notifications.sql`, uygulandı 26 Aralık 2026; test `test_routine_notifications.sql`; akış `akislar.md` 25 "yeni kural")
+
+Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `true` olur; kayıtlı satırlar yalnız ilk uygulamada bir kez açılır.
+
+| İşlev / tetikleyici | Ne | Çağıran |
+|---|---|---|
+| `completions_notify_routine` (`after insert or update of status on completions`) | çocuğun işareti rutinin son yanıtıysa ebeveynlere tek `routine_done` | [S] |
+| `child_routine_days(p_child, p_day)` | çocuğun o günkü rutinleri: planlı, yapılan, yapılamayan, bekleyen, yanıtsız adım sayısı | [S] |
+| `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
+| `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
+| `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |

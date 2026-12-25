@@ -1,4 +1,4 @@
--- Seçenek 2B: uzman kaydını izinsiz, gerekçeyle açma (supabase/proposed/20261225150000_option_clinician_direct.sql). run.sh çalıştırır.
+-- Seçenek 2B: uzman kaydını izinsiz, gerekçeyle açma (supabase/migrations/20261225150000_option_clinician_direct.sql). run.sh çalıştırır.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
