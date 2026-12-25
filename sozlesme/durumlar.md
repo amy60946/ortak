@@ -541,7 +541,7 @@ Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. To
 | Ayarlar | `app_config.clinic_free.max_families` = 3 (7 Aralık 2026; önceki 5) · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
 | Bayrak | `parent_paywall` (yoksa kapalı) | Moyo üyelik ve kilitleri gizli |
 
-## P25. Uygulama hata kaydı (öneri `proposed/20261225160000_app_errors.sql`, 25 Aralık 2026; `akislar.md` 9.1)
+## P25. Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; `akislar.md` 9.1)
 
 | Ne | Değer | Anlamı |
 |---|---|---|
