@@ -64,19 +64,19 @@ revoke all on public.insight_rules, public.insights, public.insight_runs from an
 -- Sahibin açık/kapalı ve eşik seçimi yeniden çalıştırmada korunur
 insert into public.insight_rules (key, label, category, min_n, note, sort) values
   ('health', 'Sistem sağlığı uyarısı', 'fault', 1, 'Sistem sağlığı ekranındaki sarı ve kırmızı satırlar', 10),
-  ('volume_drop', 'Kayıt akışında ani düşüş', 'fault', 30, 'Dün, önceki dört haftanın aynı günlerinde genelde gelenin %40''ının altında (örnek: günlük kayıt)', 20),
-  ('version_drop', 'Yeni sürümde kullanım düşüşü', 'fault', 20, 'Yeni sürümde kişi başı işlem öncekinin %60''ının altında (örnek: her sürümdeki kişi)', 30),
+  ('volume_drop', 'Kayıt akışında ani düşüş', 'fault', 30, 'Dün, önceki dört haftanın aynı günlerinde genelde gelenin %40''ının altında (günde en az {n} kayıt)', 20),
+  ('version_drop', 'Yeni sürümde kullanım düşüşü', 'fault', 20, 'Yeni sürümde kişi başı işlem öncekinin %60''ının altında (her sürümde en az {n} kişi)', 30),
   ('coin_missing', 'İncisi yazılmamış onaylı adım', 'fault', 1, 'Son 30 gün', 40),
   ('coin_negative', 'Eksiye düşen İnci bakiyesi', 'fault', 1, '', 50),
   ('link_mismatch', 'Aile kaydı uyuşmayan uzman paylaşımı', 'fault', 1, '', 60),
-  ('support_spike', 'Destek taleplerinde artış', 'fault', 5, 'Son 7 gün, önceki dört hafta ortalamasının en az iki katı', 70),
+  ('support_spike', 'Destek taleplerinde artış', 'fault', 5, 'Son 7 gün, önceki dört hafta ortalamasının en az iki katı (en az {n} talep)', 70),
   ('clinic_quiet', 'Sessizleşen üye klinik', 'risk', 1, 'Üyeliği süren klinikte 14 gündür giriş yok', 110),
-  ('family_quiet', 'Ayrılan aile oranı', 'risk', 30, 'Önceki iki hafta etkin olup son iki hafta hiç girmeyen', 120),
-  ('activation_gap', 'Başlangıçta en çok kaybedilen adım', 'product', 30, '7–60 gün önce kayıt olan aileler', 210),
-  ('approval_slow', 'Yavaş ebeveyn onayı', 'product', 10, 'Ortanca onay 24 saatten uzun (örnek: aile)', 240),
-  ('declined_reason', 'Öne çıkan "Yapamam" nedeni', 'product', 50, 'Bir neden %40 ve üstünde (örnek: cevap)', 250),
-  ('feature_retention', 'Kalıcılıkla birlikte görülen özellik', 'product', 30, 'İlk hafta kullanan ve kullanmayanın 4. hafta farkı (örnek: iki grupta da aile)', 260),
-  ('suggestion_low', 'Uzman önerisinin düşük kabulü', 'product', 30, 'Kabul oranı %50''nin altında (örnek: karar)', 270),
+  ('family_quiet', 'Ayrılan aile oranı', 'risk', 30, 'Önceki iki hafta etkin olup son iki hafta hiç girmeyen (en az {n} aile)', 120),
+  ('activation_gap', 'Başlangıçta en çok kaybedilen adım', 'product', 30, '7–60 gün önce kayıt olan aileler (en az {n} aile)', 210),
+  ('approval_slow', 'Yavaş ebeveyn onayı', 'product', 10, 'Ortanca onay 24 saatten uzun (en az {n} aile)', 240),
+  ('declined_reason', 'Öne çıkan "Yapamam" nedeni', 'product', 50, 'Bir neden %40 ve üstünde (en az {n} yanıt)', 250),
+  ('feature_retention', 'Kalıcılıkla birlikte görülen özellik', 'product', 30, 'İlk hafta kullanan ve kullanmayanın 4. hafta farkı (iki grupta da en az {n} aile)', 260),
+  ('suggestion_low', 'Uzman önerisinin düşük kabulü', 'product', 30, 'Kabul oranı %50''nin altında (en az {n} karar)', 270),
   ('family_limit', 'Aile sınırına gelen ücretsiz klinik', 'revenue', 1, 'Pro için aday', 310)
 on conflict (key) do update set label = excluded.label, category = excluded.category, note = excluded.note, sort = excluded.sort;
 
