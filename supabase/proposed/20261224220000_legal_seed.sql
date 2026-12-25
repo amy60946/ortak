@@ -137,7 +137,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.tr`) yetişkinlere yöneliktir. Ayrıntı: **Tanıtım Siteleri Çerez Politikası** (`cerez-tanitim`).
 
 - **Çerezsiz sayım:** Kaç kişinin hangi sayfayı açtığını, çerez kullanmadan ve IP adresinizi kaydetmeden toplu olarak sayarız: açılan sayfa, sizi gönderen sitenin adı, kampanya etiketi, dokunulan düğmenin türü ve cihaz türü (telefon, tablet, bilgisayar). Tarayıcınız izlenmek istemediğinizi bildiriyorsa (Do Not Track ya da Global Privacy Control) sayım yapılmaz. Sayım kişiyi tanıtmaz, kendi sunucumuzda tutulur.
-- **Ölçüm ve reklam araçları:** Google Analytics ve Meta pikseli şu an sitelerimizde yüklenmez. İleride kullanırsak yalnız tanıtım sitelerinde ve yalnız çerez bandında onay verirseniz çalışır; onay vermezseniz hiç yüklenmez. Bu araçlar Moyo uygulamalarında ve çocuğa ait verilerde kullanılmaz.
+- **Ölçüm aracı:** Google Analytics yalnız tanıtım sitelerinde ve yalnız çerez bandında onay verirseniz yüklenir; onay vermezseniz hiç yüklenmez. Hangi verinin kime ve hangi ülkeye gittiği ve dayanağı Tanıtım Siteleri Çerez Politikası'ndadır. Meta pikseli yüklenmez. Bu araçlar Moyo uygulamalarında ve çocuğa ait verilerde kullanılmaz.
 - **Önizleme kilidi:** Yayına hazırlanan sayfalar ekibimize kilitlidir. Kilit, giriş yapanı tanımak için zorunlu bir güvenlik çerezi kullanır.
 
 ## 6. Hangi amaçla ve hangi hukuki sebeple?
@@ -2058,11 +2058,11 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('alt-isleyenler', 'v5', 'Hizmet Sağlayıcılar (Alt İşleyenler) Listesi', '{parent,child,clinic,web}', false, $md$# Hizmet Sağlayıcılar (Alt İşleyenler) Listesi
+values ('alt-isleyenler', 'v6', 'Hizmet Sağlayıcılar (Alt İşleyenler) Listesi', '{parent,child,clinic,web}', false, $md$# Hizmet Sağlayıcılar (Alt İşleyenler) Listesi
 
 ## Kısaca
 
-Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman) çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve yurt dışı aktarımı hangi güvenceyle yaptığımızı gösterir. Uygulamalarda reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Tanıtım sitelerimizde Google Analytics ve Meta pikseli şu an yüklenmez; ileride yalnız tanıtım sitelerinde ve yalnız çerez onayıyla çalışır (9 ve 10. satır). Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
+Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman) çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve yurt dışı aktarımı hangi güvenceyle yaptığımızı gösterir. Uygulamalarda reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Tanıtım sitelerimizde Google Analytics yalnız çerez onayıyla çalışır (9. satır); Meta pikseli yüklenmez (10. satır). Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
 
 **Aktarımın amacı:** Verinin bu sağlayıcılara ve yurt dışına aktarılmasının amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Sağlayıcılar veriyi kendi amaçları için kullanamaz. Her sağlayıcı verinizi Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür (5. bölüm).
 
@@ -2085,7 +2085,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | 6 | Cloudflare | Alt işleyen | Alan adı ve DNS; ekip yönetim panelinin, Moyo Mercek web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin / destek sayfalarının barındırılması (destek formunun içeriği Cloudflare üzerinden geçer, orada saklanmaz); destek@ adresine gelen e-postaların Email Routing ile alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz) | Ekip paneli, Moyo Mercek ve Moyo Ebeveyn web sürümleri, moyoapp.com.tr ve mercek.moyoapp.com.tr sayfaları (/yasal, /destek dahil) | Küresel ağ | Kullanımda |
 | 7 | Google (Gmail SMTP) | Alt işleyen | Yalnız test dönemi e-postaları | Moyo Mercek (davet) | ABD | **Yalnız test; canlıdan önce kaldırılır** |
 | 8 | Google (Firebase Cloud Messaging, Google Play, Google ile giriş) | Bildirimde alt işleyen; Google Play satışında ve Google ile girişte bağımsız veri sorumlusu | Google ile giriş (isteğe bağlı; Moyo Ebeveyn ve Moyo Mercek, bütün sürümler); Android sürümünde anlık bildirim; Moyo Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma) | Moyo Ebeveyn, Moyo Mercek, Moyo Oyun (Android sürümü) | Küresel | Bildirim ve satış: Android sürümü yayına girince; Google ile giriş: açılınca |
-| 9 | Google (Google Analytics) | Alt işleyen | Tanıtım sitelerinde ziyaret ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr | ABD / İrlanda | **Şu an yüklenmez** |
+| 9 | Google (Google Analytics) | Alt işleyen | Tanıtım sitelerinde ziyaret ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr | ABD / İrlanda | Kullanımda (yalnız onayla) |
 | 10 | Meta Platforms (Meta pikseli) | Alt işleyen | Tanıtım sitelerinde reklam ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr (ana sayfalar) | ABD / İrlanda | **Şu an yüklenmez** |
 
 ## 3. Ayrıntılar
@@ -2182,8 +2182,8 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Çevrim içi tanımlayıcı (`_ga` çerezi), açılan sayfa, kaynak site, cihaz ve tarayıcı bilgisi; yalnız ziyaretçi çerez bandında onay verirse. Moyo uygulamalarının verisi ve çocuğa ait veri gönderilmez |
 | İlgili kişiler | Tanıtım sitelerini ziyaret eden ve onay veren yetişkinler |
 | Konum | ABD / İrlanda |
-| Aktarım güvencesi | Yüklenmeye başlamadan önce bu satıra yazılır |
-| Durum | **Şu an yüklenmez.** Kullanılmaya başlanırsa yalnız çerez onayıyla çalışır; ayrıntı Tanıtım Siteleri Çerez Politikası (`cerez-tanitim`) |
+| Aktarım güvencesi | Kurul'un yeterlilik kararı yok; Google, Kurul'un standart sözleşmesini Analytics için şu an sunmuyor. Aktarım, ziyaretçinin çerez bandında risklerden haberdar olarak verdiği açık rızaya dayanır (KVKK md. 9/6-a); onay yoksa Google Analytics yüklenmez. Google sözleşmeyi sunarsa imzalanıp Kurul'a bildirilir ve bu satır güncellenir |
+| Durum | Kullanımda, yalnız çerez onayıyla; reklam kişiselleştirmesi ve Google sinyalleri kapalı; ayrıntı Tanıtım Siteleri Çerez Politikası (`cerez-tanitim`) |
 
 ### 3.10 Meta Platforms (Meta pikseli), yalnız tanıtım siteleri
 
