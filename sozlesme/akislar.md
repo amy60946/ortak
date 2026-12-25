@@ -418,6 +418,55 @@ ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu ind
 5. İşlev adları korunmalı: mağaza derlemelerinde korunur (Hermes, `--minify false`). **Web'de** Metro ayarına `keep_fnames` ve `keep_classnames` konur; yoksa adlar her yayında değişir ve her hata yeni sayılır.
 6. "Bu ekran açılamadı" ekranı ve metni değişmez.
 
+### 9.2 Yeni sayım (cv 2): alışkanlık ve huni için eksik kayıtlar (25 Aralık 2026; Oguz: "En çok kullanılan ... yetersiz")
+
+> Okuyan taraf: `proposed/20261225190000_usage_habits.sql` (Alışkanlıklar) ve `proposed/20261225200000_funnel_stages.sql` (Huni). Sunucuda yeni tablo ya da RPC gerekmez; olaylar bugünkü `track_events` ile gider. Uygulamalar bunu sonraki sürümlerine koyar; ayrı sürüm çıkarılmaz.
+> Neden: Moyo'da bugün Ben, Uzmanım ve onay ekranı hiç kaydedilmiyor (`track.ts` ekran listesinde yeni adları yok); öne gelen uygulamada açık duran ekran da yeniden yazılmıyor. Bu yüzden "Gelişim'e ne sıklıkla bakılıyor" bugün olduğundan az görünür.
+
+**Üç uygulama için ortak kural**
+
+1. `app.open` olayına `cv: 2` eklenir (sayı). Panel yeni satırların oranını yalnız bunu gönderen hesaplara böler; eski sürümde kalan hesap oranı düşürmez. Sözleşme ileride büyürse `cv: 3` olur.
+2. Uygulama öne geldiğinde (yeni `session_id`) açık olan ekran yeniden `screen.<ad>` olarak yazılır. Aynı oturumda aynı ekran üst üste yazılmaz (bugünkü gibi).
+3. Gezinmedeki her ekranın bir adı olur. Listede olmayan ekran sessizce atlanmaz: test, gezinmedeki adlarla listeyi karşılaştırır ve eksikte kırılır.
+4. Ad, başlık, not, ileti, çocuk adı, rapor içeriği yazılmaz. Özellik yalnız sayı, doğru/yanlış ya da kısa sabit kimliktir. Dış araç ve reklam kimliği yoktur.
+5. Örnek veride gezerken (`sample`) olay ya hiç yazılmaz ya da `sample: true` taşır; panel bunları saymaz.
+
+**Moyo (`parent`)**
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `screen.me` | Ben sekmesi | |
+| `screen.expert` | Uzmanım sekmesi | |
+| `screen.review` | Onay ekranı (gezinmede `Review`; listede hâlâ `İnceleme` yazıyor) | |
+| `screen.routine`, `screen.routine_chart` | Hazır rutin ayrıntısı, rutin tablosu | |
+| `screen.care_plan`, `screen.report` | Takip planı, haftalık rapor | |
+| `screen.stones`, `screen.gift_shop`, `screen.clinician`, `screen.training`, `screen.lesson`, `screen.incident`, `screen.intake`, `screen.invite`, `screen.notification_settings`, `screen.device_setup`, `screen.legal` | Kalan ekranlar (alt ekranlar bir üst adla: `TrainingPlayer`, `TrainingTask`, `TrainingTodo` → `training`; `LegalDocs`, `LegalText`, `LegalUpdate`, `Kvkk` → `legal`) | |
+| `progress.week` | Gelişim'de hafta değişti | `dir`: -1 / 1 |
+
+Üyelik ekranı bugün kapalı bayrakta. Açılacağı sürümde şunlar da eklenir: `paywall.plan` (`plan`), `paywall.checkout`, `paywall.checkout_cancel`, `paywall.checkout_fail` (`code`).
+
+**Moyo Mercek (`clinic`)**
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `membership.checkout` | Paket seçildi, mağaza ödeme penceresi açılıyor | `plan` |
+| `membership.checkout_cancel` | Kullanıcı mağaza penceresini kapattı | `plan` |
+| `membership.checkout_fail` | Mağaza hata döndürdü | `plan`, `code` (mağaza kütüphanesinin kısa hata kimliği; hata metni yazılmaz) |
+| `screen.library`, `screen.settings` | Alt menü ya da çekmeceden bu bölüme geçildi | |
+
+`membership.choose` ve `membership.purchased` aynen kalır.
+
+**Moyo Oyun (`child`)**
+
+Çocuk uygulaması: yalnız kimliksiz toplam için, dış araç yok, yeni kişisel alan yok.
+
+| Olay | Ne zaman | Özellik |
+|---|---|---|
+| `app.open` | bugünkü gibi | + `cv`: 2 |
+| `game.play` | Bir küçük oyun başladı | `game`: oyunun sabit kimliği (`runner`, `cards`, `swim` …) |
+
+Rehber, bakım, coin ve görev kayıtları bugün yeterli; başka ek istenmiyor.
+
 ## 10. Uzman başlatır: aile davet bağlantısı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
 Karar (kullanıcı isteği 26 Ekim): akışı uzman başlatır. Uzman isterse önce takip planını (hedefler + aile programı) kurar, sonra aileye **bağlantı** gönderir (WhatsApp / e-posta / SMS / kopyala). Aile bağlantıdan ParentApp'i yükler, kayıt olur; uzman kendiliğinden tanımlıdır. Çocuk verisi yine **ebeveynin çocuk seçip onay vermesiyle** paylaşılır (rıza kuralı değişmedi).

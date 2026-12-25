@@ -46,5 +46,7 @@ for liste in "$kok"/paket/*.txt; do
   { head -n $((son - 1)) "$sql"; echo "select 1 / 0;"; tail -n +"$son" "$sql"; } > "$gec/bozuk.sql"
   if tek paket_hata "$gec/bozuk.sql"; then echo "HATA: bozuk dosya geçmemeliydi"; exit 1; fi; grep -q "division by zero" "$gec/cikti" || { cat "$gec/cikti"; exit 1; }
   ayni "$o" "$(hepsi paket_hata)" "son adımdan önce hata: hepsi geri alındı"
+
+  dosya paket_bugun "$sql"   # sonraki paket bunun üstüne kurulur (liste adı sırası = kurulum sırası)
 done
 echo "TAMAM: paketler"

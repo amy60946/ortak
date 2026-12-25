@@ -181,6 +181,10 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `insight_actions` | — | uygulanan işler ve ölçülen sonucu: gösterge, tarih, iki dönemin toplam oranı; kişi kimliği yok |
 | `analysis_calendar` | — | okul tatili ve bayram takvimi; kişi bilgisi yok |
 | `platform_signals` | — | haftalık konu × yaş toplamı (en az 10 aile, 5'in katına yuvarlı); ad, başlık ve kişi kimliği yok (öneri `20261225170000`, kapalı) |
+| `topic_versions` | — | konu sınıflamasının kural sürümleri; aile verisi yok, yalnız yayına alan yöneticinin kimliği (öneri `20261225180000`) |
+| `topic_gold` | — | sınıflamanın deneme seti; bütün metinleri biz yazdık, aile yazısı yok (öneri `20261225181000`) |
+| `behavior_topic_weeks` | — | hafta × davranış konusu toplamı (en az 10 aile, 5'in katına yuvarlı); kişi, çocuk ve yazı yok; kilit kapalıyken boş (öneri `20261225180000`) |
+| `usage_cache` | — | kullanım toplamlarının gün içi kopyası (en az 10 hesap, 5'in katına yuvarlı); kişi kimliği yok (öneri `20261225190000`) |
 | `retention_runs` | — | imha kaydı, yalnız sayı |
 | `offer_code_pool` | — | davet ödülü Apple teklif kodu havuzu: kod, ürün, son tarih, atanma zamanı (aileye bağ yok; atanan kod `referral_rewards`te) |
 | `storage_trash` | — | silinecek dosya yolları (geçici; yol aile kimliği içerir) |
