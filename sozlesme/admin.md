@@ -304,7 +304,7 @@ Kayıt haftasına bağlı göstergelerde (kurulum, kalıcılık, satın alma) s�
 
 **Kapasite:** 3.000 aile ve 84 günlük kayıtla denendi (tarayıcıda çalışan deneme veritabanı): tablo 10 sn, okuma 15 sn, gece motoru 39 sn. Panel uçlarının süre sınırı 50 sn, gece işinin 120 sn. Veri haritası %70'te uyarır; o noktada günlük özet tablosuna geçilir.
 
-**Açma adımları (ertesi gün):** (1) PR'lar sırayla ana dala alınır, panel kendiliğinden yayına çıkar. (2) SQL Editor'de sırayla: `20261225090000_analysis.sql`, `20261225100000_insights.sql`, `20261225105000_analysis_engine.sql`, `20261225170000_platform_analysis.sql`, ardından destek dosyaları. (3) Panel → Ayarlar → "Analiz ve öneriler" → Aç. (4) Öneriler → "Şimdi çalıştır". (5) Panel → Analiz → Veri haritası: okunan kayıtlar ve hazır olanlar. Davranış sayıları v7 metinleri yayımlanana kadar açılamaz. Kapatmak aynı düğmeyle; öneriler silinmez.
+**Açma adımları (ertesi gün):** (1) PR ana dala alınır, panel kendiliğinden yayına çıkar. (2) SQL Editor'de adındaki sırayla dokuz dosya: `20261225090000_analysis`, `…100000_insights`, `…105000_analysis_engine`, `…110000_support_access`, `…120000_clinician_grants`, `…130000_panel_options`, `…140000_option_children`, `…150000_option_clinician_direct`, `…170000_platform_analysis`. Hepsi kapalı gelir. (3) Panel → Ayarlar → "Analiz ve öneriler" → Aç. (4) Öneriler → "Şimdi çalıştır". (5) Panel → Analiz → Veri haritası: okunan kayıtlar ve hazır olanlar. Davranış sayıları v7 metinleri yayımlanana kadar açılamaz. Kapatmak aynı düğmeyle; öneriler silinmez.
 
 ### Platform analizi (öneri `proposed/20261225170000_platform_analysis.sql`, 25 Aralık 2026; test `test_platform_analysis.sql`; **kapalı gelir**, ana anahtar `analysis.on`)
 
@@ -383,9 +383,9 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 
 **Açmadan önce:** yeni yasal metinler yayında (`legal_ready`), Moyo Mercek'te izin düğmesi (Klinik penceresi: `support_grant_create`, `support_grant_revoke`, `support_grants_mine`), Moyo ve Moyo Mercek'te "Destek tarafından düzeltildi (tarih)" satırı (`support_edited_at`).
 
-## Karar bekleyen seçenekler (öneri `proposed/20261225130000_panel_options.sql`, `…140000_option_children.sql`, `…150000_option_clinician_direct.sql`, 25 Aralık 2026; testler `test_option_children.sql`, `test_option_clinician_direct.sql`)
+## İki kararın A ve B hâlleri (karar 25 Aralık 2026: ikisi de; öneri `proposed/20261225130000_panel_options.sql`, `…140000_option_children.sql`, `…150000_option_clinician_direct.sql`, 25 Aralık 2026; testler `test_option_children.sql`, `test_option_clinician_direct.sql`)
 
-Oguz, 25 Aralık 2026: iki kararın A ve B hâli de geliştirilsin, seçim sonra. A hâlleri yukarıdaki bölümdür. B hâlleri `app_config.panel_options` altında ayrı ayrı durur; her biri **kendi** yasal metnini ister (`legal`, yalnız o metnin yayın SQL'i yazar) ve ayrıca açılır (`on`). Seçilmeyen B'nin SQL'i çalıştırılmaz, kodu ana dala alınmaz.
+Oguz, 25 Aralık 2026: önce iki kararın A ve B hâli de geliştirildi, aynı gün **ikisinin de canlıya alınmasına** karar verildi ("1-2 a-b ve varsa dahası"). A hâlleri yukarıdaki bölümdür. B hâlleri `app_config.panel_options` altında ayrı ayrı durur; her biri **kendi** yasal metnini ister (`legal`, yalnız o metnin yayın SQL'i yazar) ve ayrıca açılır (`on`). Metni yayımlanana kadar panelden açılamaz.
 
 | | A (önerilen) | B |
 |---|---|---|
