@@ -20,6 +20,7 @@ Claude'da bütün pencereler **Island Game** projesinin altında açılır (GitH
 |---|---|
 | `supabase/migrations/` | Supabase'e **uygulanmış** SQL göçleri, sırayla. Canlı veritabanının tarifi budur. |
 | `supabase/proposed/` | Henüz **uygulanmamış** öneriler. Kullanıcı onayı + test olmadan uygulanmaz. |
+| `supabase/paket/` | Birden çok öneriyi tek işlemde kuran dosyalar: `<ad>.txt` sıralı liste, `<ad>.sql` üretilen dosya (`python3 tools/birlesik_sql.py <ad>`; elle değiştirilmez). Bir satır hata verirse hiçbiri uygulanmaz. Test: `supabase/test/paket.sh`. Hepsi uygulanınca ikisi de silinir. |
 | `supabase/test/` | Yerel PostgreSQL testleri (`run.sh`): her test temiz veritabanında; göçler + öneriler (iki kez) + test. |
 | `sozlesme/veritabani.md` | Tablolar, RPC'ler, hangi uygulama neyi okur/yazar, satır düzeyi güvenlik. |
 | `sozlesme/durumlar.md` | Durum adları ve sabit değerler (tam yazımlarıyla). |
