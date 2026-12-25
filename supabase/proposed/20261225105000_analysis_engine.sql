@@ -532,16 +532,16 @@ revoke execute on function public.insight_actions_check() from public, anon, aut
 -- ---------------------------------------------------------------- 5. Öneri kuralları (gece motoru; insight_rule_run bilmediği kuralı buraya verir)
 delete from public.insight_rules where key in ('skill_gap', 'part_gap');   -- yerini group_gap aldı
 insert into public.insight_rules (key, label, category, min_n, note, sort) values
-  ('group_gap', 'Geride kalan grup', 'product', 20, 'Bir grup ötekilerden belirgin düşük; aynı sorunun yan görünümleri tek öneri olur (örnek: gruptaki aile)', 220),
-  ('trend_down', 'Kötüye giden gösterge', 'risk', 20, 'Son 4 tam hafta, önceki 4 haftaya göre; kaynağıyla (örnek: aile)', 100),
-  ('week_break', 'Beklenmedik hafta', 'risk', 20, 'Son hafta, önceki 8 haftadan beklenen aralığın dışında ve kötü yönde (örnek: aile)', 105),
-  ('segment_risk', 'Uzaklaşan aileler', 'risk', 10, 'Aile grupları açıksa: 15-42 gündür girmeyen aile sayısı', 130),
-  ('nudge_weak', 'Etkisi görünmeyen hatırlatma', 'product', 100, 'Hatırlatma alanlar, almayan karşılaştırma grubundan daha çok adım atmıyor (örnek: gönderim)', 280),
-  ('coin_balance', 'Harcanmayan İnci', 'product', 20, 'Son 4 haftada harcanan, kazanılanın üçte birinden az (örnek: aile)', 285),
-  ('expert_lift', 'Uzmanı olan ailelerin farkı', 'revenue', 20, 'Uzmanı olan ailelerde kalıcılık ya da tamamlama belirgin yüksek (örnek: iki grupta da aile)', 320),
-  ('membership_gap', 'Üyelik ekranından dönen uzman', 'revenue', 20, 'Moyo Mercek üyelik ekranını açanların onda birinden azı satın aldı (örnek: uzman)', 330),
-  ('trend_good', 'İyiye giden gösterge', 'good', 20, 'Son 4 tam hafta, önceki 4 haftaya göre; kaynağıyla (örnek: aile)', 410),
-  ('rule_noise', 'Çok yararsız öneri üreten kural', 'fault', 4, 'Kararların yarısından çoğu "yararsız" (örnek: karar)', 90)
+  ('group_gap', 'Geride kalan grup', 'product', 20, 'Bir grup ötekilerden belirgin düşük; aynı sorunun yan görünümleri tek öneri olur (grupta en az {n} aile)', 220),
+  ('trend_down', 'Kötüye giden gösterge', 'risk', 20, 'Son 4 tam hafta, önceki 4 haftaya göre; kaynağıyla (en az {n} aile)', 100),
+  ('week_break', 'Beklenmedik hafta', 'risk', 20, 'Son hafta, önceki 8 haftadan beklenen aralığın dışında ve kötü yönde (en az {n} aile)', 105),
+  ('segment_risk', 'Uzaklaşan aileler', 'risk', 10, 'Aile grupları açıksa: 15-42 gündür girmeyen aile sayısı (en az {n} aile)', 130),
+  ('nudge_weak', 'Etkisi görünmeyen hatırlatma', 'product', 100, 'Hatırlatma alanlar, almayan karşılaştırma grubundan daha çok adım atmıyor (en az {n} gönderim)', 280),
+  ('coin_balance', 'Harcanmayan İnci', 'product', 20, 'Son 4 haftada harcanan, kazanılanın üçte birinden az (en az {n} aile)', 285),
+  ('expert_lift', 'Uzmanı olan ailelerin farkı', 'revenue', 20, 'Uzmanı olan ailelerde kalıcılık ya da tamamlama belirgin yüksek (iki grupta da en az {n} aile)', 320),
+  ('membership_gap', 'Üyelik ekranından dönen uzman', 'revenue', 20, 'Moyo Mercek üyelik ekranını açanların onda birinden azı satın aldı (en az {n} uzman)', 330),
+  ('trend_good', 'İyiye giden gösterge', 'good', 20, 'Son 4 tam hafta, önceki 4 haftaya göre; kaynağıyla (en az {n} aile)', 410),
+  ('rule_noise', 'Çok yararsız öneri üreten kural', 'fault', 4, 'Kararların yarısından çoğu "yararsız" (en az {n} karar)', 90)
 on conflict (key) do update set label = excluded.label, category = excluded.category, note = excluded.note, sort = excluded.sort;
 
 -- Grup ve göstergeye göre ne yapılacağı: kısa öneri, adımlar, hangi pencerenin işi
