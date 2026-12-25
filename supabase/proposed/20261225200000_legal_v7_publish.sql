@@ -80,6 +80,10 @@ begin
   -- Panel bölümlerinin yasal önkoşulu (A hâlleri). Bölümleri ayrıca owner panelden açar.
   update public.app_config set value = jsonb_set(value, '{legal_ready}', 'true'::jsonb, true) where key = 'panel_access';
   perform public.admin_log(owner, 'panel_access.legal_ready', 'config', 'panel_access', 'v7 metinleri yayında');
+  -- Rutin adından konu (ebeveyn aydınlatma 7-b, gizlilik 4. tablo). Davranış yazısı çevrilmez: topics_behavior_legal yazılmaz (hukuk_notlari AD).
+  insert into public.app_config(key, value) values ('analysis', '{"topics_routine_legal": true}'::jsonb)
+  on conflict (key) do update set value = jsonb_set(public.app_config.value, '{topics_routine_legal}', 'true'::jsonb, true), updated_at = now();
+  perform public.admin_log(owner, 'analysis.topics_routine_legal', 'config', 'analysis', 'v7: rutin adından konu metinde');
 
   -- Hata kaydının yasal önkoşulu (Moyo ve Moyo Mercek; 20261225160000_app_errors.sql). O dosyadan önce de çalışabilir:
   -- satır yoksa eklenir; o dosya kendi satırını "on conflict do nothing" ile yazdığı için bu değeri ezmez.
@@ -103,3 +107,4 @@ select d.key as metin, d.version as surum, d.status as durum,
    and d.status = 'published'
  order by d.key;
 select key as ayar, value -> 'legal_ready' as yasal_hazir from public.app_config where key in ('panel_access','app_errors') order by key;
+select value -> 'topics_routine_legal' as rutin_konu_yasal, value -> 'topics_behavior_legal' as davranis_konu_yasal from public.app_config where key = 'analysis';
