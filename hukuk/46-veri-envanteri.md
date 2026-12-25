@@ -172,6 +172,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `support_edits` | K13 | yazılı istekle yapılan destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); aile silinince değer ve kimlikler boşalır; 3 yıl |
 | `clinic_support_grants` | K13 | uzmanın kendi kaydı için desteğe verdiği 72 saatlik izin (öneri, kapalı); 3 yıl |
 | `clinic_support_edits` | K13 | uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); kayıt silinince boşalır; 3 yıl |
+| `child_analysis_consents` | K14 | ebeveynin çocuk bazında analiz izni (onay ve geri alma, metin sürümü; seçenek 1B, öneri, kapalı); hesap ya da çocuk silinince silinir |
 | `insight_rules` | — | öneri motorunun kural ayarları |
 | `insights` | — | öneri ve hata bulguları: yalnız toplam sayı, oran ve sistem adı; ad, başlık, ileti ve kişi kimliği yok |
 | `insight_runs` | — | öneri motorunun çalışma kaydı ve haftanın özeti, yalnız sayı ve oran |
