@@ -35,7 +35,7 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Mercek'i (ailelere dönük ekranlarda Moyo Uzman
 | 6 | Cloudflare | Alt işleyen | Alan adı ve DNS; ekip yönetim panelinin, Moyo Mercek web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin / destek sayfalarının barındırılması (destek formunun içeriği Cloudflare üzerinden geçer, orada saklanmaz); destek@ adresine gelen e-postaların Email Routing ile alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz) | Ekip paneli, Moyo Mercek ve Moyo Ebeveyn web sürümleri, moyoapp.com.tr ve mercek.moyoapp.com.tr sayfaları (/yasal, /destek dahil) | Küresel ağ | Kullanımda |
 | 7 | Google (Gmail SMTP) | Alt işleyen | Yalnız test dönemi e-postaları | Moyo Mercek (davet) | ABD | **Yalnız test; canlıdan önce kaldırılır** |
 | 8 | Google (Firebase Cloud Messaging, Google Play, Google ile giriş) | Bildirimde alt işleyen; Google Play satışında ve Google ile girişte bağımsız veri sorumlusu | Google ile giriş (isteğe bağlı; Moyo Ebeveyn ve Moyo Mercek, bütün sürümler); Android sürümünde anlık bildirim; Moyo Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma) | Moyo Ebeveyn, Moyo Mercek, Moyo Oyun (Android sürümü) | Küresel | Bildirim ve satış: Android sürümü yayına girince; Google ile giriş: açılınca |
-| 9 | Google (Google Analytics) | Alt işleyen | Tanıtım sitelerinde ziyaret ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr | ABD / İrlanda | **Şu an yüklenmez** |
+| 9 | Google (Google Analytics) | Alt işleyen | Tanıtım sitelerinde ziyaret ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr | ABD / İrlanda | **Şu an yüklenmez** |<!-- iç --><!-- GOOGLE ANALYTICS: Google ile Kurul standart sözleşmesi imzalanıp bildirilince üstteki cümle silinir, bu işaretler kaldırılır (hukuk_notlari AE) -->| 9 | Google (Google Analytics) | Alt işleyen | Tanıtım sitelerinde ziyaret ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr | ABD / İrlanda | Kullanımda (yalnız onayla) |<!-- /iç -->
 | 10 | Meta Platforms (Meta pikseli) | Alt işleyen | Tanıtım sitelerinde reklam ölçümü; yalnız çerez onayıyla | moyoapp.com.tr, mercek.moyoapp.com.tr (ana sayfalar) | ABD / İrlanda | **Şu an yüklenmez** |
 
 ## 3. Ayrıntılar
@@ -132,8 +132,8 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Çevrim içi tanımlayıcı (`_ga` çerezi), açılan sayfa, kaynak site, cihaz ve tarayıcı bilgisi; yalnız ziyaretçi çerez bandında onay verirse. Moyo uygulamalarının verisi ve çocuğa ait veri gönderilmez |
 | İlgili kişiler | Tanıtım sitelerini ziyaret eden ve onay veren yetişkinler |
 | Konum | ABD / İrlanda |
-| Aktarım güvencesi | Yüklenmeye başlamadan önce bu satıra yazılır |
-| Durum | **Şu an yüklenmez.** Kullanılmaya başlanırsa yalnız çerez onayıyla çalışır; ayrıntı Tanıtım Siteleri Çerez Politikası (`cerez-tanitim`) |
+| Aktarım güvencesi | Yüklenmeye başlamadan önce bu satıra yazılır |<!-- iç --><!-- GOOGLE ANALYTICS: Google ile Kurul standart sözleşmesi imzalanıp bildirilince üstteki cümle silinir, bu işaretler kaldırılır (hukuk_notlari AE) -->| Aktarım güvencesi | Kurul'un standart sözleşmesi (veri sorumlusundan veri işleyene); imza [TARİH], Kurul'a bildirim [TARİH] |<!-- /iç -->
+| Durum | **Şu an yüklenmez.** Kullanılmaya başlanırsa yalnız çerez onayıyla çalışır; ayrıntı Tanıtım Siteleri Çerez Politikası (`cerez-tanitim`) |<!-- iç --><!-- GOOGLE ANALYTICS: Google ile Kurul standart sözleşmesi imzalanıp bildirilince üstteki cümle silinir, bu işaretler kaldırılır (hukuk_notlari AE) -->| Durum | Kullanımda, yalnız çerez onayıyla; reklam kişiselleştirmesi ve Google sinyalleri kapalı; ayrıntı Tanıtım Siteleri Çerez Politikası (`cerez-tanitim`) |<!-- /iç -->
 
 ### 3.10 Meta Platforms (Meta pikseli), yalnız tanıtım siteleri
 

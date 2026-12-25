@@ -7,6 +7,11 @@
 > Yayın metni "---" çizgisinin altıdır. clinic-app `tools/cati-sayfa/cerez-metin.md` bu bölümün kopyasıdır, eşit tutulur (sayfa oradan üretilir).
 > 12 Aralık 2026: tutarlılık düzeltmeleri (sürüm v1 kaldı; araştırma hukuk/surumler/arastirma-2026-12-12.md, değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/): Google Analytics ve Meta pikselinin bugün yüklenmediği, çerezsiz sayımın IP kaydetmediği cümlesi ve dokunulan düğme türü, 4.3'teki dayanak yer tutucusu, 1.2'deki politika adı. clinic-app'teki kopya bu değişikliklerle eşitlenmeli (Moyo Mercek penceresi).
 
+> **Google Analytics açılınca (hukuk_notlari AE; yalnız Google ile standart sözleşme imzalanıp Kurul'a bildirildikten sonra):** yayın metninde şu iki yer değişir, sürüm v2 olur ve clinic-app kopyası eşitlenir (Moyo Mercek penceresi):
+> - 1. bölüm, "Google Analytics ve Meta pikseli şu an sitelerimizde yüklenmez…" maddesi yerine: "Google Analytics yalnız onayınızla yüklenir. Meta pikseli yüklenmez; kullanmaya başlarsak bu politikayı önce güncelleriz."
+> - 4.3 yerine: "4.3. Google Analytics verileri Türkiye dışında (Avrupa Birliği ve ABD) işlenir. KVKK md. 9'a göre süreklilik gösteren bir yurt dışı aktarım çerez onayına dayanamaz; bu yüzden Google ile Kurul'un ilan ettiği standart sözleşmeyi imzaladık ve imzadan sonra 5 iş günü içinde Kurul'a bildirdik. Meta için böyle bir sözleşme olmadığından Meta pikseli yüklenmez; ziyaretleri ayrıca çerezsiz sayımla ölçüyoruz."
+> - Çerez tablosundaki `_ga` satırı (13 ay) ve bant metni olduğu gibi kalır; Analiz kategorisindeki "Şu an yüklenmiyor." ibaresini `cerez.js` kimlik girilince kendisi kaldırır.
+
 ## Avukata sorular (hukuk_notlari.md X)
 
 1. **Yurt dışı aktarım (md. 9, 2024 değişikliği):** Google Analytics (Google, ABD/İrlanda) ve Meta pikseli (Meta Platforms Ireland, ABD) için dayanak: Kurul'un standart sözleşmesi imzalanıp 5 iş günü içinde bildirilmesi mi, yoksa çerez onayının "arızi aktarım" kapsamında açık rıza sayılması mı? Pratikte Google ve Meta Türkçe standart sözleşmeyi imzalamıyor (`hukuk/41` Sorular 1).
