@@ -63,7 +63,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `invite_codes` | K2 | 15 dakikalık aile/çocuk kodları |
 | `review_child_codes` | K2 | App Review için kalıcı inceleme kodu (yalnız inceleme ailesinin çocuğu; kullanım sayısı + son kullanım; SQL Editor'den açılır/kapanır) |
 | `child_goal_settings` | K3 | |
-| `tasks` | K3 | rutin ve adımlar (aile ve uzman arayüzünde "rutin / adım", oyunda "macera"); panel analizi rutin adını veritabanında kalıp eşleşmesiyle konuya çevirir (`analysis_topic`), ad dışarı çıkmaz; davranış yazısı çevrilmez (hukuk_notlari AD) |
+| `tasks` | K3 | rutin ve adımlar (aile ve uzman arayüzünde "rutin / adım", oyunda "macera"); panel analizi rutin adını veritabanında kalıp eşleşmesiyle konuya çevirir (`analysis_topic`), ad dışarı çıkmaz; davranış yazısı yalnız `davranis-konu-v1` açık rızası olan ebeveynin kayıtlarında çevrilir (Açık Rıza Metinleri 5; hukuk_notlari AD) |
 | `task_assignments` | K3 | |
 | `task_boosts` | K3 | |
 | `completions` | K3 | ebeveyn notu ve ret nedeni |

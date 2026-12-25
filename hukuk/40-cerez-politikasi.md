@@ -23,7 +23,7 @@
 
 ## 1. Kapsam ve veri sorumlusu
 
-1.1. Bu politika, İşleten ("biz"; `[ADRES]`; Moyo'yu işleten gerçek kişi, kimlik bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Moyo Mercek'in ve Moyo Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+1.1. Bu politika, İşleten ("biz"; Moyo'yu işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Moyo Mercek'in ve Moyo Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 1.2. Moyo Mercek'in ve Moyo Ebeveyn'in telefon ve tablet uygulamaları tarayıcı çerezi kullanmaz; uygulama içindeki veri saklama Uzman Aydınlatma Metni'nde (`aydinlatma-uzman`) ve Moyo Ebeveyn Aydınlatma Metni'nde (`aydinlatma-ebeveyn`) anlatılmıştır. Aile davet bağlantısının açılış sayfası (ebeveynlere yönelik) bu politikanın kapsamında değildir; bugünkü hâliyle çerez ya da tarayıcı depolaması kullanmaz. Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr`, `mercek.moyoapp.com.tr`) **Tanıtım Siteleri Çerez Politikası**'ndadır (`cerez-tanitim`).
 

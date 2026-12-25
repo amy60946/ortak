@@ -108,7 +108,7 @@
 
 > 25 Aralık 2026: Oguz Google Analytics'i kurmak istiyor (kimlik henüz girilmedi). Google, Analytics için Türkiye standart sözleşmesi sunmuyor (Ads veri işleme şartları v8.0, işleyen şartları v10, aktarım çerçeveleri sayfası 23 Ağustos 2025: Türkiye yok; yalnız Google Cloud DPA'sında "Turkish SCCs" var). Kimlik, sözleşme imzalanıp bildirilmeden girilmez; açılınca değişecek cümleler hazır (hukuk_notlari AE).
 
-Uygulamalarda reklam ağı, veri satışı, üçüncü taraf analiz SDK'sı **yok**. Profil çıkarma yok; v7 ile (yayımlanınca) yalnız aile grupları (kullanım günlerine göre, md. 5/2-f, panelde; fiyat, erişim ya da tanıtım farkı yok) ve seçenek 1B seçilirse ebeveynin ayrı açık rızasıyla çocuk bazında gidiş listeleri. Tanıtım siteleri ziyaretleri çerezsiz ve kişisiz toplu olarak sayar (sunucu işlevi `site-beacon` ve `public.site_track`, tablo `public.site_daily`; IP adresi ve tarayıcı parmak izi tutulmaz). Yapay zekâ hizmetine veri gönderilmiyor (belge ön kontrolü kendi sunucumuzda).
+Uygulamalarda reklam ağı, veri satışı, üçüncü taraf analiz SDK'sı **yok**. Profil çıkarma yok; v7 ile (yayımlanınca) yalnız aile grupları (kullanım günlerine göre, md. 5/2-f, panelde; fiyat, erişim ya da tanıtım farkı yok) ve ebeveynin ayrı açık rızasıyla çocuk bazında gidiş listeleri (1B, `cocuk-analiz-v1`); davranış yazısından konu yalnız ebeveynin ayrı açık rızasıyla (`davranis-konu-v1`; ekran ve izin defteri henüz yok). Tanıtım siteleri ziyaretleri çerezsiz ve kişisiz toplu olarak sayar (sunucu işlevi `site-beacon` ve `public.site_track`, tablo `public.site_daily`; IP adresi ve tarayıcı parmak izi tutulmaz). Yapay zekâ hizmetine veri gönderilmiyor (belge ön kontrolü kendi sunucumuzda).
 
 ## 6. Güvenlik
 
