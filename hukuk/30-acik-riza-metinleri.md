@@ -180,7 +180,7 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 ### 4.1 Kapsam
 
-Her ebeveynden, her çocuk için ayrı izin. Ailede bir ebeveyn izin vermezse ya da geri alırsa çocuk izlenmez (öteki ebeveyn izin vermiş olsa da). İzin, uygulamanın kullanılmasının şartı değildir.
+Her ebeveynden, her çocuk için ayrı izin. Ailede bir ebeveyn izin vermezse ya da geri alırsa çocuk izlenmez (öteki ebeveyn izin vermiş olsa da). Ekran, öteki ebeveynin izni eksikse bunu gösterir: "[Çocuğun adı] için izlemenin başlaması için öteki ebeveynin de izni gerekiyor." (`child_analysis_consent()` izin verilen her çocuk için `active` alanını döndürür; `active` yalnız ailedeki bütün ebeveynler izin verdiyse doğrudur. Ekran `active = false` iken bu cümleyi gösterir.) İzin, uygulamanın kullanılmasının şartı değildir.
 
 ### 4.2 Ekranda gösterilecek metin
 

@@ -8,6 +8,8 @@
 -- Değişen: aile grupları (md. 5/2-f), kimliksiz toplamlar (rutin ve davranış sayıları), destek için kayıtlara bakma
 --   ve yazılı istekle düzeltme, uzman kaydına uzmanın 72 saatlik izniyle erişim (seçenek 2A).
 -- Sonunda app_config.panel_access.legal_ready = true yazar: panel bölümlerini açan tek yol budur.
+-- Davranış kayıtlarının kimliksiz toplamı (app_config 'analysis' içinde behavior; önkoşul 20261225090000_analysis.sql) bu dosyada
+--   AÇILMAZ: metin kapsıyor, açma kararı Oguz'un (hukuk_notlari AD).
 -- Seçenek 1B ve 2B bu dosyada KAPALIDIR: yalnız seçilen B'nin metni yayına girdiyse aşağıdaki işaretli blok açılır.
 -- Taslaklardan biri yoksa hiçbir şey yapmadan durur; owner yoksa (test veritabanı) dokunmaz; ikinci kez çalışırsa
 -- "zaten yayında" der, değişiklik yapmaz.
