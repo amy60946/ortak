@@ -257,7 +257,7 @@ Kullanıcı isteği (20 Kasım 2026): App Store'u görmekten ödemeye kadar nere
 
 Zamanlama: `nudge_run()` (istemciye kapalı; `service_role` ve zamanlayıcı). pg_cron açıksa iş `nudge-run` her 15 dakikada (`7,22,37,52 * * * *`); `ops_health` "Zamanlayıcı" satırı bu işi de denetler.
 
-## Analiz ve öneriler (öneri `proposed/20261225090000_analysis.sql`, `proposed/20261225100000_insights.sql` ve `proposed/20261225105000_analysis_engine.sql`, 25 Aralık 2026; testler `test_analysis.sql`, `test_insights.sql`, `test_analysis_engine.sql`)
+## Analiz ve öneriler (öneri `migrations/20261225090000_analysis.sql`, `migrations/20261225100000_insights.sql` ve `migrations/20261225105000_analysis_engine.sql`, 25 Aralık 2026; testler `test_analysis.sql`, `test_insights.sql`, `test_analysis_engine.sql`)
 
 Kullanıcı isteği (24 Aralık 2026): panelden en alt kırılıma kadar elle analiz, arkada veriyi okuyup iş önerisi ve hata bildirimi üreten bir sistem. Plan: https://claude.ai/artifact/1yL5g3P6Pey14H4gvat1g4. Bu iki dosya **yalnız kimliksiz toplam** üretir ve bugünkü yasal metinlere uyar; aile grupları ve destek erişimi ayrı dosyada, yasal metin yayımlanana kadar kapalıdır.
 
@@ -306,7 +306,7 @@ Kayıt haftasına bağlı göstergelerde (kurulum, kalıcılık, satın alma) s�
 
 **Açma adımları (ertesi gün):** (1) PR ana dala alınır, panel kendiliğinden yayına çıkar. (2) SQL Editor'de adındaki sırayla dokuz dosya: `20261225090000_analysis`, `…100000_insights`, `…105000_analysis_engine`, `…110000_support_access`, `…120000_clinician_grants`, `…130000_panel_options`, `…140000_option_children`, `…150000_option_clinician_direct`, `…170000_platform_analysis`. Hepsi kapalı gelir. (3) Panel → Ayarlar → "Analiz ve öneriler" → Aç. (4) Öneriler → "Şimdi çalıştır". (5) Panel → Analiz → Veri haritası: okunan kayıtlar ve hazır olanlar. Davranış sayıları v7 metinleri yayımlanana kadar açılamaz. Kapatmak aynı düğmeyle; öneriler silinmez.
 
-### Platform analizi (öneri `proposed/20261225170000_platform_analysis.sql`, 25 Aralık 2026; test `test_platform_analysis.sql`; **kapalı gelir**, ana anahtar `analysis.on`)
+### Platform analizi (öneri `migrations/20261225170000_platform_analysis.sql`, 25 Aralık 2026; test `test_platform_analysis.sql`; **kapalı gelir**, ana anahtar `analysis.on`)
 
 Kullanıcı isteği (25 Aralık 2026): kullanıcı analizine ek olarak işlevlerin (rutin, hedef davranış ve ötekiler) ayrıntılı analizi, girdilerin kümelenmesi, toplu görünüm ve yorumdan öncelikli eylem planı. İleride öneri sisteminin kaynağı olacak; **şimdi değil**, hiçbir uygulama bu veriyi okumaz.
 
@@ -357,7 +357,7 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 
 **Örnek alınan yöntemler:** Pendo (işlev benimseme genişliği ve derinliği) https://www.pendo.io/glossary/feature-adoption/ · Productboard ("gizli değer": az benimsenen, çok tutulan işlev) https://www.productboard.com/skills/feature-usage-deep-dive · Contentsquare (bulma ile değer ayrımı) https://contentsquare.com/guides/product-adoption/feature/ · Intercom RICE https://intercom.com/blog/rice-simple-prioritization-for-product-managers/ · Amplitude Personas (kümeleme) https://amplitude.com/docs/analytics/charts/personas/personas-clustering. Kendiliğinden kümeleme yerine sabit sözlük seçildi: aynı girdi hep aynı konuya düşer, adı okunur ve metin dışarı çıkmaz.
 
-### Konu sınıflaması: sürümlü ve ölçülen (öneri `proposed/20261225180000_topic_versions.sql`, `proposed/20261225181000_topic_data.sql`, 25 Aralık 2026; test `test_topic_versions.sql`)
+### Konu sınıflaması: sürümlü ve ölçülen (öneri `migrations/20261225180000_topic_versions.sql`, `migrations/20261225181000_topic_data.sql`, 25 Aralık 2026; test `test_topic_versions.sql`)
 
 - Kurallar sürüm sürüm `topic_versions` tablosunda durur; yazılmış sürüm değişmez (tetikleyici engeller), düzeltme yeni sürümdür. Aynı anda tür başına (rutin, davranış) tek sürüm yayındadır.
 - Kaynak dosyalar `veri/konu_kurallari.json` ve `veri/konu_deneme_seti.json`; SQL'i `python3 tools/konu_sql.py` üretir. Deneme setindeki 806 metnin hepsini biz yazdık, hiçbir ailenin yazısı yoktur. Setin `check` yarısı kural yazılırken okunmaz; panelde görünen doğruluk odur.
@@ -376,7 +376,7 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 | `admin_topic_try(p_kind, p_text, p_icon)` | owner | deneme kutusu; yazılan saklanmaz |
 | `admin_topic_behaviors()` | owner | davranış konuları (kilit açıkken; yalnız sayı) |
 
-### Kullanım alışkanlıkları (öneri `proposed/20261225190000_usage_habits.sql`, 25 Aralık 2026; test `test_usage_habits.sql`; Analiz ana anahtarıyla açılır)
+### Kullanım alışkanlıkları (öneri `migrations/20261225190000_usage_habits.sql`, 25 Aralık 2026; test `test_usage_habits.sql`; Analiz ana anahtarıyla açılır)
 
 - `admin_usage(p_app, p_weeks, p_fresh)` (owner; `parent` / `child` / `clinic`; 4 ya da 12 tam hafta). Hesap: Moyo'da aile, Oyun'da çocuk, Mercek'te uzman. Deneme hesapları sayılmaz.
 - Her satır (`usage_items()`): kullanan hesapların payı, önceki döneme göre değişim ve rastlantı olasılığı, kullanan hesap başına haftada kaç kez ve kaç gün, ikinci bir hafta daha kullananlar, kayıttan ilk kullanıma gün, ekran için "oturum burada bitti" payı, 12 haftalık gidiş.
@@ -385,7 +385,7 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 - Giriş düzeni: haftalık etkin hesap, giriş ve süre, haftada kaç gün, gün × saat dilimi, ekrandan ekrana yol. Moyo'da ayrıca rutin gidişi ve öne çıkan konu, hazır paket ve (ad okuma açıksa) bizim hazır rutinlerimiz. Moyo Oyun'da ayrıca hangi küçük oyunun kaç çocuk tarafından oynandığı (`game.play`). Ailenin yazdığı rutin adı hiçbir zaman dönmez.
 - Sonuç `usage_cache`'te gün boyu durur (yalnız toplamlar). Yük: 3 bin etkin aile ve 926 bin olayla yerel denemede 23 saniye, ikinci açılış anında.
 
-### Aşamalı huni (öneri `proposed/20261225200000_funnel_stages.sql`, 25 Aralık 2026; test `test_funnel_stages.sql`)
+### Aşamalı huni (öneri `migrations/20261225200000_funnel_stages.sql`, 25 Aralık 2026; test `test_funnel_stages.sql`)
 
 - `admin_funnel_stages(p_product, p_from, p_to)` (bütün roller; `parent` / `clinic` / `child`). Aşamalar: Kazanım, Kayıt, Kurulum, İlk değer, Alışkanlık, Ödeme, Kalıcı. Mercek ödemeden 90 gün sonrasına, Moyo ve Oyun 8. haftada hâlâ rutin yapılmasına kadar iner. Moyo'nun ödeme adımları `billing.enforce` açılınca görünür.
 - `n` = bu adıma ya da sonrasına ulaşan, `did` = adımı kendisi yapan. `pass` = önceki adıma ulaşanlardan geçenler; "2. hafta" gibi süreli adımda yalnız süresi dolanlar sayılır (`can`). Önceki dönem, kendisi aynı yaştayken ölçülür; böylece yeni dönem haksız yere kötü görünmez.
@@ -394,7 +394,7 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 - Çocuk: yalnız toplam, 5'in katına yuvarlı, 10'dan küçük sayı ve fark yok, kişi listesi yok. `admin_funnel_stage_people` yalnız Moyo ve Mercek içindir, ad göstermez.
 - Eski `admin_funnel` ve `admin_kpi_funnel` durur; panel yeni işlev kurulana kadar onları gösterir.
 
-## Aile grupları ve destek erişimi (öneri `proposed/20261225110000_support_access.sql` ve `proposed/20261225120000_clinician_grants.sql`, 25 Aralık 2026; testler `test_support_access.sql`, `test_clinician_grants.sql`)
+## Aile grupları ve destek erişimi (öneri `migrations/20261225110000_support_access.sql` ve `migrations/20261225120000_clinician_grants.sql`, 25 Aralık 2026; testler `test_support_access.sql`, `test_clinician_grants.sql`)
 
 Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek için admin gerekçeyle kaydı görsün ve düzeltsin; düzeltmeyi müşteri e-postayla yazılı istesin, yazı kayıtta kalsın; kimlikli gruplama. **Üç bölüm de kapalı gelir.** `app_config.panel_access.legal_ready` yalnız yeni yasal metinlerin yayın SQL'inde `true` olur; panelden konamaz. O olmadan hiçbir bölüm açılamaz (hint `legal_pending`).
 
@@ -420,7 +420,7 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 
 **Açmadan önce:** yeni yasal metinler yayında (`legal_ready`), Moyo Mercek'te izin düğmesi (Klinik penceresi: `support_grant_create`, `support_grant_revoke`, `support_grants_mine`), Moyo ve Moyo Mercek'te "Destek tarafından düzeltildi (tarih)" satırı (`support_edited_at`).
 
-## İki kararın A ve B hâlleri (karar 25 Aralık 2026: ikisi de; öneri `proposed/20261225130000_panel_options.sql`, `…140000_option_children.sql`, `…150000_option_clinician_direct.sql`, 25 Aralık 2026; testler `test_option_children.sql`, `test_option_clinician_direct.sql`)
+## İki kararın A ve B hâlleri (karar 25 Aralık 2026: ikisi de; öneri `migrations/20261225130000_panel_options.sql`, `…140000_option_children.sql`, `…150000_option_clinician_direct.sql`, 25 Aralık 2026; testler `test_option_children.sql`, `test_option_clinician_direct.sql`)
 
 Oguz, 25 Aralık 2026: önce iki kararın A ve B hâli de geliştirildi, aynı gün **ikisinin de canlıya alınmasına** karar verildi ("1-2 a-b ve varsa dahası"). A hâlleri yukarıdaki bölümdür. B hâlleri `app_config.panel_options` altında ayrı ayrı durur; her biri **kendi** yasal metnini ister (`legal`, yalnız o metnin yayın SQL'i yazar) ve ayrıca açılır (`on`). Metni yayımlanana kadar panelden açılamaz.
 

@@ -1,4 +1,4 @@
--- Seçenek 1B: çocuk bazında liste (supabase/proposed/20261225140000_option_children.sql). run.sh çalıştırır.
+-- Seçenek 1B: çocuk bazında liste (supabase/migrations/20261225140000_option_children.sql). run.sh çalıştırır.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
