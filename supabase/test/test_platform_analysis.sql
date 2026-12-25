@@ -154,6 +154,7 @@ select tst.check(not exists (select 1 from pg_proc p join pg_namespace n on n.oi
   and p.prosrc ~ '\mb\.(behavior|antecedent|consequence|audio_path)\M'), 'hiçbir analiz işlevi davranış yazısını okumaz');
 
 -- 8. Küçük kutu gizleme: toplamdan çıkarılarak bulunamaz
+begin;   -- tc "on commit drop": aynı işlemde okunur
 drop table if exists pg_temp.tw;
 create temp table tw (r text, c text, who uuid);
 insert into tw select 'x', 'a', tst.u(n) from generate_series(1, 40) n;
@@ -167,6 +168,7 @@ select tst.check((select string_agg(c, '' order by c) from tc where hid and r = 
 select tst.check((select count(*) from tc where hid and r = 'y') = 0, 'küçük kutu yoksa hiçbir şey gizlenmez');
 select tst.check((select string_agg(c, '' order by c) from tc where hid and r = 'z') = 'fgh', 'iki gizli kutu aynı 6 aileyse birlikte de küçük sayılır');
 drop table tw;
+commit;
 
 -- 9. Uzman gerektiren işlevde taban yalnız uzmanı olan aileler (harita ile grup tablosu aynı)
 insert into public.app_events (user_id, app, event, platform, app_version, occurred_at)
