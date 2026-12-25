@@ -1,4 +1,4 @@
--- Yıllık üyelik yenileme bilgisi: kim girer, bir kez gider, belirsiz gönderim aynı kimlikle denenir (proposed/20261225180000_renewal_notice.sql)
+-- Yıllık üyelik yenileme bilgisi: kim girer, bir kez gider, belirsiz gönderim aynı kimlikle denenir (migrations/20261225180000_renewal_notice.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$
