@@ -391,6 +391,33 @@ ClinicApp olayları (7 Aralık 2026; yeni görünüm: çekmece, yan panel, açı
 
 ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu indirme bağlantısı paylaşım menüsüyle), `device.download_here` ("Bu cihaza indir"), `device.code_qr` (giriş kodunun QR'ı açıldı), `device.more` (bağlı çocukta "Başka bir cihaza da kur"), `settings.password` (şifre değişti), `settings.feedback` (Aile › Hesap › Geri bildirim gönder; destek sayfası açıldı, 15 Aralık 2026).
 
+### 9.1 Uygulama hata kaydı (öneri `proposed/20261225160000_app_errors.sql`, 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
+
+> Oguz onayladı (25 Aralık 2026): Sentry gibi yeni bir şirket yerine kendi hata kaydımız. Amaç: Moyo ya da Moyo Mercek'te bir ekran bozulunca panelde görmek. Panel tarafı `admin.md` "Uygulama hata kaydı", sabit değerler `durumlar.md` P25.
+
+**Ne gönderilir:** `track_app_errors(p_app, p_platform, p_errors)`; `p_app` `parent` / `clinic`, `p_platform` `ios` / `android` / `web`, `p_errors` en çok 20 satır:
+`{"day", "version", "build", "os", "screen", "kind", "cls", "place"}`. Hepsi hatanın **olduğu andaki** değerdir (gönderim sonraki açılışta olabilir).
+
+| Alan | Uygulama nereden alır |
+|---|---|
+| `day` | Türkiye günü `YYYY-AA-GG`. Saat gönderilmez |
+| `version`, `build` | Mağaza sürümü ve derleme numarası. Web'de `build` = yayın günü `YYYYAAGG` (derlerken yazılır). Okunamazsa `build` 0 |
+| `os` | Yalnız ana sürüm: iOS `parseInt(Platform.Version)`, Android `Platform.constants.Release`'in ilk sayısı (API düzeyi değil). Web'de gönderilmez |
+| `screen` | O an açık ekranın adı, parametresiz; yalnız `app_error_screens()` listesindekiler (Moyo: rota adı, Türkçe harfsiz `Uzmanim`, `Gelisim`; Mercek: `clients`, `client_report` …). Liste dışı `other` yazılır; yeni ekran eklenince liste küçük bir SQL ile uzar |
+| `kind` | `screen` = `ScreenGuard` yakaladı; `uncaught` = yakalanmamış hata (`ErrorUtils.setGlobalHandler`, web'de `error` ve `unhandledrejection`; önceki işleyici çağrılmaya devam eder); `server` = beklenmeyen sunucu hatası |
+| `cls` | `error.name` listedeyse o; değilse `other`. Sunucu çağrısında `timeout` (57014, 408, 504, iptal), `permission` (42501, 401, 403), `missing` (PGRST202, PGRST205, 42883, 42P01, 404), `invalid` (22…, 23…, 400, 422), `rate_limit` (429), `server` (kalanlar) |
+| `place` | Kendi kodumuzdaki ilk işlev ya da bileşen adı (`RoutineCard`, `saveTask`); React ve React Native adları ve `anonymous` atlanır. Sunucu çağrısında işlevin ya da tablonun adı, Edge Function için `edge_<ad>` (tire yerine alt çizgi) |
+
+**Gönderilmez:** hata iletisi (`error.message`), yığının kendisi, adres ve parametre, istek ya da yanıt içeriği, ekran görüntüsü, kullanıcı / aile / çocuk / danışan / klinik / oturum / cihaz kimliği. Sunucu başka alan gelse de okumaz; IP yazmaz.
+
+**Kurallar**
+1. Bayrak `app_errors` (`client_config().flags`; yoksa kapalı). Kapalıyken uygulama hiçbir şey biriktirmez ve göndermez; bekleyen kuyruğu siler.
+2. Aynı hata (`kind` + `cls` + `place` + `screen`) bir açılışta **bir kez** gönderilir; sayaç bu yüzden "kaç açılışta görüldü" demektir.
+3. Önce cihaza yazılır (en çok 20 satır), sonra gönderilir: uygulama kapanırsa kayıt sonraki açılışta gider. Girişten önceki hata girişten sonra gider. 7 günden eski satır atılır. Dönüş ne olursa olsun (0 dahil) gönderilen satır silinir; yalnız bağlantı hatasında kalır.
+4. Bağlantı yokluğu ve sunucunun bilerek döndürdüğü iletiler (P0001, "kota doldu" gibi) hata sayılmaz, gönderilmez. Kaydın kendi hatası kaydedilmez ve kullanıcıya gösterilmez.
+5. İşlev adları korunmalı: mağaza derlemelerinde korunur (Hermes, `--minify false`). **Web'de** Metro ayarına `keep_fnames` ve `keep_classnames` konur; yoksa adlar her yayında değişir ve her hata yeni sayılır.
+6. "Bu ekran açılamadı" ekranı ve metni değişmez.
+
 ## 10. Uzman başlatır: aile davet bağlantısı (`migrations/20261026100000_family_invite_links.sql`, uygulandı 26 Ekim 2026)
 
 Karar (kullanıcı isteği 26 Ekim): akışı uzman başlatır. Uzman isterse önce takip planını (hedefler + aile programı) kurar, sonra aileye **bağlantı** gönderir (WhatsApp / e-posta / SMS / kopyala). Aile bağlantıdan ParentApp'i yükler, kayıt olur; uzman kendiliğinden tanımlıdır. Çocuk verisi yine **ebeveynin çocuk seçip onay vermesiyle** paylaşılır (rıza kuralı değişmedi).
