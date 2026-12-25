@@ -137,6 +137,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `family_subscriptions` | K11 | |
 | `billing_subscriptions` | K11 | |
 | `billing_events` | K11 | |
+| `renewal_notices` | K11 | yıllık üyelik yenileme bilgisinin gönderim kaydı: abonelik, dönem sonu, gönderim zamanı; adres ve içerik yok; abonelikle silinir (öneri `20261225180000`) |
 | `billing_checkouts` | K11 | |
 | `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`) |
 | `app_events` | K12 | |

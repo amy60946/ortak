@@ -267,6 +267,8 @@ Paketler: **Bireysel** (`solo`, 1 uzman) ve **Klinik** (`clinic`, ekip dahil en 
 | `clinics.billing_period`, `period_end`, `billing_source` (`app_store`/`iyzico`/`manual`), `auto_renew` | Üyelik dönemi | Sunucu | K (`clinician_me`) |
 | `billing_plans` | Paket kataloğu: `id` (`solo_monthly`, `solo_yearly`, `clinic_monthly`, `clinic_yearly`), `package`, `period`, `seat_limit`, `price_try` (KDV dahil), `apple_product_id` (`com.clinicapp.uzman.<paket>.<dönem>`), `iyzico_plan_ref` | service role (SQL Editor) | K (yalnız `active`) |
 | `billing_subscriptions` | Mağaza/iyzico aboneliği ↔ klinik: `source` + `external_id` (App Store `originalTransactionId` / iyzico abonelik referansı) tekil; `status` (`active`/`canceled`/`expired`/`refunded`/`pending`), `period_end`, `auto_renew` | yalnız `billing_apply` | kimse (RLS açık, politika yok) |
+| `billing_subscriptions.paid_amount`, `paid_currency`, `next_plan_id` (öneri, 25 Aralık 2026) | Son olağan ödemenin tutarı; bekleyen plan değişikliği | `billing_price_note` (`billing-webhook`) | kimse |
+| `renewal_notices` (öneri, 25 Aralık 2026) | Yıllık yenileme bilgisi gönderim kaydı: abonelik başına tek satır (`period_end`, `claimed_at`, `sent_at`); e-posta adresi yok; abonelikle silinir. `renewal_notice_due/take/done/kick`, saatlik iş `renewal-notice` | `renewal-notice` (service role) | kimse |
 | `billing_checkouts` | Web ödeme oturumu (iyzico token → klinik, paket); tek kullanımlık | Edge Function | kimse |
 | `billing_events` | Ödeme günlüğü | `billing_apply` | kimse; `analytics.clinic_billing` görünümü SQL Editor'den |
 
