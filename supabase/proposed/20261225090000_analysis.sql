@@ -5,6 +5,7 @@
 --   sayılar 5'e yuvarlanır, tarih haftaya yuvarlanır, en çok üç süzgeç; süzgecin dışında kalan küçük grup da korunur.
 -- * Tanışma yanıtları ve uzmana bildirilen davranış olayları (behavior_incidents) hiç okunmaz.
 -- * Ebeveynin kendi davranış kaydı (abc_events) yalnız app_config.analysis.behavior = true iken (metin v7 yayımlanınca).
+-- * KAPALI gelir: app_config.analysis.on = true olana kadar hiçbir sorgu çalışmaz (panel › Ayarlar › Bölümler).
 -- Uygulama: Supabase → SQL Editor → tamamı → Run. Tekrar çalıştırılabilir. Test: supabase/test/test_analysis.sql
 -- =====================================================================
 
@@ -70,7 +71,7 @@ create trigger families_internal_drop after delete on public.families for each r
 drop trigger if exists clinics_internal_drop on public.clinics;
 create trigger clinics_internal_drop after delete on public.clinics for each row execute function public.internal_account_drop('clinic');
 
-insert into public.app_config (key, value) values ('analysis', '{"min_cell": 10, "behavior": false}'::jsonb) on conflict (key) do nothing;
+insert into public.app_config (key, value) values ('analysis', '{"on": false, "min_cell": 10, "behavior": false}'::jsonb) on conflict (key) do nothing;
 
 -- Eşik ayardan yükseltilebilir, 10'un altına inemez
 create or replace function public.analysis_min_cell()
@@ -85,27 +86,72 @@ returns boolean language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.analysis_behavior_on() from public, anon, authenticated;
 
+-- Ana anahtar: kapalıyken ekranlar, okuma ve gece motoru çalışmaz
+create or replace function public.analysis_on()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select coalesce((select (value -> 'on') = 'true'::jsonb from public.app_config where key = 'analysis'), false)
+$$;
+revoke execute on function public.analysis_on() from public, anon, authenticated;
+create or replace function public.analysis_gate()
+returns void language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.analysis_on() then
+    raise exception 'Analiz kapalı: Ayarlar''dan açılır' using errcode = 'P0001', hint = 'analysis_off';
+  end if;
+end $$;
+revoke execute on function public.analysis_gate() from public, anon, authenticated;
+
+-- on: ekranlar ve gece motoru. behavior: davranış kaydı sayıları; yalnız yeni yasal metin yayındaysa (panel_access.legal_ready)
+create or replace function public.admin_analysis_switch(p_key text, p_on boolean, p_reason text)
+returns void language plpgsql security definer set search_path = '' as $$
+declare me uuid := public.admin_require(array['owner']); v jsonb;
+begin
+  if p_key is null or p_key not in ('on', 'behavior') or p_on is null then raise exception 'Geçersiz istek'; end if;
+  if p_key = 'behavior' and p_on and not coalesce((select (value -> 'legal_ready') = 'true'::jsonb from public.app_config where key = 'panel_access'), false) then
+    raise exception 'Yeni yasal metinler yayımlanmadan açılamaz' using errcode = 'P0001', hint = 'legal_pending';
+  end if;
+  select value into v from public.app_config where key = 'analysis' for update;
+  update public.app_config set value = v || jsonb_build_object(p_key, p_on), updated_at = now() where key = 'analysis';
+  perform public.admin_log(me, 'analysis.switch', 'config', 'analysis.' || p_key, p_reason, jsonb_build_object('on', v -> p_key), jsonb_build_object('on', p_on));
+end $$;
+revoke execute on function public.admin_analysis_switch(text, boolean, text) from public, anon;
+grant execute on function public.admin_analysis_switch(text, boolean, text) to authenticated;
+
 -- Göstergeler ve izinli kırılımlar (panel ve sunucu aynı listeyi kullanır)
 create or replace function public.analysis_metrics()
 returns table (metric text, label text, unit text, agg text, who text, dims text[])
 language sql immutable set search_path = '' as $$
   values
     ('routine_rate', 'Rutin tamamlama oranı', 'pct', 'ratio', 'family',
-      array['week','month','weekday','part','age_band','skill','difficulty','kids','tenure','linked']),
+      array['week','month','weekday','part','age_band','skill','difficulty','kids','tenure','linked','plan']),
     ('routine_done', '"Yaptım" sayısı', 'count', 'sum', 'family',
-      array['week','month','weekday','hour','part','age_band','skill','difficulty','kids','tenure','linked']),
+      array['week','month','weekday','hour','part','age_band','skill','difficulty','kids','tenure','linked','plan']),
     ('declined_rate', '"Yapamam" oranı', 'pct', 'ratio', 'family',
       array['week','month','weekday','part','age_band','skill','difficulty','kids','tenure','linked']),
     ('declined_reasons', '"Yapamam" nedenleri', 'count', 'sum', 'family',
       array['kind','week','month','weekday','part','age_band','skill','difficulty','kids','tenure']),
     ('approval_hours', 'Onay süresi (ortanca)', 'hours', 'median', 'family',
       array['week','month','weekday','hour','part','skill','kids','tenure']),
+    ('approval_late', 'Bir günden geç onay oranı', 'pct', 'ratio', 'family',
+      array['week','month','weekday','hour','part','skill','kids','tenure']),
     ('reward_requests', 'Ödül istekleri', 'count', 'sum', 'family',
       array['week','month','weekday','kind','age_band','kids','tenure']),
+    ('coin_flow', 'İnci hareketi', 'count', 'sum', 'family',
+      array['kind','week','month','age_band','kids','tenure','plan']),
+    ('new_families', 'Yeni aile', 'people', 'people', 'family',
+      array['week','month','weekday','kids','linked','plan']),
+    ('activation', 'İlk 7 günde kurulum', 'pct', 'ratio', 'family',
+      array['kind','week','month','kids']),
+    ('retention', 'Kalıcılık (geri dönen aile)', 'pct', 'ratio', 'family',
+      array['kind','month','week','kids','linked','plan']),
+    ('premium_rate', 'Satın alan aile oranı', 'pct', 'ratio', 'family',
+      array['month','week','kids','linked']),
     ('active_families', 'Etkin aile', 'people', 'people', 'family',
-      array['week','month','weekday','app','platform','version','kids','tenure','linked']),
+      array['week','month','weekday','app','platform','version','kids','tenure','linked','plan']),
     ('feature_use', 'Moyo özellik kullanımı', 'people', 'people', 'family',
-      array['kind','week','month','platform','version','kids','tenure']),
+      array['kind','week','month','platform','version','kids','tenure','plan']),
+    ('nudge_open', 'Hatırlatmaya dokunma oranı', 'pct', 'ratio', 'family',
+      array['kind','week','month','weekday','kids','tenure']),
     ('suggestion_accept', 'Uzman önerisinin kabul oranı', 'pct', 'ratio', 'family',
       array['week','month','skill','difficulty','age_band','kids','tenure']),
     ('clinic_active', 'Etkin uzman', 'people', 'people', 'clinician',
@@ -121,7 +167,8 @@ create or replace function public.admin_analysis_catalog()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
   perform public.admin_require(array['owner']);
-  return jsonb_build_object('min_cell', public.analysis_min_cell(), 'metrics', (
+  return jsonb_build_object('on', public.analysis_on(), 'min_cell', public.analysis_min_cell(),
+    'nudges', (select jsonb_object_agg(r.key, r.label) from public.nudge_rules r where r.product = 'parent'), 'metrics', (
     select jsonb_agg(jsonb_build_object('metric', m.metric, 'label', m.label, 'unit', m.unit, 'who', m.who, 'dims', m.dims,
                                         'locked', m.metric = 'behavior_count' and not public.analysis_behavior_on()))
       from public.analysis_metrics() m));
@@ -146,12 +193,13 @@ begin
         cross join lateral generate_series(greatest(p_from, t.start_date, (t.created_at at time zone tz)::date)::timestamp,
                                            least(p_to, coalesce(t.end_date, p_to), (now() at time zone tz)::date - 1)::timestamp, interval '1 day') g(d)
         left join public.completions c on c.task_id = t.id and c.child_id = a.child_id and c.date = g.d::date
-       where public.task_occurs_on(t, g.d::date);
-  elsif p_metric in ('routine_done', 'declined_rate', 'declined_reasons', 'approval_hours') then
+       where (t.recurring and t.repeat_kind = 'daily') or public.task_occurs_on(t, g.d::date);   -- her gün olanda başlangıç/bitiş yukarıda; işlev çağrısı pahalı
+  elsif p_metric in ('routine_done', 'declined_rate', 'declined_reasons', 'approval_hours', 'approval_late') then
     return query
       select c.family_id, c.child_id, c.date, extract(hour from c.child_done_at at time zone tz)::integer,
              case p_metric when 'declined_rate' then (c.status = 'declined')::integer::numeric
                            when 'approval_hours' then (extract(epoch from c.reviewed_at - c.child_done_at) / 3600)::numeric
+                           when 'approval_late' then (c.reviewed_at - c.child_done_at > interval '24 hours')::integer::numeric
                            else 1::numeric end,
              1::numeric, t.skill, a.difficulty, t.day_part,
              case when p_metric = 'declined_reasons' then coalesce(c.decline_reason, 'none') end, null::text, null::text, null::text
@@ -162,6 +210,7 @@ begin
          and case p_metric when 'routine_done' then c.status in ('pending', 'approved')
                            when 'declined_reasons' then c.status = 'declined'
                            when 'approval_hours' then c.reviewed_by is not null and c.reviewed_at >= c.child_done_at
+                           when 'approval_late' then c.reviewed_by is not null and c.reviewed_at >= c.child_done_at
                            else true end;
   elsif p_metric = 'reward_requests' then
     return query
@@ -169,6 +218,51 @@ begin
              null::text, null::text, null::text, r.status, null::text, null::text, null::text
         from public.reward_requests r
        where (r.created_at at time zone tz)::date between p_from and p_to;
+  elsif p_metric = 'coin_flow' then   -- kazanılan ve harcanan İnci; miktarın kendisi, yön kind'da
+    return query
+      select l.family_id, l.child_id, (l.created_at at time zone tz)::date, null::integer, abs(l.amount)::numeric, 1::numeric,
+             null::text, null::text, null::text, l.reason, null::text, null::text, null::text
+        from public.coin_ledger l where (l.created_at at time zone tz)::date between p_from and p_to;
+  elsif p_metric = 'new_families' then
+    return query
+      select f.id, null::uuid, (f.created_at at time zone tz)::date, null::integer, 1::numeric, 1::numeric,
+             null::text, null::text, null::text, null::text, null::text, null::text, null::text
+        from public.families f where (f.created_at at time zone tz)::date between p_from and p_to;
+  elsif p_metric = 'activation' then   -- gün = kayıt günü; yalnız ilk 7 günü dolan aile. Adımlar birbirinden bağımsız sayılır
+    return query
+      select f.id, null::uuid, f.since, null::integer, s.ok::integer::numeric, 1::numeric,
+             null::text, null::text, null::text, s.k, null::text, null::text, null::text
+        from (select x.id, x.created_at, (x.created_at at time zone tz)::date as since from public.families x) f
+       cross join lateral (values
+         ('1_child', exists (select 1 from public.children c where c.family_id = f.id and c.created_at < f.created_at + interval '7 days')),
+         ('2_routine', exists (select 1 from public.tasks t where t.family_id = f.id and t.created_at < f.created_at + interval '7 days')),
+         ('3_game', exists (select 1 from public.children c join public.activity_days y on y.user_id = c.user_id and y.app = 'child'
+                             where c.family_id = f.id and y.day <= f.since + 6)),
+         ('4_done', exists (select 1 from public.completions c where c.family_id = f.id and c.status <> 'declined' and c.child_done_at < f.created_at + interval '7 days')),
+         ('5_approve', exists (select 1 from public.completions c where c.family_id = f.id and c.reviewed_by is not null and c.reviewed_at < f.created_at + interval '7 days'))) s(k, ok)
+       where f.since between p_from and least(p_to, (now() at time zone tz)::date - 8);
+  elsif p_metric = 'retention' then   -- gün = kayıt günü; o hafta içinde Moyo'yu en az bir gün açan aile. Yalnız haftası dolan aile
+    return query
+      select f.id, null::uuid, f.since, null::integer,
+             (exists (select 1 from public.profiles p join public.activity_days y on y.user_id = p.id and y.app = 'parent'
+                       where p.family_id = f.id and y.day between f.since + 7 * w.n - 7 and f.since + 7 * w.n - 1))::integer::numeric, 1::numeric,
+             null::text, null::text, null::text, 'w' || lpad(w.n::text, 2, '0'), null::text, null::text, null::text
+        from (select x.id, (x.created_at at time zone tz)::date as since from public.families x) f
+       cross join (values (2), (4), (8), (12)) w(n)
+       where f.since between p_from and p_to and f.since + 7 * w.n - 1 < (now() at time zone tz)::date;
+  elsif p_metric = 'premium_rate' then   -- gün = kayıt günü; mağazadan ya da webden üyelik başlatmış aile (elle verilen sayılmaz). Kayıttan 14 gün geçmiş olmalı
+    return query
+      select f.id, null::uuid, f.since, null::integer,
+             (exists (select 1 from public.family_subscriptions s where s.family_id = f.id and s.source <> 'manual' and (s.plan = 'premium' or s.started_at is not null)))::integer::numeric,
+             1::numeric, null::text, null::text, null::text, null::text, null::text, null::text, null::text
+        from (select x.id, (x.created_at at time zone tz)::date as since from public.families x) f
+       where f.since between p_from and least(p_to, (now() at time zone tz)::date - 14);
+  elsif p_metric = 'nudge_open' then
+    return query
+      select p.family_id, null::uuid, l.day, null::integer, (l.opened_at is not null)::integer::numeric, 1::numeric,
+             null::text, null::text, null::text, l.rule_key, null::text, null::text, null::text
+        from public.nudge_log l join public.profiles p on p.id = l.user_id
+       where l.product = 'parent' and l.result = 'sent' and l.day between p_from and least(p_to, (now() at time zone tz)::date - 2);
   elsif p_metric = 'active_families' then
     return query
       select coalesce(p.family_id, c.family_id), c.id, d.day, null::integer, 1::numeric, 1::numeric,
@@ -215,19 +309,68 @@ begin
 end $$;
 revoke execute on function public.analysis_facts(text, date, date) from public, anon, authenticated;
 
+create or replace function public.analysis_hour(p_hr integer)
+returns text language sql immutable set search_path = '' as $$
+  select case when p_hr is null then null when p_hr < 6 then '00-06' when p_hr < 9 then '06-09' when p_hr < 12 then '09-12'
+              when p_hr < 15 then '12-15' when p_hr < 18 then '15-18' when p_hr < 21 then '18-21' else '21-24' end
+$$;
+revoke execute on function public.analysis_hour(integer) from public, anon, authenticated;
+
+-- Ham satır + bütün kırılımlar (istemciye kapalı). Ekip ve deneme hesapları burada düşer. Aile bilgisi bir kez hesaplanır, satıra eklenir.
+create or replace function public.analysis_wide(p_metric text, p_from date, p_to date)
+returns table (who uuid, child uuid, day date, num numeric, den numeric, week text, month text, weekday text, hour text, part text, skill text,
+               difficulty text, kind text, app text, platform text, version text, age_band text, kids text, tenure text, linked text, plan text)
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  tz constant text := 'Europe/Istanbul';
+  w text := (select x.who from public.analysis_metrics() x where x.metric = p_metric);
+  need_plan boolean := (select 'plan' = any (x.dims) from public.analysis_metrics() x where x.metric = p_metric);
+begin
+  if w = 'family' then
+    return query
+      with skip as materialized (
+        select i.id from public.internal_accounts i where i.kind = 'family'
+        union select p.family_id from public.profiles p join public.admin_users a on a.user_id = p.id where p.family_id is not null
+      ), fam as materialized (
+        select f.id, (f.created_at at time zone tz)::date as since, case when k.n >= 3 then '3+' else coalesce(k.n, 0)::text end as kids, l.spans,
+               case when need_plan then public.family_access_of(f.id) ->> 'state' end as plan
+          from public.families f
+          left join (select c.family_id, count(*) as n from public.children c group by 1) k on k.family_id = f.id
+          left join (select x.family_id, range_agg(daterange((x.consent_at at time zone tz)::date, (x.revoked_at at time zone tz)::date)) as spans
+                       from public.clinic_links x where x.consent_at is not null and (x.revoked_at is null or x.revoked_at >= x.consent_at) group by 1) l on l.family_id = f.id
+         where f.id not in (select s.id from skip s)
+      ), kid as materialized (select c.id, coalesce(c.age_band, public.suggest_age_band(c.birthday)) as band from public.children c)
+      select r.who, r.child, r.day, r.num, r.den, (r.day - (extract(isodow from r.day)::integer - 1))::text, to_char(r.day, 'YYYY-MM'), extract(isodow from r.day)::text,
+             public.analysis_hour(r.hr), r.part, r.skill, r.difficulty, r.kind, r.app, r.platform, r.version, kid.band, fam.kids,
+             case when r.day - fam.since < 7 then '1' when r.day - fam.since < 28 then '2' when r.day - fam.since < 91 then '3' else '4' end,
+             case when coalesce(fam.spans @> r.day, false) then 'yes' else 'no' end, fam.plan
+        from public.analysis_facts(p_metric, p_from, p_to) r join fam on fam.id = r.who left join kid on kid.id = r.child;
+  else
+    return query
+      with ok as materialized (
+        select c.id, (c.created_at at time zone tz)::date as since from public.clinicians c where not public.is_internal('clinic', c.clinic_id))
+      select r.who, r.child, r.day, r.num, r.den, (r.day - (extract(isodow from r.day)::integer - 1))::text, to_char(r.day, 'YYYY-MM'), extract(isodow from r.day)::text,
+             public.analysis_hour(r.hr), r.part, r.skill, r.difficulty, r.kind, r.app, r.platform, r.version, null::text, null::text,
+             case when r.day - ok.since < 7 then '1' when r.day - ok.since < 28 then '2' when r.day - ok.since < 91 then '3' else '4' end, null::text, null::text
+        from public.analysis_facts(p_metric, p_from, p_to) r join ok on ok.id = r.who;
+  end if;
+end $$;
+revoke execute on function public.analysis_wide(text, date, date) from public, anon, authenticated;
+
 -- Sorgu. Dönüş: {metric, label, unit, who, by, split, from, to, min_cell, blocked, total {value, people, hidden}, rows [{b, s, value, people, hidden}]}
 -- people 5'e aşağı yuvarlanır. blocked = süzgeç küçük bir grubu ele verir ya da toplamda yeterli aile yok (rows boş).
 create or replace function public.admin_analysis(p_metric text, p_by text, p_split text default null,
                                                  p_filters jsonb default '{}'::jsonb, p_from date default null, p_to date default null)
-returns jsonb language plpgsql security definer set search_path = '' as $$
+returns jsonb language plpgsql security definer set search_path = '' set statement_timeout = '50s' as $$   -- varsayılan 8 sn büyük tabloda yetmez
 declare
   m record;
   f jsonb := coalesce(p_filters, '{}'::jsonb);
   k integer := public.analysis_min_cell();
   today date := (now() at time zone 'Europe/Istanbul')::date;
-  d0 date; d1 date; key text; n integer; i integer; tot numeric; res jsonb; blocked boolean := false;
+  d0 date; d1 date; key text; keys text[]; n integer; i integer; tot numeric; res jsonb; blocked boolean := false;
 begin
   perform public.admin_require(array['owner']);
+  perform public.analysis_gate();
   select * into m from public.analysis_metrics() x where x.metric = p_metric;
   if not found then raise exception 'Gösterge bulunamadı'; end if;
   if p_metric = 'behavior_count' and not public.analysis_behavior_on() then
@@ -250,44 +393,32 @@ begin
   d1 := least(d1 + (7 - extract(isodow from d1)::integer), today);
   if d1 - d0 > 371 then raise exception 'Aralık en çok bir yıl olabilir'; end if;
 
+  -- en çok üç süzgeç f1..f3 sütununda; kırılım adları yukarıda izinli listeyle doğrulandı
+  select array_agg(x.dim order by x.dim) into keys from jsonb_object_keys(f) x(dim);
   drop table if exists pg_temp.analysis_rows;
-  create temp table analysis_rows on commit drop as
-    select r.who, r.num, r.den,
-           jsonb_strip_nulls(jsonb_build_object(
-             'week', to_char(date_trunc('week', r.day::timestamp), 'YYYY-MM-DD'),
-             'month', to_char(r.day, 'YYYY-MM'),
-             'weekday', extract(isodow from r.day)::text,
-             'hour', case when r.hr is null then null when r.hr < 6 then '00-06' when r.hr < 9 then '06-09' when r.hr < 12 then '09-12'
-                          when r.hr < 15 then '12-15' when r.hr < 18 then '15-18' when r.hr < 21 then '18-21' else '21-24' end,
-             'part', r.part, 'skill', r.skill, 'difficulty', r.difficulty, 'kind', r.kind,
-             'app', r.app, 'platform', r.platform, 'version', r.version,
-             'age_band', coalesce(c.age_band, public.suggest_age_band(c.birthday)),
-             'kids', case when m.who = 'family' then case when q.kids >= 3 then '3+' else q.kids::text end end,
-             'tenure', case when r.day - o.since < 7 then '1' when r.day - o.since < 28 then '2' when r.day - o.since < 91 then '3' else '4' end,
-             'linked', case when m.who = 'family' then case when exists (
-                 select 1 from public.clinic_links l where l.family_id = r.who and (l.consent_at at time zone 'Europe/Istanbul')::date <= r.day
-                    and (l.revoked_at is null or (l.revoked_at at time zone 'Europe/Istanbul')::date > r.day)) then 'yes' else 'no' end end)) as dims
-      from public.analysis_facts(p_metric, d0, d1) r
-      left join public.children c on c.id = r.child
-      left join lateral (select count(*) as kids from public.children x where m.who = 'family' and x.family_id = r.who) q on true
-      left join lateral (select (case when m.who = 'family' then (select x.created_at from public.families x where x.id = r.who)
-                                      else (select x.created_at from public.clinicians x where x.id = r.who) end at time zone 'Europe/Istanbul')::date as since) o on true
-     where case when m.who = 'family' then not public.is_internal('family', r.who)
-                else not exists (select 1 from public.clinicians x where x.id = r.who and public.is_internal('clinic', x.clinic_id)) end;
+  create temp table analysis_rows (who uuid, num numeric, den numeric, b text, s text, f1 text, f2 text, f3 text) on commit drop;
+  execute format('insert into pg_temp.analysis_rows select r.who, %s, %s, coalesce(r.%I, ''-''), %s, %s, %s, %s from public.analysis_wide($1, $2, $3) r %s',
+      case when m.agg = 'median' then 'r.num' else 'sum(r.num)' end, case when m.agg = 'median' then 'r.den' else 'sum(r.den)' end, p_by,
+      case when p_split is null then '''''::text' else format('coalesce(r.%I, ''-'')', p_split) end,
+      case when keys[1] is null then 'null::text' else format('coalesce(r.%I, '''')', keys[1]) end,
+      case when keys[2] is null then 'null::text' else format('coalesce(r.%I, '''')', keys[2]) end,
+      case when keys[3] is null then 'null::text' else format('coalesce(r.%I, '''')', keys[3]) end,
+      case when m.agg = 'median' then '' else 'group by 1, 4, 5, 6, 7, 8' end) using p_metric, d0, d1;
 
   -- süzgecin dışında kalan 1..k-1 aile varsa sonuç o küçük grubu ele verir
-  for key in select jsonb_object_keys(f) loop
+  for i in 1..coalesce(array_length(keys, 1), 0) loop
     select count(distinct r.who) into n from pg_temp.analysis_rows r
-     where r.dims @> (f - key) and coalesce(r.dims ->> key, '') <> (f ->> key);
+     where (keys[1] is null or (r.f1 = f ->> keys[1]) = (i <> 1)) and (keys[2] is null or (r.f2 = f ->> keys[2]) = (i <> 2))
+       and (keys[3] is null or (r.f3 = f ->> keys[3]) = (i <> 3));
     if n between 1 and k - 1 then blocked := true; end if;
   end loop;
-  delete from pg_temp.analysis_rows r where not r.dims @> f;
+  delete from pg_temp.analysis_rows r where r.f1 <> f ->> keys[1] or r.f2 <> f ->> keys[2] or r.f3 <> f ->> keys[3];
   select count(distinct r.who) into n from pg_temp.analysis_rows r;
   if n < k then blocked := true; end if;
 
   drop table if exists pg_temp.analysis_cells;
   create temp table analysis_cells on commit drop as
-    select coalesce(r.dims ->> p_by, '-') as b, case when p_split is null then '' else coalesce(r.dims ->> p_split, '-') end as s,
+    select r.b, r.s,
            count(distinct r.who)::integer as people,
            case m.agg when 'ratio' then round(100 * sum(r.num) / nullif(sum(r.den), 0))
                       when 'sum' then round(sum(r.num) / 5) * 5
