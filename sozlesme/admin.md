@@ -284,7 +284,7 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 |---|---|---|
 | `admin_panel_access()` / `admin_panel_access_set(key, on, reason)` | owner | Bölümlerin durumu; aç/kapat (`segments`, `support`, `clinician`) |
 | `admin_segments()` / `admin_segment_families(segment, limit, offset)` | owner | Gruplar ve sayıları; grubun aileleri (kayda yazılır) |
-| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | 60 dakikalık erişim |
+| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | 60 dakikalık erişim. Her açılış ailedeki ebeveynlere bildirilir |
 | `admin_support_data(access)` | owner | Destek görünümü, düzeltme şartlarının durumu ve geçmiş düzeltmeler |
 | `admin_support_fields()` | owner | Düzeltilebilen alanlar |
 | `admin_support_edit(access, entity, id, field, old, new, read, reason)` | owner | Tek alan düzeltir; ekrandaki eski değer değişmişse yazmaz (hint `edit_conflict`) |

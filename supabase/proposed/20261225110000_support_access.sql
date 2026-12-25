@@ -231,6 +231,11 @@ begin
   values (p_family, r.id, r.ref, who, coalesce(p_behavior, false), me, left(btrim(coalesce(p_reason, '')), 500)) returning id into aid;
   perform public.admin_log(me, 'support.access_open', 'family', p_family::text, p_reason, null,
                            jsonb_build_object('ref', r.ref, 'behavior', coalesce(p_behavior, false), 'access', aid));
+  -- ailedeki her ebeveyne haber (aydınlatma 5.9: "her açılış size bildirilir"); gerekçe yazılmaz
+  insert into public.notifications (user_id, app, kind, title, body, data, family_id)
+  select p.id, 'parent', 'admin_message', 'Destek ekibi kayıtlarını açtı',
+         'Bir destek talebi için ailenin kayıtlarına 60 dakikalığına bakılıyor. Talep no: ' || r.ref || '. Sorun varsa destek@moyoapp.com.tr adresine yaz.',
+         '{"from": "admin"}'::jsonb, p_family from public.profiles p where p.family_id = p_family;
   return aid;
 end $$;
 revoke execute on function public.admin_support_access_open(uuid, text, boolean, text) from public, anon;

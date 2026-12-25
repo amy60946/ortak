@@ -164,6 +164,7 @@ select tst.fails_with($$select public.admin_support_edit(tst.acc(), 'behavior', 
 reset role;
 select tst.check((select support_edited_at is not null and intensity = 2 and consequence = '' from public.abc_events where id = tst.u(301)), 'davranış kaydında destek işareti');
 select tst.check((select count(*) from public.notifications where user_id = tst.u(1) and title = 'Kaydın düzeltildi') = 2, 'ebeveyne her erişimde bir bildirim');
+select tst.check((select count(*) from public.notifications where user_id = tst.u(1) and title = 'Destek ekibi kayıtlarını açtı') = 2 and not exists (select 1 from public.notifications where body ~ 'düzeltme isteği'), 'her açılış aileye bildirilir, gerekçe yazılmaz');
 select tst.check(not exists (select 1 from public.admin_audit where action like 'support.%' and (coalesce(after::text, '') || coalesce(before::text, '')) ~ 'Eda|Ada|GİZLİ|Anne'), 'denetim kaydında değer yok');
 select tst.check((select count(*) from public.support_edits where confirm_message = tst.u(605)) = 8, 'dayandığı onay iletisi kayıtlı');
 select tst.check(jsonb_array_length(public.data_export_of(tst.u(1)) #> '{destek_duzeltmeleri,duzeltmeler}') = 8 and public.data_export_of(tst.u(2)) #> '{destek_duzeltmeleri,duzeltmeler}' = '[]', 'KVKK dökümünde ebeveynin kendi düzeltmeleri');
