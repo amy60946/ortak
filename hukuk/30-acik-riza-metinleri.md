@@ -1,8 +1,9 @@
 # Moyo Ebeveyn Açık Rıza Metinleri
-| Anahtar | — (her rıza kendi anahtarıyla: `uzman-paylasim-v1`, `uzman-gecis-v1`) | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | — (her rıza kendi anahtarıyla: `uzman-paylasim-v2`, `uzman-gecis-v1`) | Sürüm | v4 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v3 yayında) |
 | Nerede | Moyo Ebeveyn (ParentApp): uzman davet ekranı, çocuk seçme ekranı ve Uzmanım bölümü | Dayanak | KVKK md. 3/1-a (açık rıza tanımı), md. 4, 5/1, 6/3-a, 10, 11; Aydınlatma Yükümlülüğü Tebliği (aydınlatma ile rıza ayrı yapılır); Kurul'un açık rıza rehberi |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §3. Kaynak maddeler: `sozlesme/hukuk_notlari.md` B (ürün adı ve iş nesnesi adı dışında aynen korundu), E, F, I4–I5; akışlar `sozlesme/akislar.md` 5.3, 10, 11. Ekran metinleri uygulamanın diliyle ("sen"), rıza cümleleri birinci tekil şahısla (B'deki gibi) yazıldı. Hukuki görüş değildir.
+> 24 Aralık 2026 (v4 taslağı, `hukuk_notlari` AB): 1. bölüm `uzman-paylasim-v2`: "Yapamam" yanıtları ve nedeni, davranış kaydındaki ses kaydı, mesajlardaki fotoğraf ve sesler açıkça yazıldı; başka çocuk ekleme aynı ekranla. Yayımlanmadı; Oguz onayı bekler.
 >
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Eski 1. bölüm "Sağlık yanıtları" (`saglik-yanit-v1`, tanı ve ilaç soruları) 14 Kasım 2026'da kaldırıldı (`migrations/20261114200000_intake_observation_owner.sql`; eski yanıtlar silindi, `intake_answers.consent_version` doldurulmuyor); bölümler yeniden numaralandı (2 → 1, 3 → 2). Ekibin tanışma yanıtlarını görmesi bu metinden çıktı (o anlatım yalnız eski 1. bölümdeydi; kişi bazında yalnız panel sahibi görür, `hukuk_notlari.md` M4). Paylaşım kapsamı "uygulamada bıraktığın kayıtlar" diye yazıldı ve davranış olayları, ebeveyn eğitimi yanıtları, ders uygulama günleri, randevu yanıtları eklendi (`akislar.md` 20, 22–24). Rıza metinlerinde (E uyarısı, B metni) yalnız ürün adı ve iş nesnesi adı güncellendi; sürüm adları değişmedi (`hukuk_notlari.md` 27a).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): `uzman-paylasim-v1` ile devam (C.12); 1.1 "ne paylaşılır / paylaşılmaz" listesi ve rıza cümlesi Ebeveyn Aydınlatma Metni 5.3 ile aynı kapsama getirildi; 1.2'deki belge rozeti çıktı (belge yükleme kaldırıldı); "Haklar" adresi `destek@` (tek iletişim adresi).
@@ -12,10 +13,11 @@
 ## Kısaca
 
 - Bu metin **açık rıza metnidir.** Aydınlatma Metni ayrı bir metindir ve senden onay istemez. Rızanı ayrı bir ekranda, ayrı bir beyanla verirsin.
-- Bu iki onay **isteğe bağlıdır.** Vermezsen Moyo Ebeveyn'i kullanmaya devam edersin.
+- Bu onaylar **isteğe bağlıdır.** Vermezsen Moyo Ebeveyn'i kullanmaya devam edersin.
 - Onay kutuları **hiçbir zaman önceden işaretli gelmez.** Her onay kendi ekranında, kendi metniyle sorulur.
-- **Uzmanla paylaşım:** yalnız seçtiğin uzman ve seçtiğin çocuk. Paylaşılanlar uygulamada bıraktığın kayıtlardır. Uzman kayıtları yalnız okur.
+- **Uzmanla paylaşım:** yalnız seçtiğin uzman ve seçtiğin çocuk. Paylaşılanlar uygulamada bıraktığın ve "Takip Bilgileri" diye tek tek sayılan kayıtlardır. Uzman kayıtları yalnız okur.
 - **Önceki uzman kayıtları:** yeni uzmana yalnız okunur açılır; önceki uzmanın adı gizlenir.
+- **Tanışmadaki dokuz soru:** çocuğun bir uzmanla çalışıp çalışmadığı ve geçen haftaki bazı davranışların sıklığı yalnız onay verirsen sorulur ve saklanır; vermezsen atlanır.
 - Her onayı **istediğin an geri alırsın;** erişim hemen biter.
 - Hangi rızayı ne zaman verdiğin, metnin sürümüyle birlikte kaydedilir.
 
@@ -23,48 +25,52 @@
 
 ## Bütün rıza ekranları için ortak kurallar
 
-1. Rıza ekranından **önce**, aynı ekranın üstünde kısa bir aydınlatma kutusu ve "Aydınlatma Metni'nin tamamı" bağlantısı (`aydinlatma-ebeveyn`) gösterilir. Aydınlatmayı okumak rıza sayılmaz. Kısa bilgi kutusu Aydınlatma Metni'nin bu konuya ilişkin özetidir; ayrıntı tekrar edilmez, tam metne bağlantı verilir. Kısa bilgi kutusu ile rıza beyanı ekranda ayrı başlıkla durur.
+1. Aydınlatma ile açık rıza **ayrı** düzenlenir. Bu rızaların konusu olan işleme Ebeveyn Aydınlatma Metni'nde (`aydinlatma-ebeveyn`, 5.3) anlatılır; metin kayıt sırasında gösterilir ve Aile › Hesap › Yasal ve gizlilik'te her zaman açıktır. Rıza ekranı ayrıca bir aydınlatma kutusu ya da bağlantı göstermek zorunda değildir; rıza cümlesi neyin, kimle ve ne için paylaşıldığını kendi içinde söyler; tanımlı bir terim kullanıyorsa tanımı ve geri alma yolu onay kutusundan önce bir dokunuşla açılır. Aydınlatmayı okumak rıza sayılmaz.
 2. Onay kutusu **önceden işaretli gelmez.** Onay düğmesi kutu işaretlenmeden açılmaz.
 3. Ret ya da vazgeç seçeneği onay düğmesi kadar görünür olur. Her ekranda şu cümle bulunur: **"Reddetmen uygulamayı kullanmanı engellemez."**
 4. Rıza, Kullanım Koşulları onayının içine gömülmez; hizmet koşulu yapılmaz.
 5. Onayın sürümü, onaylayan ebeveyn ve zaman kaydedilir. **Ekrandaki metin değişirse sürüm adı da değişir** (`…-v2`); sistem hangi sürümün onaylandığını tutar.
 6. Geri alma yolu her zaman uygulamanın içindedir ve onay vermek kadar kolaydır. Geri alma, o ana kadar yapılan işlemleri geçersiz kılmaz.
-7. Her rıza **tek ve belirli bir konuya** ilişkindir (1. ve 2. bölüm ayrı sorulur), **bilgilendirmeye dayanır** (kısa bilgi kutusu ve tam aydınlatma bağlantısı) ve **özgür iradeyle** verilir (isteğe bağlıdır, hizmet koşulu yapılmaz, vermemenin bir sonucu yoktur).
+7. Her rıza **tek ve belirli bir konuya** ilişkindir (1. ve 2. bölüm ayrı sorulur), **bilgilendirmeye dayanır** (daha önce verilen Aydınlatma Metni ve konusunu, alıcısını ve amacını kendi içinde söyleyen rıza cümlesi) ve **özgür iradeyle** verilir (isteğe bağlıdır, hizmet koşulu yapılmaz, vermemenin bir sonucu yoktur).
 
 ---
 
 ## 1. Uzmanla paylaşım
-| Anahtar | uzman-paylasim-v1 | Sürüm | v1 | Durum | Yürürlükte |
-| Nerede | Moyo Ebeveyn › bekleyen davet ekranı ("[Uzman], [çocuk] ([yaş grubu]) için seni davet etti. Bilgiler doğru mu?") ve Uzmanım › kod gir › çocuk seçme ekranı | Dayanak | KVKK md. 5/1, md. 6/3-a, md. 3/1-a, md. 10 |
+| Anahtar | uzman-paylasim-v2 | Sürüm | v2 | Durum | Yürürlükte (önceki onaylar `uzman-paylasim-v1` adıyla kayıtlı kalır) |
+| Nerede | Moyo Ebeveyn › bekleyen davet ekranı ("[Uzman], [çocuk] ([yaş grubu]) için seni davet etti. Bilgiler doğru mu?") Uzmanım › kod gir › çocuk seçme ekranı ve Uzmanım › [uzman] › başka çocuk ekleme (aynı ekran, o çocuk seçili açılır) | Dayanak | KVKK md. 5/1, md. 6/3-a, md. 3/1-a, md. 10 |
 
-### 1.1 Önce gösterilecek kısa aydınlatma
+### 1.1 Bu paylaşımın aydınlatması (özet) ve "Takip Bilgileri" tanımı
 
-> **Uzmanla paylaşım hakkında kısa bilgi**
-> - **Kim işler:** Moyo'yu işleten `[AD SOYAD]`; paylaşınca çocuğunun kayıtları seçtiğin uzmanın kliniğinde (Moyo Uzman) de görünür.
-> - **Neden:** uzmanın çocuğunun takibini yapabilmesi.
-> - **Ne paylaşılır:** uygulamada bıraktığın kayıtlar: çocuğun profil bilgileri; rutinleri, adımları ve atamaları; "Yaptım" kayıtları ve onay ve ret kararların; davranış kayıtları ve ses kayıtları; uzmanın tanımladığı hedef davranışlar için bildirdiğin davranış olayları; randevulara verdiğin yanıt ve notun; takip planı uygulama kayıtların; rutin ve adım önerilerine kararların. Paylaşımdan önceki rutin ve davranış kayıtlarının geçmişi de görünür.
-> - **Ne paylaşılmaz:** mesajlarınız, İnci (oyun içi puan) ve Güneş Taşı hareketleri, ödüller, oyun kaydı, tanışma yanıtların, kendi seçtiğin dersler.
-> - **Kim görür:** davet eden uzman, kliniğin sahibi ve sahibin bu paylaşımı atadığı ekip üyeleri. Uzman kayıtları yalnız okur, değiştiremez.
-> - **Ne kadar:** sen durdurana kadar. Durdurunca uzmanın erişimi hemen biter; o uzmanla yürüttüğün olay bildirimi ve randevular da kapanır. Uzmanın o güne kadar yazdığı kendi notları ve hedefleri kliniğin kayıtlarında kalır.
-> - **Haklar:** `destek@moyoapp.com.tr`. [Aydınlatma Metni'nin tamamı]
+Paylaşımın aydınlatması Ebeveyn Aydınlatma Metni 5.3'tedir ve kayıt sırasında gösterilir; rıza ekranında ayrıca gösterilmez. Rıza cümlesindeki **"Takip Bilgileri"** terimi 5.3'teki "Ne görür" listesidir. Liste **kapalıdır**: "bunlarla sınırlı olmamak üzere" gibi açık uçlu bir ifade kullanılmaz (Kişisel Verileri Koruma Kurulu, 20.05.2020, 2020/404: sayılan veriler "dahil olmak üzere ancak bunlarla sınırlı olmaksızın" denen metinde kapsam muğlak kaldığı için açık rıza geçerli sayılmadı). Uzmanın okuduğu her yeni kayıt türü önce 5.3'e, bu tanıma ve Uzman Hizmet Sözleşmesi 7.5'e yazılır, rıza sürümü değişir ve onay yeniden alınır; ancak ondan sonra uygulamada uzmana açılır.
 
-### 1.2 Ekranda gösterilecek tam metin
+Rıza cümlesindeki "açık rıza" sözcükleri altı çizili bir bağlantıdır; dokununca, onay kutusundan önce, aşağıdaki ayrıntı açılır:
 
-Üst bölüm (bugünkü ekran): **"[Unvan] [Uzman adı] ([Klinik adı]), [çocuğun adı] ([yaş grubu]) için seni davet etti. Bilgiler doğru mu?"** Ad ve yaş grubu düzenlenebilir; ailede başka çocuk varsa onlar da işaretlenebilir. Uzman hakkında doğrulama ya da rozet bilgisi gösterilmez.
+> **Takip Bilgileri:** Çocuğunun takibi için uzmanla paylaşılan bilgilerdir. Yalnız aşağıda "Uzman görür" altında yazanları kapsar.
+> - **Kim görür:** [Uzman adı] ve kliniğindeki yetkili kişiler (klinik sahibi ve görevlendirdiği ekip).
+> - **Uzman görür:** çocuğun profil bilgileri (ad ya da takma ad, simge, yaş grubu; girdiysen doğum günü ve cinsiyet) ve ailedeki ebeveynlerin adı; rutinler, adımlar ve atamalar, adımların durumu ve saati, değişiklik geçmişiyle (geri alma ve "Tekrar dene" dahil); "Yaptım" ve "Yapamam" yanıtları, "Yapamam" nedeni (çocuk seçtiyse); onay ve ret kararların (verdiğin Güneş Taşı sayısı dahil), adıma eklediğin not ve "Motive etmek ne kadar zordu?" yanıtın; davranış kayıtları, uzmanının istediği hedef davranışlar için bildirdiğin olaylar ve "Bugün olmadı" işaretlerin; davranış kaydına senin eklediğin sesli notlar (Moyo kendiliğinden ses kaydetmez; mikrofon yalnız sen kayda bastığında açılır); randevulara verdiğin yanıt ve notun; takip planında uyguladığın günler, zorluk, engel ve notların, uzmanının önerdiği derslerde uyguladığın günler; uzmanının rutin ve adım önerilerine verdiğin kararlar; paylaşımdan önceki rutin ve davranış geçmişi.
+> - **Uzman görmez:** mesajlar (içindeki fotoğraf ve sesler dahil), çocuğunun profil fotoğrafı, İnci hareketleri, Güneş Taşı bakiyesi ve harcamaları, ödüller, oyun kaydı, tanışma yanıtların, kendi seçtiğin dersler.
+> - **Uzman ne yapabilir:** bu kayıtları değiştiremez; sana öneri, takip planı, randevu ve rapor gönderebilir. Önerileri eklemek senin kararın.
+> - **Paylaşımı durdurma:** istediğin an Uzmanım bölümünden durdurabilirsin; erişim hemen biter, uzmanın kendi notları onda kalır.
+> - **Uzmanın kimliği:** Moyo uzmanın kimliğini ve mesleki yetkisini doğrulamaz; davet edenin uzmanın olduğundan emin ol. (Davetsiz eklemede son cümle çıkar.)
 
-Uyarı (`hukuk_notlari.md` E; yalnız ürün adı güncellendi):
+### 1.2 Ekranda gösterilecek metin
 
-> Moyo uzmanların kimliğini ve mesleki belgelerini doğrulamaz. Çocuğunun bilgilerini paylaşmadan önce bu uzmanı gerçek hayatta tanıdığından ve davetin ondan geldiğinden emin ol. Emin değilsen paylaşma; uzmanını bildiğin bir yoldan arayıp sor. Paylaşımı istediğin an Uzmanım bölümünden durdurabilirsin.
+Üst bölüm: uzman kartı (unvan, uzman adı, klinik adı) ve çocuk seçimi. Ad ve yaş grubu düzenlenebilir; ailede başka çocuk varsa onlar da işaretlenebilir. Uzman hakkında doğrulama ya da rozet bilgisi gösterilmez.
 
-Açık rıza beyanı (rıza cümlesi, yeni):
+Açık rıza cümlesi (ekranda açık duran tek rıza metni):
 
-> *Çocuğum [seçilen çocukların adları] ile ilgili, uygulamada bıraktığım ve yukarıda yazan kayıtların, takibini yapabilmesi için [unvan] [uzman adı] ve onun kliniğinde bu paylaşımı görmeye yetkili kişilerle (klinik sahibi ve onun görevlendirdiği ekip üyeleri) yalnız okunur olarak paylaşılmasına açık rıza veriyorum. Mesajlarımız, İnci ve Güneş Taşı hareketleri, ödüller, oyun kaydı, tanışma yanıtlarım ve kendi seçtiğim dersler paylaşılmaz. Paylaşımı Uzmanım bölümünden istediğim an durdurabilirim; durdurduğumda erişim hemen sona erer.*
+> *[Çocuğun adı, tamlayan ekiyle] takibi için Takip Bilgileri'ni [uzman adı] ve kliniğiyle paylaşmaya **açık rıza** veriyorum.*
+
+Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". "Takip Bilgileri" ve "açık rıza" sözcüklerinin ikisi de 1.1'deki ayrıntıyı açar.
+
+Bu cümle konuyu (çocuğun takibi için paylaşım), kapsamı (tanımlı ve kapalı Takip Bilgileri) ve alıcıyı (adı yazılı uzman ve kliniği) kendi içinde söyler (KVKK md. 3/1-a); kapsamın tamamı onaydan önce bir dokunuşta açıktır.
 
 ### 1.3 Onay kutusu ve düğmeler
 
 - ☐ **Bu uzmanı tanıyorum ve çocuğun velisiyim (yasal temsilcisiyim).** (`hukuk_notlari.md` E, aynen)
 - Düğme: **"Onayla ve paylaş"** — kutu işaretlenmeden açılmaz. Düğmeye basmak, üstteki rıza cümlesinin onayıdır.
 - Alt bağlantı: **"Bu davet bana ait değil"**.
+- Aynı uzmana sonradan başka bir çocuk eklenirken de bu ekran, o çocuk seçili olarak açılır (rıza cümlesi, ayrıntı, onay kutusu ve düğme aynen); ayrı bir kısa soru kullanılmaz. Bu durumda alt bağlantı **"Vazgeç"**tir; ret cümlesi aynen durur.
 - Çocuk daha önce başka bir uzmanla paylaşıldıysa aynı ekranda, **ayrı ve işaretsiz** olarak 2. bölümdeki seçenek çıkar.
 
 ### 1.4 Ret ya da vazgeç sonucu
@@ -73,6 +79,7 @@ Açık rıza beyanı (rıza cümlesi, yeni):
 
 - **"Bu davet bana ait değil":** davet kapanır; uzmana "Aile davetini kabul etmedi" bildirimi gider; uzmanın girdiği çocuk bilgisi ve taslak plan silinir. Hiçbir kayıt paylaşılmaz.
 - **Ekrandan çıkmak:** paylaşım olmaz. Davet, ailene bağlıysa 30 gün içinde yeniden açılabilir; süre dolunca uzmanın girdiği bilgiler silinir.
+- **"Vazgeç" (başka çocuk eklerken):** o çocuk paylaşılmaz; daha önce paylaştığın çocuklar etkilenmez.
 
 ### 1.5 Geri alma
 
@@ -81,16 +88,18 @@ Açık rıza beyanı (rıza cümlesi, yeni):
 <!-- iç -->
 ### 1.6 Kayıt ve sürüm
 
-`clinic_links.consent_version`, `consent_by`, `consent_at`. Bugün `uzman-paylasim-v1` adıyla yalnız uyarı (E) ve onay kutusu kaydediliyor. Bu taslak ekrana rıza cümlesini ve kısa aydınlatmayı ekliyor. Sürüm `uzman-paylasim-v1` kalır; bu metin v1'in kapsamıdır ve 1.1'deki liste Ebeveyn Aydınlatma Metni 5.3 ile aynıdır.
+`clinic_links.consent_version`, `consent_by`, `consent_at`. 24 Aralık 2026'dan sonra verilen onaylar `uzman-paylasim-v2` adıyla kaydedilir (Moyo davet ekranı; önceki onaylar v1 adıyla kalır). v2'de ekranda yalnız 1.2'deki tek cümle, veli onay kutusu, "Onayla ve paylaş" düğmesi, ret cümlesi ve "Bu davet bana ait değil" bağlantısı açık durur; "Takip Bilgileri" ve "açık rıza" sözcükleri 1.1'deki ayrıntıyı açar (Oguz kararı 24 Aralık 2026: ayrı "Ayrıntılı liste" satırı yok, kısa bilgi kutusu ve uyarı ayrıntıya taşındı). v2 henüz canlıda olmadığı için bu son biçim de v2 adıyla kaydedilir. Uygulamadaki karşılığı parent-app `src/data/clinicTexts.ts` (`shareConsent`, `shareDetails`); 1.1, Ebeveyn Aydınlatma Metni 5.3 ve Uzman Hizmet Sözleşmesi 7.5 aynı listeyi söyler.
 
 <!-- /iç -->
 ---
 
 ## 2. Önceki uzman kayıtlarının yeni uzmana açılması
 | Anahtar | uzman-gecis-v1 | Sürüm | v1 | Durum | Yürürlükte |
-| Nerede | Moyo Ebeveyn › davet onayı / çocuk seçme ekranı (çocuk daha önce başka bir uzmanla paylaşıldıysa) ve Uzmanım › [yeni uzman] › "Önceki uzmanın kayıtları" anahtarı | Dayanak | KVKK md. 6/3-a, md. 3/1-a, md. 4, md. 10; uzmanın sözleşmeyle önceden verdiği izin (`hukuk_notlari.md` A2–A3) |
+| Nerede | Moyo Ebeveyn › davet onayı / çocuk seçme ekranı (ailede var olan bir çocuk seçildiğinde; çocuk daha önce bir uzmanla paylaşılmadıysa açılacak kayıt yoktur ve bilgi düğmesinde bu yazar) ve Uzmanım › [yeni uzman] › "Önceki uzmanın kayıtları" anahtarı | Dayanak | KVKK md. 6/3-a, md. 3/1-a, md. 4, md. 10; uzmanın sözleşmeyle önceden verdiği izin (`hukuk_notlari.md` A2–A3) |
 
-### 2.1 Önce gösterilecek kısa aydınlatma
+### 2.1 Bu iznin aydınlatması (özet)
+
+Aşağıdaki özet Ebeveyn Aydınlatma Metni 5.3'tedir; uygulamada kutunun bilgi düğmesinde de görünebilir.
 
 > **Önceki uzmanın kayıtları hakkında kısa bilgi**
 > - **Neden:** takibin yeni uzmanla kesintisiz sürmesi.
@@ -127,13 +136,50 @@ Kutu boş bırakılırsa yeni uzmanla paylaşım yine olur (1. bölüm), ama ön
 <!-- /iç -->
 ---
 
+## 3. Tanışmadaki sorular
+| Anahtar | tanisma-yanitlari-v1 | Sürüm | v1 | Durum | Taslak (ekran Moyo'da hazırlanıyor; Oguz kararı 24 Aralık 2026: C seçeneği) |
+| Nerede | Moyo Ebeveyn › ilk kurulum › tanışma, bu dokuz sorudan hemen önce (bir kez) | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
+
+### 3.1 Kapsam
+
+Yalnız şu dokuz soru: çocuğun bir uzmanla (davranış terapisti, dil-konuşma terapisti ya da ergoterapist, psikolog ya da psikiyatrist) çalışıp çalışmadığı ve "Geçen hafta ne sıklıkla…" diye başlayan sekiz davranış sıklığı sorusu. Liste kapalıdır; yeni bir soru eklenirse sürüm değişir ve rıza yeniden istenir. Tanışmanın öteki soruları (hedefler, çocuğun günlük düzeni, ilgi alanları, motive edenler) bu rızaya bağlı değildir.
+
+### 3.2 Ekranda gösterilecek metin
+
+Başlık: **"[Çocuğun adı] için kişisel öneriler"**
+
+Açıklama: "İleride kişisel öneriler için çocuğunla ilgili dokuz soru soracağız."
+
+Rıza cümlesi (düğmelerin hemen üstünde):
+
+> *Yanıtlarımın, kişisel öneriler için saklanıp kullanılmasına **açık rıza** veriyorum.*
+
+Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında: "Reddetmen uygulamayı kullanmanı engellemez."
+
+Öneriler bu yanıtları kullanmaya başladığında amaç değişmediği için yeni rıza gerekmez; ebeveyne haber verilir. Ekrandaki metin değişirse (ör. "İleride" sözcüğü kalkarsa) sürüm adı değişir; önceki onaylar geçerli kalır.
+
+"açık rıza" bağlantısı dokununca şunu açar:
+
+> - **Hangi yanıtlar:** çocuğunun bir uzmanla çalışıp çalışmadığı ve geçen hafta bazı davranışların ne sıklıkta olduğu (dokuz soru).
+> - **Bugün:** bu yanıtlar yalnız saklanır; öneriler bunları henüz kullanmaz. Kullanmaya başlamadan önce sana haber veririz.
+> - **Kim görür:** Moyo ekibinde yalnız yetkili tek kişi, gerekçe yazarak ve yalnız öneri sistemini hazırlamak için; her erişim kayda geçer. Bu yanıtlar başka bir amaçla (ör. genel istatistik ya da pazarlama) kullanılmaz. Uzmanın görmesi için ayrıca onayın istenir.
+> - **Ne kadar:** onayını geri alana ya da hesabını silene kadar. **Aile › Hesap**'tan istediğin an geri alırsın; geri alınca bu yanıtlar silinir.
+
+### 3.3 Ret, geri alma ve kayıt
+
+- **"Atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
+- **Geri alma:** Aile › Hesap. Rızaya bağlı yanıtlar silinir; daha sonra yeniden onay verilirse sorular yeniden sorulabilir.
+- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır (`intake_consents`, ortak PR 473). Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
+
+---
+
 ## Avukata notlar
 
 1. **`uzman-paylasim-v1` sürümü (kullanıcı kararı 20 Kasım 2026, C.12: v1 ile devam; metin bu kapsamı karşılayacak biçimde yazıldı, 1.6):** bugün bu adla alınan onaylar yalnız uyarı (E) + "Bu uzmanı tanıyorum ve çocuğun velisiyim" beyanını içeriyor; neyin, kimle paylaşıldığını söyleyen bir rıza cümlesi ve kısa aydınlatma ekranda yok. Bu onaylar açık rıza için yeterli mi, yoksa canlıdan önce `uzman-paylasim-v2` ile **yeniden onay** mı alınmalı? Ayrıca veli beyanı ile rızanın tek kutu + tek düğmede birleşmesi uygun mu, yoksa ayrı bir "açık rıza veriyorum" kutusu mu gerekir?
 2. **(Kapandı, v2.) Önceden işaretli seçenek:** "Önceki uzmanın kayıtlarını da paylaş" seçeneği 27 Ekim 2026'dan beri varsayılan kapalı (parent-app c33ebad; `README.md` sorun 1). Eski not: `akislar.md` 11 #2'ye göre seçenek varsayılan açıktı; açık rızanın "özgür irade ve açık beyan" şartıyla çelişiyordu.
 3. **Klinik premium teşviki (v2 notu):** v1'de çocuğu ücretli bir klinikle paylaşan aile tam özellikleri ücretsiz alıyordu (`family_premium`). Moyo Ebeveyn 7 Aralık 2026'dan beri herkes için ücretsiz (`hukuk_notlari.md` U); paylaşıma bağlı bir avantaj kalmadıysa soru kapanır. Sunucuda `family_premium` kuralının hâlâ bir ayrıcalık verip vermediği teyit edilmeli; veriyorsa eski soru geçerli: rızanın özgürlüğünü zedeler mi?
 4. **Paylaşım kapsamındaki yeni kalemler:** davranış olayları, ebeveyn eğitimi yanıtları (modül tamamlama, test ve açık uçlu yanıtlar, uygulama kayıtları, yapılacaklar), uzmanın önerdiği derslerdeki uygulama günleri ve randevu yanıtları uzmanla paylaşım içinde oluşur ve uzmana görünür (`akislar.md` 20, 22–24). Bu taslakta 1.1'deki listeye yazıldı. Bunlar `uzman-paylasim-v1` ile verilmiş onayların kapsamında mı, yoksa ekrandaki metinle birlikte yeni sürüm ve yeniden onay mı gerekir (`hukuk_notlari.md` 26a)? ParentApp'teki "Paylaşılır" listesi (ⓘ) bu listeyle eşitlenmeli. 20 Kasım 2026: 1.1 listesi ve rıza cümlesi Ebeveyn Aydınlatma Metni 5.3 ile madde madde karşılaştırıldı ve eşitlendi (eklenenler: atamalar, eğitim yanıtlarının ayrıntısı, randevu notu, önceki kayıt geçmişi; rıza cümlesindeki "paylaşılmaz" listesine "kendi seçtiğim dersler").
-5. **Tanışma sorularının sınırı:** tanı ve ilaç soruları 14 Kasım 2026'da kalktı. Kalan "Çocuk bir psikolog, psikiyatrist ya da terapistle çalışıyor mu?" ve davranış sıklığı soruları (öfke nöbeti, endişe, dikkat isteyen işlerden kaçınma; 14 Kasım'da eklenen iki günlük davranış maddesi) rızasız alınıyor ve uzmana gitmiyor. Özel nitelikli veri sayılırlarsa ayrı açık rıza gerekir mi? Davranış kayıtları için de ayrı rıza gerekip gerekmediği (`10-aydinlatma-ebeveyn.md` not 1).
+5. **Tanışma sorularının sınırı:** tanı ve ilaç soruları 14 Kasım 2026'da kalktı. Kalan "Çocuk bir psikolog, psikiyatrist ya da terapistle çalışıyor mu?" ve davranış sıklığı soruları (öfke nöbeti, endişe, dikkat isteyen işlerden kaçınma; 14 Kasım'da eklenen iki günlük davranış maddesi) rızasız alınıyor ve uzmana gitmiyor. Özel nitelikli veri sayılırlarsa ayrı açık rıza gerekir mi? **Çözüldü 24 Aralık 2026:** dokuz soru artık açık rızaya bağlı (`tanisma-yanitlari-v1`, Açık Rıza Metinleri 3. bölüm). İzinden önce deneme hesaplarında verilmiş yanıtlar silinmedi (Oguz kararı 25 Aralık 2026, 00.04: gerçek müşteri yok); izin ekranı açılınca bunlar çocuk profiline ve önerilere girmez. Davranış kayıtları için de ayrı rıza gerekip gerekmediği (`10-aydinlatma-ebeveyn.md` not 1).
 6. **Yurt dışında saklama:** özel nitelikli veri içerebilecek kayıtlar yurt dışındaki sunucuda tutulacak; bu taslakta yurt dışı aktarım rızası işleme rızasıyla birleştirilmedi, yalnız bilgi olarak yazıldı. 2024 sonrası md. 9'da standart sözleşme yeterli mi, yoksa özel nitelikli veri için ayrı açık rıza mı gerekir (`hukuk_notlari.md` I2)?
 7. **`uzman-gecis-v1` (B) metni:** (a) "Önceki uzmanın adı ve bilgileri yeni uzmana gösterilmez" kesin bir ifade; metindeki adların gizlenmesi "en iyi çaba" (yazım hatalı ya da kısaltılmış ad yakalanmayabilir) — ifade yumuşatılmalı mı (sürüm v2 olur)? (b) Ebeveyn, hiç görmediği notların aktarımına rıza veriyor; rıza "bilgilendirmeye dayalı" sayılır mı? (c) Önceki uzmana aktarım anında bildirim gerekir mi (`hukuk_notlari.md` 5. bölüm soru 2)?
 8. **Geri almanın sonucu:** paylaşım durdurulunca uzmanın kendi notları klinikte kalıyor. Rıza geri alınınca bu notların silinmesi ya da anonimleştirilmesi gerekir mi (KVKK md. 7), yoksa uzmanın mesleki kayıt saklama yükümlülüğü mü önce gelir? Veri sorumlusunun kim olduğuna bağlı (kullanıcı kararı 20 Kasım 2026: uzman kayıtlarında uzman veri sorumlusu, Moyo veri işleyen; silme talebi bu kayıtlar için uzmana yönelir).

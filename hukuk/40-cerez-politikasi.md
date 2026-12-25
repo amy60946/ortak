@@ -1,8 +1,9 @@
 # Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası
-| Anahtar | cerez-clinicapp-web | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
-| Nerede | Moyo Mercek web sürümü (`uzman.moyoapp.com.tr`) ve Moyo Ebeveyn web sürümü (`ebeveyn.moyoapp.com.tr`); tanıtım siteleri ayrı politikadadır (`cerez-tanitim`): giriş sayfasının alt bilgisinde bağlantı; ilk açılışta bilgilendirme bandı (aşağıda öneri); giriş yapıldıktan sonra Ayarlar › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 10, 12; KVKK Kurumu "Çerez Uygulamaları Hakkında Rehber" (2022); Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ |
+| Anahtar | cerez-clinicapp-web | Sürüm | v4 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v3 yayında, 14 Aralık 2026) |
+| Nerede | Moyo Mercek web sürümü (`uzman.moyoapp.com.tr`) ve Moyo Ebeveyn web sürümü (`ebeveyn.moyoapp.com.tr`); tanıtım siteleri ayrı politikadadır (`cerez-tanitim`): giriş, kayıt ve Hesap sayfalarının alt bilgisinde "Çerez Politikası" bağlantısı (bilgilendirme bandı yok); giriş yapıldıktan sonra Ayarlar › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 10, 12; KVKK Kurumu "Çerez Uygulamaları Hakkında Rehber" (2022); Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Hukuki görüş değildir.
+> 24 Aralık 2026 (v6 paketi, `hukuk_notlari` AC, kod karşılaştırması): 3.1 tablosuna dört yerel depolama anahtarı (clinic-app `countMode.ts`, `recHidden.ts`, `socialVerify.ts`; doğrulama süresi `accountKind.ts` VERIFY_MS 5 dakika).
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur): Moyo/Platform tanımı (1.1); iletişim adresi `destek@` (tek adres).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
@@ -41,9 +42,12 @@
 | Oturum bilgisi (`sb-<proje>-auth-token`): kimlik doğrulama sağlayıcısının erişim ve yenileme anahtarı ile hesabınızın e-posta adresi ve kayıtta yazdığınız bilgiler (ad, unvan) | Yerel depolama | Giriş yaptığınızı hatırlamak, isteklerinizin size ait olduğunu sunucuda doğrulamak | Oturumunuz açık kaldığı sürece; **Çıkış yap** ile silinir; anahtar kısa sürelidir ve oturum sürdükçe yenilenir | Birinci taraf (anahtar Supabase kimlik doğrulama hizmetiyle doğrulanır) | Zorunlu |
 | E-posta bağlantısı doğrulama kodu (`sb-<proje>-auth-token-code-verifier`) | Yerel depolama | Şifre yenileme ya da e-posta doğrulama bağlantısının yalnız onu isteyen tarayıcıda açılabilmesi (güvenlik) | Bağlantı kullanılınca silinir | Birinci taraf | Zorunlu |
 | İlk kullanım rehberinin gösterildiği (`clinic.onboarding.v1.<hesap kimliği>`) | Yerel depolama | Rehberi her açılışta yeniden göstermemek | Siz silene kadar | Birinci taraf | Zorunlu (sizin kapattığınız rehberin hatırlanması) |
-| Bu bilgilendirme bandının kapatıldığı (`clinicapp.cookie-notice.v1`) | Yerel depolama | Bandı bir daha göstermemek | Siz silene kadar | Birinci taraf | Zorunlu |
+| Eski sürümdeki bilgilendirme bandının kapatıldığı (`clinicapp.cookie-notice.v1`) | Yerel depolama | Bandı bir daha göstermemek; bant kalktığı için yeni sürümde kullanılmaz ve tarayıcınızdan silinir | Yeni sürüm açılana kadar | Birinci taraf | Zorunlu |
 | Arayüz seçimleri ve tek seferlik işaretler: seçili hesap (`clinic.workspace.v1.<hesap kimliği>`), görünüm ve menü (`clinic.layout.v2`, `clinic.menu.v1`), web takvim görünümü (`clinic.calendar.view.web.v1`), menüdeki Hızlı erişim (`clinic.drawer.quick.v1`), son açılan ve Hızlı erişimdeki danışanlar (`clinic.last.v1…`, `clinic.recent.v1…` + hesap ve klinik kimliği: yalnız paylaşım kimlikleri, ad yok), iğnelenen konular (`clinic.pin.v1.<paylaşım kimliği>`), kaynak kütüphanesi favorileri (`clinic.library.fav.v1.<hesap kimliği>`), hatırlatma ayarı, eşitleme işareti ve sayaçları (`clinic.nudge.v1`, `clinic.nudge.on.v1`, `clinic.nudge.primer.v1`, `clinic.nudge.sync.v1` + hesap kimliği), gösterilen ipuçları, örnek aile ve başlangıç adımları (`clinic.hint.v1…`, `clinic.explain.v1…`, `clinic.sample…`, `clinic.start…`), "Gördüm" işaretleri (`clinic.attention.seen.v1.<hesap kimliği>`: paylaşım kimliği ve zaman) | Yerel depolama | Ekranı sizin bıraktığınız gibi açmak; kapattığınız ipucunu ya da gördüğünüz bildirimi yeniden göstermemek | Siz silene kadar | Birinci taraf | Zorunlu (sizin yaptığınız seçimin hatırlanması) |
 | Görünüm tercihleri (renk görünümü, takvim görünümü, yan panelin açık ya da kapalı olması: `clinic.appearance.v1`, `clinic.calendar.view.v1`, `clinic.sidepanel.v1`) | Yerel depolama | Ekranı seçtiğiniz görünümde açmak. Bu kayıtlar kişiyi tanıtmaz ve sunucuya gitmez | Siz silene kadar | Birinci taraf | Zorunlu; onay gerekmez |
+| Sayıların gösterim biçimi (`clinic.count.v1`): yüzde ya da kesir | Yerel depolama | Sayıları seçtiğiniz biçimde göstermek; kişiyi tanıtmaz | Siz silene kadar | Birinci taraf | Zorunlu (sizin seçiminiz) |
+| Gizlenen öneriler (`clinic.rec.hidden.v1.<paylaşım kimliği>`): "Gösterme" dediğiniz önerilerin anahtarları ve tarihleri | Yerel depolama | Gizlediğiniz öneriyi yeniden göstermemek | 90 gün sonra dikkate alınmaz; siz silene kadar cihazda kalır | Birinci taraf | Zorunlu (sizin seçiminiz) |
+| Google ya da Apple ile yeniden doğrulama (`clinic.google.delete.v1`, `clinic.google.done.v1`): hesap kimliği ve zaman | Yerel depolama | Şifresiz hesapta hesabı silerken sağlayıcıya gidip dönen doğrulamayı tamamlamak (güvenlik) | 5 dakika sonra geçersiz; doğrulama penceresi kapanınca ya da hesap silinince temizlenir | Birinci taraf | Zorunlu |
 
 Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işaretler yalnız rastgele kimlikler ve zaman bilgisi içerir. Uzman kayıtları ve aile verisi tarayıcınızda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır. Kullanım ölçümünün oturum kimliği yalnız sayfa açıkken bellekte tutulur, tarayıcıya yazılmaz.
 
@@ -73,7 +77,7 @@ Moyo Ebeveyn web'de de aile verisi, mesaj ya da not tarayıcıda kalıcı olarak
 
 5.1. Kullandığımız depolamanın tamamı, açıkça talep ettiğiniz hizmetin (web sürümüne giriş yapıp çalışmanın) sunulması için zorunludur. Bu depolama yoluyla yapılan işleme KVKK md. 5/2-c (sözleşmenin ifası) ve md. 5/2-f (meşru menfaat: hesabın ve verinin güvenliği) hukuki sebeplerine dayanır.
 
-5.2. KVKK Kurumu'nun çerez rehberine göre zorunlu çerezler için açık rıza aranmaz; ancak aydınlatma yapılır. Bu politika ve aşağıdaki bilgilendirme bandı bu amaçla sunulur.
+5.2. KVKK Kurumu'nun çerez rehberine göre zorunlu çerezler için açık rıza aranmaz; ancak aydınlatma yapılır. Bu politika bu amaçla sunulur; bağlantısı giriş, kayıt ve Hesap sayfalarının alt bilgisinde her zaman görünür.
 
 ## 6. Depolamayı nasıl yönetirsiniz
 
@@ -103,13 +107,9 @@ KVKK md. 11'deki haklarınızı ve başvuru yollarını Uzman Aydınlatma Metni'
 
 ---
 
-## Bilgilendirme bandı (öneri)
+## Politikaya nereden ulaşılır
 
-Web sürümlerinin ilk açılışında ekranın altında, içeriği kapatmayan ince bir bant. Yalnız zorunlu depolama olduğu için "Kabul et / Reddet" yerine tek düğme yeterlidir; düğmeye basınca bant bir daha gösterilmez (bu tercih de yerel depolamada tutulur).
-
-> Moyo Mercek web yalnız oturumunu açık tutmak ve seçimlerini hatırlamak için zorunlu tarayıcı depolaması kullanır. Analiz ya da reklam çerezi yok. **[Çerez Politikası]** · **[Anladım]**
-
-Moyo Mercek'te giriş yaptıktan sonra Hesap › Yasal ve gizlilik altından, her iki web sürümünde de giriş sayfasının alt bilgisindeki bağlantıdan her zaman ulaşılır.
+Yalnız zorunlu depolama kullanıldığı için web sürümlerinde onay ya da bilgilendirme bandı gösterilmez. Bu politikaya giriş, kayıt ve Hesap sayfalarının alt bilgisindeki "Çerez Politikası" bağlantısından, Moyo Mercek'te giriş yaptıktan sonra Hesap › Yasal ve gizlilik altından her zaman ulaşılır. Analiz ya da reklam amaçlı bir çerez eklenirse önce bu politika güncellenir ve onayınız istenir.
 
 ---
 

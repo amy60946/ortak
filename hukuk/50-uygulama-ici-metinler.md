@@ -185,6 +185,8 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 | Moyo Ebeveyn, Moyo Mercek | Ayarlar › KVKK başvurusu (Moyo Mercek'te Hesap (eski sürümlerde Ayarlar) › "Yasal ve gizlilik" sayfasının içinde; Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › "KVKK başvurusu ve başvurularım") | `kvkk-basvuru` | `kvkk_request_create(app, kind, detail[, child])`, `my_kvkk_requests()` |
 
 **Üst metin:**
+Moyo Mercek'te bu üst metin ve alt bilgiler kalkar (Oguz kararı 24 Aralık 2026; 30 gün, ücretsizlik ve kimlik doğrulama Uzman Aydınlatma Metni'nde); Moyo Ebeveyn'de kalır.
+
 > Kişisel verilerinle ilgili taleplerini buradan iletebilirsin. En geç 30 gün içinde, ücretsiz yanıt veririz. Yanıt {e-posta} adresine gelir. <u>Başvuru usulü</u>
 
 **Alanlar:**
@@ -309,12 +311,13 @@ Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üye
 >
 > [ {seçilen_fiyat} ile {paket} al ]
 >
-> Ödeme, satın almayı onayladığında Apple hesabından alınır. Üyelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir; yenileme ücreti dönemin son 24 saati içinde alınır. Üyeliğini iPhone/iPad Ayarlar › [adın] › Abonelikler'den ya da aşağıdaki "Aboneliği yönet" ile istediğin an iptal edebilirsin; iptal, ödenmiş dönemin sonunda geçerli olur. İade talepleri Apple'ın kurallarına göre Apple'a yapılır. Üyelik bitince ücretsiz plana dönersin: ilk bağlanan 3 aile açık kalır, öteki aileler kilitlenir; verilerin silinmez.
+> Kendiliğinden yenilenir; Apple hesabından istediğin zaman iptal edebilirsin.
 >
-> <u>Uzman Hizmet Sözleşmesi</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
+> <u>Kullanım Koşulları (EULA)</u> · <u>Uzman Hizmet Sözleşmesi</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
 
 - Paketler "Pro" (1 Aralık 2026'ya kadar adı "Bireysel") ve "Klinik", her biri aylık ve yıllık; içerik listesi `billing_plans`'tan. Fiyatlar mağazanın yerel fiyatından okunur; ekranda sabit fiyat yazılmaz.
 - Paket adı, süre ve fiyat düğmeden önce ve en az düğme kadar görünür olmalı.
+- **Zorunlu olan en kısa hâl (24 Aralık 2026):** Apple İnceleme Kuralları 3.1.2 ve Schedule 2 3.8(b) paket adı, süre, fiyat, kendiliğinden yenilendiği bilgisi ve gizlilik ile kullanım koşulları (EULA) bağlantılarını ister. Ödemenin onayda alınması, 24 saat kuralı ve iade cümleleri zorunlu değildir; Apple kendi satın alma ekranında gösterir, satıcı Apple'dır. Sözleşme Ek-3 ve 10.5 ile aynı.
 - **Ekip üyesine:** fiyat gösterilmez. Metin: "Klinik üyeliğini klinik sahibi ({ad}) yönetir."
 - **Web:** satın alma yok. Metin: "Üyeliği iPhone ya da iPad'deki Moyo Mercek'ten alabilirsin. Üyelik hesabına bağlıdır; web'de de açılır."
 
@@ -397,11 +400,7 @@ Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üye
 
 ## 12. Uzman ekranları (`hukuk_notlari.md` E)
 
-| Uygulama | Ekran | Bağlı belge |
-|---|---|---|
-| Moyo Mercek | Danışan › Notlar, not alanının altı | `sozlesme-uzman` (A2–A3), `aydinlatma-uzman` |
-
-> Notlarını aile görmez. Ebeveyn izin verirse notların, adın gizlenerek çocuğun sonraki uzmanına okunur olarak açılabilir. Nota kimlik bilgisi yazma.
+Not alanının altında ayrı bir bilgi satırı **yoktur** (24 Aralık 2026; Moyo Mercek PR 169). Mevzuat bu satırı ekranda istemez; bilgi Uzman Hizmet Sözleşmesi 6.5, 9.2 ve 9.3 ile Uzman Aydınlatma Metni 4.3'te.
 
 *Öneri (avukat dosyası, kullanıcı kararı bekler):* not ve hedef alanlarında §15 satır 6 ("Çalışma notu. Tanı, ilaç ve kimlik bilgisi yazmayın; …"); 3 Kasım 2026 kararıyla çelişebilir.
 
@@ -417,7 +416,9 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 |---|---|---|
 | Moyo Mercek | Aileyi davet et › "Çocuğun adı" + yaş grubu alanının altı ve "i" | `sozlesme-uzman` (A9, A13) |
 
-> Yalnız daveti kabul eden ebeveyn görür. Sağlık bilgisi yazma.
+**Moyo Mercek'te ekrandan kalktı (Oguz kararı 24 Aralık 2026); karşılığı Uzman Hizmet Sözleşmesi 7.1. Aşağıdaki eski metin yalnız kayıt içindir.**
+
+> ~~Yalnız daveti kabul eden ebeveyn görür. Sağlık bilgisi yazma.~~
 
 "i" ayrıntısı:
 > Çocuğun adını ve yaş grubunu yazarsan yalnız daveti kabul eden ebeveyn görür; kontrol edip onaylar, düzeltirse sana bildirim gelir. Mesajda görünmez, davet bitince silinir.
@@ -426,7 +427,9 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 |---|---|---|
 | Moyo Mercek | Aileyi davet et › ebeveynin e-posta alanının altı | `sozlesme-uzman` (A13) |
 
-> Bu adrese senin adına davet e-postası gider; çocuğun adı ve notun e-postada yer almaz. Aile yanıtlarsa yanıt senin e-posta adresine gelir. Daveti yalnız tanıdığın ve hizmet verdiğin aileye gönder.
+**Moyo Mercek'te ekrandan kalktı (Oguz kararı 24 Aralık 2026); karşılığı Uzman Hizmet Sözleşmesi 7.3 ve Kısaca "Davet".**
+
+> Eski: Bu adrese senin adına davet e-postası gider; çocuğun adı ve notun e-postada yer almaz. Aile yanıtlarsa yanıt senin e-posta adresine gelir. Daveti yalnız tanıdığın ve hizmet verdiğin aileye gönder.
 
 | Uygulama | Ekran | Bağlı belge |
 |---|---|---|
