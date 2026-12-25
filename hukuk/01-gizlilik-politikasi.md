@@ -1,5 +1,5 @@
 # Gizlilik Politikası
-| Anahtar | gizlilik | Sürüm | v6 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v5 yayında, 23 Aralık 2026) |
+| Anahtar | gizlilik | Sürüm | v7 | Durum | Taslak (25 Aralık 2026; panelde analiz ve destek, hukuk_notlari AD; yayımlanmadı; v6 taslağı önce yayımlanır |
 | Nerede | Herkese açık adres (alan adı: `https://moyoapp.com.tr/yasal/gizlilik`); Moyo Oyun, Moyo Ebeveyn ve Moyo Mercek'in App Store sayfaları (Android sürümünde Google Play sayfaları); üç uygulamada Yasal ve gizlilik (Pofi Adası'nda ebeveyn kapısının arkasında); ClinicApp web sayfasının alt bilgisi; e-postaların altı | Dayanak | KVKK md. 4, 5, 6, 9, 10, 11, 12, 13; Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ; Apple App Review 5.1.1–5.1.2 |
 
 > Taslak (iç not, yayımlanmaz). 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
@@ -157,12 +157,14 @@ Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.t
 | Hesap açmak ve girişinizi sağlamak (isterseniz Google ya da Apple ile), aileyi ve çocuk profilini kurmak, çocuğun cihazını bağlamak, adım, onay ve ödül akışını, mesajlaşmayı ve oyunu çalıştırmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
 | Üyeliği ve ücretsiz plan sınırını yönetmek | Sözleşmenin ifası (md. 5/2-c) |
 | Kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
-| İçeriksiz kullanım ölçümü, kimliksiz toplamlarla ürün geliştirme | Meşru menfaat (md. 5/2-f) |
+| İçeriksiz kullanım ölçümü; kimliksiz toplamlarla ürünü geliştirmek ve hatalı çalışan işlevleri bulmak (en az 10 aileden oluşan gruplar; rutin, onay ve davranış kayıtlarının yazıları değil, yalnız sayıları) | Meşru menfaat (md. 5/2-f) |
+| Aileleri Moyo Ebeveyn'i kullanma biçimine göre gruplamak (aile grupları: kayıt tarihi, uygulamaya girilen günler, oyunun bağlı olup olmaması) ve buna göre destek önceliği belirlemek, sorun yaşayan hesapları bulmak, ürünün odağını seçmek. Gruplar fiyat, erişim ya da tanıtım farkı için kullanılmaz; çocuğun verisi, uzman bağlantısı ve tanışma yanıtları gruplara girmez | Meşru menfaat (md. 5/2-f); itiraz hakkınız 14. bölümde |
+<!-- iç --><!-- SEÇENEK 1B: seçilirse bu iki işaret kaldırılır -->| Ebeveynin ayrıca izin verdiği çocuklar için çocuğun Moyo'daki gidişini (rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, ebeveynin davranış günlüğündeki kayıt sayısı, son 12 hafta) çocuğun adıyla izlemek; zorlanan ailelere rutin önerisi ve destek sunmak. Puan, tanı ya da risk derecesi üretilmez | **Açık rıza** (md. 5/1 ve md. 6/3-a), ebeveynden çocuk başına ayrı; isteğe bağlı, istediğiniz an geri alınabilir (Açık Rıza Metinleri 4. bölüm) |<!-- /iç -->
 | Ödeme kayıtlarını saklamak, resmî makamların usulüne uygun taleplerini yanıtlamak, KVKK başvurularını yanıtlamak, 5651 sayılı Kanun'un istediği trafik kaydını tutmak | Hukuki yükümlülük (md. 5/2-ç) |
 | Onay kayıtlarını ve ekip işlemleri kaydını hak ve savunmalarımız için saklamak | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e) |
 | Uzmanın davetini ebeveyne iletmek (davet e-postası ve davet kaydı) | Meşru menfaat (md. 5/2-f) |
 | Hizmetle ilgili bildirimleri ve e-postaları göndermek (doğrulama, şifre sıfırlama, hatırlatma, hesap bilgisi) | Sözleşmenin ifası (md. 5/2-c) |
-| Destek taleplerini yanıtlamak | Sözleşmenin ifası (md. 5/2-c) ve meşru menfaat (md. 5/2-f) |
+| Destek taleplerini yanıtlamak; talebiniz üzerine ilgili kayıtlara gerekçeyle bakmak ve yazılı isteğinizle düzeltmek (9. bölüm) | Sözleşmenin ifası (md. 5/2-c) ve meşru menfaat (md. 5/2-f); düzeltmede düzeltme hakkınız (md. 11/1-d) ve hukuki yükümlülük (md. 5/2-ç) |
 | Çocuğun ve uygulamada bıraktığınız kayıtların uzmanla paylaşılması; önceki uzman kayıtlarının yeni uzmana açılması | **Açık rıza** (md. 5/1 ve md. 6/3-a; serbest metne yazılmış olabilecek bilgiler için de koruma sağlar). Her biri ayrı ekranda, isteğe bağlı, istediğiniz an geri alınabilir |
 
 Her işlemin ayrıntılı dayanağı ilgili aydınlatma metnindedir. Açık rıza vermemeniz uygulamanın temel kullanımını engellemez.
@@ -197,8 +199,12 @@ Ekibimiz hesap bilgilerinize ve kullanım kayıtlarınıza yalnız şu amaçlarl
 
 - Giriş iki adımlı doğrulamayla yapılır; her ekip üyesinin yalnız işine yeten bir rolü vardır.
 - Bir şeyi değiştiren her işlem için gerekçe yazılır ve işlem değiştirilemez, silinemez bir kayda geçer.
-- Mesaj içerikleri, fotoğraflar, ses kayıtları ve uzman notlarının metni ekip ekranlarında **gösterilmez**.
-- Tanışma yanıtlarını kişi bazında yalnız yönetim panelinde sahip yetkisi olan kişi görür; yalnız destek için, gerekçe yazılarak açılır ve kayda geçer. Öteki ekip üyeleri yalnız kimliksiz toplamları görür.
+- **Destek için kayıtlarınıza bakmak:** destek talebinizde ekibimizin en yetkili rolü (sahip), talep numarasını ve gerekçesini yazarak, yalnız o aile için ve 60 dakikalığına son 90 günün rutinlerini, ödül ve İnci hareketlerini ve davranış kayıtlarınızı görebilir. Davranış kaydının yazılı kısmı yalnız talebiniz bir davranış kaydıyla ilgiliyse açılır. Talep, ailenize kayıtlı bir ebeveynin e-posta adresinden gelmiş olmalıdır. Her açılış kayda geçer ve size bildirilir.
+- **Yazılı isteğinizle düzeltme:** ekibimiz bir kaydı yalnız hesabınıza kayıtlı e-posta adresinden yazdığınız ve "Bu talebi siz mi gönderdiniz?" sorumuza aynı adresten onay verdiğiniz istek üzerine düzeltir. Düzeltilebilenler: çocuğun adı ve doğum günü; ebeveynin adı ve takma adı; rutinin başlığı, açıklaması, başlangıç ve bitiş günü, hatırlatması; davranış kayıtlarının ve uzmanınıza bildirdiğiniz davranış olaylarının zamanı, yazıları, şiddeti, sayısı ve süresi. Silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Eski ve yeni değer, isteğiniz ve gerekçe 3 yıl saklanır; hesabınızı silerseniz değerler silinir. Düzeltilen kayıtta "destek tarafından düzeltildi" işareti görünür; kayıt uzmanınızla paylaşılıyorsa uzmanınız da görür.
+- Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında **gösterilmez**.
+- **Uzman kayıtları:** uzmanın notları, seans kayıtları ve aileye gönderdiği raporlar için veri sorumlusu uzmandır; biz onun adına ve talimatıyla işleriz. Ekibimiz bunları yalnız kaydı yazan uzmanın, kendi destek talebi için Moyo Mercek'ten tek kayıt ve 72 saat için verdiği izinle görür; düzeltmeyi yalnız uzmanın kayıtlı e-posta adresinden gelen yazılı isteğiyle yapar. Aileye gönderilmiş rapor değiştirilmez. Ebeveynin isteğiyle uzman kaydı değiştirilmez; bu tür istekleri uzmana iletiriz.
+<!-- iç --><!-- SEÇENEK 2B: seçilirse bu iki işaret kaldırılır -->- **Uzman kayıtları (doğrudan erişim):** uzmanın notları, seans kayıtları ve aileye gönderdiği raporlar için veri sorumlusu uzmandır; biz onun adına ve sözleşmedeki talimatıyla işleriz. Ekibimizin en yetkili rolü, uzmanın ya da ailenin destek talebini çözmek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, gerekçe yazarak bir uzman kaydını 30 dakikalığına açabilir (günde en çok 20 kayıt); her açılış uzmana anında bildirilir ve kayda geçer. Düzeltme yalnız uzmanın kayıtlı e-posta adresinden gelen yazılı isteğiyle yapılır. Aileye gönderilmiş rapor değiştirilmez; ebeveynin isteğiyle uzman kaydı değiştirilmez.<!-- /iç -->
+- Tanışma yanıtlarını kişi bazında yalnız yönetim panelinde sahip yetkisi olan kişi, gerekçe yazarak görür ve her açılış kayda geçer: rızaya bağlı dokuz yanıtı yalnız öneri sistemini hazırlamak için, öteki yanıtları yalnız destek için. Destek ekranlarında tanışma yanıtları görünmez. Öteki ekip üyeleri yalnız kimliksiz toplamları görür.
 
 ## 10. Hizmet sağlayıcılarımız ve yurt dışına aktarım
 
@@ -250,6 +256,8 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Kullanım kayıtları | 25 ay; sonra yalnız kimliksiz toplamlar kalır |
 | KVKK başvuru kayıtları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl; istenmeyen (spam) iletiler 30 gün |
+| Destek için kayıtlara bakma ve düzeltme kayıtları (uzman kayıtları için verilen izinler dahil) | 3 yıl; hesap ya da aile silinince bakma kaydı silinir, düzeltmenin eski ve yeni değeri boşaltılır, yalnız hangi alanın ne zaman düzeltildiği kalır |
+<!-- iç --><!-- SEÇENEK 1B: seçilirse bu iki işaret kaldırılır -->| Çocuğun gidişinin izlenmesine verilen izin kaydı | Hesabınız ya da çocuğun profili silinene kadar; gidiş sonuçları saklanmaz |<!-- /iç -->
 
 Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süre dolan veriyi en geç 6 ayda bir yaptığımız periyodik imhayla siler, yok eder ya da kimliksiz hâle getiririz.
 
@@ -266,6 +274,8 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 ## 14. Haklarınız ve başvuru
 
 KVKK md. 11 uyarınca şunları isteyebilirsiniz: verinizin işlenip işlenmediğini öğrenmek; işlenmişse bilgi istemek; işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek; yurt içinde ya da yurt dışında kimlere aktarıldığını bilmek; eksik ya da yanlışsa düzeltilmesini, şartları oluşmuşsa silinmesini ya da yok edilmesini ve bunların aktarılan kişilere bildirilmesini istemek; yalnız otomatik sistemlerle yapılan bir analizin aleyhinize sonucuna itiraz etmek; kanuna aykırı işleme yüzünden zarara uğradıysanız zararın giderilmesini istemek.
+
+**Aile gruplarına itiraz:** Aile gruplarına (6. bölüm) md. 11/1-g ve meşru menfaate dayalı işlemeye itiraz yoluyla itiraz edebilirsiniz; itirazınızı 30 gün içinde yanıtlarız. Gruplar hakkınızda hukuki ya da benzeri önemli bir sonuç doğuran otomatik karar vermez.
 
 **Kendiniz hemen yapabilecekleriniz:** profil ve çocuk bilgilerini düzeltmek, uzman paylaşımını geri almak, cihaz bağlantısını kapatmak, hesabınızı silmek.
 

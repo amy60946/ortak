@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Aydınlatma Metni
-| Anahtar | aydinlatma-ebeveyn | Sürüm | v6 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v5 yayında) |
+| Anahtar | aydinlatma-ebeveyn | Sürüm | v7 | Durum | Taslak (25 Aralık 2026; panelde analiz ve destek, hukuk_notlari AD; yayımlanmadı; v6 taslağı önce yayımlanır |
 | Nerede | ParentApp › kayıt ekranı (kayıttan önce bağlantı; onay kutusu yoktur, yalnız "gösterildi" kaydı tutulur, bu kayıt rıza değildir), Aile › Hesap › Yasal ve gizlilik (uzmanla paylaşımın tek aydınlatma yeri 5.3; rıza ekranında ayrı bağlantı yok, açık rıza metinleri ortak kural 1); herkese açık adres (`legal` işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5, 6, 8, 9, 10, 11, 13, 14; Aydınlatma Yükümlülüğü Tebliği; Veri Sorumlusuna Başvuru Usul ve Esasları Tebliği |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Uyarlama ilkeleri: `hukuk/02-ornekler-ve-turk-hukuku.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` (C, I, M). Hukuki görüş değildir.
@@ -85,6 +85,7 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 5 | Davranış kaydı tutmanız | Davranış kayıtları (davranış kaydı) | md. 5/2-c |
 | 6 | Uygulamayı ailenize göre düzenlemek (bugünkü öneriler yalnız hedefleri ve çocuğun günlük düzenini kullanır), destek vermek | Tanışma yanıtları (rızaya bağlı dokuz soru hariç) | md. 5/2-c; destek için md. 5/2-f |
 | 7 | Ürünü geliştirmek: yanıtların **kimliksiz toplamları**, "bizi nereden duydunuz" | Tanışma yanıtları (rızaya bağlı dokuz soru hariç) | md. 5/2-f |
+| 7-b | Ürünü geliştirmek ve hatalı çalışan işlevleri bulmak: rutin, onay, ödül ve davranış kayıtlarının yalnız sayılarından kimliksiz toplamlar (en az 10 aileden oluşan gruplar; yazılar okunmaz; rızaya bağlı dokuz yanıt ve uzmana bildirilen davranış olayları girmez) | Rutin ve ödül kayıtları, davranış kayıtları (yalnız sayılar) | md. 5/2-f |
 | 7-a | Rızaya bağlı dokuz yanıtı saklamak ve ileride kişisel öneriler için kullanmak; öneri sistemini hazırlamak için yetkili tek kişinin gerekçeyle incelemesi (bugün öneriler bu yanıtları kullanmaz; kullanmaya başlamadan önce size haber verilir). Başka amaçla kullanılmaz | Rızaya bağlı tanışma yanıtları | md. 6/3-a ve md. 5/1 — açık rıza (Açık Rıza Metinleri 3. bölüm) |
 | 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
 | 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
@@ -95,11 +96,14 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 13 | Bu satır kaldırılmıştır (deneme hakkı kaydı artık tutulmuyor) | Yok | Yok |
 | 14 | Bildirim göndermek (cihazınızda izin verdiyseniz; hangi bildirimlerin geleceğini, ör. çocuğun oyunda işaretlediği adım bildirimlerini, Moyo Ebeveyn'in ayarlarından siz açıp kapatırsınız. Şu an tanıtım iletisi göndermiyoruz; başlarsak önce ayrıca izninizi isteriz). Çocuğunuza bildirimi açtıysanız seçtiğiniz saatte ona adım hatırlatması göndermek; bir adımda hatırlatmalar üst üste sonuç vermiyorsa hatırlatmayı seyreltmek ve bunu size uygulama içinde not olarak göstermek (bu not yalnız size gösterilir; tanı ya da değerlendirme değildir) | Bildirim jetonu, rutin kayıtları, hatırlatma kayıtları | md. 5/2-c |
 | 15 | Hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek | Kullanım kayıtları | md. 5/2-f |
+| 15-a | Aile grupları: aileleri Moyo Ebeveyn'i kullanma biçimine göre gruplamak ve buna göre destek önceliği belirlemek, sorun yaşayan hesapları bulmak, ürünün odağını seçmek. Gruplar fiyat, erişim ya da tanıtım farkı için kullanılmaz; çocuğun verisi, uzman bağlantısı ve tanışma yanıtları girmez. Bu işlemeye itiraz edebilirsiniz (6. bölüm) | Kullanım kayıtları (kayıt tarihi, uygulamaya girilen günler, oyunun bağlı olup olmaması), aile adı | md. 5/2-f |
+<!-- iç --><!-- SEÇENEK 1B: seçilirse bu iki işaret kaldırılır -->| 15-b | Ayrıca izin verdiğiniz çocuk için çocuğun Moyo'daki gidişini adıyla izlemek; zorlandığınızda rutin önerisi ve destek sunmak. Puan, tanı ya da risk derecesi üretilmez; sonuç saklanmaz; reklam, fiyat ya da erişim farkı için kullanılmaz | Rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, davranış günlüğünüzdeki kayıt sayısı (yazıları değil), son 12 hafta | md. 5/1 ve md. 6/3-a açık rıza (Açık Rıza Metinleri 4. bölüm) |<!-- /iç -->
 | 16a | Güvenlik: kod deneme sınırı ve hesap güvenliği önlemleri | Hesap güvenliği | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) |
 | 16b | Güvenlik: ekibimizin hesaplarda yaptığı işlemlerin denetim kaydı | Destek ve denetim | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) |
 | 16c | Güvenlik: kötüye kullanım incelemesi | Hesap güvenliği, destek ve denetim | md. 5/2-f |
-| 17a | Hesabınızın kullanımıyla ilgili destek taleplerinizi yanıtlamak | Talebe göre gereken veriler | md. 5/2-c |
+| 17a | Hesabınızın kullanımıyla ilgili destek taleplerinizi yanıtlamak; talebiniz üzerine ilgili kayıtlara bakmak (5.9) | Talebe göre gereken veriler | md. 5/2-c |
 | 17b | Hesabınızın kullanımı dışındaki talepleri yanıtlamak (ör. hesabı olmayan birinin sorusu, genel geri bildirim) | Talebe göre gereken veriler | md. 5/2-f |
+| 17c | Yazılı isteğinizle kayıtlarınızı düzeltmek (5.9) ve düzeltmenin eski ve yeni değerini, isteğinizi ve gerekçeyi kaydetmek | Düzeltilen alan, isteğiniz | md. 5/2-ç (md. 11/1-d düzeltme hakkı ve md. 13) ve md. 5/2-e |
 | 18a | Onay kayıtlarını ve aydınlatmanın size gösterildiğini kaydetmek | Onay kayıtları | md. 5/2-ç |
 | 18b | Bir uyuşmazlıkta hangi metni onayladığınızı ispat etmek | Onay kayıtları | md. 5/2-e |
 | 19a | Kanunda açıkça öngörülen talepleri karşılamak | Talep kapsamındaki veriler | md. 5/2-a |
@@ -108,7 +112,7 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 20 | Hukuki uyuşmazlıklarda hakkımızı korumak | Uyuşmazlıkla ilgili veriler | md. 5/2-e |
 
 
-Verilerinizi reklam için kullanmayız, satmayız, profil çıkarmak için kullanmayız. Yapay zekâ hizmetlerine göndermeyiz.
+Verilerinizi reklam için kullanmayız, satmayız. Kullanım biçiminize göre yalnız 15-a satırındaki aile gruplarını oluştururuz; bu gruplar size fiyat, erişim ya da tanıtım farkı olarak yansımaz ve hakkınızda otomatik bir karar doğurmaz. Yapay zekâ hizmetlerine göndermeyiz.<!-- iç --><!-- SEÇENEK 1B: seçilirse bu iki işaret kaldırılır --> Çocuğunuzun gidişi yalnız sizin ayrıca verdiğiniz izinle izlenir (15-b).<!-- /iç -->
 
 ### 5. Verileriniz kimlerle paylaşılır
 
@@ -151,7 +155,7 @@ Moyo Ebeveyn'de bugün satın alma yoktur. Daha önce bir abonelik satın alınd
 
 **5.8. İşletme devri.** Birleşme, devir ya da varlık satışı olursa veriler aynı amaçlarla ve aynı koruma düzeyiyle devralan tarafa geçebilir. Sizi önceden bilgilendiririz; hesabınızı silme hakkınız saklıdır.
 
-**5.9. Yetkili ekibimizin erişimi.** Ekibimizin yetkili üyeleri yalnız destek talebinizi yanıtlamak, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Erişim iki adımlı girişle ve gerekçe yazılarak yapılır; her erişim değiştirilemez bir denetim kaydına geçer. **Mesaj içerikleri, fotoğraflar, ses kayıtları ve uzman notlarının metni ekip ekranlarında gösterilmez.** Tanışma yanıtlarınızı kişi bazında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür.
+**5.9. Yetkili ekibimizin erişimi.** Ekibimizin yetkili üyeleri yalnız destek talebinizi yanıtlamak, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Erişim iki adımlı girişle ve gerekçe yazılarak yapılır; her erişim değiştirilemez bir denetim kaydına geçer. Destek talebinizde en yetkili rol (sahip), talep numarasını ve gerekçesini yazarak, yalnız ailenizin son 90 günlük rutinlerine, ödül ve İnci hareketlerine, davranış kayıtlarınıza ve uzmanınıza bildirdiğiniz davranış olaylarına 60 dakikalığına bakabilir; davranış kaydının yazılı kısmı yalnız talebiniz onunla ilgiliyse açılır. Talep ailenize kayıtlı bir ebeveynin e-posta adresinden gelmiş olmalıdır; her açılış size bildirilir. Kaydınızı yalnız hesabınıza kayıtlı e-posta adresinden yazdığınız ve "Bu talebi siz mi gönderdiniz?" sorumuza aynı adresten onay verdiğiniz istek üzerine, belirli alanlarda düzeltiriz (Gizlilik Politikası 9. bölüm); silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Düzeltilen kayıtta "destek tarafından düzeltildi" işareti görünür, kayıt uzmanınızla paylaşılıyorsa uzmanınız da görür. **Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez.** Uzman kayıtlarının içeriğini ekibimiz yalnız kaydı yazan uzmanın kendi destek talebi için verdiği süreli izinle görür; sizin isteğinizle uzman kaydı değiştirilmez, isteğinizi uzmanınıza iletiriz.<!-- iç --><!-- SEÇENEK 2B: seçilirse bu iki işaret kaldırılır --> Uzman kayıtlarını ekibimizin en yetkili rolü, uzmanın ya da sizin destek talebiniz, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, uzmanın sözleşmedeki talimatıyla, gerekçe yazarak 30 dakikalığına açabilir; her açılış uzmana bildirilir.<!-- /iç --> Tanışma yanıtlarınızı kişi bazında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir (rızaya bağlı dokuz yanıtı yalnız öneri sistemini hazırlamak için); destek ekranlarında tanışma yanıtları görünmez; öteki ekip üyeleri yalnız kimliksiz toplamları görür.
 
 ### 6. Verileri nasıl topluyoruz
 
@@ -182,6 +186,9 @@ Hukuki sebepler 4. maddededir.
 | Kullanım kayıtları | 25 ay, sonra yalnız kimliksiz toplamlar |
 | KVKK başvuruları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl |
+| Destek için kayıtlarınıza bakma kayıtları | 3 yıl; aileniz silinince silinir |
+| Destek düzeltme kayıtları (eski ve yeni değer, isteğiniz, gerekçe) | 3 yıl; hesabınız silinince değerler silinir, yalnız hangi alanın ne zaman düzeltildiği kalır |
+<!-- iç --><!-- SEÇENEK 1B: seçilirse bu iki işaret kaldırılır -->| Çocuğun gidişinin izlenmesine verdiğiniz izin kaydı | Hesabınız ya da çocuğun profili silinene kadar; gidiş sonuçları saklanmaz |<!-- /iç -->
 
 Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süresi dolan veriyi siler, yok eder ya da anonim hâle getiririz. Bunu en geç altı ayda bir yaptığımız periyodik imha ile de denetleriz.
 

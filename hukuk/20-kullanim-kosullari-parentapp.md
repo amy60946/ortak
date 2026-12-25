@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Kullanım Koşulları
-| Anahtar | kosullar-parentapp | Sürüm | v5 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v4 yayında) |
+| Anahtar | kosullar-parentapp | Sürüm | v6 | Durum | Taslak (25 Aralık 2026; panelde analiz ve destek, hukuk_notlari AD; yayımlanmadı; v5 taslağı önce yayımlanır |
 | Nerede | Moyo Ebeveyn › kayıt ekranı (önceden işaretli olmayan kabul kutusu + metin bağlantısı), Aile › Hesap › Yasal ve gizlilik; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı (Android sürümünde Google Play mağaza sayfası); herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5, 48, 68, 73, 73/A; Mesafeli Sözleşmeler Yönetmeliği md. 15/1-ğ; Abonelik Sözleşmeleri Yönetmeliği; KVKK md. 5, 6, 9, 12; TMK md. 335 vd. |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Taslak maddeler: `sozlesme/hukuk_notlari.md` D, F, G, I (bu metne "siz" diliyle yerleştirildi). Sürüm adları korunmuştur: `uzman-paylasim-v1`, `uzman-gecis-v1` (`saglik-yanit-v1` 14 Kasım 2026'da kalktı). Hukuki görüş değildir.
@@ -216,13 +216,15 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
-16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Mesaj içerikleri, fotoğraflar, ses kayıtları ve uzman notlarının metni ekip ekranlarında gösterilmez.
+16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Destek talebinizde ailenizin son 90 günlük rutin, ödül ve davranış kayıtlarına talep numarası ve gerekçeyle 60 dakikalığına bakılabilir; her açılış size bildirilir. Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez; uzman kayıtları yalnız uzmanın izniyle açılır ve sizin isteğinizle değiştirilmez.
+
+16.3-a. **Destek yoluyla düzeltme.** Bir kaydınızın düzeltilmesini destek ekibinden isteyebilirsiniz. İstek yazılı olmalı ve hesabınıza kayıtlı e-posta adresinden gelmelidir; kimliğinizi doğrulamak için aynı adrese "Bu talebi siz mi gönderdiniz?" diye sorarız ve onay yanıtınızı bekleriz. Yalnız Gizlilik Politikası 9. bölümde sayılan alanlar düzeltilir; silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Düzeltme kayda geçer ve "destek tarafından düzeltildi" diye işaretlenir. Kendiniz uygulamada düzeltebildiğiniz bilgileri önce oradan düzeltmenizi öneririz.
 
 16.4. **Tanışma yanıtları.** İlk kurulumda verdiğiniz yanıtlar uygulamayı ailenize göre düzenlemek, destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanılır. Tanı ya da ilaç sorulmaz. Yanıtlarınızı kişi bazında ekip ekranında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür. Yanıtlar uzmanla paylaşılmaz. Yanıtlarınızı değiştirmek ya da silmek için uygulamada ayrı bir ekran yoktur; düzeltilmesini ya da silinmesini KVKK başvurusuyla isteyebilirsiniz (14.1).
 
 16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
 
-16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak ve ürünü geliştirmek için işlenir. Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam ya da izleme aracı kullanılmaz.
+16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek ve aileleri kullanım biçimine göre gruplayıp destek önceliği belirlemek için işlenir (aile grupları; fiyat, erişim ya da tanıtım farkı için kullanılmaz). Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam ya da izleme aracı kullanılmaz.
 
 16.7. **Kanuni zorunluluk.** Mahkeme, savcılık ya da yetkili kamu kurumunun usulüne uygun talebi olursa veriler, talep kapsamıyla sınırlı olarak aktarılabilir. Kanun yasaklamıyorsa sizi bilgilendiririz.
 

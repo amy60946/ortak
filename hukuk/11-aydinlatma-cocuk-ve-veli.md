@@ -1,5 +1,5 @@
 # Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
-| Anahtar | aydinlatma-cocuk | Sürüm | v5 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v4 yayında) |
+| Anahtar | aydinlatma-cocuk | Sürüm | v6 | Durum | Taslak (25 Aralık 2026; panelde analiz ve destek, hukuk_notlari AD; yayımlanmadı; v5 taslağı önce yayımlanır |
 | Nerede | Kısım A: Moyo Ebeveyn › çocuğu oyuna bağlama ekranı (giriş kodu / QR üretilmeden önce bağlantı), Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik, Moyo Oyun › ebeveyn kapısı › Bilgi. Kısım B: Moyo Oyun › ebeveyn kapısı › Bilgi (en üstte, büyük yazı, sesli okumalı). Herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 9, 10, 11; Aydınlatma Yükümlülüğü Tebliği; TMK md. 335 vd. (velayet) |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §1–2, §5–7. Ebeveyn tarafı: `10-aydinlatma-ebeveyn.md`. Hukuki görüş değildir.
@@ -94,7 +94,8 @@
 - **Kardeşler:** birbirinin mesajlarını ve hesabını görmez. Her cihaz yalnız kendi çocuğunun profilini görür.
 - **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları), "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) **yalnız okur**. Oyun kaydını, mesajları, İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını göremez. Paylaşımı istediğiniz an durdurursunuz.
 - **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs) gönderilir; Android sürümünde çocuğa anlık bildirim gönderilmez. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
-- **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Mesaj içerikleri ekip ekranlarında gösterilmez.
+- **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Sizin destek talebinizde çocuğun son 90 günlük rutinlerine ve ödüllerine 60 dakikalığına bakabilir; çocuğun adını ve doğum gününü yalnız hesabınıza kayıtlı e-posta adresinden yazılı isteğinizle düzeltir. Mesaj içerikleri ekip ekranlarında gösterilmez.<!-- iç --><!-- SEÇENEK 1B: seçilirse bu iki işaret kaldırılır -->
+- **Gidişin izlenmesi (ayrı izinle):** ayrıca izin verirseniz ekibimiz çocuğun rutin gidişini (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta) adıyla izler ve zorlandığınızda size öneri sunar. Puan, tanı ya da reklam için değildir; izni istediğiniz an geri alırsınız (Açık Rıza Metinleri 4. bölüm). Bu seçilirse 89. ve 116. satırlardaki "profil çıkarmayız" cümleleri "yalnız sizin ayrıca izin verdiğiniz gidiş izlemesi dışında" diye daraltılır.<!-- /iç -->
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.
 
 Çocuğunuz oyunda yabancılarla konuşamaz, başka oyuncuları göremez, kimseyle eşleşmez.

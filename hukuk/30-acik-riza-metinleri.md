@@ -173,6 +173,40 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 ---
 
+<!-- iç --><!-- SEÇENEK 1B: seçilirse bu iki işaret kaldırılır -->
+## 4. Çocuğun gidişinin izlenmesi
+
+> Anahtar `cocuk-analiz-v1`. Durum: taslak; yalnız seçenek 1B seçilirse yayımlanır. Seçilirse metnin sürümü artar (v5) ve yukarıdaki "Kısaca" listesine bir madde eklenir.
+
+### 4.1 Kapsam
+
+Her ebeveynden, her çocuk için ayrı izin. Ailede bir ebeveyn izin vermezse ya da geri alırsa çocuk izlenmez (öteki ebeveyn izin vermiş olsa da). İzin, uygulamanın kullanılmasının şartı değildir.
+
+### 4.2 Ekranda gösterilecek metin
+
+Başlık: "[Çocuğun adı] için destek"
+
+Açıklama: "Ekibimiz [çocuğun adı, tamlayan ekiyle] rutin gidişine bakıp zorlandığında sana öneri sunabilir."
+
+Rıza cümlesi (işaretsiz kutu ya da "Onayla" düğmesi):
+
+> *[Çocuğun adı, tamlayan ekiyle] Moyo'daki gidişinin, bana öneri ve destek sunmak için Moyo ekibince adıyla izlenmesine **açık rıza** veriyorum.*
+
+Düğmeler: "Şimdi değil" · "Onayla". Altında: "Reddetmen uygulamayı kullanmanı engellemez."
+
+"Açık rıza"ya dokununca açılan ayrıntı:
+
+> - **Neye bakılır:** rutinlerin ne kadarının yapıldığı, "Yapamam" yanıtları, onay bekleyen adımlar, davranış günlüğündeki kayıtların sayısı (yazıları değil); son 12 hafta.
+> - **Neye bakılmaz:** yazılar, mesajlar, ses ve fotoğraflar, tanışma yanıtları, uzmanla ilgili kayıtlar ve uzman bağlantısı.
+> - **Ne yapılmaz:** puan, tanı ya da risk derecesi; reklam, fiyat ya da erişim farkı; dışa aktarma. Sonuçlar saklanmaz, her bakışta yeniden hesaplanır.
+> - **Kim görür:** Moyo ekibinde yalnız yetkili tek kişi, gerekçe yazarak; her bakış kayda geçer.
+> - **Ne kadar:** sen geri alana ya da hesabını veya çocuğun profilini silene kadar. [Geri alma yeri: Moyo Ebeveyn penceresi ekranla birlikte yazar.]
+
+### 4.3 Kayıt
+
+`child_analysis_consents`: ebeveyn, çocuk, onay ya da geri alma, zaman, metin sürümü, platform; yalnız eklenir; hesap ya da çocuğun profili silinince silinir. Metin değişirse sürüm artar ve eski izinle çocuk okunmaz, izin yeniden istenir.
+<!-- /iç -->
+
 ## Avukata notlar
 
 1. **`uzman-paylasim-v1` sürümü (kullanıcı kararı 20 Kasım 2026, C.12: v1 ile devam; metin bu kapsamı karşılayacak biçimde yazıldı, 1.6):** bugün bu adla alınan onaylar yalnız uyarı (E) + "Bu uzmanı tanıyorum ve çocuğun velisiyim" beyanını içeriyor; neyin, kimle paylaşıldığını söyleyen bir rıza cümlesi ve kısa aydınlatma ekranda yok. Bu onaylar açık rıza için yeterli mi, yoksa canlıdan önce `uzman-paylasim-v2` ile **yeniden onay** mı alınmalı? Ayrıca veli beyanı ile rızanın tek kutu + tek düğmede birleşmesi uygun mu, yoksa ayrı bir "açık rıza veriyorum" kutusu mu gerekir?
