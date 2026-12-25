@@ -55,7 +55,7 @@
 | Takvim (isteğe bağlı) | Çalışma saatleriniz ve odalar; takvim aboneliği bağlantınızın belirteci; eklerseniz dış takviminizin (Google, iCloud, Outlook) gizli adresi ve bu takvimden okunan etkinlikler (zaman ve başlık) | Takvim ayarları; eklediğiniz dış takvim |
 | Bildirim | Cihazınızın bildirim jetonu, size gönderilen bildirimler ve okunma bilgisi | Moyo Mercek (iPhone, iPad) |
 | Kullanım kayıtları | Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform, kullandığınız ekran ve özelliklerin olay adları (serbest metin ve içerik yazılmaz) | Moyo Mercek, otomatik |
-| Hata kayıtları | Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü; sizinle ilişkilendirilmez, hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz | Moyo Mercek, otomatik |
+| Hata kayıtları | Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü; sizinle ilişkilendirilmez, hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz; bağlantı yoksa gönderilene kadar cihazda kısa süre bekleyebilir | Moyo Mercek, otomatik |
 | Destek ve denetim | Destek yazışmalarınız; yetkili ekibimizin hesabınızda yaptığı işlemlerin denetim kaydı (kim, ne, ne zaman, hangi gerekçeyle) | Destek kanalları, yönetim paneli |
 | Yazar bilgisi | Uzman kayıtlarından hangisini sizin yazdığınız | Moyo Mercek, otomatik |
 
