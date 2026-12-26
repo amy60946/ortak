@@ -13,15 +13,17 @@
 --   destek önerileri için çocuğun rutin gidişine adı görülmeden bakma (1B, md. 5/2-f, kapatılabilir), davranış yazısından konu için ayrı açık rıza
 --   (`davranis-konu-v1`), hata kaydı, Google Analytics yalnız çerez onayıyla (alt işleyenler 9. satır), Mercek yıllık
 --   yenileme hatırlatması, adreslerin tek yerde toplanması.
--- Ayarlar (sonunda): panel_access.legal_ready, analysis.topics_routine_legal, app_errors.legal_ready,
---   panel_options.clinician_direct.legal. Bunlar yalnız "yasal olarak açılabilir" demektir; bölümleri owner panelden ayrıca
---   açar. 2B yalnız yeni sözleşmeyi onaylamış uzmanda çalışır (o SQL denetler). Burada AÇILMAYANLAR:
---   1B (panel_options.children): metin artık meşru menfaate dayanıyor; analiz paketinin izin modeli kapatma (itiraz)
---   modeline, çocuk adı yaş grubuna, davranış sayısı çıkarılmaya çevrilince kendi SQL'i açar.
+-- Ayarlar (sonunda): panel_access.legal_ready, analysis.topics_routine_legal, app_errors.legal_ready ve, yalnız destek
+--   önerileri SQL'leri (20261226160000 + 20261226170000; ortak 518, 519) önce kurulduysa, panel_options.children.legal (1B).
+--   Bunlar yalnız "yasal olarak açılabilir" demektir; bölümleri owner panelden ayrıca açar. 518 + 519 kurulu değilse 1B
+--   satırı hiçbir şey değiştirmez. Burada AÇILMAYANLAR:
+--   2B (panel_options.clinician_direct.legal): uzman kaydına erişim kuralı (bildirim, süre) kesinleşene kadar işaret konmaz;
+--   kural kesinleşince kendi SQL'i koyar. Metin bu pakette yayına girer, panelden açılamaz.
 --   Davranış yazısından konu (analysis.topics_behavior_legal): 1B'den ayrı davranis-konu-v1 izin defteri ve Moyo ekranı
 --   hazır olunca kendi SQL'i "consent" ile açar; "all" yazılmaz.
 -- Tek işlem: bir taslak eksikse, yer tutucu kaldıysa ya da tarih çevrilemezse hiçbir metin yayımlanmaz, hiçbir ayar değişmez.
--- owner yoksa (test veritabanı) dokunmaz. İkinci kez çalışırsa "zaten yayında" der. Bir metnin daha yeni sürümü yayındaysa
+-- owner yoksa (test veritabanı) dokunmaz. İkinci kez çalışırsa "zaten yayında" der (yalnız 1B işaretini, 518 + 519 sonradan
+-- kurulduysa koyar). Bir metnin daha yeni sürümü yayındaysa
 -- durur. Yayımlanan metnin eski taslakları 'retired' olur; bu yüzden eski v6 / v7 dosyaları bundan sonra hiçbir şey değiştirmez.
 -- =====================================================================
 do $$
@@ -62,7 +64,17 @@ begin
   if missing <> '' then
     raise exception 'Şu taslaklar yok:%. Önce aynı sayfadaki yasal tohum çalıştırılmalı; yayın yapılmadı', missing;
   end if;
-  if cardinality(todo) = 0 then raise notice 'Bu paketin % metni zaten yayında; değişiklik yapılmadı', n; return; end if;
+  if cardinality(todo) = 0 then
+    raise notice 'Bu paketin % metni zaten yayında; metinlerde değişiklik yapılmadı', n;
+    -- 518 + 519 SQL'i metinden SONRA kurulduysa: 15-b zaten yayında, 1B işaretini yine de koyar (aşağıdakiyle aynı satır).
+    update public.app_config set value = jsonb_set(value, '{children,legal}', 'true'::jsonb), updated_at = now()
+     where key = 'panel_options' and value #>> '{children,model}' = 'optout'
+       and value #>> '{children,legal}' is distinct from 'true';
+    if found then
+      perform public.admin_log(owner, 'panel_options.legal', 'config', 'panel_options', '1B metni (15-b) yayında; açma owner kararı');
+    end if;
+    return;
+  end if;
 
   update public.legal_identity set effective = (now() at time zone 'Europe/Istanbul')::date, updated_at = now() where id;
   foreach i in array todo loop
@@ -111,15 +123,15 @@ begin
   on conflict (key) do update set value = jsonb_set(public.app_config.value, '{legal_ready}', 'true'::jsonb, true), updated_at = now();
   perform public.admin_log(owner, 'app_errors.legal_ready', 'config', 'app_errors', 'Hata kaydı maddesi yayında');
 
-  -- 2B: metni bu pakette. Seçenek SQL'i sonra çalışırsa "varsayılan || value" ile bu değeri korur. 1B burada açılmaz.
-  insert into public.app_config (key, value)
-  values ('panel_options', '{"clinician_direct": {"legal": true}}'::jsonb)
-  on conflict (key) do update set value = public.app_config.value
-      || jsonb_build_object('clinician_direct', coalesce(public.app_config.value -> 'clinician_direct', '{}'::jsonb)
-                                         || '{"legal": true}'::jsonb),
-      updated_at = now();
-  perform public.admin_log(owner, 'panel_options.legal', 'config', 'panel_options',
-    '2B metni yayında; açma owner kararı (1B ayrı SQL ile)');
+  -- 1B (Ebeveyn Aydınlatma 15-b): yalnız destek önerileri SQL'leri kuruluysa (model 'optout') "yasal olarak açılabilir"
+  -- işareti. Kurulu değilse hiçbir satır değişmez. Panelde açma owner'ın ayrı adımıdır. 2B işareti bu pakette yok.
+  update public.app_config set value = jsonb_set(value, '{children,legal}', 'true'::jsonb), updated_at = now()
+   where key = 'panel_options' and value #>> '{children,model}' = 'optout'
+     and value #>> '{children,legal}' is distinct from 'true';
+  if found then
+    perform public.admin_log(owner, 'panel_options.legal', 'config', 'panel_options',
+      '1B metni (15-b) yayında; açma owner kararı (2B ayrı SQL ile)');
+  end if;
 end $$;
 
 -- Sonuç: on bir satır "published"; ardından ayarlar.
