@@ -10,8 +10,8 @@
 -- Değişen: v6 paketindekiler (Google/Apple yarım kaydın silinmesi, uzmanın gördüğü liste, uzman-paylasim-v2, olgu
 --   düzeltmeleri) + aile grupları (md. 5/2-f), kimliksiz toplamlar, rutin adından konu, destek için bakma ve yazılı istekle
 --   düzeltme, uzman kaydına uzmanın 72 saatlik izniyle ya da sözleşmedeki talimatıyla 30 dakikalık erişim (2A + 2B),
---   destek önerileri için çocuğun rutin gidişine adı görülmeden bakma (1B, md. 5/2-f, kapatılabilir), davranış yazısından konu için ayrı açık rıza
---   (`davranis-konu-v1`), hata kaydı, Google Analytics yalnız çerez onayıyla (alt işleyenler 9. satır), Mercek yıllık
+--   destek önerileri için çocuğun rutin gidişine adı görülmeden bakma (1B, md. 5/2-f, kapatılabilir), davranış yazıları okunmaz
+--   (izin kutusu yok), hata kaydı, Google Analytics yalnız çerez onayıyla (alt işleyenler 9. satır), Mercek yıllık
 --   yenileme hatırlatması, adreslerin tek yerde toplanması.
 -- Ayarlar (sonunda): panel_access.legal_ready, analysis.topics_routine_legal, app_errors.legal_ready ve, yalnız destek
 --   önerileri SQL'leri (20261226160000 + 20261226170000; ortak 518, 519) önce kurulduysa, panel_options.children.legal (1B);
@@ -20,8 +20,7 @@
 --   Bunlar yalnız "yasal olarak açılabilir" demektir; bölümleri owner panelden ayrıca açar. Önce kurulmadılarsa ilgili satır
 --   hiçbir şey değiştirmez; sonra kurulurlarsa bu paket bir kez daha çalıştırılır (metinleri yeniden yayımlamaz, işareti koyar).
 --   Burada AÇILMAYANLAR:
---   Davranış yazısından konu (analysis.topics_behavior_legal): 1B'den ayrı davranis-konu-v1 izin defteri ve Moyo ekranı
---   hazır olunca kendi SQL'i "consent" ile açar; "all" yazılmaz.
+--   Davranış yazısından konu (analysis.topics_behavior_legal): metinler yazıların okunmadığını söyler; bu ayar yazılmaz.
 -- Tek işlem: bir taslak eksikse, yer tutucu kaldıysa ya da tarih çevrilemezse hiçbir metin yayımlanmaz, hiçbir ayar değişmez.
 -- owner yoksa (test veritabanı) dokunmaz. İkinci kez çalışırsa "zaten yayında" der (yalnız 1B işaretini, 518 + 519 sonradan
 -- kurulduysa koyar). Bir metnin daha yeni sürümü yayındaysa

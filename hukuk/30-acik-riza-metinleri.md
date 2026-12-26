@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Açık Rıza Metinleri
-| Anahtar | — (her rıza kendi anahtarıyla: `uzman-paylasim-v3`, `uzman-gecis-v1`, `tanisma-yanitlari-v1`, `davranis-konu-v1`) | Sürüm | v5 | Durum | Taslak (25 Aralık 2026: 4. bölüm kaldırıldı, 5. bölüm eklendi; 26 Aralık 2026: 5. bölüm tanışma ekranına taşındı, 1. bölüme Moyo ekibi bilgi satırı; v4 yayımlanmadı, v3 yayında) |
+| Anahtar | — (her rıza kendi anahtarıyla: `uzman-paylasim-v3`, `uzman-gecis-v1`, `tanisma-yanitlari-v1`) | Sürüm | v5 | Durum | Taslak (25 Aralık 2026: 4. bölüm kaldırıldı, 5. bölüm eklendi; 26 Aralık 2026: 5. bölüm kaldırıldı (davranış yazıları okunmaz), 1. bölüme Moyo ekibi bilgi satırı; v4 yayımlanmadı, v3 yayında) |
 | Nerede | Moyo Ebeveyn (ParentApp): uzman davet ekranı, çocuk seçme ekranı ve Uzmanım bölümü | Dayanak | KVKK md. 3/1-a (açık rıza tanımı), md. 4, 5/1, 6/3-a, 10, 11; Aydınlatma Yükümlülüğü Tebliği (aydınlatma ile rıza ayrı yapılır); Kurul'un açık rıza rehberi |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §3. Kaynak maddeler: `sozlesme/hukuk_notlari.md` B (ürün adı ve iş nesnesi adı dışında aynen korundu), E, F, I4–I5; akışlar `sozlesme/akislar.md` 5.3, 10, 11. Ekran metinleri uygulamanın diliyle ("sen"), rıza cümleleri birinci tekil şahısla (B'deki gibi) yazıldı. Hukuki görüş değildir.
@@ -17,7 +17,6 @@
 - Onay kutuları **hiçbir zaman önceden işaretli gelmez.** Her onay kendi ekranında, kendi metniyle sorulur.
 - **Uzmanla paylaşım:** yalnız seçtiğin uzman ve seçtiğin çocuk. Paylaşılanlar uygulamada bıraktığın ve "Takip Bilgileri" diye tek tek sayılan kayıtlardır. Uzman kayıtları yalnız okur.
 - **Önceki uzman kayıtları:** yeni uzmana yalnız okunur açılır; önceki uzmanın adı gizlenir.
-- **Davranışlarla ilgili yazılardan istatistik:** davranış kaydına ve uzmanının istediği olay bildirimine yazdıkların, yalnız sen ve ailedeki öteki ebeveyn izin verirseniz, Moyo'nun kendi veritabanında otomatik olarak bir konuya (ör. uyku, ödev) çevrilip kimliksiz sayılır; yazıyı hiçbir kişi görmez.
 - **Tanışmadaki dokuz soru:** çocuğun bir uzmanla çalışıp çalışmadığı ve geçen haftaki bazı davranışların sıklığı yalnız onay verirsen sorulur ve saklanır; vermezsen atlanır.
 - Her onayı **istediğin an geri alırsın;** erişim hemen biter.
 - Hangi rızayı ne zaman verdiğin, metnin sürümüyle birlikte kaydedilir.
@@ -188,37 +187,12 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 ---
 
-## 5. Davranışlarla ilgili yazılardan istatistik
-| Anahtar | davranis-konu-v1 | Sürüm | v1 | Durum | Yürürlükte |
-| Nerede | Moyo Ebeveyn › ilk kurulum › tanışma izin ekranı (3. bölüm), ayrı ve işaretsiz kutu: her ebeveyne bir kez, yalnız ilk çocuğun ekranında. Tanışmayı daha önce geçmiş ebeveyn ve aileye sonradan katılan ebeveyn için **Aile › Hesap › İstatistik izni**; geri alma da orada | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
+## 5. Bu bölüm kaldırıldı
 
-### 5.1 Kapsam
+Davranış kayıtlarına ve olay bildirimlerine yazılanlar istatistik için okunmaz; bu yüzden ayrı bir izin de istenmez (Oguz kararı 26 Aralık 2026, şimdilik). Davranış kayıtlarının yalnız sayısı, saati ve şiddeti kimliksiz toplamlara girer (Ebeveyn Aydınlatma Metni 7-b). Yazılar ileride okunmak istenirse önce bu bölüm yeni bir anahtarla yazılır ve izin ayrıca istenir.
 
-Ebeveynin davranışlarla ilgili iki yere yazdıkları: davranış kaydında **"Öncesinde ne oldu?"** ve **"Ne yaşandı?"** alanları ile uzmanın istediği olay bildiriminde "Diğer olay" seçilince doldurulan **"Ne oldu?"** alanı. "Sonrasında ne oldu?", olay bildirimindeki "Bu olaydan sonra ne oldu?" ve "Ne denedin?", sesli notlar ve uzmanın tanımladığı hedef davranış adları okunmaz. Bu yazılar Moyo'nun kendi veritabanında otomatik olarak sabit bir konu listesindeki bir konuya (ör. uyku, ödev, ekran, yemek) çevrilir ve yalnız kimliksiz toplamlarda sayılır. Yazı hiçbir kişiye gösterilmez, kopyalanmaz, kimliksiz kopyası da tutulmaz; yapay zekâ servisine ya da başka bir şirkete gönderilmez. Konular yalnız tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar hâlinde sayılır; kişiye bağlı konu sonucu saklanmaz. Yazılar çocuğun sağlığıyla ilgili bilgi içerebileceği için bu işlem yalnız açık rızayla yapılır. Kaydı hangi ebeveynin yazdığı tutulmadığı için bir çocuğun kayıtları yalnız ailedeki her ebeveyn izin verdiyse okunur; biri izin vermezse ya da geri alırsa o çocuğun yazıları okunmaz. Davranış kayıtlarının sayısı, saati ve şiddeti bu izinden bağımsız olarak kimliksiz toplamlara girer (Ebeveyn Aydınlatma Metni 7-b); yazılar girmez. Olay bildirimi yalnız uzmana bağlı ailelerde vardır; bu izin, olayların uzmanla paylaşılmasını değiştirmez. Uzmanın Moyo Mercek'te yazdığı notlar, seans kayıtları ve rapora yazdığı not ve yorum bu istatistiğe hiç girmez (Oguz kararı 26 Aralık 2026).
+---
 
-### 5.2 Ekranda gösterilecek metin
-
-Tanışma izin ekranında (3.2), dokuz soru için rıza cümlesinin altında ve düğmelerin üstünde, ayrı ve **işaretsiz** bir kutu; başlık yok:
-
-> ☐ *Davranışlarla ilgili yazdıklarımın istatistik için kimliksiz sayılmasına **açık rıza** veriyorum.*
-
-Kutu iki düğmeden bağımsızdır: "Atla" ya da "Onayla"ya basılınca kutunun durumu ayrıca kaydedilir; işaretlenmediyse bu izin verilmemiş sayılır. Kutu düğmelerin şartı değildir (ortak kural 2'deki "düğme kutu işaretlenmeden açılmaz" kuralı bu kutuya uygulanmaz; kutu kendi başına bir rıza beyanıdır). Ekrandaki "Reddetmen uygulamayı kullanmanı engellemez." satırı bu kutu için de geçerlidir.
-
-Cümle "davranış kayıtlarım" değil "davranışlarla ilgili yazdıklarım" der: kayıtların sayısı, saati ve şiddeti izinden bağımsız olarak kimliksiz toplamlara girdiği için (7-b) rızanın konusu yalnız yazılardır; hangi alanların okunduğu bağlantıdaki kapalı listededir (KVKK md. 3/1-a: belirli konuya ilişkin; Kurul 2020/404: açık uçlu liste kullanılmaz). Kullanıcıya görünen metinlerde "günlük" sözcüğü kullanılmaz (Oguz, 26 Aralık 2026); uygulamadaki adlar kullanılır.
-
-**Aile › Hesap** satırı: başlık **"İstatistik izni"**, altında aynı cümle (kutu yerine aç/kapa düğmesi, varsayılan kapalı) ve aynı bağlantı.
-
-"açık rıza" bağlantısı dokununca şunu açar:
-
-> - **Neye bakılır:** davranış kaydında "Öncesinde ne oldu?" ve "Ne yaşandı?" altına, uzmanının istediği olay bildiriminde "Diğer olay" seçince "Ne oldu?" altına yazdıkların; yalnız konusunu bulmak için, otomatik olarak. "Sonrasında ne oldu?", olaydan sonrası, denediğin yöntem ve sesli notlar okunmaz. Tanışma yanıtların, mesajlar, adım notların ve uzmanının yazdıkları girmez. Ailede iki ebeveyn varsa ikinizin de izni gerekir.
-> - **Ne yapılmaz:** yazılar hiçbir kişiye gösterilmez, kopyalanmaz, kimliksiz kopyası da tutulmaz; yapay zekâ servisine ya da başka bir şirkete gönderilmez, yapay zekâ eğitiminde kullanılmaz; puan, tanı ya da reklam için kullanılmaz; kişiye bağlı sonuç saklanmaz.
-> - **Kim görür, ne için:** ekibimiz yalnız konuların sayısını, tek bir aileyi belli etmeyen gruplar hâlinde görür. Bu sayılarla hangi konuların sık yaşandığını görüp Moyo'nun içerik ve önerilerini geliştiririz.
-> - **Ne kadar:** sen geri alana ya da hesabını silene kadar. İşaretlemesen de uygulama aynı çalışır. **Aile › Hesap › İstatistik izni**'nden istediğin an verir ya da geri alırsın; geri alınca okunma durur ve kayıtların son 12 haftanın toplamlarından çıkarılır. Daha eski toplamlar kimseye bağlı olmadığı için değişmez.
-
-### 5.3 Kayıt
-
-`davranis-konu-v1`: onaylayan ebeveyn, onay ya da geri alma, zaman, metin sürümü ve platform saklanır; hesap silinince silinir. Panel yalnız ailedeki bütün ebeveynlerin onayı yürürlükte olan çocukların kayıtlarını konuya çevirir; bu izin, destek önerilerinden (15-b), tanışma yanıtlarından (3. bölüm) ve öteki izinlerden ayrı tutulur. Metin değişirse sürüm artar ve onay yeniden istenir. Bu metinle henüz kimse onay vermediği için (izin defteri ve ekran yok) 26 Aralık 2026 değişikliği v1 adıyla kalır.
-<!-- iç -->Okuma SQL'i bugün yalnız "Ne yaşandı?" alanını okuyor (`migrations/20261225180000_topic_versions.sql`, `abc_events.behavior`); izin defteri SQL'i yazılırken "Öncesinde ne oldu?" (`abc_events.antecedent`) ve "Diğer olay"ın "Ne oldu?" alanı (`behavior_incidents`, parent-app `IncidentScreen` `name`) eklenir. O SQL kurulana kadar bölüm kapalıdır (`topics_behavior_legal`), kimse okunmaz.<!-- /iç -->
 
 ## Avukata notlar
 
