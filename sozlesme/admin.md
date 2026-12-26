@@ -428,23 +428,24 @@ Oguz, 25 Aralık 2026: önce iki kararın A ve B hâli de geliştirildi, aynı g
 
 | | A (önerilen) | B |
 |---|---|---|
-| **1. Kimlikli analiz** | Aile grupları: kullanım günlerine göre, ad ile. Çocuk verisi yalnız kimliksiz toplam | Çocuk listeleri: çocuğun adı, tamamlama oranı, "Yapamam", bekleyen onay, davranış kaydı sayısı ve 12 haftalık gidiş |
-| Şart | v7 metinleri | v7 + ebeveynden çocuk başına ayrı açık rıza (`child_analysis_consents`) + Moyo'da izin ekranı + avukat onayı |
+| **1. Kimlikli analiz** | Aile grupları: kullanım günlerine göre, ad ile. Çocuk verisi yalnız kimliksiz toplam | Destek önerileri: rutini zorlaşan çocuklar; **ad yok, yaş grubu var**; tamamlama oranı, "Yapamam", bekleyen onay, son tamamlama ve 12 haftalık gidiş. Davranış günlüğü (sayısı dahil) okunmaz |
+| Şart | v7 metinleri | Ebeveyn Aydınlatma 15-b (md. 5/2-f, meşru menfaat) + Moyo › Aile › Hesap'ta kapatma ayarı; ayrı izin ekranı yok (Oguz, 26 Aralık 2026) |
 | **2. Uzman kaydı** | Kaydı yazan uzman 72 saatlik izin verir (26 Aralık 2026'da kalktı) | Owner, nedeni seçip en az 15 harflik gerekçeyle yalnız **aileye gönderilmiş raporu** açar; uzmanın notu ve yorumu, notlar ve seans kayıtları hiç dönmez. Günlük sınır ve uzmana bildirim yok (Oguz, 26 Aralık 2026); açılış teknik olarak 24 saat geçerli, silinemez kayıtta ve uzmanın listesinde |
 | Şart | v7 + Moyo Mercek'te izin düğmesi | v7 + uzman sözleşmesi 2.3 ve 13.4-ç ile veri işleme eki değişikliği + uzmanlara önceden duyuru + avukat onayı |
 | Düzeltme | Uzmanın düzeltme izni + yazılı isteği | Uzmanın yazılı isteği + "siz mi gönderdiniz" yanıtı |
 
 **İkisinde de değişmeyenler:** aileye gönderilmiş rapor yalnız okunur; ailenin isteğiyle uzman kaydı değişmez; mesaj, ses, fotoğraf ve tanışma yanıtları okunmaz; çocuk için puan, tanı ya da risk derecesi üretilmez; listeler tanıtım, fiyat ya da erişim farkı için kullanılmaz.
 
-**1B kuralları:** ailedeki her ebeveyn güncel metin sürümüne ayrı ayrı onay vermiş olmalı; biri vermediyse ya da geri aldıysa çocuk okunmaz. Yalnız son 12 hafta okunur. Geri alma her zaman çalışır ve anında geçerlidir (sonuç saklanmaz). Uzmanla ilgili davranış takibi (`behavior_incidents`) ve uzman bağlantısı hiç okunmaz. Dışa aktarma yok.
+**1B kapatma (öneri `20261226160000_support_suggestions_optout.sql`, 26 Aralık 2026; uygulanmadı):** Moyo › Aile › Hesap › "Destek önerileri". `support_suggestions()` → `{available, on, other_off}`, `support_suggestions_set(on, platform)`; kayıt `support_suggestion_optouts` (ebeveyn başına, istemciye kapalı, KVKK dökümünde `destek_onerileri_kapali`). Ebeveynlerden biri kapatınca ailenin hiçbir çocuğu okunmaz; ötekisi onun yerine açamaz. Açık rıza koşulunu bu dosya kaldırmaz; `20261226170000_support_suggestions_basis.sql` kaldırır. Moyo'da ayrı izin ekranı yok (Oguz, 26 Aralık 2026).
+
+**1B kuralları (öneri `20261226170000_support_suggestions_basis.sql`, 26 Aralık 2026; uygulanmadı, canlıda bölüm kapalı):** onay aranmaz; ailede bir ebeveyn kapattıysa o ailenin hiçbir çocuğu okunmaz, kapatma anında geçerlidir (sonuç saklanmaz). Çocuğun adı dönmez, yaş grubu döner (`age_band`: K, A, B, C ya da boş). Beş liste: `rate_drop`, `low_rate`, `declined`, `waiting`, `quiet`; davranış (`behavior_up`) ve düzenli giden (`steady`) listeleri yok, çünkü amaç yalnız rutini zorlaşan aileye öneri. Yalnız son 12 hafta okunur. `panel_options.children.model = 'optout'` bu modelin kurulu olduğunu gösterir; yayın SQL'i `legal` işaretini yalnız bu varsa yazar. Panel ekranı çocuk adı gösteren aile sayfasına bağlantı vermez. Uzmanla ilgili davranış takibi (`behavior_incidents`) ve uzman bağlantısı hiç okunmaz. Dışa aktarma yok.
 
 | Fonksiyon | Rol | Ne yapar |
 |---|---|---|
 | `admin_panel_options()` / `admin_panel_option_set(key, on, reason)` | owner | `children`, `clinician_direct`: metin yayında mı, açık mı |
-| `admin_children_lists()` / `admin_children_list(key, reason, limit, offset)` / `admin_child_trend(child, reason)` | owner | Yedi liste ve sayıları; listenin çocukları; bir çocuğun 12 haftası (ikisi de gerekçeyle, kayda yazılır) |
+| `admin_children_lists()` / `admin_children_list(key, reason, limit, offset)` / `admin_child_trend(child, reason)` | owner | Beş liste ve sayıları (`open`: okunabilen çocuk, `children`: bütün çocuklar); listenin çocukları; bir çocuğun 12 haftası (ikisi de gerekçeyle, kayda yazılır; kapatılmışsa hint `opted_out`) |
 | `admin_clinic_record_index(family)` | owner | Ailenin uzman raporlarının içeriksiz listesi (yalnız aileye gönderilenler) |
 | `admin_clinic_direct_open(kind, record, purpose, ref, reason)` | owner | Yalnız `kind = 'report'` (değilse hint `not_report`); `purpose`: `clinician_request`, `family_request` (ikisinde talep numarası şart), `service` (hata giderme), `security`, `legal`. Uzman yayındaki `sozlesme-uzman` ve `veri-isleme-eki` sürümlerini onaylamamışsa açılmaz (hint `not_accepted`). Sınır ve bildirim yok; 24 saat sonra yeniden açılır. Okuma `admin_clinic_record` ile: "Uzmanınızın " ile başlayan metin bölümleri çıkarılmış rapor; düzeltme yok |
-| `child_analysis_consent()` / `child_analysis_consent_set(child, on, version, platform)` | ebeveyn (Moyo) | İzin durumu; ver / geri al (sürüm `cocuk-analiz-vN`, hint `version_changed`) |
 
 ## Eşzamanlı işlem (uygulandı 22 Aralık 2026; `migrations/20261222210000_conflict_guards.sql`)
 - `admin_support_update(…, p_expected_updated_at)`: talep panelde açıldıktan sonra değiştiyse yazmaz, hint `support_conflict`; panel konuşmayı yeniler. Göndermeyen eski panel aynen çalışır.
