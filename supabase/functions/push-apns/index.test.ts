@@ -86,10 +86,11 @@ test('ebeveyn: yalnız kendi Moyo cihazlarına (iPhone ve Android) gider; başka
   assert.equal(state.sent[1].body.notification.title, n.title);
   assert.ok(state.sent[0].until < 0, 'ebeveyn bildirimi telefon açılınca da ulaşır (süre sınırı yok)');
 });
-test('uzman: Mercek kimliğiyle gider', async () => {
-  const n = world({ app: 'clinic', kind: 'clinic_shared' }, [[HEX('c'), 'u1', 'clinic']]);
+test('uzman: Mercek kimliğiyle ve çocuğun kimliğiyle gider', async () => {
+  const n = world({ app: 'clinic', kind: 'invite_child_updated', child_id: 'c1', data: { code: 'AB12CD' } }, [[HEX('c'), 'u1', 'clinic']]);
   await call(n.id);
   assert.equal(state.sent[0].topic, 'com.clinicapp.uzman');
+  assert.deepEqual([state.sent[0].body.body.child_id, state.sent[0].body.child_id], ['c1', 'c1'], 'dokununca doğru danışan açılır');
 });
 test('aynı bildirim ikinci kez, 10 dakikadan eski ya da yalnız uygulama içi olan gönderilmez', async () => {
   let n = world({}, [[HEX('a'), 'u1', 'parent']]);
@@ -105,11 +106,11 @@ test('gizli anahtar yanlışsa hiçbir şey gönderilmez, bildirim sahiplenilmez
   assert.equal(n.apns_sent_at, null); assert.equal(state.sent.length, 0);
 });
 test('çocuk haberi: genel metin; başlık, görev adı ve ek veri telefona gitmez', async () => {
-  const n = world({ app: 'child', kind: 'task_approved', title: 'Aferin! Kitap oku onaylandı', body: '+5' }, [[HEX('d'), 'u1', 'child']]);
+  const n = world({ app: 'child', kind: 'task_approved', child_id: 'cocuk-kimligi', title: 'Aferin! Kitap oku onaylandı', body: '+5' }, [[HEX('d'), 'u1', 'child']]);
   assert.deepEqual(await call(n.id), { sent: 1 });
   assert.equal(state.sent[0].topic, 'com.gameapp.ios');
   assert.deepEqual(state.sent[0].body.aps.alert, { body: 'Adada yeni bir haber var!' });
-  assert.doesNotMatch(JSON.stringify(state.sent[0].body), /Kitap|Aferin|t1/);
+  assert.doesNotMatch(JSON.stringify(state.sent[0].body), /Kitap|Aferin|t1|cocuk-kimligi/);
   assert.equal(state.claims, 1);
   assert.ok(Math.abs(state.sent[0].until - 3600) < 5, 'telefon kapalıysa en çok 1 saat bekler');
 });

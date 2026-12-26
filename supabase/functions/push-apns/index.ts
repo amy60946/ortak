@@ -200,7 +200,9 @@ Deno.serve(async (req) => {
   const { count } = await db.from('notifications').select('id', { count: 'exact', head: true })
     .eq('user_id', n.user_id).eq('app', n.app).is('read_at', null);
   // Çocuğa metin genel ve sakin: görev başlığı, ad, not gibi içerik bildirimde yer almaz (Apple HIG; Radesky 2022)
-  const data = child ? { kind: n.kind, notification_id: n.id } : { ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
+  // child_id sütunu da gider: telefondan dokununca uygulama listedeki gibi doğru çocuğu açar (invite_child_updated yalnız sütunda taşır)
+  const data = child ? { kind: n.kind, notification_id: n.id } :
+    { ...(n.child_id ? { child_id: n.child_id } : {}), ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
   // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Moyo Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
   const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } : { title: n.title, body: n.body };
   // expo-notifications veriyi "body" alanından okur; Unity için üst düzeyde de var
