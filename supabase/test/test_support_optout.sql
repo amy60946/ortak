@@ -61,6 +61,7 @@ select tst.as_user(tst.u(1));
 select tst.check(public.support_suggestions() = '{"available": false, "on": true, "other_off": false}', 'metin yayımlanmadan ayar görünmez');
 select tst.fails($$select * from public.support_suggestion_optouts$$, 'tablo istemciye kapalı');
 reset role;
+update public.app_config set value = value || '{"legal_ready": true}' where key = 'panel_access';
 update public.app_config set value = '{"children": {"legal": true, "on": true, "version": "cocuk-analiz-v1"}}' where key = 'panel_options';
 insert into public.child_analysis_consents (user_id, child_id, granted, text_version) values
   (tst.u(1), tst.u(101), true, 'cocuk-analiz-v1'), (tst.u(3), tst.u(101), true, 'cocuk-analiz-v1'), (tst.u(2), tst.u(102), true, 'cocuk-analiz-v1');
@@ -84,6 +85,7 @@ select tst.as_user(tst.u(1));
 select tst.check(public.support_suggestions() ->> 'on' = 'false', 'metin kapansa da kapatma durur');
 select tst.check(public.support_suggestions_set(true) ->> 'on' = 'true', 'ebeveyn yeniden açar');
 reset role;
+update public.app_config set value = value || '{"legal_ready": true}' where key = 'panel_access';
 update public.app_config set value = '{"children": {"legal": true, "on": true, "version": "cocuk-analiz-v1"}}' where key = 'panel_options';
 select tst.check((select count(*) from public.child_analysis_children()) = 2, 'yeniden açılınca okunur');
 set role authenticated;
