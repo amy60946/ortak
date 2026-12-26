@@ -2,6 +2,11 @@ name: Canlı deneme
 
 on:
   workflow_dispatch:
+    inputs:
+      hesap_sil:
+        description: İkinci deneme ebeveyninin hesabını silmeyi de dene (sonraki koşu e-posta onayı ister)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,4 +31,5 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
           E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+          E2E_HESAP_SIL: ${{ inputs.hesap_sil }}
         run: node tools/canli-deneme/canli.mjs

@@ -571,6 +571,57 @@ async function goals() {
   await state(notices,'task_done',parents,approved!==undefined)
   await rpc(G,'mark_notifications_read',{},'Oyun bildirimleri okundu',x=>Number.isInteger(x)&&x>=0)
 }
+// Telefona gönderim. Uydurma cihaz anahtarı kaydedilir; sunucu bildirimi Apple'a gerçekten iletir, Apple anahtarı tanımaz ve push-apns
+// anahtarı siler. Anahtarın silinmesi zincirin tamamının (tetikleyici → pg_net → push-apns → Apple) çalıştığını gösterir.
+// Gerçek bir telefona hiçbir şey gitmez.
+const nap = ms => new Promise(r=>setTimeout(r,ms))
+const clock = min => new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Date.now()+min*60000))
+async function device(u) {
+  u.device=(uuid()+uuid()).replaceAll('-','')
+  return rpc(u,'register_push_token',{p_token:u.device,p_app:u.role,p_platform:'ios'},'Deneme telefonu kaydı')
+}
+const known = async u => (await http(u,'/rest/v1/push_tokens?select=token&token=eq.'+u.device)).length===1
+const pushed = (u,kind,ready=true,seconds=30) => step(u,'push '+kind,'Tek bildirim, telefona gönderildi',async()=>{
+  for (const until=Date.now()+seconds*1000;;) {
+    const n=await http(u,'/rest/v1/notifications?select=id,push,apns_sent_at&user_id=eq.'+u.id+'&kind=eq.'+kind+'&id=gt.'+u.last)
+    const waiting=await known(u)
+    if (n.length===1&&n[0].push&&n[0].apns_sent_at&&!waiting) { u.last=n[0].id; return true }
+    if (n.length>1) throw new Failure('Birden çok bildirim')
+    if (n.length&&!n[0].push) throw new Failure('Yalnız uygulama içinde kaldı')
+    if (Date.now()>until) throw new Failure(!n.length?'Bildirim üretilmedi':!n[0].apns_sent_at?'Gönderim işlevi çalışmadı':'Apple’a ulaşmadı')
+    await nap(1500)
+  }
+},ok,!!u.device&&ready)
+const quietly = (u,what,ready=true) => step(u,'push yok',what,async()=>{
+  await nap(6000)
+  if (!await known(u)) throw new Failure('Telefona gönderildi')
+  return true
+},ok,!!u.device&&ready)
+async function phones() {
+  phase='Telefona gönderim'
+  const one=await task('Telefon bir'), two=await task('Telefon iki')
+  await rpc(P,'parent_set_child_push',{p_child:child,p_enabled:true,p_quiet_from:clock(360),p_quiet_to:clock(420),p_school_quiet:false},'Sessiz saat şimdi değil',has({enabled:true}))
+  await rpc(P,'parent_set_child_reminders',{p_child:child,p_cap:3,p_paused_until:null})
+  for (const u of [P,B,G]) { await baseline(u); await device(u) }
+  await read(P,'push_tokens','select=session_id&token=eq.'+P.device,'Anahtar oturumuyla kayıtlı',x=>!!x[0]?.session_id)
+  const done=await status(one,'pending','pending',!!one)
+  for (const u of parents) await pushed(u,'task_done',!!done)
+  await quietly(G,'Kendi işareti çocuğa gitmez',!!done)
+  const retry=await review(P,one,'retry','Bir daha',!!done)
+  await quietly(G,'"Tekrar dene" çocuğun telefonuna gitmez',retry!==undefined)
+  await baseline(G)
+  const again=await status(one,'pending','pending',retry!==undefined)
+  const approved=await review(P,one,'approved','',!!again)
+  await pushed(G,'task_approved',approved!==undefined)
+  await device(G)
+  await task('Telefon üç')
+  await quietly(G,'Günün ikinci haberi gitmez')
+  if (clock(0)>'23:50') return skip(G,'push task_reminder','Gün dönümü','Hatırlatma saatinde')
+  await baseline(G)
+  const at=clock(1.3)
+  const set=await write(P,'tasks',{reminder:at},'PATCH','id=eq.'+two)
+  await pushed(G,'task_reminder',!!set,170)
+}
 async function lessonsForParent() {
   const lessons=await rpc(P,'family_lessons',{},'Ders kataloğu',x=>list(x.catalog))
   const p_key=lessons?.catalog.find(v=>v.status==='published')?.key
@@ -721,12 +772,18 @@ async function run() {
     }
     if (child) await clinic()
     if (link) {
+      await device(C)
       await observations()
+      await step(C,'push','Uzmanın telefonuna gönderildi',async()=>{
+        for (let i=0;i<15;i++) { if (!await known(C)) return true; await nap(2000) }
+        throw new Failure('Apple’a ulaşmadı')
+      },ok,!!C.device)
       await sessions()
       await reports()
       await training()
     }
     if (child&&G.token) await goals()
+    if (child&&G.token) await phones()
     if (link) await revoke()
     await boundaries()
     phase='Deneme cihazı'
@@ -740,7 +797,9 @@ async function run() {
     await cleanup()
     const members=await read(B,'profiles','select=id,family_id','İkinci ebeveyn deneme ailesinde',
       x=>x.length===2&&parents.every(u=>contains({id:u.id,family_id:family})(x)))
-    await rpc(B,'delete_account',{},'Yalnız ikinci ebeveyn silindi',ok,!!members&&B.id!==P.id)
+    // Silinen hesap sonraki koşuda yeniden e-posta onayı ister; bu yüzden yalnız istenince denenir (workflow: hesap_sil)
+    if (process.env.E2E_HESAP_SIL==='true') await rpc(B,'delete_account',{},'Yalnız ikinci ebeveyn silindi',ok,!!members&&B.id!==P.id)
+    else exclusions.set('delete_account','Yalnız hesap_sil seçilince')
   }
 }
 function finish() {
@@ -752,7 +811,6 @@ function finish() {
     [P,'SMS / parola sıfırlama / e-posta değişikliği','Gerçek ileti gönderir'],
     [C,'clinic-billing / billing-webhook','Ödeme veya abonelik'],
     [C,'calendar-import','Dış takvime bağlanır'],
-    [G,'push-apns','Gerçek cihaz bildirimi'],
     [P,'social','Sosyal paylaşım'],
     [P,'admin_notify ve diğer admin işlevleri','Admin rolü yok'],
     [C,'delete_account (uzman)','Yalnız ikinci ebeveyn silinir'],
