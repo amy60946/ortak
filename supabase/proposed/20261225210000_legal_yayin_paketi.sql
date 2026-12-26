@@ -14,11 +14,12 @@
 --   (`davranis-konu-v1`), hata kaydı, Google Analytics yalnız çerez onayıyla (alt işleyenler 9. satır), Mercek yıllık
 --   yenileme hatırlatması, adreslerin tek yerde toplanması.
 -- Ayarlar (sonunda): panel_access.legal_ready, analysis.topics_routine_legal, app_errors.legal_ready ve, yalnız destek
---   önerileri SQL'leri (20261226160000 + 20261226170000; ortak 518, 519) önce kurulduysa, panel_options.children.legal (1B).
---   Bunlar yalnız "yasal olarak açılabilir" demektir; bölümleri owner panelden ayrıca açar. 518 + 519 kurulu değilse 1B
---   satırı hiçbir şey değiştirmez. Burada AÇILMAYANLAR:
---   2B (panel_options.clinician_direct.legal): uzman kaydına erişim kuralı (bildirim, süre) kesinleşene kadar işaret konmaz;
---   kural kesinleşince kendi SQL'i koyar. Metin bu pakette yayına girer, panelden açılamaz.
+--   önerileri SQL'leri (20261226160000 + 20261226170000; ortak 518, 519) önce kurulduysa, panel_options.children.legal (1B);
+--   yalnız uzman kaydı daraltma SQL'i (20261226180000_support_report_only.sql; ortak 521: yalnız aileye gönderilen rapor,
+--   uzmanın yazısı dönmez, bildirim ve sınır yok) önce kurulduysa, panel_options.clinician_direct.legal (2B).
+--   Bunlar yalnız "yasal olarak açılabilir" demektir; bölümleri owner panelden ayrıca açar. Önce kurulmadılarsa ilgili satır
+--   hiçbir şey değiştirmez; sonra kurulurlarsa bu paket bir kez daha çalıştırılır (metinleri yeniden yayımlamaz, işareti koyar).
+--   Burada AÇILMAYANLAR:
 --   Davranış yazısından konu (analysis.topics_behavior_legal): 1B'den ayrı davranis-konu-v1 izin defteri ve Moyo ekranı
 --   hazır olunca kendi SQL'i "consent" ile açar; "all" yazılmaz.
 -- Tek işlem: bir taslak eksikse, yer tutucu kaldıysa ya da tarih çevrilemezse hiçbir metin yayımlanmaz, hiçbir ayar değişmez.
@@ -73,6 +74,14 @@ begin
     if found then
       perform public.admin_log(owner, 'panel_options.legal', 'config', 'panel_options', '1B metni (15-b) yayında; açma owner kararı');
     end if;
+    -- 2B (yalnız rapor): daraltma SQL'i kuruluysa (scope 'report') "yasal olarak açılabilir" işareti.
+    update public.app_config set value = jsonb_set(value, '{clinician_direct,legal}', 'true'::jsonb), updated_at = now()
+     where key = 'panel_options' and value #>> '{clinician_direct,scope}' = 'report'
+       and value #>> '{clinician_direct,legal}' is distinct from 'true';
+    if found then
+      perform public.admin_log(owner, 'panel_options.legal', 'config', 'panel_options',
+        '2B metni (yalnız aileye gönderilen rapor) yayında; açma owner kararı');
+    end if;
     return;
   end if;
 
@@ -124,13 +133,22 @@ begin
   perform public.admin_log(owner, 'app_errors.legal_ready', 'config', 'app_errors', 'Hata kaydı maddesi yayında');
 
   -- 1B (Ebeveyn Aydınlatma 15-b): yalnız destek önerileri SQL'leri kuruluysa (model 'optout') "yasal olarak açılabilir"
-  -- işareti. Kurulu değilse hiçbir satır değişmez. Panelde açma owner'ın ayrı adımıdır. 2B işareti bu pakette yok.
+  -- işareti. Kurulu değilse hiçbir satır değişmez. Panelde açma owner'ın ayrı adımıdır.
   update public.app_config set value = jsonb_set(value, '{children,legal}', 'true'::jsonb), updated_at = now()
    where key = 'panel_options' and value #>> '{children,model}' = 'optout'
      and value #>> '{children,legal}' is distinct from 'true';
   if found then
     perform public.admin_log(owner, 'panel_options.legal', 'config', 'panel_options',
-      '1B metni (15-b) yayında; açma owner kararı (2B ayrı SQL ile)');
+      '1B metni (15-b) yayında; açma owner kararı');
+  end if;
+
+  -- 2B (yalnız rapor): daraltma SQL'i kuruluysa (scope 'report') "yasal olarak açılabilir" işareti.
+  update public.app_config set value = jsonb_set(value, '{clinician_direct,legal}', 'true'::jsonb), updated_at = now()
+   where key = 'panel_options' and value #>> '{clinician_direct,scope}' = 'report'
+     and value #>> '{clinician_direct,legal}' is distinct from 'true';
+  if found then
+    perform public.admin_log(owner, 'panel_options.legal', 'config', 'panel_options',
+      '2B metni (yalnız aileye gönderilen rapor) yayında; açma owner kararı');
   end if;
 end $$;
 
