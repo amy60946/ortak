@@ -328,6 +328,7 @@ Teslim yolları:
 3. **"Bir daha denedi" (Moyo Ebeveyn 3, kullanıcı kararı 30 Kasım):** ebeveynin "Tekrar dene" dediği adımı (`completions.status = 'retry'`) çocuk yeniden "Yaptım" deyince (`pending`) ayrı bildirim `retry_done`: "<ad> bir daha denedi: <adım>" · "Onayını bekliyor."
    - Aynı adım ve gün için en çok bir; bu durumda ayrıca "adımı tamamladı" (`task_done`) gitmez.
    - O işaret günün son adımıysa yalnız bu gider (`day_complete` gitmez; gün yine "tamamlandı" sayılır, ikinci gün bildirimi de çıkmaz).
+   - **26 Aralık 2026'dan beri (`migrations/20261226120000_notification_modes.sql`, uygulandı):** o işaret günü ya da rutini de bitirdiyse aynı bildirimde yazar: "Onayını bekliyor. Rutin de bitti: <rutin>." / "… Bugünün adımları da bitti." `day_complete` / `routine_done` listede kalır. `retry_done` kapalıysa (ya da bu adım için daha önce gittiyse) telefona onlar gider; "günde tek" seçen ebeveyne gün özeti gider. Önceden rutinin bittiği hiç söylenmiyordu.
    - Anlık bildirim ayarı `retry_done` (Moyo › Bildirimler; varsayılan **açık**, `parent_notification_prefs_set('retry_done', …)`); kapalıyken yalnız uygulama içi listede.
    - **Moyo:** dokununca o adımın inceleme ayrıntısı (`data.task_id`, `data.date`) açılır; ayarlar ekranına "Tekrar denenen adım yapılınca" anahtarı.
 4. **Metin:** ebeveynin ve çocuğun "+n coin kazandı(n)" bildirimi "+n tane inci kazandı(n)." oldu (`ekonomi.md` §0).
@@ -1011,6 +1012,13 @@ Belge (benchmark, iki ürünün mesaj tabloları, sınırlar, hukuk, plan): http
 > 4. **Günün son işareti:** telefona yalnız `day_complete` gider; aynı işaretin adım ve rutin bildirimi listede kalır. "Bir daha denedi" (`retry_done`) eskisi gibi. "Geri al" (`task_undone`) yalnız listede.
 > 5. **Ayar:** 1–3 `step_done` anahtarında ("Adım ve rutin bildirimleri"), varsayılan **açık** oldu; kayıtlı tercihler öneri ilk uygulanınca bir kez açılır. Sel koruması: çocuğun adım haberleri saatte 30.
 > 6. **Moyo:** `routine_done` ve `routine_left` dokununca onay bekleyen varsa İnceleme, yoksa o günün adımları. Rutinin bekleyen adımları karara bağlanınca bildirim kendiliğinden okunur. Eski sürümde bildirim gelir, dokununca liste açılır.
+
+> **Ebeveynin seçimi: rutinler ve tek adımlar ayrı ayrı (Oguz, 26 Aralık 2026: "ebeveyn bunları kendi tercihine göre ayarlayabilsin"; `migrations/20261226120000_notification_modes.sql`, uygulandı 26 Aralık 2026; test `test_notification_modes.sql`).** Varsayılan yukarıdaki düzen. Ebeveyn başına iki seçim (`routine_mode`, `step_mode`), her biri:
+> - `each` "Her rutin bitince" / "Hemen" (varsayılan): 1–3. maddeler.
+> - `day` "Günde tek bildirim": çocuk günün bütün adımlarını yanıtlayınca `day_complete`. Yanıtsız adım kalırsa akşam (3. maddedeki saatler) yine `day_complete`, `data.unanswered` ile: "<ad> için günün özeti" · "8 adım yapıldı, 1 adım yapılamadı, 2 adım yanıtsız. Onayını bekleyen 8 adım var." Yalnız `day` seçilen grubun adımları sayılır; rutinler `each` iken yarım kalan rutinler de bu özete girer (akşam ikinci bildirim yok). Çocuk ve gün başına telefona bir kez: özetten sonra biten gün yalnız listede. Çocuk hiç işaretlemediyse gitmez; dünün geç işareti yalnız listede.
+> - `off` "Kapalı": yalnız uygulama içi listede.
+>
+> Birinde `day` seçiliyken gün özeti `day_complete` anahtarı kapalı olsa da gider (Moyo'da anahtar açık ve kilitli görünür). "Bir daha denedi" kendi anahtarına bağlı kalır. Yazma `parent_notification_mode_set(anahtar, seçim)`; `parent_notification_prefs()` iki alanı da döndürür. Eski sürümün `step_done` anahtarı: kapatmak ikisini `off`, açmak `off` olanları `each` yapar. **Moyo:** Bildirim ayarları'nda iki seçim kartı; alanlar gelmezse eski tek anahtar.
 
 Yer: **Moyo Ebeveyn › Ayarlar › Bildirimler** (bugün Aile › Hesap › Bildirimler bildirim listesini açar; iki anahtar o ekranda ya da onun ayar sayfasında). Okuma `parent_notification_prefs()`, yazma `parent_notification_prefs_set(anahtar, açık)`; `day_complete` bildirimine dokununca İnceleme açılır (`task_done` gibi). Öteki türler (haftalık hedef, posta, ödül isteği, uzman, üyelik) bu ayardan etkilenmez; sınırları yukarıdaki öneride. Başlıkta çocuğun adı var (`task_done` ile aynı; `hukuk/00` "Bildirim metinleri"); aşağıdaki N.2 kuralı bütün türlere uygulanırsa bu başlık da değişir.
 
