@@ -1870,7 +1870,7 @@ Açık rıza cümlesi (ekranda açık duran tek rıza metni):
 
 > *[Çocuğun adı, tamlayan ekiyle] takibi için Takip Bilgileri'ni [uzman adı] ve kliniğiyle paylaşmaya **açık rıza** veriyorum.*
 
-Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". "Takip Bilgileri" ve "açık rıza" sözcüklerinin ikisi de 1.1'deki ayrıntıyı açar.
+Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". Cümledeki altı çizili "açık rıza" sözcüğü 1.1'deki ayrıntıyı açar; "Takip Bilgileri" düz yazıdır, tanımı aynı ayrıntıdadır (Oguz kararı 24 Aralık 2026).
 
 Bu cümle konuyu (çocuğun takibi için paylaşım), kapsamı (tanımlı ve kapalı Takip Bilgileri) ve alıcıyı (adı yazılı uzman ve kliniği) kendi içinde söyler (KVKK md. 3/1-a); kapsamın tamamı onaydan önce bir dokunuşta açıktır.
 
