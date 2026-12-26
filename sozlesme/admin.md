@@ -434,6 +434,8 @@ Oguz, 25 Aralık 2026: önce iki kararın A ve B hâli de geliştirildi, aynı g
 
 **İkisinde de değişmeyenler:** aileye gönderilmiş rapor yalnız okunur; ailenin isteğiyle uzman kaydı değişmez; mesaj, ses, fotoğraf ve tanışma yanıtları okunmaz; çocuk için puan, tanı ya da risk derecesi üretilmez; listeler tanıtım, fiyat ya da erişim farkı için kullanılmaz.
 
+**1B kapatma (öneri `20261226160000_support_suggestions_optout.sql`, 26 Aralık 2026; uygulanmadı):** Moyo › Aile › Hesap › "Destek önerileri". `support_suggestions()` → `{available, on, other_off}`, `support_suggestions_set(on, platform)`; kayıt `support_suggestion_optouts` (ebeveyn başına, istemciye kapalı, KVKK dökümünde `destek_onerileri_kapali`). Ebeveynlerden biri kapatınca ailenin hiçbir çocuğu okunmaz; ötekisi onun yerine açamaz. Aşağıdaki açık rıza koşulunu **kaldırmaz**: dayanak meşru menfaate geçecekse o koşul yasal metin yayınıyla birlikte ayrı SQL'de kalkar. Moyo'da ayrı izin ekranı yok (Oguz, 26 Aralık 2026).
+
 **1B kuralları:** ailedeki her ebeveyn güncel metin sürümüne ayrı ayrı onay vermiş olmalı; biri vermediyse ya da geri aldıysa çocuk okunmaz. Yalnız son 12 hafta okunur. Geri alma her zaman çalışır ve anında geçerlidir (sonuç saklanmaz). Uzmanla ilgili davranış takibi (`behavior_incidents`) ve uzman bağlantısı hiç okunmaz. Dışa aktarma yok.
 
 | Fonksiyon | Rol | Ne yapar |
