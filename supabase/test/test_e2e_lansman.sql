@@ -367,7 +367,7 @@ select tst.check(public.clinic_reports_sent(tst.id('bag'))->0->>'seen_at' is not
 
 -- G. Cihaz ayarı, haftalık hedef ve tek alıcılı yönetici mesajı.
 select tst.as_user(tst.u('c1'));
-select tst.check(public.child_push_settings_me() @> '{"enabled":false}','Çocuk bildirimi başta kapalı');
+select tst.check(public.child_push_settings_me() @> '{"enabled":true}','Çocuk bildirimi başta açık');
 select tst.as_user(tst.u('a1'));
 select tst.check(public.parent_set_child_push(tst.u('b1'),true,'21:00','07:30',true)->>'quiet_from'='21:00',
   'Anne sessiz saatleri ayarladı');

@@ -52,9 +52,9 @@ insert into tst.kv select 'ccode', code from public.create_invite_code('child', 
 select tst.as_user('00000000-0000-0000-0000-0000000000c1');
 select public.redeem_child_code((select v from tst.kv where k = 'ccode'));
 
--- varsayılan kapalı
-select tst.check((public.child_push_settings_me() ->> 'enabled')::boolean = false, 'çocuğa bildirim varsayılan kapalı');
-select tst.fails($$select public.parent_set_child_push('00000000-0000-0000-0000-00000000c001', true)$$, 'çocuk kendi bildirimini açamaz');
+-- varsayılan açık (20261227100000_child_push_default_on.sql; 26 Aralık 2026'ya kadar kapalıydı)
+select tst.check((public.child_push_settings_me() ->> 'enabled')::boolean, 'çocuğa bildirim varsayılan açık');
+select tst.fails($$select public.parent_set_child_push('00000000-0000-0000-0000-00000000c001', true)$$, 'çocuk bildirim ayarını değiştiremez');
 select tst.fails($$select public.child_push_claim('00000000-0000-0000-0000-0000000000c1')$$, 'istemci gönderim iznini çağıramaz');
 select public.register_push_token('c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1', 'child', 'ios');
 
