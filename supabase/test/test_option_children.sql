@@ -1,4 +1,4 @@
--- Seçenek 1B: çocuk bazında liste (supabase/migrations/20261225140000_option_children.sql). run.sh çalıştırır.
+-- Destek önerileri (1B): çocuk bazında liste, kapatma modeli (20261225140000_option_children.sql + 20261226160000 + 20261226170000). run.sh çalıştırır.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
@@ -53,7 +53,10 @@ insert into public.admin_users (user_id, role) values (tst.u(90), 'owner'), (tst
 -- Veli Üç, Veli Bir'in ailesinde ikinci ebeveyn
 set session_replication_role = replica;   -- yalnız test verisi
 update public.profiles set family_id = tst.fam(1) where id = tst.u(3);
-insert into public.children (id, family_id, name, avatar) values (tst.u(101), tst.fam(1), 'Ada', '🦊'), (tst.u(102), tst.fam(2), 'Efe', '🦊');
+insert into public.children (id, family_id, name, avatar, birthday, age_band) values
+  (tst.u(101), tst.fam(1), 'Ada', '🦊', (tst.d() - interval '10 years 2 months')::date, null),   -- doğum gününden B
+  (tst.u(102), tst.fam(2), 'Efe', '🦊', null, null),                                              -- yaş bilinmiyor
+  (tst.u(103), tst.fam(1), 'Can', '🦊', (tst.d() - interval '10 years 2 months')::date, 'A');     -- ebeveynin seçtiği grup önde
 insert into public.tasks (id, family_id, title, emoji, description, skill, start_date, recurring, repeat_kind, created_at) values
   (tst.u(201), tst.fam(1), 'GİZLİ rutin', '🪥', 'GİZLİ açıklama', 'strength', tst.d() - 56, true, 'daily', now() - interval '57 days'),
   (tst.u(202), tst.fam(2), 'GİZLİ rutin 2', '🪥', '', 'strength', tst.d() - 56, true, 'daily', now() - interval '57 days');
@@ -68,85 +71,104 @@ insert into public.abc_events (family_id, child_id, occurred_at, antecedent, beh
 set session_replication_role = origin;
 
 -- ------------------------------------------------ kapalı gelir, kendi metnini ister
+select tst.check((select value -> 'children' from public.app_config where key = 'panel_options') = '{"legal": false, "on": false, "model": "optout"}', 'kapatma modeli, kapalı gelir');
 set role authenticated;
 select tst.as_mfa(tst.u(90));
 select tst.check(public.admin_panel_options() -> 'children' = '{"legal": false, "on": false}', 'seçenek kapalı gelir');
 select tst.fails_with($$select public.admin_children_lists()$$, 'kapalı', 'listeler kapalı');
+select tst.fails_with($$select public.admin_child_trend(tst.u(101), 'Bakış')$$, 'kapalı', 'gidiş kapalı');
 select tst.fails_with($$select public.admin_panel_option_set('children', true, 'aç')$$, 'yayımlanmadan', 'metinsiz açılamaz');
 select tst.fails_with($$select public.admin_panel_option_set('legal_ready', true, 'aç')$$, 'Geçersiz', 'başka anahtar yazılamaz');
 reset role;
+select tst.check((select count(*) from public.child_analysis_children()) = 0, 'metin yokken içeride de hiçbir çocuk okunmaz');
 update public.app_config set value = value || '{"legal_ready": true}' where key = 'panel_access';
 set role authenticated;
 select tst.fails_with($$select public.admin_panel_option_set('children', true, 'aç')$$, 'yayımlanmadan', 'genel metin bu seçeneği açmaz; kendi metni gerekir');
-select tst.as_user(tst.u(1));
-select tst.check(public.child_analysis_consent() ->> 'available' = 'false', 'metin yokken Moyo izin ekranı göstermez');
-select tst.fails_with($$select public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v1')$$, 'kullanılamıyor', 'metin yokken izin alınamaz');
 reset role;
-update public.app_config set value = '{"children": {"legal": true, "on": false, "version": "cocuk-analiz-v1"}}' where key = 'panel_options';
+select tst.check((select count(*) from public.child_analysis_children()) = 0, 'genel metin tek başına çocuk okutmaz');
+-- yayın SQL'inin yapacağı: yalnız kapatma modeli kuruluysa
+update public.app_config set value = jsonb_set(value, '{children,legal}', 'true') where key = 'panel_options' and value #>> '{children,model}' = 'optout';
 set role authenticated;
-select tst.as_mfa(tst.u(90));
 select tst.fails_with($$select public.admin_children_lists()$$, 'kapalı', 'metin yayında ama bölüm açılmadı');
-select public.admin_panel_option_set('children', true, 'Seçenek 1B');
-
--- ------------------------------------------------ rıza
-select tst.check(public.admin_children_lists() ->> 'consented' = '0', 'izin yokken hiçbir çocuk okunmaz');
-select tst.check(public.admin_children_list('rate_drop', 'Bakış') ->> 'total' = '0', 'izin yokken liste boş');
-select tst.fails_with($$select public.admin_child_trend(tst.u(101), 'Bakış')$$, 'geçerli izin yok', 'izin yokken gidiş görünmez');
-select tst.as_user(tst.u(2));
-select tst.fails_with($$select public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v1')$$, 'Çocuk bulunamadı', 'başka ailenin çocuğu için izin verilemez');
 select tst.as_user(tst.u(1));
-select tst.fails_with($$select public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v9')$$, 'metni değişti', 'güncel olmayan metne onay alınmaz');
-select tst.check(jsonb_array_length(public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v1', 'ios') -> 'children') = 1, 'ebeveyn izin verir');
-select tst.check(public.child_analysis_consent() #>> '{children,0,active}' = 'false', 'öteki ebeveyn izin vermeden geçerli sayılmaz');
+select tst.check(public.support_suggestions() ->> 'available' = 'true', 'bölüm açılmadan önce ebeveyn ayarı görür');
 select tst.as_mfa(tst.u(90));
-select tst.check(public.admin_children_lists() ->> 'consented' = '0', 'bir ebeveynin izni yetmez');
-select tst.as_user(tst.u(3));
-select tst.check(public.child_analysis_consent() -> 'children' = '[]', 'öteki ebeveynin izni benimki gibi görünmez');
-select tst.check(public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v1') #>> '{children,0,active}' = 'true', 'iki ebeveyn de izin verince geçerli');
+select public.admin_panel_option_set('children', true, 'Destek önerileri');
+
+-- ------------------------------------------------ kim görür
+select tst.check(public.admin_children_lists() @> '{"open": 3, "children": 3}', 'onay aranmaz: kapatan yokken bütün çocuklar');
 select tst.as_user(tst.u(1));
-select tst.fails($$select * from public.child_analysis_consents$$, 'defter istemciye kapalı');
 select tst.fails($$select * from public.child_analysis_children()$$, 'iç işlev istemciye kapalı');
+select tst.fails($$select public.child_analysis_age(tst.u(101))$$, 'yaş işlevi istemciye kapalı');
 select tst.fails($$select public.admin_children_lists()$$, 'ebeveyn listeleri göremez');
 select tst.as_mfa(tst.u(91));
-select tst.fails_with($$select public.admin_children_lists()$$, 'rolün yetmiyor', 'destek rolü göremez');
+select tst.fails_with($$select public.admin_children_lists()$$, 'rolün yetmiyor', 'destek rolü listeleri göremez');
+select tst.fails_with($$select public.admin_child_trend(tst.u(101), 'Bakış')$$, 'rolün yetmiyor', 'destek rolü gidişi göremez');
 
--- ------------------------------------------------ listeler
+-- ------------------------------------------------ listeler: yalnız rutin sayıları, ad yerine yaş grubu
 select tst.as_mfa(tst.u(90));
 select tst.check((select jsonb_object_agg(x ->> 'key', x -> 'n') from jsonb_array_elements(public.admin_children_lists() -> 'lists') x)
-                 = '{"rate_drop": 1, "low_rate": 1, "declined": 0, "waiting": 1, "behavior_up": 1, "quiet": 1, "steady": 0}', 'çocuk doğru listelerde; izinsiz çocuk hiçbirinde yok');
-select tst.check(public.admin_children_list('rate_drop', 'Bakış') -> 'rows' -> 0 @> '{"name": "Ada", "planned": 28, "done": 7, "planned_prev": 28, "done_prev": 28, "behaviors": 5}', 'sayılar doğru');
-select tst.check(public.admin_children_list('rate_drop', 'Bakış')::text !~ 'GİZLİ|Efe', 'yazı ve izinsiz çocuk dönmez');
+                 = '{"rate_drop": 1, "low_rate": 1, "declined": 0, "waiting": 1, "quiet": 1}', 'çocuk doğru listelerde; davranış ve "düzenli giden" listesi yok');
+select tst.check(public.admin_children_list('rate_drop', 'Bakış') -> 'rows' -> 0 @> '{"age_band": "B", "planned": 28, "done": 7, "planned_prev": 28, "done_prev": 28}', 'sayılar ve yaş grubu doğru');
+select tst.check((select array_agg(k order by k) from jsonb_object_keys(public.admin_children_list('rate_drop', 'Bakış') -> 'rows' -> 0) k)
+                 = array['age_band','answered','child_id','declined','done','done_prev','family','family_id','last_done','planned','planned_prev','waiting'], 'satırda metindekinden başka bilgi yok');
+select tst.check(public.admin_children_list('rate_drop', 'Bakış')::text !~ 'GİZLİ|Ada|Efe|Can|behavior', 'ad, yazı ve davranış dönmez');
 select tst.fails($$select public.admin_children_list('rate_drop', '')$$, 'liste için gerekçe şart');
-select tst.fails_with($$select public.admin_children_list('risk', 'Bakış')$$, 'Liste bulunamadı', 'olmayan liste');
+select tst.fails_with($$select public.admin_children_list('behavior_up', 'Bakış')$$, 'Liste bulunamadı', 'davranış listesi kalktı');
+select tst.fails_with($$select public.admin_children_list('steady', 'Bakış')$$, 'Liste bulunamadı', 'düzenli giden listesi kalktı');
 select tst.check(jsonb_array_length(public.admin_child_trend(tst.u(101), 'Bakış') -> 'weeks') = 12, '12 haftalık gidiş');
-select tst.check(public.admin_child_trend(tst.u(101), 'Bakış')::text !~ 'GİZLİ', 'gidişte yazı yok');
-select tst.fails_with($$select public.admin_child_trend(tst.u(102), 'Bakış')$$, 'geçerli izin yok', 'izinsiz çocuğun gidişi görünmez');
+select tst.check((select array_agg(k order by k) from jsonb_object_keys(public.admin_child_trend(tst.u(101), 'Bakış')) k) = array['age_band','child_id','family_id','weeks'], 'gidişte ad yok');
+select tst.check((select array_agg(k order by k) from jsonb_object_keys(public.admin_child_trend(tst.u(101), 'Bakış') #> '{weeks,0}') k) = array['declined','done','planned','week'], 'haftada davranış sayısı yok');
+select tst.check(public.admin_child_trend(tst.u(101), 'Bakış')::text !~ 'GİZLİ|Ada', 'gidişte yazı ve ad yok');
+select tst.check(public.admin_child_trend(tst.u(103), 'Bakış') ->> 'age_band' = 'A', 'ebeveynin seçtiği yaş grubu önde');
+select tst.check(public.admin_child_trend(tst.u(102), 'Bakış') -> 'age_band' = 'null', 'yaş bilinmiyorsa uydurulmaz');
 select tst.fails($$select public.admin_child_trend(tst.u(101), '')$$, 'gidiş için gerekçe şart');
 
--- ------------------------------------------------ geri alma, ikinci ebeveyn, metin değişikliği
-select tst.as_user(tst.u(3));
-select public.child_analysis_consent_set(tst.u(101), false);
-select tst.as_mfa(tst.u(90));
-select tst.check(public.admin_children_lists() ->> 'consented' = '0', 'ikinci ebeveyn hayır derse çocuk çıkar');
-select tst.as_user(tst.u(3));
-select public.child_analysis_consent_set(tst.u(101), true, 'cocuk-analiz-v1');
-select tst.as_mfa(tst.u(90));
-select tst.check(public.admin_children_lists() ->> 'consented' = '1', 'ikisi de izin verince döner');
+-- haftalık, aylık, tek seferlik, bitmiş ve sonradan başlayan rutin: planlı sayı task_occurs_on ile gün gün aynı
 reset role;
-update public.app_config set value = jsonb_set(value, '{children,version}', '"cocuk-analiz-v2"') where key = 'panel_options';
+set session_replication_role = replica;
+insert into public.tasks (id, family_id, title, emoji, description, skill, start_date, end_date, recurring, repeat_kind, repeat_days, created_at) values
+  (tst.u(211), tst.fam(2), 'h', '🪥', '', 'strength', tst.d() - 50, null, true, 'weekly', '{1,3,7}', now() - interval '57 days'),
+  (tst.u(212), tst.fam(2), 'a', '🪥', '', 'strength', tst.d() - 56, null, true, 'monthly', '{1,15,31}', now() - interval '57 days'),
+  (tst.u(213), tst.fam(2), 't', '🪥', '', 'strength', tst.d() - 5, null, false, 'daily', '{}', now() - interval '57 days'),
+  (tst.u(214), tst.fam(2), 'b', '🪥', '', 'strength', tst.d() - 40, tst.d() - 10, true, 'daily', '{}', now() - interval '57 days'),
+  (tst.u(215), tst.fam(2), 's', '🪥', '', 'strength', tst.d() + 3, null, true, 'daily', '{}', now() - interval '57 days');
+insert into public.task_assignments (task_id, child_id, family_id, difficulty, coins) select tst.u(n), tst.u(102), tst.fam(2), 'easy', 5 from generate_series(211, 215) n;
+select tst.check((select (f.planned, f.planned_prev) from public.child_analysis_facts() f where f.child_id = tst.u(102)) =
+  (select (count(*) filter (where d > tst.d() - 29)::integer, count(*) filter (where d <= tst.d() - 29)::integer) from public.task_assignments a join public.tasks s on s.id = a.task_id
+     cross join lateral (select tst.d() - g as d from generate_series(1, 56) g) x where a.child_id = tst.u(102) and public.task_occurs_on(s, x.d)), 'planlı sayı takvim kuralıyla aynı');
+delete from public.task_assignments where task_id in (select tst.u(n) from generate_series(211, 215) n);
+delete from public.tasks where id in (select tst.u(n) from generate_series(211, 215) n);
+set session_replication_role = origin;
 set role authenticated;
-select tst.check(public.admin_children_lists() ->> 'consented' = '0', 'metin değişince eski izin yetmez');
+
+-- ------------------------------------------------ kapatma: hemen, ailenin bütün çocukları, yalnız kendi ailesi
+select tst.as_user(tst.u(3));
+select public.support_suggestions_set(false, 'ios');
+select tst.as_mfa(tst.u(90));
+select tst.check(public.admin_children_lists() @> '{"open": 1, "children": 3}', 'bir ebeveyn kapatınca ailenin iki çocuğu da çıkar, öteki aile kalır');
+select tst.check(public.admin_children_list('rate_drop', 'Bakış') ->> 'total' = '0', 'kapatan ailenin çocuğu listede yok');
+select tst.fails_with($$select public.admin_child_trend(tst.u(101), 'Bakış')$$, 'kapatılmış', 'kapatan ailenin çocuğunun gidişi görünmez');
+select tst.fails_with($$select public.admin_child_trend(tst.u(103), 'Bakış')$$, 'kapatılmış', 'kardeşinin gidişi de görünmez');
+select tst.as_user(tst.u(1));
+select public.support_suggestions_set(true);
+select tst.as_mfa(tst.u(90));
+select tst.check(public.admin_children_lists() ->> 'open' = '1', 'öteki ebeveyn onun yerine açamaz');
+select tst.as_user(tst.u(3));
+select public.support_suggestions_set(true);
+select tst.as_mfa(tst.u(90));
+select tst.check(public.admin_children_lists() ->> 'open' = '3', 'kapatan yeniden açınca döner');
 reset role;
-update public.app_config set value = jsonb_set(value, '{children,version}', '"cocuk-analiz-v1"') where key = 'panel_options';
 update public.app_config set value = jsonb_set(value, '{children,legal}', 'false') where key = 'panel_options';
 set role authenticated;
 select tst.fails_with($$select public.admin_children_lists()$$, 'kapalı', 'metin geri çekilince bölüm de kapanır');
-select tst.as_user(tst.u(1));
-select tst.check(public.child_analysis_consent_set(tst.u(101), false) -> 'children' = '[]', 'geri alma bölüm kapalıyken de çalışır');
 reset role;
-select tst.fails_with($$update public.child_analysis_consents set granted = true$$, 'değiştirilemez', 'izin defteri değiştirilemez');
-select tst.fails_with($$delete from public.child_analysis_consents$$, 'değiştirilemez', 'izin defteri silinemez');
-select tst.check(jsonb_array_length(public.data_export_of(tst.u(1)) -> 'cocuk_analiz_izinleri') = 2, 'KVKK dökümünde izinler');
-select tst.check(not exists (select 1 from public.admin_audit where action like 'children.%' and coalesce(after::text, '') ~ 'Ada|GİZLİ'), 'denetim kaydında ad yok');
-delete from public.children where id = tst.u(101);
-select tst.check(not exists (select 1 from public.child_analysis_consents), 'çocuk silinince izin kaydı da silinir');
+select tst.check((select count(*) from public.child_analysis_children()) = 0, 'metin geri çekilince çocuk okunmaz');
+
+-- ------------------------------------------------ eski izin modeli kalktı
+select tst.check(to_regclass('public.child_analysis_consents') is null, 'kullanılmayan izin defteri kalktı');
+select tst.check(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in
+  ('child_analysis_consent', 'child_analysis_consent_set', 'child_analysis_version', 'child_analysis_consents_guard')), 'eski izin işlevleri kalktı');
+select tst.check(public.data_export_of(tst.u(1)) ? 'destek_onerileri_kapali' and not public.data_export_of(tst.u(1)) ? 'cocuk_analiz_izinleri', 'KVKK dökümünde yalnız yeni kayıt');
+select tst.check((select count(*) from public.admin_audit where action in ('children.list_view', 'children.trend_view')) >= 8, 'her bakış denetim kaydında');
+select tst.check(not exists (select 1 from public.admin_audit where action like 'children.%' and coalesce(after::text, '') ~ 'Ada|Efe|Can|GİZLİ'), 'denetim kaydında ad yok');
