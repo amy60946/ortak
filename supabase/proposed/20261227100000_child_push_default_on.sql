@@ -3,6 +3,15 @@
 -- Tekrar çalıştırılabilir: ikinci çalıştırma sonradan kapatan ebeveynin tercihine dokunmaz.
 -- Test: supabase/test/test_child_push_default.sql. Sözleşme: akislar.md 7 "Çocuğa push", veritabani.md child_push_settings.
 --
+-- Ön koşul: 20261227090000_notification_recipients.sql. Kurulu değilse burada durur ve hiçbir şeyi değiştirmez (o olmadan "tekrar dene",
+-- ret ve taş düşme de çocuğun telefonuna gider; açık gelen ayar bunu bütün çocuklara yayardı).
+do $$ begin
+  if not exists (select 1 from pg_trigger where tgrelid = 'public.notifications'::regclass and tgname = 'notifications_child_kind' and tgenabled <> 'D')
+     or not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'push_tokens' and column_name = 'session_id') then
+    raise exception 'Durdu: önce bildirim düzeltmeleri kurulmalı (20261227090000_notification_recipients.sql). Hiçbir şey değişmedi.';
+  end if;
+end $$;
+
 -- Her çocuğun ayar satırı vardır; "satır yok" durumu kalmaz (gönderim, hatırlatma ve ekran aynı satırı okur).
 create or replace function public.children_child_push_default() returns trigger
 language plpgsql security definer set search_path = '' as $$
