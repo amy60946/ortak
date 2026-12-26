@@ -536,7 +536,7 @@ async function reports() {
 }
 async function goals() {
   phase='Haftalık hedef ve ekonomi'
-  await rpc(G,'child_push_settings_me',{},'Başta kapalı',has({enabled:false}))
+  await rpc(G,'child_push_settings_me',{},'Başta açık',has({enabled:true}))
   await rpc(P,'parent_set_child_push',{p_child:child,p_enabled:true,p_quiet_from:'21:00',p_quiet_to:'07:30',p_school_quiet:true},
     'Sessiz saatler',has({quiet_from:'21:00'}))
   await rpc(G,'child_push_settings_me',{},'Oyunda sessiz saatler',has({enabled:true,quiet_from:'21:00',quiet_to:'07:30'}))
