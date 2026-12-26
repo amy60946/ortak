@@ -1,5 +1,5 @@
 -- Çocuğa hatırlatma bildirimi (migrations/20261219130000_child_reminders.sql; kullanıcı kararı 19 Aralık 2026).
--- Rutin kuralı 26 Aralık 2026'da değişti (proposed/20261227120000_routine_daily_reminder.sql): rutine günde bir; ayrıntısı
+-- Rutin kuralı 26 Aralık 2026'da değişti (migrations/20261227120000_routine_daily_reminder.sql): rutine günde bir; ayrıntısı
 -- test_routine_daily_reminder.sql'de.
 -- Türkiye saati = UTC+3. 7 Kasım 2026 Cumartesi.
 \set ON_ERROR_STOP on

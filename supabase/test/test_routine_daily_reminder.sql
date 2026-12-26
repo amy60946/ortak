@@ -1,4 +1,4 @@
--- Her rutine günde bir hatırlatma (proposed/20261227120000_routine_daily_reminder.sql; Oguz kararı 26 Aralık 2026).
+-- Her rutine günde bir hatırlatma (migrations/20261227120000_routine_daily_reminder.sql; Oguz kararı 26 Aralık 2026).
 -- Saatler Türkiye saati (+03). 7 Kasım 2026 Cumartesi.
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
