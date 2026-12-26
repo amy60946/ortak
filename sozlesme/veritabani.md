@@ -267,6 +267,10 @@ Paketler: **Bireysel** (`solo`, 1 uzman) ve **Klinik** (`clinic`, ekip dahil en 
 | `clinics.billing_period`, `period_end`, `billing_source` (`app_store`/`iyzico`/`manual`), `auto_renew` | Üyelik dönemi | Sunucu | K (`clinician_me`) |
 | `billing_plans` | Paket kataloğu: `id` (`solo_monthly`, `solo_yearly`, `clinic_monthly`, `clinic_yearly`), `package`, `period`, `seat_limit`, `price_try` (KDV dahil), `apple_product_id` (`com.clinicapp.uzman.<paket>.<dönem>`), `iyzico_plan_ref` | service role (SQL Editor) | K (yalnız `active`) |
 | `billing_subscriptions` | Mağaza/iyzico aboneliği ↔ klinik: `source` + `external_id` (App Store `originalTransactionId` / iyzico abonelik referansı) tekil; `status` (`active`/`canceled`/`expired`/`refunded`/`pending`), `period_end`, `auto_renew` | yalnız `billing_apply` | kimse (RLS açık, politika yok) |
+| `billing_subscriptions.paid_amount`, `paid_currency`, `next_plan_id` (26 Aralık 2026) | Son olağan ödemenin tutarı; bekleyen plan değişikliği | `billing_price_note` (`billing-webhook`) | kimse |
+| `renewal_notices` (26 Aralık 2026) | Yıllık yenileme bilgisi gönderim kaydı: abonelik başına tek satır (`period_end`, `claimed_at`, `sent_at`); e-posta adresi yok; abonelikle silinir. `renewal_notice_due/take/done/kick`, saatlik iş `renewal-notice` | `renewal-notice` (service role) | kimse |
+| `signup_reminders` (öneri, 26 Aralık 2026) | Onaylanmamış kayıt hatırlatması: kişi başına tek satır (`last_day`, `round` 1 / 2, `first_sent_at`, `sent_at`, `failed`); e-posta adresi yok; hesap onaylanınca ya da silinince silinir. `signup_reminder_due/second/retry/take/done/kick`, saatlik iş `signup-reminder`; silme `unconfirmed_signup_cleanup` (gece) | `signup-reminder` (service role) | kimse |
+| `signup_cleanup_daily` (öneri, 26 Aralık 2026) | Günlük kişisiz sayı: uygulama (`parent` / `clinic`), hatırlatılan, silinen | veritabanı işleri | kimse |
 | `billing_checkouts` | Web ödeme oturumu (iyzico token → klinik, paket); tek kullanımlık | Edge Function | kimse |
 | `billing_events` | Ödeme günlüğü | `billing_apply` | kimse; `analytics.clinic_billing` görünümü SQL Editor'den |
 
@@ -795,7 +799,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
-| `parent_notification_prefs` | Ebeveyn başına anlık bildirim tercihi; satır yoksa varsayılan | `user_id` (PK → `profiles`, hesapla silinir), `step_done` (varsayılan **false**), `day_complete` (varsayılan **true**), `updated_at` | Yalnız RPC | Kendi satırı (P); aynı ailedeki öteki ebeveyn de göremez |
+| `parent_notification_prefs` | Ebeveyn başına anlık bildirim tercihi; satır yoksa varsayılan | `user_id` (PK → `profiles`, hesapla silinir), `step_done` (varsayılan **true**, 26 Aralık 2026'dan beri), `day_complete` (varsayılan **true**), `updated_at` | Yalnız RPC | Kendi satırı (P); aynı ailedeki öteki ebeveyn de göremez |
 | `notifications.push` | Telefona gönderilsin mi | boolean, varsayılan true. Tetikleyici `notifications_push_pref` (insert öncesi): app `parent` ve kind `task_done` / `task_declined` → `step_done`, kind `day_complete` → `day_complete`; öteki türler true kalır | sunucu | P, O, K (kendi satırı) |
 | `children.day_complete_on` | Çocuk için son gönderilen "günün adımları tamamlandı" günü (günde bir kez) | date | sunucu (istemciye yazma yetkisi yok) | aile, çocuk, bağlı klinik (satırın öteki alanları gibi) |
 
@@ -1248,3 +1252,15 @@ Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `appl
 | `marketing_unsubscribe(p_token)` | e-postadaki "listeden çık"; giriş gerekmez | [S] |
 
 Bayrak `marketing_consent` (varsayılan kapalı): yalnız **açmayı** ve görünürlüğü yönetir; kapatmak her zaman mümkündür. Veri dökümünde `tanitim_izinleri`.
+
+## 56. Adım ve rutin bildirimleri (`migrations/20261225230000_routine_notifications.sql`, uygulandı 26 Aralık 2026; test `test_routine_notifications.sql`; akış `akislar.md` 25 "yeni kural")
+
+Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `true` olur; kayıtlı satırlar yalnız ilk uygulamada bir kez açılır.
+
+| İşlev / tetikleyici | Ne | Çağıran |
+|---|---|---|
+| `completions_notify_routine` (`after insert or update of status on completions`) | çocuğun işareti rutinin son yanıtıysa ebeveynlere tek `routine_done` | [S] |
+| `child_routine_days(p_child, p_day)` | çocuğun o günkü rutinleri: planlı, yapılan, yapılamayan, bekleyen, yanıtsız adım sayısı | [S] |
+| `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
+| `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
+| `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |

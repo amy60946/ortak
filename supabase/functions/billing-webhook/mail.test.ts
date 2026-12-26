@@ -1,7 +1,7 @@
 // node --experimental-strip-types --test supabase/functions/billing-webhook/mail.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { kindOf, mailAllowed, mailRequest, membershipMail } from './mail.ts';
+import { kindOf, mailAllowed, mailRequest, membershipMail, priceNote } from './mail.ts';
 
 const NOW = Date.parse('2026-12-24T12:00:00Z');
 const ev = (x: Record<string, unknown> = {}) => ({ id: 'E1', type: 'INITIAL_PURCHASE', product_id: 'com.clinicapp.uzman.solo.monthly', store: 'APP_STORE',
@@ -68,4 +68,13 @@ test('Resend isteği: gönderen adı Moyo Mercek, yanıt destek@, aynı olayda a
   assert.equal(r.body.reply_to, 'destek@moyoapp.com.tr');
   assert.equal(r.headers['Idempotency-Key'], 'uyelik-E1');
   assert.deepEqual(mailRequest(get(), o), r);
+});
+
+test('saklanan tutar: yalnız olağan ödeme; indirimli dönemde ve denemede boş; plan değişikliği yeni ürünü taşır', () => {
+  const P = 'com.clinicapp.uzman.solo.monthly';
+  assert.deepEqual(priceNote(ev({ type: 'RENEWAL', period_type: 'NORMAL' })), { productId: P, amount: 1199.99, currency: 'TRY', nextProduct: null });
+  for (const t of ['INTRO', 'TRIAL', 'PROMOTIONAL', undefined]) assert.equal(priceNote(ev({ period_type: t }))!.amount, null);
+  assert.equal(priceNote(ev({ period_type: 'NORMAL', price_in_purchased_currency: 0 }))!.currency, null);
+  assert.equal(priceNote(ev({ type: 'PRODUCT_CHANGE', new_product_id: 'com.clinicapp.uzman.solo.yearly' }))!.nextProduct, 'com.clinicapp.uzman.solo.yearly');
+  for (const x of [{ type: 'CANCELLATION' }, { type: 'PRODUCT_CHANGE', new_product_id: 'baska' }, { product_id: 'parentapp.premium.yearly' }]) assert.equal(priceNote(ev(x)), null);
 });

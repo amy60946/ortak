@@ -2,8 +2,8 @@
 """Edge Function'ı tek dosyaya birleştirir (Supabase panelindeki editörde ikinci dosya eklenemiyor, 11 Kasım 2026).
 
 Kullanım: python3 tools/tek_dosya.py billing-webhook
-Kaynak: supabase/functions/<ad>/index.ts + yanındaki dosyalar (state.ts, mail.ts) → supabase/functions/_tek-dosya/<ad>.ts
-Kural: index.ts'teki her `import … from './<dosya>.ts'` satırının yerine o dosyanın içeriği, `export` sözcükleri
+Kaynak: supabase/functions/<ad>/index.ts + yanındaki (./state.ts) ya da başka işlevdeki (../billing-webhook/mail.ts) dosyalar → supabase/functions/_tek-dosya/<ad>.ts
+Kural: index.ts'teki her `import … from './<dosya>.ts'` ve `'../<işlev>/<dosya>.ts'` satırının yerine o dosyanın içeriği, `export` sözcükleri
 çıkarılarak girer. Çıktı elle düzenlenmez.
 """
 import pathlib
@@ -14,7 +14,7 @@ root = pathlib.Path(__file__).resolve().parent.parent / 'supabase' / 'functions'
 name = sys.argv[1] if len(sys.argv) > 1 else 'billing-webhook'
 src = root / name
 index = (src / 'index.ts').read_text().splitlines()
-LOCAL = re.compile(r"^import .* from '\./(\w+\.ts)';$")
+LOCAL = re.compile(r"^import .* from '(?:\./|(?=\.\./))((?:\.\./[\w-]+/)?\w+\.ts)';$")
 parts = [m[1] for m in map(LOCAL.match, index) if m]
 if not parts:
     sys.exit('index.ts içinde yerel import bekleniyordu')
