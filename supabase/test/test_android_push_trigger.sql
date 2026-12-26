@@ -1,4 +1,4 @@
--- Android bildirimi (proposed/20261214100000_android_push_trigger.sql): yalnız Android anahtarı olan kullanıcıda da
+-- Android bildirimi (kural migrations/20261214120000_push_without_expo.sql ile geldi): yalnız Android anahtarı olan kullanıcıda da
 -- push-apns çağrılır; anahtarı olmayan kullanıcıda çağrılmaz; yalnız uygulama içi satır (push = false) çağırmaz.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
