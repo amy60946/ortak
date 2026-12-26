@@ -183,33 +183,35 @@ Kod biçimi:
 ---
 
 
-## 6a. Ebeveyn avatarları: Okti (kullanıcı seçimi 27 Ekim 2026)
+## 6a. Hazır profil resimleri: oyunun beş arkadaşı (Oguz onayı 26 Aralık 2026)
 
-Ebeveynin oyundaki ve ParentApp'teki yüzü, Okti'nin üç anne ve üç baba hâli. Görseller game-app `art/parent_avatars/` (oyundaki yetişkin Okti modeli + oyun eşyaları); ParentApp kopyası `assets/avatars/okti_*.jpg`. Değer `profiles.avatar`'a yazılır; çocuk oyunda `child_messages` / `child_gifts_pending` yanıtındaki `from_avatar` ile görür (`migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026).
+Karakterler Seki, Okti, Çıt, Tını, Kömür; oyunun yeni görünümündeki modeller ve oyundaki takılar. Kaynak dosyalar parent-app `assets/avatars/<kimlik>.jpg` (384 px, kare, kendi pastel zeminli), çizim aracı parent-app `tools/profil-resimleri/ciz.py`. Önceki resimlerin hepsi eski Okti'ydi (27 ve 28 Ekim 2026). **Kimlikler değişmedi**, yalnız resim ve ad değişti: kayıtlı veri olduğu gibi kalır, eski seçim aynı ya da en yakın takılı yeni karakterle görünür. Kimlikteki `kiz` / `erkek` / `anne` / `baba` yalnız eski addır; seçenekler cinsiyete göre ayrılmaz. **Yayın:** Moyo ve oyun birlikte değişir, oyunun yeni görünümüyle aynı anda; o güne kadar canlıda eski resimler durur.
 
-| Kimlik | Ad | Ayrım |
+**Ebeveyn.** Değer `profiles.avatar`'a yazılır; çocuk oyunda `child_messages` / `child_gifts_pending` yanıtındaki `from_avatar` ile görür (`migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026). Oyunun kopyası `Resources/UI/Avatars/<kimlik>.png` (yuvarlak, 256 px).
+
+| Kimlik | Yeni ad | Önceki ad |
 |---|---|---|
-| `okti_anne_1` | Çiçekli | kirpik, yanak pembesi, başta mercan çiçek, mercan tişört |
-| `okti_anne_2` | Hasır şapkalı | kirpik, yanak pembesi, hasır şapka, nane yeşili tişört |
-| `okti_anne_3` | Fiyonklu | kirpik, yanak pembesi, pembe fiyonk + yuvarlak gözlük |
-| `okti_baba_1` | Bıyıklı | bıyık, kahverengi yuvarlak gözlük, koyu mavi tişört |
-| `okti_baba_2` | Kaptan | kaş, kaptan şapkası, beyaz tişört |
-| `okti_baba_3` | Kasketli | kaş, kırmızı kasket, turuncu tişört |
+| `okti_anne_1` | Çiçekli Okti | Çiçekli |
+| `okti_anne_2` | Şapkalı Çıt | Hasır şapkalı |
+| `okti_anne_3` | Gözlüklü Tını | Fiyonklu (gözlüklü) |
+| `okti_baba_1` | Kâşif Okti (gözlüklü) | Bıyıklı (gözlüklü) |
+| `okti_baba_2` | Kaptan Seki | Kaptan |
+| `okti_baba_3` | Kasketli Kömür | Kasketli |
 
-Eski değerler: `kadın` → `okti_anne_1`, `erkek` → `okti_baba_1` gibi gösterilir (veri değiştirilmez). Tanınmayan değer ya da `null`: varsayılan Okti yüzü. ClinicApp ebeveyn avatarı göstermiyorsa değişiklik gerekmez.
+Eski değerler: `kadın` → `okti_anne_1`, `erkek` → `okti_baba_1` gibi gösterilir (veri değiştirilmez). Tanınmayan değer, `photo:…` ya da `null`: oyunda varsayılan yüz `okti`, sade Okti.
 
-**Çocuk avatarları (kullanıcı isteği 28 Ekim 2026):** Okti'nin çocuk (yavru) hâli, 6 kız + 6 erkek. Görseller game-app `art/child_avatars/`; ParentApp kopyası `assets/avatars/okti_kiz_*.jpg`, `okti_erkek_*.jpg`. Değer `children.avatar`'a yazılır (ParentApp çocuk ekle, çocuk düzenle, uzman daveti).
+**Çocuk.** Değer `children.avatar`'a yazılır (Moyo: çocuk ekle, çocuk düzenle, uzman daveti). Yeni beş kimlik: `seki`, `okti`, `cit`, `tini`, `komur` (sade hâlleri). Elle seçilmediyse kardeşlerde olmayan ilk sade karakter gelir.
 
-| Kimlik | Ad | Kimlik | Ad |
-|---|---|---|---|
-| `okti_kiz_1` | Kurdeleli | `okti_erkek_1` | Kasketli |
-| `okti_kiz_2` | Çiçek tokalı | `okti_erkek_2` | Pervaneli |
-| `okti_kiz_3` | Taçlı | `okti_erkek_3` | Pilot |
-| `okti_kiz_4` | Kalp gözlüklü | `okti_erkek_4` | Güneş gözlüklü |
-| `okti_kiz_5` | Bereli | `okti_erkek_5` | Antenli |
-| `okti_kiz_6` | Kulaklıklı | `okti_erkek_6` | Köpek balığı şapkalı |
+| Kimlik | Yeni ad | Önceki ad | Kimlik | Yeni ad | Önceki ad |
+|---|---|---|---|---|---|
+| `okti_kiz_1` | Çiçek taçlı Seki | Kurdeleli | `okti_erkek_1` | Kasketli Çıt | Kasketli |
+| `okti_kiz_2` | Çiçek taçlı Okti | Çiçek tokalı | `okti_erkek_2` | Pervaneli Okti | Pervaneli |
+| `okti_kiz_3` | Taçlı Seki | Taçlı | `okti_erkek_3` | Pilot Kömür | Pilot |
+| `okti_kiz_4` | Kalp gözlüklü Tını | Kalp gözlüklü | `okti_erkek_4` | Güneş gözlüklü Okti | Güneş gözlüklü |
+| `okti_kiz_5` | Bereli Çıt | Bereli | `okti_erkek_5` | Antenli Tını | Antenli |
+| `okti_kiz_6` | Kulaklıklı Kömür | Kulaklıklı | `okti_erkek_6` | Köpek balığı şapkalı Seki | Köpek balığı şapkalı |
 
-Eski hayvan kimlikleri (veri değiştirilmez, gösterirken eşlenir): sıra `martı, kedi, sincap, köpek, kuş, caretta, ayı, kurt, keçi, flamingo, fil, zebra, at` (0'dan); sıra *i* → `okti_<cinsiyet>_<(i mod 6)+1>`; cinsiyet `children.gender`'dan (`kız` → `kiz`, `erkek` → `erkek`), boşsa sırası çift olan kız, tek olan erkek. Örnek: `flamingo` (9) kız → `okti_kiz_4`, `keçi` (8) erkek → `okti_erkek_3`. Oyun şu an çocuğun avatarını göstermez (çocuk her yerde Okti); gösterirse aynı kuralı uygular. ClinicApp çocuk simgesi gösteriyorsa aynı eşlemeyi kullanır.
+Eski hayvan kimlikleri (veri değiştirilmez, gösterirken eşlenir): sıra `martı, kedi, sincap, köpek, kuş, caretta, ayı, kurt, keçi, flamingo, fil, zebra, at` (0'dan); sıra *i* → `okti_<cinsiyet>_<(i mod 6)+1>`; cinsiyet `children.gender`'dan (`kız` → `kiz`, `erkek` → `erkek`), boşsa sırası çift olan kız, tek olan erkek. Örnek: `flamingo` (9) kız → `okti_kiz_4`, `keçi` (8) erkek → `okti_erkek_3`. Oyun şu an çocuğun profil resmini göstermez; gösterirse aynı kuralı uygular. ClinicApp çocuk simgesi gösteriyorsa aynı eşlemeyi kullanır.
 
 ## 7. Klinik (ClinicApp) — uygulandı
 
