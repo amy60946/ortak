@@ -108,7 +108,24 @@ select tst.fails_with($$select public.admin_support_access_open(tst.fam(1), 'D-A
 select tst.fails_with($$select public.admin_support_access_open(tst.fam(2), 'D-AAAAA1', false, 'deneme')$$, 'kayıtlı bir ebeveyn', 'talep başka aileye ait');
 select tst.fails_with($$select public.admin_support_access_open(tst.fam(1), 'D-AAAAA3', false, 'deneme')$$, '90 günden', 'eski talep');
 select tst.fails($$select public.admin_support_access_open(tst.fam(1), 'D-AAAAA1', false, '')$$, 'gerekçe şart');
+-- bildirim yok: açılış yalnız ebeveynin kayıtlı adresinden doğrulanmış e-postayla (20261226190000)
+select tst.fails_with($$select public.admin_support_access_open(tst.fam(1), 'D-AAAAA1', false, 'deneme')$$, 'doğrulanmış bir e-posta', 'doğrulanmış e-posta yoksa açılamaz');
+reset role;
+insert into public.support_messages (id, request_id, direction, from_email, body, auth, created_at) values
+  (tst.u(601), tst.u(401), 'in', 'veli1@example.com', 'Adı Eda olacak', 'fail', now() - interval '50 minutes');
+select tst.check(public.support_edit_state(tst.u(401), 'veli1@example.com') ->> 'written_at' is null, 'kimliği doğrulanmayan e-posta sayılmaz');
+insert into public.support_messages (id, request_id, direction, from_email, body, auth, created_at) values
+  (tst.u(607), tst.u(401), 'in', 'yabanci@example.com', 'Ben de yazıyorum', 'pass', now() - interval '45 minutes');
+set role authenticated;
+select tst.fails_with($$select public.admin_support_access_open(tst.fam(1), 'D-AAAAA1', false, 'deneme')$$, 'doğrulanmış bir e-posta', 'doğrulanmamış ya da başka adresten e-postayla açılamaz');
+reset role;
+insert into public.support_messages (id, request_id, direction, from_email, body, auth, created_at) values
+  (tst.u(602), tst.u(401), 'in', 'Veli1@Example.com', 'Adı Eda olacak', 'pass', now() - interval '40 minutes');
+set role authenticated;
 select public.admin_support_access_open(tst.fam(1), 'd-aaaaa1', false, 'Ad düzeltme isteği');
+reset role;
+select tst.check((select expires_at > now() + interval '23 hours' and expires_at <= now() + interval '24 hours' from public.support_access where id = tst.acc()), 'açılış 24 saat geçerli, 60 dakika değil');
+set role authenticated;
 select tst.check(public.admin_support_data(tst.acc()) #>> '{children,0,name}' = 'Ada', 'çocuk ve geçmişi görünür');
 select tst.check(jsonb_array_length(public.admin_support_data(tst.acc()) #> '{children,0,routines,0,days}') = 1, 'rutin geçmişi günüyle görünür');
 select tst.check(public.admin_support_data(tst.acc())::text !~ 'GİZLİ', 'davranış metni talep onunla ilgili değilse dönmez');
@@ -118,14 +135,6 @@ select tst.fails($$select * from public.support_edits$$, 'defter istemciye kapal
 select tst.fails($$select public.support_access_of(tst.acc())$$, 'iç işlev istemciye kapalı');
 
 -- ------------------------------------------------ düzeltme: iki şart
-select tst.fails_with($$select public.admin_support_edit(tst.acc(), 'child', tst.u(101), 'name', 'Ada', 'Eda', true, 'yazılı istek')$$, 'doğrulanmış e-posta', 'doğrulanmış yazı yoksa düzeltilemez');
-reset role;
-insert into public.support_messages (id, request_id, direction, from_email, body, auth, created_at) values
-  (tst.u(601), tst.u(401), 'in', 'veli1@example.com', 'Adı Eda olacak', 'fail', now() - interval '50 minutes');
-select tst.check(public.support_edit_state(tst.u(401), 'veli1@example.com') ->> 'written_at' is null, 'kimliği doğrulanmayan e-posta sayılmaz');
-insert into public.support_messages (id, request_id, direction, from_email, body, auth, created_at) values
-  (tst.u(602), tst.u(401), 'in', 'Veli1@Example.com', 'Adı Eda olacak', 'pass', now() - interval '40 minutes');
-set role authenticated;
 select tst.fails_with($$select public.admin_support_edit(tst.acc(), 'child', tst.u(101), 'name', 'Ada', 'Eda', true, 'yazılı istek')$$, 'siz mi gönderdiniz', 'onay sorulmadan düzeltilemez');
 reset role;
 insert into public.support_messages (id, request_id, direction, body, send_status, sent_at, created_at) values
@@ -164,7 +173,8 @@ select tst.fails_with($$select public.admin_support_edit(tst.acc(), 'behavior', 
 reset role;
 select tst.check((select support_edited_at is not null and intensity = 2 and consequence = '' from public.abc_events where id = tst.u(301)), 'davranış kaydında destek işareti');
 select tst.check((select count(*) from public.notifications where user_id = tst.u(1) and title = 'Kaydın düzeltildi') = 2, 'ebeveyne her erişimde bir bildirim');
-select tst.check((select count(*) from public.notifications where user_id = tst.u(1) and title = 'Destek ekibi kayıtlarını açtı') = 2 and not exists (select 1 from public.notifications where body ~ 'düzeltme isteği'), 'her açılış aileye bildirilir, gerekçe yazılmaz');
+select tst.check(not exists (select 1 from public.notifications where title = 'Destek ekibi kayıtlarını açtı' or body ~ 'düzeltme isteği|bakılıyor'), 'açılış aileye bildirilmez (Oguz, 26 Aralık 2026)');
+select tst.check((select count(*) from public.admin_audit where action = 'support.access_open') = 2, 'her açılış denetim kaydında');
 select tst.check(not exists (select 1 from public.admin_audit where action like 'support.%' and (coalesce(after::text, '') || coalesce(before::text, '')) ~ 'Eda|Ada|GİZLİ|Anne'), 'denetim kaydında değer yok');
 select tst.check((select count(*) from public.support_edits where confirm_message = tst.u(605)) = 8, 'dayandığı onay iletisi kayıtlı');
 select tst.check(jsonb_array_length(public.data_export_of(tst.u(1)) #> '{destek_duzeltmeleri,duzeltmeler}') = 8 and public.data_export_of(tst.u(2)) #> '{destek_duzeltmeleri,duzeltmeler}' = '[]', 'KVKK dökümünde ebeveynin kendi düzeltmeleri');

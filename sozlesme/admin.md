@@ -401,10 +401,12 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 **Aile grupları (`segments`):** her aile tek grupta: `new` (≤ 14 gün), `lost` (> 42 gündür girmiyor), `at_risk` (> 14 gün), `setup` (oyun bağlı değil), `loyal` (28 günde ≥ 16 gün), `steady` (≥ 4), `light`. Yalnız kayıt tarihi, girilen günler ve oyunun bağlı olması. Uzman bağlantısı, davranış, tanışma yanıtı ve çocuğun yaşı girmez. Gruba göre fiyat ya da erişim farkı uygulanmaz; tanıtım iletisi yalnız izin verenlere.
 
 **Destek erişimi (`support`)**
-- Yalnız owner + iki adımlı giriş. Talep numarası ve gerekçe şart; talebi yazan adres o ailenin kayıtlı bir ebeveynine ait olmalı; talep en çok 90 günlük. Erişim 60 dakika sürer, bölüm kapanınca o da kapanır.
+- Yalnız owner + iki adımlı giriş. Talep numarası ve gerekçe şart; talebi yazan adres o ailenin kayıtlı bir ebeveynine ait olmalı ve talepte o adresten kimliği doğrulanmış (`auth = 'pass'`) en az bir e-posta bulunmalı (formdan gelen talepte ebeveyn yanıtımıza kayıtlı adresinden bir kez yanıt verir); talep en çok 90 günlük. **Aileye bildirim ve süre sınırı yok** (Oguz kararı 26 Aralık 2026, `proposed/20261226190000_support_access_no_notice.sql`, ortak 521): açılış teknik olarak 24 saat geçerli, yeniden açmak serbest; her açılış gerekçesiyle denetim kaydına geçer, ebeveyn isterse açılışların listesi (tarih, talep numarası) verilir. Bölüm kapanınca açık erişim de kapanır.
 - Görünen: son 90 günün rutinleri ve günleri, ödül, coin, davranış kayıtları. Davranış metni yalnız erişim "talep davranış kaydıyla ilgili" seçilerek açıldıysa. **Hiç görünmeyen:** mesaj, ses, fotoğraf, tanışma yanıtları, uzman kaydı.
 - Düzeltme şartları (saklanmaz, `support_messages`'tan okunur: `support_edit_state`): (1) kayıtlı adresten kimliği doğrulanmış (`auth = 'pass'`) e-posta, (2) ekipten "Bu talebi siz mi gönderdiniz?" sorusu, (3) aynı adresten sonraki doğrulanmış yanıt, (4) yanıtın okunduğu işareti. Yeni soru sorulursa yeni yanıt gerekir. Panel bu cümleyi taslağa koyar; cümle değişirse onay tanınmaz.
 - Düzeltilebilen alanlar `support_edit_fields()` listesidir; başka alan yok. Eski ve yeni değer `support_edits`'e (yalnız eklenir, 3 yıl; hesap silinince değer ve kimlikler boşalır), denetim kaydına yalnız alan adı yazılır. Ebeveyne her erişimde bir bildirim; düzeltilen davranış kaydında `support_edited_at`.
+
+**Daraltma (Oguz 26 Aralık 2026; öneri `proposed/20261226180000_support_report_only.sql`, test `test_clinician_grants.sql`, `test_option_clinician_direct.sql`):** uzmanın notları, seans kayıtları ve rapora yazdığı not ve yorum ("Uzmanınızın …" başlıklı bölümler) destek ekibine **hiç** açılmaz. 2A (uzmanın 72 saatlik izni) ve destekten düzeltme kalkar: `support_grant_create` ve `admin_clinic_record_edit` hata verir (hint `removed`, `no_edit`); Moyo Mercek'te izin düğmesi yapılmaz. Eski izinler yalnız raporu ve raporun ailenin kayıtlarından üretilen kısmını gösterir. 2B yalnız aileye gönderilmiş rapor içindir (aşağıda). Bu satırın altındaki 2A anlatımı tarihçedir.
 
 **Uzman kaydına süreli izin (`clinician`):** izni kaydı **yazan uzman** verir (klinik sahibi değil), Moyo Mercek'ten, kendi destek talebinin numarasıyla, tek kayıt için, 72 saat; istediği an geri alır (bölüm kapansa da). Düzeltme ayrıca seçilir ve içeriği uzmanın kayıtlı adresinden doğrulanmış e-postayla gelir. Aileye gönderilmiş rapor yalnız okunur.
 
@@ -412,7 +414,7 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 |---|---|---|
 | `admin_panel_access()` / `admin_panel_access_set(key, on, reason)` | owner | Bölümlerin durumu; aç/kapat (`segments`, `support`, `clinician`) |
 | `admin_segments()` / `admin_segment_families(segment, limit, offset)` | owner | Gruplar ve sayıları; grubun aileleri (kayda yazılır) |
-| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | 60 dakikalık erişim. Her açılış ailedeki ebeveynlere bildirilir |
+| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | Erişim (24 saat geçerli, yeniden açılabilir). Talepte ebeveynin kayıtlı adresinden doğrulanmış e-posta şart (`needs_email`). Aileye bildirim yok (26 Aralık 2026) |
 | `admin_support_data(access)` | owner | Destek görünümü, düzeltme şartlarının durumu ve geçmiş düzeltmeler |
 | `admin_support_fields()` | owner | Düzeltilebilen alanlar |
 | `admin_support_edit(access, entity, id, field, old, new, read, reason)` | owner | Tek alan düzeltir; ekrandaki eski değer değişmişse yazmaz (hint `edit_conflict`) |
@@ -428,7 +430,7 @@ Oguz, 25 Aralık 2026: önce iki kararın A ve B hâli de geliştirildi, aynı g
 |---|---|---|
 | **1. Kimlikli analiz** | Aile grupları: kullanım günlerine göre, ad ile. Çocuk verisi yalnız kimliksiz toplam | Destek önerileri: rutini zorlaşan çocuklar; **ad yok, yaş grubu var**; tamamlama oranı, "Yapamam", bekleyen onay, son tamamlama ve 12 haftalık gidiş. Davranış günlüğü (sayısı dahil) okunmaz |
 | Şart | v7 metinleri | Ebeveyn Aydınlatma 15-b (md. 5/2-f, meşru menfaat) + Moyo › Aile › Hesap'ta kapatma ayarı; ayrı izin ekranı yok (Oguz, 26 Aralık 2026) |
-| **2. Uzman kaydı** | Kaydı yazan uzman 72 saatlik izin verir | Owner en az 15 harflik gerekçeyle açar: 30 dakika, günde en çok 20 kayıt, uzmana anında bildirim |
+| **2. Uzman kaydı** | Kaydı yazan uzman 72 saatlik izin verir (26 Aralık 2026'da kalktı) | Owner, nedeni seçip en az 15 harflik gerekçeyle yalnız **aileye gönderilmiş raporu** açar; uzmanın notu ve yorumu, notlar ve seans kayıtları hiç dönmez. Günlük sınır ve uzmana bildirim yok (Oguz, 26 Aralık 2026); açılış teknik olarak 24 saat geçerli, silinemez kayıtta ve uzmanın listesinde |
 | Şart | v7 + Moyo Mercek'te izin düğmesi | v7 + uzman sözleşmesi 2.3 ve 13.4-ç ile veri işleme eki değişikliği + uzmanlara önceden duyuru + avukat onayı |
 | Düzeltme | Uzmanın düzeltme izni + yazılı isteği | Uzmanın yazılı isteği + "siz mi gönderdiniz" yanıtı |
 
@@ -442,8 +444,8 @@ Oguz, 25 Aralık 2026: önce iki kararın A ve B hâli de geliştirildi, aynı g
 |---|---|---|
 | `admin_panel_options()` / `admin_panel_option_set(key, on, reason)` | owner | `children`, `clinician_direct`: metin yayında mı, açık mı |
 | `admin_children_lists()` / `admin_children_list(key, reason, limit, offset)` / `admin_child_trend(child, reason)` | owner | Beş liste ve sayıları (`open`: okunabilen çocuk, `children`: bütün çocuklar); listenin çocukları; bir çocuğun 12 haftası (ikisi de gerekçeyle, kayda yazılır; kapatılmışsa hint `opted_out`) |
-| `admin_clinic_record_index(family)` | owner | Ailenin uzman kayıtlarının içeriksiz listesi |
-| `admin_clinic_direct_open(kind, record, purpose, ref, reason)` | owner | Kaydı 30 dakika açar; `purpose`: `clinician_request`, `family_request` (ikisinde talep numarası şart), `security`, `legal`. Uzman yayındaki `sozlesme-uzman` ve `veri-isleme-eki` sürümlerini onaylamamışsa açılmaz (hint `not_accepted`); okuma ve düzeltme 2A'nın işlevleriyle |
+| `admin_clinic_record_index(family)` | owner | Ailenin uzman raporlarının içeriksiz listesi (yalnız aileye gönderilenler) |
+| `admin_clinic_direct_open(kind, record, purpose, ref, reason)` | owner | Yalnız `kind = 'report'` (değilse hint `not_report`); `purpose`: `clinician_request`, `family_request` (ikisinde talep numarası şart), `service` (hata giderme), `security`, `legal`. Uzman yayındaki `sozlesme-uzman` ve `veri-isleme-eki` sürümlerini onaylamamışsa açılmaz (hint `not_accepted`). Sınır ve bildirim yok; 24 saat sonra yeniden açılır. Okuma `admin_clinic_record` ile: "Uzmanınızın " ile başlayan metin bölümleri çıkarılmış rapor; düzeltme yok |
 
 ## Eşzamanlı işlem (uygulandı 22 Aralık 2026; `migrations/20261222210000_conflict_guards.sql`)
 - `admin_support_update(…, p_expected_updated_at)`: talep panelde açıldıktan sonra değiştiyse yazmaz, hint `support_conflict`; panel konuşmayı yeniler. Göndermeyen eski panel aynen çalışır.
