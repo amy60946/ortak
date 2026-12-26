@@ -203,7 +203,7 @@ SQL: `supabase/migrations/20261019120000_clinic_children.sql`, `20261019130000_n
 | Tablo | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
 | `notifications` | Kullanıcı başına bildirim kutusu | `id` (bigserial), `user_id`, `app`, `kind`, `title` (≤120), `body` (≤300), `data` (jsonb), `family_id`, `child_id`, `created_at`, `read_at`, `push` (uygulandı 22 Kasım 2026, `migrations/20261120210000`, bölüm 34: varsayılan true; false = yalnız uygulama içi, telefona gönderilmez) | **Yalnız sunucu tetikleyicileri**; kullanıcı yalnız `read_at` günceller ve siler | Kendi satırları (O, P, K) — Realtime yayınında |
-| `push_tokens` | Cihaz push anahtarı | `token` (PK), `user_id`, `app`, `platform`, `updated_at` | Yalnız RPC | Kendi satırları |
+| `push_tokens` | Cihaz push anahtarı | `token` (PK), `user_id`, `app`, `platform`, `updated_at`, `session_id` (öneri `proposed/20261227090000_notification_recipients.sql`: kaydeden oturum; kapanınca satır silinir) | Yalnız RPC | Kendi satırları |
 | `child_push_settings` (uygulandı 22 Kasım 2026, `migrations/20261102200000_child_push.sql`, K7 B) | Çocuğa anlık bildirim ayarı (çocuk başına; satır yoksa kapalı) | `child_id` (PK), `family_id`, `enabled` (varsayılan false), `quiet_from` (20:30), `quiet_to` (08:00), `school_quiet` (true: hafta içi 08:00–15:30), `last_sent_at`, `updated_by`, `updated_at` | Yalnız RPC | Ailenin ebeveynleri (RLS); çocuk yalnız `child_push_settings_me()` |
 
 | Fonksiyon | Kim | Ne |
