@@ -615,13 +615,29 @@ async function phones() {
   const approved=await review(P,one,'approved','',!!again)
   await pushed(G,'task_approved',approved!==undefined)
   await device(G)
-  await task('Telefon üç')
+  const three=await task('Telefon üç')
   await quietly(G,'Günün ikinci haberi gitmez')
-  if (clock(0)>'23:50') return skip(G,'push task_reminder','Gün dönümü','Hatırlatma saatinde')
+  if (clock(0)>'23:45') return skip(G,'push task_reminder','Gün dönümü','Hatırlatma saatinde')
   await baseline(G)
   const at=clock(1.3)
   const set=await write(P,'tasks',{reminder:at},'PATCH','id=eq.'+two)
   await pushed(G,'task_reminder',!!set,170)
+  // Sessiz saate takılan adımın saati değişince aynı gün yeniden hatırlatılır (20261228100000_reminder_retime.sql)
+  const calm=(from,to,what)=>rpc(P,'parent_set_child_push',{p_child:child,p_enabled:true,p_quiet_from:clock(from),p_quiet_to:clock(to),p_school_quiet:false},what,has({enabled:true}))
+  await device(G)
+  await calm(-60,60,'Sessiz saat şimdi')
+  const hushed=await write(P,'tasks',{reminder:clock(0)},'PATCH','id=eq.'+three)
+  const held=await step(P,'GET child_reminder_log','Sessiz saate takıldı',async()=>{
+    for (const until=Date.now()+100e3;;) {
+      const x=(await http(P,'/rest/v1/child_reminder_log?select=skipped&task_id=eq.'+three))[0]
+      if (x) return x.skipped
+      if (Date.now()>until) throw new Failure('Kayıt oluşmadı')
+      await nap(3000)
+    }
+  },x=>x==='quiet',!!hushed)
+  await calm(360,420,'Sessiz saat bitti')
+  const retimed=await write(P,'tasks',{reminder:clock(1.3)},'PATCH','id=eq.'+three)
+  await pushed(G,'task_reminder',!!held&&!!retimed,170)
 }
 async function lessonsForParent() {
   const lessons=await rpc(P,'family_lessons',{},'Ders kataloğu',x=>list(x.catalog))
