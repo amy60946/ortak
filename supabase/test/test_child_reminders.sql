@@ -69,7 +69,8 @@ select tst.fails($$select public.child_reminders_run()$$, 'çocuk gönderim işi
 select tst.fails($$select public.parent_set_child_reminders('00000000-0000-0000-0000-00000000c001', 3::smallint)$$, 'çocuk sınırı değiştiremez');
 
 reset role;
-select tst.check(public.child_reminders_run('2026-11-07 05:05+00') = 0, 'ebeveyn açmadan hatırlatma gitmez');
+update public.child_push_settings set enabled = false;   -- varsayılan açık (20261227100000); kapalı hâl
+select tst.check(public.child_reminders_run('2026-11-07 05:05+00') = 0, 'kapalıyken hatırlatma gitmez');
 select tst.check((select count(*) from public.child_reminder_log) = 0, 'kapalıyken kayıt da yok');
 
 set role authenticated;
