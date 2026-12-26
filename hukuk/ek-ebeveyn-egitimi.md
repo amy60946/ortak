@@ -60,13 +60,13 @@ Bugünkü metin:
 Özgün metin:
 
 ```text
-3.3. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Davranış kaydındaki şiddet derecesi, olay bildirimindeki çocuğun tepkisi ve takip planındaki zorluk bildirimi sizin gözleminizdir. Ebeveyn eğitimindeki test sonucu sizin bilgi yoklamanızdır, çocuğa ait bir puan değildir.
+3.3. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Davranış kaydındaki şiddet derecesi, olay bildirimindeki çocuğun tepkisi ve takip planındaki zorluk bildirimi sizin gözleminizdir. Ebeveyn eğitimindeki test sonucu sizin bilgi yoklamanızdır, çocuğa ait bir puan değildir.
 ```
 
 Bugünkü metin:
 
 ```text
-3.3. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Davranış kaydındaki şiddet derecesi, olay bildirimindeki çocuğun tepkisi ve takip planındaki zorluk bildirimi sizin gözleminizdir.
+3.3. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Davranış kaydındaki şiddet derecesi, olay bildirimindeki çocuğun tepkisi ve takip planındaki zorluk bildirimi sizin gözleminizdir.
 ```
 
 ### 20.4 · 3. Hizmetin ne olduğu, ne olmadığı › 3.4
@@ -294,13 +294,13 @@ Bugünkü metin:
 Özgün metin:
 
 ```text
-9.1. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Uzmanın Moyo Mercek'e girdiği notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, ebeveyn eğitimleri, hedef davranışlar, seans kayıtları ve aile programı, ebeveynin rızasıyla paylaşılan çocuğa ilişkin kayıtlardır. Notlar, hedef değerlendirmeleri, seans kayıtları ve ebeveyn eğitimindeki gözlem verisi aileye gösterilmez; uzmanın aileye açık bıraktığı hedefler, "Aileye gönder" dediği takip planı, gönderdiği rutin ve adım önerileri, Etkin yaptığı ebeveyn eğitimleri, ebeveyn kaydına açtığı hedef davranışlar ve aileye gösterilmesini seçtiği randevular ilgili ebeveynlere gösterilir.
+9.1. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Uzmanın Moyo Mercek'e girdiği notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, ebeveyn eğitimleri, hedef davranışlar, seans kayıtları ve aile programı, ebeveynin rızasıyla paylaşılan çocuğa ilişkin kayıtlardır. Notlar, hedef değerlendirmeleri, seans kayıtları ve ebeveyn eğitimindeki gözlem verisi aileye gösterilmez; uzmanın aileye açık bıraktığı hedefler, "Aileye gönder" dediği takip planı, gönderdiği rutin ve adım önerileri, Etkin yaptığı ebeveyn eğitimleri, ebeveyn kaydına açtığı hedef davranışlar ve aileye gösterilmesini seçtiği randevular ilgili ebeveynlere gösterilir.
 ```
 
 Bugünkü metin:
 
 ```text
-9.1. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Uzmanın Moyo Mercek'e girdiği notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları ve aile programı, ebeveynin rızasıyla paylaşılan çocuğa ilişkin kayıtlardır. Notlar, hedef değerlendirmeleri ve seans kayıtları aileye gösterilmez; uzmanın aileye açık bıraktığı hedefler, "Aileye gönder" dediği takip planı, gönderdiği rutin ve adım önerileri, ebeveyn kaydına açtığı hedef davranışlar ve aileye gösterilmesini seçtiği randevular ilgili ebeveynlere gösterilir.
+9.1. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Uzmanın Moyo Mercek'e girdiği notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları ve aile programı, ebeveynin rızasıyla paylaşılan çocuğa ilişkin kayıtlardır. Notlar, hedef değerlendirmeleri ve seans kayıtları aileye gösterilmez; uzmanın aileye açık bıraktığı hedefler, "Aileye gönder" dediği takip planı, gönderdiği rutin ve adım önerileri, ebeveyn kaydına açtığı hedef davranışlar ve aileye gösterilmesini seçtiği randevular ilgili ebeveynlere gösterilir.
 ```
 
 ### 22.13 · 11. Kabul edilemez kullanım › 11.1-e

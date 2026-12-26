@@ -10,7 +10,7 @@ const file = (p) => new URL(p, root);
 const START = '// MARKA-BAŞ', END = '// MARKA-SON';
 const marka = readFileSync(file('supabase/functions/_marka/marka.ts'), 'utf8');
 const block = marka.slice(marka.indexOf(START), marka.indexOf(END));
-for (const p of ['invite-email/index.ts', 'support/index.ts', 'billing-webhook/mail.ts']) {
+for (const p of ['invite-email/index.ts', 'support/index.ts', 'billing-webhook/mail.ts', 'signup-reminder/index.ts']) {
   const f = file(`supabase/functions/${p}`);
   const s = readFileSync(f, 'utf8');
   const a = s.indexOf(START), b = s.indexOf(END);
@@ -71,4 +71,4 @@ writeFileSync(file('supabase/templates/tanitim/kalip.html'), mkShell({
   body: mkP('[[metin]]') + mkButton('[[baglanti]]', '[[dugme]]'),
   foot: 'Bu tanıtım e-postasını izin verdiğin için aldın. İznini istediğin an geri alabilirsin.<br>Gönderen: [[gonderen_unvan_ve_iletisim]]', unsubscribe: '[[listeden_cik]]',
 }));
-console.log('üretildi: 3 işlevde kalıp, 7 Auth şablonu, 1 tanıtım kalıbı');
+console.log('üretildi: 4 işlevde kalıp, 7 Auth şablonu, 1 tanıtım kalıbı');

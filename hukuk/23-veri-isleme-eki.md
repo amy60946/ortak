@@ -1,5 +1,5 @@
 # Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)
-| Anahtar | veri-isleme-eki | Sürüm | v4 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v3 yayında) |
+| Anahtar | veri-isleme-eki | Sürüm | v5 | Durum | Taslak (25 Aralık 2026; panelde analiz ve destek, hukuk_notlari AD; yayımlanmadı; v4 taslağı önce yayımlanır |
 | Nerede | Moyo Mercek (eski ClinicApp; iPhone, iPad + web): Uzman Hizmet Sözleşmesi'yle aynı onay kutusunda, sürümlü onay kaydıyla; Hesap › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13; Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik (2024) ve Kurul'un standart sözleşmeleri; Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik; Kurul'un kişisel veri ihlali bildirim kararı (72 saat) ve Kişisel Veri Güvenliği Rehberi (teknik ve idari tedbirler); TBK md. 116 |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Sözleşme: `22-uzman-hizmet-sozlesmesi.md`. Hukuki görüş değildir.
@@ -32,7 +32,7 @@
 
 1.2. Taraflar:
    - a) **Veri sorumlusu:** Uzmanın çalıştığı klinik. Kliniğin tüzel kişiliği ya da ayrı bir işletmesi varsa o; yoksa klinik sahibi uzman. Tek kişilik klinikte ve uzmanın bireysel hesabında uzmanın kendisi. Ekip üyeleri, veri sorumlusunun yetkisiyle ve onun adına hareket eden kişilerdir. Bu Ek'te kısaca "**Uzman**" denir.
-   - b) **Veri işleyen:** İşleten (Uzman Hizmet Sözleşmesi 1.1; Gizlilik Politikası 1. bölüm), `[ADRES]`. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu Ek'te Platforma yüklenen hak ve yükümlülükler, veri işleyen olarak onu işleten kişiye aittir.
+   - b) **Veri işleyen:** İşleten (kimlik ve adres: Uzman Hizmet Sözleşmesi 1.1 ve Gizlilik Politikası 1. bölüm). "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu Ek'te Platforma yüklenen hak ve yükümlülükler, veri işleyen olarak onu işleten kişiye aittir.
 
 1.3. Kişisel verilere ilişkin konularda bu Ek ile Sözleşme arasında çelişki olursa bu Ek uygulanır.
 
@@ -44,7 +44,7 @@
    - a) **Uzmanın kendi hesap verisi** (ad, unvan, e-posta, çalıştığı klinikler, üyelik, anket, takvim ayarları, kullanım kayıtları): Platform veri sorumlusudur; Uzman Aydınlatma Metni'ne tabidir.
    - b) **Aile verisi** (ebeveynin ve çocuğun Moyo Ebeveyn ve Moyo Oyun'da oluşturduğu rutinler ve adımlar, atamalar, tamamlamalar, "Yapamam" nedenleri, ebeveyn notları, davranış kayıtları ve ses kayıtları, bildirilen davranış olayları, randevulara verilen yanıtlar, çocuğun profil bilgileri, ebeveyn adları): Platform Moyo Ebeveyn ve Moyo Oyun için veri sorumlusudur. Uzman bu verileri ebeveynin açık rızasıyla ve paylaşım sürdükçe görür; gördüğü veriyi kendi mesleki kaydına geçirmesi ya da rapor ya da ilerleme notu olarak alması bakımından kendisi ayrı veri sorumlusudur.
 
-2.3. **Platformun kendi amaçlarıyla sınırlı işleme.** Platform, uzman kayıtlarının içeriğine bakmadan yalnız sayısal bilgileri (ör. bir klinikte son 30 günde yazılan not, gönderilen öneri sayısı) hizmetin işleyişini ölçmek, destek vermek ve kötüye kullanımı önlemek için kendi meşru menfaatine dayanarak işler; güvenlik ve denetim kayıtlarını ve kanunen tutması gereken kayıtları kendi veri sorumluluğu altında tutar. Bu işleme kimliksizdir ya da uzman kayıtlarının içeriğini kapsamaz.
+2.3. **Platformun kendi amaçlarıyla sınırlı işleme.** Platform, uzman kayıtlarının içeriğine bakmadan yalnız sayısal bilgileri (ör. bir klinikte son 30 günde yazılan not, gönderilen öneri sayısı) hizmetin işleyişini ölçmek, destek vermek ve kötüye kullanımı önlemek için kendi meşru menfaatine dayanarak işler; güvenlik ve denetim kayıtlarını ve kanunen tutması gereken kayıtları kendi veri sorumluluğu altında tutar. Bu işleme kimliksizdir ya da uzman kayıtlarının içeriğini kapsamaz. Uzman kayıtlarının içeriğine destek için erişim bu madde kapsamında değildir; yalnız Uzmanın talimatıyla, 6.1-f'ye göre yapılır.
 
 ## 3. İşlemenin konusu, niteliği, amacı ve süresi
 
@@ -78,7 +78,7 @@
 | Klinik içi atamalar | Ailenin sorumlu uzmanı ve erişim açılan ekip üyeleri | Uzman, çocuk |
 | Yazar ve zaman bilgisi | Kaydı hangi uzmanın, ne zaman yazdığı | Uzman |
 
-4.3. **Özel nitelikli veri içerebilecek alanlar korunur.** Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Notlar, hedefler, değerlendirmeler, seans kayıtları ve diğer serbest metin alanlarına yine de böyle bir bilgi yazılabileceği için taraflar bu kayıtların tamamına özel nitelikli veri düzeyinde koruma uygular. Girilen kaydın doğruluğu ve içeriği girene aittir. Serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir; yazılan bilginin sorumluluğu yazandadır. Uzman davet bilgilerine hiçbir sağlık bilgisi yazmaz.
+4.3. **Özel nitelikli veri içerebilecek alanlar korunur.** Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Notlar, hedefler, değerlendirmeler, seans kayıtları ve diğer serbest metin alanlarına yine de böyle bir bilgi yazılabileceği için taraflar bu kayıtların tamamına özel nitelikli veri düzeyinde koruma uygular. Girilen kaydın doğruluğu ve içeriği girene aittir. Serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir; yazılan bilginin sorumluluğu yazandadır. Uzman davet bilgilerine hiçbir sağlık bilgisi yazmaz.
 
 ## 5. Uzmanın (veri sorumlusunun) yükümlülükleri
 
@@ -103,9 +103,10 @@
    - ç) **Sonraki uzmana aktarım:** Ebeveyn çocuğun takibini başka bir uzmana taşıdığında ve açık rıza verdiğinde (`uzman-gecis-v1`), sona ermiş paylaşımlara ait ve paylaşımın bittiği tarihe kadarki uzman kayıtlarını (notlar, hedefler, değerlendirmeler, rutin ve adım önerileri ve ailenin kararı, takip planı ve uygulama kayıtları) sonraki uzmana **salt okunur** açmak. Bu aktarımda Uzmanın adı, unvanı, kliniği, iletişim ve kimlik bilgileri aktarılmaz; sonraki uzmana yalnız "Önceki uzman n" sıra adı ve dönem (ay) gösterilir; kayıt metinlerinde geçen klinik ve uzman adları ile e-posta ve telefon bilgileri en iyi çabayla gizlenir. Sonraki uzman tablolara doğrudan erişemez, kayıtları değiştiremez ve silemez. Ebeveyn rızasını geri aldığında erişim derhal kapatılır.
    - d) **Ebeveynin kararlarına uyum:** Ebeveyn paylaşımı durdurduğunda Uzmanın o çocuğun aile verisine erişimini derhal kapatmak; ebeveyn hesabını ya da çocuğun profilini sildiğinde o çocuğa bağlı paylaşımı ve uzman kayıtlarını silmek.
    - e) **Hesap silme ve ekipten ayrılma:** Uzman hesabını sildiğinde tek kişilik klinikte bütün uzman kayıtlarını silmek; ekipte başka uzman varsa kayıtları klinikte bırakmak, klinik sahibi hesabını siliyorsa sahipliği en eski üyeye devretmek, ekip üyesi hesabını siliyorsa onun sorumlu olduğu aileleri klinik sahibine bırakmak. Klinik silindiğinde ailenin bildirdiği davranış olaylarını ailede salt okunur bırakmak; hedef davranış tanımını silmek (olayda yalnız davranışın adı kalır). Bir ekip üyesi klinikten ayrıldığında ya da çıkarıldığında kayıtları klinikte bırakmak ve onun o klinikteki erişimini derhal kapatmak.
-   - f) **Destek:** Uzmanın talebi üzerine, yalnız o talebi çözmek için ve kayıt altında hesap ve klinik bilgilerine bakmak. Not metinleri yönetim ekranlarında gösterilmez.
+   - f) **Destek:** Uzmanın talebi üzerine, yalnız o talebi çözmek için ve kayıt altında hesap ve klinik bilgilerine bakmak. Ayrıca Uzman, Platformun en yetkili rolünün; Uzmanın ya da ailenin destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, gerekçe yazarak aileye gönderilmiş raporların ailenin kayıtlarından üretilen kısmını (sayılar, tablolar ve grafikler) görmesine bu Ekle talimat verir. Rapor değiştirilmez. Her açılış silinemez bir kayda geçer ve 3 yıl saklanır; Platform, Uzman istediğinde açılışların listesini (tarih ve neden) verir. Uzmanın notları, seans kayıtları ve rapora yazdığı not ve yorum ("Uzmanınızın notu", "Uzmanınızın yorumu") yönetim ekranlarında gösterilmez; Platform bunları açmaz ve düzeltmez. Ailenin isteğiyle uzman kaydı değiştirilmez; böyle bir istek Uzmana iletilir (madde 5.6 ve 11).
    - g) **Üyelik bitince:** Sözleşme md. 10.7, 10.12 ve 14.4'e göre kliniği ücretsiz plana döndürmek ve kilitli ailelerin kayıtlarına erişimi kapatmak; kayıtları silmeden, klinik ya da Uzmanın hesabı silinene kadar tutmak; ücretli paket alınınca erişimi yeniden açmak.
    - ğ) **Takvim aboneliği:** Uzman takvim aboneliği bağlantısı oluşturursa, seanslarının zamanını ve türünü (Uzman seçerse ailenin baş harfini de) bu bağlantıyı kullanan takvim hizmetine iletmek; Uzman bağlantıyı yenilediğinde ya da kapattığında eski bağlantıdan iletimi durdurmak. Ailenin adı bu bağlantıdan iletilmez.
+   - h) **Hizmetin izlenmesi:** hizmetin çalıştığını, hızını ve hatalarını izlemek için uzman kayıtları üzerinde otomatik teknik işlemler yapmak (ör. kaydın yazılıp yazılmadığı, boyutu, işlem süresi, hata kodu). Bu işlemlerde kayıt içeriği hiçbir kişiye gösterilmez, içerikten kişiye bağlı bir sonuç saklanmaz; içerik ürün geliştirme, istatistik ya da yapay zekâ eğitimi için kullanılmaz.
 
 6.2. **Ek talimatlar.** Uzman ek talimatlarını Moyo Mercek'teki ayarlar ve araçlarla ya da yazılı olarak (`destek@moyoapp.com.tr`) verir. Platform, bir talimatın mevzuata aykırı olduğunu düşünürse bunu Uzmana derhal bildirir ve aykırılık giderilene kadar o talimatı uygulamayabilir.
 
@@ -115,7 +116,7 @@
 
 7.2. **Kendi amaçları için kullanmama.** Platform uzman kayıtlarını satmaz, kiralamaz; reklam, pazarlama, profil çıkarma ya da yapay zekâ modeli eğitimi için kullanmaz; madde 2.3 dışında kendi amaçları için işlemez.
 
-7.3. **Gizlilik taahhüdü olan personel.** Platform uzman kayıtlarına ya da bunları barındıran sistemlere erişebilecek çalışanlarını ve yetkili ekip üyelerini yazılı gizlilik taahhüdüyle bağlar; erişimi rolle (sahip, finans, destek, izleyici) ve işin gerektirdiği ölçüyle sınırlar. Yönetim panelinde iki adımlı doğrulama zorunludur, her değişiklik gerekçe yazılarak yapılır ve silinemez denetim kaydına geçer; not metinleri, mesaj içerikleri, fotoğraflar ve ses kayıtları yönetim ekranlarında gösterilmez.
+7.3. **Gizlilik taahhüdü olan personel.** Platform uzman kayıtlarına ya da bunları barındıran sistemlere erişebilecek çalışanlarını ve yetkili ekip üyelerini yazılı gizlilik taahhüdüyle bağlar; erişimi rolle (sahip, finans, destek, izleyici) ve işin gerektirdiği ölçüyle sınırlar. Yönetim panelinde iki adımlı doğrulama zorunludur, her değişiklik gerekçe yazılarak yapılır ve silinemez denetim kaydına geçer; not metinleri (6.1-f'deki izin dışında), mesaj içerikleri, fotoğraflar ve ses kayıtları yönetim ekranlarında gösterilmez.
 
 7.4. **Güvenlik tedbirleri.** Platform, KVKK md. 12 ve Kurul'un rehberine uygun olarak Ek-A'daki teknik ve idari tedbirleri alır ve teknolojinin gelişimine göre günceller. Taraflar, KVKK md. 12/2 uyarınca veri işleyenin işlediği veriler bakımından güvenlik tedbirlerinin alınmasından birlikte sorumludur; bu sorumluluk sözleşmeyle kaldırılamaz.
 
@@ -235,7 +236,7 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 | Tedbir | Nasıl | Durum |
 |---|---|---|
 | Rol ve yetki | Yönetim panelinde roller (sahip, finans, destek, izleyici); her değişiklik gerekçeli | var |
-| İçerik gizliliği | Not metni, mesaj içeriği, fotoğraf ve ses kaydı yönetim ekranlarında yok; ebeveynin tanışma yanıtlarını kişi bazında yalnız sahip rolü gerekçe yazarak görür, öteki roller yalnız kimliksiz toplamları | var |
+| İçerik gizliliği | Not metni (Uzmanın 6.1-f'deki süreli izni dışında), mesaj içeriği, fotoğraf ve ses kaydı yönetim ekranlarında yok; ebeveynin tanışma yanıtlarını kişi bazında yalnız sahip rolü gerekçe yazarak görür, öteki roller yalnız kimliksiz toplamları | var |
 | Gizlilik taahhütnamesi | Yetkili ekip üyeleri ve çalışanlardan yazılı taahhüt | yapılacak |
 | Farkındalık eğitimi | Yetkili ekip için KVKK ve güvenlik eğitimi | yapılacak |
 | Veri ihlali prosedürü | Tespit, değerlendirme, uzmana bildirim (en geç 24 saat), Kurul'a 72 saat, kayıt | yapılacak |

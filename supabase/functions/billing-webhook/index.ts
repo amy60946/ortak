@@ -15,7 +15,7 @@
 //   mağaza aboneliği bitince ezilmez.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { affectedUsers, clinicAttribute, clinicSubs, fromEvent, fromSubscriber, UUID, type Sub } from './state.ts';
-import { mailAllowed, mailRequest, membershipMail } from './mail.ts';
+import { mailAllowed, mailRequest, membershipMail, priceNote } from './mail.ts';
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
@@ -116,6 +116,16 @@ async function apply(userId: string, sub: Sub | null): Promise<boolean> {
   return !error;
 }
 
+// Son ödenen tutar ve bekleyen plan değişikliği (yıllık yenileme bilgisi için, akislar.md 35.6). Hata ödeme kaydını bozmaz.
+async function notePrice(e: any): Promise<void> {
+  const n = priceNote(e);
+  if (!n || !UUID.test(String(e.app_user_id ?? ''))) return;
+  const { error } = await db.rpc('billing_price_note', {
+    p_external_id: `${e.app_user_id}:${n.productId}`, p_amount: n.amount, p_currency: n.currency, p_next_product: n.nextProduct,
+  });
+  if (error) console.error('tutar kaydı', error.code);
+}
+
 // Üyelik e-postası (sozlesme/akislar.md 35): kayıt başarıyla yazıldıktan sonra, yalnız kliniğe gerçekten bağlı abonelik için.
 // Hata webhook'u bozmaz: yalnız kod günlüğe düşer (adres ve içerik yazılmaz).
 async function sendMembershipMail(e: any): Promise<void> {
@@ -175,6 +185,9 @@ Deno.serve(async (req) => {
     }
     ok = (await apply(userId, sub)) && ok;
   }
-  if (ok) await sendMembershipMail(e);
+  if (ok) {
+    await notePrice(e).catch(() => console.error('tutar kaydı'));
+    await sendMembershipMail(e);
+  }
   return ok ? Response.json({ ok: true }) : Response.json({ error: 'kaydedilemedi' }, { status: 500 });
 });

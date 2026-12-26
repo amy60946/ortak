@@ -239,6 +239,8 @@ Akış: `akislar.md` 5.1 (4a, 5) ve 9.
 | `clinic_join_team(p_code)` | K | Giriş yapmış uzman ekip koduyla katılır (eski klinik boşsa silinir, doluysa hata). `{clinic_id}` |
 | `track_session(p_app, p_platform, p_version)` | O, P, K | Oturum / aktif gün |
 | `track_events(p_app, p_events jsonb, p_platform, p_version)` | O, P, K | Toplu olay; yazılan sayı döner |
+| `app_errors`, `app_error_marks` | istemciye kapalı | Uygulama hata sayacı (gün, uygulama, platform, sürüm, derleme, işletim sistemi ana sürümü, ekran, tür, sınıf, konum, `n`, parmak izi `fp`) ve "Bakıldı" işareti; kimlik, saat ve ileti yok; en çok 90 gün (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026, kapalı; `akislar.md` 9.1) |
+| `track_app_errors(p_app, p_platform, p_errors jsonb)` | P, K | Hata sayacı; yazılan satır döner, kapalıyken 0 (aynı öneri) |
 | İç: `clinicians_notify_move` | — | Sonradan katılan uzman için sahibe `team_joined` |
 
 Görünümler (şema `analytics`, anon/authenticated erişemez): `accounts` (her `auth.users` satırı: e-posta, kayıt, son giriş, tür `parent`/`clinician`/`child`/`other`, aile/klinik, son görülme, uygulama sürümleri), `signups_daily`, `daily_active`, `events_daily`, `clinics_overview`, `families_overview`.
@@ -265,6 +267,10 @@ Paketler: **Bireysel** (`solo`, 1 uzman) ve **Klinik** (`clinic`, ekip dahil en 
 | `clinics.billing_period`, `period_end`, `billing_source` (`app_store`/`iyzico`/`manual`), `auto_renew` | Üyelik dönemi | Sunucu | K (`clinician_me`) |
 | `billing_plans` | Paket kataloğu: `id` (`solo_monthly`, `solo_yearly`, `clinic_monthly`, `clinic_yearly`), `package`, `period`, `seat_limit`, `price_try` (KDV dahil), `apple_product_id` (`com.clinicapp.uzman.<paket>.<dönem>`), `iyzico_plan_ref` | service role (SQL Editor) | K (yalnız `active`) |
 | `billing_subscriptions` | Mağaza/iyzico aboneliği ↔ klinik: `source` + `external_id` (App Store `originalTransactionId` / iyzico abonelik referansı) tekil; `status` (`active`/`canceled`/`expired`/`refunded`/`pending`), `period_end`, `auto_renew` | yalnız `billing_apply` | kimse (RLS açık, politika yok) |
+| `billing_subscriptions.paid_amount`, `paid_currency`, `next_plan_id` (26 Aralık 2026) | Son olağan ödemenin tutarı; bekleyen plan değişikliği | `billing_price_note` (`billing-webhook`) | kimse |
+| `renewal_notices` (26 Aralık 2026) | Yıllık yenileme bilgisi gönderim kaydı: abonelik başına tek satır (`period_end`, `claimed_at`, `sent_at`); e-posta adresi yok; abonelikle silinir. `renewal_notice_due/take/done/kick`, saatlik iş `renewal-notice` | `renewal-notice` (service role) | kimse |
+| `signup_reminders` (öneri, 26 Aralık 2026) | Onaylanmamış kayıt hatırlatması: kişi başına tek satır (`last_day`, `round` 1 / 2, `first_sent_at`, `sent_at`, `failed`); e-posta adresi yok; hesap onaylanınca ya da silinince silinir. `signup_reminder_due/second/retry/take/done/kick`, saatlik iş `signup-reminder`; silme `unconfirmed_signup_cleanup` (gece) | `signup-reminder` (service role) | kimse |
+| `signup_cleanup_daily` (öneri, 26 Aralık 2026) | Günlük kişisiz sayı: uygulama (`parent` / `clinic`), hatırlatılan, silinen | veritabanı işleri | kimse |
 | `billing_checkouts` | Web ödeme oturumu (iyzico token → klinik, paket); tek kullanımlık | Edge Function | kimse |
 | `billing_events` | Ödeme günlüğü | `billing_apply` | kimse; `analytics.clinic_billing` görünümü SQL Editor'den |
 
@@ -470,15 +476,15 @@ Edge Function `invite-info` (Verify JWT kapalı): `GET ?t=<token>` → `{status,
 
 | Tablo / alan | Kim okur | Kim yazar | Not |
 |---|---|---|---|
-| `intake_answers` (`family_id`, `user_id`, `child_id?`, `question_key`, `answer` jsonb dizi, `version`, `consent_version?`) | aile üyeleri | yalnız yanıtlayan (kendi satırı; aile/kişi kimliği sunucudan) | Kişi + çocuk + soru başına tek satır (`unique nulls not distinct`), upsert `onConflict: user_id,child_id,question_key`. Çocuk aileye ait olmalı; seçenekler `^[a-z0-9_]{1,40}$`. `consent_version` yalnız dokuz hassas soruda dolar ve istemciden alınmaz, `intake_consents`'ten yazılır (`proposed/20261224200000_intake_consent.sql`, uygulanmadı). Uzman erişimi yok. |
-| `intake_consents` (`user_id`, `child_id`, `granted`, `text_version`, `platform`, `created_at`) | kimse (yalnız RPC) | `intake_consent_set` | Dokuz sorunun izin defteri, ebeveyn × çocuk; yalnız eklenir (onay ve geri alma ayrı satır), geçerli durum son satır. Hesap ya da çocuk silinince gider. Veri dökümünde `tanisma_izinleri` (`proposed/20261224200000_intake_consent.sql`, uygulanmadı) |
+| `intake_answers` (`family_id`, `user_id`, `child_id?`, `question_key`, `answer` jsonb dizi, `version`, `consent_version?`) | aile üyeleri | yalnız yanıtlayan (kendi satırı; aile/kişi kimliği sunucudan) | Kişi + çocuk + soru başına tek satır (`unique nulls not distinct`), upsert `onConflict: user_id,child_id,question_key`. Çocuk aileye ait olmalı; seçenekler `^[a-z0-9_]{1,40}$`. `consent_version` yalnız dokuz hassas soruda dolar ve istemciden alınmaz, `intake_consents`'ten yazılır (`migrations/20261224200000_intake_consent.sql`, uygulandı 25 Aralık 2026). Uzman erişimi yok. |
+| `intake_consents` (`user_id`, `child_id`, `granted`, `text_version`, `platform`, `created_at`) | kimse (yalnız RPC) | `intake_consent_set` | Dokuz sorunun izin defteri, ebeveyn × çocuk; yalnız eklenir (onay ve geri alma ayrı satır), geçerli durum son satır. Hesap ya da çocuk silinince gider. Veri dökümünde `tanisma_izinleri` (`migrations/20261224200000_intake_consent.sql`, uygulandı 25 Aralık 2026) |
 | `profiles.setup_completed_at` | aile | `parent_setup_complete()` | İlk kurulum bitti mi; göçten önceki ebeveynler dolu. İstemci doğrudan yazamaz (sütun izni yok). |
 
 | Fonksiyon | Kim | Ne yapar |
 |---|---|---|
 | `parent_setup_complete()` | ebeveyn | Kurulumu bitti olarak işaretler (bir kez) |
-| `intake_consents()` | ebeveyn | `{available, children: [{child_id, version, at}]}`: `available` = bayrak `intake_sensitive_consent` (izin ekranı gösterilsin mi), `children` = kendi geçerli izinleri (`proposed/20261224200000_intake_consent.sql`, uygulanmadı) |
-| `intake_consent_set(çocuk, açık, sürüm?, platform?)` | ebeveyn (kendi çocuğu) | İzin verir (sürüm `tanisma-yanitlari-vN` zorunlu, bayrak açık olmalı) ya da geri alır; geri alınca kendi verdiği dokuz yanıt aynı işlemde silinir. Geri alma bayraktan bağımsızdır. Yanıtı `intake_consents()` (`proposed/20261224200000_intake_consent.sql`, uygulanmadı) |
+| `intake_consents()` | ebeveyn | `{available, children: [{child_id, version, at}]}`: `available` = bayrak `intake_sensitive_consent` (izin ekranı gösterilsin mi), `children` = kendi geçerli izinleri (`migrations/20261224200000_intake_consent.sql`, uygulandı 25 Aralık 2026) |
+| `intake_consent_set(çocuk, açık, sürüm?, platform?)` | ebeveyn (kendi çocuğu) | İzin verir (sürüm `tanisma-yanitlari-vN` zorunlu, bayrak açık olmalı) ya da geri alır; geri alınca kendi verdiği dokuz yanıt aynı işlemde silinir. Geri alma bayraktan bağımsızdır. Yanıtı `intake_consents()` (`migrations/20261224200000_intake_consent.sql`, uygulandı 25 Aralık 2026) |
 | `admin_intake(aile, gerekçe)` | admin owner (2FA; 14 Kasım 2026'ya kadar support da; `20261114200000`, uygulandı) | Kişi bazlı yanıtlar (üye adı/takma adı, çocuk adı, soru, yanıt, sürüm); her açılış `admin_audit` (`intake.view`) |
 | `admin_intake_summary(gün=90)` | her admin rolü | Soru × seçenek başına yanıt ve aile sayısı; kimlik yok, sağlık soruları (`child_diagnosis`, `child_medication`) hariç (hukuk_notlari I4); rızaya bağlı dokuz soru (`child_therapists` + sekiz haftalık sıklık) hariç: yalnız öneri sistemini hazırlamak için kullanılır, istatistik, KPI ya da raporda kullanılmaz (`migrations/20261224230000_intake_summary_scope.sql`, uygulandı 25 Aralık 2026) |
 | `child_recommendation_profile(çocuk)` | aile üyesi (kendi çocuğu) | Çocuk profili (`durumlar.md` P16.1); bayrak `intake_recommendations` kapalıyken `null`. Bugün çağıran yok (`migrations/20261224190000_child_intake_profile.sql`, uygulandı 25 Aralık 2026) |
@@ -793,7 +799,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 
 | Tablo / alan | Ne | Alanlar | Yazar | Okur |
 |---|---|---|---|---|
-| `parent_notification_prefs` | Ebeveyn başına anlık bildirim tercihi; satır yoksa varsayılan | `user_id` (PK → `profiles`, hesapla silinir), `step_done` (varsayılan **false**), `day_complete` (varsayılan **true**), `updated_at` | Yalnız RPC | Kendi satırı (P); aynı ailedeki öteki ebeveyn de göremez |
+| `parent_notification_prefs` | Ebeveyn başına anlık bildirim tercihi; satır yoksa varsayılan | `user_id` (PK → `profiles`, hesapla silinir), `step_done` (varsayılan **true**, 26 Aralık 2026'dan beri), `day_complete` (varsayılan **true**), `updated_at` | Yalnız RPC | Kendi satırı (P); aynı ailedeki öteki ebeveyn de göremez |
 | `notifications.push` | Telefona gönderilsin mi | boolean, varsayılan true. Tetikleyici `notifications_push_pref` (insert öncesi): app `parent` ve kind `task_done` / `task_declined` → `step_done`, kind `day_complete` → `day_complete`; öteki türler true kalır | sunucu | P, O, K (kendi satırı) |
 | `children.day_complete_on` | Çocuk için son gönderilen "günün adımları tamamlandı" günü (günde bir kez) | date | sunucu (istemciye yazma yetkisi yok) | aile, çocuk, bağlı klinik (satırın öteki alanları gibi) |
 
@@ -821,6 +827,45 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 |---|---|---|
 | `admin_funnel`, `admin_funnel_people`, `admin_subscription_health`, `admin_benchmarks`, `admin_benchmark_set`, `admin_store_funnel_set` | panel (`admin.md`) | JSON biçimleri `admin.md` |
 | İç: `funnel_step_defs(ürün)` (sıra, anahtar, ad), `funnel_parent_steps(aile, an)` / `funnel_clinic_steps(uzman, an)` (`{adım: ilk zaman}`; anlık değerden sonrası yok), `funnel_depth(ürün, adımlar)` (art arda ulaşılan son adımın sırası), `funnel_cohort(ürün, başlangıç, bitiş, an)`, `funnel_person_trace(ürün, kimlik)` (son olay, son `screen.*`, son görülme), `clinic_billing_state(klinik)` (`paid` / `manual` / `trial` / `expired`), `funnel_kpi(pay, payda)` (`{value, n}`), `funnel_check_args`, `kpi_benchmark_keys()`, `kpi_benchmark_meta(anahtar)`, tetikleyici `kpi_benchmarks_fill` | — | İstemci çağıramaz (bildirim motoru da adım işlevlerini kullanır) |
+
+### Analiz ve öneriler (öneri `migrations/20261225090000_analysis.sql`, `migrations/20261225100000_insights.sql`, `migrations/20261225105000_analysis_engine.sql`, 25 Aralık 2026)
+
+| Tablo / fonksiyon | Ne tutar | Erişim |
+|---|---|---|
+| `internal_accounts` | Ekip ve deneme hesabı işareti: PK (`kind` family / clinic, `id`), `added_by`, `created_at`; hesap silinince tetikleyici siler | istemciye kapalı; `admin_set_internal` |
+| `insight_rules` | Kural ayarı: `key`, tür, ad, açık mı, en az örnek | istemciye kapalı; `admin_insight_rules`, `admin_insight_rule_set` |
+| `insights` | Bulgu: `rule_key` + `ref` tek, `level`, `title`, `body`, `action`, `evidence` (yalnız sayı), `status`, ilk/son görülme, sayaç | istemciye kapalı; `admin_insights`, `admin_insight_set` |
+| `insight_runs` | Çalışma kaydı: zaman, kural ve bulgu sayısı, hatalar, süre, haftanın özeti (`brief`) | istemciye kapalı |
+| `insight_actions` | Uygulanan iş: `insight_id`, `measure` (gösterge ve grup), `done_on`, `verdict`, `result` (yalnız toplam) | istemciye kapalı; `admin_insight_action`, `admin_insight_actions`, `admin_insight_action_cancel` |
+| `analysis_calendar` | Tatil, bayram ve elle not: `label`, `day_from`, `day_to` | istemciye kapalı; `admin_calendar`, `admin_calendar_add`, `admin_calendar_remove` |
+| `admin_analysis_catalog`, `admin_analysis` | Kimliksiz toplamlar, en az 10 aile | panel, owner (`admin.md`) |
+| İç: `is_internal`, `analysis_min_cell`, `analysis_behavior_on`, `analysis_metrics`, `analysis_facts`, `insight_run`, `insight_rule_run`, `insight_put`, `insight_name` | | istemciye kapalı; `insight_run` `service_role` ve zamanlayıcı |
+
+### Platform analizi (öneri `migrations/20261225170000_platform_analysis.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+
+| Tablo / fonksiyon | Ne tutar | Erişim |
+|---|---|---|
+| `platform_signals` | Haftalık toplam: `week`, `topic`, `age_band`, `people` (≥ 10, 5'in katı), `rate`, `rest`, `state`, `reason`; kişi bilgisi yok | istemciye kapalı; ileride öneri sisteminin kaynağı |
+| `insights.options`, `insights.rice` | Bulgunun seçenekleri ve öncelik hesabı (`reach`, `impact`, `confidence`, `effort`, `score`) | `admin_insights` ile |
+| `admin_platform`, `admin_platform_groups`, `admin_platform_topics` | İşlev haritası, gruplara göre kullanım, konu kümeleri | panel, owner |
+| İç: `analysis_topics`, `analysis_topic`, `analysis_topics_on`, `platform_functions`, `platform_load`, `platform_map`, `platform_reason`, `platform_hide`, `platform_options`, `platform_advice`, `platform_rule_run`, `platform_signals_save` | | istemciye kapalı |
+
+### Aile grupları, destek erişimi, uzman izni (öneri `migrations/20261225110000_support_access.sql`, `migrations/20261225120000_clinician_grants.sql`, 25 Aralık 2026; kapalı gelir, kurallar `admin.md`)
+
+| Tablo / fonksiyon | Ne tutar | Erişim |
+|---|---|---|
+| `app_config.panel_access` | `{legal_ready, segments, support, clinician}`; hepsi `false` gelir | `admin_panel_access`, `admin_panel_access_set` |
+| `support_access` | Destek erişimi: aile, talep, talebi yazan ebeveyn, davranış metni açık mı, gerekçe, 24 saat geçerli (26 Aralık 2026'ya kadar 60 dakika); 3 yıl | istemciye kapalı; `admin_support_*` |
+| `support_edits` | Destek düzeltmesi: kayıt, alan, eski ve yeni değer, talep, gerekçe, dayandığı onay iletisi; yalnız eklenir; 3 yıl; aile silinince değer ve kimlikler boşalır | istemciye kapalı; KVKK dökümünde `destek_duzeltmeleri` |
+| `clinic_support_grants` | Uzmanın süreli izni: tür (`note` / `session` / `report`), kayıt, düzeltme var mı, talep, 72 saat, geri alma, ilk açılış; 3 yıl | istemciye kapalı; KVKK dökümünde `destek_izinleri` |
+| `clinic_support_edits` | Uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer; yalnız eklenir; 3 yıl; kayıt ya da klinik silinince boşalır | istemciye kapalı |
+| `abc_events`, `behavior_incidents`, `clinic_notes`, `clinic_session_records` `.support_edited_at` | Desteğin düzelttiği an; uygulama "Destek tarafından düzeltildi (tarih)" yazar | satırı okuyan okur |
+| `support_grant_create(ref, kind, record, edit)` | **Kalktı (26 Aralık 2026, öneri `20261226180000_support_report_only.sql`):** her çağrı hata verir (hint `removed`); Moyo Mercek'te ekran yapılmaz | giriş yapan uzman |
+| `support_grant_revoke(grant)` / `support_grants_mine()` | **Moyo Mercek:** izni geri al; izinlerim ve yapılan düzeltmeler (bölüm kapalıyken de çalışır) | giriş yapan uzman |
+
+İç: `panel_gate_open`, `panel_gate`, `family_segments`, `support_access_of`, `support_edit_state`, `support_edit_fields`, `clinic_record_author`, `clinic_grant_of`; `support_access_prune()` her gece 04.23 (pg_cron `support-access-prune`).
+
+**Karar bekleyen seçenekler** (öneri `…130000_panel_options.sql`, `…140000_option_children.sql`, `…150000_option_clinician_direct.sql`; kapalı, seçilmeyen uygulanmaz; `admin.md` "Karar bekleyen seçenekler"): `app_config.panel_options` (`children`: `legal`, `on`, `model` = `optout`; `clinician_direct`: `legal`, `on`); `support_suggestion_optouts` (destek önerilerini kapatan ebeveyn, istemciye kapalı, KVKK dökümünde `destek_onerileri_kapali`; öneri `20261226160000`); eski izin defteri `child_analysis_consents` öneri `20261226170000_support_suggestions_basis.sql` ile kalkar; `clinic_support_grants.basis` (`clinician` / `direct`) ve `admin_id`. İç: `panel_option_legal`, `panel_option_open`, `panel_option_gate`, `child_analysis_children`, `child_analysis_age`, `child_analysis_facts`, `child_analysis_lists`. **Daraltma (öneri `20261226180000_support_report_only.sql`):** `clinician_direct` işaretine `scope: "report"` eklenir (eski `legal`/`on` sıfırlanır); `clinic_support_grants.purpose`'a `service`; iç `clinic_report_system_part(content)` raporun "Uzmanınızın " ile başlayan metin bölümlerini çıkarır (`admin_clinic_record` ve `admin_user_export` kullanır; `my_data_export` değişmez).
 
 ## 36. Sunucu bildirim motoru (uygulandı 22 Kasım 2026, `migrations/20261120230000_nudge_engine.sql`, 20 Kasım 2026; akış `akislar.md` 25 "Sunucu motoru", panel `admin.md` "Otomatik bildirim motoru", durumlar `durumlar.md` 8; test `test_nudge_engine.sql`)
 
@@ -1207,3 +1252,16 @@ Yeni tablo yok. `handle_new_user`: `raw_app_meta_data.provider` `google` / `appl
 | `marketing_unsubscribe(p_token)` | e-postadaki "listeden çık"; giriş gerekmez | [S] |
 
 Bayrak `marketing_consent` (varsayılan kapalı): yalnız **açmayı** ve görünürlüğü yönetir; kapatmak her zaman mümkündür. Veri dökümünde `tanitim_izinleri`.
+
+## 56. Adım ve rutin bildirimleri (`migrations/20261225230000_routine_notifications.sql`, uygulandı 26 Aralık 2026; test `test_routine_notifications.sql`; akış `akislar.md` 25 "yeni kural")
+
+Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `true` olur; kayıtlı satırlar yalnız ilk uygulamada bir kez açılır.
+
+| İşlev / tetikleyici | Ne | Çağıran |
+|---|---|---|
+| `completions_notify_routine` (`after insert or update of status on completions`) | çocuğun işareti rutinin son yanıtıysa ebeveynlere tek `routine_done` | [S] |
+| `child_routine_days(p_child, p_day)` | çocuğun o günkü rutinleri: planlı, yapılan, yapılamayan, bekleyen, yanıtsız adım sayısı | [S] |
+| `parent_notification_prefs.routine_mode`, `.step_mode`; `parent_notification_mode_set(p_key, p_mode)` (`migrations/20261226120000_notification_modes.sql`, uygulandı 26 Aralık 2026) | rutin ve tek adım bildirimi seçimi: `each` (varsayılan), `day`, `off`; `step_done` ikisinden türer | [P] |
+| `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
+| `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
+| `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |

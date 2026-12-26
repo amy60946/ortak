@@ -147,12 +147,12 @@ Yer:
 
 Kayıt türü renkleri Okabe–Ito paletindendir. Başka hiçbir kodlamada kullanılmaz ve her zaman şekil ile adla birlikte gösterilir.
 
-- **Haftalık sütun (hedef davranış; uzman ekranı ve uzman baskısı, §16.2) ve haftalık çizgi (aile sürümü):**
+- **Haftalık sütun (hedef davranış; uzman ve aile sürümü, §16.2 ve §16.3):**
   - x ekseninde 1. hafta, müdahale haftası ve son hafta yazılır; y ekseninde 3 ızgara çizgisi.
   - Müdahale başlangıcı kesikli dikey çizgidir, üstünde uzmanın verdiği ad yazar.
   - Her dönemin ortancası yatay gri çizgidir.
   - Yapılan seans x ekseninde ▲ ile gösterilir.
-  - Eksik kayıt haftası içi boş noktadır.
+  - Eksik kayıt haftası taralı sütundur.
   - Başlangıç aralığı (R4) gri banttır; yalnız uzman görür.
   - Son değer etiketlidir.
 - **Rutin çizgisi:** uzman ekranında ve uzman baskısında her rutin kendi grafiğinde, kendi rengiyle (§16.1). Aile sürümünde rutinler çizgi deseniyle ayrılır (düz, kesikli, noktalı), renkle değil; en çok 4 rutin. Pencere içinde eklenen ya da çıkarılan adım kesikli dikey çizgi ve "{adım} eklendi" yazısıyla gösterilir.
@@ -1111,7 +1111,7 @@ Yön hedef davranışta §2.4'ten: azaltılacakta "en çok", artırılacakta "en
 
 ## 16. Rutin grupları ve haftalık sütun (Oguz'un kararı 23 Aralık 2026: "A4" ve "B2"; yukarıdaki şablonların önüne geçer)
 
-Yalnız uzman ekranı ve uzman baskısı. **Aileye giden içerik (v1, v2), aile görünümü ve aile baskısı değişmez.** Hesap, Bulgu ve Öneri cümleleri değişmez; yalnız gösterim. Seçenekler ve gerekçe: clinic-app `tools/tasarim-alternatif/rapor-rutin-renk`.
+§16.1 yalnız uzman ekranı ve uzman baskısıdır. Haftalık sütun (§16.2) 25 Aralık 2026'dan beri aile sürümünde de geçerlidir (§16.3). **Aileye giden içeriğin biçimi (v1, v2) değişmez.** Hesap, Bulgu ve Öneri cümleleri değişmez; yalnız gösterim. Seçenekler ve gerekçe: clinic-app `tools/tasarim-alternatif/rapor-rutin-renk`.
 
 ### 16.1 Bölüm 2: rutin başına bir satır (A4)
 
@@ -1128,3 +1128,25 @@ Yalnız uzman ekranı ve uzman baskısı. **Aileye giden içerik (v1, v2), aile 
 - Haftalık değeri en az 2 olan hedef davranışta çizgi yerine her hafta bir sütundur; değer sütunun üstünde yazar (dar grafikte sığmıyorsa yalnız en yüksek ve son değer). Sütun nötr gridir (HD1 ile aynı); kayıt türü başlıkta adı ve işaretiyle durur.
 - 0 olay = tabanda nokta (eksik kayıt haftasında içi boş). Kayıt yok = tabanda kısa çizgi. Eksik kayıt haftası = taralı sütun (sayısı durur).
 - Dönem ortancası, başlangıç aralığı bandı, müdahale başlangıcı, evre adı, seans ▲, sayısal hedef çizgisi (§15) ve yatay eksen (§14.4) aynen kalır. §14.4'teki "çizgi müdahalede kesilir" kuralı sütunda gerekmez: evreleri dikey çizgi ayırır.
+
+### 16.3 Aile sürümünde de haftalık sütun (Oguz'un kararı 25 Aralık 2026)
+
+- Hedef davranış grafiği ailede de sütundur: Moyo'daki rapor, Mercek'in aile görünümü ve aile baskısı. Sütun, 0 olay, kayıt yok ve eksik kayıt haftası §16.2 ile aynı çizilir.
+- **Ailede farkı:** dönem ortancası, sütunların arkasında düz gri çizgidir ve "o dönemde tipik bir haftanın değeri" diye açıklanır. Başlangıç aralığı bandı ve sayısal hedef çizgisi ailede yoktur.
+- **Veri biçimi değişmez** (§6.3 `series`). Çizim yalnız `lines[].kind` alanına bakar: `frequency`, `abc` ve `duration` haftalık sütun, `rate` çizgi. Eskiden gönderilmiş v2 raporlar da sütunla, v1 raporlar tabloyla açılır. Yeni alan ve SQL yoktur.
+- Konu penceresinde az süre kaydı olunca çıkan günlük çizgi grafik de kalktı; o günleri üstteki HD1 şeridi gösterir. Hedef davranışta çizgi grafik kalmadı.
+- **Genel kural: haftalık sayı sütun, karşılaştırılan oran çizgi.** Rutinlerin haftalık onay oranı (`rate`) çizgi kalır; rutinler aynı eksende karşılaştırılır (§16.1).
+
+## 17. Kısa aile raporu (Oguz onayı 26 Aralık 2026; clinic-app PR 191, parent-app PR 150 ana dalda)
+
+8 haftadan kısa raporda ilk 4 ve son 4 hafta ayrı dönemler değildir. Aile sürümünde o karşılaştırmaya dayanan parçaların yerine dönemin kendisi yazılır. Uzman ekranı, uzman baskısı, içerik biçimi (v1, v2) ve sunucu değişmez. 8 hafta ve üstünde yalnız kaydı az olan davranışın cümlesi değişir.
+
+- **Adımlar:** adım başına bütün dönemin onay oranı (onaylanan ÷ planlanan gün). v2'de `bars` ("Adımlar", sütun "Tamamlanan"), v1'de iki sütunlu tablo. 5'ten az planlı günde oran yazılmaz ("—").
+- **"Bu dönemde" (davranış, karşılaştırma yapılamıyorsa):**
+  - Sayı: "{N} haftada toplam {toplam} kez kaydettiniz; son hafta {değer}." Kayıtsız hafta varsa "Kayıt olan {n} haftada …". Tek kayıtlı hafta: "Kayıt olan tek haftada {toplam} kez kaydettiniz." Olay yoksa: "Bu dönemde olay kaydedilmedi."
+  - Süre: "Tipik bir olay haftalara göre {aralık} dakika sürdü; son hafta {değer} dakika."
+  - 8 hafta ve üstünde kayıt azsa aynı cümlenin ardından "Karşılaştırma için kayıt henüz az." gelir.
+- **"Kısaca":** öne çıkan değişim yoksa "En sık tamamlanan adım "{adım}", en az tamamlanan "{adım}"." (aradaki fark en az 20 puan) ve kayıt daha eskiye gidiyorsa "Bu rapor {N} haftayı gösteriyor; değişimi karşılaştırmak için daha uzun bir dönem gerekiyor." Kayıt gerçekten yeniyse önceki cümle kalır. Sayı ve öneri yine yoktur.
+- **Gitmez:** strateji bölümü (az olayda %0 ya da %100 yanıltır) ve cümlesi olmayan zaman bölümü. Aile baskısında "az veri" etiketi de yoktur.
+- **Moyo bölümleri başlığından tanır (v2, rapor sayfası ve baskısı).** Şu başlıklar Mercek'te (`trendShare.ts`) değişirse aynı işte Moyo da (`reportLayout.ts`) değişir: "Kısaca", "Uzmanınızın notu", "Uzmanınızın yorumu", "Kaydı olmayan hedef davranışlar", "Rutin adımları", "Haftalık tamamlama oranı", "Adımlar" ile başlayanlar ve içinde "strateji" geçenler. Tanınmayan bölüm kaybolmaz, "Diğer bilgiler" altında kalır; "Zaman dağılımı" bugün oradadır.
+- **Sıra:** davranışın cümlesi (`text`, başlığı davranışın adı) kendi grafiğinin (`series`) hemen önünde gönderilir. Moyo ikisini bu sırayla eşler ve grafiği üste alır.

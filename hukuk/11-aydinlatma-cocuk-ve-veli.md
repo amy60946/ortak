@@ -1,5 +1,5 @@
 # Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
-| Anahtar | aydinlatma-cocuk | Sürüm | v5 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v4 yayında) |
+| Anahtar | aydinlatma-cocuk | Sürüm | v6 | Durum | Taslak (25 Aralık 2026; panelde analiz ve destek, hukuk_notlari AD; yayımlanmadı; v5 taslağı önce yayımlanır |
 | Nerede | Kısım A: Moyo Ebeveyn › çocuğu oyuna bağlama ekranı (giriş kodu / QR üretilmeden önce bağlantı), Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik, Moyo Oyun › ebeveyn kapısı › Bilgi. Kısım B: Moyo Oyun › ebeveyn kapısı › Bilgi (en üstte, büyük yazı, sesli okumalı). Herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 9, 10, 11; Aydınlatma Yükümlülüğü Tebliği; TMK md. 335 vd. (velayet) |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §1–2, §5–7. Ebeveyn tarafı: `10-aydinlatma-ebeveyn.md`. Hukuki görüş değildir.
@@ -10,6 +10,7 @@
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; bildirim hizmeti cümleleri (Apple, Android sürümünde Google), açmadan silmede doğrulama iletisi, Kısım B'ye ebeveyn kapısı cümlesi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 22 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari 32 Ek; araştırma hukuk/surumler/arastirma-2026-12-22.md): 7.3 çocuğa hatırlatma ve ilk açılış izni (sayısız yazım kuralı), 7.1 okuma cihaz içinde (Android'de ağa çıkmayan okuyucu kararı), 4/5/9 hatırlatma kaydı ve 5651 trafik kaydı. Kısım B değişmedi. Koordinatör kararı, Oguz'un 21 Aralık yetkisiyle.
+> 26 Aralık 2026: çocuğa anlık bildirim açık başlar, ebeveyn kapatır (Oguz kararı; `hukuk_notlari` 32 Ek): 5. bölüm amaç satırı ve 7.3. Kısım B değişmedi.
 
 ## Kısaca
 
@@ -79,14 +80,14 @@
 | Maceraları göstermek, "Yaptım"ı size iletmek, onaylanan macera için İnci ve Güneş Taşı yazmak | md. 5/2-c |
 | Oyun kaydını yedeklemek (cihaz değişince kaldığı yerden devam) | md. 5/2-c |
 | Aile içi mesajlaşma, ödül istekleri ve hediyeler | md. 5/2-c |
-| Bildirim göndermek (cihazda izin verilmişse ve siz Moyo Ebeveyn'den açtıysanız): genel haber ve seçtiğiniz saatte adım hatırlatması | md. 5/2-c |
+| Bildirim göndermek (cihazda izin verilmişse ve siz Moyo Ebeveyn'den kapatmadıysanız; açık başlar): genel haber ve seçtiğiniz saatte adım hatırlatması | md. 5/2-c |
 | İnternette içerik barındıran hizmetler için kanunun istediği trafik kaydını tutmak (5651 sayılı Kanun md. 5) | md. 5/2-ç — kanuni yükümlülük |
 | Oyunun işleyişini ölçmek, hataları bulmak ve oyunu geliştirmek (kullanım ve açılış süresi kayıtları; kendi sunucumuzda, üçüncü tarafa gitmez) | md. 5/2-f — meşru menfaat |
 | Kod deneme sınırı ve kötüye kullanımı önleme | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) ve md. 5/2-f |
 | Yetkili kurumların usulüne uygun talepleri | md. 5/2-a ve md. 5/2-ç |
 
 
-Çocuğunuzun verisini reklam, pazarlama ya da çocuk hakkında profil çıkarmak için kullanmayız, satmayız. Tek otomatik ayar şudur: oyun, bir maceranın son 4 haftada yarıdan az yapıldığını cihazın içinde sayar ve o macerada haftada en çok bir kez "çift yıldızla bir daha dene" teklifi gösterir. Bu sayı sunucuya gönderilmez, kimseye gösterilmez, çocuk hakkında bir değerlendirme ya da karar sayılmaz; sunucuya yalnız teklife verilen yanıt gider (4. bölüm).
+Çocuğunuzun verisini reklam ya da pazarlama için kullanmayız, satmayız; çocuk hakkında profil çıkarmayız. Ekibimiz yalnız size destek önerisi sunmak için çocuğun rutin gidişine bakar (6. bölüm, "Destek önerileri"); bu bakış puan, tanı ya da hakkınızda bir karar üretmez. Tek otomatik ayar şudur: oyun, bir maceranın son 4 haftada yarıdan az yapıldığını cihazın içinde sayar ve o macerada haftada en çok bir kez "çift yıldızla bir daha dene" teklifi gösterir. Bu sayı sunucuya gönderilmez, kimseye gösterilmez, çocuk hakkında bir değerlendirme ya da karar sayılmaz; sunucuya yalnız teklife verilen yanıt gider (4. bölüm).
 
 ### 6. Verileri kim görür
 
@@ -94,7 +95,8 @@
 - **Kardeşler:** birbirinin mesajlarını ve hesabını görmez. Her cihaz yalnız kendi çocuğunun profilini görür.
 - **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları), "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) **yalnız okur**. Oyun kaydını, mesajları, İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını göremez. Paylaşımı istediğiniz an durdurursunuz.
 - **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs) gönderilir; Android sürümünde çocuğa anlık bildirim gönderilmez. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
-- **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Mesaj içerikleri ekip ekranlarında gösterilmez.
+- **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Sizin destek talebinizde çocuğun son 90 günlük rutinlerine ve ödüllerine bakabilir; çocuğun adını ve doğum gününü yalnız hesabınıza kayıtlı e-posta adresinden yazılı isteğinizle düzeltir. Mesaj içerikleri ekip ekranlarında gösterilmez.
+- **Destek önerileri:** ekibimiz, rutin zorlaştığında size uygulama içinde öneri sunabilmek için çocuğun rutin gidişine (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta) bakar; bu incelemede çocuğun adı gösterilmez, yalnız yaş grubu görünür. Davranış kayıtları, mesajlar ve uzman kayıtları girmez. Puan, tanı ya da reklam için değildir. Dayanak meşru menfaattir (md. 5/2-f); Moyo Ebeveyn'de **Aile › Hesap**'tan istediğiniz an kapatırsınız.
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.
 
 Çocuğunuz oyunda yabancılarla konuşamaz, başka oyuncuları göremez, kimseyle eşleşmez.
@@ -105,7 +107,7 @@
 
 7.2. Kamera bir cihazda ilk kez istenmeden önce **ebeveyn kapısı** çıkar. Ebeveyn kapısı, bir yetişkinin çözeceği bir sorudur. Ayarlar, kamera izni, dış bağlantılar ve yasal bilgiler bu kapının arkasındadır. Lütfen soruyu çocuğunuza çözdürmeyin.
 
-7.3. **Bildirim.** Moyo Oyun ilk açılışta, ebeveyn kapısının arkasında kısa bir açıklamayla bildirim izni ister. İzin vermeseniz de oyun çalışır. İzin vermek tek başına bildirim başlatmaz: çocuğa anlık bildirim kapalı başlar ve yalnız siz Moyo Ebeveyn'den açabilirsiniz. Açtığınızda iki tür bildirim gidebilir: ara sıra genel bir haber ve bir adım için saat seçtiyseniz o saatte kısa bir hatırlatma. Sıklık sınırlıdır; sınırı ve duraklatmayı Moyo Ebeveyn'den siz ayarlarsınız. Çocuk o adımı zaten yaptıysa hatırlatma gitmez. Çocuk bir adımı üst üste üç hatırlatmada yapmadıysa o adımın hatırlatması kendiliğinden gün aşırıya iner ve size haber verilir. Bildirim metni geneldir ("Adada yeni bir haber var!"); rutin ya da macera adı, mesaj, not ya da kişi adı yazmaz. Mesajın kendisi ve başı (en çok 120 karakter) yalnız oyunun içindeki haber ve posta kutusunda görünür. Android sürümünde çocuğa anlık bildirim gönderilmez.
+7.3. **Bildirim.** Moyo Oyun ilk açılışta kısa bir açıklamayla telefonun bildirim iznini sorar; bu izni çocuğunuz da verebilir. İzin verilmese de oyun çalışır. Çocuğa anlık bildirim açık başlar; Moyo Ebeveyn'den istediğiniz an kapatabilirsiniz. Çocuğunuz telefonda izin verirse cihazın bildirim anahtarı kaydedilir; bildirimi kapattığınızda silinir. Bildirim açıkken iki tür bildirim gidebilir: ara sıra genel bir haber ve bir adım için saat seçtiyseniz o saatte kısa bir hatırlatma. Sıklık sınırlıdır; sınırı ve duraklatmayı Moyo Ebeveyn'den siz ayarlarsınız. Çocuk o adımı zaten yaptıysa hatırlatma gitmez. Çocuk bir adımı üst üste üç hatırlatmada yapmadıysa o adımın hatırlatması kendiliğinden gün aşırıya iner ve size haber verilir. Bildirim metni geneldir ("Adada yeni bir haber var!"); rutin ya da macera adı, mesaj, not ya da kişi adı yazmaz. Mesajın kendisi ve başı (en çok 120 karakter) yalnız oyunun içindeki haber ve posta kutusunda görünür. Android sürümünde çocuğa anlık bildirim gönderilmez.
 
 ### 8. Reklam, satın alma ve izleme yok
 
@@ -113,7 +115,7 @@
 - Uygulama içi satın alma yoktur. Oyunda ödeme ekranı ya da satın alma bağlantısı da yoktur. İnci parayla alınamaz; yalnız sizin onayladığınız maceralarla (ve bir kez hoş geldin hediyesi olarak) kazanılır.
 - Üçüncü taraf analiz, reklam ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez). Kullanım kayıtları yalnız kendi sunucumuzda tutulur.
 - Oyundan dışarıya giden her bağlantı ebeveyn kapısının arkasındadır (7.2).
-- Çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
+- Destek önerileri için rutin gidişe bakılması (puan ya da tanı üretmez, kapatılabilir) dışında çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
 
 ### 9. Ne kadar süre saklıyoruz
 
@@ -132,7 +134,7 @@
 
 ### 10. Haklarınız ve başvuru
 
-Çocuğunuz adına KVKK md. 11'deki hakları veli olarak siz kullanırsınız: verinin işlenip işlenmediğini öğrenmek, bilgi istemek, düzeltme, silme, aktarılan kişileri öğrenmek, itiraz ve zararın giderilmesini istemek. Başvuru yolları ve süreler Moyo Ebeveyn Aydınlatma Metni'nin 9. ve 10. maddelerindedir: Moyo Ebeveyn içinden (Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu), kayıtlı e-postanızdan `destek@moyoapp.com.tr` adresine (konu: "KVKK başvurusu") ya da yazılı olarak `[ADRES]` adresine. En geç 30 gün içinde ücretsiz yanıt veririz.
+Çocuğunuz adına KVKK md. 11'deki hakları veli olarak siz kullanırsınız: verinin işlenip işlenmediğini öğrenmek, bilgi istemek, düzeltme, silme, aktarılan kişileri öğrenmek, itiraz ve zararın giderilmesini istemek. Başvuru yolları ve süreler Moyo Ebeveyn Aydınlatma Metni'nin 9. ve 10. maddelerindedir: Moyo Ebeveyn içinden (Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu), kayıtlı e-postanızdan `destek@moyoapp.com.tr` adresine (konu: "KVKK başvurusu") ya da yazılı olarak yukarıda yazan adrese. En geç 30 gün içinde ücretsiz yanıt veririz.
 
 Yürürlük tarihi: [TARİH]
 
@@ -157,7 +159,7 @@ Yürürlük tarihi: [TARİH]
 2. **Aydınlatmanın yeri ve zamanı:** veli aydınlatması, çocuk bağlanmadan önce ParentApp'te gösterilecek; gösterim kaydı (`legal_accept('child', …)`, `20261027200000_legal.sql`, uygulandı; v2 notu: bu kayıt onay değil "gösterildi" kaydıdır, ekranda kutu yoktur) (`CANLIYA_ALMA.md` 1.6 "Ebeveyn onayının sürümlü kaydı"). Çocuk notu ebeveyn kapısının arkasında olduğundan çocuk tek başına ulaşamıyor; kapının dışında da (ör. ilk açılışta) gösterilmeli mi? (12 Aralık 2026: çözüldü; aydınlatmada onay istenmez, `legal_seed.py` aydınlatma metinlerini "gösterilir" türünde yükler, kayıt adı `shown`; kaynak hukuk/surumler/arastirma-2026-12-12.md, soru 9.)
 3. **Silme yolu:** olgulara göre çocuğun sunucudaki verisi yalnız ebeveynin hesabını silmesiyle siliniyor; tek bir çocuk profilini ya da yalnız oyun kaydını silme yolu ve oyunun içinden silme yolu olgularda yok. KVKK md. 7 ve Apple 5.1.1(v) açısından yeterli mi? Bağlantı kaldırılınca cihazdaki yerel kaydın temizlenmesi de açık iş (`CANLIYA_ALMA.md` 1.7). 12 Aralık 2026: ürün kararı 12 (öneri b: Moyo Ebeveyn'de "Profili ve oyun kayıtlarını sil"; kod işi). Metin bugünkü ürünü anlatır: tek profil ve oyun yedeği başvuruyla, en geç 30 gün.
 4. **Anonim oturum kimliği ve IP adresi** kişisel veri sayılır; çocuk için md. 5/2-f (kullanım ölçümü, güvenlik) dayanağı uygun mu? Oyundaki kullanım ölçümü (`track_events('child')`) henüz yazılmadı.
-5. **Bildirim:** oyunda anlık bildirim kapalı tutuldu (DURUM 22 Ekim 2026: oyun içi haberler, push kapalı) ama olgularda bildirim jetonu var. Hangisinin canlıda olacağı teyit edilmeli; 7.3 buna göre kalır ya da çıkar. 12 Aralık 2026: olgu güncellendi: çocuğa anlık bildirim sunucuda uygulandı (K7 B), kapalı başlar, yalnız ebeveyn açar, günde en çok bir, metin genel (`push-apns`); 7.3 buna göre yazıldı. Oyunun Android sürümü bugün bildirim anahtarı kaydetmiyor (`akislar.md` 29).
+5. **Bildirim:** oyunda anlık bildirim kapalı tutuldu (DURUM 22 Ekim 2026: oyun içi haberler, push kapalı) ama olgularda bildirim jetonu var. Hangisinin canlıda olacağı teyit edilmeli; 7.3 buna göre kalır ya da çıkar. 12 Aralık 2026: olgu güncellendi: çocuğa anlık bildirim sunucuda uygulandı (K7 B), kapalı başlar, yalnız ebeveyn açar, günde en çok bir, metin genel (`push-apns`); 7.3 buna göre yazıldı. Oyunun Android sürümü bugün bildirim anahtarı kaydetmiyor (`akislar.md` 29). 26 Aralık 2026: varsayılan açık oldu, ebeveyn kapatır (Oguz kararı; `hukuk_notlari` 32 Ek); 5. bölüm ve 7.3 buna göre.
 6. **(Kapandı, v2.)** "Aile aboneliği bitince çocuk cezalandırılmaz" sorusu: Moyo Ebeveyn 7 Aralık 2026'dan beri ücretsiz, aile aboneliği satılmıyor (`hukuk_notlari.md` U); 8. maddeye cümle gerekmez.
 7. **Çocuğun hak ve yükümlülükleri (1.4; kullanıcı 20 Kasım 2026, C.12b):** "18 yaş altı çocuğun hak ve yükümlülükleri ebeveyndedir" yönergesi, çocuğun kendi hakkının sahibi olduğu ve velinin bunları yasal temsilci olarak kullandığı biçimde yazıldı (TMK md. 342, KVKK md. 11). Ayırt etme gücü olan büyük çocuk (not 1) için ayrı bir not gerekip gerekmediği avukatta.
 8. **Genel ilke (1.5)** ve **kullanım kayıtları süresi** (25 ay; `42` satır 20, sistem `usage_days` 760): kullanıcı 20 Kasım 2026'da onayladı; sınır cümlesi TBK md. 115 ve TKHK md. 5 karşısında maddeyi ayakta tutmak için korundu.

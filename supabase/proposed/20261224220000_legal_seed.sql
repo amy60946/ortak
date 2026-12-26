@@ -2,7 +2,7 @@
 -- Önkoşul: migrations/20261027200000_legal.sql. Yalnız taslak satırlar güncellenir; yayımlanmış sürüm değişmez. Tekrar çalıştırılabilir.
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('gizlilik', 'v6', 'Gizlilik Politikası', '{parent,child,clinic,web}', false, $md$# Gizlilik Politikası
+values ('gizlilik', 'v7', 'Gizlilik Politikası', '{parent,child,clinic,web}', false, $md$# Gizlilik Politikası
 
 ## Kısaca
 
@@ -12,12 +12,12 @@ values ('gizlilik', 'v6', 'Gizlilik Politikası', '{parent,child,clinic,web}', f
 >
 > **Neden?** Uygulamaları çalıştırmak: çocuğun rutinlerini ve oyununu ebeveyne bağlamak, ebeveynin isterse uzmanıyla paylaşmasını sağlamak, aboneliği yönetmek, hizmeti güvenli tutmak ve iyileştirmek.
 >
-> **Kim görür?** Yalnız kendi aileniz. Uzman yalnız siz izin verdiğinizde ve yalnız izin verdiğiniz çocuğu görür; izni istediğiniz an geri alırsınız. Ekibimiz yalnız gerektiğinde, iki adımlı girişle, gerekçe yazarak ve kayıt altında bakar; mesajlarınızı, fotoğraflarınızı, ses kayıtlarınızı ve uzman notlarının metnini göremez.
+> **Kim görür?** Yalnız kendi aileniz. Uzman yalnız siz izin verdiğinizde ve yalnız izin verdiğiniz çocuğu görür; izni istediğiniz an geri alırsınız. Ekibimiz yalnız gerektiğinde, iki adımlı girişle, gerekçe yazarak ve kayıt altında bakar; mesajlarınızı, fotoğraflarınızı ve ses kayıtlarınızı göremez; uzman notlarının metnini yalnız uzmanın izniyle ya da sözleşmedeki talimatıyla, sınırlı süre ve kayıt altında açar.
 >
 > **Ne yapmıyoruz?**
 > - Reklam göstermiyoruz.
 > - Verinizi satmıyor, kiralamıyor, pazarlama için kimseyle paylaşmıyoruz.
-> - Uygulamalarda sizi ya da çocuğunuzu izlemiyoruz: üçüncü taraf reklam, analiz ya da izleme aracı kullanmıyoruz. Tanıtım sitelerimizde bu tür araçlar şu an yüklenmez; ileride yalnız çerez onayınızla çalışır (5A. bölüm).
+> - Uygulamalarda sizi ya da çocuğunuzu izlemiyoruz: üçüncü taraf reklam, analiz ya da izleme aracı kullanmıyoruz. Tanıtım sitelerimizde ölçüm aracı (Google Analytics) yalnız çerez bandında onay verirseniz yüklenir (5A. bölüm).
 > - Verinizi yapay zekâ hizmetlerine göndermiyoruz.
 > - Çocuktan e-posta, telefon, konum, fotoğraf ya da ses almıyoruz. Çocuk yalnız kendi ailesiyle yazışır.
 > - Hiçbir gösterge tanı ya da puan değildir.
@@ -81,7 +81,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 ## 3. Moyo Ebeveyn
 
-**Hesap:** Ad, takma ad, simge, e-posta. Şifreniz bizde açık hâlde durmaz; yalnız kimlik doğrulama sağlayıcımızda geri çevrilemez biçimde (özetlenmiş) saklanır. Google ya da Apple ile girerseniz (isteğe bağlı; Apple yalnız iPhone ve iPad'de): o hesaptaki adınız, e-posta adresiniz (Apple'da isterseniz Apple'ın verdiği gizli iletme adresi) ve sağlayıcının o hesap için verdiği kimlik. Google profil fotoğrafının adresini de gönderir; onu kullanmayız ve göstermeyiz. Şifreniz bize gelmez; rehber, takvim ya da dosyalarınıza erişim istemeyiz. Kullanım Koşullarını kabul edip kaydı tamamlamadan hesap açılmaz; vazgeçerseniz bu bilgiler silinir, kaydı yarıda bırakırsanız da kısa süre içinde kendiliğinden silinir.
+**Hesap:** Ad, takma ad, simge, e-posta. Şifreniz bizde açık hâlde durmaz; yalnız kimlik doğrulama sağlayıcımızda geri çevrilemez biçimde (özetlenmiş) saklanır. Google ya da Apple ile girerseniz (isteğe bağlı; Apple yalnız iPhone ve iPad'de): o hesaptaki adınız, e-posta adresiniz (Apple'da isterseniz Apple'ın verdiği gizli iletme adresi) ve sağlayıcının o hesap için verdiği kimlik. Google profil fotoğrafının adresini de gönderir; onu kullanmayız ve göstermeyiz. Şifreniz bize gelmez; rehber, takvim ya da dosyalarınıza erişim istemeyiz. Kullanım Koşullarını kabul edip kaydı tamamlamadan hesap açılmaz; vazgeçerseniz bu bilgiler silinir, kaydı yarıda bırakırsanız da kısa süre içinde kendiliğinden silinir. E-posta ve şifreyle açılan bir kayıtta e-posta adresiniz onaylanmaz ve hesaba hiç girilmezse, adresinizi onaylamanızı hatırlatan kısa bir e-posta göndeririz; onay gelmezse aynı e-postayı bir kez daha göndeririz. Bu e-postalar yalnız onay içindir, tanıtım içermez. Adres kayıttan sonra kısa bir süre içinde onaylanmazsa kayıt kendiliğinden ve kalıcı olarak silinir (ilk hatırlatma geç gittiyse bu süre hatırlatmadan sonra yeniden tanınır); geride yalnız kimseye bağlı olmayan günlük sayı kalır. Hiç hatırlatma gönderilemediyse kayıt silinmez. Davetle açılan hesaplara ve kullanım koşullarını kabul ettiğiniz ya da içinde çocuk profili, danışan veya başka bir üye bulunan hesaplara dokunulmaz. Aynı adresi daha sonra Google ya da Apple ile doğrularsanız, o adresle başlanıp boş kalmış şifreli kayıt kaldırılır.
 
 **Aile ve çocuklar:** Aile adı; çocuk profilleri (ad ya da takma ad, simge ya da isteğe bağlı profil fotoğrafı, yaş grubu; isteğe bağlı cinsiyet ve doğum günü). Çocuğun fotoğrafını profil resmi olarak eklerseniz fotoğraf yalnız ailenize ve çocuğunuzun cihazına açık, özel bir depolama alanında durur; uzman görmez (ona hazır simge gösterilir). Ailenize ikinci bir ebeveyn davet edebilirsiniz; o da aile verisini görür.
 
@@ -93,7 +93,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 **Davranış olayları:** Uzmanınız bir hedef davranış için kayıt istediyse bildirdiğiniz olaylar: tarih ve saat; kayıt türüne göre kaç kez olduğu, öncesi ve sonrası ya da süresi; denediğiniz strateji ve çocuğun buna tepkisi (sizin gözleminizdir, puan değildir).
 
-Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Serbest metin alanlarına tanı, ilaç ya da sağlık bilgisi yazmamanızı isteriz. Yine de bu alanlara yazılanlar dahil bütün kayıtlarınız korunur: başka aileler göremez, bir uzmana yalnız açık rızanızla açılır.
+Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Serbest metin alanlarına tanı, ilaç ya da sağlık bilgisi yazmamanızı isteriz. Yine de bu alanlara yazılanlar dahil bütün kayıtlarınız korunur: başka aileler göremez, bir uzmana yalnız açık rızanızla açılır.
 
 **Tanışma yanıtları:** İlk kurulumda verdiğiniz yanıtlar (hedefler, bizi nereden duyduğunuz, çocuğun düzeni, ilgi alanları, motive edenler gibi). Bunları uygulamayı size göre ayarlamak, size destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanırız. Çocuğun bir uzmanla çalışıp çalışmadığı ve geçen hafta bazı davranışların sıklığı (dokuz soru) yalnız açık rızanızla sorulur ve saklanır; rıza vermezseniz atlanır, Aile › Hesap'tan geri alınca silinir. Bu yanıtlar yalnız ileride kişisel öneriler içindir ve başka amaçla kullanılmaz; bugün öneriler bunları kullanmaz.
 
@@ -124,6 +124,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 ## 5. Üç uygulamada ortak kayıtlar
 
 - **Kullanım kayıtları:** Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform ve hangi ekranın ya da özelliğin kullanıldığını gösteren olay adları. Bu kayıtlarda serbest metin, mesaj içeriği ya da sağlık bilgisi yoktur. Kendi sunucumuzda tutulur; üçüncü taraf analiz aracına gitmez. Amaç: hizmetin çalıştığını ölçmek, hataları bulmak, ürünü geliştirmek.
+- **Hata kayıtları (Moyo ve Moyo Mercek):** Uygulamada bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü, sizinle ilişkilendirilmeden kendi sunucumuzda tutulur. Bu kayıtlarda hesap, çocuk, oturum ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yoktur; üçüncü taraf hata izleme aracına gitmez. Bağlantı yoksa kayıt gönderilene kadar cihazınızda kısa bir süre bekleyebilir; gönderilince ya da süresi dolunca cihazdan silinir. Amaç: hataları bulup düzeltmek.
 - **Bildirim kayıtları:** Size giden uygulama içi bildirimler ve okunup okunmadığı. Anlık bildirimin başlığında ya da metninde çocuğunuzun adı, adımın ya da ödülün adı, uzman önerisinin başlığı ve çocuğunuzun yazdığı mesajın başı (en çok 120 karakter) görünebilir (ör. "Efe adımı tamamladı: Diş fırçala"); bu metin Apple'ın bildirim hizmetiyle, Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) telefona iletilir. Bildirim metnine sağlık bilgisi konmaz. Çocuğa giden hatırlatmaların kaydı da tutulur (hangi adım, hangi gün, gönderildi mi ya da neden atlandı).
 - **Trafik kaydı:** Moyo Ebeveyn ve Moyo Oyun'un açıldığı ve aile mesajı gönderildiği zaman ile o andaki IP adresi. Mesajın içeriği bu kayda yazılmaz. Aile içi mesajları barındırdığımız için 5651 sayılı Kanun'un istediği kayıttır; yalnız yetkili makamın usulüne uygun talebinde kullanılır.
 - **Giriş kodu deneme kayıtları:** Kod tahminiyle kötüye kullanımı önlemek için hatalı denemeler IP adresiyle birlikte kısa süre (15 dakika ile 1 gün arası) tutulur.
@@ -147,12 +148,14 @@ Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.t
 | Hesap açmak ve girişinizi sağlamak (isterseniz Google ya da Apple ile), aileyi ve çocuk profilini kurmak, çocuğun cihazını bağlamak, adım, onay ve ödül akışını, mesajlaşmayı ve oyunu çalıştırmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
 | Üyeliği ve ücretsiz plan sınırını yönetmek | Sözleşmenin ifası (md. 5/2-c) |
 | Kod denemelerini sınırlamak, güvenlik ve ekip işlemlerini kayda almak | Meşru menfaat (md. 5/2-f) |
-| İçeriksiz kullanım ölçümü, kimliksiz toplamlarla ürün geliştirme | Meşru menfaat (md. 5/2-f) |
+| İçeriksiz kullanım ölçümü; kimliksiz toplamlarla ürünü geliştirmek, hatalı çalışan işlevleri bulmak ve yapılan değişikliklerin işe yarayıp yaramadığını ölçmek (tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar; rutin, onay, ödül, İnci, hatırlatma, üyelik ve davranış kayıtlarının yazıları değil, yalnız sayıları; davranış kayıtlarına yazılanlar okunmaz; tek istisna: rutin adı yalnız kendi veritabanımızda otomatik olarak bir konu adına (ör. ödev, uyku) çevrilir; ad kimseye gösterilmez, kopyalanmaz ve yapay zekâ servisine gönderilmez) | Meşru menfaat (md. 5/2-f) |
+| Aileleri Moyo Ebeveyn'i kullanma biçimine göre gruplamak (aile grupları: kayıt tarihi, uygulamaya girilen günler, oyunun bağlı olup olmaması) ve buna göre destek önceliği belirlemek, sorun yaşayan hesapları bulmak, ürünün odağını seçmek. Gruplar fiyat, erişim ya da tanıtım farkı için kullanılmaz; çocuğun verisi, uzman bağlantısı ve tanışma yanıtları gruplara girmez | Meşru menfaat (md. 5/2-f); itiraz hakkınız 14. bölümde |
+| Rutini zorlaşan ailelere uygulama içinde rutin önerisi ve destek sunmak için çocuğun Moyo'daki rutin gidişine bakmak (rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta). Bu incelemede çocuğun adı gösterilmez, yalnız yaş grubu görünür; puan, tanı ya da risk derecesi üretilmez; davranış kayıtları, mesajlar ve uzman kayıtları girmez | **Meşru menfaat** (md. 5/2-f). Moyo Ebeveyn'de **Aile › Hesap**'tan istediğiniz an kapatırsınız; ailede bir ebeveyn kapatınca ailedeki hiçbir çocuğun gidişine bakılmaz |
 | Ödeme kayıtlarını saklamak, resmî makamların usulüne uygun taleplerini yanıtlamak, KVKK başvurularını yanıtlamak, 5651 sayılı Kanun'un istediği trafik kaydını tutmak | Hukuki yükümlülük (md. 5/2-ç) |
 | Onay kayıtlarını ve ekip işlemleri kaydını hak ve savunmalarımız için saklamak | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e) |
 | Uzmanın davetini ebeveyne iletmek (davet e-postası ve davet kaydı) | Meşru menfaat (md. 5/2-f) |
 | Hizmetle ilgili bildirimleri ve e-postaları göndermek (doğrulama, şifre sıfırlama, hatırlatma, hesap bilgisi) | Sözleşmenin ifası (md. 5/2-c) |
-| Destek taleplerini yanıtlamak | Sözleşmenin ifası (md. 5/2-c) ve meşru menfaat (md. 5/2-f) |
+| Destek taleplerini yanıtlamak; talebiniz üzerine ilgili kayıtlara gerekçeyle bakmak ve yazılı isteğinizle düzeltmek (9. bölüm) | Sözleşmenin ifası (md. 5/2-c) ve meşru menfaat (md. 5/2-f); düzeltmede düzeltme hakkınız (md. 11/1-d) ve hukuki yükümlülük (md. 5/2-ç) |
 | Çocuğun ve uygulamada bıraktığınız kayıtların uzmanla paylaşılması; önceki uzman kayıtlarının yeni uzmana açılması | **Açık rıza** (md. 5/1 ve md. 6/3-a; serbest metne yazılmış olabilecek bilgiler için de koruma sağlar). Her biri ayrı ekranda, isteğe bağlı, istediğiniz an geri alınabilir |
 
 Her işlemin ayrıntılı dayanağı ilgili aydınlatma metnindedir. Açık rıza vermemeniz uygulamanın temel kullanımını engellemez.
@@ -165,7 +168,7 @@ Her işlemin ayrıntılı dayanağı ilgili aydınlatma metnindedir. Açık rız
 - Çocuk yalnız kendi ailesiyle yazışır; yabancıyla iletişim kurabileceği bir alan yoktur.
 - Oyunda reklam ve satın alma yoktur. Dış bağlantılar ebeveyn kapısının arkasındadır.
 - Moyo Oyun'da ve çocuğa ait verilerde üçüncü taraf analiz, reklam ya da izleme aracı kullanılmaz. Oyun verisi reklam ya da analiz için kimseye verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez). Kullanım kayıtları yalnız kendi sunucumuzda tutulur (5. bölüm).
-- Çocuğun cihazına anlık bildirim yalnız ebeveyn Moyo Ebeveyn'den açarsa gider: ara sıra genel bir haber ya da ebeveynin seçtiği saatte adım hatırlatması. Sıklığı sınırlıdır; ebeveyn ayarlar ve duraklatabilir. Metin geneldir; rutin ya da macera adı, not ya da kişi adı taşımaz.
+- Çocuğun telefonunda izin verildiyse çocuğun cihazına anlık bildirim gider: ara sıra genel bir haber ya da ebeveynin seçtiği saatte adım hatırlatması. Bu ayar açık başlar; ebeveyn Moyo Ebeveyn'den istediği an kapatabilir. Sıklığı sınırlıdır; ebeveyn ayarlar ve duraklatabilir. Metin geneldir; rutin ya da macera adı, not ya da kişi adı taşımaz.
 - Çocuğa oyunun içinde, yaşına uygun dille kısa bir bilgi gösterilir ([Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)](/yasal/aydinlatma-cocuk)).
 - Veli, çocuğun verisini Moyo Ebeveyn'den görür ve düzeltir; cihaz bağlantısını kapatabilir; hesabını silerek (ailede başka ebeveyn yoksa) aileyi ve çocuk profillerini silebilir; tek bir çocuk profilinin ya da yalnız oyun yedeğinin silinmesini başvuruyla isteyebilir (13. bölüm); çocuk adına KVKK başvurusu yapabilir.
 - Çocuğun verisi bir uzmanla yalnız velinin açık rızasıyla paylaşılır.
@@ -187,8 +190,11 @@ Ekibimiz hesap bilgilerinize ve kullanım kayıtlarınıza yalnız şu amaçlarl
 
 - Giriş iki adımlı doğrulamayla yapılır; her ekip üyesinin yalnız işine yeten bir rolü vardır.
 - Bir şeyi değiştiren her işlem için gerekçe yazılır ve işlem değiştirilemez, silinemez bir kayda geçer.
-- Mesaj içerikleri, fotoğraflar, ses kayıtları ve uzman notlarının metni ekip ekranlarında **gösterilmez**.
-- Tanışma yanıtlarını kişi bazında yalnız yönetim panelinde sahip yetkisi olan kişi görür; yalnız destek için, gerekçe yazılarak açılır ve kayda geçer. Öteki ekip üyeleri yalnız kimliksiz toplamları görür.
+- **Destek için kayıtlarınıza bakmak:** destek talebinizde ekibimizin en yetkili rolü (sahip), talep numarasını ve gerekçesini yazarak, yalnız o aile için son 90 günün rutinlerini, ödül ve İnci hareketlerini ve davranış kayıtlarınızı görebilir. Davranış kaydının yazılı kısmı yalnız talebiniz bir davranış kaydıyla ilgiliyse açılır. Kayıtlarınız yalnız ailenize kayıtlı bir ebeveynin, kayıtlı e-posta adresinden yazdığı talep üzerine açılır. Her açılış gerekçesiyle silinemez bir kayda geçer; istediğinizde açılışların listesini veririz.
+- **Yazılı isteğinizle düzeltme:** ekibimiz bir kaydı yalnız hesabınıza kayıtlı e-posta adresinden yazdığınız ve "Bu talebi siz mi gönderdiniz?" sorumuza aynı adresten onay verdiğiniz istek üzerine düzeltir. Düzeltilebilenler: çocuğun adı ve doğum günü; ebeveynin adı ve takma adı; rutinin başlığı, açıklaması, başlangıç ve bitiş günü, hatırlatması; davranış kayıtlarının ve uzmanınıza bildirdiğiniz davranış olaylarının zamanı, yazıları, şiddeti, sayısı ve süresi. Silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Eski ve yeni değer, isteğiniz ve gerekçe 3 yıl saklanır; hesabınızı silerseniz değerler silinir. Düzeltilen kayıtta "destek tarafından düzeltildi" işareti görünür; kayıt uzmanınızla paylaşılıyorsa uzmanınız da görür.
+- Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında **gösterilmez**.
+- **Uzman kayıtları:** uzmanın notları, seans kayıtları ve aileye gönderdiği raporlar için veri sorumlusu uzmandır; biz onun adına ve talimatıyla işleriz. Uzmanın notları, seans kayıtları ve rapora kendi yazdığı not ve yorum ("Uzmanınızın notu", "Uzmanınızın yorumu") destek ve yönetim ekranlarında gösterilmez; ekibimiz bunları açmaz ve düzeltmez. Ekibimizin en yetkili rolü, uzmanın ya da ailenin destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, uzmanın sözleşmedeki talimatıyla ve gerekçe yazarak, aileye gönderilmiş bir raporun ailenin kayıtlarından üretilen kısmına (sayılar, tablolar ve grafikler) bakabilir. Her açılış silinemez bir kayda geçer; uzman istediğinde açılışların listesini veririz. Aileye gönderilmiş rapor değiştirilmez. Ebeveynin isteğiyle uzman kaydı değiştirilmez; bu tür istekleri uzmana iletiriz.
+- Tanışma yanıtlarını kişi bazında yalnız yönetim panelinde sahip yetkisi olan kişi, gerekçe yazarak görür ve her açılış kayda geçer: rızaya bağlı dokuz yanıtı yalnız öneri sistemini hazırlamak için, öteki yanıtları yalnız destek için. Destek ekranlarında tanışma yanıtları görünmez. Öteki ekip üyeleri yalnız kimliksiz toplamları görür.
 
 ## 10. Hizmet sağlayıcılarımız ve yurt dışına aktarım
 
@@ -231,6 +237,8 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Uzmanın aile kayıtları | Klinik ya da (tek kişilik klinikte) uzman hesabı silinene kadar. Ebeveyn paylaşımı geri alınca uzmanın aile kayıtlarına erişimi biter (önceki kayıtlar dahil); uzmanın kendi notları onda kalır. Aile ya da çocuk profili silinince o çocuğa ait uzman kayıtları da silinir. Kliniğin ücretli paketi bitince kayıtlar silinmez; ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına uzmanın erişimi kapanır, ücretli paket alınınca açılır |
 | Kullanılmayan davet bilgisi | 3 gün; bağlanmış ama onaylanmamış davet en geç 30 gün |
 | Tamamlanmamış kayıt (Google ya da Apple ile başlayıp Kullanım Koşullarını kabul etmeden bırakılan) | Kısa süre; kendiliğinden silinir |
+| E-postası onaylanmamış ve hiç girilmemiş şifreli kayıt (içinde çocuk profili, danışan ya da başka üye yoksa) | Kayıttan sonra kısa bir süre; onaylanmazsa kendiliğinden ve kalıcı olarak silinir (hiç hatırlatma gönderilemediyse silinmez) |
+| Onay hatırlatmalarının kaydı (kime, kaçıncı hatırlatma, ne zaman gönderildiği ve son gün) | Hesap onaylanınca ya da silinince silinir |
 | Giriş kodu deneme kayıtları | 15 dakika ile 1 gün arası |
 | Ekip işlemleri kaydı | 5 yıl; silinen kullanıcının e-postası bu kayda yazılmaz |
 | Abonelik ve ödeme kayıtları | 10 yıl (vergi ve ticaret mevzuatının istediği süre) |
@@ -238,8 +246,11 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Çocuğa hatırlatma kayıtları | Kısa süre; kendiliğinden silinir |
 | Trafik kaydı (IP ve zaman) | 1 yıl (5651 sayılı Kanun); hesap silinse de bu süre dolunca silinir |
 | Kullanım kayıtları | 25 ay; sonra yalnız kimliksiz toplamlar kalır |
+| Hata kayıtları (kimliksiz; Moyo ve Moyo Mercek) | En çok 90 gün |
 | KVKK başvuru kayıtları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl; istenmeyen (spam) iletiler 30 gün |
+| Destek için kayıtlara bakma ve düzeltme kayıtları (uzman kayıtları için verilen izinler dahil) | 3 yıl; hesap ya da aile silinince bakma kaydı silinir, düzeltmenin eski ve yeni değeri boşaltılır, yalnız hangi alanın ne zaman düzeltildiği kalır |
+| Destek önerilerinin kapatıldığını gösteren kayıt | Yeniden açana ya da hesabınız silinene kadar; gidiş sonuçları saklanmaz |
 
 Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süre dolan veriyi en geç 6 ayda bir yaptığımız periyodik imhayla siler, yok eder ya da kimliksiz hâle getiririz.
 
@@ -257,13 +268,15 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 
 KVKK md. 11 uyarınca şunları isteyebilirsiniz: verinizin işlenip işlenmediğini öğrenmek; işlenmişse bilgi istemek; işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek; yurt içinde ya da yurt dışında kimlere aktarıldığını bilmek; eksik ya da yanlışsa düzeltilmesini, şartları oluşmuşsa silinmesini ya da yok edilmesini ve bunların aktarılan kişilere bildirilmesini istemek; yalnız otomatik sistemlerle yapılan bir analizin aleyhinize sonucuna itiraz etmek; kanuna aykırı işleme yüzünden zarara uğradıysanız zararın giderilmesini istemek.
 
+**Aile gruplarına ve destek önerilerine itiraz:** Destek önerilerini Moyo Ebeveyn'de **Aile › Hesap**'tan kendiniz hemen kapatabilirsiniz. Aile gruplarına ve destek önerilerine (6. bölüm) md. 11/1-g ve meşru menfaate dayalı işlemeye itiraz yoluyla itiraz edebilirsiniz; itirazınızı 30 gün içinde yanıtlarız. Gruplar hakkınızda hukuki ya da benzeri önemli bir sonuç doğuran otomatik karar vermez.
+
 **Kendiniz hemen yapabilecekleriniz:** profil ve çocuk bilgilerini düzeltmek, uzman paylaşımını geri almak, cihaz bağlantısını kapatmak, hesabınızı silmek.
 
 **Uzmanın kayıtları:** Uzmanın yazdığı notlar ve öteki aile kayıtları için veri sorumlusu uzmandır (4. bölüm). Bu kayıtlarla ilgili başvurunuzu uzmana yapın. Başvuru bize gelirse en kısa sürede uzmana iletir, size haber veririz.
 
 **Açık rızanızı geri almak:** Uzmanla paylaşım ve önceki uzman kayıtlarının yeni uzmana açılması için verdiğiniz açık rızayı Moyo Ebeveyn'de Uzmanım bölümünden istediğiniz an geri alırsınız (paylaşım için uzmanın sayfasında "Uzmanı kaldır"); uzmanın erişimi hemen biter. Tanıtım iletisi göndermeye başlarsak bunun iznini 15. bölümde anlatıldığı gibi kapatırsınız. Mikrofon, fotoğraf ve bildirim izinlerini telefonunuzun ayarlarından kapatırsınız. Rızayı geri almanız, o ana kadar yapılmış işlemeyi geçersiz kılmaz.
 
-**Başvuru yolları:** uygulamada Yasal ve gizlilik › KVKK başvurusu (Moyo Ebeveyn'de Aile › Hesap altında, Moyo Mercek'te Hesap altında; hesabınıza bağlıdır, kimliğinizi ayrıca kanıtlamanız gerekmez); `destek@moyoapp.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın); [ADRES] adresine yazılı ve imzalı; KEP: [KEP ADRESİ].
+**Başvuru yolları:** uygulamada Yasal ve gizlilik › KVKK başvurusu (Moyo Ebeveyn'de Aile › Hesap altında, Moyo Mercek'te Hesap altında; hesabınıza bağlıdır, kimliğinizi ayrıca kanıtlamanız gerekmez); `destek@moyoapp.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın); 1. bölümdeki adrese yazılı ve imzalı; KEP: [KEP ADRESİ].
 
 Başvurunuzu en geç **30 gün** içinde **ücretsiz** yanıtlarız. Çocuğunuz adına veli olarak başvurabilirsiniz. Yanıttan memnun kalmazsanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz. Ayrıntı: **KVKK Başvuru Usulü** ([KVKK Başvuru Usulü](/yasal/kvkk-basvuru)).
 
@@ -282,7 +295,7 @@ Yürürlük tarihi: [TARİH]
 
 ## 17. İletişim
 
-İşleten, [ADRES]
+İşleten (kimlik ve adres: 1. bölüm)
 E-posta: `destek@moyoapp.com.tr` (kişisel veri başvurularında konu: "KVKK başvurusu")
 $md$)
 on conflict (key, version) do update set title = excluded.title, apps = excluded.apps,
@@ -290,14 +303,14 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('aydinlatma-ebeveyn', 'v6', 'Moyo Ebeveyn Aydınlatma Metni', '{parent}', true, $md$# Moyo Ebeveyn Aydınlatma Metni
+values ('aydinlatma-ebeveyn', 'v7', 'Moyo Ebeveyn Aydınlatma Metni', '{parent}', true, $md$# Moyo Ebeveyn Aydınlatma Metni
 
 ## Kısaca
 
 - Veri sorumlusu İşleten'dir (2. bölüm). Sorularınız için: `destek@moyoapp.com.tr`.
 - Hesabınızı, ailenizi, çocuklarınızın profilini, rutinleri, ödülleri ve mesajları yalnız uygulamayı çalıştırmak için işleriz.
 - **Reklam yok. Verinizi satmayız. Sizi izlemeyiz:** uygulamada reklam ağı, üçüncü taraf analiz ya da izleme aracı kullanmayız.
-- Tanı ya da ilaç sormayız. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Not alanlarına tanı, ilaç ya da sağlık bilgisi yazmamanızı isteriz; bütün kayıtlarınızı ek önlemlerle koruruz.
+- Tanı ya da ilaç sormayız. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Not alanlarına tanı, ilaç ya da sağlık bilgisi yazmamanızı isteriz; bütün kayıtlarınızı ek önlemlerle koruruz.
 - Çocuğunuzun kayıtları bir uzmanla yalnız siz seçerseniz ve ayrıca onay verirseniz paylaşılır. Paylaşılanlar uygulamada bıraktığınız kayıtlardır. Paylaşımı istediğiniz an durdurursunuz.
 - Veriler hizmet sağlayıcılarımızın yurt dışındaki sunucularında da tutulabilir. Bunu KVKK'nın öngördüğü güvencelerle yaparız.
 - Bu metin sizi bilgilendirmek içindir. Sizden onay ya da kabul istemez. Açık rızanız gereken işlemler için ayrı bir ekranda ayrı onay isteriz (Açık Rıza Metinleri).
@@ -341,12 +354,12 @@ values ('aydinlatma-ebeveyn', 'v6', 'Moyo Ebeveyn Aydınlatma Metni', '{parent}'
 | **Uzmanla ilgili kayıtlar** | Hangi çocuğu hangi uzmanla paylaştığınız; onaylarınızın metin sürümü ve zamanı; önceki uzman kayıtlarının aktarım izni; uzmanın rutin ve adım önerilerine verdiğiniz kararlar; uzmanın açtığı randevulara verdiğiniz yanıt ("Geleceğiz" / "Uygun değil") ve notunuz; takip planında "Bugün uyguladım" kayıtlarınız, bildirdiğiniz zorluk (1–5) ve uygulayamama nedeni. Zorluk bildirimi puan değildir. |
 | **Uzmanın davetle getirdiği bilgiler** | Uzman sizi davet ederken adınızı, e-posta adresinizi ve çocuğunuzun adını ve yaş grubunu girmiş olabilir (bkz. 5.4) |
 | **Abonelik** | Moyo Ebeveyn ücretsizdir; yalnız daha önce App Store'dan satın alınmış bir abonelik varsa: plan, dönem sonu, abonelik durumu, mağaza işlem kimliği. **Kart bilgileriniz bize gelmez; Apple'da kalır.** iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliği abonelik hizmetine (RevenueCat) iletilir (bkz. 5.5). |
-| **Cihaz ve kullanım** | Bildirim jetonu; size giden bildirimler ve okunup okunmadığı; uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform, kullandığınız ekran ve özelliklerin adları; çocuğunuza giden hatırlatmaların gönderilip gönderilmediği ya da neden atlandığı. Kullanım kayıtlarında serbest metin ya da kayıt içeriği yoktur. Bildirimlerde çocuğun adı, adımın ya da ödülün adı, uzman önerisinin başlığı ve çocuğun mesajının başı (en çok 120 karakter) bulunabilir; bildirimler 12 ay saklanır. |
+| **Cihaz ve kullanım** | Bildirim jetonu; size giden bildirimler ve okunup okunmadığı; uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform, kullandığınız ekran ve özelliklerin adları; çocuğunuza giden hatırlatmaların gönderilip gönderilmediği ya da neden atlandığı. Kullanım kayıtlarında serbest metin ya da kayıt içeriği yoktur. Uygulamada bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü, sizinle ilişkilendirilmeden kendi sunucumuzda tutulur. Hata kayıtlarında hesap, çocuk ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yoktur; bağlantı yoksa kayıt gönderilene kadar cihazınızda kısa bir süre bekleyebilir; gönderilince ya da süresi dolunca cihazdan silinir. Bildirimlerde çocuğun adı, adımın ya da ödülün adı, uzman önerisinin başlığı ve çocuğun mesajının başı (en çok 120 karakter) bulunabilir; bildirimler 12 ay saklanır. |
 | **Trafik kaydı** | Uygulamayı açtığınız ve aile mesajı gönderdiğiniz zaman ile o andaki IP adresi. Mesajın içeriği yazılmaz. |
 | **Destek ve denetim** | Bize yazdığınız destek e-postaları; yetkili ekip üyelerinin hesabınızda yaptığı işlemlerin gerekçeli kaydı |
 | **Onay kayıtları** | Kullanım Koşulları'nı ve açık rızaları hangi sürümle ve ne zaman onayladığınız; bu aydınlatma metninin hangi sürümünün size ne zaman gösterildiği (aydınlatma için onay istenmez, yalnız gösterildiği kaydedilir) |
 
-Kart bilgisi, T.C. kimlik numarası, konum, tanı ya da ilaç bilgisi istemeyiz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Not ve açıklama alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazmamanızı rica ederiz. Bu alanlara yine de böyle bir bilgi yazılırsa kayıt aynı güvenlik önlemleriyle korunur ve bir uzmana yalnız açık rızanızla açılır.
+Kart bilgisi, T.C. kimlik numarası, konum, tanı ya da ilaç bilgisi istemeyiz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Not ve açıklama alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazmamanızı rica ederiz. Bu alanlara yine de böyle bir bilgi yazılırsa kayıt aynı güvenlik önlemleriyle korunur ve bir uzmana yalnız açık rızanızla açılır.
 
 ### 4. Amaçlar ve hukuki sebepler
 
@@ -361,6 +374,7 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 5 | Davranış kaydı tutmanız | Davranış kayıtları (davranış kaydı) | md. 5/2-c |
 | 6 | Uygulamayı ailenize göre düzenlemek (bugünkü öneriler yalnız hedefleri ve çocuğun günlük düzenini kullanır), destek vermek | Tanışma yanıtları (rızaya bağlı dokuz soru hariç) | md. 5/2-c; destek için md. 5/2-f |
 | 7 | Ürünü geliştirmek: yanıtların **kimliksiz toplamları**, "bizi nereden duydunuz" | Tanışma yanıtları (rızaya bağlı dokuz soru hariç) | md. 5/2-f |
+| 7-b | Ürünü geliştirmek, hatalı çalışan işlevleri bulmak ve yapılan değişikliklerin işe yarayıp yaramadığını ölçmek: rutin, onay, ödül, İnci, hatırlatma, üyelik ve davranış kayıtlarının yalnız sayılarından kimliksiz toplamlar (tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar; rutin adı yalnız kendi veritabanımızda otomatik olarak bir konu adına (ör. ödev, uyku) çevrilir; ad kimseye gösterilmez, kopyalanmaz ve yapay zekâ servisine gönderilmez; davranış kayıtlarına yazdıklarınız okunmaz; rızaya bağlı dokuz yanıt ve uzmana bildirilen davranış olayları girmez) | Kullanım kayıtları; rutin adları (yalnız konuya çevrilir); rutin, ödül ve İnci kayıtları, davranış kayıtları, abonelik (yalnız sayılar) | md. 5/2-f |
 | 7-a | Rızaya bağlı dokuz yanıtı saklamak ve ileride kişisel öneriler için kullanmak; öneri sistemini hazırlamak için yetkili tek kişinin gerekçeyle incelemesi (bugün öneriler bu yanıtları kullanmaz; kullanmaya başlamadan önce size haber verilir). Başka amaçla kullanılmaz | Rızaya bağlı tanışma yanıtları | md. 6/3-a ve md. 5/1 — açık rıza (Açık Rıza Metinleri 3. bölüm) |
 | 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
 | 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
@@ -369,13 +383,16 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 12a | Önceden satın alınmış aboneliğin durumunu yönetmek | Abonelik | md. 5/2-c |
 | 12b | Satın alma kayıtlarını kanunda yazan süre boyunca saklamak | Abonelik | md. 5/2-ç |
 | 13 | Bu satır kaldırılmıştır (deneme hakkı kaydı artık tutulmuyor) | Yok | Yok |
-| 14 | Bildirim göndermek (cihazınızda izin verdiyseniz; hangi bildirimlerin geleceğini, ör. çocuğun oyunda işaretlediği adım bildirimlerini, Moyo Ebeveyn'in ayarlarından siz açıp kapatırsınız. Şu an tanıtım iletisi göndermiyoruz; başlarsak önce ayrıca izninizi isteriz). Çocuğunuza bildirimi açtıysanız seçtiğiniz saatte ona adım hatırlatması göndermek; bir adımda hatırlatmalar üst üste sonuç vermiyorsa hatırlatmayı seyreltmek ve bunu size uygulama içinde not olarak göstermek (bu not yalnız size gösterilir; tanı ya da değerlendirme değildir) | Bildirim jetonu, rutin kayıtları, hatırlatma kayıtları | md. 5/2-c |
-| 15 | Hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek | Kullanım kayıtları | md. 5/2-f |
+| 14 | Bildirim göndermek (cihazınızda izin verdiyseniz; hangi bildirimlerin geleceğini, ör. çocuğun oyunda işaretlediği adım bildirimlerini, Moyo Ebeveyn'in ayarlarından siz açıp kapatırsınız. Şu an tanıtım iletisi göndermiyoruz; başlarsak önce ayrıca izninizi isteriz). Çocuğa bildirim açıkken (açık başlar; Moyo Ebeveyn'den kapatabilirsiniz) seçtiğiniz saatte çocuğunuza adım hatırlatması göndermek; bir adımda hatırlatmalar üst üste sonuç vermiyorsa hatırlatmayı seyreltmek ve bunu size uygulama içinde not olarak göstermek (bu not yalnız size gösterilir; tanı ya da değerlendirme değildir) | Bildirim jetonu, rutin kayıtları, hatırlatma kayıtları | md. 5/2-c |
+| 15 | Hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek | Kullanım kayıtları; sizinle ilişkilendirilmeyen hata kayıtları | md. 5/2-f |
+| 15-a | Aile grupları: aileleri Moyo Ebeveyn'i kullanma biçimine göre gruplamak ve buna göre destek önceliği belirlemek, sorun yaşayan hesapları bulmak, ürünün odağını seçmek. Gruplar fiyat, erişim ya da tanıtım farkı için kullanılmaz; çocuğun verisi, uzman bağlantısı ve tanışma yanıtları girmez. Bu işlemeye itiraz edebilirsiniz (6. bölüm) | Kullanım kayıtları (kayıt tarihi, uygulamaya girilen günler, oyunun bağlı olup olmaması), aile adı | md. 5/2-f |
+| 15-b | Destek önerileri: çocuğunuzun Moyo'daki rutin gidişine bakarak rutini zorlaşan ailelere uygulama içinde rutin önerisi ve destek sunmak. Bu incelemede çocuğun adı gösterilmez, yalnız yaş grubu görünür; yalnız yetkili tek kişi, gerekçe yazarak bakar ve her bakış kayda geçer. Puan, tanı ya da risk derecesi üretilmez; sonuç saklanmaz; reklam, fiyat ya da erişim farkı için kullanılmaz. Davranış kayıtları, mesajlar, tanışma yanıtları ve uzman kayıtları girmez. **Aile › Hesap**'tan istediğiniz an kapatırsınız; ailede bir ebeveyn kapatırsa ailedeki hiçbir çocuğun gidişine bakılmaz. Bu işlemeye ayrıca itiraz da edebilirsiniz (6. bölüm) | Rutin tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son tamamlama tarihi (son 12 hafta); size ulaşmak için aile adı | md. 5/2-f |
 | 16a | Güvenlik: kod deneme sınırı ve hesap güvenliği önlemleri | Hesap güvenliği | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) |
 | 16b | Güvenlik: ekibimizin hesaplarda yaptığı işlemlerin denetim kaydı | Destek ve denetim | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) |
 | 16c | Güvenlik: kötüye kullanım incelemesi | Hesap güvenliği, destek ve denetim | md. 5/2-f |
-| 17a | Hesabınızın kullanımıyla ilgili destek taleplerinizi yanıtlamak | Talebe göre gereken veriler | md. 5/2-c |
+| 17a | Hesabınızın kullanımıyla ilgili destek taleplerinizi yanıtlamak; talebiniz üzerine ilgili kayıtlara bakmak (5.9) | Talebe göre gereken veriler | md. 5/2-c |
 | 17b | Hesabınızın kullanımı dışındaki talepleri yanıtlamak (ör. hesabı olmayan birinin sorusu, genel geri bildirim) | Talebe göre gereken veriler | md. 5/2-f |
+| 17c | Yazılı isteğinizle kayıtlarınızı düzeltmek (5.9) ve düzeltmenin eski ve yeni değerini, isteğinizi ve gerekçeyi kaydetmek | Düzeltilen alan, isteğiniz | md. 5/2-ç (md. 11/1-d düzeltme hakkı ve md. 13) ve md. 5/2-e |
 | 18a | Onay kayıtlarını ve aydınlatmanın size gösterildiğini kaydetmek | Onay kayıtları | md. 5/2-ç |
 | 18b | Bir uyuşmazlıkta hangi metni onayladığınızı ispat etmek | Onay kayıtları | md. 5/2-e |
 | 19a | Kanunda açıkça öngörülen talepleri karşılamak | Talep kapsamındaki veriler | md. 5/2-a |
@@ -384,7 +401,7 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 20 | Hukuki uyuşmazlıklarda hakkımızı korumak | Uyuşmazlıkla ilgili veriler | md. 5/2-e |
 
 
-Verilerinizi reklam için kullanmayız, satmayız, profil çıkarmak için kullanmayız. Yapay zekâ hizmetlerine göndermeyiz.
+Verilerinizi reklam için kullanmayız, satmayız. Kullanım biçiminize göre yalnız 15-a satırındaki aile gruplarını oluştururuz; bu gruplar size fiyat, erişim ya da tanıtım farkı olarak yansımaz ve hakkınızda otomatik bir karar doğurmaz. Yapay zekâ hizmetlerine göndermeyiz. Çocuğunuzun rutin gidişine yalnız 15-b satırındaki destek önerileri için, adı gösterilmeden (yalnız yaş grubuyla) bakılır; **Aile › Hesap**'tan kapatabilirsiniz.
 
 ### 5. Verileriniz kimlerle paylaşılır
 
@@ -427,7 +444,7 @@ Moyo Ebeveyn'de bugün satın alma yoktur. Daha önce bir abonelik satın alınd
 
 **5.8. İşletme devri.** Birleşme, devir ya da varlık satışı olursa veriler aynı amaçlarla ve aynı koruma düzeyiyle devralan tarafa geçebilir. Sizi önceden bilgilendiririz; hesabınızı silme hakkınız saklıdır.
 
-**5.9. Yetkili ekibimizin erişimi.** Ekibimizin yetkili üyeleri yalnız destek talebinizi yanıtlamak, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Erişim iki adımlı girişle ve gerekçe yazılarak yapılır; her erişim değiştirilemez bir denetim kaydına geçer. **Mesaj içerikleri, fotoğraflar, ses kayıtları ve uzman notlarının metni ekip ekranlarında gösterilmez.** Tanışma yanıtlarınızı kişi bazında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür.
+**5.9. Yetkili ekibimizin erişimi.** Ekibimizin yetkili üyeleri yalnız destek talebinizi yanıtlamak, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Erişim iki adımlı girişle ve gerekçe yazılarak yapılır; her erişim değiştirilemez bir denetim kaydına geçer. Destek talebinizde en yetkili rol (sahip), talep numarasını ve gerekçesini yazarak, yalnız ailenizin son 90 günlük rutinlerine, ödül ve İnci hareketlerine, davranış kayıtlarınıza ve uzmanınıza bildirdiğiniz davranış olaylarına bakabilir; davranış kaydının yazılı kısmı yalnız talebiniz onunla ilgiliyse açılır. Kayıtlarınız yalnız ailenize kayıtlı bir ebeveynin, kayıtlı e-posta adresinden yazdığı talep üzerine açılır; istediğinizde açılışların listesini (tarih ve talep numarası) veririz. Kaydınızı yalnız hesabınıza kayıtlı e-posta adresinden yazdığınız ve "Bu talebi siz mi gönderdiniz?" sorumuza aynı adresten onay verdiğiniz istek üzerine, belirli alanlarda düzeltiriz (Gizlilik Politikası 9. bölüm); silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Düzeltilen kayıtta "destek tarafından düzeltildi" işareti görünür, kayıt uzmanınızla paylaşılıyorsa uzmanınız da görür. **Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez.** Uzmanınızın notları, seans kayıtları ve rapora kendi yazdığı not ve yorum ("Uzmanınızın notu", "Uzmanınızın yorumu") ekip ekranlarında gösterilmez; ekibimiz bunları açmaz. Uzmanınızın size gönderdiği raporun sizin kayıtlarınızdan üretilen kısmına (sayılar, tablolar ve grafikler) ise ekibimizin en yetkili rolü, uzmanın ya da sizin destek talebinizi çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, uzmanın sözleşmedeki talimatıyla ve gerekçe yazarak bakabilir; her açılış silinemez bir kayda geçer. Raporun dayandığı kendi kayıtlarınıza destek talebinizle yukarıdaki yolla bakılır. Sizin isteğinizle uzman kaydı değiştirilmez, isteğinizi uzmanınıza iletiriz. Tanışma yanıtlarınızı kişi bazında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir (rızaya bağlı dokuz yanıtı yalnız öneri sistemini hazırlamak için); destek ekranlarında tanışma yanıtları görünmez; öteki ekip üyeleri yalnız kimliksiz toplamları görür.
 
 ### 6. Verileri nasıl topluyoruz
 
@@ -456,8 +473,12 @@ Hukuki sebepler 4. maddededir.
 | Çocuğa hatırlatma kayıtları | Kısa süre; kendiliğinden silinir |
 | Trafik kaydı (IP ve zaman) | 1 yıl (5651 sayılı Kanun); hesap silinse de bu süre dolunca silinir |
 | Kullanım kayıtları | 25 ay, sonra yalnız kimliksiz toplamlar |
+| Hata kayıtları (kimliksiz) | En çok 90 gün |
 | KVKK başvuruları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl |
+| Destek için kayıtlarınıza bakma kayıtları | 3 yıl; aileniz silinince silinir |
+| Destek düzeltme kayıtları (eski ve yeni değer, isteğiniz, gerekçe) | 3 yıl; hesabınız silinince değerler silinir, yalnız hangi alanın ne zaman düzeltildiği kalır |
+| Destek önerilerini kapattığınızı gösteren kayıt | Yeniden açana ya da hesabınız silinene kadar; gidiş sonuçları saklanmaz |
 
 Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süresi dolan veriyi siler, yok eder ya da anonim hâle getiririz. Bunu en geç altı ayda bir yaptığımız periyodik imha ile de denetleriz.
 
@@ -495,7 +516,7 @@ Birçok işlemi başvuru yapmadan da uygulamada kendiniz yapabilirsiniz: bilgile
 10.1. Başvuru yolları:
 - Moyo Ebeveyn içinden: Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu (hesabınıza bağlıdır, kimliğinizi ayrıca kanıtlamanız gerekmez);
 - Moyo Ebeveyn'e kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine (konu: "KVKK başvurusu");
-- yazılı ve imzalı olarak `[ADRES]` adresine;
+- yazılı ve imzalı olarak yukarıdaki kimlik tablosunda yazan adrese;
 - kayıtlı elektronik posta (KEP) ya da güvenli elektronik imzayla `[KEP ADRESİ]` adresine.
 
 10.2. Başvurunuzda adınızı, hesabınızdaki e-posta adresini ve ne istediğinizi yazın. Başvurunun size ait olduğunu doğrulamak için ek bilgi isteyebiliriz.
@@ -515,7 +536,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)', '{child}', true, $md$# Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
+values ('aydinlatma-cocuk', 'v6', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)', '{child}', true, $md$# Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)
 
 ## Kısaca
 
@@ -585,14 +606,14 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 | Maceraları göstermek, "Yaptım"ı size iletmek, onaylanan macera için İnci ve Güneş Taşı yazmak | md. 5/2-c |
 | Oyun kaydını yedeklemek (cihaz değişince kaldığı yerden devam) | md. 5/2-c |
 | Aile içi mesajlaşma, ödül istekleri ve hediyeler | md. 5/2-c |
-| Bildirim göndermek (cihazda izin verilmişse ve siz Moyo Ebeveyn'den açtıysanız): genel haber ve seçtiğiniz saatte adım hatırlatması | md. 5/2-c |
+| Bildirim göndermek (cihazda izin verilmişse ve siz Moyo Ebeveyn'den kapatmadıysanız; açık başlar): genel haber ve seçtiğiniz saatte adım hatırlatması | md. 5/2-c |
 | İnternette içerik barındıran hizmetler için kanunun istediği trafik kaydını tutmak (5651 sayılı Kanun md. 5) | md. 5/2-ç — kanuni yükümlülük |
 | Oyunun işleyişini ölçmek, hataları bulmak ve oyunu geliştirmek (kullanım ve açılış süresi kayıtları; kendi sunucumuzda, üçüncü tarafa gitmez) | md. 5/2-f — meşru menfaat |
 | Kod deneme sınırı ve kötüye kullanımı önleme | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) ve md. 5/2-f |
 | Yetkili kurumların usulüne uygun talepleri | md. 5/2-a ve md. 5/2-ç |
 
 
-Çocuğunuzun verisini reklam, pazarlama ya da çocuk hakkında profil çıkarmak için kullanmayız, satmayız. Tek otomatik ayar şudur: oyun, bir maceranın son 4 haftada yarıdan az yapıldığını cihazın içinde sayar ve o macerada haftada en çok bir kez "çift yıldızla bir daha dene" teklifi gösterir. Bu sayı sunucuya gönderilmez, kimseye gösterilmez, çocuk hakkında bir değerlendirme ya da karar sayılmaz; sunucuya yalnız teklife verilen yanıt gider (4. bölüm).
+Çocuğunuzun verisini reklam ya da pazarlama için kullanmayız, satmayız; çocuk hakkında profil çıkarmayız. Ekibimiz yalnız size destek önerisi sunmak için çocuğun rutin gidişine bakar (6. bölüm, "Destek önerileri"); bu bakış puan, tanı ya da hakkınızda bir karar üretmez. Tek otomatik ayar şudur: oyun, bir maceranın son 4 haftada yarıdan az yapıldığını cihazın içinde sayar ve o macerada haftada en çok bir kez "çift yıldızla bir daha dene" teklifi gösterir. Bu sayı sunucuya gönderilmez, kimseye gösterilmez, çocuk hakkında bir değerlendirme ya da karar sayılmaz; sunucuya yalnız teklife verilen yanıt gider (4. bölüm).
 
 ### 6. Verileri kim görür
 
@@ -600,7 +621,8 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 - **Kardeşler:** birbirinin mesajlarını ve hesabını görmez. Her cihaz yalnız kendi çocuğunun profilini görür.
 - **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları), "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) **yalnız okur**. Oyun kaydını, mesajları, İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını göremez. Paylaşımı istediğiniz an durdurursunuz.
 - **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs) gönderilir; Android sürümünde çocuğa anlık bildirim gönderilmez. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
-- **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Mesaj içerikleri ekip ekranlarında gösterilmez.
+- **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Sizin destek talebinizde çocuğun son 90 günlük rutinlerine ve ödüllerine bakabilir; çocuğun adını ve doğum gününü yalnız hesabınıza kayıtlı e-posta adresinden yazılı isteğinizle düzeltir. Mesaj içerikleri ekip ekranlarında gösterilmez.
+- **Destek önerileri:** ekibimiz, rutin zorlaştığında size uygulama içinde öneri sunabilmek için çocuğun rutin gidişine (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta) bakar; bu incelemede çocuğun adı gösterilmez, yalnız yaş grubu görünür. Davranış kayıtları, mesajlar ve uzman kayıtları girmez. Puan, tanı ya da reklam için değildir. Dayanak meşru menfaattir (md. 5/2-f); Moyo Ebeveyn'de **Aile › Hesap**'tan istediğiniz an kapatırsınız.
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.
 
 Çocuğunuz oyunda yabancılarla konuşamaz, başka oyuncuları göremez, kimseyle eşleşmez.
@@ -611,7 +633,7 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 
 7.2. Kamera bir cihazda ilk kez istenmeden önce **ebeveyn kapısı** çıkar. Ebeveyn kapısı, bir yetişkinin çözeceği bir sorudur. Ayarlar, kamera izni, dış bağlantılar ve yasal bilgiler bu kapının arkasındadır. Lütfen soruyu çocuğunuza çözdürmeyin.
 
-7.3. **Bildirim.** Moyo Oyun ilk açılışta, ebeveyn kapısının arkasında kısa bir açıklamayla bildirim izni ister. İzin vermeseniz de oyun çalışır. İzin vermek tek başına bildirim başlatmaz: çocuğa anlık bildirim kapalı başlar ve yalnız siz Moyo Ebeveyn'den açabilirsiniz. Açtığınızda iki tür bildirim gidebilir: ara sıra genel bir haber ve bir adım için saat seçtiyseniz o saatte kısa bir hatırlatma. Sıklık sınırlıdır; sınırı ve duraklatmayı Moyo Ebeveyn'den siz ayarlarsınız. Çocuk o adımı zaten yaptıysa hatırlatma gitmez. Çocuk bir adımı üst üste üç hatırlatmada yapmadıysa o adımın hatırlatması kendiliğinden gün aşırıya iner ve size haber verilir. Bildirim metni geneldir ("Adada yeni bir haber var!"); rutin ya da macera adı, mesaj, not ya da kişi adı yazmaz. Mesajın kendisi ve başı (en çok 120 karakter) yalnız oyunun içindeki haber ve posta kutusunda görünür. Android sürümünde çocuğa anlık bildirim gönderilmez.
+7.3. **Bildirim.** Moyo Oyun ilk açılışta kısa bir açıklamayla telefonun bildirim iznini sorar; bu izni çocuğunuz da verebilir. İzin verilmese de oyun çalışır. Çocuğa anlık bildirim açık başlar; Moyo Ebeveyn'den istediğiniz an kapatabilirsiniz. Çocuğunuz telefonda izin verirse cihazın bildirim anahtarı kaydedilir; bildirimi kapattığınızda silinir. Bildirim açıkken iki tür bildirim gidebilir: ara sıra genel bir haber ve bir adım için saat seçtiyseniz o saatte kısa bir hatırlatma. Sıklık sınırlıdır; sınırı ve duraklatmayı Moyo Ebeveyn'den siz ayarlarsınız. Çocuk o adımı zaten yaptıysa hatırlatma gitmez. Çocuk bir adımı üst üste üç hatırlatmada yapmadıysa o adımın hatırlatması kendiliğinden gün aşırıya iner ve size haber verilir. Bildirim metni geneldir ("Adada yeni bir haber var!"); rutin ya da macera adı, mesaj, not ya da kişi adı yazmaz. Mesajın kendisi ve başı (en çok 120 karakter) yalnız oyunun içindeki haber ve posta kutusunda görünür. Android sürümünde çocuğa anlık bildirim gönderilmez.
 
 ### 8. Reklam, satın alma ve izleme yok
 
@@ -619,7 +641,7 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 - Uygulama içi satın alma yoktur. Oyunda ödeme ekranı ya da satın alma bağlantısı da yoktur. İnci parayla alınamaz; yalnız sizin onayladığınız maceralarla (ve bir kez hoş geldin hediyesi olarak) kazanılır.
 - Üçüncü taraf analiz, reklam ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez). Kullanım kayıtları yalnız kendi sunucumuzda tutulur.
 - Oyundan dışarıya giden her bağlantı ebeveyn kapısının arkasındadır (7.2).
-- Çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
+- Destek önerileri için rutin gidişe bakılması (puan ya da tanı üretmez, kapatılabilir) dışında çocuğunuzun verisiyle profil çıkarmayız (oyundaki tek otomatik ayar, cihazda kalan "bir daha dene" teklifidir; 5. bölüm), veriyi kimseye satmayız.
 
 ### 9. Ne kadar süre saklıyoruz
 
@@ -638,7 +660,7 @@ values ('aydinlatma-cocuk', 'v5', 'Moyo Oyun Aydınlatma Metni (Veli ve Çocuk)'
 
 ### 10. Haklarınız ve başvuru
 
-Çocuğunuz adına KVKK md. 11'deki hakları veli olarak siz kullanırsınız: verinin işlenip işlenmediğini öğrenmek, bilgi istemek, düzeltme, silme, aktarılan kişileri öğrenmek, itiraz ve zararın giderilmesini istemek. Başvuru yolları ve süreler Moyo Ebeveyn Aydınlatma Metni'nin 9. ve 10. maddelerindedir: Moyo Ebeveyn içinden (Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu), kayıtlı e-postanızdan `destek@moyoapp.com.tr` adresine (konu: "KVKK başvurusu") ya da yazılı olarak `[ADRES]` adresine. En geç 30 gün içinde ücretsiz yanıt veririz.
+Çocuğunuz adına KVKK md. 11'deki hakları veli olarak siz kullanırsınız: verinin işlenip işlenmediğini öğrenmek, bilgi istemek, düzeltme, silme, aktarılan kişileri öğrenmek, itiraz ve zararın giderilmesini istemek. Başvuru yolları ve süreler Moyo Ebeveyn Aydınlatma Metni'nin 9. ve 10. maddelerindedir: Moyo Ebeveyn içinden (Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu), kayıtlı e-postanızdan `destek@moyoapp.com.tr` adresine (konu: "KVKK başvurusu") ya da yazılı olarak yukarıda yazan adrese. En geç 30 gün içinde ücretsiz yanıt veririz.
 
 Yürürlük tarihi: [TARİH]
 
@@ -661,7 +683,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('aydinlatma-uzman', 'v5', 'Moyo Mercek Uzman Aydınlatma Metni', '{clinic}', true, $md$# Moyo Mercek Uzman Aydınlatma Metni
+values ('aydinlatma-uzman', 'v6', 'Moyo Mercek Uzman Aydınlatma Metni', '{clinic}', true, $md$# Moyo Mercek Uzman Aydınlatma Metni
 
 ## Kısaca
 
@@ -705,6 +727,7 @@ values ('aydinlatma-uzman', 'v5', 'Moyo Mercek Uzman Aydınlatma Metni', '{clini
 | Takvim (isteğe bağlı) | Çalışma saatleriniz ve odalar; takvim aboneliği bağlantınızın belirteci; eklerseniz dış takviminizin (Google, iCloud, Outlook) gizli adresi ve bu takvimden okunan etkinlikler (zaman ve başlık) | Takvim ayarları; eklediğiniz dış takvim |
 | Bildirim | Cihazınızın bildirim jetonu, size gönderilen bildirimler ve okunma bilgisi | Moyo Mercek (iPhone, iPad) |
 | Kullanım kayıtları | Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform, kullandığınız ekran ve özelliklerin olay adları (serbest metin ve içerik yazılmaz) | Moyo Mercek, otomatik |
+| Hata kayıtları | Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü; sizinle ilişkilendirilmez, hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz; bağlantı yoksa gönderilene kadar cihazda kısa süre bekleyebilir | Moyo Mercek, otomatik |
 | Destek ve denetim | Destek yazışmalarınız; yetkili ekibimizin hesabınızda yaptığı işlemlerin denetim kaydı (kim, ne, ne zaman, hangi gerekçeyle) | Destek kanalları, yönetim paneli |
 | Yazar bilgisi | Uzman kayıtlarından hangisini sizin yazdığınız | Moyo Mercek, otomatik |
 
@@ -722,7 +745,7 @@ values ('aydinlatma-uzman', 'v5', 'Moyo Mercek Uzman Aydınlatma Metni', '{clini
 | Takviminizi ve seanslarınızı göstermek, çakışmaları denetlemek; isterseniz seanslarınızı kendi takviminize aktarmak ve dış takviminizi Moyo Mercek'te göstermek | Takvim verileri, mesleki bilgi | Sözleşmenin ifası (md. 5/2-c) |
 | Güvenlik ve kötüye kullanımın önlenmesi (kod deneme sınırı, e-posta gönderim sınırı, hesabın askıya alınması, denetim kaydı) | Hesap güvenliği, kullanım ve denetim kayıtları | Meşru menfaat (md. 5/2-f); veri güvenliği yükümlülüğü (md. 5/2-ç, md. 12) |
 | Destek taleplerinizi yanıtlamak | Kimlik, iletişim, destek yazışmaları, ilgili hesap bilgileri | Sözleşmenin ifası (md. 5/2-c); meşru menfaat (md. 5/2-f) |
-| Size uygun ilk adımı önermek; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek (kimliksiz toplamlarla) | Kullanım kayıtları, karşılama anketi yanıtları | Meşru menfaat (md. 5/2-f). Anket ilk girişte bir kez sorulur ve her adımı atlanabilir; yanıtlar yönetim ekranında yalnız toplam sayı olarak görünür |
+| Size uygun ilk adımı önermek; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek (kimliksiz toplamlarla) | Kullanım kayıtları, sizinle ilişkilendirilmeyen hata kayıtları, üyelik kayıtları (yalnız sayı), karşılama anketi yanıtları | Meşru menfaat (md. 5/2-f). Anket ilk girişte bir kez sorulur ve her adımı atlanabilir; yanıtlar yönetim ekranında yalnız toplam sayı olarak görünür |
 | Hukuki uyuşmazlıklarda hakların korunması; yetkili mercilerin usulüne uygun taleplerinin karşılanması | İlgili veriler, taleple sınırlı | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e); kanuni yükümlülük (md. 5/2-ç) |
 
 ## 4. Verileriniz kimlere, hangi amaçla aktarılır
@@ -733,8 +756,7 @@ values ('aydinlatma-uzman', 'v5', 'Moyo Mercek Uzman Aydınlatma Metni', '{clini
 
 4.3. **Sonraki uzmana aktarılmayan bilgiler.** Bir ebeveyn çocuğunun takibini başka bir uzmana taşıdığında ve açıkça izin verdiğinde, sizin yazdığınız uzman kayıtları sonraki uzmana salt okunur olarak açılabilir (Uzman Hizmet Sözleşmesi ve Veri İşleme Eki). Bu durumda **adınız, unvanınız, klinik adınız, iletişim ve kimlik bilgileriniz sonraki uzmana aktarılmaz**; sonraki uzman yalnız "Önceki uzman 1" gibi bir sıra adı ve dönemi (ay olarak) görür. Kayıt metinlerinde geçen klinik ve uzman adları ile e-posta ve telefon bilgileri otomatik olarak gizlenir. Bu gizleme en iyi çabayla yapılır; yazım hatalı ya da kısaltılmış adlar yakalanamayabilir. Bu nedenle serbest metin alanlarına kendinizin ya da başkalarının kimlik bilgisini yazmamanızı rica ederiz.
 
-4.4. **Platformun yetkili ekibi.** Yetkili ekip üyelerimiz; yalnız destek talebinizi yanıtlamak, güvenlik ve kötüye kullanım incelemesi, üyelik ve ödeme sorunları ve kanuni yükümlülükler için hesap bilgilerinize, üyelik durumunuza ve kullanım sayılarınıza erişebilir. Erişim iki adımlı doğrulamayla ve rolle sınırlıdır, her değişiklik gerekçe yazılarak yapılır ve silinemez bir denetim kaydına geçer. Uzman notlarınızın metni yönetim ekranlarında **gösterilmez**.
-
+4.4. **Platformun yetkili ekibi.** Yetkili ekip üyelerimiz; yalnız destek talebinizi yanıtlamak, güvenlik ve kötüye kullanım incelemesi, üyelik ve ödeme sorunları ve kanuni yükümlülükler için hesap bilgilerinize, üyelik durumunuza ve kullanım sayılarınıza erişebilir. Erişim iki adımlı doğrulamayla ve rolle sınırlıdır, her değişiklik gerekçe yazılarak yapılır ve silinemez bir denetim kaydına geçer. Notlarınız, seans kayıtlarınız ve aileye gönderdiğiniz rapora kendi yazdığınız not ve yorum ("Uzmanınızın notu", "Uzmanınızın yorumu") yönetim ve destek ekranlarında **gösterilmez**; ekibimiz bunları açmaz ve düzeltmez. Ekibimizin en yetkili rolü, sizin ya da ailenin destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, Uzman Hizmet Sözleşmesi 13.4-ç ve Veri İşleme Eki 6.1-f'deki talimatınızla ve gerekçe yazarak, aileye gönderdiğiniz bir raporun ailenin kayıtlarından üretilen kısmına (sayılar, tablolar ve grafikler) bakabilir; rapor değiştirilmez. Her açılış silinemez bir kayda geçer ve 3 yıl saklanır; istediğinizde açılışların listesini size veririz. Ebeveynin isteğiyle kayıtlarınız değiştirilmez, bu tür istekleri size iletiriz.
 4.5. **Hizmet sağlayıcılar (alt işleyenler).** Hizmeti sunmak için, bizim adımıza ve talimatımızla çalışan aşağıdaki sağlayıcılara gereken ölçüde veri aktarırız. Güncel liste ayrıca yayımlanır.
 
 | Sağlayıcı | Ne için | Hangi verileriniz | Konum |
@@ -743,7 +765,7 @@ values ('aydinlatma-uzman', 'v5', 'Moyo Mercek Uzman Aydınlatma Metni', '{clini
 | Apple | App Store (üyelik satışı; satıcı Apple'dır), bildirim gönderimi (APNs) | Üyelik işlemleri, bildirim jetonu ve bildirim metni | ABD / AB |
 | Google | Android sürümünde: bildirim gönderimi (Firebase Cloud Messaging; Firebase Analytics kullanılmaz) ve Google Play'de üyelik satışı (Google Play Faturalandırma; satıcı Google'dır) | Bildirim jetonu ve bildirim metni; üyelik işlemleri | Küresel |
 | RevenueCat | Üyelik durumunun doğrulanması (App Store ve, Android sürümünde, Google Play) | Rastgele kullanıcı kimliği, klinik kimliği, satın alma kayıtları, cihaz ve işletim sistemi bilgisi | ABD |
-| Resend | İşlem e-postaları (hesap e-postaları: doğrulama, şifre sıfırlama, e-posta değişikliği; sizin adınıza aile daveti; bu e-postalar açıksa üyelik bildirimleri: başlama, plan değişikliği, yenileme, ödeme sorunu, sona erme, iade) ve destek yazışmalarına giden yanıtlar | E-posta adresiniz, adınız, unvanınız, klinik adınız, üyelik bildirimlerinde üyelik bilgileri (paket, tutar, tarihler), e-posta içeriği | ABD / AB |
+| Resend | İşlem e-postaları (hesap e-postaları: doğrulama, şifre sıfırlama, e-posta değişikliği; sizin adınıza aile daveti; bu e-postalar açıksa üyelik bildirimleri: başlama, plan değişikliği, yıllık üyelikte yenileme öncesi hatırlatma, yenileme, ödeme sorunu, sona erme, iade) ve destek yazışmalarına giden yanıtlar | E-posta adresiniz, adınız, unvanınız, klinik adınız, üyelik bildirimlerinde üyelik bilgileri (paket, tutar, tarihler), e-posta içeriği | ABD / AB |
 | Cloudflare | Yönetim panelinin ve Moyo Mercek web sürümünün sayfalarının barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Yetkili ekibin ekranına gelen hesap ve üyelik bilgileri; web sürümünü açtığınızda bağlantı kayıtları (IP adresi, tarayıcı bilgisi); destek e-postasının gönderen adresi, konusu ve içeriği | Küresel |
 | Google (Gmail SMTP) — yalnız test dönemi | Test e-postaları | E-posta adresi, e-posta içeriği | ABD |
 
@@ -755,7 +777,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 
 4.7. **İşletme devri.** Platformun birleşmesi, devri ya da varlık satışı hâlinde verileriniz, aynı amaçlarla ve aynı koruma düzeyiyle devralan tarafa aktarılabilir; sizi önceden bilgilendiririz ve hesabınızı silme hakkınız saklıdır.
 
-4.8. **Yapmadıklarımız.** Verilerinizi satmayız, kiralamayız; reklam ağlarıyla paylaşmayız; profil çıkarıp pazarlama yapmayız; üçüncü taraf analiz ya da izleme aracı kullanmayız; verilerinizi yapay zekâ hizmetine göndermeyiz.
+4.8. **Yapmadıklarımız.** Verilerinizi satmayız, kiralamayız; reklam ağlarıyla paylaşmayız; profil çıkarıp pazarlama yapmayız; Moyo Mercek'te üçüncü taraf analiz ya da izleme aracı kullanmayız (tanıtım sitelerimizde ölçüm aracı yalnız çerez bandında onay verirseniz yüklenir; Tanıtım Siteleri Çerez Politikası); verilerinizi yapay zekâ hizmetine göndermeyiz.
 
 ## 5. Yurt dışına aktarım
 
@@ -777,11 +799,13 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 | Dış takvimden okunan etkinlikler | Okuma aralığı: bugünden 14 gün önce ile 60 gün sonrası; eşitlemede yenilenir |
 | Kod deneme kayıtları (IP dahil) | 15 dakika – 1 gün |
 | Kullanım kayıtları | 25 ay; sonra yalnız kimliksiz toplam |
+| Hata kayıtları (kimliksiz) | En çok 90 gün |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
 | Denetim kaydı | 5 yıl; silinen kullanıcının e-postası kayda yazılmaz |
 | Üyelik ve ödeme olayları | 10 yıl (vergi ve ticaret mevzuatındaki süre) |
 | KVKK başvuruları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl |
+| Raporlarınıza destek açılışlarının kaydı (önceden verdiğiniz izinler ve düzeltme kayıtları dahil) | 3 yıl; kayıt ya da klinik silinince düzeltmenin eski ve yeni değeri boşaltılır |
 
 Süresi dolan veriler Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik'e göre, 6 ayı geçmeyen periyodik imha dönemlerinde silinir, yok edilir ya da anonim hâle getirilir. Hesap silindikten sonra yalnız kanunen saklanması gereken kayıtlar ve değiştirilemez denetim kaydı, sizi doğrudan tanımlayan bilgi (e-posta) çıkarılarak saklama süresince tutulur. Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar.
 
@@ -815,7 +839,7 @@ haklarına sahipsiniz.
 - Moyo Mercek içinden: Hesap › Yasal ve gizlilik › KVKK başvurusu (hesabınıza bağlıdır, kimliğinizi ayrıca kanıtlamanız gerekmez);
 - Moyo Mercek'te kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine (konu: "KVKK başvurusu");
 - kayıtlı elektronik posta (KEP), güvenli elektronik imza ya da mobil imzayla;
-- yazılı olarak `[ADRES]` adresine.
+- yazılı olarak 1.1'de yazan adrese.
 
 9.2. Başvurunuzda adınız soyadınız, (yazılı başvuruda) imzanız, tebligata esas adresiniz ya da e-posta adresiniz ve talep konunuz bulunmalıdır. Kimliğinizi doğrulamak için ek bilgi isteyebiliriz.
 
@@ -836,7 +860,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('kosullar-parentapp', 'v5', 'Moyo Ebeveyn Kullanım Koşulları', '{parent}', true, $md$# Moyo Ebeveyn Kullanım Koşulları
+values ('kosullar-parentapp', 'v6', 'Moyo Ebeveyn Kullanım Koşulları', '{parent}', true, $md$# Moyo Ebeveyn Kullanım Koşulları
 
 ## Kısaca
 
@@ -879,7 +903,7 @@ values ('kosullar-parentapp', 'v5', 'Moyo Ebeveyn Kullanım Koşulları', '{pare
 
 3.2. **Tanı, tedavi ve acil durum.** Moyo sağlık hizmeti sunmaz, tanı koymaz, tedavi önermez; hiçbir gösterge tanı ya da puan değildir. Acil durum ve kriz hizmeti değildir; acil durumda 112 aranır. Moyo sağlık hizmeti, uzaktan sağlık hizmeti ya da tıbbi cihaz değildir; tıbbi bir amaçla tasarlanmamıştır. Kayıtlar ve olay bildirimleri bir uzmana anında ulaşmaz. Moyo uzman istihdam etmez; uzman ile aile arasında aracılık ya da yönlendirme yapmaz. Uzmanların kendi programlarını kurması için şablon sunar.
 
-3.3. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Davranış kaydındaki şiddet derecesi, olay bildirimindeki çocuğun tepkisi ve takip planındaki zorluk bildirimi sizin gözleminizdir.
+3.3. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Davranış kaydındaki şiddet derecesi, olay bildirimindeki çocuğun tepkisi ve takip planındaki zorluk bildirimi sizin gözleminizdir.
 
 3.4. **Moyo'nun içeriği.** Hazır rutinler, öneriler ve ipuçları Moyo'nun hazırladığı içeriktir. Genel bilgilendirmedir, mesleki değerlendirmenin yerini tutmaz. Bu içeriğe dayanılarak verilen kararlardan ve bunların sonuçlarından, yasanın izin verdiği en geniş ölçüde, Moyo sorumlu değildir; kast, ağır kusur ve tüketicinin vazgeçilemez hakları saklıdır. Uzmanınızın kendi yazdığı önerilerin içeriği uzmana aittir.
 
@@ -1040,13 +1064,15 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz.
 
-16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Mesaj içerikleri, fotoğraflar, ses kayıtları ve uzman notlarının metni ekip ekranlarında gösterilmez.
+16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, destek önerileri, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Destek talebinizde ailenizin son 90 günlük rutin, ödül ve davranış kayıtlarına talep numarası ve gerekçeyle, yalnız ailenize kayıtlı bir ebeveynin kayıtlı e-posta adresinden yazdığı talep üzerine bakılabilir; her açılış silinemez kayda geçer. Rutin zorlaştığında size uygulama içinde öneri sunabilmek için ekibimiz çocuğun rutin gidişine (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar; son 12 hafta) adı gösterilmeden, yalnız yaş grubuyla bakabilir; bunu **Aile › Hesap**'tan kapatabilirsiniz (Ebeveyn Aydınlatma Metni 15-b). Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez; uzman kayıtları yalnız uzmanın izniyle açılır ve sizin isteğinizle değiştirilmez.
+
+16.3-a. **Destek yoluyla düzeltme.** Bir kaydınızın düzeltilmesini destek ekibinden isteyebilirsiniz. İstek yazılı olmalı ve hesabınıza kayıtlı e-posta adresinden gelmelidir; kimliğinizi doğrulamak için aynı adrese "Bu talebi siz mi gönderdiniz?" diye sorarız ve onay yanıtınızı bekleriz. Yalnız Gizlilik Politikası 9. bölümde sayılan alanlar düzeltilir; silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Düzeltme kayda geçer ve "destek tarafından düzeltildi" diye işaretlenir. Kendiniz uygulamada düzeltebildiğiniz bilgileri önce oradan düzeltmenizi öneririz.
 
 16.4. **Tanışma yanıtları.** İlk kurulumda verdiğiniz yanıtlar uygulamayı ailenize göre düzenlemek, destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanılır. Tanı ya da ilaç sorulmaz. Yanıtlarınızı kişi bazında ekip ekranında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür. Yanıtlar uzmanla paylaşılmaz. Yanıtlarınızı değiştirmek ya da silmek için uygulamada ayrı bir ekran yoktur; düzeltilmesini ya da silinmesini KVKK başvurusuyla isteyebilirsiniz (14.1).
 
 16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
 
-16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak ve ürünü geliştirmek için işlenir. Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam ya da izleme aracı kullanılmaz.
+16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek ve aileleri kullanım biçimine göre gruplayıp destek önceliği belirlemek için işlenir (aile grupları; fiyat, erişim ya da tanıtım farkı için kullanılmaz). Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü ve platform, sizinle ilişkilendirilmeden kaydedilir. Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam, izleme ya da hata izleme aracı kullanılmaz.
 
 16.7. **Kanuni zorunluluk.** Mahkeme, savcılık ya da yetkili kamu kurumunun usulüne uygun talebi olursa veriler, talep kapsamıyla sınırlı olarak aktarılabilir. Kanun yasaklamıyorsa sizi bilgilendiririz.
 
@@ -1079,7 +1105,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 ### 19. İletişim
 
-İşleten, `[ADRES]`. İletişim (kişisel veri başvuruları dahil): `destek@moyoapp.com.tr`; KVKK başvurusunda konu satırına "KVKK başvurusu" yazmanızı rica ederiz.
+İşleten (kimlik ve adres: 1.1). İletişim (kişisel veri başvuruları dahil): `destek@moyoapp.com.tr`; KVKK başvurusunda konu satırına "KVKK başvurusu" yazmanızı rica ederiz.
 
 ### 20. Son hükümler
 
@@ -1206,7 +1232,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('sozlesme-uzman', 'v5', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clinic}', true, $md$# Moyo Mercek Uzman Hizmet Sözleşmesi
+values ('sozlesme-uzman', 'v6', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clinic}', true, $md$# Moyo Mercek Uzman Hizmet Sözleşmesi
 
 ## Kısaca
 
@@ -1347,7 +1373,7 @@ values ('sozlesme-uzman', 'v5', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clini
 
 ## 9. Uzman kayıtlarının niteliği ve uzman değişiminde aktarım
 
-9.1. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Uzmanın Moyo Mercek'e girdiği notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları ve aile programı, ebeveynin rızasıyla paylaşılan çocuğa ilişkin kayıtlardır. Notlar, hedef değerlendirmeleri ve seans kayıtları aileye gösterilmez; uzmanın aileye açık bıraktığı hedefler, "Aileye gönder" dediği takip planı, gönderdiği rutin ve adım önerileri, ebeveyn kaydına açtığı hedef davranışlar ve aileye gösterilmesini seçtiği randevular ilgili ebeveynlere gösterilir.
+9.1. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Uzmanın Moyo Mercek'e girdiği notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları ve aile programı, ebeveynin rızasıyla paylaşılan çocuğa ilişkin kayıtlardır. Notlar, hedef değerlendirmeleri ve seans kayıtları aileye gösterilmez; uzmanın aileye açık bıraktığı hedefler, "Aileye gönder" dediği takip planı, gönderdiği rutin ve adım önerileri, ebeveyn kaydına açtığı hedef davranışlar ve aileye gösterilmesini seçtiği randevular ilgili ebeveynlere gösterilir.
 
 9.2. **Süreklilik için aktarım.** Ebeveyn çocuğun takibini başka bir uzmana taşıdığında ve açıkça izin verdiğinde, bu kayıtlar sonraki uzmana salt okunur olarak açılabilir. **Uzman bu aktarıma şimdiden izin verir** ve bu izin Veri İşleme Eki'nde Platforma verilmiş bir talimattır.
 
@@ -1375,7 +1401,7 @@ values ('sozlesme-uzman', 'v5', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clini
 
 10.4. **Ücretsiz plan.** Her klinik ücretsiz planla açılır; ödeme bilgisi istenmez. Ücretsiz planda Moyo Mercek'in bütün özellikleri açıktır; sınır, klinikte paylaşımı süren **3 (üç) aile**dir. Aynı ailenin birden çok çocuğu tek aile sayılır; ekip hesabında sınır uzman başına değil, bütün kliniğin toplamıdır. Klinikte 3 aile varken yeni aile daveti gönderilemez; 4. aile için ücretli pakete (Pro ya da Klinik) geçilir. Ücretsiz planda hiçbir ücret alınmaz.
 
-10.5. **Otomatik yenileme ve iptal.** App Store üyelikleri, iptal edilmedikçe her dönem sonunda aynı süre için otomatik yenilenir ve ücret Apple hesabına yansıtılır. Klinik sahibi üyeliğini her zaman Apple hesabının abonelik ayarlarından (iPhone/iPad: Ayarlar › Apple hesabı › Abonelikler) iptal edebilir; yenilemenin durması için iptalin Apple'ın belirlediği süre içinde (bugün dönem bitiminden en az 24 saat önce) yapılması gerekir. İptal, ödenmiş dönemin sonunda geçerli olur. Android sürümünde iptal Google Play'deki abonelik ayarlarından yapılır. Moyo Mercek hesabını silmek üyeliği kendiliğinden iptal etmez.
+10.5. **Otomatik yenileme ve iptal.** App Store üyelikleri, iptal edilmedikçe her dönem sonunda aynı süre için otomatik yenilenir ve ücret Apple hesabına yansıtılır. Klinik sahibi üyeliğini her zaman Apple hesabının abonelik ayarlarından (iPhone/iPad: Ayarlar › Apple hesabı › Abonelikler) iptal edebilir; yenilemenin durması için iptalin Apple'ın belirlediği süre içinde (bugün dönem bitiminden en az 24 saat önce) yapılması gerekir. İptal, ödenmiş dönemin sonunda geçerli olur. Android sürümünde iptal Google Play'deki abonelik ayarlarından yapılır. Moyo Mercek hesabını silmek üyeliği kendiliğinden iptal etmez. Kendiliğinden yenilenecek yıllık üyeliklerde Platform, yenilemeden önce klinik sahibinin Moyo Mercek'e kayıtlı e-posta adresine planı, yenileme tarihini, biliniyorsa son olağan dönemde ödenen tutarı (bilinmiyorsa mağazadaki abonelik sayfasının yolunu) ve iptal ile plan değiştirme yolunu bildiren bir bilgi e-postası gönderir. Bu e-posta bilgi içindir: yenileme için ayrıca onay istenmez, e-postada tanıtım ya da teklif yer almaz. Yenilemede alınacak tutarı mağaza belirler.
 
 10.6. **Elle tanımlanan üyelik ve ek erişim.** Platform; pilot çalışma, kurumsal anlaşma ya da benzeri durumlarda kliniğe yönetim paneli üzerinden süreli üyelik tanımlayabilir. Bu üyeliğin koşulları ve süresi uzmana ayrıca yazılı olarak bildirilir. Platform, kendi takdiriyle bir kliniğe süreli ek erişim de tanıyabilir; bu sürede kliniğin bütün aileleri açıktır. Süre sonunda ücretli pakete geçilmezse klinik madde 10.7'ye göre ücretsiz plana döner.
 
@@ -1429,7 +1455,7 @@ values ('sozlesme-uzman', 'v5', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clini
    - a) girdiği kayıtların ebeveynin izniyle Moyo Ebeveyn'de gösterilmesi; ebeveyn izin verirse adı gizlenerek sonraki uzmana salt okunur açılması (madde 9);
    - b) karşılama anketindeki yanıtlarının kimliksiz toplamlar hâlinde ürün geliştirmede kullanılması;
    - c) verilerinin, hizmetin sunulması için gereken ölçüde, Platformun adına ve talimatıyla çalışan hizmet sağlayıcılara (Ek-2) aktarılması ve bu sağlayıcıların sunucuları yurt dışındaysa sağlayıcıların veri işleme sözleşmelerindeki güvencelere dayanılarak aktarılması (Kurul'un yeterlilik kararı ya da imzalanmış standart sözleşme bulunduğunda ona dayanılır ve standart sözleşme 5 iş günü içinde Kurul'a bildirilir);
-   - ç) Platformun yetkili ekip üyelerinin yalnız destek, güvenlik ve kötüye kullanım incelemesi, üyelik ve ödeme sorunları ile kanuni yükümlülükler için, iki adımlı girişle, gerekçe yazarak ve her erişimi değiştirilemez denetim kaydına geçirerek hesap bilgilerine ve kullanım kayıtlarına erişmesi (not metinleri ekip ekranlarında gösterilmez);
+   - ç) Platformun yetkili ekip üyelerinin yalnız destek, güvenlik ve kötüye kullanım incelemesi, üyelik ve ödeme sorunları ile kanuni yükümlülükler için, iki adımlı girişle, gerekçe yazarak ve her erişimi değiştirilemez denetim kaydına geçirerek hesap bilgilerine ve kullanım kayıtlarına erişmesi; ayrıca Uzmanın bu sözleşmeyle verdiği talimatla, Uzmanın ya da ailenin destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, en yetkili rolün gerekçe yazarak aileye gönderilmiş raporların ailenin kayıtlarından üretilen kısmına bakması ve her açılışın silinemez kayda geçmesi (Veri İşleme Eki 6.1-f; rapor değiştirilmez; Uzmanın notları, seans kayıtları ve rapora yazdığı not ve yorum ekip ekranlarında gösterilmez, Platform bunları açmaz ve düzeltmez);
    - d) kişisel içerik barındırmayan kullanım kayıtlarının hizmetin işleyişini ölçmek, hataları bulmak ve ürünü geliştirmek için işlenmesi;
    - e) yetkili mercilerin usulüne uygun talebi hâlinde verilerin talep kapsamıyla sınırlı olarak aktarılması (kanunen yasak değilse uzman bilgilendirilir);
    - f) Platformun işini devretmesi ya da Moyo'yu bir başkasına devretmesi hâlinde verilerin aynı amaçlarla ve aynı koruma düzeyiyle devralana aktarılması (uzman önceden bilgilendirilir, hesabını silme hakkı saklıdır).
@@ -1488,7 +1514,7 @@ values ('sozlesme-uzman', 'v5', 'Moyo Mercek Uzman Hizmet Sözleşmesi', '{clini
 
 ## 17. Bildirimler ve iletişim
 
-Platform uzmana uygulama içi bildirimle ve kayıtlı e-posta adresine yazar. Platform şu an tanıtım ve kampanya iletisi göndermez; başlarsa bunu yalnız Uzmanın ayrı izniyle yapar, izin kapalı başlar ve Uzman istediği an kapatır. İzin verilirse iletiler kanunun öngördüğü kayıt sistemi (İYS) üzerinden ve her birinde ücretsiz ret yoluyla gönderilir. Hizmetle ilgili bildirimler ve e-postalar (hesap, üyelik, güvenlik, aile paylaşımı) bu izne bağlı değildir. Telefonla (SMS) doğrulama bugün yoktur; açılırsa telefon numarasının nasıl işleneceği önceden ayrıca bildirilir. Uzman Platforma bütün konularda (kişisel veri başvuruları, itirazlar ve ödeme soruları dahil) `destek@moyoapp.com.tr` ve `[ADRES]` (yazılı bildirim) üzerinden ulaşır; KVKK başvurusunda konu satırına "KVKK başvurusu" yazılması istenebilir. Uzman, e-posta adresini güncel tutmakla yükümlüdür.
+Platform uzmana uygulama içi bildirimle ve kayıtlı e-posta adresine yazar. Platform şu an tanıtım ve kampanya iletisi göndermez; başlarsa bunu yalnız Uzmanın ayrı izniyle yapar, izin kapalı başlar ve Uzman istediği an kapatır. İzin verilirse iletiler kanunun öngördüğü kayıt sistemi (İYS) üzerinden ve her birinde ücretsiz ret yoluyla gönderilir. Hizmetle ilgili bildirimler ve e-postalar (hesap, üyelik, güvenlik, aile paylaşımı) bu izne bağlı değildir. Telefonla (SMS) doğrulama bugün yoktur; açılırsa telefon numarasının nasıl işleneceği önceden ayrıca bildirilir. Uzman Platforma bütün konularda (kişisel veri başvuruları, itirazlar ve ödeme soruları dahil) `destek@moyoapp.com.tr` ve 1.1'deki adres (yazılı bildirim) üzerinden ulaşır; KVKK başvurusunda konu satırına "KVKK başvurusu" yazılması istenebilir. Uzman, e-posta adresini güncel tutmakla yükümlüdür.
 
 ## 18. Devir
 
@@ -1498,7 +1524,7 @@ Uzman bu sözleşmeden doğan hak ve yükümlülüklerini Platformun yazılı on
 
 19.1. Bu sözleşmeye Türkiye Cumhuriyeti hukuku uygulanır.
 
-19.2. Uyuşmazlıklarda yetkili mahkeme ve icra daireleri, Hukuk Muhakemeleri Kanunu'nun genel hükümlerine göre belirlenir. Taraflar tacir ya da kamu tüzel kişisi ise `[ADRES]`'in bulunduğu yer mahkemeleri ve icra daireleri yetkilidir (HMK md. 17). Kanunen zorunlu arabuluculuk hükümleri saklıdır.
+19.2. Uyuşmazlıklarda yetkili mahkeme ve icra daireleri, Hukuk Muhakemeleri Kanunu'nun genel hükümlerine göre belirlenir. Taraflar tacir ya da kamu tüzel kişisi ise İşleten'in 1.1'deki adresinin bulunduğu yer mahkemeleri ve icra daireleri yetkilidir (HMK md. 17). Kanunen zorunlu arabuluculuk hükümleri saklıdır.
 
 19.3. Platformun elektronik kayıtları (onay kayıtları, denetim kaydı, sistem kayıtları) uyuşmazlıklarda delil olarak kullanılabilir (HMK md. 193); karşı ispat hakkı saklıdır.
 
@@ -1538,7 +1564,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('veri-isleme-eki', 'v4', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)', '{clinic}', true, $md$# Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)
+values ('veri-isleme-eki', 'v5', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)', '{clinic}', true, $md$# Veri İşleme Eki (Moyo Mercek Uzman Hizmet Sözleşmesi, Ek-1)
 
 ## Kısaca
 
@@ -1560,7 +1586,7 @@ values ('veri-isleme-eki', 'v4', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet S�
 
 1.2. Taraflar:
    - a) **Veri sorumlusu:** Uzmanın çalıştığı klinik. Kliniğin tüzel kişiliği ya da ayrı bir işletmesi varsa o; yoksa klinik sahibi uzman. Tek kişilik klinikte ve uzmanın bireysel hesabında uzmanın kendisi. Ekip üyeleri, veri sorumlusunun yetkisiyle ve onun adına hareket eden kişilerdir. Bu Ek'te kısaca "**Uzman**" denir.
-   - b) **Veri işleyen:** İşleten (Uzman Hizmet Sözleşmesi 1.1; Gizlilik Politikası 1. bölüm), `[ADRES]`. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu Ek'te Platforma yüklenen hak ve yükümlülükler, veri işleyen olarak onu işleten kişiye aittir.
+   - b) **Veri işleyen:** İşleten (kimlik ve adres: Uzman Hizmet Sözleşmesi 1.1 ve Gizlilik Politikası 1. bölüm). "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu Ek'te Platforma yüklenen hak ve yükümlülükler, veri işleyen olarak onu işleten kişiye aittir.
 
 1.3. Kişisel verilere ilişkin konularda bu Ek ile Sözleşme arasında çelişki olursa bu Ek uygulanır.
 
@@ -1572,7 +1598,7 @@ values ('veri-isleme-eki', 'v4', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet S�
    - a) **Uzmanın kendi hesap verisi** (ad, unvan, e-posta, çalıştığı klinikler, üyelik, anket, takvim ayarları, kullanım kayıtları): Platform veri sorumlusudur; Uzman Aydınlatma Metni'ne tabidir.
    - b) **Aile verisi** (ebeveynin ve çocuğun Moyo Ebeveyn ve Moyo Oyun'da oluşturduğu rutinler ve adımlar, atamalar, tamamlamalar, "Yapamam" nedenleri, ebeveyn notları, davranış kayıtları ve ses kayıtları, bildirilen davranış olayları, randevulara verilen yanıtlar, çocuğun profil bilgileri, ebeveyn adları): Platform Moyo Ebeveyn ve Moyo Oyun için veri sorumlusudur. Uzman bu verileri ebeveynin açık rızasıyla ve paylaşım sürdükçe görür; gördüğü veriyi kendi mesleki kaydına geçirmesi ya da rapor ya da ilerleme notu olarak alması bakımından kendisi ayrı veri sorumlusudur.
 
-2.3. **Platformun kendi amaçlarıyla sınırlı işleme.** Platform, uzman kayıtlarının içeriğine bakmadan yalnız sayısal bilgileri (ör. bir klinikte son 30 günde yazılan not, gönderilen öneri sayısı) hizmetin işleyişini ölçmek, destek vermek ve kötüye kullanımı önlemek için kendi meşru menfaatine dayanarak işler; güvenlik ve denetim kayıtlarını ve kanunen tutması gereken kayıtları kendi veri sorumluluğu altında tutar. Bu işleme kimliksizdir ya da uzman kayıtlarının içeriğini kapsamaz.
+2.3. **Platformun kendi amaçlarıyla sınırlı işleme.** Platform, uzman kayıtlarının içeriğine bakmadan yalnız sayısal bilgileri (ör. bir klinikte son 30 günde yazılan not, gönderilen öneri sayısı) hizmetin işleyişini ölçmek, destek vermek ve kötüye kullanımı önlemek için kendi meşru menfaatine dayanarak işler; güvenlik ve denetim kayıtlarını ve kanunen tutması gereken kayıtları kendi veri sorumluluğu altında tutar. Bu işleme kimliksizdir ya da uzman kayıtlarının içeriğini kapsamaz. Uzman kayıtlarının içeriğine destek için erişim bu madde kapsamında değildir; yalnız Uzmanın talimatıyla, 6.1-f'ye göre yapılır.
 
 ## 3. İşlemenin konusu, niteliği, amacı ve süresi
 
@@ -1606,7 +1632,7 @@ values ('veri-isleme-eki', 'v4', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet S�
 | Klinik içi atamalar | Ailenin sorumlu uzmanı ve erişim açılan ekip üyeleri | Uzman, çocuk |
 | Yazar ve zaman bilgisi | Kaydı hangi uzmanın, ne zaman yazdığı | Uzman |
 
-4.3. **Özel nitelikli veri içerebilecek alanlar korunur.** Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri toplamaz ve bu amaçla işlemez. Notlar, hedefler, değerlendirmeler, seans kayıtları ve diğer serbest metin alanlarına yine de böyle bir bilgi yazılabileceği için taraflar bu kayıtların tamamına özel nitelikli veri düzeyinde koruma uygular. Girilen kaydın doğruluğu ve içeriği girene aittir. Serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir; yazılan bilginin sorumluluğu yazandadır. Uzman davet bilgilerine hiçbir sağlık bilgisi yazmaz.
+4.3. **Özel nitelikli veri içerebilecek alanlar korunur.** Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Notlar, hedefler, değerlendirmeler, seans kayıtları ve diğer serbest metin alanlarına yine de böyle bir bilgi yazılabileceği için taraflar bu kayıtların tamamına özel nitelikli veri düzeyinde koruma uygular. Girilen kaydın doğruluğu ve içeriği girene aittir. Serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir; yazılan bilginin sorumluluğu yazandadır. Uzman davet bilgilerine hiçbir sağlık bilgisi yazmaz.
 
 ## 5. Uzmanın (veri sorumlusunun) yükümlülükleri
 
@@ -1631,9 +1657,10 @@ values ('veri-isleme-eki', 'v4', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet S�
    - ç) **Sonraki uzmana aktarım:** Ebeveyn çocuğun takibini başka bir uzmana taşıdığında ve açık rıza verdiğinde (`uzman-gecis-v1`), sona ermiş paylaşımlara ait ve paylaşımın bittiği tarihe kadarki uzman kayıtlarını (notlar, hedefler, değerlendirmeler, rutin ve adım önerileri ve ailenin kararı, takip planı ve uygulama kayıtları) sonraki uzmana **salt okunur** açmak. Bu aktarımda Uzmanın adı, unvanı, kliniği, iletişim ve kimlik bilgileri aktarılmaz; sonraki uzmana yalnız "Önceki uzman n" sıra adı ve dönem (ay) gösterilir; kayıt metinlerinde geçen klinik ve uzman adları ile e-posta ve telefon bilgileri en iyi çabayla gizlenir. Sonraki uzman tablolara doğrudan erişemez, kayıtları değiştiremez ve silemez. Ebeveyn rızasını geri aldığında erişim derhal kapatılır.
    - d) **Ebeveynin kararlarına uyum:** Ebeveyn paylaşımı durdurduğunda Uzmanın o çocuğun aile verisine erişimini derhal kapatmak; ebeveyn hesabını ya da çocuğun profilini sildiğinde o çocuğa bağlı paylaşımı ve uzman kayıtlarını silmek.
    - e) **Hesap silme ve ekipten ayrılma:** Uzman hesabını sildiğinde tek kişilik klinikte bütün uzman kayıtlarını silmek; ekipte başka uzman varsa kayıtları klinikte bırakmak, klinik sahibi hesabını siliyorsa sahipliği en eski üyeye devretmek, ekip üyesi hesabını siliyorsa onun sorumlu olduğu aileleri klinik sahibine bırakmak. Klinik silindiğinde ailenin bildirdiği davranış olaylarını ailede salt okunur bırakmak; hedef davranış tanımını silmek (olayda yalnız davranışın adı kalır). Bir ekip üyesi klinikten ayrıldığında ya da çıkarıldığında kayıtları klinikte bırakmak ve onun o klinikteki erişimini derhal kapatmak.
-   - f) **Destek:** Uzmanın talebi üzerine, yalnız o talebi çözmek için ve kayıt altında hesap ve klinik bilgilerine bakmak. Not metinleri yönetim ekranlarında gösterilmez.
+   - f) **Destek:** Uzmanın talebi üzerine, yalnız o talebi çözmek için ve kayıt altında hesap ve klinik bilgilerine bakmak. Ayrıca Uzman, Platformun en yetkili rolünün; Uzmanın ya da ailenin destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, gerekçe yazarak aileye gönderilmiş raporların ailenin kayıtlarından üretilen kısmını (sayılar, tablolar ve grafikler) görmesine bu Ekle talimat verir. Rapor değiştirilmez. Her açılış silinemez bir kayda geçer ve 3 yıl saklanır; Platform, Uzman istediğinde açılışların listesini (tarih ve neden) verir. Uzmanın notları, seans kayıtları ve rapora yazdığı not ve yorum ("Uzmanınızın notu", "Uzmanınızın yorumu") yönetim ekranlarında gösterilmez; Platform bunları açmaz ve düzeltmez. Ailenin isteğiyle uzman kaydı değiştirilmez; böyle bir istek Uzmana iletilir (madde 5.6 ve 11).
    - g) **Üyelik bitince:** Sözleşme md. 10.7, 10.12 ve 14.4'e göre kliniği ücretsiz plana döndürmek ve kilitli ailelerin kayıtlarına erişimi kapatmak; kayıtları silmeden, klinik ya da Uzmanın hesabı silinene kadar tutmak; ücretli paket alınınca erişimi yeniden açmak.
    - ğ) **Takvim aboneliği:** Uzman takvim aboneliği bağlantısı oluşturursa, seanslarının zamanını ve türünü (Uzman seçerse ailenin baş harfini de) bu bağlantıyı kullanan takvim hizmetine iletmek; Uzman bağlantıyı yenilediğinde ya da kapattığında eski bağlantıdan iletimi durdurmak. Ailenin adı bu bağlantıdan iletilmez.
+   - h) **Hizmetin izlenmesi:** hizmetin çalıştığını, hızını ve hatalarını izlemek için uzman kayıtları üzerinde otomatik teknik işlemler yapmak (ör. kaydın yazılıp yazılmadığı, boyutu, işlem süresi, hata kodu). Bu işlemlerde kayıt içeriği hiçbir kişiye gösterilmez, içerikten kişiye bağlı bir sonuç saklanmaz; içerik ürün geliştirme, istatistik ya da yapay zekâ eğitimi için kullanılmaz.
 
 6.2. **Ek talimatlar.** Uzman ek talimatlarını Moyo Mercek'teki ayarlar ve araçlarla ya da yazılı olarak (`destek@moyoapp.com.tr`) verir. Platform, bir talimatın mevzuata aykırı olduğunu düşünürse bunu Uzmana derhal bildirir ve aykırılık giderilene kadar o talimatı uygulamayabilir.
 
@@ -1643,7 +1670,7 @@ values ('veri-isleme-eki', 'v4', 'Veri İşleme Eki (Moyo Mercek Uzman Hizmet S�
 
 7.2. **Kendi amaçları için kullanmama.** Platform uzman kayıtlarını satmaz, kiralamaz; reklam, pazarlama, profil çıkarma ya da yapay zekâ modeli eğitimi için kullanmaz; madde 2.3 dışında kendi amaçları için işlemez.
 
-7.3. **Gizlilik taahhüdü olan personel.** Platform uzman kayıtlarına ya da bunları barındıran sistemlere erişebilecek çalışanlarını ve yetkili ekip üyelerini yazılı gizlilik taahhüdüyle bağlar; erişimi rolle (sahip, finans, destek, izleyici) ve işin gerektirdiği ölçüyle sınırlar. Yönetim panelinde iki adımlı doğrulama zorunludur, her değişiklik gerekçe yazılarak yapılır ve silinemez denetim kaydına geçer; not metinleri, mesaj içerikleri, fotoğraflar ve ses kayıtları yönetim ekranlarında gösterilmez.
+7.3. **Gizlilik taahhüdü olan personel.** Platform uzman kayıtlarına ya da bunları barındıran sistemlere erişebilecek çalışanlarını ve yetkili ekip üyelerini yazılı gizlilik taahhüdüyle bağlar; erişimi rolle (sahip, finans, destek, izleyici) ve işin gerektirdiği ölçüyle sınırlar. Yönetim panelinde iki adımlı doğrulama zorunludur, her değişiklik gerekçe yazılarak yapılır ve silinemez denetim kaydına geçer; not metinleri (6.1-f'deki izin dışında), mesaj içerikleri, fotoğraflar ve ses kayıtları yönetim ekranlarında gösterilmez.
 
 7.4. **Güvenlik tedbirleri.** Platform, KVKK md. 12 ve Kurul'un rehberine uygun olarak Ek-A'daki teknik ve idari tedbirleri alır ve teknolojinin gelişimine göre günceller. Taraflar, KVKK md. 12/2 uyarınca veri işleyenin işlediği veriler bakımından güvenlik tedbirlerinin alınmasından birlikte sorumludur; bu sorumluluk sözleşmeyle kaldırılamaz.
 
@@ -1760,7 +1787,7 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 | Tedbir | Nasıl | Durum |
 |---|---|---|
 | Rol ve yetki | Yönetim panelinde roller (sahip, finans, destek, izleyici); her değişiklik gerekçeli | var |
-| İçerik gizliliği | Not metni, mesaj içeriği, fotoğraf ve ses kaydı yönetim ekranlarında yok; ebeveynin tanışma yanıtlarını kişi bazında yalnız sahip rolü gerekçe yazarak görür, öteki roller yalnız kimliksiz toplamları | var |
+| İçerik gizliliği | Not metni (Uzmanın 6.1-f'deki süreli izni dışında), mesaj içeriği, fotoğraf ve ses kaydı yönetim ekranlarında yok; ebeveynin tanışma yanıtlarını kişi bazında yalnız sahip rolü gerekçe yazarak görür, öteki roller yalnız kimliksiz toplamları | var |
 | Gizlilik taahhütnamesi | Yetkili ekip üyeleri ve çalışanlardan yazılı taahhüt | yapılacak |
 | Farkındalık eğitimi | Yetkili ekip için KVKK ve güvenlik eğitimi | yapılacak |
 | Veri ihlali prosedürü | Tespit, değerlendirme, uzmana bildirim (en geç 24 saat), Kurul'a 72 saat, kayıt | yapılacak |
@@ -1789,7 +1816,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('acik-riza-metinleri', 'v4', 'Moyo Ebeveyn Açık Rıza Metinleri', '{parent,web}', false, $md$# Moyo Ebeveyn Açık Rıza Metinleri
+values ('acik-riza-metinleri', 'v5', 'Moyo Ebeveyn Açık Rıza Metinleri', '{parent,web}', false, $md$# Moyo Ebeveyn Açık Rıza Metinleri
 
 ## Kısaca
 
@@ -1833,6 +1860,7 @@ Rıza cümlesindeki "açık rıza" sözcükleri altı çizili bir bağlantıdır
 > - **Uzman ne yapabilir:** bu kayıtları değiştiremez; sana öneri, takip planı, randevu ve rapor gönderebilir. Önerileri eklemek senin kararın.
 > - **Paylaşımı durdurma:** istediğin an Uzmanım bölümünden durdurabilirsin; erişim hemen biter, uzmanın kendi notları onda kalır.
 > - **Uzmanın kimliği:** Moyo uzmanın kimliğini ve mesleki yetkisini doğrulamaz; davet edenin uzmanın olduğundan emin ol. (Davetsiz eklemede son cümle çıkar.)
+> - **Moyo ekibi:** uzmanının sana gönderdiği raporların senin kayıtlarından üretilen kısmını (sayılar, tablolar ve grafikler) en yetkili ekip üyemiz; senin ya da uzmanının destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, uzmanının talimatıyla ve gerekçe yazarak açabilir; her açılış silinemez bir kayda geçer. Uzmanının notları, seans kayıtları ve rapora yazdığı not ve yorum ekibimize gösterilmez. Bu bilgi rızanın parçası değildir; ayrıntısı Ebeveyn Aydınlatma Metni 5.9'dadır.
 
 ### 1.2 Ekranda gösterilecek metin
 
@@ -1842,9 +1870,15 @@ Açık rıza cümlesi (ekranda açık duran tek rıza metni):
 
 > *[Çocuğun adı, tamlayan ekiyle] takibi için Takip Bilgileri'ni [uzman adı] ve kliniğiyle paylaşmaya **açık rıza** veriyorum.*
 
-Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". "Takip Bilgileri" ve "açık rıza" sözcüklerinin ikisi de 1.1'deki ayrıntıyı açar.
+Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". Cümledeki altı çizili "açık rıza" sözcüğü 1.1'deki ayrıntıyı açar; "Takip Bilgileri" düz yazıdır, tanımı aynı ayrıntıdadır (Oguz kararı 24 Aralık 2026).
 
 Bu cümle konuyu (çocuğun takibi için paylaşım), kapsamı (tanımlı ve kapalı Takip Bilgileri) ve alıcıyı (adı yazılı uzman ve kliniği) kendi içinde söyler (KVKK md. 3/1-a); kapsamın tamamı onaydan önce bir dokunuşta açıktır.
+
+Bilgi satırı (rıza cümlesinden ayrı, daha küçük yazıyla; onay kutusuna ve düğmeye bağlı değildir; Oguz isteği 26 Aralık 2026):
+
+> Moyo ekibi destek, hata giderme, güvenlik ve kanuni yükümlülük için uzmanının sana gönderdiği raporları açabilir; her açılış kayda geçer.
+
+Satırdaki amaçlar tam listedir; "gibi", "vb." ya da "gerekli durumlarda" yazılmaz (Aydınlatma Yükümlülüğü Tebliği md. 5/1-g: amaç belirli olmalı, başka amaçlar için de işlenebileceği kanaatini uyandıran ifade kullanılmaz). Bu erişim ailenin rızasına değil uzmanın talimatına dayanır (Uzman Hizmet Sözleşmesi 13.4-ç, Veri İşleme Eki 6.1-f); bu yüzden satır rıza cümlesine katılmaz, bilgi olarak durur (Tebliğ md. 5/1-f; Kurul 2026/347). Ayrıntısı 1.1'deki "Moyo ekibi" maddesidir.
 
 ### 1.3 Onay kutusu ve düğmeler
 
@@ -1906,7 +1940,7 @@ Kutu boş bırakılırsa yeni uzmanla paylaşım yine olur (1. bölüm), ama ön
 ---
 
 ## 3. Tanışmadaki sorular
-| Anahtar | tanisma-yanitlari-v1 | Sürüm | v1 | Durum | Taslak (ekran Moyo'da hazırlanıyor; Oguz kararı 24 Aralık 2026: C seçeneği) |
+| Anahtar | tanisma-yanitlari-v1 | Sürüm | v1 | Durum | Yürürlükte |
 | Nerede | Moyo Ebeveyn › ilk kurulum › tanışma, bu dokuz sorudan hemen önce (bir kez) | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
 
 ### 3.1 Kapsam
@@ -1938,7 +1972,20 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 - **"Atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
 - **Geri alma:** Aile › Hesap. Rızaya bağlı yanıtlar silinir; daha sonra yeniden onay verilirse sorular yeniden sorulabilir.
-- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır (`intake_consents`, ortak PR 473). Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
+- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır.  Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
+
+---
+
+
+## 4. Bu bölüm kaldırıldı
+
+Çocuğun rutin gidişine destek önerileri için bakılması açık rızaya dayanmaz; meşru menfaate dayanır ve Moyo Ebeveyn'de **Aile › Hesap**'tan kapatılabilir (Ebeveyn Aydınlatma Metni 15-b). Başka bir dayanağı olan işleme için açık rıza istenmez.
+
+---
+
+## 5. Bu bölüm kaldırıldı
+
+Davranış kayıtlarına ve olay bildirimlerine yazılanlar istatistik için okunmaz; bu yüzden ayrı bir izin de istenmez (Oguz kararı 26 Aralık 2026, şimdilik). Davranış kayıtlarının yalnız sayısı, saati ve şiddeti kimliksiz toplamlara girer (Ebeveyn Aydınlatma Metni 7-b). Yazılar ileride okunmak istenirse önce bu bölüm yeni bir anahtarla yazılır ve izin ayrıca istenir.
 
 ---
 $md$)
@@ -1947,7 +1994,7 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('cerez-clinicapp-web', 'v4', 'Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası', '{clinic,web}', false, $md$# Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası
+values ('cerez-clinicapp-web', 'v5', 'Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası', '{clinic,web}', false, $md$# Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası
 
 ## Kısaca
 
@@ -1963,7 +2010,7 @@ values ('cerez-clinicapp-web', 'v4', 'Moyo Mercek ve Moyo Ebeveyn Web Çerez Pol
 
 ## 1. Kapsam ve veri sorumlusu
 
-1.1. Bu politika, İşleten ("biz"; `[ADRES]`; Moyo'yu işleten gerçek kişi, kimlik bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Moyo Mercek'in ve Moyo Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+1.1. Bu politika, İşleten ("biz"; Moyo'yu işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Moyo Mercek'in ve Moyo Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 1.2. Moyo Mercek'in ve Moyo Ebeveyn'in telefon ve tablet uygulamaları tarayıcı çerezi kullanmaz; uygulama içindeki veri saklama Uzman Aydınlatma Metni'nde ([Moyo Mercek Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) ve Moyo Ebeveyn Aydınlatma Metni'nde ([Moyo Ebeveyn Aydınlatma Metni](/yasal/aydinlatma-ebeveyn)) anlatılmıştır. Aile davet bağlantısının açılış sayfası (ebeveynlere yönelik) bu politikanın kapsamında değildir; bugünkü hâliyle çerez ya da tarayıcı depolaması kullanmaz. Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr`, `mercek.moyoapp.com.tr`) **Tanıtım Siteleri Çerez Politikası**'ndadır (`cerez-tanitim`).
 
@@ -1988,6 +2035,7 @@ values ('cerez-clinicapp-web', 'v4', 'Moyo Mercek ve Moyo Ebeveyn Web Çerez Pol
 | Sayıların gösterim biçimi (`clinic.count.v1`): yüzde ya da kesir | Yerel depolama | Sayıları seçtiğiniz biçimde göstermek; kişiyi tanıtmaz | Siz silene kadar | Birinci taraf | Zorunlu (sizin seçiminiz) |
 | Gizlenen öneriler (`clinic.rec.hidden.v1.<paylaşım kimliği>`): "Gösterme" dediğiniz önerilerin anahtarları ve tarihleri | Yerel depolama | Gizlediğiniz öneriyi yeniden göstermemek | 90 gün sonra dikkate alınmaz; siz silene kadar cihazda kalır | Birinci taraf | Zorunlu (sizin seçiminiz) |
 | Google ya da Apple ile yeniden doğrulama (`clinic.google.delete.v1`, `clinic.google.done.v1`): hesap kimliği ve zaman | Yerel depolama | Şifresiz hesapta hesabı silerken sağlayıcıya gidip dönen doğrulamayı tamamlamak (güvenlik) | 5 dakika sonra geçersiz; doğrulama penceresi kapanınca ya da hesap silinince temizlenir | Birinci taraf | Zorunlu |
+| Gönderilmeyi bekleyen hata kayıtları (`clinic.errors.v1`): hatanın türü, ekran adı, uygulama sürümü ve platform; hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yok | Yerel depolama | Bağlantı yokken oluşan hata kaydını sonra kendi sunucumuza göndermek; kişiyi tanıtmaz | Gönderilince silinir; gönderilemezse kısa süre sonra kendiliğinden silinir; hata kaydı kapatılınca silinir | Birinci taraf | Kişisel veri içermez (hata düzeltme) |
 
 Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işaretler yalnız rastgele kimlikler ve zaman bilgisi içerir. Uzman kayıtları ve aile verisi tarayıcınızda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır. Kullanım ölçümünün oturum kimliği yalnız sayfa açıkken bellekte tutulur, tarayıcıya yazılmaz.
 
@@ -1998,6 +2046,7 @@ Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işa
 | Oturum bilgisi (`sb-<proje>-auth-token`) ve e-posta bağlantısı doğrulama kodu (`sb-<proje>-auth-token-code-verifier`) | Yerel depolama | 3.1'deki ilk iki satırla aynı | 3.1'deki ilk iki satırla aynı | Birinci taraf | Zorunlu |
 | Kayıt sırasında bekleyen bilgiler: girdiğiniz davet ya da misafir kodu (`pending-invite`, `pending-clinic-invite`, `pending-guest-code`), kayıtta onayladığınız metin sürümleri (`legal-signup`), kayıttan sonraki ilk açılış işareti (`after-signup`) | Yerel depolama | Kaydınızı ve daveti e-posta doğrulamasından sonra tamamlamak | İş bitince ya da çıkış yapınca silinir | Birinci taraf | Zorunlu |
 | Görünüm tercihi (`moyo.appearance.v1`) ve ekran işaretleri: gösterilen tanıtım ve ipuçları, kapattığınız duyuru, açık bıraktığınız bölüm (`onboarding-v1`, `intro-rewards-v2`, `hint-plus-longpress-v2`, `hint-reward-new`, `tip-review-detail`, `first-approval-seen`, `banner-dismissed`, `sessions-open` ve hesap kimliğiyle tutulan benzer işaretler) | Yerel depolama | Ekranı sizin bıraktığınız gibi açmak; kapattığınız ipucunu yeniden göstermemek. Bu kayıtlar kişisel içerik taşımaz ve sunucuya gitmez | Siz silene kadar | Birinci taraf | Zorunlu (sizin yaptığınız seçimin hatırlanması) |
+| Gönderilmeyi bekleyen hata kayıtları (`app-errors`): hatanın türü, ekran adı, uygulama sürümü ve platform; hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yok | Yerel depolama | Bağlantı yokken oluşan hata kaydını sonra kendi sunucumuza göndermek; kişiyi tanıtmaz | Gönderilince silinir; gönderilemezse kısa süre sonra kendiliğinden silinir; hata kaydı kapatılınca silinir | Birinci taraf | Kişisel veri içermez (hata düzeltme) |
 
 Moyo Ebeveyn web'de de aile verisi, mesaj ya da not tarayıcıda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır.
 
@@ -2013,9 +2062,11 @@ Moyo Ebeveyn web'de de aile verisi, mesaj ya da not tarayıcıda kalıcı olarak
 
 4.2. **Kullanım ölçümü:** Hangi ekranın ve özelliğin kullanıldığını, sürüm ve platform bilgisini, içerik ve serbest metin yazmadan, **kendi sunucumuzda** ve hesabınıza bağlı olarak kaydederiz (Uzman Aydınlatma Metni, kullanım kayıtları). Bu ölçüm için tarayıcınıza izleme çerezi yerleştirilmez ve üçüncü taraf bir araç kullanılmaz.
 
+4.3. **Hata kaydı:** Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü ve platform, sizinle ilişkilendirilmeden kendi sunucumuza gönderilir; bağlantı yoksa gönderilene kadar tarayıcınızın yerel deposunda kısa süre bekler (3.1 ve 3.2). Hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz; üçüncü taraf hata izleme aracı kullanılmaz.
+
 ## 5. Hukuki sebep ve onay
 
-5.1. Kullandığımız depolamanın tamamı, açıkça talep ettiğiniz hizmetin (web sürümüne giriş yapıp çalışmanın) sunulması için zorunludur. Bu depolama yoluyla yapılan işleme KVKK md. 5/2-c (sözleşmenin ifası) ve md. 5/2-f (meşru menfaat: hesabın ve verinin güvenliği) hukuki sebeplerine dayanır.
+5.1. Kullandığımız depolamanın tamamı, açıkça talep ettiğiniz hizmetin (web sürümüne giriş yapıp çalışmanın) sunulması için zorunludur. Hata kaydının bekleme alanı (4.3) ise kişisel veri içermez; kimseyle ilişkilendirilmediği için onay gerektirmez. Bu depolama yoluyla yapılan işleme KVKK md. 5/2-c (sözleşmenin ifası) ve md. 5/2-f (meşru menfaat: hesabın ve verinin güvenliği) hukuki sebeplerine dayanır.
 
 5.2. KVKK Kurumu'nun çerez rehberine göre zorunlu çerezler için açık rıza aranmaz; ancak aydınlatma yapılır. Bu politika bu amaçla sunulur; bağlantısı giriş, kayıt ve Hesap sayfalarının alt bilgisinde her zaman görünür.
 

@@ -1,5 +1,5 @@
 # Moyo Ebeveyn Açık Rıza Metinleri
-| Anahtar | — (her rıza kendi anahtarıyla: `uzman-paylasim-v2`, `uzman-gecis-v1`) | Sürüm | v4 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v3 yayında) |
+| Anahtar | — (her rıza kendi anahtarıyla: `uzman-paylasim-v3`, `uzman-gecis-v1`, `tanisma-yanitlari-v1`) | Sürüm | v5 | Durum | Taslak (25 Aralık 2026: 4. bölüm kaldırıldı, 5. bölüm eklendi; 26 Aralık 2026: 5. bölüm kaldırıldı (davranış yazıları okunmaz), 1. bölüme Moyo ekibi bilgi satırı; v4 yayımlanmadı, v3 yayında) |
 | Nerede | Moyo Ebeveyn (ParentApp): uzman davet ekranı, çocuk seçme ekranı ve Uzmanım bölümü | Dayanak | KVKK md. 3/1-a (açık rıza tanımı), md. 4, 5/1, 6/3-a, 10, 11; Aydınlatma Yükümlülüğü Tebliği (aydınlatma ile rıza ayrı yapılır); Kurul'un açık rıza rehberi |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §3. Kaynak maddeler: `sozlesme/hukuk_notlari.md` B (ürün adı ve iş nesnesi adı dışında aynen korundu), E, F, I4–I5; akışlar `sozlesme/akislar.md` 5.3, 10, 11. Ekran metinleri uygulamanın diliyle ("sen"), rıza cümleleri birinci tekil şahısla (B'deki gibi) yazıldı. Hukuki görüş değildir.
@@ -52,6 +52,7 @@ Rıza cümlesindeki "açık rıza" sözcükleri altı çizili bir bağlantıdır
 > - **Uzman ne yapabilir:** bu kayıtları değiştiremez; sana öneri, takip planı, randevu ve rapor gönderebilir. Önerileri eklemek senin kararın.
 > - **Paylaşımı durdurma:** istediğin an Uzmanım bölümünden durdurabilirsin; erişim hemen biter, uzmanın kendi notları onda kalır.
 > - **Uzmanın kimliği:** Moyo uzmanın kimliğini ve mesleki yetkisini doğrulamaz; davet edenin uzmanın olduğundan emin ol. (Davetsiz eklemede son cümle çıkar.)
+> - **Moyo ekibi:** uzmanının sana gönderdiği raporların senin kayıtlarından üretilen kısmını (sayılar, tablolar ve grafikler) en yetkili ekip üyemiz; senin ya da uzmanının destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, uzmanının talimatıyla ve gerekçe yazarak açabilir; her açılış silinemez bir kayda geçer. Uzmanının notları, seans kayıtları ve rapora yazdığı not ve yorum ekibimize gösterilmez. Bu bilgi rızanın parçası değildir; ayrıntısı Ebeveyn Aydınlatma Metni 5.9'dadır.
 
 ### 1.2 Ekranda gösterilecek metin
 
@@ -61,9 +62,15 @@ Açık rıza cümlesi (ekranda açık duran tek rıza metni):
 
 > *[Çocuğun adı, tamlayan ekiyle] takibi için Takip Bilgileri'ni [uzman adı] ve kliniğiyle paylaşmaya **açık rıza** veriyorum.*
 
-Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". "Takip Bilgileri" ve "açık rıza" sözcüklerinin ikisi de 1.1'deki ayrıntıyı açar.
+Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". Cümledeki altı çizili "açık rıza" sözcüğü 1.1'deki ayrıntıyı açar; "Takip Bilgileri" düz yazıdır, tanımı aynı ayrıntıdadır (Oguz kararı 24 Aralık 2026).
 
 Bu cümle konuyu (çocuğun takibi için paylaşım), kapsamı (tanımlı ve kapalı Takip Bilgileri) ve alıcıyı (adı yazılı uzman ve kliniği) kendi içinde söyler (KVKK md. 3/1-a); kapsamın tamamı onaydan önce bir dokunuşta açıktır.
+
+Bilgi satırı (rıza cümlesinden ayrı, daha küçük yazıyla; onay kutusuna ve düğmeye bağlı değildir; Oguz isteği 26 Aralık 2026):
+
+> Moyo ekibi destek, hata giderme, güvenlik ve kanuni yükümlülük için uzmanının sana gönderdiği raporları açabilir; her açılış kayda geçer.
+
+Satırdaki amaçlar tam listedir; "gibi", "vb." ya da "gerekli durumlarda" yazılmaz (Aydınlatma Yükümlülüğü Tebliği md. 5/1-g: amaç belirli olmalı, başka amaçlar için de işlenebileceği kanaatini uyandıran ifade kullanılmaz). Bu erişim ailenin rızasına değil uzmanın talimatına dayanır (Uzman Hizmet Sözleşmesi 13.4-ç, Veri İşleme Eki 6.1-f); bu yüzden satır rıza cümlesine katılmaz, bilgi olarak durur (Tebliğ md. 5/1-f; Kurul 2026/347). Ayrıntısı 1.1'deki "Moyo ekibi" maddesidir.
 
 ### 1.3 Onay kutusu ve düğmeler
 
@@ -88,7 +95,7 @@ Bu cümle konuyu (çocuğun takibi için paylaşım), kapsamı (tanımlı ve kap
 <!-- iç -->
 ### 1.6 Kayıt ve sürüm
 
-`clinic_links.consent_version`, `consent_by`, `consent_at`. 24 Aralık 2026'dan sonra verilen onaylar `uzman-paylasim-v2` adıyla kaydedilir (Moyo davet ekranı; önceki onaylar v1 adıyla kalır). v2'de ekranda yalnız 1.2'deki tek cümle, veli onay kutusu, "Onayla ve paylaş" düğmesi, ret cümlesi ve "Bu davet bana ait değil" bağlantısı açık durur; "Takip Bilgileri" ve "açık rıza" sözcükleri 1.1'deki ayrıntıyı açar (Oguz kararı 24 Aralık 2026: ayrı "Ayrıntılı liste" satırı yok, kısa bilgi kutusu ve uyarı ayrıntıya taşındı). v2 henüz canlıda olmadığı için bu son biçim de v2 adıyla kaydedilir. Uygulamadaki karşılığı parent-app `src/data/clinicTexts.ts` (`shareConsent`, `shareDetails`); 1.1, Ebeveyn Aydınlatma Metni 5.3 ve Uzman Hizmet Sözleşmesi 7.5 aynı listeyi söyler.
+`clinic_links.consent_version`, `consent_by`, `consent_at`. 24 Aralık 2026'dan sonra verilen onaylar `uzman-paylasim-v2` adıyla kaydedilir (Moyo davet ekranı; önceki onaylar v1 adıyla kalır). v2'de ekranda yalnız 1.2'deki tek cümle, veli onay kutusu, "Onayla ve paylaş" düğmesi, ret cümlesi ve "Bu davet bana ait değil" bağlantısı açık durur; altı çizili "açık rıza" sözcüğü 1.1'deki ayrıntıyı açar (Oguz kararı 24 Aralık 2026: yalnız bu sözcük; ayrı "Ayrıntılı liste" satırı yok, kısa bilgi kutusu ve uyarı ayrıntıya taşındı). v2 henüz canlıda olmadığı için bu son biçim de v2 adıyla kaydedilir. 26 Aralık 2026: 1.2'ye Moyo ekibi bilgi satırı ve 1.1'e "Moyo ekibi" maddesi eklendi; ekrandaki metin değiştiği için bundan sonraki onaylar `uzman-paylasim-v3` adıyla kaydedilir. v1 ve v2 onayları geçerli kalır, yeniden onay istenmez: rızanın konusu, kapsamı (Takip Bilgileri) ve alıcısı değişmedi, eklenen satır bilgidir. Uygulamadaki karşılığı parent-app `src/data/clinicTexts.ts` (`shareConsent`, `shareDetails`); 1.1, Ebeveyn Aydınlatma Metni 5.3 ve Uzman Hizmet Sözleşmesi 7.5 aynı listeyi söyler.
 
 <!-- /iç -->
 ---
@@ -137,7 +144,7 @@ Kutu boş bırakılırsa yeni uzmanla paylaşım yine olur (1. bölüm), ama ön
 ---
 
 ## 3. Tanışmadaki sorular
-| Anahtar | tanisma-yanitlari-v1 | Sürüm | v1 | Durum | Taslak (ekran Moyo'da hazırlanıyor; Oguz kararı 24 Aralık 2026: C seçeneği) |
+| Anahtar | tanisma-yanitlari-v1 | Sürüm | v1 | Durum | Yürürlükte |
 | Nerede | Moyo Ebeveyn › ilk kurulum › tanışma, bu dokuz sorudan hemen önce (bir kez) | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
 
 ### 3.1 Kapsam
@@ -169,9 +176,23 @@ Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında
 
 - **"Atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
 - **Geri alma:** Aile › Hesap. Rızaya bağlı yanıtlar silinir; daha sonra yeniden onay verilirse sorular yeniden sorulabilir.
-- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır (`intake_consents`, ortak PR 473). Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
+- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır. <!-- iç -->(`intake_consents`, ortak PR 473)<!-- /iç --> Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
 
 ---
+
+
+## 4. Bu bölüm kaldırıldı
+
+Çocuğun rutin gidişine destek önerileri için bakılması açık rızaya dayanmaz; meşru menfaate dayanır ve Moyo Ebeveyn'de **Aile › Hesap**'tan kapatılabilir (Ebeveyn Aydınlatma Metni 15-b). Başka bir dayanağı olan işleme için açık rıza istenmez.
+
+---
+
+## 5. Bu bölüm kaldırıldı
+
+Davranış kayıtlarına ve olay bildirimlerine yazılanlar istatistik için okunmaz; bu yüzden ayrı bir izin de istenmez (Oguz kararı 26 Aralık 2026, şimdilik). Davranış kayıtlarının yalnız sayısı, saati ve şiddeti kimliksiz toplamlara girer (Ebeveyn Aydınlatma Metni 7-b). Yazılar ileride okunmak istenirse önce bu bölüm yeni bir anahtarla yazılır ve izin ayrıca istenir.
+
+---
+
 
 ## Avukata notlar
 

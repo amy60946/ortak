@@ -3,7 +3,7 @@
 | Nerede | İşletme içi. VERBİS kaydı gerekirse kayıt bu tablodan doldurulur (veri kategorisi, amaç, hukuki sebep, kişi grubu, alıcı grubu, yurt dışı aktarım, süre, tedbir) | Dayanak | KVKK md. 4, 5, 6, 8, 9, 10, 12, 16; Veri Sorumluları Sicili Hakkında Yönetmelik; benzeri GDPR md. 30 (işleme faaliyetleri kaydı) |
 
 > İç not — 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Ürün adları: Moyo Ebeveyn (ParentApp), Moyo Oyun (GameApp / Pofi Adası), Moyo Mercek (ClinicApp). Veri sorumlusu gerçek kişi `[AD SOYAD]` (`00-olgular.md` §1). Terim: "özel nitelikli veri içerebilecek kayıtlar" (`hukuk_notlari.md` M.2); kesin "sağlık verisi" nitelendirmesi yapılmaz.
-> 20 Kasım 2026 (ikinci tur): kullanıcının konumu (A.2): kayıtlar ebeveynin uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır, Moyo özel nitelikli veri toplamaz; K6/K7 başlıklarındaki terim koruma ağını (ek koruma, uzmanla paylaşımda açık rıza) gösterdiği için kaldı. K7 veri sorumlusu kararı (A.4) ve K9 (belge yükleme kullanılmıyor, B.7) işlendi; saklama süreleri `42`'de dolduruldu. Tablo listesi değişmedi.
+> 20 Kasım 2026 (ikinci tur): kullanıcının konumu (A.2): kayıtlar ebeveynin uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır, Moyo özel nitelikli veri istemez; K6/K7 başlıklarındaki terim koruma ağını (ek koruma, uzmanla paylaşımda açık rıza) gösterdiği için kaldı. K7 veri sorumlusu kararı (A.4) ve K9 (belge yükleme kullanılmıyor, B.7) işlendi; saklama süreleri `42`'de dolduruldu. Tablo listesi değişmedi.
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`): K11 ve `guest_passes`, `referral_rewards`, `trial_history` satırları. 8 Aralık 2026: K11'den e-posta özeti çıktı (kayıt tutulmuyor).
 > 12 Aralık 2026: Android sürümü için Google (G) alıcısı, tanıtım sitesi ziyaretçisi (Z) ve K16 tanıtım sitesi ölçümü eklendi (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/46-veri-envanteri.md). Sürüm v1 kaldı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (`supabase/proposed/20261214120000_push_without_expo.sql`); X alıcısı çıktı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v1 kaldı.
@@ -39,7 +39,7 @@ Yurt dışı: Supabase Frankfurt, Almanya (AB; Türkiye dışı); A, R, M, G ABD
 | K14 | Hukuki işlemler | E, U, (Ç veli eliyle) | yasal metin onay kaydı (rastgele kimlikle), KVKK başvuruları (yanıt e-postası dahil) | İspat, başvuruların yanıtlanması | md. 5/2-ç hukuki yükümlülük; md. 5/2-e hakkın tesisi | C | 23, 24 |
 | K15 | Destek talepleri | E, U (formda yetişkin beyanıyla), `destek@`'e yazan herkes | e-posta, isteğe bağlı ad, uygulama, konu, mesaj, ekibin iç notu; destek kutusu önerisiyle (`migrations/20261122100000_support_inbox.sql`, uygulanınca): `destek@`'e gelen e-postanın gönderen adı ve adresi, konu satırı, düz metni (en çok 20 000 karakter), Message-ID'si, gönderen doğrulama sonucu (SPF/DKIM/DMARC), eklerin yalnız adı, boyutu ve türü (ek içeriği saklanmaz), ekibin yanıtları ve otomatik "alındı" yanıtı | Talebin yanıtlanması | md. 5/2-c (kullanıcıysa) / md. 5/2-f; KVKK başvurusu niteliğindeyse md. 5/2-ç | C (form sayfası; gelen e-posta Email Routing ve panelin Worker'ından geçer), M (yanıtlar ve otomatik yanıt; ekibe giden uyarıda içerik yok) | 25 |
 | K16 | Tanıtım sitesi ölçümü | Z | yalnız çerez onayı verilirse: `_ga`, `_fbp` çerezleri ve sayfa görüntüleme bilgisi (**şu an yüklenmez**; ölçüm kimlikleri derlemede verilmedi). Onay seçimi ziyaretçinin tarayıcısında kalır, bize gelmez | Ziyaret ve reklam ölçümü | md. 5/1 açık rıza (çerez onayı); yurt dışı aktarım dayanağı avukatta (A2) | GA, MP | çerez süreleri `47` |
-| — | Kişisel veri içermeyenler | — | katalog ve ayarlar, anonim günlük kullanım toplamları, imha kaydı (yalnız sayı) | İşletme | — | — | 27 |
+| — | Kişisel veri içermeyenler | — | katalog ve ayarlar, anonim günlük kullanım toplamları, imha kaydı (yalnız sayı), hata kaydı ve cihazdaki gönderim kuyruğu (Moyo: `app-errors`, en çok 20 satır ve 7 gün, bayrak kapanınca silinir, parent-app PR 138; Moyo Mercek: `clinic.errors.v1`, web'de tarayıcının yerel deposunda, clinic-app PR 184; ikisi de çerez politikası 3.1/3.2 ve 4.3; sunucuda `app_errors` 90 gün, ortak PR 492) | İşletme | — | — | 27 |
 
 ## 2. Teknik ve idari tedbirler (md. 12)
 
@@ -63,7 +63,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `invite_codes` | K2 | 15 dakikalık aile/çocuk kodları |
 | `review_child_codes` | K2 | App Review için kalıcı inceleme kodu (yalnız inceleme ailesinin çocuğu; kullanım sayısı + son kullanım; SQL Editor'den açılır/kapanır) |
 | `child_goal_settings` | K3 | |
-| `tasks` | K3 | rutin ve adımlar (aile ve uzman arayüzünde "rutin / adım", oyunda "macera") |
+| `tasks` | K3 | rutin ve adımlar (aile ve uzman arayüzünde "rutin / adım", oyunda "macera"); panel analizi rutin adını veritabanında kalıp eşleşmesiyle konuya çevirir (`analysis_topic`), ad dışarı çıkmaz; davranış yazısı yalnız `davranis-konu-v1` açık rızası olan ebeveynin kayıtlarında çevrilir (Açık Rıza Metinleri 5; hukuk_notlari AD) |
 | `task_assignments` | K3 | |
 | `task_boosts` | K3 | |
 | `completions` | K3 | ebeveyn notu ve ret nedeni |
@@ -78,7 +78,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `messages` | K5 | medya `mail` kovasında |
 | `abc_events` | K6 | ses `abc` kovasında; isteğe bağlı uzman hedefi (`goal_id`, 3 Kasım 2026) |
 | `intake_answers` | K2, K6 | tanışma yanıtları (aile ve çocuk; hazır seçenek anahtarları, serbest metin yok): hedefler, düzen, çalışılan uzmanlar, haftalık gözlem soruları (günlük davranış maddeleri dahil); özel nitelikli veri içerebilir. Tanı/ilaç soruları ve açık rıza `saglik-yanit-v1` 14 Kasım 2026'da kalktı, var olan yanıtlar silindi; `consent_version` sütunu doldurulmuyor. Kişi bazlı yanıtları panelde yalnız owner görür (`admin_intake`), toplamlar kimliksiz |
-| `intake_consents` | K14 | tanışmadaki dokuz sorunun açık rıza defteri: ebeveyn, çocuk, onay / geri alma, zaman, gösterilen metnin sürümü, platform; hesapla ya da çocukla birlikte silinir; geri alınca dokuz yanıt (`intake_answers`) silinir; öneri `20261224200000_intake_consent.sql`, uygulanmadı |
+| `intake_consents` | K14 | tanışmadaki dokuz sorunun açık rıza defteri: ebeveyn, çocuk, onay / geri alma, zaman, gösterilen metnin sürümü, platform; hesapla ya da çocukla birlikte silinir; geri alınca dokuz yanıt (`intake_answers`) silinir; `20261224200000_intake_consent.sql`, uygulandı 25 Aralık 2026 |
 | `parent_assignments` | K3 | ebeveynin kendi görevleri (kime, zorluk) |
 | `parent_completions` | K3 | ebeveynin "Yaptım" işaretleri |
 | `parent_stone_ledger` | K3 | ebeveynin Güneş Taşı defteri (görev, hediye, ders uygulaması) |
@@ -137,9 +137,14 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `family_subscriptions` | K11 | |
 | `billing_subscriptions` | K11 | |
 | `billing_events` | K11 | |
+| `renewal_notices` | K11 | yıllık üyelik yenileme bilgisinin gönderim kaydı: abonelik, dönem sonu, gönderim zamanı; adres ve içerik yok; abonelikle silinir (`migrations/20261225180000_renewal_notice.sql`) |
+| `signup_reminders` | K1 | onaylanmamış kayıt hatırlatmasının gönderim kaydı: kişi kimliği, son gün, kaçıncı e-posta, gönderim zamanı; adres ve içerik yok; hesap onaylanınca ya da silinince silinir (öneri `20261226120000`) |
+| `signup_cleanup_daily` | — | günlük sayı (uygulama, hatırlatılan, silinen kayıt); kişisel veri yok (öneri `20261226120000`) |
 | `billing_checkouts` | K11 | |
 | `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`) |
 | `app_events` | K12 | |
+| `app_errors` | K12 | uygulama hata sayacı: kişi, cihaz, IP, saat ve hata iletisi yok; en çok 90 gün (uygulandı 25 Aralık 2026, `20261225160000`; kapalı) |
+| `app_error_marks` | — | hata satırının "Bakıldı" işareti (parmak izi, platform, sürüm); kişisel veri yok |
 | `activity_days` | K12 | |
 | `user_activity` | K12 | |
 | `push_tokens` | K12 | |
@@ -167,6 +172,23 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `support_canned_replies` | — | ekibin hazır yanıt metinleri (başlık, metin, sıra); kişisel veri yok. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |
 | `support_inbound_drops` | — | sınır nedeniyle alınmayan gelen e-posta sayısı (saat, sayı); kişisel veri yok; 8 gün. uygulandı 22 Kasım 2026, `migrations/20261122100000_support_inbox.sql` |
 | `usage_daily_totals` | — | anonim günlük toplamlar |
+| `internal_accounts` | K13 | ekip ve deneme hesabı işareti (aile ya da klinik kimliği, kim işaretledi); toplamlardan çıkarılır, hesap silinince satır da silinir |
+| `support_access` | K13 | destek için açılan aile kaydı erişimi: talep, gerekçe, kim, ne zaman (öneri, kapalı); aile silinince silinir; 3 yıl |
+| `support_edits` | K13 | yazılı istekle yapılan destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); aile silinince değer ve kimlikler boşalır; 3 yıl |
+| `clinic_support_grants` | K13 | uzmanın kendi kaydı için desteğe verdiği 72 saatlik izin (öneri, kapalı); 3 yıl |
+| `clinic_support_edits` | K13 | uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); kayıt silinince boşalır; 3 yıl |
+| `child_analysis_consents` | K14 | ebeveynin çocuk bazında analiz izni; hiç kullanılmadı, boş. Öneri `20261226170000` ile tablo kalkar (dayanak meşru menfaat, kapatma kaydı bir alt satırda) |
+| `support_suggestion_optouts` | K14 | ebeveynin destek önerilerini kapattığını gösteren kayıt (zaman, cihaz türü; öneri, 15-b); yeniden açınca ya da hesap silinince silinir |
+| `insight_rules` | — | öneri motorunun kural ayarları |
+| `insights` | — | öneri ve hata bulguları: yalnız toplam sayı, oran ve sistem adı; ad, başlık, ileti ve kişi kimliği yok |
+| `insight_runs` | — | öneri motorunun çalışma kaydı ve haftanın özeti, yalnız sayı ve oran |
+| `insight_actions` | — | uygulanan işler ve ölçülen sonucu: gösterge, tarih, iki dönemin toplam oranı; kişi kimliği yok |
+| `analysis_calendar` | — | okul tatili ve bayram takvimi; kişi bilgisi yok |
+| `platform_signals` | — | haftalık konu × yaş toplamı (en az 10 aile, 5'in katına yuvarlı); ad, başlık ve kişi kimliği yok (öneri `20261225170000`, kapalı) |
+| `topic_versions` | — | konu sınıflamasının kural sürümleri; aile verisi yok, yalnız yayına alan yöneticinin kimliği (öneri `20261225180000`) |
+| `topic_gold` | — | sınıflamanın deneme seti; bütün metinleri biz yazdık, aile yazısı yok (öneri `20261225181000`) |
+| `behavior_topic_weeks` | — | hafta × davranış konusu toplamı (en az 10 aile, 5'in katına yuvarlı); kişi, çocuk ve yazı yok; kilit kapalıyken boş (öneri `20261225180000`) |
+| `usage_cache` | — | kullanım toplamlarının gün içi kopyası (en az 10 hesap, 5'in katına yuvarlı); kişi kimliği yok (öneri `20261225190000`) |
 | `retention_runs` | — | imha kaydı, yalnız sayı |
 | `offer_code_pool` | — | davet ödülü Apple teklif kodu havuzu: kod, ürün, son tarih, atanma zamanı (aileye bağ yok; atanan kod `referral_rewards`te) |
 | `storage_trash` | — | silinecek dosya yolları (geçici; yol aile kimliği içerir) |
