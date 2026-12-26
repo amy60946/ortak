@@ -1,4 +1,4 @@
--- Hatırlatma saati değişen adım aynı gün yeniden hatırlatılabilir (Oguz'un telefon denemesi, 27 Aralık 2026).
+-- Hatırlatma saati değişen adım aynı gün yeniden hatırlatılabilir (27 Aralık 2026, hatırlatma denemesi incelenirken bulundu).
 -- Önceki durum: bir adımın bugünkü saati bir kez ele alınınca (gitti, sessiz saate ya da günlük sınıra takıldı) o adıma o gün bir daha
 -- bakılmıyordu; ebeveyn saati ileri alsa da hatırlatma gitmiyordu. Ayrıntı: sozlesme/akislar.md "Çocuğa hatırlatma".
 --
