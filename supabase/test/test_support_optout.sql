@@ -62,9 +62,7 @@ select tst.check(public.support_suggestions() = '{"available": false, "on": true
 select tst.fails($$select * from public.support_suggestion_optouts$$, 'tablo istemciye kapalı');
 reset role;
 update public.app_config set value = value || '{"legal_ready": true}' where key = 'panel_access';
-update public.app_config set value = '{"children": {"legal": true, "on": true, "version": "cocuk-analiz-v1"}}' where key = 'panel_options';
-insert into public.child_analysis_consents (user_id, child_id, granted, text_version) values
-  (tst.u(1), tst.u(101), true, 'cocuk-analiz-v1'), (tst.u(3), tst.u(101), true, 'cocuk-analiz-v1'), (tst.u(2), tst.u(102), true, 'cocuk-analiz-v1');
+update public.app_config set value = '{"children": {"legal": true, "on": true, "model": "optout"}}' where key = 'panel_options';
 select tst.check((select count(*) from public.child_analysis_children()) = 2, 'kapatan yokken iki çocuk da okunur');
 
 set role authenticated;
@@ -79,14 +77,14 @@ select tst.check(public.support_suggestions() = '{"available": true, "on": true,
 reset role;
 select tst.check((select array_agg(child_id) from public.child_analysis_children()) = array[tst.u(102)], 'bir ebeveyn kapatınca ailenin çocuğu okunmaz');
 select tst.check(public.data_export_of(tst.u(1)) ->> 'destek_onerileri_kapali' is not null, 'KVKK dökümünde kapatma kaydı');
-update public.app_config set value = '{"children": {"legal": false, "on": false, "version": null}}' where key = 'panel_options';
+update public.app_config set value = '{"children": {"legal": false, "on": false, "model": "optout"}}' where key = 'panel_options';
 set role authenticated;
 select tst.as_user(tst.u(1));
 select tst.check(public.support_suggestions() ->> 'on' = 'false', 'metin kapansa da kapatma durur');
 select tst.check(public.support_suggestions_set(true) ->> 'on' = 'true', 'ebeveyn yeniden açar');
 reset role;
 update public.app_config set value = value || '{"legal_ready": true}' where key = 'panel_access';
-update public.app_config set value = '{"children": {"legal": true, "on": true, "version": "cocuk-analiz-v1"}}' where key = 'panel_options';
+update public.app_config set value = '{"children": {"legal": true, "on": true, "model": "optout"}}' where key = 'panel_options';
 select tst.check((select count(*) from public.child_analysis_children()) = 2, 'yeniden açılınca okunur');
 set role authenticated;
 select set_config('request.jwt.claim.sub', '', false), set_config('request.jwt.claims', '{}', false);
