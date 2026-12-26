@@ -37,6 +37,8 @@
 //        Reply-To destek@, düz metin + basit HTML, In-Reply-To yok) → support_message_sent. Yanıt 200 {ok:true, status}
 //        · 400 invalid · 401/403 forbidden · 502/503 send_failed (talep "işlemde"ye döner). CORS yalnız panel adresleri
 //        (ADMIN_PANEL_URL ve admin-panel.amy60946.workers.dev).
+//   POST /support/export  /reply ile aynı gövde ve yetki; önce admin_approval_export (yalnız owner, onay kuyruğunda onaylanmış ve
+//        henüz gönderilmemiş veri kopyası), sonra yanıt kopya dosyaları ekiyle gider. Kopya alınamazsa yanıt da yazılmaz ve gitmez.
 //   Günlüğe yalnız hata kodu yazılır (adres, konu, gövde, ek adı yazılmaz).
 // Yayın: Supabase → Edge Functions → support, "Verify JWT" KAPALI. Secret: LEGAL_PUBLIC_URL (zaten var), SUPPORT_FORWARD_KEY,
 //   RESEND_API_KEY; isteğe bağlı ADMIN_PANEL_URL ("Panelde aç" ve CORS), SUPPORT_NOTIFY_TO (ekip uyarısı), SUPPORT_FROM.
@@ -270,15 +272,15 @@ export async function handle(req: Request, env: (k: string) => string,
 // =====================================================================================================================
 // Destek kutusu: gelen e-posta ve panelden yanıt
 // =====================================================================================================================
-export type Route = 'form' | 'inbound' | 'reply' | null;
+export type Route = 'form' | 'inbound' | 'reply' | 'export' | null;
 
-// Yol: …/support → form (GET yönlendirme, POST form), …/support/inbound, …/support/reply; başka alt yol yok (404)
+// Yol: …/support → form (GET yönlendirme, POST form), …/support/inbound, …/support/reply, …/support/export; başka alt yol yok (404)
 export function routeOf(url: string): Route {
   let path = '/';
   try { path = new URL(url).pathname; } catch { return null; }
   const seg = path.split('/').filter(Boolean);
   const last = seg[seg.length - 1];
-  if (last === 'inbound' || last === 'reply') return last;
+  if (last === 'inbound' || last === 'reply' || last === 'export') return last;
   if (!last || last === 'support') return 'form';
   return null;
 }
@@ -459,7 +461,8 @@ export function messageIdHeader(id: string): string | null {
   return v && v.length <= 500 && /^[^\s<>()"]+$/.test(v) ? `<${v}>` : null;
 }
 
-export type Mail = { from: string; to: string; replyTo?: string; subject: string; text: string; html: string; headers?: Record<string, string> };
+export type Mail = { from: string; to: string; replyTo?: string; subject: string; text: string; html: string; headers?: Record<string, string>; attachments?: Attachment[] };
+export type Attachment = { filename: string; content: string };   // content: base64
 
 export function ackMail(x: { ref: string; subject: string; body?: string | null; messageId: string; to: string }, env: (k: string) => string): Mail {
   const text = x.body && x.body.trim() ? x.body : ackBody(x.ref);
@@ -481,6 +484,43 @@ export function replyMail(d: ReplyData, env: (k: string) => string): Mail {
     from: fromAddress(env), to: name ? `"${name}" <${d.to}>` : d.to, replyTo: SUPPORT_ADDRESS,
     subject: oneLine(d.subject, 200) || replySubject(null, ref), text, html: textToHtml(text),
   };
+}
+
+// Veri kopyası: okunabilir sayfa (HTML) ve aynı verinin makine biçimi (JSON). Sınırı aşarsa null.
+export const COPY_MAX_BYTES = 20 * 1024 * 1024;
+const copyLabel = (k: string) => { const t = k.replace(/_/g, ' '); return t.charAt(0).toLocaleUpperCase('tr') + t.slice(1); };
+function copyValue(v: unknown): string {
+  if (v === null || v === undefined || v === '') return '–';
+  if (typeof v === 'boolean') return v ? 'Evet' : 'Hayır';
+  if (Array.isArray(v)) return v.length ? v.map((x) => `<div class="k">${copyValue(x)}</div>`).join('') : 'Kayıt yok';
+  if (typeof v === 'object') {
+    return `<table>${Object.entries(v).map(([k, x]) => `<tr><th>${esc(copyLabel(k))}</th><td>${copyValue(x)}</td></tr>`).join('')}</table>`;
+  }
+  const t = String(v);
+  if (/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t) && !Number.isNaN(Date.parse(t))) {
+    return esc(new Date(t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'medium', timeStyle: 'short' }));
+  }
+  return esc(t).replace(/\n/g, '<br>');
+}
+export function copyFiles(data: unknown): Attachment[] | null {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  const html = `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">`
+    + `<title>Moyo veri kopyası</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}`
+    + `table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}`
+    + `th{width:30%;background:#f6f6f4;font-weight:600}.k{margin:0 0 8px}</style><h1>Moyo veri kopyası</h1>`
+    + Object.entries(data).map(([k, v]) => `<h2>${esc(copyLabel(k))}</h2>${copyValue(v)}`).join('') + '</html>';
+  const files: [string, string][] = [['moyo-veri-kopyasi.html', html], ['moyo-veri-kopyasi.json', JSON.stringify(data, null, 2)]];
+  const out: Attachment[] = [];
+  let size = 0;
+  for (const [filename, text] of files) {
+    const bytes = new TextEncoder().encode(text);
+    size += bytes.length;
+    if (size > COPY_MAX_BYTES) return null;
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    out.push({ filename, content: btoa(bin) });
+  }
+  return out;
 }
 
 // CORS: yalnız yönetim paneli adresleri (ADMIN_PANEL_URL'nin kökü ve workers.dev paneli)
@@ -524,6 +564,7 @@ export type Deps = {
   notify?: (ref: string, x: Input) => Promise<void>;
   inbound: (x: InboundInput) => Promise<InboundResult | null>;
   reply: (jwt: string, apikey: string, x: ReplyInput) => Promise<{ data?: ReplyData | null; error?: { code?: string } | null }>;
+  copy: (jwt: string, apikey: string, requestId: string) => Promise<{ data?: unknown; error?: { code?: string } | null }>;   // onaylanmış veri kopyası
   sent: (id: string, ok: boolean, error: string | null) => Promise<void>;
   sendMail: (m: Mail, idempotencyKey: string) => Promise<void>;   // Resend; hata fırlatır
   sendNotice?: (to: string, m: { subject: string; text: string; html: string }) => Promise<void>;
@@ -587,7 +628,7 @@ export function cleanReply(b: any): ReplyInput | null {
   return { request_id: b.request_id.toLowerCase(), body, close: b.close === true };
 }
 
-export async function handleReply(req: Request, env: (k: string) => string, deps: Deps): Promise<Response> {
+export async function handleReply(req: Request, env: (k: string) => string, deps: Deps, withCopy = false): Promise<Response> {
   const cors = replyCors(req.headers.get('origin'), env);
   if (!cors) return res({ ok: false, error: 'forbidden' }, 403, { Vary: 'Origin' });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
@@ -601,19 +642,28 @@ export async function handleReply(req: Request, env: (k: string) => string, deps
   const x = cleanReply(body);
   if (!x) return res({ ok: false, error: 'invalid' }, 400, cors);
   const apikey = env('SUPABASE_ANON_KEY') || (req.headers.get('apikey') ?? '');
+  const refused = (e: { code?: string }) => {
+    const code = e.code ?? '';
+    const denied = code === '42501' || /^PGRST30\d$/.test(code);
+    return res({ ok: false, error: denied ? 'forbidden' : 'invalid' }, denied ? 403 : 400, cors);
+  };
+  let files: Attachment[] | null = null;
+  if (withCopy) {   // kopya hazır değilse yanıt yazılmaz
+    let c: { data?: unknown; error?: { code?: string } | null };
+    try { c = await deps.copy(jwt, apikey, x.request_id); } catch { return res({ ok: false, error: 'copy_failed' }, 503, cors); }
+    if (c.error) return refused(c.error);
+    files = copyFiles(c.data);
+    if (!files) return res({ ok: false, error: 'copy_failed' }, 422, cors);
+  }
   let r: { data?: ReplyData | null; error?: { code?: string } | null };
   // İstisnada kaydın yazılıp yazılmadığı bilinmez: 'unknown' (panel yazılan metni silmez)
   try { r = await deps.reply(jwt, apikey, x); } catch { return res({ ok: false, error: 'unknown' }, 503, cors); }
-  if (r.error) {
-    const code = r.error.code ?? '';
-    const denied = code === '42501' || /^PGRST30\d$/.test(code);
-    return res({ ok: false, error: denied ? 'forbidden' : 'invalid' }, denied ? 403 : 400, cors);
-  }
+  if (r.error) return refused(r.error);
   const d = r.data;
   if (!d || typeof d.message_id !== 'string' || typeof d.to !== 'string' || !EMAIL.test(d.to)) {
     return res({ ok: false, error: 'invalid' }, 400, cors);
   }
-  const ok = await sendAndRecord(deps, d.message_id, replyMail(d, env));
+  const ok = await sendAndRecord(deps, d.message_id, { ...replyMail(d, env), ...(files ? { attachments: files } : {}) });
   return ok ? res({ ok: true, status: x.close ? 'closed' : 'answered' }, 200, cors)
             : res({ ok: false, error: 'send_failed', status: 'in_progress' }, 502, cors);
 }
@@ -622,7 +672,7 @@ export async function handleReply(req: Request, env: (k: string) => string, deps
 export async function serve(req: Request, env: (k: string) => string, deps: Deps): Promise<Response> {
   const route = routeOf(req.url);
   if (route === 'inbound') return handleInbound(req, env, deps);
-  if (route === 'reply') return handleReply(req, env, deps);   // yalnız panel (replyCors)
+  if (route === 'reply' || route === 'export') return handleReply(req, env, deps, route === 'export');   // yalnız panel (replyCors)
   if (route === 'form') return withCors(req, handle(req, env, deps.create, deps.notify), corsAllowList(['site', 'panel'], env));
   return new Response('Bulunamadı', { status: 404, headers: { 'Cache-Control': 'no-store' } });
 }
@@ -633,8 +683,8 @@ async function sendResend(key: string, m: Mail, idem?: string) {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...(idem ? { 'Idempotency-Key': idem } : {}) },
     body: JSON.stringify({ from: m.from, to: [m.to], subject: m.subject, text: m.text, html: m.html,
-                           ...(m.replyTo ? { reply_to: m.replyTo } : {}), ...(m.headers ? { headers: m.headers } : {}) }),
-    signal: AbortSignal.timeout(10000),
+                           ...(m.replyTo ? { reply_to: m.replyTo } : {}), ...(m.headers ? { headers: m.headers } : {}), ...(m.attachments ? { attachments: m.attachments } : {}) }),
+    signal: AbortSignal.timeout(m.attachments ? 30000 : 10000),
   });
   if (!r.ok) throw new Error(`resend ${r.status}`);
 }
@@ -689,6 +739,14 @@ if (typeof Deno !== 'undefined') {
       const { data, error } = await db.rpc('admin_support_reply', { p_id: x.request_id, p_body: x.body, p_close: x.close });
       if (error) console.error('admin_support_reply', error.code);
       return { data: data as ReplyData | null, error: error ? { code: error.code } : null };
+    },
+    copy: async (jwt, apikey, requestId) => {
+      const { createClient } = await import('jsr:@supabase/supabase-js@2');
+      const db = createClient(env('SUPABASE_URL'), apikey, {
+        global: { headers: { Authorization: `Bearer ${jwt}` } }, auth: { persistSession: false, autoRefreshToken: false } });
+      const { data, error } = await db.rpc('admin_approval_export', { p_request: requestId });
+      if (error) console.error('admin_approval_export', error.code);
+      return { data, error: error ? { code: error.code } : null };
     },
     sent: async (id, ok, code) => {
       const db = await service();

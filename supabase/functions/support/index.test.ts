@@ -139,13 +139,14 @@ const inReq = (b: unknown, h: Record<string, string> = { 'x-moyo-forward-key': K
   new Request('https://x.supabase.co/functions/v1/support/inbound', { method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b), headers: h });
 
 function fakeDeps(over: Record<string, unknown> = {}) {
-  const log = { sent: [] as unknown[][], mails: [] as any[], notices: [] as any[], inbound: [] as any[], reply: [] as any[] };
+  const log = { sent: [] as unknown[][], mails: [] as any[], notices: [] as any[], inbound: [] as any[], reply: [] as any[], copy: [] as any[] };
   const deps: any = {
     create: async () => ({ ref: 'D-FORM23' }),
     inbound: async (x: any) => { log.inbound.push(x); return { ok: true, ref: 'D-ABC234', request_id: 'r1', new: true, reopened: false, ack: true,
                                                                 ack_message_id: 'a1', ack_body: 'Merhaba,\n\nAlındı D-ABC234.\n\nMoyo Destek', notify: true }; },
     reply: async (jwt: string, apikey: string, x: any) => { log.reply.push({ jwt, apikey, x });
       return { data: { message_id: 'o1', to: 'veli@example.com', subject: 'Re: Abonelik [D-ABC234]', ref: 'D-ABC234', body: x.body, name: 'Ayşe Örnek' }, error: null }; },
+    copy: async (jwt: string, apikey: string, id: string) => { log.copy.push({ jwt, apikey, id }); return { data: { hesap: { eposta: 'veli@example.com' } }, error: null }; },
     sent: async (...a: unknown[]) => { log.sent.push(a); },
     sendMail: async (m: any, idem: string) => { log.mails.push({ ...m, idem }); },
     sendNotice: async (to: string, m: any) => { log.notices.push({ to, ...m }); },
@@ -162,6 +163,7 @@ test('yol: /support form, /support/inbound, /support/reply; başka alt yol 404',
   assert.equal(routeOf('https://x'), 'form');
   assert.equal(routeOf('https://x/support/inbound'), 'inbound');
   assert.equal(routeOf('https://x/functions/v1/support/reply/?a=1'), 'reply');
+  assert.equal(routeOf('https://x/functions/v1/support/export'), 'export');
   assert.equal(routeOf('https://x/support/baska'), null);
   assert.equal(routeOf('bozuk adres'), null);
   const { deps } = fakeDeps();
@@ -379,4 +381,38 @@ test('/support/reply: CORS yalnız panel, oturum, gövde, yetki, gönderim sonuc
   assert.equal(errCode(Object.assign(new Error('x'), { name: 'TimeoutError' })), 'timeout');
   assert.equal(errCode(new Error('resend 429')), 'resend_429'); assert.equal(errCode(Object.assign(new Error('a'), { code: 'EAUTH' })), 'EAUTH');
   assert.equal(errCode(new Error('veli@example.com bulunamadı')), 'error');
+});
+
+test('/support/export: kopya alınmadan yanıt yazılmaz; dosyalar okunur ve kaçışlı', async () => {
+  const { serve, copyFiles } = await import('./index.ts');
+  const rq = (h: Record<string, string> = {}) => new Request('https://x/functions/v1/support/export', { method: 'POST',
+    headers: { origin: 'https://panel.example.com', authorization: 'Bearer jwt-admin', apikey: 'k', ...h },
+    body: JSON.stringify({ request_id: '11111111-2222-4333-8444-555555555555', body: 'Kopya ektedir.', close: false }) });
+  const { deps, log } = fakeDeps();
+  const r = await serve(rq(), ienv(), deps);
+  assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true, status: 'answered' });
+  assert.deepEqual(log.copy, [{ jwt: 'jwt-admin', apikey: 'k', id: '11111111-2222-4333-8444-555555555555' }]);
+  assert.deepEqual(log.mails[0].attachments.map((x: any) => x.filename), ['moyo-veri-kopyasi.html', 'moyo-veri-kopyasi.json']);
+  assert.equal(log.mails[0].to, '"Ayşe Örnek" <veli@example.com>');
+  assert.equal((await serve(rq({ origin: 'https://evil.example' }), ienv(), deps)).status, 403);
+  for (const [copy, status, error] of [
+    [async () => ({ data: null, error: { code: 'P0001' } }), 400, 'invalid'], [async () => ({ data: null, error: { code: '42501' } }), 403, 'forbidden'],
+    [async () => { throw new Error('x'); }, 503, 'copy_failed'], [async () => ({ data: null, error: null }), 422, 'copy_failed'],
+    [async () => ({ data: { a: 'x'.repeat(21 * 1024 * 1024) }, error: null }), 422, 'copy_failed']] as const) {
+    const f = fakeDeps({ copy });
+    const x = await serve(rq(), ienv(), f.deps);
+    assert.equal(x.status, status); assert.deepEqual(await x.json(), { ok: false, error });
+    assert.equal(f.log.reply.length + f.log.mails.length, 0, 'kopya yoksa hiçbir şey yazılmaz ve gitmez');
+  }
+  const back = (b: string) => new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)));
+  const data = { uzman_raporlari: [], cocuklar: [{ ad: '<b>Işıl</b>', dogum: '2018-05-01', kayit: '2026-12-01T10:00:00+00:00', bagli: true, bos: null }] };
+  const [html, json] = copyFiles(data)!.map((x) => back(x.content));
+  assert.deepEqual(JSON.parse(json), data);
+  assert.ok(html.includes('&lt;b&gt;Işıl&lt;/b&gt;') && !html.includes('<b>Işıl'));
+  assert.ok(html.includes('<h2>Uzman raporlari</h2>Kayıt yok') && html.includes('13:00') && html.includes('Evet') && html.includes('2018-05-01'));
+  assert.equal(copyFiles([]), null); assert.equal(copyFiles('x'), null);
+  // yanıt yolu ek taşımaz
+  const plain = fakeDeps();
+  await serve(new Request('https://x/support/reply', { method: 'POST', headers: { authorization: 'Bearer j' }, body: JSON.stringify({ request_id: '11111111-2222-4333-8444-555555555555', body: 'a', close: false }) }), ienv(), plain.deps);
+  assert.equal(plain.log.mails[0].attachments, undefined); assert.equal(plain.log.copy.length, 0);
 });

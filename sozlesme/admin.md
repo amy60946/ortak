@@ -394,6 +394,31 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 - Çocuk: yalnız toplam, 5'in katına yuvarlı, 10'dan küçük sayı ve fark yok, kişi listesi yok. `admin_funnel_stage_people` yalnız Moyo ve Mercek içindir, ad göstermez.
 - Eski `admin_funnel` ve `admin_kpi_funnel` durur; panel yeni işlev kurulana kadar onları gösterir.
 
+## Onay kuyruğu (uygulandı: `migrations/20261226210000_approval_queue.sql`, 26 Aralık 2026; test `test_approval_queue.sql`)
+
+Oguz'un kararı (26 Aralık 2026): yazılı bir talep gelince panel uyarır, talebi gösterir, yapılacak işi ve e-postayı hazırlar; **owner onaylamadan hiçbir kayıt değişmez, hiçbir şey gitmez.** Kendiliğinden giden tek şey "İletinizi aldık" e-postasıdır.
+
+- **İkinci liste yok:** kuyruk her okumada açık destek taleplerinden (`support_requests`) ve uygulama içi KVKK başvurularından (`kvkk_requests`) hesaplanır. Yazılan: kararlar (`approval_decisions`) ve ihlal envanteri (`breach_log`). Panelde Öneriler › "Onay bekleyen", Destek'te konuşmanın üstünde aynı kart, Özet'te en yakın son gün.
+- **Türler:** `correct` düzeltme · `delete` silme · `access` veri kopyası · `info` bilgi · `object` itiraz ya da izni geri alma · `clinic` uzmanın kaydı (Ş7 yönlendirme) · `breach` ihlal şüphesi · `reply` sıradan destek yanıtı. Tahmin (`approval_guess`) talebin konusundan ve sözcüklerden yapılır, dış yapay zekâ yok. Emin değilse `unknown`: owner seçer (`admin_approval_kind_set`).
+- **Talep:** son karardan (onay ya da ret) sonra gelen iletilerdir; ara yanıt süreyi yeniden başlatmaz, karardan sonraki istek yeni taleptir ve tür seçimi ona taşınmaz.
+- **Süre:** yasal türlerde talebin ulaştığı andan 30 gün, ihlal şüphesinde 72 saat (hukuk/43), `reply` için yasal süre yok (panel 2 günde uyarır).
+- **Kimlik:** `correct`, `delete` ve e-postayla gelen `access` için "Bu talebi siz mi gönderdiniz?" sorusuna kayıtlı adresten doğrulanmış (`auth = 'pass'`) yanıt gerekir; `object` için doğrulanmış e-posta yeter. Uygulama içi başvuruda kopya ve itiraz için giriş yeterlidir, düzeltme ve silmede soru sorulur. Kişi "ben göndermedim" yazarsa iş yapılamaz, yalnız ret gider; yanıt açık bir "evet" değilse kart uyarır (`unclear`), kararı owner verir. Yanıttaki alıntı satırları okunmaz; teyitten sonra yazılanlar ayrı gösterilir (`later`) ve türü değiştirmez. Kapanmış konuşmaya yeni istek gelirse kimlik yeniden sorulur. Formdan gelen talepte tek soru yeter (`support_edit_state` buna göre değişti; destek kaydındaki düzeltme de aynı kuralı kullanır).
+- **Durumlar:** `ask` soru gitmeli · `asked` yanıt bekleniyor (listeden çıkar, son 7 günde geri gelir) · `ready` onaya hazır · `choose` tür seçilmeli · `mail` iş yapıldı, e-postası gitmedi · `open` açık ihlal kaydı.
+- **Karar:** `admin_approval_apply(source, id, kind, decision approve|reject|ask, work, mail, seen)` işi yapar ve kararı yazar; panel ardından `POST /support/reply` (kopyada `/support/export`) ile e-postayı gönderir. E-posta gitmezse kart `mail` durumunda kalır. Eski ekranla karar verilemez (`edit_conflict`), `[…]` yer tutucusu kalan e-posta kabul edilmez (`placeholder`), aynı iş iki kez yapılmaz (`already_done`).
+- **Yapılan iş:** düzeltme var olan destek erişimiyle (`admin_support_access_open` → `admin_support_edit` → kapanır) yalnız çocuğun adı ve doğum tarihi, ebeveynin adı, rutinin adında; ötekiler destek kaydı sayfasından. "Kaydın düzeltildi" bildirimi yalnız kutu işaretlenirse gider (eskiden ilk düzeltmede kendiliğinden giderdi). Silme `admin_delete_user` ile, `SİL` yazılarak, yalnız ebeveyn hesabında. Kopya `admin_user_export` ile, e-postaya HTML ve JSON olarak eklenir. İtirazda destek önerileri ya da tanıtım izni kapatılır. Uygulama içi başvuru yanıtlanınca "KVKK başvurun yanıtlandı" bildirimi (var olan işlev) de gider.
+- **İhlal:** onaylanınca `breach_log` kaydı (İ-YIL-NO) açılır, 72 saat işler; `admin_breach_save` ayrıntıyı yazar ve kapatır (`reported` ya da gerekçeli `not_needed`). Kurul bildirimi taslağını panel üretir, gönderimi owner Kurul'un sitesinden yapar. Kapanan kayıt 5 yıl saklanır.
+- **Gerekçe:** panelin "her işlem gerekçe ister" kuralı burada talep numarasıyla kendiliğinden karşılanır ("Yazılı talep D-… (onay kuyruğu)"). Denetim kaydı: `approval.kind`, `approval.targets` (hangi alan okundu), `approval.approve|reject|ask`, `breach.save|close`; değer ve ad yazılmaz.
+
+| İşlev | Rol | Ne yapar |
+|---|---|---|
+| `admin_approvals()` | owner | `{items, waiting, done, support_open}`; listede ad, adres ve metin yok |
+| `admin_approval_detail(source, id)` | owner | Talebin metni, kimlik durumu, hesap bilgisi, gitmemiş kararın e-postası; `breach` için olay kaydı |
+| `admin_approval_targets(id, field)` | owner | Yalnız doğrulanmış düzeltme talebinde, yalnız seçilen alanın kayıtları; denetime yazılır |
+| `admin_approval_kind_set(source, id, kind)` | owner | Türü değiştirir |
+| `admin_approval_apply(…)` | owner | Kararı uygular |
+| `admin_approval_export(request)` | owner | Onaylanmış, henüz gönderilmemiş kopya; `/support/export` çağırır |
+| `admin_breach_save(id, fields, outcome, note, seen)` | owner | İhlal kaydı |
+
 ## Aile grupları ve destek erişimi (öneri `migrations/20261225110000_support_access.sql` ve `migrations/20261225120000_clinician_grants.sql`, 25 Aralık 2026; testler `test_support_access.sql`, `test_clinician_grants.sql`)
 
 Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek için admin gerekçeyle kaydı görsün ve düzeltsin; düzeltmeyi müşteri e-postayla yazılı istesin, yazı kayıtta kalsın; kimlikli gruplama. **Üç bölüm de kapalı gelir.** `app_config.panel_access.legal_ready` yalnız yeni yasal metinlerin yayın SQL'inde `true` olur; panelden konamaz. O olmadan hiçbir bölüm açılamaz (hint `legal_pending`).
@@ -401,10 +426,12 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 **Aile grupları (`segments`):** her aile tek grupta: `new` (≤ 14 gün), `lost` (> 42 gündür girmiyor), `at_risk` (> 14 gün), `setup` (oyun bağlı değil), `loyal` (28 günde ≥ 16 gün), `steady` (≥ 4), `light`. Yalnız kayıt tarihi, girilen günler ve oyunun bağlı olması. Uzman bağlantısı, davranış, tanışma yanıtı ve çocuğun yaşı girmez. Gruba göre fiyat ya da erişim farkı uygulanmaz; tanıtım iletisi yalnız izin verenlere.
 
 **Destek erişimi (`support`)**
-- Yalnız owner + iki adımlı giriş. Talep numarası ve gerekçe şart; talebi yazan adres o ailenin kayıtlı bir ebeveynine ait olmalı; talep en çok 90 günlük. Erişim 60 dakika sürer, bölüm kapanınca o da kapanır.
+- Yalnız owner + iki adımlı giriş. Talep numarası ve gerekçe şart; talebi yazan adres o ailenin kayıtlı bir ebeveynine ait olmalı ve talepte o adresten kimliği doğrulanmış (`auth = 'pass'`) en az bir e-posta bulunmalı (formdan gelen talepte ebeveyn yanıtımıza kayıtlı adresinden bir kez yanıt verir); talep en çok 90 günlük. **Aileye bildirim ve süre sınırı yok** (Oguz kararı 26 Aralık 2026, `migrations/20261226190000_support_access_no_notice.sql`, ortak 521): açılış teknik olarak 24 saat geçerli, yeniden açmak serbest; her açılış gerekçesiyle denetim kaydına geçer, ebeveyn isterse açılışların listesi (tarih, talep numarası) verilir. Bölüm kapanınca açık erişim de kapanır.
 - Görünen: son 90 günün rutinleri ve günleri, ödül, coin, davranış kayıtları. Davranış metni yalnız erişim "talep davranış kaydıyla ilgili" seçilerek açıldıysa. **Hiç görünmeyen:** mesaj, ses, fotoğraf, tanışma yanıtları, uzman kaydı.
 - Düzeltme şartları (saklanmaz, `support_messages`'tan okunur: `support_edit_state`): (1) kayıtlı adresten kimliği doğrulanmış (`auth = 'pass'`) e-posta, (2) ekipten "Bu talebi siz mi gönderdiniz?" sorusu, (3) aynı adresten sonraki doğrulanmış yanıt, (4) yanıtın okunduğu işareti. Yeni soru sorulursa yeni yanıt gerekir. Panel bu cümleyi taslağa koyar; cümle değişirse onay tanınmaz.
-- Düzeltilebilen alanlar `support_edit_fields()` listesidir; başka alan yok. Eski ve yeni değer `support_edits`'e (yalnız eklenir, 3 yıl; hesap silinince değer ve kimlikler boşalır), denetim kaydına yalnız alan adı yazılır. Ebeveyne her erişimde bir bildirim; düzeltilen davranış kaydında `support_edited_at`.
+- Düzeltilebilen alanlar `support_edit_fields()` listesidir; başka alan yok. Eski ve yeni değer `support_edits`'e (yalnız eklenir, 3 yıl; hesap silinince değer ve kimlikler boşalır), denetim kaydına yalnız alan adı yazılır. Bildirim kendiliğinden gitmez (`20261226210000`); düzeltilen davranış kaydında `support_edited_at`.
+
+**Daraltma (Oguz 26 Aralık 2026; uygulandı: `migrations/20261226180000_support_report_only.sql`, test `test_clinician_grants.sql`, `test_option_clinician_direct.sql`):** uzmanın notları, seans kayıtları ve rapora yazdığı not ve yorum ("Uzmanınızın …" başlıklı bölümler) destek ekibine **hiç** açılmaz. 2A (uzmanın 72 saatlik izni) ve destekten düzeltme kalkar: `support_grant_create` ve `admin_clinic_record_edit` hata verir (hint `removed`, `no_edit`); Moyo Mercek'te izin düğmesi yapılmaz. Eski izinler yalnız raporu ve raporun ailenin kayıtlarından üretilen kısmını gösterir. 2B yalnız aileye gönderilmiş rapor içindir (aşağıda). Bu satırın altındaki 2A anlatımı tarihçedir.
 
 **Uzman kaydına süreli izin (`clinician`):** izni kaydı **yazan uzman** verir (klinik sahibi değil), Moyo Mercek'ten, kendi destek talebinin numarasıyla, tek kayıt için, 72 saat; istediği an geri alır (bölüm kapansa da). Düzeltme ayrıca seçilir ve içeriği uzmanın kayıtlı adresinden doğrulanmış e-postayla gelir. Aileye gönderilmiş rapor yalnız okunur.
 
@@ -412,7 +439,7 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 |---|---|---|
 | `admin_panel_access()` / `admin_panel_access_set(key, on, reason)` | owner | Bölümlerin durumu; aç/kapat (`segments`, `support`, `clinician`) |
 | `admin_segments()` / `admin_segment_families(segment, limit, offset)` | owner | Gruplar ve sayıları; grubun aileleri (kayda yazılır) |
-| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | 60 dakikalık erişim. Her açılış ailedeki ebeveynlere bildirilir |
+| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | Erişim (24 saat geçerli, yeniden açılabilir). Talepte ebeveynin kayıtlı adresinden doğrulanmış e-posta şart (`needs_email`). Aileye bildirim yok (26 Aralık 2026) |
 | `admin_support_data(access)` | owner | Destek görünümü, düzeltme şartlarının durumu ve geçmiş düzeltmeler |
 | `admin_support_fields()` | owner | Düzeltilebilen alanlar |
 | `admin_support_edit(access, entity, id, field, old, new, read, reason)` | owner | Tek alan düzeltir; ekrandaki eski değer değişmişse yazmaz (hint `edit_conflict`) |
@@ -426,23 +453,24 @@ Oguz, 25 Aralık 2026: önce iki kararın A ve B hâli de geliştirildi, aynı g
 
 | | A (önerilen) | B |
 |---|---|---|
-| **1. Kimlikli analiz** | Aile grupları: kullanım günlerine göre, ad ile. Çocuk verisi yalnız kimliksiz toplam | Çocuk listeleri: çocuğun adı, tamamlama oranı, "Yapamam", bekleyen onay, davranış kaydı sayısı ve 12 haftalık gidiş |
-| Şart | v7 metinleri | v7 + ebeveynden çocuk başına ayrı açık rıza (`child_analysis_consents`) + Moyo'da izin ekranı + avukat onayı |
-| **2. Uzman kaydı** | Kaydı yazan uzman 72 saatlik izin verir | Owner en az 15 harflik gerekçeyle açar: 30 dakika, günde en çok 20 kayıt, uzmana anında bildirim |
+| **1. Kimlikli analiz** | Aile grupları: kullanım günlerine göre, ad ile. Çocuk verisi yalnız kimliksiz toplam | Destek önerileri: rutini zorlaşan çocuklar; **ad yok, yaş grubu var**; tamamlama oranı, "Yapamam", bekleyen onay, son tamamlama ve 12 haftalık gidiş. Davranış günlüğü (sayısı dahil) okunmaz |
+| Şart | v7 metinleri | Ebeveyn Aydınlatma 15-b (md. 5/2-f, meşru menfaat) + Moyo › Aile › Hesap'ta kapatma ayarı; ayrı izin ekranı yok (Oguz, 26 Aralık 2026) |
+| **2. Uzman kaydı** | Kaydı yazan uzman 72 saatlik izin verir (26 Aralık 2026'da kalktı) | Owner, nedeni seçip en az 15 harflik gerekçeyle yalnız **aileye gönderilmiş raporu** açar; uzmanın notu ve yorumu, notlar ve seans kayıtları hiç dönmez. Günlük sınır ve uzmana bildirim yok (Oguz, 26 Aralık 2026); açılış teknik olarak 24 saat geçerli, silinemez kayıtta ve uzmanın listesinde |
 | Şart | v7 + Moyo Mercek'te izin düğmesi | v7 + uzman sözleşmesi 2.3 ve 13.4-ç ile veri işleme eki değişikliği + uzmanlara önceden duyuru + avukat onayı |
 | Düzeltme | Uzmanın düzeltme izni + yazılı isteği | Uzmanın yazılı isteği + "siz mi gönderdiniz" yanıtı |
 
 **İkisinde de değişmeyenler:** aileye gönderilmiş rapor yalnız okunur; ailenin isteğiyle uzman kaydı değişmez; mesaj, ses, fotoğraf ve tanışma yanıtları okunmaz; çocuk için puan, tanı ya da risk derecesi üretilmez; listeler tanıtım, fiyat ya da erişim farkı için kullanılmaz.
 
-**1B kuralları:** ailedeki her ebeveyn güncel metin sürümüne ayrı ayrı onay vermiş olmalı; biri vermediyse ya da geri aldıysa çocuk okunmaz. Yalnız son 12 hafta okunur. Geri alma her zaman çalışır ve anında geçerlidir (sonuç saklanmaz). Uzmanla ilgili davranış takibi (`behavior_incidents`) ve uzman bağlantısı hiç okunmaz. Dışa aktarma yok.
+**1B kapatma (uygulandı: `20261226160000_support_suggestions_optout.sql`, 26 Aralık 2026):** Moyo › Aile › Hesap › "Destek önerileri". `support_suggestions()` → `{available, on, other_off}`, `support_suggestions_set(on, platform)`; kayıt `support_suggestion_optouts` (ebeveyn başına, istemciye kapalı, KVKK dökümünde `destek_onerileri_kapali`). Ebeveynlerden biri kapatınca ailenin hiçbir çocuğu okunmaz; ötekisi onun yerine açamaz. Açık rıza koşulunu bu dosya kaldırmaz; `20261226170000_support_suggestions_basis.sql` kaldırır. Moyo'da ayrı izin ekranı yok (Oguz, 26 Aralık 2026).
+
+**1B kuralları (uygulandı: `20261226170000_support_suggestions_basis.sql`, 26 Aralık 2026; canlıda bölüm kapalı):** onay aranmaz; ailede bir ebeveyn kapattıysa o ailenin hiçbir çocuğu okunmaz, kapatma anında geçerlidir (sonuç saklanmaz). Çocuğun adı dönmez, yaş grubu döner (`age_band`: K, A, B, C ya da boş). Beş liste: `rate_drop`, `low_rate`, `declined`, `waiting`, `quiet`; davranış (`behavior_up`) ve düzenli giden (`steady`) listeleri yok, çünkü amaç yalnız rutini zorlaşan aileye öneri. Yalnız son 12 hafta okunur. `panel_options.children.model = 'optout'` bu modelin kurulu olduğunu gösterir; yayın SQL'i `legal` işaretini yalnız bu varsa yazar. Panel ekranı çocuk adı gösteren aile sayfasına bağlantı vermez. Uzmanla ilgili davranış takibi (`behavior_incidents`) ve uzman bağlantısı hiç okunmaz. Dışa aktarma yok.
 
 | Fonksiyon | Rol | Ne yapar |
 |---|---|---|
 | `admin_panel_options()` / `admin_panel_option_set(key, on, reason)` | owner | `children`, `clinician_direct`: metin yayında mı, açık mı |
-| `admin_children_lists()` / `admin_children_list(key, reason, limit, offset)` / `admin_child_trend(child, reason)` | owner | Yedi liste ve sayıları; listenin çocukları; bir çocuğun 12 haftası (ikisi de gerekçeyle, kayda yazılır) |
-| `admin_clinic_record_index(family)` | owner | Ailenin uzman kayıtlarının içeriksiz listesi |
-| `admin_clinic_direct_open(kind, record, purpose, ref, reason)` | owner | Kaydı 30 dakika açar; `purpose`: `clinician_request`, `family_request` (ikisinde talep numarası şart), `security`, `legal`. Uzman yayındaki `sozlesme-uzman` ve `veri-isleme-eki` sürümlerini onaylamamışsa açılmaz (hint `not_accepted`); okuma ve düzeltme 2A'nın işlevleriyle |
-| `child_analysis_consent()` / `child_analysis_consent_set(child, on, version, platform)` | ebeveyn (Moyo) | İzin durumu; ver / geri al (sürüm `cocuk-analiz-vN`, hint `version_changed`) |
+| `admin_children_lists()` / `admin_children_list(key, reason, limit, offset)` / `admin_child_trend(child, reason)` | owner | Beş liste ve sayıları (`open`: okunabilen çocuk, `children`: bütün çocuklar); listenin çocukları; bir çocuğun 12 haftası (ikisi de gerekçeyle, kayda yazılır; kapatılmışsa hint `opted_out`) |
+| `admin_clinic_record_index(family)` | owner | Ailenin uzman raporlarının içeriksiz listesi (yalnız aileye gönderilenler) |
+| `admin_clinic_direct_open(kind, record, purpose, ref, reason)` | owner | Yalnız `kind = 'report'` (değilse hint `not_report`); `purpose`: `clinician_request`, `family_request` (ikisinde talep numarası şart), `service` (hata giderme), `security`, `legal`. Uzman yayındaki `sozlesme-uzman` ve `veri-isleme-eki` sürümlerini onaylamamışsa açılmaz (hint `not_accepted`). Sınır ve bildirim yok; 24 saat sonra yeniden açılır. Okuma `admin_clinic_record` ile: "Uzmanınızın " ile başlayan metin bölümleri çıkarılmış rapor; düzeltme yok |
 
 ## Eşzamanlı işlem (uygulandı 22 Aralık 2026; `migrations/20261222210000_conflict_guards.sql`)
 - `admin_support_update(…, p_expected_updated_at)`: talep panelde açıldıktan sonra değiştiyse yazmaz, hint `support_conflict`; panel konuşmayı yeniler. Göndermeyen eski panel aynen çalışır.

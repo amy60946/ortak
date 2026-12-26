@@ -1,4 +1,4 @@
--- Seçenek 2B: uzman kaydını izinsiz, gerekçeyle açma (supabase/migrations/20261225150000_option_clinician_direct.sql). run.sh çalıştırır.
+-- Seçenek 2B: aileye gönderilmiş raporu gerekçeyle açma (migrations/20261225150000_option_clinician_direct.sql + proposed/20261226180000_support_report_only.sql). run.sh çalıştırır.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
@@ -45,6 +45,7 @@ create or replace function tst.u(n integer) returns uuid language sql immutable 
 create or replace function tst.fam(n integer) returns uuid language sql security definer as $$ select family_id from public.profiles where id = tst.u(n) $$;
 create or replace function tst.d() returns date language sql stable as $$ select (now() at time zone 'Europe/Istanbul')::date $$;
 create or replace function tst.g() returns uuid language sql security definer as $$ select (after ->> 'grant')::uuid from public.admin_audit where action = 'clinician_record.direct_open' order by id desc limit 1 $$;
+create or replace function tst.gk(k text) returns uuid language sql security definer as $$ select id from public.clinic_support_grants where kind = k order by granted_at desc limit 1 $$;
 grant execute on all functions in schema tst to anon, authenticated, service_role;
 
 insert into auth.users (id, is_anonymous, email, raw_user_meta_data) values
@@ -61,26 +62,29 @@ insert into public.clinic_notes (id, link_id, clinic_id, author_id, body) select
 insert into public.clinic_sessions (id, clinic_id, clinician_id, link_id, starts_at) select tst.u(821), c.clinic_id, c.id, tst.u(801), now() from public.clinicians c where c.id = tst.u(701);
 insert into public.clinic_session_records (session_id, clinic_id, observation, worked, author_id) select tst.u(821), c.clinic_id, 'GİZLİ gözlem', 'GİZLİ çalışma', c.id from public.clinicians c where c.id = tst.u(701);
 insert into public.clinic_shared_reports (id, link_id, clinic_id, family_id, child_id, sent_by, title, content)
-  select tst.u(831), tst.u(801), c.clinic_id, tst.fam(1), tst.u(101), c.id, 'Rapor', '{"metin": "GİZLİ rapor"}' from public.clinicians c where c.id = tst.u(701);
+  select tst.u(831), tst.u(801), c.clinic_id, tst.fam(1), tst.u(101), c.id, 'Rapor', '{"v": 1, "sections": [{"type": "kv", "title": "Haftalık özet", "rows": [["Kayıt", "4"]]}, {"type": "text", "title": "Bu rapor hakkında", "body": "Ailenin kayıtlarından"}, {"type": "text", "title": "Uzmanınızın yorumu", "body": "GİZLİ yorum"}, {"type": "text", "title": "Uzmanınızın notu", "body": "GİZLİ uzman notu"}]}' from public.clinicians c where c.id = tst.u(701);
+insert into public.clinic_shared_reports (id, link_id, clinic_id, family_id, child_id, sent_by, title, content)
+  select tst.u(832), tst.u(801), c.clinic_id, tst.fam(1), tst.u(101), c.id, 'Rapor 2', '{"v": 1, "sections": []}' from public.clinicians c where c.id = tst.u(702);
 set session_replication_role = origin;
 insert into public.support_requests (id, ref, app, topic, email, message, channel, last_message_at) values
   (tst.u(401), 'D-UZMAN1', 'clinic', 'other', 'Uzman1@example.com', 'Notumda bir hata var', 'email', now()),
   (tst.u(402), 'D-VELII1', 'parent', 'other', 'veli1@example.com', 'Uzmanın notunu görmek istiyorum', 'email', now());
 
--- kapalı gelir, kendi metnini ister
+-- kapsam işareti; kapalı gelir, kendi metnini ister
+select tst.check((select value -> 'clinician_direct' = '{"legal": false, "on": false, "scope": "report"}' from public.app_config where key = 'panel_options'), 'kapsam işareti kurulur, eski işaretler sıfırlanır');
 update public.app_config set value = value || '{"legal_ready": true, "clinician": true}' where key = 'panel_access';
 set role authenticated;
 select tst.as_mfa(tst.u(90));
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'clinician_request', 'D-UZMAN1', 'Uzmanın bildirdiği hata')$$, 'kapalı', 'uzman izni bölümü açıkken bile doğrudan açma kapalı');
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(831), 'service', null, 'Raporda görünen hata için')$$, 'kapalı', 'uzman izni bölümü açıkken bile doğrudan açma kapalı');
 select tst.fails_with($$select public.admin_clinic_record_index(tst.fam(1))$$, 'kapalı', 'liste kapalı');
 select tst.fails_with($$select public.admin_panel_option_set('clinician_direct', true, 'aç')$$, 'yayımlanmadan', 'kendi metni olmadan açılamaz');
 reset role;
-update public.app_config set value = value || '{"clinician_direct": {"legal": true, "on": false}}' where key = 'panel_options';
+update public.app_config set value = jsonb_set(value, '{clinician_direct,legal}', 'true') where key = 'panel_options';
 set role authenticated;
 select public.admin_panel_option_set('clinician_direct', true, 'Seçenek 2B');
 
--- yeni sözleşmeyi onaylamayan uzmanın kaydı açılamaz
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'security', null, 'Güvenlik incelemesi gerekiyor')$$, 'henüz onaylamadı', 'sözleşme onayı şart');
+-- yeni sözleşmeyi onaylamayan uzmanın raporu açılamaz
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(831), 'security', null, 'Güvenlik incelemesi gerekiyor')$$, 'henüz onaylamadı', 'sözleşme onayı şart');
 select tst.check((select bool_and(x ->> 'accepted' = 'false') from jsonb_array_elements(public.admin_clinic_record_index(tst.fam(1))) x), 'listede onay durumu görünür');
 reset role;
 do $do$ declare k text; begin
@@ -90,60 +94,63 @@ do $do$ declare k text; begin
   end loop; end $do$;
 insert into public.legal_acceptances (user_id, doc_key, version, app) values (tst.u(701), 'sozlesme-uzman', 'v900', 'clinic');
 set role authenticated;
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'security', null, 'Güvenlik incelemesi gerekiyor')$$, 'henüz onaylamadı', 'yalnız sözleşme yetmez, ek de onaylanmalı');
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(831), 'security', null, 'Güvenlik incelemesi gerekiyor')$$, 'henüz onaylamadı', 'yalnız sözleşme yetmez, ek de onaylanmalı');
 reset role;
 insert into public.legal_acceptances (user_id, doc_key, version, app) values (tst.u(701), 'veri-isleme-eki', 'v900', 'clinic');
 set role authenticated;
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(812), 'security', null, 'Güvenlik incelemesi gerekiyor')$$, 'henüz onaylamadı', 'onaylamayan öteki uzmanın kaydı açılamaz');
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'merak', null, 'Güvenlik incelemesi gerekiyor')$$, 'nedenini seç', 'neden dört seçenekten biri');
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'clinician_request', null, 'Uzmanın bildirdiği hata')$$, 'kendi destek talebinin', 'uzman talebi numarasız açılmaz');
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'family_request', 'D-UZMAN1', 'Ailenin sorusuna yanıt için')$$, 'Bu ailenin destek', 'aile nedeni ailenin talebini ister');
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(832), 'security', null, 'Güvenlik incelemesi gerekiyor')$$, 'henüz onaylamadı', 'onaylamayan öteki uzmanın raporu açılamaz');
 
--- liste içeriksiz
-select tst.check(jsonb_array_length(public.admin_clinic_record_index(tst.fam(1))) = 4, 'ailenin uzman kayıtları listelenir');
+-- yalnız aileye gönderilmiş rapor; uzmanın notu ve seans kaydı açılmaz
+select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'security', null, 'Güvenlik incelemesi gerekiyor')$$, 'Yalnız aileye gönderilmiş rapor', 'uzman notu açılmaz');
+select tst.fails_with($$select public.admin_clinic_direct_open('session', tst.u(821), 'service', null, 'Hata giderme için bakılacak')$$, 'Yalnız aileye gönderilmiş rapor', 'seans kaydı açılmaz');
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(831), 'merak', null, 'Güvenlik incelemesi gerekiyor')$$, 'nedenini seç', 'neden beş seçenekten biri');
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(831), 'clinician_request', null, 'Uzmanın bildirdiği hata')$$, 'kendi destek talebinin', 'uzman talebi numarasız açılmaz');
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(831), 'family_request', 'D-UZMAN1', 'Ailenin sorusuna yanıt için')$$, 'Bu ailenin destek', 'aile nedeni ailenin talebini ister');
+
+-- liste içeriksiz, yalnız raporlar
+select tst.check((select count(*) = 2 and bool_and(x ->> 'kind' = 'report') from jsonb_array_elements(public.admin_clinic_record_index(tst.fam(1))) x), 'listede yalnız aileye gönderilmiş raporlar');
 select tst.check(public.admin_clinic_record_index(tst.fam(1))::text !~ 'GİZLİ', 'listede içerik yok');
 
--- açma
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'security', null, 'kısa')$$, 'en az 15', 'kısa gerekçe yetmez');
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(999), 'security', null, 'Uzmanın bildirdiği hata')$$, 'Kayıt bulunamadı', 'olmayan kayıt');
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'clinician_request', 'D-YOKYOK', 'Uzmanın bildirdiği hata')$$, 'Talep bulunamadı', 'olmayan talep');
-select tst.check(public.admin_clinic_record(public.admin_clinic_direct_open('note', tst.u(811), 'security', null, 'Uzmanın bildirdiği hata'), 'Bakış') #>> '{record,body}' = 'GİZLİ not', 'talepsiz de gerekçeyle açılır');
-select tst.fails_with($$select public.admin_clinic_record_edit(tst.g(), 'body', 'GİZLİ not', 'yeni', 'düzelt')$$, 'yalnız görüntüleme', 'talepsiz açılan kayıt düzeltilemez');
-select tst.check(public.admin_clinic_record(public.admin_clinic_direct_open('note', tst.u(811), 'family_request', 'D-VELII1', 'Ailenin sorusuna yanıt için'), 'Bakış') ->> 'can_edit' = 'false', 'ailenin talebiyle uzman kaydı düzeltilemez');
-select tst.check(public.admin_clinic_record(public.admin_clinic_direct_open('report', tst.u(831), 'clinician_request', 'D-UZMAN1', 'Uzmanın bildirdiği hata'), 'Bakış') ->> 'can_edit' = 'false', 'gönderilmiş rapor yalnız okunur');
+-- açma: neden + gerekçe; uzmanın notu ve yorumu dönmez; düzeltme yok
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(831), 'service', null, 'kısa')$$, 'en az 15', 'kısa gerekçe yetmez');
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(999), 'service', null, 'Uzmanın bildirdiği hata')$$, 'Kayıt bulunamadı', 'olmayan kayıt');
+select tst.fails_with($$select public.admin_clinic_direct_open('report', tst.u(831), 'clinician_request', 'D-YOKYOK', 'Uzmanın bildirdiği hata')$$, 'Talep bulunamadı', 'olmayan talep');
+select tst.check((select r::text !~ 'GİZLİ' and jsonb_array_length(r #> '{record,content,sections}') = 2 and r #>> '{record,content,sections,0,title}' = 'Haftalık özet'
+                    and r ->> 'can_edit' = 'false' and (r ->> 'expires_at')::timestamptz > now() + interval '23 hours'
+                    from (select public.admin_clinic_record(public.admin_clinic_direct_open('report', tst.u(831), 'service', null, 'Ailenin bildirdiği görünüm hatası'), 'Bakış') r) q),
+                 'hata giderme için talepsiz açılır; uzmanın notu ve yorumu dönmez');
+select tst.check(public.admin_clinic_record(public.admin_clinic_direct_open('report', tst.u(831), 'clinician_request', 'D-UZMAN1', 'Uzmanın bildirdiği hata'), 'Bakış') ->> 'can_edit' = 'false', 'uzmanın talebiyle de yalnız okunur');
+select tst.check(public.admin_clinic_direct_open('report', tst.u(831), 'family_request', 'D-VELII1', 'Ailenin sorusuna yanıt için') is not null, 'ailenin talebiyle açılır');
+select tst.fails_with($$select public.admin_clinic_record_edit(tst.g(), 'body', '', 'yeni', 'düzelt')$$, 'destekten düzeltilmez', 'düzeltme yok');
 reset role;
-select tst.check((select count(*) from public.notifications where user_id = tst.u(701) and title = 'Destek ekibi bir kaydını açtı') = 3, 'uzmana her açılışta bildirim');
-select tst.check(not exists (select 1 from public.notifications where body ~ 'GİZLİ|Uzmanın bildirdiği|Ailenin sorusuna'), 'bildirimde içerik ve gerekçe yok');
+select tst.check(not exists (select 1 from public.notifications where title = 'Destek ekibi bir kaydını açtı'), 'uzmana bildirim gitmez');
 select tst.check(not exists (select 1 from public.admin_audit where coalesce(after::text, '') || coalesce(before::text, '') ~ 'GİZLİ'), 'denetim kaydında içerik yok');
+select tst.check((select count(*) from public.admin_audit where action = 'clinician_record.direct_open') = 3 and (select count(*) from public.admin_audit where action = 'clinician_record.view') = 2, 'her açılış ve bakış kayıtta');
 
--- düzeltme: yazan uzmanın yazılı isteği ve onay yanıtı
+-- eski not izni (kapsam daralmadan açılmış) içerik döndürmez
+insert into public.clinic_support_grants (clinic_id, clinician_id, kind, record_id, request_ref, basis, admin_id, purpose, expires_at)
+  select c.clinic_id, c.id, 'note', tst.u(811), '', 'direct', tst.u(90), 'security', now() + interval '30 minutes' from public.clinicians c where c.id = tst.u(701);
 set role authenticated;
-select tst.check(public.admin_clinic_direct_open('note', tst.u(811), 'clinician_request', 'D-UZMAN1', 'Uzmanın yazılı isteği') is not null, 'uzmanın talebiyle açılır');
-select tst.fails_with($$select public.admin_clinic_record_edit(tst.g(), 'body', 'GİZLİ not', 'yeni', 'düzelt')$$, 'doğrulanmış e-posta', 'yazılı istek şart');
-reset role;
-insert into public.support_messages (request_id, direction, from_email, body, auth, created_at) values (tst.u(401), 'in', 'uzman1@example.com', 'Not şöyle olsun', 'pass', now() - interval '30 minutes');
-set role authenticated;
-select tst.fails_with($$select public.admin_clinic_record_edit(tst.g(), 'body', 'GİZLİ not', 'yeni', 'düzelt')$$, 'siz mi gönderdiniz', 'onay yanıtı şart');
-reset role;
-insert into public.support_messages (request_id, direction, body, send_status, sent_at, created_at) values (tst.u(401), 'out', 'Bu talebi siz mi gönderdiniz?', 'sent', now() - interval '20 minutes', now() - interval '20 minutes');
-insert into public.support_messages (request_id, direction, from_email, body, auth, created_at) values (tst.u(401), 'in', 'uzman1@example.com', 'Evet', 'pass', now() - interval '10 minutes');
-set role authenticated;
-select public.admin_clinic_record_edit(tst.g(), 'body', 'GİZLİ not', 'GİZLİ yeni not', 'Uzmanın yazılı isteği');
-reset role;
-select tst.check((select body = 'GİZLİ yeni not' and support_edited_at is not null from public.clinic_notes where id = tst.u(811)), 'düzeltme kaydedildi ve işaretlendi');
+select tst.fails_with($$select public.admin_clinic_record(tst.gk('note'), 'Bakış')$$, 'açılmaz', 'eski not açılışı içerik döndürmez');
 
--- uzman görür, geri alamaz; süre ve sınır
-set role authenticated;
+-- uzman görür, geri alamaz; süre teknik, günlük sınır yok
 select tst.as_user(tst.u(701));
-select tst.check((select count(*) from jsonb_array_elements(public.support_grants_mine()) x where x ->> 'basis' = 'direct') = 4, 'uzman açılışları listesinde görür');
+select tst.check((select count(*) from jsonb_array_elements(public.support_grants_mine()) x where x ->> 'basis' = 'direct' and x ->> 'kind' = 'report') = 3, 'uzman açılışları listesinde görür');
 select tst.fails_with($$select public.support_grant_revoke(tst.g())$$, 'İzin bulunamadı', 'doğrudan açılış uzman izni değildir');
-select tst.fails($$select public.admin_clinic_direct_open('note', tst.u(812), 'security', null, 'Başka uzmanın notunu okuma')$$, 'uzman kendisi açamaz');
+select tst.fails($$select public.admin_clinic_direct_open('report', tst.u(832), 'security', null, 'Başka uzmanın raporunu okuma')$$, 'uzman kendisi açamaz');
 reset role;
 update public.clinic_support_grants set expires_at = now() - interval '1 second';
 set role authenticated;
 select tst.as_mfa(tst.u(90));
 select tst.fails_with($$select public.admin_clinic_record(tst.g(), 'Bakış')$$, 'süresi doldu', 'süre dolunca kapanır');
-select tst.check((select count(public.admin_clinic_direct_open('note', tst.u(811), 'security', null, 'Uzmanın bildirdiği hata ' || g)) from generate_series(1, 16) g) = 16, 'günlük sınıra kadar açılır');
-select tst.fails_with($$select public.admin_clinic_direct_open('note', tst.u(811), 'security', null, 'Uzmanın bildirdiği hata')$$, 'en çok 20', 'günlük sınır');
+select tst.check((select count(public.admin_clinic_direct_open('report', tst.u(831), 'service', null, 'Uzmanın bildirdiği hata ' || g)) from generate_series(1, 25) g) = 25, 'günlük sınır yok');
+
+-- panel dökümünde uzmanın yazısı yok; ebeveynin kendi dökümü değişmez
+select tst.check((select x::text !~ 'GİZLİ' and x -> 'uzman_raporlari' #>> '{0,content,sections,0,title}' = 'Haftalık özet' and x ? 'uzman_yazisi'
+                    from (select public.admin_user_export(tst.u(1), 'KVKK erişim başvurusu') x) q), 'panel dökümünde uzmanın notu ve yorumu yok');
+select tst.as_user(tst.u(1));
+select tst.check(public.my_data_export()::text ~ 'GİZLİ yorum', 'ebeveynin kendi dökümünde uzmanın yorumu var');
+select tst.as_mfa(tst.u(90));
 select public.admin_panel_option_set('clinician_direct', false, 'Kapat');
 select tst.fails_with($$select public.admin_clinic_record(tst.g(), 'Bakış')$$, 'kapalı', 'seçenek kapanınca açık erişim de kapanır');
+reset role;
