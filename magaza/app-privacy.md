@@ -15,6 +15,8 @@ Hepsinde: izleme (tracking) **yok**; her tür **kullanıcıya bağlı** (linked)
 | Usage Data | Product Interaction | App Functionality, Analytics |
 | Other Data | Other Data Types | App Functionality |
 
+24 Aralık 2026 karşılaştırması (`hukuk_notlari` AC): etiket değişmiyor. Çocuğun profil fotoğrafı "Photos or Videos", davranış kaydındaki ses "Audio Data", bildirimde görünen mesaj başlangıcı, adım ve ödül adı "Emails or Text Messages" ile "Other User Content" içinde zaten sayılıyor.
+
 Phone Number: SMS doğrulama sunucu bayrağıyla (`parent_sms_verify`) açılabildiği için. Purchase History: satın alma altyapısı (RevenueCat) uygulamada çalıştığı için. İkisi de uygulamanın gizlilik bildiriminde var.
 
 ## Moyo Mercek (com.clinicapp.uzman) · yayımlandı 15 Aralık 2026 (kullanıcı)
@@ -22,14 +24,14 @@ Phone Number: SMS doğrulama sunucu bayrağıyla (`parent_sms_verify`) açılabi
 | Kategori | Tür | Amaç | Ne |
 |---|---|---|---|
 | Contact Info | Name, Email Address | App Functionality | uzmanın adı ve e-postası; davette ebeveynin adı ve e-postası |
-| User Content | Emails or Text Messages | App Functionality | "Aileye not" (uzmandan aileye) |
+| User Content | Emails or Text Messages | App Functionality | "Aileye not" ve aileye gönderilen raporun notu (uzmandan aileye) |
 | User Content | Other User Content | App Functionality | notlar, hedefler, değerlendirmeler, rutin önerileri, seans kayıtları, etiketler |
-| Identifiers | User ID, Device ID | App Functionality | hesap kimliği; bildirim jetonu |
+| Identifiers | User ID, Device ID | App Functionality | hesap kimliği ve klinik kimliği (abonelik için RevenueCat'e de gider); bildirim jetonu |
 | Purchases | Purchase History | App Functionality | abonelik (Apple, RevenueCat) |
 | Usage Data | Product Interaction | App Functionality, Analytics | kullanım olayları (serbest metin yok) |
 | Other Data | Other Data Types | App Functionality | unvan, klinik adı, karşılama anketi, davetteki çocuğun adı ve yaş grubu |
 
-Mikrofon, kamera, fotoğraf, telefon numarası, konum yok.
+Mikrofon, kamera, fotoğraf, telefon numarası, konum yok. 24 Aralık 2026 karşılaştırması: etiket değişmiyor, yalnız açıklamalar tamamlandı.
 
 ## Moyo Oyun (com.gameapp.ios) · yayımlandı 15 Aralık 2026 (kullanıcı)
 
@@ -39,8 +41,10 @@ Mikrofon, kamera, fotoğraf, telefon numarası, konum yok.
 | Identifiers | Device ID | App Functionality | bildirim jetonu |
 | User Content | Emails or Text Messages | App Functionality | ebeveyne mesaj (hazır çıkartma, 9 yaş üstü kısa yazı) |
 | User Content | Gameplay Content | App Functionality | oyun kaydı (seviye, eşyalar, ada) |
-| User Content | Other User Content | App Functionality | "Yaptım" işaretleri, ödül istekleri |
+| User Content | Other User Content | App Functionality | "Yaptım" ve "Yapamam" işaretleri ve nedeni, zor macera teklifine yanıt, haftalık hedef, ödül istekleri |
 | Usage Data | Product Interaction | Analytics | kullanım olayları (serbest metin yok) |
-| Diagnostics | Performance Data | Analytics | açılış süresi |
+| Diagnostics | Performance Data | Analytics | açılıştan ilk dokunuşa kadar geçen süre |
 
 Çocuktan ad, e-posta, konum, fotoğraf, ses alınmaz; kamera yalnız QR okur, görüntü saklanmaz.
+
+24 Aralık 2026 karşılaştırması: etiket değişmiyor. Oyunun içindeki gizlilik bildiriminde (`IosPostBuild.cs`, `PrivacyInfo.xcprivacy`) "Device ID" (bildirim jetonu) ve "Emails or Text Messages" (ebeveyne mesaj) eksikti; game-app PR 50 ile eklendi, 59 numaralı derlemede var.

@@ -5,6 +5,7 @@ Taslak: Koordinatör, 14 Aralık 2026. App Store Connect › uygulama › 1.0.0 
 - **Bu dosyaya yazılmaz:** iletişim adı, telefon, e-posta, deneme hesabı e-postası ve şifresi. Bunlar aynı bölümdeki **Contact Information** ve **Sign-In Information** alanlarına kullanıcı tarafından girilir.
 - **Köşeli parantezler** `[...]` gönderimden önce doldurulur.
 - **Kaynak:** etiketler iki uygulamanın ana dalından okundu (parent-app 7200f5b = derleme 210, clinic-app 570d299). Moyo Oyun bölümü ortak sözleşmeden yazıldı ve Oyun penceresinin oyun kodundan bildirdikleriyle düzeltildi (15 Aralık 2026, game-app c0bf85e = derleme 46).
+- **24 Aralık 2026:** iki uygulamanın notuna Google ve Apple ile giriş satırı eklendi; App Store Connect'e henüz girilmedi (oradaki notlar 15 Aralık hâli). Etiketler gönderilecek derlemeyle yeniden karşılaştırılır.
 - **Gönderim:** notlar kullanıcı onayından sonra API ile girilir (`admin-panel/tools/asc`). "Submit for Review" yalnız kullanıcı onayıyla basılır.
 
 ## Gönderimden önce (sıra önemli)
@@ -25,6 +26,8 @@ Moyo is the parent app of a family routine system. Parents add their children, p
 
 Moyo is free: no in-app purchases, no subscriptions, no ads, no tracking.
 
+Sign-in: e-mail and password, Google, or Sign in with Apple. Please use the e-mail demo account below; a new Google or Apple account starts empty.
+
 Demo account: see Sign-In Information. It is a confirmed e-mail account with a family, a child and routines. The same child is connected to Moyo Oyun through the review code in Moyo Oyun's notes, so a step the child marks done in the game appears in "Bugün" for approval. No SMS or two-factor step is required.
 
 Where to find things (Turkish labels in quotes):
@@ -43,6 +46,8 @@ E-mail links (sign-up confirmation, password reset) open https://ebeveyn.moyoapp
 
 ```text
 Moyo Mercek is for child-development professionals (psychologists, special-education teachers, therapists) who work with families that use our parent app Moyo. A specialist invites a family; the parent accepts the invite in Moyo and explicitly consents to share their child's routine and behaviour records. The specialist then sees those records as charts and session-preparation summaries. The parent can withdraw consent at any time. Moyo Mercek is a record-keeping and reporting tool for professionals; it is not a medical device and does not diagnose. The interface is Turkish and the app is offered in Turkey only. It runs on iPhone and iPad.
+
+Sign-in: e-mail and password, Google, or Sign in with Apple. Please use the e-mail demo account below; a new Google or Apple account starts empty.
 
 Demo account: see Sign-In Information. It is a confirmed individual specialist account on the free plan, with one linked demo family (the parent demo account from Moyo's review notes) and the built-in sample family. All plans (Pro and Klinik) are visible on the paywall. To try the clinic (team) features, open "Hesap" > "Kendi kliniğini kur" and create a clinic; you become its owner. The sample family "Deniz · Örnek" is generated on the device and drives the guided tour.
 

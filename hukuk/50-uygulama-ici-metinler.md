@@ -504,7 +504,7 @@ Kural: Moyo Ebeveyn'de bildirimler günde bir taneyi geçmemeye çalışır. Ço
 >
 > **Kampanya ve yenilikler** [anahtar, kapalı başlar] — Tanıtım ve kampanya bildirimleri ile e-postaları. İstediğin an kapatabilirsin.
 >
-> <small>Hesap, abonelik, güvenlik ve uzman paylaşımıyla ilgili bildirimler bu ayarlara bağlı değildir. <u>Kullanım Koşulları</u></small>
+> <small>Hesap, güvenlik ve uzman paylaşımıyla ilgili bildirimler bu ayarlara bağlı değildir. <u>Kullanım Koşulları</u></small>
 
 - "Kampanya ve yenilikler" açılınca izin (zaman ve metin sürümüyle) kaydedilir ve İYS'ye bildirilir; kapatınca da (6563 s. Kanun; `45-pazarlama-kurallari.md` §4).
 - Moyo Mercek'te aynı yapıda tek anahtar "Kampanya ve yenilikler" (kapalı başlar), Hesap (eski sürümlerde Ayarlar) › Bildirimler.
