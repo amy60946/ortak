@@ -142,7 +142,7 @@ Her olay için (bildirim yapılmasa bile) şu alanlar doldurulur:
 | Alt işleyen | varsa adı |
 | Kapanış tarihi ve alınan ders | … |
 
-- Envanter **herkese açık `ortak` deposuna yazılmaz**; erişimi yalnız ihlal sorumlusunda olan özel bir yerde tutulur: yönetim paneli › Öneriler › Onay bekleyen (`breach_log`, yalnız owner; öneri `20261226210000` uygulanınca). `DURUM.md`'ye yalnız kişisel veri içermeyen tek satır yazılabilir ("güvenlik düzeltmesi yapıldı").
+- Envanter **herkese açık `ortak` deposuna yazılmaz**; erişimi yalnız ihlal sorumlusunda olan özel bir yerde tutulur: yönetim paneli › Öneriler › Onay bekleyen (`breach_log`, yalnız owner). `DURUM.md`'ye yalnız kişisel veri içermeyen tek satır yazılabilir ("güvenlik düzeltmesi yapıldı").
 - Saklama: 5 yıl (`42-saklama-imha-politikasi.md` satır 26; kullanıcı 20 Kasım 2026'da önerileri uygun buldu).
 
 ## 10. Hizmet sağlayıcı kaynaklı ihlal

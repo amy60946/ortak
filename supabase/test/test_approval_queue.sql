@@ -1,4 +1,4 @@
--- Onay kuyruğu (supabase/proposed/20261226210000_approval_queue.sql). run.sh çalıştırır.
+-- Onay kuyruğu (supabase/migrations/20261226210000_approval_queue.sql). run.sh çalıştırır.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

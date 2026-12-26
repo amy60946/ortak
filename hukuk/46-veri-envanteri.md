@@ -177,8 +177,8 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `support_edits` | K13 | yazılı istekle yapılan destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); aile silinince değer ve kimlikler boşalır; 3 yıl |
 | `clinic_support_grants` | K13 | uzmanın kendi kaydı için desteğe verdiği 72 saatlik izin (öneri, kapalı); 3 yıl |
 | `clinic_support_edits` | K13 | uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer (öneri, kapalı); kayıt silinince boşalır; 3 yıl |
-| `approval_decisions` | K13 | yazılı talebe verilen karar: tür, yapılan iş, gönderilen e-postanın metni (öneri); talep silinince silinir |
-| `breach_log` | K13 | veri ihlali envanteri: olay, veri türleri, kişi sayısı, önlem, sonuç; kişi adı ve adresi yazılmaz (öneri); kapanınca 5 yıl |
+| `approval_decisions` | K13 | yazılı talebe verilen karar: tür, yapılan iş, gönderilen e-postanın metni; talep silinince silinir |
+| `breach_log` | K13 | veri ihlali envanteri: olay, veri türleri, kişi sayısı, önlem, sonuç; kişi adı ve adresi yazılmaz; kapanınca 5 yıl |
 | `child_analysis_consents` | — | ebeveynin çocuk bazında analiz izni; hiç kullanılmadı, boştu. Tablo 26 Aralık 2026'da kalktı (`20261226170000`; dayanak meşru menfaat, kapatma kaydı bir alt satırda) |
 | `support_suggestion_optouts` | K14 | ebeveynin destek önerilerini kapattığını gösteren kayıt (zaman, cihaz türü; öneri, 15-b); yeniden açınca ya da hesap silinince silinir |
 | `insight_rules` | — | öneri motorunun kural ayarları |
