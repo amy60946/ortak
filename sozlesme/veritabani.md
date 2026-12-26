@@ -269,6 +269,8 @@ Paketler: **Bireysel** (`solo`, 1 uzman) ve **Klinik** (`clinic`, ekip dahil en 
 | `billing_subscriptions` | Mağaza/iyzico aboneliği ↔ klinik: `source` + `external_id` (App Store `originalTransactionId` / iyzico abonelik referansı) tekil; `status` (`active`/`canceled`/`expired`/`refunded`/`pending`), `period_end`, `auto_renew` | yalnız `billing_apply` | kimse (RLS açık, politika yok) |
 | `billing_subscriptions.paid_amount`, `paid_currency`, `next_plan_id` (26 Aralık 2026) | Son olağan ödemenin tutarı; bekleyen plan değişikliği | `billing_price_note` (`billing-webhook`) | kimse |
 | `renewal_notices` (26 Aralık 2026) | Yıllık yenileme bilgisi gönderim kaydı: abonelik başına tek satır (`period_end`, `claimed_at`, `sent_at`); e-posta adresi yok; abonelikle silinir. `renewal_notice_due/take/done/kick`, saatlik iş `renewal-notice` | `renewal-notice` (service role) | kimse |
+| `signup_reminders` (öneri, 26 Aralık 2026) | Onaylanmamış kayıt hatırlatması: kişi başına tek satır (`last_day`, `round` 1 / 2, `first_sent_at`, `sent_at`, `failed`); e-posta adresi yok; hesap onaylanınca ya da silinince silinir. `signup_reminder_due/second/retry/take/done/kick`, saatlik iş `signup-reminder`; silme `unconfirmed_signup_cleanup` (gece) | `signup-reminder` (service role) | kimse |
+| `signup_cleanup_daily` (öneri, 26 Aralık 2026) | Günlük kişisiz sayı: uygulama (`parent` / `clinic`), hatırlatılan, silinen | veritabanı işleri | kimse |
 | `billing_checkouts` | Web ödeme oturumu (iyzico token → klinik, paket); tek kullanımlık | Edge Function | kimse |
 | `billing_events` | Ödeme günlüğü | `billing_apply` | kimse; `analytics.clinic_billing` görünümü SQL Editor'den |
 
@@ -1259,6 +1261,7 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 |---|---|---|
 | `completions_notify_routine` (`after insert or update of status on completions`) | çocuğun işareti rutinin son yanıtıysa ebeveynlere tek `routine_done` | [S] |
 | `child_routine_days(p_child, p_day)` | çocuğun o günkü rutinleri: planlı, yapılan, yapılamayan, bekleyen, yanıtsız adım sayısı | [S] |
+| `parent_notification_prefs.routine_mode`, `.step_mode`; `parent_notification_mode_set(p_key, p_mode)` (`migrations/20261226120000_notification_modes.sql`, uygulandı 26 Aralık 2026) | rutin ve tek adım bildirimi seçimi: `each` (varsayılan), `day`, `off`; `step_done` ikisinden türer | [P] |
 | `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
 | `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
 | `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |
