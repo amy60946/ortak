@@ -313,19 +313,59 @@ function membershipMail(e: any, nowMs: number): MembershipMail | null {
       notes = [`İadenin hesabına geçişiyle ilgili bilgiyi ${store.name} verir.`];
       break;
   }
+  return { kind, productId: e.product_id, ...compose({ subject, lead, rows, notes, button, url: store.url,
+    foot: 'Bu e-posta Moyo Mercek üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.' }) };
+}
+
+function compose(o: { subject: string; lead: string; rows: [string, string][]; notes: string[]; button: string; url: string; foot: string }) {
   const support = 'Soruların için bu e-postayı yanıtlayabilirsin.';
   const html = mkShell({
-    brand: MK_MERCEK, title: mkEsc(subject), pre: mkEsc(rows.map(([k, v]) => `${k}: ${v}`).join(' · ')), heading: mkEsc(subject),
-    body: mkP('Merhaba,') + mkP(mkEsc(lead)) + mkRows(rows.map(([k, v]) => [mkEsc(k), mkEsc(v)])) + mkButton(store.url, mkEsc(button)) + notes.map((n) => mkNote(mkEsc(n))).join('') + mkNote(support),
-    foot: 'Bu e-posta Moyo Mercek üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.',
+    brand: MK_MERCEK, title: mkEsc(o.subject), pre: mkEsc(o.rows.map(([k, v]) => `${k}: ${v}`).join(' · ')), heading: mkEsc(o.subject),
+    body: mkP('Merhaba,') + mkP(mkEsc(o.lead)) + mkRows(o.rows.map(([k, v]) => [mkEsc(k), mkEsc(v)])) + mkButton(o.url, mkEsc(o.button)) + o.notes.map((n) => mkNote(mkEsc(n))).join('') + mkNote(support),
+    foot: o.foot,
   });
-  const text = ['Merhaba,', lead, rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `${button}: ${store.url}`, ...notes, support,
+  const text = ['Merhaba,', o.lead, o.rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `${o.button}: ${o.url}`, ...o.notes, support,
     `Moyo Mercek · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
-  return { kind, productId: e.product_id, subject, text, html };
+  return { subject: o.subject, text, html };
+}
+
+// Yıllık yenileme bilgisi (Oguz, 25 Aralık 2026): renewal-notice Edge Function'ı yenilemeden 30 gün önce bir kez gönderir.
+// Tutar son ödemedir (billing_subscriptions.paid_amount); bilinmiyorsa ya da plan değişecekse yazılmaz. Yıllık olmayan üründe null.
+type Renewal = { productId: string; store: string; expiresMs: number; amount: number | null; currency: string | null; planChanged: boolean };
+function renewalMail(r: Renewal): { subject: string; text: string; html: string } | null {
+  const plan = planOf(r.productId), store = STORES[r.store], date = dateText(r.expiresMs);
+  if (!plan || plan.per !== 'yıl' || !store || !date) return null;
+  const price = r.planChanged ? '' : moneyText(r.amount, r.currency);
+  return compose({
+    subject: `Yıllık üyeliğin ${date} tarihinde yenilenecek`,
+    lead: `${plan.name} üyeliğin bu tarihte bir yıl daha uzar. Devam etmek istiyorsan bir şey yapman gerekmez.`,
+    rows: [[r.planChanged ? 'Şimdiki plan' : 'Plan', plan.name], ['Dönem', plan.period], ['Yenileme tarihi', date],
+      ...(price ? [['Tutar', `${price} / ${plan.per}`] as [string, string]] : []), ['Ödeme', store.name]],
+    notes: [
+      'Yenilenmesini istemiyorsan bu tarihten en az bir gün önce iptal et. İptal edersen üyeliğin yenileme tarihine kadar açık kalır.',
+      `İptal etmek ya da planını değiştirmek için: ${store.cancel}.`,
+      r.planChanged ? `Plan değişikliği yaptın. Yeni planın ve tutarı ${store.at}ki abonelikler sayfanda yazar.`
+        : price ? `Tutar son ödemene göre yazıldı. Fiyat değişirse ${store.name} sana ayrıca bildirir.` : `Yenileme tutarı ${store.at}ki abonelikler sayfanda yazar.`,
+      `Ödemeyi ${store.name} alır, makbuzunu da ${store.name} gönderir. Bu e-posta makbuz ya da fatura değildir.`,
+    ],
+    button: 'Üyeliği yönet', url: store.url,
+    foot: 'Bu e-posta yıllık Moyo Mercek üyeliğinin yaklaşan yenilemesi için bir kez gönderildi; tanıtım değildir.',
+  });
+}
+
+// Olaydan saklanacak ödeme bilgisi: ödeme olayında tutar (indirimli ilk dönem ve denemede boş, sonraki dönemin tutarı değildir),
+// plan değişikliğinde yeni ürün. null = saklanacak bir şey yok.
+type PriceNote = { productId: string; amount: number | null; currency: string | null; nextProduct: string | null };
+function priceNote(e: any): PriceNote | null {
+  if (!planOf(e?.product_id)) return null;
+  if (e.type === 'PRODUCT_CHANGE') return planOf(e.new_product_id) ? { productId: e.product_id, amount: null, currency: null, nextProduct: e.new_product_id } : null;
+  if (e.type !== 'INITIAL_PURCHASE' && e.type !== 'RENEWAL') return null;
+  const known = e.period_type === 'NORMAL' && moneyText(e.price_in_purchased_currency, e.currency) !== '';
+  return { productId: e.product_id, amount: known ? e.price_in_purchased_currency : null, currency: known ? e.currency : null, nextProduct: null };
 }
 
 // Resend isteği. Aynı olay yeniden gelirse (RevenueCat yeniden dener) aynı Idempotency-Key ikinci e-postayı önler (Resend: 24 saat).
-function mailRequest(m: MembershipMail, o: { to: string; mailFrom: string; eventId: string; key: string }) {
+function mailRequest(m: { subject: string; text: string; html: string }, o: { to: string; mailFrom: string; eventId: string; key: string }) {
   return {
     url: 'https://api.resend.com/emails',
     headers: { Authorization: `Bearer ${o.key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `uyelik-${o.eventId}`.slice(0, 256) },
@@ -433,6 +473,16 @@ async function apply(userId: string, sub: Sub | null): Promise<boolean> {
   return !error;
 }
 
+// Son ödenen tutar ve bekleyen plan değişikliği (yıllık yenileme bilgisi için, akislar.md 35.6). Hata ödeme kaydını bozmaz.
+async function notePrice(e: any): Promise<void> {
+  const n = priceNote(e);
+  if (!n || !UUID.test(String(e.app_user_id ?? ''))) return;
+  const { error } = await db.rpc('billing_price_note', {
+    p_external_id: `${e.app_user_id}:${n.productId}`, p_amount: n.amount, p_currency: n.currency, p_next_product: n.nextProduct,
+  });
+  if (error) console.error('tutar kaydı', error.code);
+}
+
 // Üyelik e-postası (sozlesme/akislar.md 35): kayıt başarıyla yazıldıktan sonra, yalnız kliniğe gerçekten bağlı abonelik için.
 // Hata webhook'u bozmaz: yalnız kod günlüğe düşer (adres ve içerik yazılmaz).
 async function sendMembershipMail(e: any): Promise<void> {
@@ -492,6 +542,9 @@ Deno.serve(async (req) => {
     }
     ok = (await apply(userId, sub)) && ok;
   }
-  if (ok) await sendMembershipMail(e);
+  if (ok) {
+    await notePrice(e).catch(() => console.error('tutar kaydı'));
+    await sendMembershipMail(e);
+  }
   return ok ? Response.json({ ok: true }) : Response.json({ error: 'kaydedilemedi' }, { status: 500 });
 });

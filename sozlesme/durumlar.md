@@ -183,33 +183,35 @@ Kod biçimi:
 ---
 
 
-## 6a. Ebeveyn avatarları: Okti (kullanıcı seçimi 27 Ekim 2026)
+## 6a. Hazır profil resimleri: oyunun beş arkadaşı (Oguz onayı 26 Aralık 2026)
 
-Ebeveynin oyundaki ve ParentApp'teki yüzü, Okti'nin üç anne ve üç baba hâli. Görseller game-app `art/parent_avatars/` (oyundaki yetişkin Okti modeli + oyun eşyaları); ParentApp kopyası `assets/avatars/okti_*.jpg`. Değer `profiles.avatar`'a yazılır; çocuk oyunda `child_messages` / `child_gifts_pending` yanıtındaki `from_avatar` ile görür (`migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026).
+Karakterler Seki, Okti, Çıt, Tını, Kömür; oyunun yeni görünümündeki modeller ve oyundaki takılar. Kaynak dosyalar parent-app `assets/avatars/<kimlik>.jpg` (384 px, kare, kendi pastel zeminli), çizim aracı parent-app `tools/profil-resimleri/ciz.py`. Önceki resimlerin hepsi eski Okti'ydi (27 ve 28 Ekim 2026). **Kimlikler değişmedi**, yalnız resim ve ad değişti: kayıtlı veri olduğu gibi kalır, eski seçim aynı ya da en yakın takılı yeni karakterle görünür. Kimlikteki `kiz` / `erkek` / `anne` / `baba` yalnız eski addır; seçenekler cinsiyete göre ayrılmaz. **Yayın:** Moyo ve oyun birlikte değişir, oyunun yeni görünümüyle aynı anda; o güne kadar canlıda eski resimler durur.
 
-| Kimlik | Ad | Ayrım |
+**Ebeveyn.** Değer `profiles.avatar`'a yazılır; çocuk oyunda `child_messages` / `child_gifts_pending` yanıtındaki `from_avatar` ile görür (`migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026). Oyunun kopyası `Resources/UI/Avatars/<kimlik>.png` (yuvarlak, 256 px).
+
+| Kimlik | Yeni ad | Önceki ad |
 |---|---|---|
-| `okti_anne_1` | Çiçekli | kirpik, yanak pembesi, başta mercan çiçek, mercan tişört |
-| `okti_anne_2` | Hasır şapkalı | kirpik, yanak pembesi, hasır şapka, nane yeşili tişört |
-| `okti_anne_3` | Fiyonklu | kirpik, yanak pembesi, pembe fiyonk + yuvarlak gözlük |
-| `okti_baba_1` | Bıyıklı | bıyık, kahverengi yuvarlak gözlük, koyu mavi tişört |
-| `okti_baba_2` | Kaptan | kaş, kaptan şapkası, beyaz tişört |
-| `okti_baba_3` | Kasketli | kaş, kırmızı kasket, turuncu tişört |
+| `okti_anne_1` | Çiçekli Okti | Çiçekli |
+| `okti_anne_2` | Şapkalı Çıt | Hasır şapkalı |
+| `okti_anne_3` | Gözlüklü Tını | Fiyonklu (gözlüklü) |
+| `okti_baba_1` | Kâşif Okti (gözlüklü) | Bıyıklı (gözlüklü) |
+| `okti_baba_2` | Kaptan Seki | Kaptan |
+| `okti_baba_3` | Kasketli Kömür | Kasketli |
 
-Eski değerler: `kadın` → `okti_anne_1`, `erkek` → `okti_baba_1` gibi gösterilir (veri değiştirilmez). Tanınmayan değer ya da `null`: varsayılan Okti yüzü. ClinicApp ebeveyn avatarı göstermiyorsa değişiklik gerekmez.
+Eski değerler: `kadın` → `okti_anne_1`, `erkek` → `okti_baba_1` gibi gösterilir (veri değiştirilmez). Tanınmayan değer, `photo:…` ya da `null`: oyunda varsayılan yüz `okti`, sade Okti.
 
-**Çocuk avatarları (kullanıcı isteği 28 Ekim 2026):** Okti'nin çocuk (yavru) hâli, 6 kız + 6 erkek. Görseller game-app `art/child_avatars/`; ParentApp kopyası `assets/avatars/okti_kiz_*.jpg`, `okti_erkek_*.jpg`. Değer `children.avatar`'a yazılır (ParentApp çocuk ekle, çocuk düzenle, uzman daveti).
+**Çocuk.** Değer `children.avatar`'a yazılır (Moyo: çocuk ekle, çocuk düzenle, uzman daveti). Yeni beş kimlik: `seki`, `okti`, `cit`, `tini`, `komur` (sade hâlleri). Elle seçilmediyse kardeşlerde olmayan ilk sade karakter gelir.
 
-| Kimlik | Ad | Kimlik | Ad |
-|---|---|---|---|
-| `okti_kiz_1` | Kurdeleli | `okti_erkek_1` | Kasketli |
-| `okti_kiz_2` | Çiçek tokalı | `okti_erkek_2` | Pervaneli |
-| `okti_kiz_3` | Taçlı | `okti_erkek_3` | Pilot |
-| `okti_kiz_4` | Kalp gözlüklü | `okti_erkek_4` | Güneş gözlüklü |
-| `okti_kiz_5` | Bereli | `okti_erkek_5` | Antenli |
-| `okti_kiz_6` | Kulaklıklı | `okti_erkek_6` | Köpek balığı şapkalı |
+| Kimlik | Yeni ad | Önceki ad | Kimlik | Yeni ad | Önceki ad |
+|---|---|---|---|---|---|
+| `okti_kiz_1` | Çiçek taçlı Seki | Kurdeleli | `okti_erkek_1` | Kasketli Çıt | Kasketli |
+| `okti_kiz_2` | Çiçek taçlı Okti | Çiçek tokalı | `okti_erkek_2` | Pervaneli Okti | Pervaneli |
+| `okti_kiz_3` | Taçlı Seki | Taçlı | `okti_erkek_3` | Pilot Kömür | Pilot |
+| `okti_kiz_4` | Kalp gözlüklü Tını | Kalp gözlüklü | `okti_erkek_4` | Güneş gözlüklü Okti | Güneş gözlüklü |
+| `okti_kiz_5` | Bereli Çıt | Bereli | `okti_erkek_5` | Antenli Tını | Antenli |
+| `okti_kiz_6` | Kulaklıklı Kömür | Kulaklıklı | `okti_erkek_6` | Köpek balığı şapkalı Seki | Köpek balığı şapkalı |
 
-Eski hayvan kimlikleri (veri değiştirilmez, gösterirken eşlenir): sıra `martı, kedi, sincap, köpek, kuş, caretta, ayı, kurt, keçi, flamingo, fil, zebra, at` (0'dan); sıra *i* → `okti_<cinsiyet>_<(i mod 6)+1>`; cinsiyet `children.gender`'dan (`kız` → `kiz`, `erkek` → `erkek`), boşsa sırası çift olan kız, tek olan erkek. Örnek: `flamingo` (9) kız → `okti_kiz_4`, `keçi` (8) erkek → `okti_erkek_3`. Oyun şu an çocuğun avatarını göstermez (çocuk her yerde Okti); gösterirse aynı kuralı uygular. ClinicApp çocuk simgesi gösteriyorsa aynı eşlemeyi kullanır.
+Eski hayvan kimlikleri (veri değiştirilmez, gösterirken eşlenir): sıra `martı, kedi, sincap, köpek, kuş, caretta, ayı, kurt, keçi, flamingo, fil, zebra, at` (0'dan); sıra *i* → `okti_<cinsiyet>_<(i mod 6)+1>`; cinsiyet `children.gender`'dan (`kız` → `kiz`, `erkek` → `erkek`), boşsa sırası çift olan kız, tek olan erkek. Örnek: `flamingo` (9) kız → `okti_kiz_4`, `keçi` (8) erkek → `okti_erkek_3`. Oyun şu an çocuğun profil resmini göstermez; gösterirse aynı kuralı uygular. ClinicApp çocuk simgesi gösteriyorsa aynı eşlemeyi kullanır.
 
 ## 7. Klinik (ClinicApp) — uygulandı
 
@@ -248,8 +250,10 @@ Eski hayvan kimlikleri (veri değiştirilmez, gösterirken eşlenir): sıra `mar
 | `notifications.kind` | `task_done`, `task_declined`, `task_approved`, `task_rejected`, `task_retry` (27 Ekim 2026), `gift` (çocuğa: hediye geldi; `20261027140000`, uygulandı), `task_assigned`, `message`, `device_linked`, `parent_joined`, `clinic_shared`, `clinic_revoked`, `clinic_suggestion`, `suggestion_decided`, `abc_event`, `team_joined`, `client_assigned`, `admin_message`; `20261026100000` (uygulandı): `invite_claimed` (uzmana: aile daveti kabul etti), `invite_expired` (uzmana: 48 saatte kullanılmadı), `care_plan_shared` (ebeveyne: takip planı paylaşıldı/güncellendi), `invite_child_updated` (uzmana: ebeveyn önerilen çocuk bilgisini düzeltti; `child_id` dolu), `invite_declined` (uzmana: aile daveti kabul etmedi); `20261026050000` (uygulandı): `verification_approved`, `verification_rejected` (`data.reason`), `verification_suspended` (uzmana); `migrations/20261028120000_guest_pass.sql` (uygulandı 3 Kasım 2026): `guest_pass_used` (kodu veren ailenin ebeveynlerine: davetin kullanıldı; `data.code`, kullananın kimliği yok), `referral_reward` (davet edene: davet ettiğin aile abone oldu, 1 ay; `data.status` `applied` / `code_pending`); uygulandı 22 Kasım 2026, `migrations/20261120210000_parent_notification_prefs.sql`: `day_complete` (ebeveynlere: çocuğun bugün planlı bütün adımları işaretlendi, günde en çok bir; `data` `{child_id, date, steps, pending}`); `migrations/20261123100000_mercek_updates.sql`, uygulandı 23 Kasım 2026: `report_shared` (ebeveynlere: uzman sistem içinden rapor gönderdi; "Uzmanınızdan yeni rapor" · "Uzmanınız bir rapor paylaştı. Moyo'da açabilirsiniz."; `data` `{report_id, link_id}`, `child_id` dolu; olağan anlık bildirim sınırına tabi) (anlamları: `akislar.md` 7, 10, 12, 14, 19, 25, 27); ÖNERİ 7 Aralık 2026, `migrations/20261207200000_target_behavior_notify.sql` (uygulanmadı): `target_behavior_added` (ebeveynlere: uzman hedef davranış ekledi; P22) |
 | Toplu ve yeni bildirimler (`20261201110000`, uygulandı 1 Aralık 2026; `akislar.md` 7.1) | `retry_done` (ebeveyne: "<ad> bir daha denedi: <adım>"; "Tekrar dene" denen adım yeniden yapıldı; `data` = `task_done` alanları + `retry: true`) · `clinic_suggestion` artık eklemede çocuk başına tek satır: `data.suggestion_ids` (hepsi), `data.suggestion_id` (ilki, eski sürümler için), rutin paketinde `data.routine_group` · `suggestion_decided` artık danışan + öneren uzman başına tek satır: `data.suggestion_ids`, `accepted`, `declined`, rutinde `routine_group`. `20261201100000` seans türleri `durumlar.md` P18'de |
 | Oyun iletileri (uygulandı 17 Aralık 2026, `migrations/20261217100000_game_messages_complete.sql`; `akislar.md` 7.2) | `task_undone` (ebeveyne: "<ad> geri aldı: <adım>" · "Artık onayını beklemiyor." ya da "\"Yapamam\" işaretini kaldırdı."; `data` = `task_id`, `child_id`, `date`, `undone` = geri alınan durum) · `reward_canceled` (ebeveyne: "<ad> ödül isteğini geri çekti" · ödülün adı; `data.request_id`, `child_id`; hep yalnız uygulama içi) · `task_declined` `data.reason` (`hard` / `no_time` / `did_not_want` / `other`; metin "Nedeni: zor geldi / vakti yoktu / istemedi / başka bir neden.") |
+| Rutin bildirimleri (`migrations/20261225230000_routine_notifications.sql`, uygulandı 26 Aralık 2026; `akislar.md` 25 "yeni kural") | `routine_done` (rutinin o günkü bütün adımları yanıtlandı; `data` = `child_id`, `date`, `routine_id`, `steps`, `pending`, varsa `declined`) · `routine_left` (yarım kalan rutinlerin akşam özeti; `data` = `child_id`, `date`, `routines` [kimlikler], `pending`, `unanswered`) · rutin adımının `task_done` / `task_declined` satırında `data.routine_id` |
 | `notifications.push` (uygulandı 22 Kasım 2026, `20261120210000`) | `true` telefona da gider (varsayılan) / `false` yalnız uygulama içi (ebeveynin tercihi) |
-| Ebeveyn bildirim anahtarı (`parent_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120210000`) | `step_done` (adım bildirimi: `task_done`, `task_declined`; varsayılan kapalı) · `day_complete` (gün bildirimi; varsayılan açık) · `tips` ("Hatırlatmalar ve ipuçları": sunucu motorunun ipuçları; varsayılan açık; uygulandı 22 Kasım 2026, `20261120230000`) · `20261201110000`: `retry_done` ("bir daha denedi"; varsayılan açık) |
+| Ebeveyn bildirim anahtarı (`parent_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120210000`) | `step_done` (adım bildirimi: `task_done`, `task_declined`; önce varsayılan kapalı; `20261225230000` ile `routine_done`, `routine_left` de bunda ve varsayılan açık) · `day_complete` (gün bildirimi; varsayılan açık) · `tips` ("Hatırlatmalar ve ipuçları": sunucu motorunun ipuçları; varsayılan açık; uygulandı 22 Kasım 2026, `20261120230000`) · `20261201110000`: `retry_done` ("bir daha denedi"; varsayılan açık) |
+| Ebeveyn bildirim seçimi (`parent_notification_mode_set` `p_key` · `p_mode`; `migrations/20261226120000_notification_modes.sql`, uygulandı 26 Aralık 2026) | `routine_mode`, `step_mode` · `each` (varsayılan), `day` (günde tek), `off`. Akşam özeti `day_complete` + `data.unanswered` |
 | Tanıtım e-postası izni (uygulandı 23 Aralık 2026, `20261223140000`) | bayrak `marketing_consent` (kapalı) · `app` `parent` / `clinic` · `channel` `email` · `source` `settings` / `unsubscribe_link` / `email_change` · metin sürümü `tanitim-eposta-v1` |
 | Uzman bildirim anahtarı (`clinician_notification_prefs_set` `p_key`; uygulandı 22 Kasım 2026, `20261120230000`) | `tips` ("Hatırlatmalar ve ipuçları"; varsayılan açık) |
 | `notifications.kind` `nudge` (uygulandı 22 Kasım 2026, `20261120230000`) | Sunucu motorunun hatırlatması (Moyo ve Moyo Mercek); `data.nudge` açılacak yer: Moyo `child_none`, `game_link`, `routine_none`, `done_none`, `review_waiting`, `trial_ending`, `inactive`; Moyo Mercek `invite_none`, `invite_expiring`, `training_none`, `training_draft`, `trial_ending` (cihaz içi türlerle aynı); `data.rule` kural anahtarı, `data.ref`, `data.id` (`nudge.<tür>[.<ref>]`) |
@@ -541,3 +545,12 @@ Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. To
 | Ayarlar | `app_config.clinic_free.max_families` = 3 (7 Aralık 2026; önceki 5) · `app_config.billing.referral` = false · `billing.enforce` = false (değişmedi) | — |
 | Bayrak | `parent_paywall` (yoksa kapalı) | Moyo üyelik ve kilitleri gizli |
 
+## P25. Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; `akislar.md` 9.1)
+
+| Ne | Değer | Anlamı |
+|---|---|---|
+| `kind` | `screen` / `uncaught` / `server` | Ekran bozuldu / Yakalanmamış hata / Sunucu çağrısı |
+| `cls` (uygulama) | `Error`, `TypeError`, `RangeError`, `ReferenceError`, `SyntaxError`, `URIError`, `EvalError`, `AggregateError`, `Invariant`, `NotFoundError`, `QuotaExceededError`, `SecurityError`, `ChunkLoadError`, `other` | Hata sınıfı; React'in "Invariant Violation"ı `Invariant` |
+| `cls` (sunucu) | `timeout`, `permission`, `missing`, `invalid`, `rate_limit`, `server`, `other` | Zaman aşımı, yetki, işlev ya da tablo yok, geçersiz veri, çok sık istek, sunucu hatası, başka |
+| durum | `new` / `back` / `spike` / `known` / `seen` | Yeni / Yeni sürümde yine görüldü / Arttı / Bilinen / Bakıldı |
+| Bayrak | `app_errors` (kapalı); kilit `app_config.app_errors.legal_ready` | Metin yayımlanmadan açılamaz |
