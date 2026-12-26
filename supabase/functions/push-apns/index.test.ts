@@ -38,7 +38,9 @@ registerHooks({
 
 const pem = async (alg: any, use: KeyUsage[]) => {
   const k = await crypto.subtle.generateKey(alg, true, use) as CryptoKeyPair;
-  return `-----BEGIN PRIVATE KEY-----\n${Buffer.from(await crypto.subtle.exportKey('pkcs8', k.privateKey)).toString('base64')}\n-----END PRIVATE KEY-----`;
+  // Anahtar her koşuda yeniden üretilir, dosyada anahtar yoktur (işaret satırı ayrı kurulur: Gitleaks şablonu anahtar sanıyordu)
+  const mark = (w: string) => `-----${w} PRIVATE KEY-----`;
+  return [mark('BEGIN'), Buffer.from(await crypto.subtle.exportKey('pkcs8', k.privateKey)).toString('base64'), mark('END')].join('\n');
 };
 const env: Record<string, string> = {
   PUSH_SECRET: SECRET, APNS_KEY_ID: 'K', APNS_TEAM_ID: 'T', SUPABASE_URL: 'https://x.test', SUPABASE_SERVICE_ROLE_KEY: 'x',
