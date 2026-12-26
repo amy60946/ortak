@@ -134,12 +134,13 @@ async function providerToken() {
   return cached.jwt;
 }
 
-async function send(host: string, token: string, topic: string, payload: unknown) {
+async function send(host: string, token: string, topic: string, payload: unknown, ttl?: number) {
   const r = await fetch(`https://${host}/3/device/${token}`, {
     method: 'POST',
     headers: {
       authorization: `bearer ${await providerToken()}`,
       'apns-topic': topic, 'apns-push-type': 'alert', 'apns-priority': '10',
+      ...(ttl ? { 'apns-expiration': String(Math.floor(Date.now() / 1000) + ttl) } : {}),
     },
     body: JSON.stringify(payload),
   });
@@ -199,7 +200,9 @@ Deno.serve(async (req) => {
   const { count } = await db.from('notifications').select('id', { count: 'exact', head: true })
     .eq('user_id', n.user_id).eq('app', n.app).is('read_at', null);
   // Çocuğa metin genel ve sakin: görev başlığı, ad, not gibi içerik bildirimde yer almaz (Apple HIG; Radesky 2022)
-  const data = child ? { kind: n.kind, notification_id: n.id } : { ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
+  // child_id sütunu da gider: telefondan dokununca uygulama listedeki gibi doğru çocuğu açar (invite_child_updated yalnız sütunda taşır)
+  const data = child ? { kind: n.kind, notification_id: n.id } :
+    { ...(n.child_id ? { child_id: n.child_id } : {}), ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
   // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Moyo Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
   const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } : { title: n.title, body: n.body };
   // expo-notifications veriyi "body" alanından okur; Unity için üst düzeyde de var
@@ -207,6 +210,9 @@ Deno.serve(async (req) => {
   const aps = reminder ? { alert, sound: 'default' } : { alert, sound: 'default', badge: child ? 1 : (count ?? 0) };
   const payload = { aps, body: data, ...data };
 
+  // Çocuk: telefon kapalı ya da internetsizse Apple bildirimi en çok 1 saat bekletir (verilmezse 30 güne kadar saklar; akşam
+  // hatırlatması gece, sessiz saatte ulaşabiliyordu). Süre child_reminders_run'daki 60 dakikayla aynı; haber oyunda zaten görünür.
+  const ttl = child ? 3600 : undefined;
   const first = Deno.env.get('APNS_SANDBOX') === '1' ? SANDBOX : PROD;
   const results: { ok: boolean; reason: string }[] = [];
   // Bildirim yukarıda sahiplenildi, ikinci kez denenmez: bir cihazdaki ağ ya da anahtar hatası öteki cihazları (ve Android'i) durdurmaz
@@ -220,9 +226,9 @@ Deno.serve(async (req) => {
   };
   for (const { token } of tokens ?? []) {
     await attempt(async () => {
-      let r = await send(first, token, topic, payload);
+      let r = await send(first, token, topic, payload, ttl);
       // Geliştirme sürümünün anahtarı üretim sunucusunda "BadDeviceToken" verir: bir kez diğer sunucuyu dene
-      if (r.reason === 'BadDeviceToken') r = await send(first === PROD ? SANDBOX : PROD, token, topic, payload);
+      if (r.reason === 'BadDeviceToken') r = await send(first === PROD ? SANDBOX : PROD, token, topic, payload, ttl);
       if (r.status === 410 || r.reason === 'BadDeviceToken' || r.reason === 'Unregistered') {
         await db.from('push_tokens').delete().eq('token', token);
       }
