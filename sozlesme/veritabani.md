@@ -855,7 +855,7 @@ Tetikleyici `behavior_incidents_notify` → `clinic_link_recipients` uzmanların
 | Tablo / fonksiyon | Ne tutar | Erişim |
 |---|---|---|
 | `app_config.panel_access` | `{legal_ready, segments, support, clinician}`; hepsi `false` gelir | `admin_panel_access`, `admin_panel_access_set` |
-| `support_access` | Destek erişimi: aile, talep, talebi yazan ebeveyn, davranış metni açık mı, gerekçe, 60 dakika; 3 yıl | istemciye kapalı; `admin_support_*` |
+| `support_access` | Destek erişimi: aile, talep, talebi yazan ebeveyn, davranış metni açık mı, gerekçe, 24 saat geçerli (26 Aralık 2026'ya kadar 60 dakika); 3 yıl | istemciye kapalı; `admin_support_*` |
 | `support_edits` | Destek düzeltmesi: kayıt, alan, eski ve yeni değer, talep, gerekçe, dayandığı onay iletisi; yalnız eklenir; 3 yıl; aile silinince değer ve kimlikler boşalır | istemciye kapalı; KVKK dökümünde `destek_duzeltmeleri` |
 | `clinic_support_grants` | Uzmanın süreli izni: tür (`note` / `session` / `report`), kayıt, düzeltme var mı, talep, 72 saat, geri alma, ilk açılış; 3 yıl | istemciye kapalı; KVKK dökümünde `destek_izinleri` |
 | `clinic_support_edits` | Uzman kaydındaki destek düzeltmesi: alan, eski ve yeni değer; yalnız eklenir; 3 yıl; kayıt ya da klinik silinince boşalır | istemciye kapalı |

@@ -401,7 +401,7 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 **Aile grupları (`segments`):** her aile tek grupta: `new` (≤ 14 gün), `lost` (> 42 gündür girmiyor), `at_risk` (> 14 gün), `setup` (oyun bağlı değil), `loyal` (28 günde ≥ 16 gün), `steady` (≥ 4), `light`. Yalnız kayıt tarihi, girilen günler ve oyunun bağlı olması. Uzman bağlantısı, davranış, tanışma yanıtı ve çocuğun yaşı girmez. Gruba göre fiyat ya da erişim farkı uygulanmaz; tanıtım iletisi yalnız izin verenlere.
 
 **Destek erişimi (`support`)**
-- Yalnız owner + iki adımlı giriş. Talep numarası ve gerekçe şart; talebi yazan adres o ailenin kayıtlı bir ebeveynine ait olmalı; talep en çok 90 günlük. Erişim 60 dakika sürer, bölüm kapanınca o da kapanır.
+- Yalnız owner + iki adımlı giriş. Talep numarası ve gerekçe şart; talebi yazan adres o ailenin kayıtlı bir ebeveynine ait olmalı ve talepte o adresten kimliği doğrulanmış (`auth = 'pass'`) en az bir e-posta bulunmalı (formdan gelen talepte ebeveyn yanıtımıza kayıtlı adresinden bir kez yanıt verir); talep en çok 90 günlük. **Aileye bildirim ve süre sınırı yok** (Oguz kararı 26 Aralık 2026, `proposed/20261226190000_support_access_no_notice.sql`, ortak 521): açılış teknik olarak 24 saat geçerli, yeniden açmak serbest; her açılış gerekçesiyle denetim kaydına geçer, ebeveyn isterse açılışların listesi (tarih, talep numarası) verilir. Bölüm kapanınca açık erişim de kapanır.
 - Görünen: son 90 günün rutinleri ve günleri, ödül, coin, davranış kayıtları. Davranış metni yalnız erişim "talep davranış kaydıyla ilgili" seçilerek açıldıysa. **Hiç görünmeyen:** mesaj, ses, fotoğraf, tanışma yanıtları, uzman kaydı.
 - Düzeltme şartları (saklanmaz, `support_messages`'tan okunur: `support_edit_state`): (1) kayıtlı adresten kimliği doğrulanmış (`auth = 'pass'`) e-posta, (2) ekipten "Bu talebi siz mi gönderdiniz?" sorusu, (3) aynı adresten sonraki doğrulanmış yanıt, (4) yanıtın okunduğu işareti. Yeni soru sorulursa yeni yanıt gerekir. Panel bu cümleyi taslağa koyar; cümle değişirse onay tanınmaz.
 - Düzeltilebilen alanlar `support_edit_fields()` listesidir; başka alan yok. Eski ve yeni değer `support_edits`'e (yalnız eklenir, 3 yıl; hesap silinince değer ve kimlikler boşalır), denetim kaydına yalnız alan adı yazılır. Ebeveyne her erişimde bir bildirim; düzeltilen davranış kaydında `support_edited_at`.
@@ -414,7 +414,7 @@ Kullanıcı isteği (24 Aralık 2026): destek talebine tam yanıt verebilmek iç
 |---|---|---|
 | `admin_panel_access()` / `admin_panel_access_set(key, on, reason)` | owner | Bölümlerin durumu; aç/kapat (`segments`, `support`, `clinician`) |
 | `admin_segments()` / `admin_segment_families(segment, limit, offset)` | owner | Gruplar ve sayıları; grubun aileleri (kayda yazılır) |
-| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | 60 dakikalık erişim. Her açılış ailedeki ebeveynlere bildirilir |
+| `admin_support_access_open(family, ref, behavior, reason)` / `admin_support_access_close(access)` | owner | Erişim (24 saat geçerli, yeniden açılabilir). Talepte ebeveynin kayıtlı adresinden doğrulanmış e-posta şart (`needs_email`). Aileye bildirim yok (26 Aralık 2026) |
 | `admin_support_data(access)` | owner | Destek görünümü, düzeltme şartlarının durumu ve geçmiş düzeltmeler |
 | `admin_support_fields()` | owner | Düzeltilebilen alanlar |
 | `admin_support_edit(access, entity, id, field, old, new, read, reason)` | owner | Tek alan düzeltir; ekrandaki eski değer değişmişse yazmaz (hint `edit_conflict`) |
