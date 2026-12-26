@@ -1,4 +1,4 @@
--- Onaylanmamış şifreli kayıt (proposed/20261226100000_unconfirmed_signup_release.sql)
+-- Onaylanmamış şifreli kayıt (migrations/20261226100000_unconfirmed_signup_release.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$
