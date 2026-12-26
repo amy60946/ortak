@@ -1,4 +1,4 @@
-// signup-reminder: e-postası onaylanmamış şifreli kayda ertesi gün tek hatırlatma (sozlesme/akislar.md 33 ve 35.7; proposed/20261226120000_signup_reminder.sql).
+// signup-reminder: e-postası onaylanmamış şifreli kayda ertesi gün hatırlatma, onay gelmezse bir gün sonra aynısı bir kez daha (sozlesme/akislar.md 33 ve 35.7; proposed/20261226120000_signup_reminder.sql).
 // Veritabanı çağırır (pg_cron → signup_reminder_kick, yalnız gönderilecek kayıt varken); istemci çağırmaz.
 // "Verify JWT" KAPALI yayınlanır (renewal-notice gibi). Yetki: x-push-secret başlığı = secret PUSH_SECRET (yeni anahtar gerekmez).
 // Secret: SIGNUP_REMINDERS = 1; yoksa hiçbir şey gitmez ve kayıt alınmaz. RESEND_API_KEY ve MAIL_FROM zaten tanımlı.
@@ -78,7 +78,7 @@ ${o.unsubscribe ? `${small(o.unsubscribe, 'Listeden çık')} &nbsp;·&nbsp; ` : 
 }
 // MARKA-SON
 
-export type Row = { user_id: string; notice_id: string; app: 'parent' | 'clinic'; created_day: string; last_day: string };
+export type Row = { user_id: string; notice_id: string; app: 'parent' | 'clinic' };
 export type Mail = { subject: string; text: string; html: string };
 export type Send = 'sent' | 'failed' | 'unknown';
 export type Deps = {
@@ -88,28 +88,19 @@ export type Deps = {
   done: (noticeId: string, sent: boolean) => Promise<void>;
 };
 const AUTH = { parent: 'https://ebeveyn.moyoapp.com.tr/auth', clinic: 'https://uzman.moyoapp.com.tr/auth' };
-const dayText = (d: string) => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
 
-// İçerik yalnız onay hatırlatmasıdır: özellik övgüsü, teklif ve tanıtım eklenmez (tanıtım izni alınmadı, akislar.md 34)
-export function reminderMail(r: Row, email: string, hash: string): Mail {
-  const b = r.app === 'clinic' ? MK_MERCEK : MK_MOYO, last = dayText(r.last_day);
+// İçerik yalnız onay isteğidir (Oguz, 26 Aralık 2026: "sadece onay iste, ekstra detay olmasın"); iki gönderimde aynıdır.
+// Tarih, silinme, özellik övgüsü, teklif ve tanıtım eklenmez (tanıtım izni alınmadı, akislar.md 34).
+export function reminderMail(r: Row, hash: string): Mail {
+  const b = r.app === 'clinic' ? MK_MERCEK : MK_MOYO;
   const url = `${AUTH[r.app]}?token_hash=${encodeURIComponent(hash)}&type=email`;
-  const lead = `Bu adresle bir ${b.name} kaydı açıldı ama e-posta adresi henüz onaylanmadı. Kaydını tamamlamak için adresini onayla.`;
-  const rows: [string, string][] = [['Kayıt tarihi', dayText(r.created_day)], ['Onay için son gün', last]];
-  const warn = `${last} gününün sonuna kadar onaylamazsan kaydın silinir. İstersen sonra yeniden kayıt olabilirsin.`;
-  const once = 'Bağlantı kısa bir süre geçerlidir ve bir kez kullanılır. Süresi geçerse uygulamadan yenisini isteyebilirsin.';
-  const foot = (to: string) => `Bu e-posta ${to} adresiyle açılan ${b.name} kaydı için bir kez gönderildi; tanıtım değildir. Kaydı sen açmadıysan bir şey yapma: onaylanmayan kayıt kendiliğinden silinir.`;
+  const lead = `${b.name} kaydını tamamlamak için e-posta adresini onayla.`;
+  const foot = 'Kaydı sen açmadıysan bu e-postayı yok sayabilirsin.';
   const subject = `${b.name} kaydını onayla`;
   return {
     subject,
-    text: ['Merhaba,', lead, rows.map(([k, v]) => `${k}: ${v}`).join('\n'), warn, `E-postamı onayla: ${url}`, once, foot(email),
-      `${b.name} · ${b.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n'),
-    html: mkShell({
-      brand: b, title: subject, pre: `Onay için son gün: ${last}`, heading: 'E-posta adresini onayla',
-      body: mkP(lead) + mkRows(rows) + mkP(warn) + mkButton(mkEsc(url), 'E-postamı onayla') + mkNote(once) +
-        mkNote(`Düğme açılmazsa: <a class="mk-m" href="${mkEsc(url)}" style="color:#5C5C5C">bu bağlantıyı aç</a>`),
-      foot: foot(mkEsc(email)),
-    }),
+    text: [lead, `E-postamı onayla: ${url}`, foot, `${b.name} · ${b.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n'),
+    html: mkShell({ brand: b, title: subject, pre: lead, heading: 'E-posta adresini onayla', body: mkP(lead) + mkButton(mkEsc(url), 'E-postamı onayla'), foot }),
   };
 }
 
@@ -119,7 +110,7 @@ export async function run(d: Deps): Promise<{ sent: number; failed: number; unkn
     let result: Send = 'failed';
     try {
       const l = await d.link(r.user_id, AUTH[r.app]);
-      if (l) result = await d.send(reminderMail(r, l.email, l.hash), l.email, r.app, `kayit-${r.notice_id}`);
+      if (l) result = await d.send(reminderMail(r, l.hash), l.email, r.app, `kayit-${r.notice_id}`);
     } catch {
       result = 'failed';   // e-posta isteğinden önceki hata (send kendi hatasını 'unknown' döner)
     }

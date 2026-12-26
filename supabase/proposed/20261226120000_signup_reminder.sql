@@ -1,7 +1,8 @@
--- Onaylanmamış şifreli kayıt: ertesi gün tek hatırlatma e-postası, 7. günün sonunda silme (Oguz, 26 Aralık 2026; akislar.md 33 ve 35.7).
+-- Onaylanmamış şifreli kayıt: ertesi gün hatırlatma e-postası, onay gelmezse bir gün sonra aynısı bir kez daha,
+-- 7. günün sonunda silme (Oguz, 26 Aralık 2026; akislar.md 33 ve 35.7).
 --   1. kim girer: e-postası onaylanmamış, hiç giriş yapılmamış, içi boş şifreli kayıt (signup_waiting)
---   2. hatırlatma: kişi başına tek kayıt (signup_reminders); saatlik iş (Türkiye saatiyle 10.20–19.20) signup-reminder Edge Function'ını çağırır
---   3. silme: yalnız hatırlatması gitmiş ve son günü geçmiş kayıt; geride kişisiz günlük sayı kalır (signup_cleanup_daily)
+--   2. hatırlatma: kişi başına tek kayıt (signup_reminders), en çok iki e-posta; saatlik iş (Türkiye saatiyle 10.20–19.20) signup-reminder Edge Function'ını çağırır
+--   3. silme: yalnız en az bir hatırlatması gitmiş ve son günü geçmiş kayıt; geride kişisiz günlük sayı kalır (signup_cleanup_daily)
 -- E-posta, secret SIGNUP_REMINDERS tanımlanana kadar gitmez; hatırlatma gitmeden hiçbir kayıt silinmez. Yasal metin yayımlandıktan sonra uygulanır.
 -- Ön koşul: 20261226100000_unconfirmed_signup_release.sql. Tekrar çalıştırılabilir. Test: supabase/test/test_signup_reminder.sql
 do $$ begin
@@ -49,7 +50,8 @@ $$;
 revoke execute on function public.signup_waiting(uuid) from public, anon, authenticated;
 
 -- ---------------------------------------------------------------- 2. hatırlatma
--- last_day: e-postada yazan son gün. failed: son deneme kesin gitmedi. Hesap onaylanınca ya da silinince satır da silinir.
+-- last_day: silinmeden önceki son gün (e-postada yazmaz). round: 1 ilk, 2 ikinci ve son e-posta. sent_at: bu turun gönderimi,
+-- first_sent_at: ilk gönderim. failed: son deneme kesin gitmedi. Hesap onaylanınca ya da silinince satır da silinir.
 create table if not exists public.signup_reminders (
   user_id    uuid primary key references auth.users (id) on delete cascade,
   notice_id  uuid not null default gen_random_uuid(),
@@ -57,7 +59,9 @@ create table if not exists public.signup_reminders (
   claimed_at timestamptz not null default now(),
   tried_at   timestamptz not null default now(),
   failed     boolean not null default false,
-  sent_at    timestamptz
+  sent_at    timestamptz,
+  round      smallint not null default 1 check (round in (1, 2)),
+  first_sent_at timestamptz
 );
 alter table public.signup_reminders enable row level security;
 revoke all on public.signup_reminders from public, anon, authenticated;
@@ -96,54 +100,73 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.signup_reminder_due() from public, anon, authenticated;
 
+-- İkinci ve son e-posta: ilki önceki bir günde gitmiş, onay gelmemiş, son 12 saatte yeni bağlantı istenmemiş, son gün geçmemiş
+create or replace function public.signup_reminder_second()
+returns table (user_id uuid) language sql stable security definer set search_path = '' as $$
+  select r.user_id from public.signup_reminders r join auth.users u on u.id = r.user_id
+   where r.round = 1 and (r.sent_at at time zone 'Europe/Istanbul')::date < (now() at time zone 'Europe/Istanbul')::date
+     and r.last_day >= (now() at time zone 'Europe/Istanbul')::date
+     and greatest(r.sent_at, coalesce(u.confirmation_sent_at, r.sent_at)) < now() - interval '12 hours'
+     and public.signup_waiting(r.user_id)
+$$;
+revoke execute on function public.signup_reminder_second() from public, anon, authenticated;
+
 -- Yeniden denenecekler: sonucu belirsiz gönderim 50 dakika, kesin gitmeyen 20 saat sonra; en çok 10 gün
 create or replace function public.signup_reminder_retry()
 returns table (user_id uuid) language sql stable security definer set search_path = '' as $$
   select r.user_id from public.signup_reminders r
    where r.sent_at is null and r.claimed_at > now() - interval '10 days'
+     and (r.round = 1 or r.last_day >= (now() at time zone 'Europe/Istanbul')::date)
      and r.tried_at < now() - case when r.failed then interval '20 hours' else interval '50 minutes' end
      and public.signup_waiting(r.user_id)
 $$;
 revoke execute on function public.signup_reminder_retry() from public, anon, authenticated;
 
--- Gönderilecekleri sahiplenir: aynı satırı iki çağrı birden alamaz. notice_id yeniden denemede aynı kalır; Resend aynı anahtarı
+-- Gönderilecekleri sahiplenir: aynı satırı iki çağrı birden alamaz. notice_id yeniden denemede aynı kalır, ikinci turda yenilenir; Resend aynı anahtarı
 -- 24 saat tanır, ilk e-posta gittiyse ikincisi gitmez. E-posta adresi buradan dönmez.
 create or replace function public.signup_reminder_take(p_limit integer default 50)
-returns table (user_id uuid, notice_id uuid, app text, created_day date, last_day date)
+returns table (user_id uuid, notice_id uuid, app text)
 language sql volatile security definer set search_path = '' as $$
   with fresh as (
     insert into public.signup_reminders as r (user_id, last_day)
     select d.user_id, d.last_day from public.signup_reminder_due() d order by d.created_at limit least(greatest(p_limit, 1), 100)
     on conflict (user_id) do nothing
-    returning r.user_id, r.notice_id, r.last_day
+    returning r.user_id, r.notice_id
+  ), second as (
+    update public.signup_reminders r
+       set round = 2, notice_id = gen_random_uuid(), sent_at = null, failed = false, claimed_at = now(), tried_at = now()
+     where r.user_id in (select x.user_id from public.signup_reminder_second() x limit least(greatest(p_limit, 1), 100))
+       and r.round = 1 and r.sent_at is not null
+    returning r.user_id, r.notice_id
   ), again as (
     update public.signup_reminders r
-       set tried_at = now(), failed = false, last_day = greatest(r.last_day, (now() at time zone 'Europe/Istanbul')::date + 6)
+       set tried_at = now(), failed = false,
+           last_day = case when r.round = 1 then greatest(r.last_day, (now() at time zone 'Europe/Istanbul')::date + 6) else r.last_day end
      where r.user_id in (select x.user_id from public.signup_reminder_retry() x limit least(greatest(p_limit, 1), 100))
        and r.sent_at is null and r.tried_at < now() - interval '50 minutes'
-    returning r.user_id, r.notice_id, r.last_day
-  ), picked as (select * from fresh union all select * from again)
-  select k.user_id, k.notice_id, case when u.raw_user_meta_data ->> 'account' = 'clinician' then 'clinic' else 'parent' end,
-         (u.created_at at time zone 'Europe/Istanbul')::date, k.last_day
+    returning r.user_id, r.notice_id
+  ), picked as (select * from fresh union all select * from second union all select * from again)
+  select k.user_id, k.notice_id, case when u.raw_user_meta_data ->> 'account' = 'clinician' then 'clinic' else 'parent' end
     from picked k join auth.users u on u.id = k.user_id
 $$;
 revoke execute on function public.signup_reminder_take(integer) from public, anon, authenticated;
 grant execute on function public.signup_reminder_take(integer) to service_role;
 
--- Sonuç: gitti → sent_at ve günlük sayı; kesin gitmedi → ertesi gün yeniden denenir. Belirsizse çağrılmaz.
+-- Sonuç: gitti → sent_at ve günlük sayı (kişi bir kez sayılır); kesin gitmedi → ertesi gün yeniden denenir. Belirsizse çağrılmaz.
 create or replace function public.signup_reminder_done(p_notice uuid, p_sent boolean)
 returns void language plpgsql security definer set search_path = '' as $$
 declare
   a text;
+  k smallint;
 begin
   if not p_sent then
     update public.signup_reminders set failed = true, tried_at = now() where notice_id = p_notice and sent_at is null;
     return;
   end if;
-  update public.signup_reminders r set sent_at = now(), failed = false
+  update public.signup_reminders r set sent_at = now(), first_sent_at = coalesce(r.first_sent_at, now()), failed = false
     from auth.users u where r.notice_id = p_notice and r.sent_at is null and u.id = r.user_id
-  returning case when u.raw_user_meta_data ->> 'account' = 'clinician' then 'clinic' else 'parent' end into a;
-  if a is not null then perform public.signup_cleanup_count(a, 1, 0); end if;
+  returning case when u.raw_user_meta_data ->> 'account' = 'clinician' then 'clinic' else 'parent' end, r.round into a, k;
+  if k = 1 then perform public.signup_cleanup_count(a, 1, 0); end if;
 end $$;
 revoke execute on function public.signup_reminder_done(uuid, boolean) from public, anon, authenticated;
 grant execute on function public.signup_reminder_done(uuid, boolean) to service_role;
@@ -154,7 +177,8 @@ language plpgsql security definer set search_path = '' as $$
 declare
   secret text;
 begin
-  if not exists (select 1 from public.signup_reminder_due()) and not exists (select 1 from public.signup_reminder_retry()) then return false; end if;
+  if not exists (select 1 from public.signup_reminder_due()) and not exists (select 1 from public.signup_reminder_second())
+     and not exists (select 1 from public.signup_reminder_retry()) then return false; end if;
   if not exists (select 1 from pg_proc p join pg_namespace s on s.oid = p.pronamespace
                   where s.nspname = 'net' and p.proname = 'http_post') then return false; end if;
   if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -173,7 +197,7 @@ end $$;
 revoke execute on function public.signup_reminder_kick() from public, anon, authenticated;
 
 -- ---------------------------------------------------------------- 3. silme
--- Yalnız hatırlatması gitmiş ve son günü geçmiş kayıt. Son 24 saatte yeni onay bağlantısı isteyen beklenir: elindeki bağlantı çalışsın.
+-- Yalnız en az bir hatırlatması gitmiş ve son günü geçmiş kayıt. Son 24 saatte yeni onay bağlantısı isteyen beklenir: elindeki bağlantı çalışsın.
 create or replace function public.unconfirmed_signup_cleanup()
 returns integer language plpgsql security definer set search_path = '' as $$
 declare
@@ -187,10 +211,10 @@ begin
   for r in
     select s.user_id, case when u.raw_user_meta_data ->> 'account' = 'clinician' then 'clinic' else 'parent' end as app
       from public.signup_reminders s join auth.users u on u.id = s.user_id
-     where s.sent_at is not null and s.last_day < bugun
-       and coalesce(u.confirmation_sent_at, s.sent_at) < now() - interval '24 hours'
+     where s.first_sent_at is not null and s.last_day < bugun
+       and coalesce(u.confirmation_sent_at, s.first_sent_at) < now() - interval '24 hours'
        and public.signup_waiting(s.user_id)
-     order by s.sent_at limit 500
+     order by s.first_sent_at limit 500
   loop
     begin
       -- Kişi tam bu sırada onaylıyorsa satır kilitlidir: bugün atla; değilse kilit altında yeniden bak

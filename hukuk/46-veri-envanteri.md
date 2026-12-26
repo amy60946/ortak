@@ -138,7 +138,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `billing_subscriptions` | K11 | |
 | `billing_events` | K11 | |
 | `renewal_notices` | K11 | yıllık üyelik yenileme bilgisinin gönderim kaydı: abonelik, dönem sonu, gönderim zamanı; adres ve içerik yok; abonelikle silinir (`migrations/20261225180000_renewal_notice.sql`) |
-| `signup_reminders` | K1 | onaylanmamış kayıt hatırlatmasının gönderim kaydı: kişi kimliği, son gün, gönderim zamanı; adres ve içerik yok; hesap onaylanınca ya da silinince silinir (öneri `20261226120000`) |
+| `signup_reminders` | K1 | onaylanmamış kayıt hatırlatmasının gönderim kaydı: kişi kimliği, son gün, kaçıncı e-posta, gönderim zamanı; adres ve içerik yok; hesap onaylanınca ya da silinince silinir (öneri `20261226120000`) |
 | `signup_cleanup_daily` | — | günlük sayı (uygulama, hatırlatılan, silinen kayıt); kişisel veri yok (öneri `20261226120000`) |
 | `billing_checkouts` | K11 | |
 | `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`) |

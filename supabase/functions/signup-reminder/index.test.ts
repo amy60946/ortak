@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handle, mailRequest, post, reminderMail, run, type Deps, type Row, type Send } from './index.ts';
 
-const row = (x: Partial<Row> = {}): Row => ({ user_id: 'u1', notice_id: 'n1', app: 'parent', created_day: '2026-12-26', last_day: '2027-01-02', ...x });
+const row = (x: Partial<Row> = {}): Row => ({ user_id: 'u1', notice_id: 'n1', app: 'parent', ...x });
 function fake(rows: Row[], o: { link?: { email: string; hash: string } | null; send?: Send; doneFails?: boolean } = {}) {
   const log = { mails: [] as { subject: string; text: string; html: string; to: string; app: string; key: string }[], links: [] as string[][], done: [] as [string, boolean][] };
   const d: Deps = {
@@ -15,12 +15,13 @@ function fake(rows: Row[], o: { link?: { email: string; hash: string } | null; s
   return { d, log };
 }
 
-test('Moyo: son gün, silinme ve onay bağlantısı yazar; tanıtım yok; bir kez işaretlenir', async () => {
+test('Moyo: yalnız onay ister; tarih, silinme ve tanıtım yok; bir kez işaretlenir', async () => {
   const { d, log } = fake([row()]);
   assert.deepEqual(await run(d), { sent: 1, failed: 0, unknown: 0 });
   const m = log.mails[0], url = 'https://ebeveyn.moyoapp.com.tr/auth?token_hash=abc123&type=email';
   assert.equal(m.subject, 'Moyo kaydını onayla');
-  for (const s of ['Kayıt tarihi: 26 Aralık 2026', 'Onay için son gün: 2 Ocak 2027', '2 Ocak 2027 gününün sonuna kadar onaylamazsan kaydın silinir', url, 'tanıtım değildir', 'Kaydı sen açmadıysan']) assert.ok(m.text.includes(s), s);
+  for (const s of ['Moyo kaydını tamamlamak için e-posta adresini onayla.', url, 'Kaydı sen açmadıysan']) assert.ok(m.text.includes(s), s);
+  assert.ok(!/silin|son gün|kayıt tarihi|20\d\d/i.test(m.text + m.html.replace(/<style>[\s\S]*?<\/style>/, '')));
   assert.ok(m.html.includes(url.replace('&', '&amp;')) && m.html.includes('https://moyoapp.com.tr/img/apple-touch-icon.png') && !m.html.includes('Mercek'));
   assert.ok(!/indirim|avantaj|fırsat|kampanya|keşfet|kaçırma|ücretsiz/i.test(m.text));
   assert.deepEqual([m.to, m.key], ['ayse@ornek.com', 'kayit-n1']);
@@ -39,9 +40,9 @@ test('Moyo Mercek: kendi adı, simgesi, adresi ve göndereni', async () => {
   assert.equal(q.headers['Idempotency-Key'], 'kayit-n1');
 });
 
-test('adres ve bağlantı HTML içine kaçışlı girer', () => {
-  const m = reminderMail(row(), '"><b>x</b>@ornek.com', 'a"b&c');
-  assert.ok(!m.html.includes('<b>x</b>') && m.html.includes('token_hash=a%22b%26c&amp;type=email'));
+test('bağlantı HTML içine kaçışlı girer', () => {
+  const m = reminderMail(row(), 'a"b&c');
+  assert.ok(m.html.includes('token_hash=a%22b%26c&amp;type=email'));
 });
 
 test('bağlantı alınamazsa e-posta gitmez, ertesi güne kalır; belirsiz gönderim işaretlenmez; biri takılınca ötekiler sürer', async () => {

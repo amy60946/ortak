@@ -1,4 +1,4 @@
--- Onaylanmamış kayıt: ertesi gün tek hatırlatma, son gün geçince silme (proposed/20261226120000_signup_reminder.sql)
+-- Onaylanmamış kayıt: ertesi gün hatırlatma, bir gün sonra ikincisi, son gün geçince silme (proposed/20261226120000_signup_reminder.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$
@@ -20,7 +20,7 @@ create or replace function tst.var(n int) returns boolean language sql as $$ sel
 -- Zamanı ileri al: kayıt, onay e-postası ve hatırlatma g gün geriye gider
 create or replace function tst.gec(g int) returns void language sql as $$
   update auth.users set created_at = created_at - make_interval(days => g), confirmation_sent_at = confirmation_sent_at - make_interval(days => g) where email_confirmed_at is null;
-  update public.signup_reminders set last_day = last_day - g, claimed_at = claimed_at - make_interval(days => g), tried_at = tried_at - make_interval(days => g), sent_at = sent_at - make_interval(days => g);
+  update public.signup_reminders set last_day = last_day - g, claimed_at = claimed_at - make_interval(days => g), tried_at = tried_at - make_interval(days => g), sent_at = sent_at - make_interval(days => g), first_sent_at = first_sent_at - make_interval(days => g);
 $$;
 
 -- 1) Kim girer
@@ -51,8 +51,8 @@ select tst.check(public.signup_reminder_kick() is false, 'net / anahtar yokken �
 create temp table t1 as select * from public.signup_reminder_take();
 select tst.check((select count(*) from t1) = 3 and (select count(*) from public.signup_reminder_take()) = 0 and tst.sira() = '', 'aynı kayıt ikinci kez alınmaz');
 select tst.check((select app from t1 where user_id = tst.id(1)) = 'parent' and (select app from t1 where user_id = tst.id(2)) = 'clinic', 'uygulama hesabın türünden');
-select tst.check((select last_day = tst.bugun() + 6 and created_day = tst.bugun() - 1 from t1 where user_id = tst.id(1)), 'dün açılan kaydın son günü 7. gün');
-select tst.check((select last_day = tst.bugun() + 6 from t1 where user_id = tst.id(4)), 'eski kayda da hatırlatmadan sonra 6 gün tanınır');
+select tst.check((select last_day = tst.bugun() + 6 from public.signup_reminders where user_id = tst.id(1)), 'dün açılan kaydın son günü 7. gün');
+select tst.check((select last_day = tst.bugun() + 6 from public.signup_reminders where user_id = tst.id(4)), 'eski kayda da hatırlatmadan sonra 6 gün tanınır');
 
 -- Gitti / kesin gitmedi / belirsiz
 select public.signup_reminder_done(notice_id, true) from t1 where user_id = tst.id(1);
@@ -67,8 +67,26 @@ select tst.check((select count(*) from public.signup_reminder_take() where user_
 select public.signup_reminder_done(notice_id, true) from t1 where user_id = tst.id(2);
 select public.signup_reminder_done(notice_id, false) from t1 where user_id = tst.id(4);
 
--- 3) Son gün boyunca silinmez, geçince silinir; hatırlatması gitmeyen silinmez
-select tst.gec(6);
+-- İkinci e-posta: ertesi gün bir kez; yeni bağlantı isteyen ve onaylayan almaz
+select tst.kayit(6, '{"name":"Yeni istemiş"}');
+select tst.kayit(7, '{"name":"Onaylayacak"}');
+create temp table t5 as select * from public.signup_reminder_take();
+select public.signup_reminder_done(notice_id, true) from t5 where user_id in (tst.id(6), tst.id(7));
+select tst.check(not exists (select 1 from public.signup_reminder_second()), 'ikinci e-posta aynı gün gitmez');
+select tst.gec(1);
+update auth.users set confirmation_sent_at = now() - interval '1 hour' where id = tst.id(6);
+update auth.users set email_confirmed_at = now() where id = tst.id(7);
+create temp table t4 as select * from public.signup_reminder_take();
+select tst.check((select string_agg(right(user_id::text, 2), ',' order by user_id) from t4 where user_id in (tst.id(1), tst.id(2), tst.id(6), tst.id(7))) = '01,02' and (select t4.notice_id <> t1.notice_id from t4 join t1 using (user_id) where user_id = tst.id(1)), 'onay gelmezse ertesi gün ikinci e-posta, yeni anahtarla');
+select tst.check((select round = 2 and sent_at is null and first_sent_at is not null and last_day = tst.bugun() + 5 from public.signup_reminders where user_id = tst.id(1)), 'ikinci tur son günü uzatmaz');
+select public.signup_reminder_done(notice_id, true) from t4 where user_id = tst.id(2);
+select tst.check((select reminded = 3 from public.signup_cleanup_daily where day = tst.bugun() and app = 'parent') and (select reminded = 1 from public.signup_cleanup_daily where day = tst.bugun() and app = 'clinic'), 'ikinci e-posta kişiyi yeniden saydırmaz');
+select tst.gec(1);
+select tst.check(not exists (select 1 from public.signup_reminder_take() where user_id = tst.id(2)), 'üçüncü e-posta gitmez');
+delete from auth.users where id in (tst.id(6), tst.id(7));
+
+-- 3) Son gün boyunca silinmez, geçince silinir (ikinci e-posta gitmemiş olsa da); hiç hatırlatması gitmeyen silinmez
+select tst.gec(4);
 select tst.check(public.unconfirmed_signup_cleanup() = 0 and tst.var(1), 'son gün içinde silinmez');
 select tst.gec(1);
 update auth.users set confirmation_sent_at = now() - interval '2 hours' where id = tst.id(2);
@@ -99,7 +117,7 @@ select public.unconfirmed_signup_cleanup();
 select tst.check(tst.var(5), 'çocuğu olan kayıt silinmez');
 
 select tst.check(not has_function_privilege('anon', f, 'execute') and not has_function_privilege('authenticated', f, 'execute'), f || ' dışarıya kapalı')
-from unnest(array['public.signup_shell_empty(uuid)', 'public.signup_waiting(uuid)', 'public.signup_reminder_due()', 'public.signup_reminder_retry()', 'public.signup_reminder_take(integer)',
+from unnest(array['public.signup_shell_empty(uuid)', 'public.signup_waiting(uuid)', 'public.signup_reminder_due()', 'public.signup_reminder_second()', 'public.signup_reminder_retry()', 'public.signup_reminder_take(integer)',
   'public.signup_reminder_done(uuid, boolean)', 'public.signup_reminder_kick()', 'public.signup_cleanup_count(text, integer, integer)', 'public.unconfirmed_signup_cleanup()']) f;
 select tst.check(not has_table_privilege('authenticated', t, 'select') and not has_table_privilege('anon', t, 'select'), t || ' dışarıya kapalı')
 from unnest(array['public.signup_reminders', 'public.signup_cleanup_daily']) t;
