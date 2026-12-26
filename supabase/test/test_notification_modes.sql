@@ -1,4 +1,4 @@
--- Bildirim ayarları (proposed/20261226120000_notification_modes.sql): rutinler ve tek adımlar için her biri / günde tek / gönderme; "Tekrar dene" düzeltmesi.
+-- Bildirim ayarları (migrations/20261226120000_notification_modes.sql): rutinler ve tek adımlar için her biri / günde tek / gönderme; "Tekrar dene" düzeltmesi.
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;

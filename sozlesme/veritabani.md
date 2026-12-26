@@ -1261,7 +1261,7 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 |---|---|---|
 | `completions_notify_routine` (`after insert or update of status on completions`) | çocuğun işareti rutinin son yanıtıysa ebeveynlere tek `routine_done` | [S] |
 | `child_routine_days(p_child, p_day)` | çocuğun o günkü rutinleri: planlı, yapılan, yapılamayan, bekleyen, yanıtsız adım sayısı | [S] |
-| `parent_notification_prefs.routine_mode`, `.step_mode`; `parent_notification_mode_set(p_key, p_mode)` (öneri `proposed/20261226120000_notification_modes.sql`, uygulanmadı) | rutin ve tek adım bildirimi seçimi: `each` (varsayılan), `day`, `off`; `step_done` ikisinden türer | [P] |
+| `parent_notification_prefs.routine_mode`, `.step_mode`; `parent_notification_mode_set(p_key, p_mode)` (`migrations/20261226120000_notification_modes.sql`, uygulandı 26 Aralık 2026) | rutin ve tek adım bildirimi seçimi: `each` (varsayılan), `day`, `off`; `step_done` ikisinden türer | [P] |
 | `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
 | `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
 | `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |
