@@ -1,4 +1,4 @@
--- Bildirim denetimi (proposed/20261227090000_notification_recipients.sql): çocuğa yalnız olumlu haber, kapanmış oturuma gönderim yok,
+-- Bildirim denetimi (migrations/20261227090000_notification_recipients.sql): çocuğa yalnız olumlu haber, kapanmış oturuma gönderim yok,
 -- her olayda alıcı kümesi tam olarak beklenen kişiler.
 \set ON_ERROR_STOP on
 

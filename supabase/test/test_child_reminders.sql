@@ -1,4 +1,6 @@
 -- Çocuğa hatırlatma bildirimi (migrations/20261219130000_child_reminders.sql; kullanıcı kararı 19 Aralık 2026).
+-- Rutin kuralı 26 Aralık 2026'da değişti (migrations/20261227120000_routine_daily_reminder.sql): rutine günde bir; ayrıntısı
+-- test_routine_daily_reminder.sql'de.
 -- Türkiye saati = UTC+3. 7 Kasım 2026 Cumartesi.
 \set ON_ERROR_STOP on
 
@@ -87,7 +89,7 @@ select tst.fails($$select public.child_reminders_run()$$, 'ebeveyn gönderim iş
 reset role;
 -- Cumartesi
 select tst.check(public.child_reminders_run('2026-11-07 04:59+00') = 0, '07:59: saati gelen yok');
-select tst.check(public.child_reminders_run('2026-11-07 05:05+00') = 1, '08:05: rutinin 30 dk içindeki iki adımı tek bildirim');
+select tst.check(public.child_reminders_run('2026-11-07 05:05+00') = 1, '08:05: rutinin adımları tek bildirim');
 select tst.check((select count(*) from public.notifications where kind = 'task_reminder') = 1, 'bir bildirim satırı');
 select tst.check((select body from public.notifications where kind = 'task_reminder') = 'Hazır olunca sabah adımlarına bir göz at.',
                  'metin genel: rutin ve adım adı yok');
@@ -104,15 +106,16 @@ select tst.check(public.child_reminders_run('2026-11-07 05:12+00') = 0, '08:12: 
 select tst.check(public.child_reminders_run('2026-11-07 05:22+00') = 0, '08:22: gruba giren 08:20 adımı ayrıca gitmez');
 
 select tst.check((select skipped from public.child_reminder_log where task_id = '00000000-0000-0000-0000-0000000000f4') = 'done', 'kayıt: yapıldı');
-select tst.check(public.child_reminders_run('2026-11-07 05:50+00') = 1, '08:50: 08:45 adımı (30 dk dışı) ikinci hatırlatma');
-select tst.check(public.child_reminders_run('2026-11-07 15:05+00') = 0, '18:05: günlük sınır (2) doldu');
-select tst.check((select skipped from public.child_reminder_log where task_id = '00000000-0000-0000-0000-0000000000f5' and day = '2026-11-07') = 'cap', 'kayıt: sınır');
-select tst.check(public.child_reminders_run('2026-11-07 17:30+00') = 0, '20:30: 19:00 adımı 60 dakikayı geçti, geç gönderilmez');
+select tst.check(public.child_reminders_run('2026-11-07 05:50+00') = 0, '08:50: aynı rutine o gün ikinci hatırlatma gitmez');
+update public.child_push_settings set reminder_cap = 1;
+select tst.check(public.child_reminders_run('2026-11-07 15:05+00') = 1, '18:05: rutinsiz adım, rutin hatırlatması sınıra sayılmaz');
+select tst.check(public.child_reminders_run('2026-11-07 16:05+00') = 0, '19:05: rutinsiz adımların günlük sınırı (1) doldu');
+select tst.check((select skipped from public.child_reminder_log where task_id = '00000000-0000-0000-0000-0000000000f6' and day = '2026-11-07') = 'cap', 'kayıt: sınır');
 select tst.check((select count(*) from public.child_reminder_log where task_id = '00000000-0000-0000-0000-0000000000f7') = 0, 'saatsiz adım hiç ele alınmaz');
 
 -- Pazartesi 08:05: okul saati sessiz
 select tst.check(public.child_reminders_run('2026-11-09 05:05+00') = 0, 'Pazartesi 08:05 okul saati: gitmez');
-select tst.check((select count(*) from public.child_reminder_log where day = '2026-11-09' and skipped = 'quiet') = 2, 'kayıt: sessiz saat');
+select tst.check((select count(*) from public.child_reminder_log where day = '2026-11-09' and skipped = 'quiet') = 1, 'kayıt: sessiz saat, yalnız saati gelen adım');
 
 -- duraklatma (bugünden yarına; test günleri bunun öncesinde → duraklatılmış sayılır)
 set role authenticated;
@@ -129,6 +132,8 @@ reset role;
 
 -- seyrelme: 19:00 adımı 8–10 Kasım hatırlatıldı, yapılmadı → 11 Kasım gün aşırı + ebeveyne not
 select tst.check(public.child_reminders_run('2026-11-08 16:05+00') = 1, '8 Kasım 19:05 gönderildi');
+select tst.check((select count(*) from public.child_reminder_log where task_id = '00000000-0000-0000-0000-0000000000f5' and day = '2026-11-08') = 0,
+                 '18:00 adımı 60 dakikayı geçti, geç gönderilmez');
 select tst.check(public.child_reminders_run('2026-11-09 16:05+00') = 1, '9 Kasım gönderildi');
 select tst.check(public.child_reminders_run('2026-11-10 16:05+00') = 1, '10 Kasım gönderildi');
 select tst.check(public.child_reminders_run('2026-11-11 16:05+00') = 0, '11 Kasım: 3 hatırlatmaya rağmen yapılmadı, gün aşırı');

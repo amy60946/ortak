@@ -76,11 +76,13 @@ select tst.check((select count(*) from public.task_assignments a where to_jsonb(
 select tst.as_user('00000000-0000-0000-0000-0000000000c1');
 select tst.check((select string_agg(status, ' ' order by reminder) from public.child_tasks(current_date, current_date)) = 'approved pending assigned assigned', 'çocuk aynı durumları görür');
 
--- hatırlatma: ele alınmış adım yeni saatinde yinelenmez, işaretli adımlar için gitmez, sıradaki adım yeni saatinde gider
+-- hatırlatma: o gün hatırlatılan rutine yeni saatlerinde ikinci kez gitmez; ertesi gün yeni saatte gider
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 select tst.check(public.child_reminders_run(((select gun from tst.saat) + time '09:15') at time zone 'Europe/Istanbul') = 0, 'aynı adıma ikinci hatırlatma yok');
 select tst.check(public.child_reminders_run(((select gun from tst.saat) + time '09:35') at time zone 'Europe/Istanbul') = 0, 'eski saatte gitmez');
-select tst.check(public.child_reminders_run(((select gun from tst.saat) + time '10:01') at time zone 'Europe/Istanbul') = 1, 'yeni saatte gider');
+select tst.check(public.child_reminders_run(((select gun from tst.saat) + time '10:01') at time zone 'Europe/Istanbul') = 0, 'son adımın yeni saatinde de ikinci hatırlatma yok');
+select tst.check(public.child_reminders_run(((select gun + 1 from tst.saat) + time '08:25') at time zone 'Europe/Istanbul') = 0, 'ertesi gün eski saatte gitmez');
+select tst.check(public.child_reminders_run(((select gun + 1 from tst.saat) + time '08:35') at time zone 'Europe/Istanbul') = 1, 'ertesi gün yeni saatte gider');
 
 -- gün dışı saat yazılamaz; biri geçersizse hiçbiri değişmez
 select tst.fails($$select public.family_tasks_save('[{"id":"00000000-0000-0000-0000-0000000000f1","task":{"reminder":"23:50"}},

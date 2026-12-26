@@ -278,8 +278,9 @@ async function work() {
   await read(P,'completions','task_id=eq.'+book,'Onay ve değerlendirme',contains({status:'approved',motivation:2,stones:1,reviewed_by:P.id}))
   await me(25,1,1)
   const auto=await status(daily,'pending','approved')
-  await event(auto,'task_done',parents,{task_id:daily,status:'approved'})
+  // Gün özeti adım satırından önce yazılır (migrations/20261226120000_notification_modes.sql); sıra kimliğe göre okunur
   await event(auto,'day_complete',parents,{steps:2,pending:0})
+  await event(auto,'task_done',parents,{task_id:daily,status:'approved'})
   await me(30,2,2)
   await tasks('12 XP',x=>x.length===2&&x.every(t=>t.status==='approved'&&t.difficulty==='easy'))
   await rpc(G,'child_set_status',{p_task_id:daily,p_date:today,p_status:'assigned'},'Otomatik onay geri alınamaz',has({denied:'P0001'}),auto,['P0001'])
@@ -536,7 +537,7 @@ async function reports() {
 }
 async function goals() {
   phase='Haftalık hedef ve ekonomi'
-  await rpc(G,'child_push_settings_me',{},'Başta açık',has({enabled:true}))
+  await rpc(G,'child_push_settings_me',{},'Başta açık, sessiz saat 20.30–07.00',has({enabled:true,quiet_from:'20:30',quiet_to:'07:00'}))
   await rpc(P,'parent_set_child_push',{p_child:child,p_enabled:true,p_quiet_from:'21:00',p_quiet_to:'07:30',p_school_quiet:true},
     'Sessiz saatler',has({quiet_from:'21:00'}))
   await rpc(G,'child_push_settings_me',{},'Oyunda sessiz saatler',has({enabled:true,quiet_from:'21:00',quiet_to:'07:30'}))

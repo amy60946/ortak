@@ -20,7 +20,7 @@ insert into auth.users (id, is_anonymous, raw_user_meta_data) values
 set role authenticated;
 select tst.as_user(tst.u('a1'));
 insert into public.children (id, family_id, name, avatar) values (tst.u('c001'), public.my_family_id(), 'Nazlı', 'kedi');
-select tst.check((select enabled and quiet_from = '20:30' and quiet_to = '08:00' and school_quiet and reminder_cap = 2 and updated_by is null
+select tst.check((select enabled and quiet_from = '20:30' and quiet_to = '07:00' and school_quiet and reminder_cap = 2 and updated_by is null
                     from public.child_push_settings where child_id = tst.u('c001')), 'yeni çocukta bildirim açık, sessiz saatler ve sınır varsayılan');
 select tst.as_user(tst.u('b1'));
 select tst.check((select count(*) from public.child_push_settings) = 0, 'başka aile ayarı göremez');
