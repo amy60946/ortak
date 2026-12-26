@@ -499,6 +499,7 @@ Kural: Moyo Ebeveyn'de bildirimler günde bir taneyi geçmemeye çalışır. Ço
 > Telefonuna hangi haberlerin geleceğini seç. Hepsi Bildirimler listesinde kalır.
 >
 > **Adım ve rutin bildirimleri** [anahtar] — Tek adım işaretlenince hemen, rutin bitince bir kez haber ver. Yarım kalan rutini akşam özetle.
+> _(26 Aralık 2026'dan sonraki sürümde bu anahtarın yerine iki seçim:)_ **Rutinler:** Her rutin bitince (varsayılan) · Günde tek bildirim · Kapalı. **Tek adımlar:** Hemen (varsayılan) · Günde tek bildirim · Kapalı.
 > **Günün özeti** [anahtar] — Bugünün bütün adımları tamamlanınca tek bildirim: "Bugünün adımları tamamlandı."
 >
 > **Kampanya ve yenilikler** [anahtar, kapalı başlar] — Tanıtım ve kampanya bildirimleri ile e-postaları. İstediğin an kapatabilirsin.
