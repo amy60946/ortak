@@ -12,9 +12,13 @@ Bu iş **canlı Supabase’e yazar**. Moyo, Moyo Oyun ve Moyo Mercek oturumları
 update auth.users set email_confirmed_at = now() where email like 'e2e-%@moyoapp.com.tr' and email_confirmed_at is null;
 ```
 
-Bu SQL, kalıba uyan tüm onaysız adresleri etkiler. İkinci ebeveyn her başarılı silmeden sonra yeniden kaydolur. Auth, kayıt sırasında deneme adreslerine onay e-postası gönderebilir.
+Bu SQL, kalıba uyan tüm onaysız adresleri etkiler. İkinci ebeveynin hesabı yalnız **hesap_sil** seçilirse silinir; silinirse sonraki koşuda yeniden kaydolur ve bu adım tekrarlanır. Auth, kayıt sırasında deneme adreslerine onay e-postası gönderebilir.
 
 Konsol ve Actions özeti her adımın sonucunu gösterir. KALDI varsa çıkış kodu 1 olur. ATLANDI satırında neden yazılıdır. Yerelde aynı ortam değişkenleriyle `ortak` dizininde `node tools/canli-deneme/canli.mjs` çalıştırılabilir. Node 22 yeterlidir. Aynı anda iki deneme başlatmayın.
+
+## Telefona gönderim
+
+Her uygulama için uydurma bir cihaz anahtarı kaydedilir. Sunucu bildirimi Apple’a gerçekten iletir, Apple anahtarı tanımaz ve `push-apns` anahtarı siler. Anahtarın silinmesi, tetikleyiciden Apple’a kadar zincirin çalıştığını gösterir. Gerçek bir telefona hiçbir şey gitmez. Çocuğa hatırlatma da bir dakika sonrasına kurulup beklenir. Bildirimin telefonda görünmesi bu işle denenemez.
 
 ## Canlıda ne kalır?
 
