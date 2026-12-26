@@ -43,6 +43,8 @@
   .play { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #000; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
   .rozet-kapali { opacity: .55; }
   .note { font-size: 13px; color: var(--muted); line-height: 19px; margin: 0; }
+  .alt { max-width: 460px; margin: 0 auto; padding: 0 16px 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
+  .alt a, .alt button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -75,6 +77,8 @@
     <p class="note">Sonra Moyo Ebeveyn'deki giriş kodunu oyunun giriş ekranına yazın.</p>
   </section>
 </main>
+<!-- Çerez bandı yayın derlemesinde eklenir (/cerez.js); düğmeyi o dinler. Politika: her sayfanın altında bulunur. -->
+<footer class="alt"><a href="/cerez-politikasi/">Çerez Politikası</a><button type="button" data-cerez-ayar>Çerez ayarları</button></footer>
 <script>
   // Mağaza adresleri: TEK YER. Boş bırakılan "yakında" gösterir.
   var MAGAZA = {
