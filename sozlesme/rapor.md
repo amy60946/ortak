@@ -1137,7 +1137,7 @@ Yön hedef davranışta §2.4'ten: azaltılacakta "en çok", artırılacakta "en
 - Konu penceresinde az süre kaydı olunca çıkan günlük çizgi grafik de kalktı; o günleri üstteki HD1 şeridi gösterir. Hedef davranışta çizgi grafik kalmadı.
 - **Genel kural: haftalık sayı sütun, karşılaştırılan oran çizgi.** Rutinlerin haftalık onay oranı (`rate`) çizgi kalır; rutinler aynı eksende karşılaştırılır (§16.1).
 
-## 17. Kısa aile raporu (öneri, 26 Aralık 2026; Oguz'un onayını bekliyor)
+## 17. Kısa aile raporu (Oguz onayı 26 Aralık 2026; clinic-app PR 191, parent-app PR 150 ana dalda)
 
 8 haftadan kısa raporda ilk 4 ve son 4 hafta ayrı dönemler değildir. Aile sürümünde o karşılaştırmaya dayanan parçaların yerine dönemin kendisi yazılır. Uzman ekranı, uzman baskısı, içerik biçimi (v1, v2) ve sunucu değişmez. 8 hafta ve üstünde yalnız kaydı az olan davranışın cümlesi değişir.
 
