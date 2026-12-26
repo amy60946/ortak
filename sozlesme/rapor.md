@@ -1136,3 +1136,17 @@ Yön hedef davranışta §2.4'ten: azaltılacakta "en çok", artırılacakta "en
 - **Veri biçimi değişmez** (§6.3 `series`). Çizim yalnız `lines[].kind` alanına bakar: `frequency`, `abc` ve `duration` haftalık sütun, `rate` çizgi. Eskiden gönderilmiş v2 raporlar da sütunla, v1 raporlar tabloyla açılır. Yeni alan ve SQL yoktur.
 - Konu penceresinde az süre kaydı olunca çıkan günlük çizgi grafik de kalktı; o günleri üstteki HD1 şeridi gösterir. Hedef davranışta çizgi grafik kalmadı.
 - **Genel kural: haftalık sayı sütun, karşılaştırılan oran çizgi.** Rutinlerin haftalık onay oranı (`rate`) çizgi kalır; rutinler aynı eksende karşılaştırılır (§16.1).
+
+## 17. Kısa aile raporu (Oguz onayı 26 Aralık 2026; clinic-app PR 191, parent-app PR 150 ana dalda)
+
+8 haftadan kısa raporda ilk 4 ve son 4 hafta ayrı dönemler değildir. Aile sürümünde o karşılaştırmaya dayanan parçaların yerine dönemin kendisi yazılır. Uzman ekranı, uzman baskısı, içerik biçimi (v1, v2) ve sunucu değişmez. 8 hafta ve üstünde yalnız kaydı az olan davranışın cümlesi değişir.
+
+- **Adımlar:** adım başına bütün dönemin onay oranı (onaylanan ÷ planlanan gün). v2'de `bars` ("Adımlar", sütun "Tamamlanan"), v1'de iki sütunlu tablo. 5'ten az planlı günde oran yazılmaz ("—").
+- **"Bu dönemde" (davranış, karşılaştırma yapılamıyorsa):**
+  - Sayı: "{N} haftada toplam {toplam} kez kaydettiniz; son hafta {değer}." Kayıtsız hafta varsa "Kayıt olan {n} haftada …". Tek kayıtlı hafta: "Kayıt olan tek haftada {toplam} kez kaydettiniz." Olay yoksa: "Bu dönemde olay kaydedilmedi."
+  - Süre: "Tipik bir olay haftalara göre {aralık} dakika sürdü; son hafta {değer} dakika."
+  - 8 hafta ve üstünde kayıt azsa aynı cümlenin ardından "Karşılaştırma için kayıt henüz az." gelir.
+- **"Kısaca":** öne çıkan değişim yoksa "En sık tamamlanan adım "{adım}", en az tamamlanan "{adım}"." (aradaki fark en az 20 puan) ve kayıt daha eskiye gidiyorsa "Bu rapor {N} haftayı gösteriyor; değişimi karşılaştırmak için daha uzun bir dönem gerekiyor." Kayıt gerçekten yeniyse önceki cümle kalır. Sayı ve öneri yine yoktur.
+- **Gitmez:** strateji bölümü (az olayda %0 ya da %100 yanıltır) ve cümlesi olmayan zaman bölümü. Aile baskısında "az veri" etiketi de yoktur.
+- **Moyo bölümleri başlığından tanır (v2, rapor sayfası ve baskısı).** Şu başlıklar Mercek'te (`trendShare.ts`) değişirse aynı işte Moyo da (`reportLayout.ts`) değişir: "Kısaca", "Uzmanınızın notu", "Uzmanınızın yorumu", "Kaydı olmayan hedef davranışlar", "Rutin adımları", "Haftalık tamamlama oranı", "Adımlar" ile başlayanlar ve içinde "strateji" geçenler. Tanınmayan bölüm kaybolmaz, "Diğer bilgiler" altında kalır; "Zaman dağılımı" bugün oradadır.
+- **Sıra:** davranışın cümlesi (`text`, başlığı davranışın adı) kendi grafiğinin (`series`) hemen önünde gönderilir. Moyo ikisini bu sırayla eşler ve grafiği üste alır.
