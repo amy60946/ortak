@@ -186,3 +186,13 @@ select tst.check((select not exists (select 1 from jsonb_array_elements(x -> 'ro
 select tst.check((select tst.item(x, (select key from me9)) @> '{"per_week": 1.0, "days_week": 1.0}' from r9), 'kullandığı haftada ortalama 1 kez: ' || (select tst.item(x, (select key from me9)) from r9)::text);
 select tst.check((select bool_and(coalesce((s ->> 'approving')::numeric, 0) <= 100) from r9, jsonb_array_elements(x -> 'routines' -> 'series') s), 'onaylayan payı 100''ü geçmez');
 reset role;
+
+-- 11. Rutin ekleyen aile, o hafta Moyo'ya girenlerden çok olabilir (kurulum, uzmanın eklediği rutin): pay yüzde 100'ü geçmez
+delete from public.activity_days where app = 'parent' and day between (select min(day) from g) and (select min(day) + 6 from g) and user_id not in (select tst.u(n) from generate_series(1, 12) n);
+delete from public.app_events where app = 'parent' and (occurred_at at time zone 'Europe/Istanbul')::date between (select min(day) from g) and (select min(day) + 6 from g) and user_id not in (select tst.u(n) from generate_series(1, 12) n);
+insert into public.tasks (family_id, title, emoji, skill, start_date, recurring, repeat_kind, created_at)
+  select tst.fam(n), 'Yeni rutin', '⭐', 'self_care', (select min(day) from g), true, 'daily', tst.at((select min(day) + 1 from g), 12) from generate_series(1, 30) n;
+set role authenticated;
+create temp table r11 as select s from jsonb_array_elements(public.admin_usage('parent', 4, true) -> 'routines' -> 'series') s;
+select tst.check((select (s ->> 'adding')::integer = 100 from r11 where s ->> 'week' = (select min(day)::text from g)), 'ekleyen payı 100''de kalır: ' || (select jsonb_agg(s ->> 'adding')::text from r11));
+reset role;

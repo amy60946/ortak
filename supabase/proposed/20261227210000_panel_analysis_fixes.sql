@@ -880,7 +880,7 @@ begin
                   'using', case when b.p >= k and q.did >= k then round(100.0 * q.did / b.p) end,                      -- Moyo'ya giren ailelerin yüzde kaçında en az bir rutin yapıldı
                   'per', case when q.did >= k then round(q.nin / q.did, 1) end,                                          -- yapan aile başına yapılan rutin
                   'rate', case when q.p >= k then round(100 * q.n / nullif(q.d, 0)) end,                               -- tamamlama
-                  'adding', case when b.p >= k and c.p >= k then round(100.0 * c.p / b.p) end,                         -- yeni rutin ekleyen aile
+                  'adding', case when b.p >= k and c.p >= k then round(100.0 * least(c.p, b.p) / b.p) end,              -- yeni rutin ekleyen aile
                   'approving', case when b.p >= k and a.p >= k then round(100.0 * least(a.p, b.p) / b.p) end) order by g.w)   -- onaylayan aile
                  from generate_series(0, 11) g(w)
                  left join (select x.w - h + 12 as w, count(*) as p from pg_temp.ua x where x.w >= h - 12 group by 1) b on b.w = g.w

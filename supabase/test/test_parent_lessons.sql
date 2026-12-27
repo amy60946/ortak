@@ -104,7 +104,7 @@ select tst.check((public.family_lessons() ->> 'balance')::int = 1, 'bakiye 1');
 select tst.fails($$select public.parent_lesson_practice('ovgu', public.tr_today() + 1)$$, 'ileri gün yok', 'date_range');
 select tst.fails($$select public.parent_lesson_practice('ovgu', public.tr_today() - 7)$$, 'bir haftadan eski gün yok', 'date_range');
 -- son 7 günün hepsi: her hafta en çok 3 taş
-select public.parent_lesson_practice('ovgu', public.tr_today() - g) from generate_series(0, 6) g;
+select public.parent_lesson_practice('ovgu', public.tr_today() - g), pg_sleep(0.002) from generate_series(0, 6) g;   -- defter anahtarı saat içerir; Mac'teki deneme saati milisaniye duyarlı
 select tst.check(tst.weeks_ok(auth.uid()), 'her hafta taş = min(3, uygulanan gün)');
 select tst.check(tst.lesson_stones(auth.uid()) between 3 and 6, 'iki haftaya yayılan 7 gün: 3–6 taş');
 select tst.check((public.family_lessons() ->> 'week_stones')::int = least(3, extract(isodow from public.tr_today())::int),

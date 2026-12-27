@@ -2,9 +2,10 @@
 import { PGlite } from '@electric-sql/pglite'; import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'; import fs from 'fs'; import path from 'path'; import { execSync } from 'child_process';
 const D=new URL('.',import.meta.url).pathname;
 export const ac=async()=>new PGlite({extensions:{pgcrypto},loadDataDir:new Blob([fs.readFileSync(D+'sema.tar')])});
+let son=0;   // deneme saati milisaniye duyarlı: art arda iki komut aynı ana düşmesin (gerçek sunucuda mikrosaniye)
 export async function calistir(db,dosya,vars={},not){
   const s=fs.readFileSync(dosya,'utf8'); let i=0,b='',par=0; const n=s.length;
-  const gonder=async(gset)=>{ const q=b; b=''; par=0; if(!q.replace(/--.*$/gm,'').trim()) return; let r; try{ r=await db.exec(q,not?{onNotice:not}:undefined) }catch(x){ if(vars.ON_ERROR_STOP==='off') return; throw x } if(gset!==undefined){const row=r[r.length-1].rows[0]; for(const k in row) vars[gset+k]=String(row[k])} };
+  const gonder=async(gset)=>{ const q=b; b=''; par=0; if(!q.replace(/--.*$/gm,'').trim()) return; while(Date.now()===son); son=Date.now(); let r; try{ r=await db.exec(q,not?{onNotice:not}:undefined) }catch(x){ if(vars.ON_ERROR_STOP==='off') return; throw x } if(gset!==undefined){const row=r[r.length-1].rows[0]; for(const k in row) vars[gset+k]=String(row[k])} };
   while(i<n){ const c=s[i], two=s.slice(i,i+2);
     if(two==='--'){const e=s.indexOf('\n',i); const j=e<0?n:e; b+=s.slice(i,j); i=j; continue}
     if(two==='/*'){let d=1,j=i+2; while(j<n&&d){if(s.startsWith('/*',j)){d++;j+=2}else if(s.startsWith('*/',j)){d--;j+=2}else j++} b+=s.slice(i,j); i=j; continue}
