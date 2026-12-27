@@ -71,7 +71,7 @@ GÜVEN VE SINIRLAR
 Moyo bir takip aracıdır; sağlık hizmeti sunmaz, tanı koymaz.
 ```
 
-### Tam açıklama · Moyo Mercek (2505 karakter; App Store metninden ücretli paketler ve cihaz adları çıktı)
+### Tam açıklama · Moyo Mercek (2459 karakter; App Store metninden ücretli paketler ve cihaz adları çıktı)
 
 Mercek'in ücretli paketi Google Play'de açılırsa buraya abonelik ve yenileme cümlesi eklenir ve Google Play'e göre yazılır (Apple'ın yenileme cümlesi kullanılmaz).
 
@@ -85,10 +85,10 @@ NELER YAPABİLİRSİNİZ
 • Rutin ve adım önerisi: yaş grubuna uygun hazır rutinler, kendi rutinleriniz ya da tek adım; saat ve günleri siz ayarlarsınız. Ekleme kararı ebeveynindir.
 • Ev rutinleri: hangi adımın ne sıklıkla yapıldığını ve zaman içindeki değişimi görün.
 • Hedef davranışlar: ad, yön (azaltılacak ya da artırılacak), stratejiler ve kayıt türü (sıklık, ABC ya da süre). Yazarken öneriler çıkar; hiçbiri kendiliğinden uygulanmaz.
-• Bildirilen olaylar: aile bu davranışlar için evden olay bildirir; olaylar tabloda ve grafikte görünür, CSV olarak indirilir.
+• Bildirilen olaylar: aile bu davranışlar için evden olay bildirir; olaylar tabloda ve grafikte görünür.
 • Dönemler: yeni bir stratejiye başladığınız günü işaretleyin, öncesini ve sonrasını karşılaştırın.
 • Seanslar: takvim, tekrarlayan seans, isteğe bağlı seans ücreti (ödeme uygulama üzerinden alınmaz), kendiliğinden kaydedilen seans notları; aile katılım yanıtını uygulamadan verir.
-• Raporlar: Davranış trendi ve Seans öncesi hazırlık; uzman ve aile görünümü, PDF. Raporu uygulamanın içinden aileye gönderin.
+• Raporlar: Davranış trendi ve Seans öncesi hazırlık; PDF. Raporu uygulamanın içinden aileye gönderin.
 • Notlar: aileye görünmeyen, size ve ekibinize ait notlar.
 • Örnek aile: gerçek bir aileyi bağlamadan önce bütün ekranları örnek verilerle inceleyin.
 
@@ -171,7 +171,7 @@ Moyo Oyun bir oyundur; sağlık hizmeti sunmaz, tanı koymaz.
 | Ses kaydı | evet (isteğe bağlı: sesli mesaj, davranış kaydındaki ses) | hayır | hayır |
 | Diğer kullanıcı içeriği | evet | evet (notlar, aileye gönderilen rapor) | evet (oyun kaydı, zor macera yanıtı, haftalık hedef) |
 | Uygulama etkileşimleri | evet | evet | evet |
-| Tanılama (uygulama bilgileri ve performansı) | hayır | hayır | evet (açılıştan ilk dokunuşa kadar geçen süre; amaç analiz) |
+| Tanılama (uygulama bilgileri ve performansı) | hayır (`app_errors` bayrağı açılırsa evet: çökme günlükleri ve tanılama) | hayır (aynı koşul) | evet (açılıştan ilk dokunuşa kadar geçen süre; amaç analiz) |
 | Cihaz ya da diğer kimlikler | evet (bildirim anahtarı) | evet (bildirim anahtarı) | evet (bildirim anahtarı) |
 | Satın alma geçmişi | hayır | hayır (Android'de satış açılınca evet) | hayır |
 | Konum, rehber, sağlık, finans | hayır | hayır | hayır |
