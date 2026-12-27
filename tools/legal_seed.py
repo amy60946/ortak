@@ -91,6 +91,29 @@ def load_titles() -> None:
             TITLES[key] = next((l[2:].strip() for l in f.read_text(encoding='utf-8').splitlines() if l.startswith('# ')), key)
 
 
+# Ürün adları tek yerden: metinlerdeki ad değişirse yalnız bu tablonun sağ sütunu değişir (kaynak .md dosyaları aynı kalır).
+# Uzundan kısaya; yalnız büyük harfle başlayan tam sözcük eşleşir (ekler korunur: "Moyo'da"), adres ve bağlantılar etkilenmez.
+URUN_ADLARI = [
+    ('Moyo Mercek', 'Moyo Mercek'),
+    ('Moyo Ebeveyn', 'Moyo Ebeveyn'),
+    ('Moyo Oyun', 'Moyo Oyun'),
+    ('Moyo', 'Moyo'),
+]
+_AD_RE = re.compile(r'(?<![\w/.@-])(' + '|'.join(re.escape(a) for a, _ in URUN_ADLARI) + r')(?![\w@-]|\.[a-z])')
+_AD = dict(URUN_ADLARI)
+# Alan adı da tek yerden (e-posta ve sayfa adresleri; teknik anahtarlar, ör. `moyo.appearance.v1`, değişmez).
+ALAN_ADLARI = [
+    ('moyoapp.com.tr', 'moyoapp.com.tr'),
+]
+
+
+def urun_adi(text: str) -> str:
+    text = _AD_RE.sub(lambda m: _AD[m.group(1)], text)
+    for eski, yeni in ALAN_ADLARI:
+        text = text.replace(eski, yeni)
+    return text
+
+
 def main() -> None:
     load_titles()
     if len(sys.argv) > 1:
@@ -109,6 +132,7 @@ def main() -> None:
             print(f'eksik: {name}', file=sys.stderr)
             continue
         title, ver, body = public_body(f.read_text(encoding='utf-8'))
+        title, body = urun_adi(title), urun_adi(body)
         tag = '$md$'
         assert tag not in body, name
         parts.append(
