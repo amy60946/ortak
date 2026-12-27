@@ -19,6 +19,8 @@ Hepsinde: izleme (tracking) **yok**; her tür **kullanıcıya bağlı** (linked)
 
 Phone Number: SMS doğrulama sunucu bayrağıyla (`parent_sms_verify`) açılabildiği için. Purchase History: satın alma altyapısı (RevenueCat) uygulamada çalıştığı için. İkisi de uygulamanın gizlilik bildiriminde var.
 
+**27 Aralık 2026, sıradaki sürümle birlikte değişecek:** telefon doğrulama ve satın alma kodu uygulamadan çıkıyor (parent-app `claude/kapali-ozellikler`). O sürüm App Store'a bağlanınca **Phone Number** ve **Purchase History** etiketten kaldırılır; daha önce kaldırılmaz, çünkü etiket yüklü sürümle aynı olmalı.
+
 ## Moyo Mercek (com.clinicapp.uzman) · yayımlandı 15 Aralık 2026 (kullanıcı)
 
 | Kategori | Tür | Amaç | Ne |
@@ -32,6 +34,8 @@ Phone Number: SMS doğrulama sunucu bayrağıyla (`parent_sms_verify`) açılabi
 | Other Data | Other Data Types | App Functionality | unvan, klinik adı, karşılama anketi, davetteki çocuğun adı ve yaş grubu |
 
 Mikrofon, kamera, fotoğraf, telefon numarası, konum yok. 24 Aralık 2026 karşılaştırması: etiket değişmiyor, yalnız açıklamalar tamamlandı.
+
+27 Aralık 2026: uygulamanın içindeki gizlilik bildirimi (`PrivacyInfo.xcprivacy`) toplanan verileri saymıyor, yalnız sistem arayüzlerinin nedenlerini yazıyor. Yukarıdaki tablo `app.json` › `ios.privacyManifests` içine eklenecek (Klinik penceresi); etiket değişmez.
 
 ## Moyo Oyun (com.gameapp.ios) · yayımlandı 15 Aralık 2026 (kullanıcı)
 

@@ -39,6 +39,8 @@ Where to find things (Turkish labels in quotes):
 6. Legal texts: "Aile" > "Hesap" > "Yasal ve gizlilik".
 7. Permissions: notifications are requested after the first-use guide, not at launch. The microphone is used only when the parent taps record. Photos come only from the system picker. The camera is not used.
 
+Messages: there is no public chat, no user search and no public content. A parent exchanges messages only with their own child, whose game the parent linked with a one-time code; the parent can disconnect the child's game at any time. A linked specialist can send notes and reports to the parent; there is no open chat with specialists.
+
 E-mail links (sign-up confirmation, password reset) open https://ebeveyn.moyoapp.com.tr/auth, which hands over to the app through Universal Links.
 ```
 

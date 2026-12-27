@@ -8,7 +8,11 @@ Bu dosyaya deneme hesabı, şifre ve inceleme kodu yazılmaz.
 | Şart | Durum |
 |---|---|
 | Kapalı test: 13 Kasım 2023'ten sonra açılan kişisel hesapta en az 12 testçi, kesintisiz 14 gün; sonra "üretim erişimi" başvurusu (Google yanıtı çoğunlukla 7 gün içinde). Kaynak: https://support.google.com/googleplay/android-developer/answer/14151465 | **Yapılmadı.** Üç uygulama yalnız dahili testte; dahili test bu şarta sayılmaz. Şart her uygulama için ayrı. |
-| Hedef API 36 (31 Ağustos 2026'dan beri): https://support.google.com/googleplay/android-developer/answer/11926878 | Moyo ve Mercek 36 (derleme günlüğü). Oyun "yüklü en yüksek"; Play Console'da görülecek. |
+| Hedef API 36 (31 Ağustos 2026'dan beri): https://support.google.com/googleplay/android-developer/answer/11926878 | **Tamam** (27 Aralık 2026, derlenmiş dosyalardan okundu): üçü de 36, 64 bit ve 16 KB sayfa uyumlu; reklam kimliği izni yok. |
+| Kod küçültme (R8), 15 Şubat 2027'den itibaren: 10 MB'tan fazla DEX kodu olan uygulamada küçültme, kısaltma ve gizleme ölçülerinin her biri en az %25. Kaynak: https://developer.android.com/distribute/play-policies | **Yapılacak.** Moyo ve Mercek'te yaklaşık 37 MB DEX var, R8 kapalı. Oyun 8 MB, sınırın altında (oyunlarda 50 MB). |
+| Yeni telefonda kendiliğinden giriş (Restore Credentials), Nisan 2027'den itibaren; oyunlar kapsam dışı. Kaynak: https://support.google.com/googleplay/android-developer/answer/17492799 | **Yapılacak.** Moyo ve Mercek. |
+| Katlanır telefon uyumu ve 3 katlanır ekran görüntüsü, Nisan 2027'den itibaren. Kaynak: https://developer.android.com/blog/posts/google-play-adaptive-quality-standards | **Yapılacak.** Üç uygulamada denenecek; görseller yeni adla birlikte hazırlanır. |
+| Paket adı kaydı (30 Eylül 2026'dan beri). Kaynak: https://support.google.com/googleplay/android-developer/answer/16984799 | Google çoğunu kendiliğinden kaydediyor. Play Console ana sayfasında uyarı olup olmadığına bakılacak. |
 | Hesap silme web adresi: https://support.google.com/googleplay/android-developer/answer/13327111 | **Hazır** (24 Aralık 2026, parent-app PR 116): https://moyoapp.com.tr/hesap-silme/ açılıyor. Forma girilecek yanıtlar 5. bölümde. |
 | Mercek'te satış | Android'de satış yok, düğmeler "Yakında". Metinde ücretli paket anılmaz, başka ödeme yoluna yönlendirilmez. |
 | Moyo Oyun mağaza derlemesi (deneme kodları kapalı, yedek kapalı) | Seçenek ana dalda (game-app PR 37, cdff9c31). Kertenkeleli son sürümden "Mağaza sürümü" işaretli derleme yapılacak. |

@@ -601,6 +601,8 @@ Başlık "SOR · bu seansta". §4.3'ün seçtiği kartların **soru** cümleleri
 
 Konular aşağıdaki öncelikle seçilir; aynı davranış ya da adım tek konu olur.
 
+Davranışın izlenmesi önceki dönemin ilk gününden sonra başladıysa karşılaştırma yapılmaz ("az veri"; HD1 ile aynı kural, §13.5): izlenmeyen gün 0 olay değildir. Rutinin oranına dönemde en az bir gün planlı olan her adım girer. Yalnız "Bugün olmadı" işaretlenen dönem boş sayılmaz. (27 Aralık 2026)
+
 | Öncelik | Tür | Koşul | Soru şablonu | Seanstan sonra |
 |---|---|---|---|---|
 | 1 | Hedef davranış | H1 olumsuz (dönemde) ya da R1'de R4 olumsuz | "Son haftalarda "{davranış}" öncesinde evde ne değişti?" | ABC yoksa "bu davranış için ABC kaydını açın.", varsa "tetikleyiciyi aileyle birlikte yazın." |
@@ -957,6 +959,8 @@ Kaynak: clinic-app `docs/arastirma/rapor-kisa-donem-2026-12.md` (üç tur + "İl
 - **Varsayılan:** verisi en az 28 gün olan bir konu varsa 12 hafta, yoksa gün.
 - Bütün konular 4 haftadan gençken hafta çipleri soluk görünür; dokununca not: "Haftalık görünüm 4 haftalık veriyle açılır · {n} gün kaldı."
 - **Gün görünümü** yalnız verisi 4 haftadan az olan konuları listeler. Uzun izlenen danışanda bu kısmi görünümde bölüm 3, 4, 4b ve "Aileye gönder" yoktur; Yazdır ekrandakini basar.
+- **Gün görünümünden aileye rapor gönderilmez (27 Aralık 2026, hata düzeltmesi):** bütün konular yeniyken de. Aileye giden içerik haftalıktır ve geçen pazarda biter; uzmanın önizlemede gördüğü son günler rapora girmiyordu. Düğmenin yerinde "Aileye rapor en az 4 haftalık kayıtla gider · {n} gün kaldı." yazar.
+- **Bu hafta başlayan konu** gün görünümünde ve bütün konuları yeni olan raporda düne kadarki kayıtlarıyla görünür (önce "bu dönemde kayıt yok" yazıyordu).
 - Seçilen dönem veriden uzunsa haftalar veriyle sınırlanır (en az 4) ve not yazılır: "Veri {n} hafta: grafikler yalnız veri olan haftaları gösterir."
 - İleride (bugün yok): haftalık verisi olan bir konuyu gün gün açmak; Özet'te "Şimdi | Trend" (4 haftalık kayan onay oranı, en az 5 hafta veri, adı "onay oranı seyri", puan değildir); rutinleri plan türüne göre gruplamak.
 
