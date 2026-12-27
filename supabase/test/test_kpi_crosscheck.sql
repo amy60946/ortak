@@ -122,4 +122,16 @@ begin
     end loop;
   end loop;
 end $$;
+-- Analiz satırlarında haftanın günü, hafta ve ay günün kendisiyle tutar; hiçbir satır düşmez
+do $$
+declare m record; hata integer; satir integer; ham integer;
+begin
+  for m in select x.metric from public.analysis_metrics() x loop
+    select count(*), count(*) filter (where r.week is distinct from date_trunc('week', r.day)::date::text or r.month is distinct from to_char(r.day, 'YYYY-MM')
+                                         or r.weekday is distinct from extract(isodow from r.day)::text) into satir, hata from public.analysis_wide(m.metric, current_date - 40, current_date) r;
+    if hata > 0 then raise exception '%: % satırda takvim alanı yanlış', m.metric, hata; end if;
+    select count(*) into ham from public.analysis_facts(m.metric, current_date - 40, current_date);
+    if satir > ham then raise exception '%: satır çoğaldı (% > %)', m.metric, satir, ham; end if;
+  end loop;
+end $$;
 select 'PANEL SAYILARI KAYNAKLA AYNI' as sonuc;

@@ -394,6 +394,18 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 - Çocuk: yalnız toplam, 5'in katına yuvarlı, 10'dan küçük sayı ve fark yok, kişi listesi yok. `admin_funnel_stage_people` yalnız Moyo ve Mercek içindir, ad göstermez.
 - Eski `admin_funnel` ve `admin_kpi_funnel` durur; panel yeni işlev kurulana kadar onları gösterir.
 
+## Derin inceleme düzeltmeleri (öneri, 27 Aralık 2026; henüz uygulanmadı)
+| Dosya | Ne değişir | Test |
+|---|---|---|
+| `proposed/20261227210000_panel_analysis_fixes.sql` | Analiz ve müşteri listesi düzeltmeleri; "aktif çocuk" son N günü tam sayar (bir gün fazla değil); Müşteriler listesi büyük tabloda yaklaşık 4 kat hızlı, sonuç aynı | `test_kpi_crosscheck.sql` (sayılar kaynak kayıttan bağımsız yoldan yeniden hesaplanır) |
+| `proposed/20261227220000_session_races.sql` | Aynı randevu saatini iki aile alamaz; seans yanıtı, iptali ve istek yanıtı seansın son hâli kilitlenerek işlenir | `test_session_races.sql`, `es_zamanli.sh` (iki gerçek bağlantı, yalnız GitHub'da) |
+| `proposed/20261227230000_rls_speed.sql` | Erişim kuralları (RLS) büyük tablolarda satır satır değil, sorgu başında bir kez hesaplanan listeyle çalışır; kim neyi görür değişmez | `after_each_isolation.sql` her testten sonra eski ve yeni yolu bütün uzman ve çocuk cihazları için karşılaştırır |
+| `proposed/20261227240000_analysis_speed.sql` | Analiz satırlarında hafta, ay ve haftanın günü gün başına bir kez hesaplanır | `test_kpi_crosscheck.sql` |
+
+**Yeni tablo ya da kural yazarken:** RLS ifadesinde satırın sütunu alan bir işlev (`clinic_sees_child(child_id)`) kullanma; `child_id = any ((select public.clinic_child_ids())::uuid[])`, `family_id = (select public.my_family_id())`, `child_id = (select public.my_child_id())` biçimini kullan. Yoksa her satır için işlev çalışır ve tablo büyüdükçe okuma saniyelere çıkar.
+
+**Ölçek notu (27 Aralık denemesi: 6 bin aile, 8 bin çocuk, 325 bin tamamlama, yerelde):** panel sorguları ve 19 zamanlanmış iş süre sınırlarının içinde. En ağır iki iş konu analizi ve gece öneri turu; maliyetleri çocuk × rutin × gün satırıyla büyür. Aile sayısı on bini geçerken günlük özet tablosuna geçmek yeniden değerlendirilir.
+
 ## Onay kuyruğu (uygulandı: `migrations/20261226210000_approval_queue.sql`, 26 Aralık 2026; test `test_approval_queue.sql`)
 
 > **Öneri, uygulanmadı:** `proposed/20261227200000_approval_queue_fixes.sql` (27 Aralık 2026 hata turu; işlev imzaları ve panel aynı kalır). (1) Girişle doğrulanmış sayılan yalnız uygulama içi (`channel = 'app'`) başvurudur; elle kaydedilen e-posta, yazılı ve KEP başvurularında kimlik sorulur. (2) Reddedilen, yanıtsız kimlik sorusu listeye geri gelmez. (3) İhlalde 72 saat, olay kaydında da ilk iletiden işler. (4) Yanıtlanmış ama kimlik sorusu bekleyen talebin türü değişince talep yeniden işlemde olur.
