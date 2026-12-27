@@ -185,6 +185,7 @@ Moyo Oyun bir oyundur; sağlık hizmeti sunmaz, tanı koymaz.
 - Reklam ve üçüncü taraf analiz paketi yok, reklam kimliği okunmaz.
 - Dış bağlantılar ebeveyn kapısının arkasında; mesajlaşma yalnız çocuğun kendi ebeveyniyle, hesabı ebeveyn açar.
 - Bildirim anahtarı yalnız ebeveyn izniyle alınır.
+- **Bildirim paketi (27 Aralık 2026):** oyunda yalnız `firebase-messaging` var; Firebase ölçüm paketleri derlemeden dışlanmış, mağaza ayarlı pakette `AD_ID` izni yok (Oyun penceresi). Kural, çocuklara yönelik uygulamada yalnız bu tür uygulamalar için onaylı paketleri kabul ediyor ve kullanım şartı bunu yasaklayanları örnek veriyor (https://support.google.com/googleplay/android-developer/answer/9893335). Firebase ve Google API şartlarında böyle bir yasak bulunmadı; açık bir onay cümlesi de bulunmadı. Paket Firebase kurulum kimliği üretir, bu yüzden 3. bölümde "Cihaz ya da diğer kimlikler" **evet** kalır (https://support.google.com/googleplay/android-developer/answer/10787469).
 
 ## 5. Hesap silme (canlı: https://moyoapp.com.tr/hesap-silme/)
 
