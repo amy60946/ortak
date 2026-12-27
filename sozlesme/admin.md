@@ -396,6 +396,8 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 
 ## Onay kuyruğu (uygulandı: `migrations/20261226210000_approval_queue.sql`, 26 Aralık 2026; test `test_approval_queue.sql`)
 
+> **Öneri, uygulanmadı:** `proposed/20261227200000_approval_queue_fixes.sql` (27 Aralık 2026 hata turu; işlev imzaları ve panel aynı kalır). (1) Girişle doğrulanmış sayılan yalnız uygulama içi (`channel = 'app'`) başvurudur; elle kaydedilen e-posta, yazılı ve KEP başvurularında kimlik sorulur. (2) Reddedilen, yanıtsız kimlik sorusu listeye geri gelmez. (3) İhlalde 72 saat, olay kaydında da ilk iletiden işler. (4) Yanıtlanmış ama kimlik sorusu bekleyen talebin türü değişince talep yeniden işlemde olur.
+
 Oguz'un kararı (26 Aralık 2026): yazılı bir talep gelince panel uyarır, talebi gösterir, yapılacak işi ve e-postayı hazırlar; **owner onaylamadan hiçbir kayıt değişmez, hiçbir şey gitmez.** Kendiliğinden giden tek şey "İletinizi aldık" e-postasıdır.
 
 - **İkinci liste yok:** kuyruk her okumada açık destek taleplerinden (`support_requests`) ve uygulama içi KVKK başvurularından (`kvkk_requests`) hesaplanır. Yazılan: kararlar (`approval_decisions`) ve ihlal envanteri (`breach_log`). Panelde Öneriler › "Onay bekleyen", Destek'te konuşmanın üstünde aynı kart, Özet'te en yakın son gün.
