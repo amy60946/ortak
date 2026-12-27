@@ -108,6 +108,7 @@ function weekdayLocal(ms: number, tz: string): number {
 type Raw = { uid: string; summary: string; start: number; dur: number; tz: string; rrule?: Record<string, string>; exdates: Set<number>;
              recurrenceId?: number; cancelled: boolean };
 
+const DAY = 24 * 3600e3, MAX_STEPS = 50000;
 export function expand(text: string, fromMs: number, toMs_: number, fallbackTz = 'Europe/Istanbul', limit = 1000): Occ[] {
   const lines = unfold(text);
   const raws: Raw[] = [];
@@ -145,30 +146,40 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
     if (start + r.dur <= fromMs || start >= toMs_) return;
     out.push({ uid: r.uid, start: new Date(start).toISOString(), end: new Date(start + r.dur).toISOString(), summary: r.summary });
   };
+  // Eski ya da çok sayıda seri işlevi oyalamasın: her seri doğrudan istenen döneme atlanarak açılır, toplam adım da sınırlıdır
+  let steps = 0;
   for (const r of raws) {
+    if (out.length >= limit || steps > MAX_STEPS) break;
     if (r.recurrenceId !== undefined) { push(r, r.start); continue; }
     if (!r.rrule) { push(r, r.start); continue; }
-    const freq = (r.rrule.FREQ || '').toUpperCase();
-    const interval = Math.max(1, parseInt(r.rrule.INTERVAL || '1', 10) || 1);
+    let freq = (r.rrule.FREQ || '').toUpperCase();
+    let interval = Math.min(10000, Math.max(1, parseInt(r.rrule.INTERVAL || '1', 10) || 1));
     const count = r.rrule.COUNT ? parseInt(r.rrule.COUNT, 10) : Infinity;
     const untilP = r.rrule.UNTIL ? toMs({ name: 'UNTIL', params: {}, value: r.rrule.UNTIL.length === 8 ? r.rrule.UNTIL + 'T235959Z' : r.rrule.UNTIL }, r.tz) : null;
     const until = untilP ?? Infinity;
-    const byday = (r.rrule.BYDAY || '').split(',').map((x) => DAYS[x.replace(/^[+-]?\d+/, '').toUpperCase()]).filter((x) => x !== undefined);
+    const byday = (r.rrule.BYDAY || '').split(',').map((x) => DAYS[x.replace(/^[+-]?\d+/, '').toUpperCase()]).filter((x, i, a) => x !== undefined && a.indexOf(x) === i);
+    if (freq === 'DAILY' && byday.length && interval === 1) freq = 'WEEKLY';   // "hafta içi her gün" (FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR)
+    if (freq === 'YEARLY') { freq = 'MONTHLY'; interval *= 12; }
+    const wait = fromMs - r.dur - r.start;   // dönemin başına kalan süre; öncesindeki örnekler yalnız sayılır
     let n = 0;
     const emit = (t: number) => {
-      if (t > until || n >= count) return false;
+      if (t > until || n >= count || out.length >= limit || ++steps > MAX_STEPS) return false;
       n++;
       if (!r.exdates.has(t)) { const ov = overrides.get(`${r.uid}|${t}`); if (!ov) push(r, t); }
       return true;
     };
     const hardStop = toMs_ + 24 * 3600e3;
     if (freq === 'DAILY') {
-      for (let t = r.start, i = 0; t < hardStop && i < 3000; t = addDaysLocal(r.start, interval * ++i, r.tz)) if (!emit(t)) break;
+      let i = Math.max(0, Math.floor(wait / (interval * DAY)) - 1);
+      n = i;
+      for (let t = addDaysLocal(r.start, interval * i, r.tz); t < hardStop; t = addDaysLocal(r.start, interval * ++i, r.tz)) if (!emit(t)) break;
     } else if (freq === 'WEEKLY') {
       const days = byday.length ? byday : [weekdayLocal(r.start, r.tz)];
       const startDow = weekdayLocal(r.start, r.tz);
       let stop = false;
-      for (let w = 0; !stop && w < 600; w += interval) {
+      const skip = Math.max(0, Math.floor(wait / (7 * interval * DAY)) - 1);
+      if (skip) n = skip * days.length - days.filter((d) => (d + 6) % 7 < (startDow + 6) % 7).length;   // ilk haftada başlangıçtan önceki günler sayılmaz
+      for (let w = skip * interval; !stop; w += interval) {
         const weekStart = addDaysLocal(r.start, w * 7 - ((startDow + 6) % 7), r.tz);   // o haftanın pazartesisi, aynı saat
         if (weekStart > hardStop) break;
         for (const d of [...days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7))) {
@@ -183,15 +194,18 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
       const nth = (r.rrule.BYDAY || '').split(',').map((x) => /^([+-]?\d+)([A-Z]{2})$/i.exec(x.trim()))
         .filter((m) => m !== null && DAYS[m[2].toUpperCase()] !== undefined).map((m) => ({ k: parseInt(m![1], 10), dow: DAYS[m![2].toUpperCase()] }));
       let stop = false;
-      for (let i = 0; !stop && i < 240; i += interval) {
+      // Sayılı seride (COUNT) baştan sayılır; ötekiler döneme atlar
+      const first = count === Infinity ? Math.max(0, Math.floor(wait / (31 * interval * DAY)) - 1) * interval : 0;
+      for (let i = first; !stop; i += interval) {
         const base = new Date(Date.UTC(p.y, p.mo - 1 + i, 1));
+        if (!(base.getTime() <= hardStop + DAY) || ++steps > MAX_STEPS) break;
         const dim = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
         const firstDow = base.getUTCDay();
         const days = nth.length
           ? [...new Set(nth.map(({ k, dow }) => {
-            const first = 1 + ((dow - firstDow + 7) % 7);
-            const last = first + 7 * Math.floor((dim - first) / 7);
-            return k > 0 ? first + 7 * (k - 1) : last + 7 * (k + 1);
+            const head = 1 + ((dow - firstDow + 7) % 7);
+            const last = head + 7 * Math.floor((dim - head) / 7);
+            return k > 0 ? head + 7 * (k - 1) : last + 7 * (k + 1);
           }))].filter((d) => d >= 1 && d <= dim).sort((a, b) => a - b)   // 4MO ve -1MO aynı gün olabilir
           : p.d <= dim ? [p.d] : [];
         for (const d of days) {
