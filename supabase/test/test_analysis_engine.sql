@@ -97,6 +97,7 @@ select tst.fails($$select public.admin_analysis_read('yok')$$, 'bilinmeyen göst
 -- 3. Gece motoru: iyiye giden yazılır; geride kalan grup artık yok
 select tst.check(public.insight_run('test') -> 'errors' = '[]'::jsonb, 'kurallar hatasız çalışır');
 select tst.check((select count(*) = 1 from public.insights where rule_key = 'trend_good' and ref = 'routine_rate' and strength = 'strong'), 'iyi giden gösterge yazılır');
+select tst.check((select measure is null from public.insights where rule_key = 'trend_good' and ref = 'routine_rate'), 'iyi gidiş "Bitti" ile kapanır, ölçüm istemez');
 select tst.check(not exists (select 1 from public.insights where rule_key in ('group_gap', 'trend_down', 'week_break') and ref like 'routine_rate%'), 'olmayan sorun için öneri yok');
 select tst.check((select brief is not null and ms is not null and brief::text !~ '"p":|Gizli' from public.insight_runs order by id desc limit 1), 'haftanın özeti ve süre kaydedilir');
 

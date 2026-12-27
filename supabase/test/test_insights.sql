@@ -176,4 +176,29 @@ select tst.check((select jsonb_agg(e ->> 'rule') from jsonb_array_elements(publi
 select tst.check(tst.open(k) > 0, 'kural konuşur: ' || k) from unnest(array['volume_drop', 'version_drop', 'coin_missing', 'coin_negative', 'link_mismatch', 'support_spike',
   'clinic_quiet', 'family_quiet', 'activation_gap', 'approval_slow', 'declined_reason', 'feature_retention', 'suggestion_low', 'family_limit']) k;
 select tst.check(not exists (select 1 from public.insights i where i::text ~ 'Gizli|@example|Uzman Bir'), 'hiçbir öneride ad, başlık, ileti ya da e-posta yok');
+
+-- 27 Aralık 2026 hata turu (20261227210000_panel_analysis_fixes.sql)
+-- eski sürüm iki haftalık pencerede sonradan görünse de "yeni" sayılmaz; 2.10 > 2.9
+delete from public.insights where rule_key = 'version_drop'; delete from public.app_events where app = 'parent' and app_version in ('1.0', '2.0', '2.1');
+insert into public.app_events (user_id, app, event, platform, app_version, occurred_at)
+  select tst.u(n), 'parent', 'task.create', 'ios', '2.10', now() - interval '10 days' from generate_series(1, 25) n, generate_series(1, 5)
+  union all select tst.u(n), 'parent', 'task.create', 'ios', '2.9', now() - interval '2 days' from generate_series(26, 50) n;
+select public.insight_rule_run('version_drop', 10);
+select tst.check(tst.open('version_drop') = 0, 'eski sürümde kalanlar yeni sürüm uyarısı üretmez');
+-- kapatılan hatırlatma için öneri yazılmaz
+create temp table nr as select key from public.nudge_rules order by key limit 1;
+insert into public.nudge_log (user_id, product, rule_key, ref, result, day, at)
+  select tst.u(1 + n % 40), 'parent', (select key from nr), n::text, case when n % 3 = 0 then 'holdout' else 'sent' end, tst.d() - 8 - n / 40, now() - make_interval(days => 8 + n / 40) from generate_series(1, 1500) n on conflict do nothing;
+update public.nudge_log set converted_at = at where id % 10 = 0;
+delete from public.insights where rule_key = 'nudge_weak'; update public.nudge_rules set enabled = true;
+select public.insight_engine_run('nudge_weak', 10);
+create temp table nw as select (select count(*) from public.insights where rule_key = 'nudge_weak') as acik;
+delete from public.insights where rule_key = 'nudge_weak'; update public.nudge_rules set enabled = false;
+select public.insight_engine_run('nudge_weak', 10);
+select tst.check((select acik from nw) = 1 and not exists (select 1 from public.insights where rule_key = 'nudge_weak'), 'zayıf hatırlatma yalnız açıkken yazılır: ' || (select acik from nw));
+-- kapananlar: en son kapanan üstte (puanı düşük olsa da)
+update public.insights set status = 'dismissed', status_at = now() - interval '5 days', score = 100, last_seen = now(), resolved_at = null;
+update public.insights set status_at = now(), score = 1, last_seen = now() - interval '3 days' where id = (select id from public.insights order by id limit 1);
+select tst.as_mfa((select user_id from public.admin_users where role = 'owner' limit 1));
+select tst.check((public.admin_insights('closed') #>> '{items,0,id}')::uuid = (select id from public.insights order by id limit 1), 'en son kapanan üstte');
 do $$ declare r record; begin for r in select title, body from public.insights order by rule_key loop raise notice 'metin: % | %', r.title, r.body; end loop; end $$;

@@ -160,4 +160,17 @@ select tst.check(public.admin_clinic((select id from tst.k where who = 'mavi')) 
 select tst.as_user('00000000-0000-0000-0000-0000000000a1', 'aal2');
 select tst.fails($$select public.admin_clinic((select id from tst.k where who = 'mavi'))$$, 'admin olmayan klinik kartını göremez');
 reset role;
+
+-- 27 Aralık 2026 hata turu (20261227210000_panel_analysis_fixes.sql)
+update public.profiles set name = 'Ayşe Demir', nickname = 'Anne' where id = '00000000-0000-0000-0000-0000000000a1';
+insert into public.activity_days (user_id, app, day) select '00000000-0000-0000-0000-0000000000a1', 'parent', current_date - n from generate_series(0, 45) n on conflict do nothing;
+select tst.as_user('00000000-0000-0000-0000-0000000000f1', 'aal2');
+set role authenticated;
+select tst.check((tst.c('parent', 'all', '', 'period_end', false) -> 'rows' -> 0 ->> 'period_end') is not null, 'artan sıralamada boş tarih başa geçmez');
+select tst.check((tst.c('parent', 'all', '', 'period_end', true) -> 'rows' -> 0 ->> 'period_end') is not null, 'azalan sıralamada da');
+select tst.check((tst.c('parent', 'all', 'ayşe') ->> 'total')::int = 1 and (tst.c('parent', 'all', 'anne@') ->> 'total')::int = 1, 'takma adı olan ebeveyn gerçek adıyla da bulunur');
+select tst.check((tst.c('parent', 'all', 'ayşe') -> 'rows' -> 0 ->> 'active_days_30')::int = 30, 'her gün giren ailede aktif gün 30');
+select tst.check((select bool_and((r ->> 'ends_at') is not distinct from (case when r ->> 'state' = 'trial' then r ->> 'trial_ends_at' else r ->> 'period_end' end))
+                    from json_array_elements(tst.c('clinic', 'all', '', 'ends_at', false) -> 'rows') r), 'klinik görünen bitiş tarihine göre sıralanır');
+reset role;
 select 'MÜŞTERİ LİSTESİ TESTLERİ GEÇTİ' as sonuc;

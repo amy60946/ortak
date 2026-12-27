@@ -398,6 +398,12 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 
 > **Öneri, uygulanmadı:** `proposed/20261227200000_approval_queue_fixes.sql` (27 Aralık 2026 hata turu; işlev imzaları ve panel aynı kalır). (1) Girişle doğrulanmış sayılan yalnız uygulama içi (`channel = 'app'`) başvurudur; elle kaydedilen e-posta, yazılı ve KEP başvurularında kimlik sorulur. (2) Reddedilen, yanıtsız kimlik sorusu listeye geri gelmez. (3) İhlalde 72 saat, olay kaydında da ilk iletiden işler. (4) Yanıtlanmış ama kimlik sorusu bekleyen talebin türü değişince talep yeniden işlemde olur.
 
+> **Öneri, uygulanmadı:** `proposed/20261227210000_panel_analysis_fixes.sql` (27 Aralık 2026 hata turu; imzalar aynı kalır, panel ile birbirini beklemez).
+> - **Müşteriler:** boş değer her sıralamada sonda; "Aktif gün 30g" en çok 30; ebeveyn, takma adı varken gerçek adıyla da bulunur; klinik satırında `ends_at` (süreli erişimde `trial_ends_at`, yoksa `period_end`) döner ve sıralanır.
+> - **Huni:** `admin_funnel_stage_people` yalnız Destek ve Sahip'e açık (`admin_funnel_people` ile aynı); mağaza sayısı girerken "bugün" Türkiye günü.
+> - **Öneriler:** kapananlar kapanış sırasıyla; `trend_down` yalnız `week_break` aynı bozulmayı gerçekten yazacaksa susar; `trend_good` ölçüm istemez, "Bitti" ile kapanır; `nudge_weak` kapalı hatırlatmaya bakmaz; `version_drop`'ta yeni sürüm, sürüm numarasına göre.
+> - **Alışkanlıklar:** paket payı yalnız seçilen dönem; `approving` haftada giren ailelerin payı (grafikteki öteki çizgilerle aynı taban); `per_week` ve `days_week` öğenin kullanıldığı haftalara bölünür.
+
 Oguz'un kararı (26 Aralık 2026): yazılı bir talep gelince panel uyarır, talebi gösterir, yapılacak işi ve e-postayı hazırlar; **owner onaylamadan hiçbir kayıt değişmez, hiçbir şey gitmez.** Kendiliğinden giden tek şey "İletinizi aldık" e-postasıdır.
 
 - **İkinci liste yok:** kuyruk her okumada açık destek taleplerinden (`support_requests`) ve uygulama içi KVKK başvurularından (`kvkk_requests`) hesaplanır. Yazılan: kararlar (`approval_decisions`) ve ihlal envanteri (`breach_log`). Panelde Öneriler › "Onay bekleyen", Destek'te konuşmanın üstünde aynı kart, Özet'te en yakın son gün.

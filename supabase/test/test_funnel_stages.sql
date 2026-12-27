@@ -141,3 +141,11 @@ select tst.check(not has_function_privilege('authenticated', 'public.funnel_stag
 -- 4. Ücretlendirme açılınca Moyo'da ödeme adımları gelir
 update public.app_config set value = value || '{"enforce": true}' where key = 'billing';
 select tst.check((select count(*) = 3 from public.funnel_stage_defs('parent') d where d.stage = 'Ödeme'), 'ücretlendirme açılınca üç ödeme adımı');
+
+-- 27 Aralık 2026 hata turu: kişi listesi yalnız Destek ve Sahip'e (20261227210000_panel_analysis_fixes.sql)
+reset role; insert into auth.users (id, is_anonymous, email, raw_user_meta_data) values (tst.u(903), false, 'izleyici@example.com', '{"nickname":"İzleyici"}');
+insert into public.admin_users (user_id, role) values (tst.u(903), 'viewer');
+select set_config('request.jwt.claim.sub', tst.u(903)::text, false), set_config('request.jwt.claims', '{"aal":"aal2"}', false);
+select tst.fails($$select public.admin_funnel_stage_people('clinic', 'signup', current_date - 30, current_date)$$, 'izleyici kişi listesini göremez');
+select set_config('request.jwt.claim.sub', tst.u(901)::text, false);
+select tst.check(jsonb_typeof(public.admin_funnel_stage_people('clinic', 'signup', current_date - 30, current_date)) = 'array', 'destek görür');
