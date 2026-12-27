@@ -997,6 +997,7 @@ Kaynak: clinic-app `docs/arastirma/rapor-kisa-donem-2026-12.md` (üç tur + "İl
 - **Raporda da HD1 sütunu (kullanıcı kararı 21 Aralık 2026, "B"; ekran ve Yazdır):** bölüm 1'de hedef davranışın günlük grafiği (gün görünümü ve haftalık görünümde haftalık değeri 2'den az olan davranış) çizgi değil, bu maddedeki gün sütunudur. Grafiğin altındaki sayım satırı (§13.6) kalır; sütunlardan yön rengi ya da etiket üretilmez (etiket yalnız yukarıdaki 28 gün kuralıyla).
   - **15–27 günlük konu:** sütunlar iki satıra bölünür: üstte "Önceki {n} gün" (izlemenin başladığı günden son 14 günün öncesine kadar), altta "Son 14 gün" (+ kesikli bugün). Böylece izlemenin bütün günleri görünür. Karşılaştırma etiketi yok (iki tam 14 günlük dönem 28 gün ister); 28. günde rapor haftalık görünüme geçer. Sayım satırı son 14 günü sayar ve bunu yazar.
   - 14 gün ve altı: tek satır (son 14 gün ya da izlemenin başladığı günden).
+  - **Gün sütunu ve günlük rutin çizgisi yalnız uzmanda (27 Aralık 2026, düzeltme):** aile görünümü ve aile baskısı aileye giden veriyle aynı haftalık grafiği çizer.
   - Aileye giden içerik (v1 / v2) değişmez. Rutin tarafı (§13.3 G1 gün şeridi) aynı iki satır kuralını izler.
 
 ### 13.6 Kısa görünümün öteki bölümleri ve ham kayıt kuralı
