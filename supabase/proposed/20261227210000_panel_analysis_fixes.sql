@@ -195,7 +195,196 @@ begin
   return rows::json;
 end $$;
 
--- 2. Huni kişi listesi: eski huniyle aynı yetki (Destek ve Sahip)
+-- 2. Özet sayıları: "aktif çocuk" seçilen gün sayısı kadar sayılır (bir gün fazla değil), DAU/WAU/MAU ile aynı ölçü
+create or replace function public.admin_kpi_summary(p_days integer default 30)
+returns json language plpgsql stable security definer set search_path = '' as $$
+declare
+  d integer := least(greatest(coalesce(p_days, 30), 1), 365);
+  since timestamptz := now() - make_interval(days => d);
+  cfg jsonb := coalesce((select value from public.app_config where key = 'kpi'), '{}'::jsonb);
+  bcfg jsonb := public.billing_config();
+  fee numeric := 1 - coalesce((cfg ->> 'store_fee_pct')::numeric, 15) / 100;
+  rc numeric := 1 - coalesce((cfg ->> 'revenuecat_pct')::numeric, 1) / 100;
+  pm integer; py integer; mrr_parent numeric; mrr_clinic numeric;
+  trial_ended integer; trial_paid integer;
+begin
+  perform public.admin_require();
+  select count(*) filter (where billing = 'monthly'), count(*) filter (where billing = 'yearly') into pm, py
+    from public.family_subscriptions
+   where source = 'store' and plan = 'premium' and status in ('active', 'grace', 'canceled') and (period_end is null or period_end > now());
+  mrr_parent := pm * coalesce((cfg ->> 'parent_monthly_try')::numeric, 0) + py * coalesce((cfg ->> 'parent_yearly_try')::numeric, 0) / 12;
+  select coalesce(sum(case when p.period = 'monthly' then p.price_try else p.price_try / 12 end), 0) into mrr_clinic
+    from public.billing_subscriptions s join public.billing_plans p on p.id = s.plan_id
+   where s.source <> 'manual' and s.status in ('active', 'canceled') and s.period_end > now();
+  -- Denemesi son d günde biten aileler ve bunlardan bugün mağaza premium olanlar
+  select count(*), count(*) filter (where exists (select 1 from public.family_subscriptions s where s.family_id = f.id
+                                                    and s.source = 'store' and s.plan = 'premium'))
+    into trial_ended, trial_paid
+    from public.families f
+   where f.trial_started_at is not null
+     and f.trial_started_at + make_interval(days => (bcfg ->> 'trial_days')::int) between since and now();
+
+  return json_build_object(
+    'days', d,
+    'totals', json_build_object(
+      'families', (select count(*) from public.families),
+      'parents', (select count(*) from public.profiles),
+      'children', (select count(*) from public.children),
+      'children_linked', (select count(*) from public.children where user_id is not null),
+      'clinics', (select count(*) from public.clinics),
+      'clinicians', (select count(*) from public.clinicians)),
+    'active', (select coalesce(json_object_agg(x.app, json_build_object('dau', x.dau, 'wau', x.wau, 'mau', x.mau,
+                 'stickiness', case when x.mau > 0 then round(x.dau::numeric / x.mau, 3) end)), '{}')
+                 from (select a.app,
+                              count(distinct a.user_id) filter (where a.day = current_date) as dau,
+                              count(distinct a.user_id) filter (where a.day > current_date - 7) as wau,
+                              count(distinct a.user_id) filter (where a.day > current_date - 30) as mau
+                         from public.activity_days a where a.day > current_date - 30 group by a.app) x),
+    'new', json_build_object(
+      'families', (select count(*) from public.families where created_at >= since),
+      'children_linked', (select count(*) from public.user_activity where app = 'child' and first_seen_at >= since),
+      'clinics', (select count(*) from public.clinics where created_at >= since),
+      'clinicians', (select count(*) from public.clinicians where created_at >= since)),
+    'revenue', json_build_object(
+      'parent_monthly', pm, 'parent_yearly', py,
+      'parent_manual', (select count(*) from public.family_subscriptions where source = 'manual' and plan = 'premium'
+                          and (period_end is null or period_end > now())),
+      'clinic_paid', (select count(distinct s.clinic_id) from public.billing_subscriptions s
+                        where s.source <> 'manual' and s.status in ('active', 'canceled') and s.period_end > now()),
+      'clinic_manual', (select count(distinct s.clinic_id) from public.billing_subscriptions s
+                          where s.source = 'manual' and s.status in ('active', 'canceled') and s.period_end > now()),
+      'clinic_trial', (select count(*) from public.clinics where plan = 'trial' and trial_ends_at > now()),
+      'mrr_gross_try', round(mrr_parent + mrr_clinic, 2),
+      'mrr_net_try', round((mrr_parent + mrr_clinic) * fee * rc, 2),
+      'parent_prices_set', coalesce((cfg ->> 'parent_monthly_try')::numeric, 0) > 0),
+    'trial', json_build_object(
+      'families_in_trial', (select count(*) from public.families f where f.trial_started_at is not null
+                              and f.trial_started_at + make_interval(days => (bcfg ->> 'trial_days')::int) > now()),
+      'ended', trial_ended, 'converted', trial_paid,
+      'conversion', case when trial_ended > 0 then round(trial_paid::numeric / trial_ended, 3) end),
+    'churn', json_build_object(
+      'parent', (select count(*) from public.family_subscriptions where source = 'store' and status in ('expired', 'refunded')
+                   and updated_at >= since),
+      'parent_refunds', (select count(*) from public.family_subscriptions where source = 'store' and status = 'refunded'
+                           and updated_at >= since),
+      'clinic', (select count(distinct clinic_id) from public.billing_events where kind in ('apply:expired', 'apply:refunded')
+                   and source <> 'manual' and created_at >= since)),
+    'engagement', json_build_object(
+      'tasks_created', (select count(*) from public.tasks where created_at >= since),
+      'completions', (select count(*) from public.completions where created_at >= since),
+      'approved', (select count(*) from public.completions where created_at >= since and status = 'approved'),
+      'approval_rate', (select case when count(*) > 0 then round(count(*) filter (where status = 'approved')::numeric / count(*), 3) end
+                          from public.completions where created_at >= since),
+      'median_review_minutes', (select round((percentile_cont(0.5) within group (
+                                   order by extract(epoch from reviewed_at - coalesce(child_done_at, created_at)) / 60))::numeric, 1)
+                                  from public.completions where reviewed_at is not null and created_at >= since
+                                   and isfinite(reviewed_at) and isfinite(created_at) and (child_done_at is null or isfinite(child_done_at))),
+      'active_children', (select count(distinct user_id) from public.activity_days where app = 'child' and day > current_date - d),
+      'notifications_read_rate', (select case when count(*) > 0 then round(count(read_at)::numeric / count(*), 3) end
+                                    from public.notifications where created_at >= since),
+      'push_users', (select count(distinct user_id) from public.push_tokens)),
+    'clinic', json_build_object(
+      'active_links', (select count(*) from public.clinic_links where status = 'active'),
+      'clinics_with_clients', (select count(distinct clinic_id) from public.clinic_links where status = 'active'),
+      'suggestions', (select count(*) from public.clinic_task_suggestions where created_at >= since),
+      'notes', (select count(*) from public.clinic_notes where created_at >= since),
+      'consent_revoked', (select count(*) from public.clinic_links where revoked_at >= since))
+  );
+end $$;
+
+-- 3. Uygulama kartları: aynı düzeltme
+create or replace function public.admin_kpi_apps(p_days integer default 30)
+returns json language plpgsql stable security definer set search_path = '' as $$
+declare
+  d integer := least(greatest(coalesce(p_days, 30), 1), 365);
+  since timestamptz := now() - make_interval(days => d);
+  cfg jsonb := coalesce((select value from public.app_config where key = 'kpi'), '{}'::jsonb);
+  bcfg jsonb := public.billing_config();
+  net numeric := (1 - coalesce((cfg ->> 'store_fee_pct')::numeric, 15) / 100) * (1 - coalesce((cfg ->> 'revenuecat_pct')::numeric, 1) / 100);
+  pm integer; py integer; mrr_p numeric; mrr_c numeric; t_end integer; t_paid integer;
+begin
+  perform public.admin_require();
+  select count(*) filter (where billing = 'monthly'), count(*) filter (where billing = 'yearly') into pm, py
+    from public.family_subscriptions
+   where source = 'store' and plan = 'premium' and status in ('active', 'grace', 'canceled') and (period_end is null or period_end > now());
+  mrr_p := pm * coalesce((cfg ->> 'parent_monthly_try')::numeric, 0) + py * coalesce((cfg ->> 'parent_yearly_try')::numeric, 0) / 12;
+  select coalesce(sum(case when p.period = 'monthly' then p.price_try else p.price_try / 12 end), 0) into mrr_c
+    from public.billing_subscriptions s join public.billing_plans p on p.id = s.plan_id
+   where s.source <> 'manual' and s.status in ('active', 'canceled') and s.period_end > now();
+  select count(*), count(*) filter (where exists (select 1 from public.family_subscriptions s where s.family_id = f.id
+                                                    and s.source = 'store' and s.plan = 'premium'))
+    into t_end, t_paid
+    from public.families f
+   where f.trial_started_at is not null
+     and f.trial_started_at + make_interval(days => (bcfg ->> 'trial_days')::int) between since and now();
+
+  return json_build_object(
+    'days', d,
+    'parent', json_build_object(
+      'families', (select count(*) from public.families),
+      'parents', (select count(*) from public.profiles),
+      'new_families', (select count(*) from public.families where created_at >= since),
+      'in_trial', (select count(*) from public.families f where f.trial_started_at is not null
+                     and f.trial_started_at + make_interval(days => (bcfg ->> 'trial_days')::int) > now()),
+      'trial_ended', t_end, 'trial_converted', t_paid,
+      'trial_conversion', case when t_end > 0 then round(t_paid::numeric / t_end, 3) end,
+      'subscribers_monthly', pm, 'subscribers_yearly', py,
+      'manual_premium', (select count(*) from public.family_subscriptions where source = 'manual' and plan = 'premium'
+                           and (period_end is null or period_end > now())),
+      'mrr_gross_try', round(mrr_p, 2), 'mrr_net_try', round(mrr_p * net, 2),
+      'prices_set', coalesce((cfg ->> 'parent_monthly_try')::numeric, 0) > 0,
+      'churn', (select count(*) from public.family_subscriptions where source = 'store' and status in ('expired', 'refunded') and updated_at >= since),
+      'refunds', (select count(*) from public.family_subscriptions where source = 'store' and status = 'refunded' and updated_at >= since),
+      'tasks_created', (select count(*) from public.tasks where created_at >= since),
+      'approved', (select count(*) from public.completions where created_at >= since and status = 'approved'),
+      'approval_rate', (select case when count(*) > 0 then round(count(*) filter (where status = 'approved')::numeric / count(*), 3) end
+                          from public.completions where created_at >= since),
+      'median_review_minutes', (select round((percentile_cont(0.5) within group (
+                                   order by extract(epoch from reviewed_at - coalesce(child_done_at, created_at)) / 60))::numeric, 1)
+                                  from public.completions where reviewed_at is not null and created_at >= since
+                                   and isfinite(reviewed_at) and isfinite(created_at) and (child_done_at is null or isfinite(child_done_at))),
+      'rewards_given', (select count(*) from public.reward_requests where status = 'approved' and decided_at >= since),
+      'families_with_clinic', (select count(distinct family_id) from public.clinic_links where status = 'active'),
+      'notifications_read_rate', (select case when count(*) > 0 then round(count(read_at)::numeric / count(*), 3) end
+                                    from public.notifications where app = 'parent' and created_at >= since),
+      'push_users', (select count(distinct user_id) from public.push_tokens where app = 'parent')),
+    'child', json_build_object(
+      'children', (select count(*) from public.children),
+      'linked', (select count(*) from public.children where user_id is not null),
+      'new_linked', (select count(*) from public.user_activity where app = 'child' and first_seen_at >= since),
+      'active', (select count(distinct user_id) from public.activity_days where app = 'child' and day > current_date - d),
+      'done_marked', (select count(*) from public.completions where child_done_at >= since),
+      'approved', (select count(*) from public.completions where created_at >= since and status = 'approved'),
+      'reward_requests', (select count(*) from public.reward_requests where created_at >= since),
+      'notifications_read_rate', (select case when count(*) > 0 then round(count(read_at)::numeric / count(*), 3) end
+                                    from public.notifications where app = 'child' and created_at >= since),
+      'push_users', (select count(distinct user_id) from public.push_tokens where app = 'child')),
+    'clinic', json_build_object(
+      'clinics', (select count(*) from public.clinics),
+      'clinicians', (select count(*) from public.clinicians),
+      'new_clinics', (select count(*) from public.clinics where created_at >= since),
+      'new_clinicians', (select count(*) from public.clinicians where created_at >= since),
+      'paid', (select count(distinct s.clinic_id) from public.billing_subscriptions s
+                 where s.source <> 'manual' and s.status in ('active', 'canceled') and s.period_end > now()),
+      'manual', (select count(distinct s.clinic_id) from public.billing_subscriptions s
+                   where s.source = 'manual' and s.status in ('active', 'canceled') and s.period_end > now()),
+      'in_trial', (select count(*) from public.clinics where plan = 'trial' and trial_ends_at > now()),
+      'mrr_gross_try', round(mrr_c, 2), 'mrr_net_try', round(mrr_c * net, 2),
+      'churn', (select count(distinct clinic_id) from public.billing_events where kind in ('apply:expired', 'apply:refunded')
+                  and source <> 'manual' and created_at >= since),
+      'active_links', (select count(*) from public.clinic_links where status = 'active'),
+      'clinics_with_clients', (select count(distinct clinic_id) from public.clinic_links where status = 'active'),
+      'suggestions', (select count(*) from public.clinic_task_suggestions where created_at >= since),
+      'notes', (select count(*) from public.clinic_notes where created_at >= since),
+      'consent_revoked', (select count(*) from public.clinic_links where revoked_at >= since),
+      'notifications_read_rate', (select case when count(*) > 0 then round(count(read_at)::numeric / count(*), 3) end
+                                    from public.notifications where app = 'clinic' and created_at >= since),
+      'push_users', (select count(distinct user_id) from public.push_tokens where app = 'clinic')),
+    'total', json_build_object('mrr_gross_try', round(mrr_p + mrr_c, 2), 'mrr_net_try', round((mrr_p + mrr_c) * net, 2))
+  );
+end $$;
+
+-- 4. Huni kişi listesi: eski huniyle aynı yetki (Destek ve Sahip)
 create or replace function public.admin_funnel_stage_people(p_product text, p_step text, p_from date, p_to date, p_limit integer default 50)
 returns jsonb language plpgsql security definer set search_path = '' set statement_timeout = '50s' as $$
 declare lim integer := least(greatest(coalesce(p_limit, 50), 1), 500); o integer; res jsonb;
@@ -218,7 +407,7 @@ begin
   return res;
 end $$;
 
--- 3. Mağaza sayısı: "bugün" Türkiye gününe göre (gece 00.00–03.00 arası reddedilmez)
+-- 5. Mağaza sayısı: "bugün" Türkiye gününe göre (gece 00.00–03.00 arası reddedilmez)
 create or replace function public.admin_store_funnel_set(p_product text, p_day date, p_impressions integer, p_page_views integer,
                                                          p_downloads integer, p_reason text)
 returns void language plpgsql security definer set search_path = '' as $$
@@ -243,7 +432,7 @@ begin
                            jsonb_build_object('impressions', p_impressions, 'page_views', p_page_views, 'downloads', p_downloads));
 end $$;
 
--- 4. Kapananlar: en son kapanan üstte
+-- 6. Kapananlar: en son kapanan üstte
 create or replace function public.admin_insights(p_view text default 'open')
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
@@ -266,7 +455,7 @@ begin
       'days', (select coalesce((now() at time zone 'Europe/Istanbul')::date - min(day), 0) from public.activity_days)));
 end $$;
 
--- 5. Öneri motoru: düşüş önerisi yalnız "geçen hafta bozuldu" gerçekten yazılacaksa susar; iyi gidiş ölçüm istemez; kapalı hatırlatma için öneri yok
+-- 7. Öneri motoru: düşüş önerisi yalnız "geçen hafta bozuldu" gerçekten yazılacaksa susar; iyi gidiş ölçüm istemez; kapalı hatırlatma için öneri yok
 create or replace function public.insight_engine_run(p_rule text, p_min integer)
 returns void language plpgsql security definer set search_path = '' as $$
 declare
@@ -429,7 +618,7 @@ begin
   end if;
 end $$;
 
--- 6. Sürüm karşılaştırması: "yeni sürüm" ilk görüldüğü güne göre değil, sürüm numarasına göre
+-- 8. Sürüm karşılaştırması: "yeni sürüm" ilk görüldüğü güne göre değil, sürüm numarasına göre
 create or replace function public.insight_rule_run(p_rule text, p_min integer)
 returns void language plpgsql security definer set search_path = '' as $$
 declare
@@ -673,7 +862,7 @@ begin
   end if;
 end $$;
 
--- 7. Alışkanlıklar: paket payı yalnız bu dönemde rutini olan aileler ve bu dönem; onaylayan payı grafikteki öteki çizgilerle aynı tabanda; aile başına rutin yalnız Moyo'ya giren ailelerden
+-- 9. Alışkanlıklar: paket payı yalnız bu dönemde rutini olan aileler ve bu dönem; onaylayan payı grafikteki öteki çizgilerle aynı tabanda; aile başına rutin yalnız Moyo'ya giren ailelerden
 create or replace function public.usage_routines(p_to date, p_weeks integer)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare k integer := public.analysis_min_cell(); s1 date := p_to - 7 * p_weeks + 1; s0 date := p_to - 14 * p_weeks + 1; w0 date := p_to - 83; tz constant text := 'Europe/Istanbul';
@@ -737,7 +926,7 @@ begin
   return res;
 end $$;
 
--- 8. Alışkanlıklar: "kullandığı haftada" ortalaması kullanılan haftalara bölünür
+-- 10. Alışkanlıklar: "kullandığı haftada" ortalaması kullanılan haftalara bölünür
 create or replace function public.usage_rows(p_app text, p_to date, p_weeks integer)
 returns table (sort integer, grp text, key text, label text, kind text, state text, people integer, reach numeric, prev numeric, move_p numeric,
                per_week numeric, days_week numeric, again numeric, first_days numeric, exits numeric, trend jsonb)
