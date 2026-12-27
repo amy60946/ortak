@@ -24,6 +24,9 @@ grant usage on schema tst to anon, authenticated;
 grant execute on all functions in schema tst to anon, authenticated;
 
 -- veri tutarlılığı (sahip olarak)
+-- yazım düzeltmesi (20261227250000): şablon ve konu deneme seti; konusu yine ev işleri
+select tst.check((select title from public.task_templates where key = 'gs_home_003') = 'Annene ya da babana bugün neye yardım edebileceğini sor', 'şablonun yeni yazımı');
+select tst.check((select count(*) from public.topic_gold where text like 'Annene ya da babana bugün%') = 1 and not exists (select 1 from public.topic_gold where text like 'Anne ya da babana%'), 'deneme setinde tek satır');
 select tst.check((select count(*) from public.task_templates) = 298, '298 şablon');
 select tst.check(not exists (select 1 from public.task_templates where not (category = any(categories))), 'ana kategori etiketlerde');
 select tst.check((select count(distinct category) from public.task_templates) = 6, 'altı kategorinin hepsi dolu');
