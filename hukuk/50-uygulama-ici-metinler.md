@@ -370,9 +370,9 @@ Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üye
 > **Ebeveynler için bilgi**
 >
 > - Moyo Oyun'da reklam, satın alma ve üçüncü taraf izleme aracı yok.
-> - Çocuğundan e-posta, telefon, konum, fotoğraf ya da ses almıyoruz. Kamera yalnız Moyo Ebeveyn'deki QR kodu okumak için açılır; görüntü kaydedilmez.
+> - Çocuğundan e-posta, telefon, konum, fotoğraf ya da ses almıyoruz. Kamera yalnız Moyo'daki QR kodu okumak için açılır; görüntü kaydedilmez.
 > - Çocuğun yalnız seninle ve ailendeki diğer ebeveynle yazışır.
-> - Oyun, Moyo Ebeveyn'de oluşturduğun profile bağlıdır. Profili Moyo Ebeveyn'den düzenlersin.
+> - Oyun, Moyo'da oluşturduğun profile bağlıdır. Profili Moyo'dan düzenlersin.
 > - Bu cihazın bağlantısını kapatmak için: Moyo Ebeveyn › Aile › {çocuk_adı} › Cihaz bağlantısını kaldır. Çocuğunun verilerinin silinmesini KVKK başvurusuyla isteyebilir ya da Moyo Ebeveyn'de hesabını silerek aileyle birlikte silebilirsin.
 > - Çocuğun adına KVKK başvurusu: Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu.
 > - Yardım ve iletişim: **Destek** (Safari'de açılır; yetişkinler için form). Adres: `https://moyoapp.com.tr/destek` (oyun 10 Kasım 2026'dan beri doğrudan bunu açar; adrese çocuk ya da cihaz kimliği eklenmez). Oyunda düğme "Yardım ve iletişim", yanında: "Soru, sorun ya da önerin için destek sayfasına yaz. Sayfa tarayıcıda açılır."
@@ -476,7 +476,7 @@ iOS sistem penceresinde görünen amaç metinleri (`Info.plist`) ve sistem pence
 
 | Uygulama | İzin (`Info.plist` anahtarı) | Ne zaman sorulur | Metin |
 |---|---|---|---|
-| Moyo Oyun | Kamera (`NSCameraUsageDescription`) | Giriş ekranında "QR okut"a ilk basıldığında, ebeveyn kapısından sonra | Moyo Ebeveyn'de gösterilen QR kodu okumak için kamerayı kullanırız. Görüntü kaydedilmez, gönderilmez. |
+| Moyo Oyun | Kamera (`NSCameraUsageDescription`) | Giriş ekranında "QR okut"a ilk basıldığında, ebeveyn kapısından sonra | Moyo'da gösterilen QR kodu okumak için kamerayı kullanırız. Görüntü kaydedilmez, gönderilmez. |
 | Moyo Oyun | Bildirim (sistem; amaç metni yok) | İlk girişte, arkadaş seçiminden sonra ve ada açılmadan önce; izni çocuk verir, ebeveyn kapısı yok (Oguz kararı 26 Aralık 2026; game-app 59, ortak 515). "Şimdi değil" denirse ikinci ve son kez çocuk ilk "Yaptım" dediğinde (Oguz kararı 26 Aralık 2026). Çocuk isterse sonradan profil menüsü › "Haberler"den aynı soruyu kendisi açar (izin verilmemişken görünür; ebeveyn kapısı yok) | Çocuğa tek kısa soru: "Sana adadan haber gönderelim mi?" Aynı boyda iki düğme: yeşil [Evet, gönder] → cihazın kendi izni · [Şimdi değil] (açık zeminde koyu yazı). Moyo'da "Çocuğa bildirim" kapalıysa "Evet"ten sonra: "Tamam! Ailen de onaylayınca haber göndereceğiz." İzin tek başına bildirim başlatmaz: bildirim yalnız veli Moyo'da "Çocuğa bildirim"i açarsa gelir (varsayılan kapalı, yalnız ebeveyn açar); cihaz anahtarı ancak o zaman kaydedilir. Metinde rutin, macera ya da kişi adı yok. Apple Kids kategorisine geçilirse ebeveyn kapısı yeniden gerekir. |
 | Moyo Ebeveyn | Mikrofon (`NSMicrophoneUsageDescription`) | Sesli mesaj ya da davranış kaydındaki ses kaydına ilk basıldığında | Sesli mesaj ve davranış kaydındaki ses kaydı için mikrofonu yalnız sen kayda bastığında kullanırız. |
 | Moyo Ebeveyn | Fotoğraflar (`NSPhotoLibraryUsageDescription`) | Mesaja ilk fotoğraf eklenirken | Çocuğuna mesajla göndermek için seçtiğin fotoğrafa erişiriz. |
