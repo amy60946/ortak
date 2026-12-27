@@ -400,7 +400,7 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 | `proposed/20261227210000_panel_analysis_fixes.sql` | Analiz ve müşteri listesi düzeltmeleri; "aktif çocuk" son N günü tam sayar (bir gün fazla değil); Müşteriler listesi büyük tabloda yaklaşık 4 kat hızlı, sonuç aynı | `test_kpi_crosscheck.sql` (sayılar kaynak kayıttan bağımsız yoldan yeniden hesaplanır) |
 | `proposed/20261227220000_session_races.sql` | Aynı randevu saatini iki aile alamaz; seans yanıtı, iptali ve istek yanıtı seansın son hâli kilitlenerek işlenir | `test_session_races.sql`, `es_zamanli.sh` (iki gerçek bağlantı, yalnız GitHub'da) |
 | `proposed/20261227230000_rls_speed.sql` | Erişim kuralları (RLS) büyük tablolarda satır satır değil, sorgu başında bir kez hesaplanan listeyle çalışır; kim neyi görür değişmez | `after_each_isolation.sql` her testten sonra eski ve yeni yolu bütün uzman ve çocuk cihazları için karşılaştırır |
-| `proposed/20261227240000_analysis_speed.sql` | Analiz satırlarında hafta, ay ve haftanın günü gün başına bir kez hesaplanır | `test_kpi_crosscheck.sql` |
+| `proposed/20261227240000_analysis_speed.sql` | Analiz satırlarında hafta, ay ve haftanın günü gün başına bir kez hesaplanır; rutin oranında yapılan günler rutin başına bir kez toplanır (eskiden her gün için bütün geçmiş taranıyordu, geçmiş uzadıkça yavaşlardı) | `test_kpi_crosscheck.sql` |
 
 **Yeni tablo ya da kural yazarken:** RLS ifadesinde satırın sütunu alan bir işlev (`clinic_sees_child(child_id)`) kullanma; `child_id = any ((select public.clinic_child_ids())::uuid[])`, `family_id = (select public.my_family_id())`, `child_id = (select public.my_child_id())` biçimini kullan. Yoksa her satır için işlev çalışır ve tablo büyüdükçe okuma saniyelere çıkar.
 
