@@ -27,7 +27,7 @@ begin
     allowed := array['created_at', 'name', 'state', 'trial_ends_at', 'period_end', 'children', 'linked', 'last_seen',
                      'active_days_30', 'tasks_30', 'approved_30', 'pending_reviews', 'clinic_links'];
     segs := array['all', 'new', 'trial', 'trial_ending', 'premium', 'clinic', 'expired', 'pending', 'inactive', 'at_risk', 'no_child', 'no_device'];
-    with f as (
+    with f as materialized (
       select fa.id, fa.name, fa.created_at, public.family_access_of(fa.id) as acc,
              (select jsonb_agg(jsonb_build_object('id', p.id, 'name', coalesce(nullif(p.nickname, ''), p.name), 'email', u.email::text)
                                 order by p.created_at)
@@ -74,7 +74,7 @@ begin
     )
     select jsonb_build_object(
       'total', (select count(*) from r where seg = any(r.tags) and (q = '' or r.hay like qq)),
-      'segments', (select jsonb_object_agg(s, (select count(*) from r where s = any(r.tags) and (q = '' or r.hay like qq))) from unnest(segs) s),
+      'segments', (select jsonb_object_agg(s, coalesce(z.n, 0)) from unnest(segs) s left join (select t, count(*) as n from r, unnest(r.tags) t where q = '' or r.hay like qq group by 1) z on z.t = s),
       'rows', coalesce((select jsonb_agg(x.j) from (
           select r.j from r where seg = any(r.tags) and (q = '' or r.hay like qq)
            order by case when p_desc then nullif(r.j -> srt, 'null'::jsonb) end desc nulls last, case when not p_desc then nullif(r.j -> srt, 'null'::jsonb) end asc nulls last, r.j ->> 'id'
@@ -84,7 +84,7 @@ begin
   elsif p_app = 'child' then
     allowed := array['created_at', 'name', 'family', 'age_band', 'last_seen', 'active_days_30', 'level', 'coins', 'done_30', 'approved_30'];
     segs := array['all', 'new', 'linked', 'unlinked', 'active_7', 'inactive', 'clinic'];
-    with c as (
+    with c as materialized (
       select ch.id, ch.name, ch.avatar, ch.age_band, ch.created_at, ch.family_id, fa.name as family, ch.user_id is not null as linked,
              (select a.last_seen_at from public.user_activity a where a.user_id = ch.user_id and a.app = 'child') as last_seen,
              (select a.app_version from public.user_activity a where a.user_id = ch.user_id and a.app = 'child') as app_version,
@@ -115,7 +115,7 @@ begin
     )
     select jsonb_build_object(
       'total', (select count(*) from r where seg = any(r.tags) and (q = '' or r.hay like qq)),
-      'segments', (select jsonb_object_agg(s, (select count(*) from r where s = any(r.tags) and (q = '' or r.hay like qq))) from unnest(segs) s),
+      'segments', (select jsonb_object_agg(s, coalesce(z.n, 0)) from unnest(segs) s left join (select t, count(*) as n from r, unnest(r.tags) t where q = '' or r.hay like qq group by 1) z on z.t = s),
       'rows', coalesce((select jsonb_agg(x.j) from (
           select r.j from r where seg = any(r.tags) and (q = '' or r.hay like qq)
            order by case when p_desc then nullif(r.j -> srt, 'null'::jsonb) end desc nulls last, case when not p_desc then nullif(r.j -> srt, 'null'::jsonb) end asc nulls last, r.j ->> 'id'
@@ -127,7 +127,7 @@ begin
                      'invites_30', 'shared_30', 'suggestions_30', 'notes_30', 'last_seen', 'active_days_30'];
     segs := array['all', 'new', 'trial', 'trial_ending', 'paid', 'manual', 'free', 'over_limit', 'expired', 'no_clients',
                   'inactive', 'at_risk'];
-    with k as (
+    with k as materialized (
       select cl.id, cl.name, cl.plan, cl.seat_limit, cl.created_at, cl.trial_ends_at, cl.period_end,
              public.clinic_billing_state(cl.id) as state,
              (select jsonb_build_object('id', m.id, 'name', m.name, 'email', u.email::text)
@@ -182,7 +182,7 @@ begin
     )
     select jsonb_build_object(
       'total', (select count(*) from r where seg = any(r.tags) and (q = '' or r.hay like qq)),
-      'segments', (select jsonb_object_agg(s, (select count(*) from r where s = any(r.tags) and (q = '' or r.hay like qq))) from unnest(segs) s),
+      'segments', (select jsonb_object_agg(s, coalesce(z.n, 0)) from unnest(segs) s left join (select t, count(*) as n from r, unnest(r.tags) t where q = '' or r.hay like qq group by 1) z on z.t = s),
       'rows', coalesce((select jsonb_agg(x.j) from (
           select r.j from r where seg = any(r.tags) and (q = '' or r.hay like qq)
            order by case when p_desc then nullif(r.j -> srt, 'null'::jsonb) end desc nulls last, case when not p_desc then nullif(r.j -> srt, 'null'::jsonb) end asc nulls last, r.j ->> 'id'

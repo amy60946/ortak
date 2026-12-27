@@ -49,3 +49,20 @@ begin
   if hata <> '' then raise exception 'YALITIM BAŞARISIZ:%', hata; end if;
   raise notice 'yalıtım: % dolu tablo denetlendi', denetlenen;
 end $$;
+
+-- Hızlı liste ile satır satır kural aynı kişiyi görür (proposed/20261227230000_rls_speed.sql): her uzman × her kliniği, her çocuk cihazı
+do $$
+declare k record; hata text := ''; say integer := 0;
+begin
+  for k in select m.clinician_id as u, m.clinic_id::text as c from public.clinic_members m union all select ch.user_id, null from public.children ch where ch.user_id is not null loop
+    perform set_config('request.jwt.claim.sub', k.u::text, true), set_config('request.jwt.claims', json_build_object('sub', k.u, 'aal', 'aal2')::text, true),
+            set_config('request.headers', case when k.c is null then '' else json_build_object('x-clinic-id', k.c)::text end, true);
+    say := say + 1;
+    if (select array_agg(x order by x) from unnest(public.clinic_child_ids()) x) is distinct from (select array_agg(ch.id order by ch.id) from public.children ch where public.clinic_sees_child(ch.id)) then hata := hata || format(E'\nuzman %s, klinik %s: çocuk listesi farklı', k.u, k.c); end if;
+    if (select array_agg(x order by x) from unnest(public.clinic_task_ids()) x) is distinct from (select array_agg(t.id order by t.id) from public.tasks t where public.clinic_sees_task(t.id)) then hata := hata || format(E'\nuzman %s, klinik %s: rutin listesi farklı', k.u, k.c); end if;
+    if (select array_agg(x order by x) from unnest(public.my_task_ids()) x) is distinct from (select array_agg(t.id order by t.id) from public.tasks t where public.task_assigned_to_me(t.id)) then hata := hata || format(E'\nçocuk cihazı %s: rutin listesi farklı', k.u); end if;
+  end loop;
+  perform set_config('request.headers', '', true);
+  if hata <> '' then raise exception 'ERİŞİM LİSTESİ BAŞARISIZ:%', hata; end if;
+  raise notice 'erişim listesi: % kişi karşılaştırıldı', say;
+end $$;
