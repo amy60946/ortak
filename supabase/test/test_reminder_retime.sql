@@ -1,4 +1,4 @@
--- Hatırlatma saati değişen adım aynı gün yeniden hatırlatılır (proposed/20261228100000_reminder_retime.sql).
+-- Hatırlatma saati değişen adım aynı gün yeniden hatırlatılır (migrations/20261228100000_reminder_retime.sql).
 -- Türkiye saati = UTC+3. 7 Kasım 2026 Cumartesi. Saat verilen çağrılar sabittir; tetikleyici ayrıca gerçek günle denenir.
 \set ON_ERROR_STOP on
 

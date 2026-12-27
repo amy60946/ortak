@@ -5,7 +5,7 @@
 -- Yeni kural: adımın hatırlatma saati bugün için ileri bir saate değişince bugünkü kaydı "retimed" olur ve adım yeni saatinde yeniden
 -- değerlendirilir. Geri kalanı aynı: yapılan adım, sessiz saat, okul saati, duraklatma, seyrelme. Sınırlar korunur: giden hatırlatma
 -- (retimed olsa da) günlük sınıra ve "her rutine günde bir" kuralına sayılır. Geçmiş bir saate çekmek yeniden göndermez.
--- ÖNERİ; tekrar çalıştırılabilir. Test: supabase/test/test_reminder_retime.sql. Önkoşul: 20261227120000_routine_daily_reminder.sql.
+-- Uygulandı 27 Aralık 2026 (Oguz, SQL Editor); tekrar çalıştırılabilir. Test: supabase/test/test_reminder_retime.sql. Önkoşul: 20261227120000_routine_daily_reminder.sql.
 
 alter table public.child_reminder_log add column if not exists retimed boolean not null default false;   -- saati sonradan değişti
 create unique index if not exists child_reminder_log_once_idx on public.child_reminder_log (task_id, child_id, day) where not retimed;
