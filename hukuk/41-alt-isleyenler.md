@@ -9,7 +9,7 @@
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; Android sürümü için Google, tanıtım siteleri için Google Analytics ve Meta Platforms satırları, RevenueCat olgusu, uzmanlara 30 gün önceden bildirim, aktarım güvencesi satırları; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 23 Aralık 2026: v5 toplu güncelleme taslağı (hukuk_notlari Y): Google ve Apple ile giriş (özet tablo 2 ve 8, 3.2, 3.8). Rol: girişte bağımsız veri sorumlusu (avukata Y.5-a isteğe bağlı). Yayımlanmadı.
-> 28 Aralık 2026: son hizalama (rapor 2026-12-28): 5. bölüm madde 6 yurt dışı aktarım şartı (T13); Cloudflare satırına sitelere erişimde IP ve tarayıcı bilgisinin işlenmesi (T47, süre `[SÜRE]` açık); avukata not 7 (dış takvim) ve 8 (CSV) kapandı.
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): 5. bölüm madde 6 yurt dışı aktarım şartı (T13); Cloudflare satırına sitelere erişimde IP ve tarayıcı bilgisinin işlenmesi (T47, süre 28 Aralık'ta Cloudflare'ın kendi şartlarına bağlandı); avukata not 7 (dış takvim) ve 8 (CSV) kapandı.
 
 ## Kısaca
 
@@ -97,7 +97,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 |---|---|
 | Rol | Alt işleyen |
 | Amaç | Alan adının (moyoapp.com.tr) DNS hizmeti; ekibimizin kullandığı yönetim panelinin, Moyo Mercek'in web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin ve destek sayfalarının barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz); yayına hazırlanan sayfaların erişim kilidi (Cloudflare Access; giriş yapanı tanıyan zorunlu güvenlik çerezi) |
-| Veri | Ekip üyesinin oturum bilgisi; panelde görüntülenen kullanıcı verisi Cloudflare ağından şifreli bağlantıyla geçer; ağ düzeyinde ziyaretçi IP adresleri; destek@ adresine yazanların e-posta adresi, adı, e-postanın konusu ve içeriği (yalnız iletim sırasında). Sitelere erişimde Cloudflare güvenlik ve trafik amacıyla IP adresi ve tarayıcı bilgisini işler; bu bilgi kişisel veri sayılır ve [SÜRE] saklanır. Ziyaret sayımı tek tek kişiyi tanımaz. |
+| Veri | Ekip üyesinin oturum bilgisi; panelde görüntülenen kullanıcı verisi Cloudflare ağından şifreli bağlantıyla geçer; ağ düzeyinde ziyaretçi IP adresleri; destek@ adresine yazanların e-posta adresi, adı, e-postanın konusu ve içeriği (yalnız iletim sırasında). Sitelere erişimde Cloudflare güvenlik ve trafik amacıyla IP adresi ve tarayıcı bilgisini işler; bu bilgi kişisel veri sayılır. Cloudflare bu bilgiyi güvenlik ve hizmetin işleyişi için gereken süre kadar, kendi veri işleme şartlarına göre tutar; biz bu kayıtları ayrıca saklamaz ya da indirmeyiz. Ziyaret sayımı tek tek kişiyi tanımaz. |
 | İlgili kişiler | Ekip üyeleri; panelde kaydı görüntülenen ebeveyn, çocuk ve uzmanlar; sayfaları ve Moyo Mercek web uygulamasını açan ziyaretçiler |
 | Konum | Küresel ağ |
 | Aktarım güvencesi | Cloudflare müşteri veri işleme sözleşmesi (DPA): https://www.cloudflare.com/cloudflare-customer-dpa/ |

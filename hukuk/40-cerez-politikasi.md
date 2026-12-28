@@ -13,7 +13,7 @@
 ## Kısaca
 
 - Moyo Mercek web ve Moyo Ebeveyn web yalnız **zorunlu** tarayıcı depolaması kullanır: oturumunuzu açık tutmak ve ekranda yaptığınız seçimleri hatırlamak için.
-- **Analiz, reklam, sosyal medya ya da üçüncü taraf izleme çerezi kullanmayız**; tarayıcı parmak izi gibi başka izleme yöntemleri de kullanmayız.
+- **Analiz, reklam, sosyal medya ya da üçüncü taraf izleme çerezi kullanmayız**; tarayıcı parmak izi gibi başka izleme yöntemleri de kullanmayız. Tanıtım sitelerinde analize izin verdiyseniz, o sitelerin çerezleri aynı ana alan adı altında olduğu için tarayıcınız onları web sürümlerine giden isteklere de ekleyebilir; web sürümleri bu çerezleri okumaz, kullanmaz ve kaydetmez.
 - Kullanımı ölçmek için tuttuğumuz kayıtlar sunucumuzda, içerik barındırmadan tutulur; bunun için tarayıcınıza izleme çerezi yerleştirilmez.
 - Zorunlu depolama için onayınız istenmez (Kurul'un çerez rehberi); bu metin bilgilendirme amaçlıdır.
 - Tarayıcı ayarlarından bu depolamayı silebilir ya da engelleyebilirsiniz; engellerseniz web sürümüne giriş yapamazsınız.
