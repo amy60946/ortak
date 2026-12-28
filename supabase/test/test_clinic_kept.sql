@@ -87,6 +87,9 @@ select tst.check((select (x ->> 'notes')::int = 2 and (x ->> 'goals')::int = 1 a
 insert into tst.kv select 'kopya', id::text from public.clinic_kept_list() l, jsonb_to_recordset(l) as x(id uuid, child text) where child = 'Nazlı';
 select tst.check((public.clinic_kept_record((select v::uuid from tst.kv where k = 'kopya')) -> 'notes' -> 0 ->> 'author') = 'Dr. Ece', '3: kayıt: not yazarı');
 select tst.check(public.clinic_kept_record(gen_random_uuid()) is null, '3: olmayan kayıt null');
+select public.clinic_kept_export((select v::uuid from tst.kv where k = 'kopya'), 'pdf');
+select tst.fails($$select public.clinic_kept_export(gen_random_uuid(), 'pdf')$$, '3: yetkisiz dışa aktarma reddedilir');
+select tst.fails($$select public.clinic_kept_export((select v::uuid from tst.kv where k = 'kopya'), 'csv')$$, '3: geçersiz tür reddedilir');
 select tst.fails('select * from public.clinic_kept_records', '3: tablo istemciye kapalı');
 select tst.fails('select * from public.clinic_kept_notices', '3: e-posta kuyruğu istemciye kapalı');
 select tst.fails('select public.clinic_kept_run()', '3: zamanlı iş istemciye kapalı');
@@ -113,6 +116,23 @@ select tst.in_clinic((select v::uuid from tst.kv where k = 'klinik'));
 select tst.check(jsonb_array_length(public.clinic_kept_list()) = 1, '3: erişim verilmiş üye yalnız o kaydı görür');
 select tst.in_clinic(null);
 reset role;
+
+-- 3b. Erişim kaydı tablosu varsa (öneri 20261228160000) açma ve dışa aktarma yazılır; 5 dakikada bir açma satırı
+create table public.clinic_access_log (
+  id bigint generated always as identity primary key, at timestamptz not null default now(), clinician_id uuid not null,
+  clinic_id uuid, link_id uuid, child_id uuid, action text not null, area text not null, n integer not null default 1, platform text);
+revoke all on public.clinic_access_log from public, anon, authenticated;
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000d1');
+select public.clinic_kept_record((select v::uuid from tst.kv where k = 'kopya'), 'iphone');
+select public.clinic_kept_record((select v::uuid from tst.kv where k = 'kopya'));
+select public.clinic_kept_export((select v::uuid from tst.kv where k = 'kopya'), 'print', 'ipad');
+select tst.fails($$select public.clinic_kept_record((select v::uuid from tst.kv where k = 'kopya'), 'tv')$$, '3b: geçersiz cihaz reddedilir');
+reset role;
+select tst.check((select count(*) from public.clinic_access_log where action = 'open' and area = 'kept' and child_id is null
+                    and link_id = '00000000-0000-0000-0000-0000000011a1' and platform = 'iphone') = 1, '3b: açma bir kez yazıldı (5 dakika)');
+select tst.check(exists (select 1 from public.clinic_access_log where action = 'export' and area = 'kept-print' and platform = 'ipad'), '3b: dışa aktarma yazıldı');
+drop table public.clinic_access_log;
 
 -- 4. Bildirim: her alıcıya bir kez; çocuk adı yok; e-posta kuyruğu
 select tst.as_user(null);

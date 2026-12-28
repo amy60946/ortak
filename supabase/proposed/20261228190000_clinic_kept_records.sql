@@ -168,18 +168,60 @@ $$;
 revoke execute on function public.clinic_kept_list() from public, anon;
 grant execute on function public.clinic_kept_list() to authenticated;
 
--- Tek kayıt; yoksa, süresi dolduysa ya da görme yetkisi yoksa null (ekran "Bu kayıtlar silindi" der)
-create or replace function public.clinic_kept_record(p_id uuid)
-returns jsonb language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('id', k.id, 'child', k.child_label, 'label', k.link_label, 'reason', k.reason, 'deleted_at', k.deleted_at,
-                            'keep_until', k.keep_until, 'notes', k.notes, 'goals', k.goals, 'sessions', k.sessions)
+-- Görme yetkisi olan kopya (yoksa, süresi dolduysa ya da yetki yoksa satır yok)
+create or replace function public.clinic_kept_visible(p_id uuid)
+returns setof public.clinic_kept_records language sql stable security definer set search_path = '' as $$
+  select k.*
     from public.clinic_kept_records k
     join public.clinic_members m on m.clinic_id = k.clinic_id and m.clinician_id = auth.uid() and m.status = 'active'
    where k.id = p_id and k.clinic_id = public.my_clinic_id() and k.keep_until > now()
      and (m.role = 'owner' or m.clinician_id = any (k.viewers))
 $$;
-revoke execute on function public.clinic_kept_record(uuid) from public, anon;
-grant execute on function public.clinic_kept_record(uuid) to authenticated;
+revoke execute on function public.clinic_kept_visible(uuid) from public, anon, authenticated;
+
+-- Erişim kaydı (öneri 20261228160000_clinic_access_log.sql, Oguz 28 Aralık 2026 "aç"): tablo varsa açma ve dışa aktarma yazılır
+-- (link_id var, child_id yok; alan 'kept'); tablo yoksa işlevler yine çalışır. Aynı kopya 5 dakika içinde yeniden açılırsa ikinci satır yok.
+create or replace function public.clinic_kept_log(p_k public.clinic_kept_records, p_action text, p_area text, p_platform text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if p_platform is not null and p_platform not in ('iphone', 'ipad', 'android', 'web') then raise exception 'Geçersiz cihaz türü'; end if;
+  if to_regclass('public.clinic_access_log') is null then return; end if;
+  execute 'insert into public.clinic_access_log (clinician_id, clinic_id, link_id, child_id, action, area, platform)
+           select $1, $2, $3, null, $4, $5, $6
+            where $4 <> ''open'' or not exists (select 1 from public.clinic_access_log g
+                                                where g.clinician_id = $1 and g.link_id = $3 and g.action = ''open'' and g.area = $5
+                                                  and g.at > now() - interval ''5 minutes'')'
+    using auth.uid(), p_k.clinic_id, p_k.link_id, p_action, p_area, p_platform;
+end $$;
+revoke execute on function public.clinic_kept_log(public.clinic_kept_records, text, text, text) from public, anon, authenticated;
+
+-- Tek kayıt; yoksa, süresi dolduysa ya da görme yetkisi yoksa null (ekran "Bu kayıtlar silindi" der). Açma erişim kaydına yazılır.
+drop function if exists public.clinic_kept_record(uuid);
+create or replace function public.clinic_kept_record(p_id uuid, p_platform text default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare k public.clinic_kept_records;
+begin
+  select * into k from public.clinic_kept_visible(p_id);
+  if k.id is null then return null; end if;
+  perform public.clinic_kept_log(k, 'open', 'kept', p_platform);
+  return jsonb_build_object('id', k.id, 'child', k.child_label, 'label', k.link_label, 'reason', k.reason, 'deleted_at', k.deleted_at,
+                            'keep_until', k.keep_until, 'notes', k.notes, 'goals', k.goals, 'sessions', k.sessions);
+end $$;
+revoke execute on function public.clinic_kept_record(uuid, text) from public, anon;
+grant execute on function public.clinic_kept_record(uuid, text) to authenticated;
+
+-- Yazdırma ya da PDF başlarken çağrılır (erişim kaydı: dışa aktarma). Yetki yoksa hata.
+create or replace function public.clinic_kept_export(p_id uuid, p_kind text, p_platform text default null)
+returns void language plpgsql security definer set search_path = '' as $$
+declare k public.clinic_kept_records;
+begin
+  if p_kind is null or p_kind not in ('pdf', 'print', 'share') then raise exception 'Geçersiz dışa aktarma türü'; end if;
+  select * into k from public.clinic_kept_visible(p_id);
+  if k.id is null then raise exception 'Bu kayda erişimin yok' using errcode = '42501'; end if;
+  perform public.clinic_kept_log(k, 'export', 'kept-' || p_kind, p_platform);
+end $$;
+revoke execute on function public.clinic_kept_export(uuid, text, text) from public, anon;
+grant execute on function public.clinic_kept_export(uuid, text, text) to authenticated;
 
 -- ---------------------------------------------------------------- 4. bildirim, e-posta kuyruğu ve silme (zamanlı iş)
 -- Alıcılar: kliniğin etkin üyelerinden sahip ya da bağı görebilenler
