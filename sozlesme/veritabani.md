@@ -1267,3 +1267,20 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 | `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
 | `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
 | `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |
+
+## 57. Uzman kayıtları 30 gün salt okunur (ÖNERİ, 28 Aralık 2026; `proposed/20261228190000_clinic_kept_records.sql`; test `test_clinic_kept.sql`; akış `akislar.md` 37)
+
+| Tablo | Ne | Ebeveyn | Uzman |
+|---|---|---|---|
+| `clinic_kept_records` | aile ya da çocuk silinince uzmanın kendi kayıtlarının 30 günlük kopyası: `clinic_id`, `link_id` (tek), `reason`, `child_label`, `link_label`, `viewers`, `deleted_at`, `keep_until` (en çok 30 gün), `notes`, `goals`, `sessions` (jsonb), bildirim zamanları | — | yalnız işlevle okur |
+| `clinic_kept_notices` | e-posta kuyruğu: kopya, alıcı, aşama (`first`, `last`), `notice_id`, sahiplenme ve gönderim zamanı; adres ve içerik yok | — | — |
+
+RLS açık, istemciye politika yok.
+
+| İşlev / tetikleyici | Ne | Çağıran |
+|---|---|---|
+| `clinic_links_keep` (`before delete on clinic_links`), `children_keep_clinic` (`before delete on children`) | klinik duruyor ve aile ya da çocuk silinmişse kopyayı `clinic_kept_take` ile alır; hata silmeyi durdurmaz | [S] |
+| `clinic_kept_list()`, `clinic_kept_record(p_id)` | Moyo Mercek ekranı (biçim `akislar.md` 37.4) | [C] |
+| `clinic_kept_run()` | `pg_cron` `clinic-kept-run` 15 dakikada bir: süresi dolanı siler, `records_kept` bildirimleri ve e-posta kuyruğu, `clinic_kept_notice_kick` | [S] |
+| `clinic_kept_notice_take(p_limit)`, `clinic_kept_notice_done(p_notice, p_sent)` | `kept-notice` işlevi (service_role) | [S] |
+
