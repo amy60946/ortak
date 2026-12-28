@@ -108,32 +108,17 @@ select tst.check((select stones from public.gift_items where item_id = 'home_aqu
 select tst.check(not exists (select 1 from public.gift_items where item_id like 'food_%' or item_id like 'set_%'), 'yiyecek ve özel set dükkânda yok');
 select tst.check((public.send_gift('00000000-0000-0000-0000-00000000c0de', 'food_apple') ->> 'error') = 'unknown_item', 'dükkânda olmayan eşya');
 select tst.check((public.send_gift('00000000-0000-0000-0000-00000000c0de', 'home_aquarium') ->> 'error') = 'not_enough_stones', 'taş yetmezse gönderilmez');
+select tst.check((select r ->> 'error' = 'price_changed' and (r ->> 'price')::int = 2 from (select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', null, 1) as r) x), 'fiyat değiştiyse gönderilmez, yeni fiyat döner');
 select tst.check(tst.bal() = 5, 'başarısız denemeler taş düşmez');
 insert into tst.kv select 'gift', public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', '  Yeni gözlüğün!  ') ->> 'gift_id';
 select tst.check(tst.bal() = 3, 'hediye: 2 taş düşer');
 select tst.check((select from_name || '/' || note from public.child_gifts) = 'Anne/Yeni gözlüğün!', 'hediye kaydı: gönderen adı ve not');
-select tst.check((public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', repeat('x', 200)) ->> 'ok')::boolean, 'uzun not 140 karaktere kısaltılır');
+select tst.check((public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', repeat('x', 200), 2, '00000000-0000-0000-0000-0000000061f7') ->> 'ok')::boolean, 'uzun not 140 karaktere kısaltılır');
 select tst.check((select max(char_length(note)) from public.child_gifts) = 140, 'not 140 karakter');
 select tst.check(tst.bal() = 1, 'ikinci hediye: 1 taş kaldı');
-
--- beklenen fiyat ve tekrar koruması (20261227270000): taş ve hediye sayısı en sonda aynı kalır
-reset role;
-insert into public.parent_stone_ledger (family_id, user_id, amount, reason, ref)
-  select family_id, id, 2, 'task', 'deneme-fiyat' from public.profiles where id = '00000000-0000-0000-0000-0000000000a1';
-set role authenticated;
-select tst.check((select r ->> 'error' = 'price_changed' and (r ->> 'price')::integer = 2 and (r ->> 'balance')::integer = 3 from (select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', null, 1) r) x), 'fiyat değiştiyse gönderilmez, güncel fiyat döner');
-select tst.check(tst.bal() = 3 and (select count(*) from public.child_gifts) = 2, 'fiyat değişince taş düşmez, hediye oluşmaz');
-select tst.check((select (r ->> 'ok')::boolean and r ->> 'gift_id' = '00000000-0000-0000-0000-0000000091f1' and (r ->> 'balance')::integer = 1 from (select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', 'Üçüncü', 2, '00000000-0000-0000-0000-0000000091f1') r) x), 'doğru fiyat ve uygulamanın kimliği');
-select tst.check((select (r ->> 'ok')::boolean and (r ->> 'balance')::integer = 1 from (select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', 'Üçüncü', 2, '00000000-0000-0000-0000-0000000091f1') r) x), 'aynı istek yeniden gelirse başarılı sayılır');
-select tst.check(tst.bal() = 1 and (select count(*) from public.child_gifts) = 3, 'tekrar ikinci hediye oluşturmaz, taş düşmez');
-select tst.fails($$select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'home_aquarium', null, null, '00000000-0000-0000-0000-0000000091f1')$$, 'aynı kimlik başka eşya için kullanılamaz');
-reset role;
-select tst.check((select count(*) from pg_proc where proname = 'send_gift' and pronamespace = 'public'::regnamespace) = 1, 'tek imza');
-delete from public.notifications where kind = 'gift' and data ->> 'gift_id' = '00000000-0000-0000-0000-0000000091f1';
-delete from public.child_gifts where id = '00000000-0000-0000-0000-0000000091f1';
-delete from public.parent_stone_ledger where ref in ('deneme-fiyat', '00000000-0000-0000-0000-0000000091f1');
-set role authenticated;
-select tst.check(tst.bal() = 1, 'denemenin izi kalmadı');
+select tst.check((select (r ->> 'ok')::boolean and r ->> 'gift_id' = '00000000-0000-0000-0000-0000000061f7' and (r ->> 'balance')::int = 1 from (select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', null, 2, '00000000-0000-0000-0000-0000000061f7') as r) x), 'aynı kimlikle yinelenen istek ilk hediyeyi döndürür');
+select tst.check(tst.bal() = 1 and (select count(*) from public.child_gifts) = 2, 'yinelenen istek taş düşmez, ikinci hediye yazmaz');
+select tst.fails($$select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'home_aquarium', null, 10, '00000000-0000-0000-0000-0000000061f7')$$, 'kullanılmış kimlik başka eşyayla kullanılamaz');
 
 select tst.as_user('00000000-0000-0000-0000-0000000000e1');
 select tst.fails($$select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round')$$, 'başka ailenin çocuğuna hediye gönderilemez');
@@ -153,3 +138,6 @@ select tst.fails($$select public.child_gifts_pending()$$, 'ebeveyn çocuk işlev
 delete from public.tasks where id = '00000000-0000-0000-0000-000000007a51';
 select tst.check((select count(*) from public.parent_completions where user_id = auth.uid()) = 1, 'silinen görevin işaretleri gider');
 select tst.check(tst.bal() = 1, 'kazanılmış taş kalır');
+
+reset role;
+select tst.check((select count(*) from pg_proc where proname = 'send_gift' and pronamespace = 'public'::regnamespace) = 1, 'send_gift tek imza');

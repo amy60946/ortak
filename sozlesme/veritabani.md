@@ -522,7 +522,8 @@ Edge Function `invite-info` (Verify JWT kapalı): `GET ?t=<token>` → `{status,
 | Fonksiyon | Kim | Ne |
 |---|---|---|
 | `parent_task_done(görev, gün, yapıldı=true)` → yeni bakiye | P | Kendi atamasını işaretler / geri alır; gün bugün − 7 … + 1 (hint `date_range`), görev o gün olmalı (`not_on_date`), atanmış olmalı (`not_assigned`) Öneri (`20261228100000`): geri alma adımın bugünkü gününe ve atamasına bakmaz |
-| `send_gift(çocuk, eşya, not)` → `{ok, balance, gift_id, error}` | P | `error`: `unknown_item` / `not_enough_stones`; başarıda taş düşer, çocuğa `gift` bildirimi. Öneri (`20261227270000`): isteğe bağlı `p_expected_stones` (fiyat değiştiyse `price_changed` + güncel `price`, taş düşmez) ve `p_gift_id` (aynı istek yeniden gelirse ikinci hediye gitmez) |
+| `send_gift(çocuk, eşya, not)` → `{ok, balance, gift_id, error}` | P | `error`: `unknown_item` / `not_enough_stones`; başarıda taş düşer, çocuğa `gift` bildirimi |
+| Öneri (28 Aralık 2026, `proposed/20261228140000_send_gift_once.sql`): `send_gift(…, p_expected_stones?, p_gift_id?)` | P | Gösterilen fiyat değiştiyse `price_changed` + `price`, taş düşmez; aynı `p_gift_id` ile yinelenen istek ilk hediyeyi döndürür. Eski üç alanlı çağrı aynen çalışır; yeni Moyo, öneri uygulanana kadar üç alanlı çağrıya döner |
 | `child_gifts_pending()` → (id, item_id, from_name, note, created_at, from_avatar) | O | Kapatılmamış hediyeler, eskiden yeniye; `from_avatar` gönderenin bugünkü avatarı (`migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026; hesabı silinmişse null) |
 | `claim_child_gift(id)` → boolean | O | İlk çağrı true (kapatır), sonrakiler false |
 
