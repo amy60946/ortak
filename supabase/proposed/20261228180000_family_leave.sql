@@ -9,6 +9,56 @@
 -- Önkoşul: profiles, families, invite_codes, notify_parents (canlıda). İki adımlı doğrulama önerisinden bağımsızdır; o varsa kendiliğinden uyar.
 -- =====================================================================
 
+-- Tanışma yanıtları kişiyle taşınabilsin: koruyucu (önceki tanım 20261224200000_intake_consent.sql) aile değişimini hep geri alıyordu,
+-- ayrılanın yanıtları eski ailede kalıyor ve orada okunuyordu (29 Aralık 2026)
+create or replace function public.intake_answers_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  v jsonb;
+  who uuid := case when tg_op = 'INSERT' then auth.uid() else old.user_id end;
+  kid uuid := case when tg_op = 'INSERT' then new.child_id else old.child_id end;
+begin
+  if tg_op = 'UPDATE' then new.question_key := old.question_key; end if;
+  -- Kaldırılan sağlık soruları: satır yazılmaz, hata da verilmez
+  if new.question_key in ('child_diagnosis', 'child_medication') then return null; end if;
+  new.consent_version := null;
+  if public.intake_sensitive(new.question_key) then
+    -- Geri alma ile aynı anda gelen yanıt silmeden sonra yazılıp kalmasın
+    perform pg_advisory_xact_lock_shared(hashtextextended('intake_consent:' || coalesce(who::text, '') || ':' || coalesce(kid::text, ''), 0));
+    new.consent_version := public.intake_consent_version(who, kid);
+    if new.consent_version is null and public.flag_on(who, 'intake_sensitive_consent') then return null; end if;
+  end if;
+  if tg_op = 'INSERT' then
+    new.user_id := auth.uid();
+    new.family_id := public.my_family_id();
+    new.created_at := now();
+  else
+    new.user_id := old.user_id;
+    -- Aile yalnız kişinin kendi güncel ailesine, yalnız çocuğa bağlı olmayan yanıtta değişir (family_leave, join_family)
+    if new.family_id is distinct from old.family_id and (old.child_id is not null
+       or new.family_id is distinct from (select p.family_id from public.profiles p where p.id = old.user_id)) then
+      new.family_id := old.family_id;
+    end if;
+    new.child_id := old.child_id;
+    new.created_at := old.created_at;
+  end if;
+  if new.user_id is null or new.family_id is null then
+    raise exception 'Önce ebeveyn olarak giriş yapmalısın' using errcode = '42501';
+  end if;
+  if new.child_id is not null and not exists (
+    select 1 from public.children c where c.id = new.child_id and c.family_id = new.family_id) then
+    raise exception 'Çocuk bulunamadı';
+  end if;
+  for v in select * from jsonb_array_elements(new.answer) loop
+    if jsonb_typeof(v) <> 'string' or (v #>> '{}') !~ '^[a-z0-9_]{1,40}$' then
+      raise exception 'Geçersiz yanıt';
+    end if;
+  end loop;
+  new.updated_at := now();
+  return new;
+end $$;
+revoke execute on function public.intake_answers_guard() from public, anon, authenticated;
+
 create or replace function public.family_leave()
 returns json language plpgsql security definer set search_path = '' as $$
 declare
@@ -62,6 +112,61 @@ begin
 end $$;
 revoke execute on function public.family_leave() from public, anon;
 grant execute on function public.family_leave() to authenticated;
+
+
+-- Davetle katılma: aile kilidi 20261228100000_family_actions_safe.sql ile aynı; ek olarak kişisel kayıtlar yeni aileye taşınır (29 Aralık 2026 incelemesi)
+CREATE OR REPLACE FUNCTION public.join_family(p_code text)
+ RETURNS json
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  uid uuid := auth.uid();
+  inv public.invite_codes%rowtype;
+  old_fid uuid;
+  t json;
+begin
+  if uid is null or not exists (select 1 from public.profiles where id = uid) then
+    raise exception 'Önce giriş yapmalısın' using errcode = '42501';
+  end if;
+  t := public.code_throttled();
+  if t is not null then return t; end if;
+
+  select * into inv from public.invite_codes
+    where code = upper(trim(p_code)) and kind = 'parent'
+    for update;
+  if not found then return public.code_rejected('not_found'); end if;
+  if public.code_problem(inv.used_at, inv.expires_at) is not null then
+    return public.code_rejected(public.code_problem(inv.used_at, inv.expires_at));
+  end if;
+
+  select family_id into old_fid from public.profiles where id = uid for update;
+  perform 1 from public.families where id = old_fid for update;   -- son kalan ebeveyn denetimi sırayla yapılır
+  if old_fid = inv.family_id then
+    raise exception 'Zaten bu ailedesin';
+  end if;
+  if old_fid is not null
+     and not exists (select 1 from public.profiles where family_id = old_fid and id <> uid)
+     and (exists (select 1 from public.children where family_id = old_fid)
+          or exists (select 1 from public.tasks where family_id = old_fid)) then
+    raise exception 'Kendi hesabında kayıtlı çocuk ya da rutin var; katılırsan silinir. Önce onları sil ya da başka bir e-postayla katıl.';
+  end if;
+
+  update public.profiles set family_id = inv.family_id, invited_by = inv.created_by where id = uid;
+  update public.invite_codes set used_at = now(), used_by = uid where code = inv.code;
+  -- Kişisel kayıtlar kişiyle gider (family_leave ile aynı dört tablo): eski aile aşağıda silinince ders, taş ve tanışma yanıtları kaybolmasın
+  update public.parent_lesson_progress set family_id = inv.family_id, assignment_id = null where user_id = uid and family_id = old_fid;
+  update public.parent_lesson_practice set family_id = inv.family_id where user_id = uid and family_id = old_fid;
+  update public.parent_stone_ledger set family_id = inv.family_id where user_id = uid and family_id = old_fid;
+  update public.intake_answers set family_id = inv.family_id where user_id = uid and family_id = old_fid and child_id is null;
+  if old_fid is not null and not exists (select 1 from public.profiles where family_id = old_fid) then
+    delete from public.families where id = old_fid;
+  end if;
+  return json_build_object('family_id', inv.family_id);
+end $function$;
+revoke execute on function public.join_family(text) from public, anon;
+grant execute on function public.join_family(text) to authenticated;
 
 -- ---------------------------------------------------------------- hesap silme: aynı aile kilidi
 -- Bir ebeveyn ayrılırken öteki hesabını silerse (ya da ikisi birden silerse) çocuklar ebeveynsiz kalıyordu: iki işlem de ötekini "hâlâ ailede" görür.

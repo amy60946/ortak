@@ -113,7 +113,7 @@ Sıra: (1) ikinci doğrulama uygulaması, (2) kurtarma kodu, (3) destek. Destek 
 4. İki kanıt da tamamsa panelden sıfırlanır; gerekçeye hangi iki kanıtın alındığı yazılır (belge içeriği değil).
 5. Kişiye kayıtlı e-postasından haber verilir: "İki adımlı doğrulaman kapatıldı. Sen istemediysen hemen yaz."
 
-E-postayı bilmek ya da yalnız destek ekibine yazmak sıfırlama için yetmez. Yönetici hesapları bu yoldan sıfırlanamaz. Sıfırlamadan önce açılmış bir oturum anahtarı en çok kendi süresi kadar (Supabase varsayılanı 1 saat) çalışabilir; çalınan telefon bildiriminde bu süre kişiye söylenir.
+E-postayı bilmek ya da yalnız destek ekibine yazmak sıfırlama için yetmez. Yönetici hesapları bu yoldan sıfırlanamaz: telefonunu kaybeden yöneticinin doğrulamasını, projenin Supabase hesabına girebilen Oguz SQL Editor'de kaldırır (`delete from auth.mfa_factors where user_id = (select id from auth.users where email = '<adres>');`), sonra panel yeni doğrulama kurdurur. Bunun için Supabase hesabının kendi girişi panelin doğrulamasından bağımsız kalmalıdır. Sıfırlamadan önce açılmış bir oturum anahtarı en çok kendi süresi kadar (Supabase varsayılanı 1 saat) çalışabilir; çalınan telefon bildiriminde bu süre kişiye söylenir.
 
 ## 5. Mağaza inceleme hesabı
 
@@ -123,15 +123,15 @@ Ek bir şey gerekmez: inceleme hesapları iki adımlı doğrulamayı açmaz, şi
 
 `account_mfa` mağaza incelemesinden **önce** açılır: Apple ve Google'ın gördüğü sürümde ayar yerinde ve denenmiş olur.
 
-1. İki SQL uygulanır. Giriş davranışı değişmez; erişim kaydının değişiklik ve dosya açma satırları yazılmaya, Leikki Uzman'ın yeni sürümünde otomatik kilit çalışmaya başlar.
+1. İki SQL uygulanır ve gece temizliği kurulmuş mu bakılır (`select jobname from cron.job where jobname in ('clinic-access-prune', 'deleted-ledger-prune');` iki satır dönmeli; kurulamazsa SQL hata vermez, yalnız not düşer). Giriş davranışı değişmez; erişim kaydının değişiklik ve dosya açma satırları yazılmaya, Leikki Uzman'ın yeni sürümünde otomatik kilit çalışmaya başlar.
 2. Leikki ve Leikki Uzman'ın kod ekranını taşıyan yeni sürümleri TestFlight'a, Play dahili testine ve web'e çıkar (bayrak kapalıyken ayar görünmez).
 3. `account_mfa` yalnız ekibin deneme uzmanına ve deneme ebeveynine açılır (`admin_set_user_flag`); dört platformda açma, girişte kod, kurtarma, kapatma denenir. `clinic_access_required` aynı deneme uzmanında denenir.
-4. Panelden `app.parent` ve `app.clinic` `min_version` bu yeni sürüme çekilir. **Bu adım atlanmaz:** eski sürüm kod ekranını bilmez; doğrulamayı açan kişi eski sürümlü öteki cihazında boş aile ya da klinik görür. Eski sürüm dosya açmayı da bildirmez.
+4. Panelden `app.parent` ve `app.clinic` `min_version` bu yeni sürüme çekilir. **Bu adım atlanmaz:** eski sürüm kod ekranını bilmez; doğrulamayı açan kişi eski sürümlü öteki cihazında boş aile ya da klinik görür. Eski sürüm dosya açmayı da bildirmez. Uygulama mağazada **yayına alındıktan sonra** ise sıra tersidir: yeni sürüm mağazada herkesçe indirilebilir olmadan `min_version` yükseltilmez, yoksa kullanıcı indiremeyeceği bir güncelleme ekranında kalır.
 5. `account_mfa` herkese açılır (ayar görünür olur, kimse zorlanmaz).
 6. `clinic_access_required` herkese açılır: bundan sonra kayıtsız okuma kalmaz.
 7. İki uygulama mağaza incelemesine ancak bundan sonra ve Oguz'un açık onayıyla gider. Mağaza taslağına bağlı derleme 2. adımdaki ya da daha yeni bir sürümdür; eskisi `min_version` yüzünden "güncelle" ekranında kalır.
 
-**Geri alma:** bayrak kapatılır; SQL geri alınmaz. `account_mfa` kapatılırsa doğrulaması olanlar da yalnız şifreyle girer. Bayrak herkese açıkken kişiye özel "kapalı" kaydı kapıyı açmaz.
+**Geri alma:** bayrak kapatılır; SQL geri alınmaz. `account_mfa` kapatılırsa doğrulaması olanlar da yalnız şifreyle girer; Güvenlik satırı onlarda görünmeye devam eder (kapatabilsinler diye), yeni kurulum yapılamaz. Şifre ya da e-posta değiştirirken Supabase onlardan yine kod ister. Bayrak herkese açıkken kişiye özel "kapalı" kaydı kapıyı açmaz.
 
 ## 7. Bilerek dışarıda bırakılanlar
 

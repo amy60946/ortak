@@ -55,6 +55,15 @@ insert into public.notifications (user_id, app, kind, title, family_id) values
   ('00000000-0000-0000-0000-0000000000a2', 'parent', 'task_done', 'Nazlı bitirdi', (select v::uuid from tst.kv where k = 'aile')),
   ('00000000-0000-0000-0000-0000000000a1', 'parent', 'nudge', 'Aileden bağımsız', null);
 insert into public.parent_stone_ledger (user_id, family_id, amount, reason, ref) values ('00000000-0000-0000-0000-0000000000a1', (select v::uuid from tst.kv where k = 'aile'), 5, 'lesson', gen_random_uuid());
+insert into public.parent_lessons (key, title, status) values ('tstders', 'Ders', 'published');
+insert into public.parent_lesson_progress (user_id, lesson_key, family_id) values ('00000000-0000-0000-0000-0000000000a1', 'tstders', (select v::uuid from tst.kv where k = 'aile'));
+insert into public.parent_lesson_practice (user_id, lesson_key, day, family_id) values ('00000000-0000-0000-0000-0000000000a1', 'tstders', current_date, (select v::uuid from tst.kv where k = 'aile'));
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000a1');
+insert into public.intake_answers (question_key, answer) values ('tst_soru', '["evet"]');
+update public.intake_answers set family_id = gen_random_uuid() where question_key = 'tst_soru';
+reset role;
+select tst.check((select family_id::text from public.intake_answers where question_key = 'tst_soru') = (select v from tst.kv where k = 'aile'), 'yanıt başka aileye elle taşınamaz');
 insert into tst.kv select 'ayak', (select count(*) from public.clinic_links where status = 'active')::text;
 
 -- 1) kimler çağıramaz
@@ -101,12 +110,23 @@ select tst.as_user('00000000-0000-0000-0000-0000000000a2');
 select tst.check(tst.hint('select public.family_leave()') = 'last_parent', 'kalan tek ebeveyn ayrılamaz');
 
 -- 4) yeni davetle geri dönebilir; boş ailesi silinir
+reset role;
+select tst.check((select coalesce(sum(amount), 0) from public.parent_stone_ledger where user_id = '00000000-0000-0000-0000-0000000000a1' and family_id::text = (select v from tst.kv where k = 'yeni')) = 5
+  and (select count(*) from public.parent_lesson_progress where user_id = '00000000-0000-0000-0000-0000000000a1' and family_id::text = (select v from tst.kv where k = 'yeni')) = 1
+  and (select count(*) from public.parent_lesson_practice where user_id = '00000000-0000-0000-0000-0000000000a1' and family_id::text = (select v from tst.kv where k = 'yeni')) = 1
+  and (select count(*) from public.intake_answers where user_id = '00000000-0000-0000-0000-0000000000a1' and family_id::text = (select v from tst.kv where k = 'yeni')) = 1, 'ayrılınca ders, taş ve tanışma yanıtları kişiyle gider');
+set role authenticated;
+select tst.as_user('00000000-0000-0000-0000-0000000000a2');
 insert into tst.kv select 'geri', code from public.create_invite_code('parent', null);
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 select tst.check(public.join_family((select v from tst.kv where k = 'geri')) ->> 'family_id' = (select v from tst.kv where k = 'aile'), 'yeni kodla geri katılır');
 select tst.check((select count(*) from public.children) = 1, 'geri dönünce kayıtlar görünür');
 reset role;
 select tst.check(not exists (select 1 from public.families where id::text = (select v from tst.kv where k = 'yeni')), 'boş aile geride kalmaz');
+select tst.check((select coalesce(sum(amount), 0) from public.parent_stone_ledger where user_id = '00000000-0000-0000-0000-0000000000a1' and family_id::text = (select v from tst.kv where k = 'aile')) = 5
+  and (select count(*) from public.parent_lesson_progress where user_id = '00000000-0000-0000-0000-0000000000a1' and family_id::text = (select v from tst.kv where k = 'aile')) = 1
+  and (select count(*) from public.parent_lesson_practice where user_id = '00000000-0000-0000-0000-0000000000a1' and family_id::text = (select v from tst.kv where k = 'aile')) = 1
+  and (select count(*) from public.intake_answers where user_id = '00000000-0000-0000-0000-0000000000a1' and family_id::text = (select v from tst.kv where k = 'aile')) = 1, 'geri dönünce de kişide kalır, eski boş aileyle silinmez');
 
 -- 5) iki adımlı doğrulaması açık hesap kodsuz ayrılamaz (öneri 20261228150000 kuruluysa)
 do $$ begin

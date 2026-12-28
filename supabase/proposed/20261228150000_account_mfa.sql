@@ -19,8 +19,12 @@ do $$ begin
     raise exception 'Önce workspaces, free_plans, admin ve codes_15min göçleri çalıştırılmalı';
   end if;
   -- Kurtarma, doğrulama kaydını siler; yetki yoksa kurulum burada dursun (yarım kurulmasın)
-  if to_regclass('auth.mfa_factors') is not null and not has_table_privilege('auth.mfa_factors', 'select, delete') then
+  -- (virgüllü yetki listesi "herhangi biri" demektir, bu yüzden tek tek bakılır)
+  if to_regclass('auth.mfa_factors') is not null and not (has_table_privilege('auth.mfa_factors', 'select') and has_table_privilege('auth.mfa_factors', 'delete')) then
     raise exception 'auth.mfa_factors üzerinde silme yetkisi yok; kurtarma çalışmaz';
+  end if;
+  if to_regclass('auth.sessions') is not null and not (has_table_privilege('auth.sessions', 'select') and has_table_privilege('auth.sessions', 'delete')) then
+    raise exception 'auth.sessions üzerinde silme yetkisi yok; kurtarma çalışmaz';
   end if;
 end $$;
 

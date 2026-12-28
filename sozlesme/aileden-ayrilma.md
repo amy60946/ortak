@@ -13,10 +13,10 @@ Ebeveyn, ailesinden **yalnız kendisi** ayrılır. Öteki ebeveyni çıkarma dü
 | Eski ailenin kayıtları | Hiçbiri silinmez. Çocuklar, rutinler, davranış kayıtları, ödüller, fotoğraflar kalan ebeveynde sürer; ayrılanın yazdıkları da ailede kalır |
 | Ayrılanın erişimi | O an biter: çocuk, kayıt, dosya, bildirim, uzman paylaşımı görünmez; eski ailenin bildirimleri silinir, o ailenin destek erişimi kapanır |
 | Açık davet kodları | Eski ailenin kullanılmamış bütün ebeveyn ve çocuk cihazı kodları kapanır (geri dönüş yolu kalmasın). Kalan ebeveyn yenisini üretir |
-| Geri dönme | Kalan ebeveynin yeni ebeveyn koduyla; boş ailesi silinir |
+| Geri dönme | Kalan ebeveynin yeni ebeveyn koduyla; boş ailesi silinir. Dersleri, taşları ve kendi tanışma yanıtları onunla gelir (`join_family` da taşır; davetle ilk kez katılan ebeveynde de) |
 | Uzman paylaşımı | Sürer; kalan ebeveyn yönetir ve istediği an durdurur |
 | Çocuğun cihazı (Leikki Oyun) | Bağlı kalır, oyun ve ilerleme değişmez. Ayrılanın telefonunda çocuk girişi varsa kalan ebeveyn çocuğun cihaz bağlantısını kaldırır (bugünkü `unlink_child_device`) |
-| Kendi dersleri ve taşları | Ayrılanla gider. Uzmanın ona verdiği eğitim ailede kalır, kişi bağı kalkar |
+| Kendi dersleri, taşları ve kendi hakkındaki tanışma yanıtları | Ayrılanla gider. Uzmanın ona verdiği eğitim ailede kalır, kişi bağı kalkar |
 | Ona atanmış ebeveyn rutinleri | Atama kalkar, yaptığı günler ailenin geçmişinde kalır |
 | Aileyi kuran ayrılırsa | Kuruculuk (`families.created_by`) kalan en eski ebeveyne geçer |
 | Kalan ebeveyn | Bildirim alır: `parent_left`, "… aileden ayrıldı", "Çocuk kayıtları ve varsa uzman paylaşımı sende sürüyor." `data.profile_id` |
