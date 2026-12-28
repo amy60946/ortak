@@ -164,7 +164,7 @@ select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'clinic_revoked')
 -- paylaşım bitince zor an uzmana gitmez
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 insert into public.abc_events (family_id, child_id, behavior, created_by) values (public.my_family_id(), '00000000-0000-0000-0000-00000000c002', 'Kızdı', auth.uid());
-select tst.check(tst.n('00000000-0000-0000-0000-0000000000d1', 'abc_event') = 1, 'rıza bitince uzmana bildirim yok');
+select tst.check(tst.n('00000000-0000-0000-0000-0000000000d1', 'abc_event') = 0, 'rıza bitince uzmana bildirim yok, eskisi de silinir');
 
 -- okundu / silme / yazma yasağı
 select tst.check(public.mark_notifications_read() >= 1, 'hepsini okundu yap');

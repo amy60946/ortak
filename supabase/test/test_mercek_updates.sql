@@ -508,7 +508,7 @@ delete from public.feature_flags where key in ('nudges_server_clinic', 'parent_t
 -- L3: aile B'ye rapor; ebeveyn paylaşım bittikten sonra açar → uzman listesinde açılış görünmez
 set role authenticated;
 select tst.as_user(tst.u('d1'));
-insert into tst.kv select 'r3', public.clinic_report_share(tst.id('L3'), 'Deniz raporu', '2026-11-01', '2026-11-22', tst.content());
+insert into tst.kv select 'r3', public.clinic_report_share(tst.id('L3'), 'Deniz raporu', '2026-10-26', '2026-11-22', tst.content());
 reset role;
 update public.clinic_links set status = 'revoked', revoked_at = now(), revoked_by = tst.u('b1') where id = tst.id('L3');
 set role authenticated;

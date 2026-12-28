@@ -66,7 +66,7 @@ select tst.check((select paid_amount is null and paid_currency is null and next_
 
 -- Yetki
 select tst.check(not has_table_privilege(r, 'public.renewal_notices', 'select') and not has_function_privilege(r, 'public.renewal_notice_take(integer, boolean)', 'execute')
-  and not has_function_privilege(r, 'public.renewal_notice_done(uuid, boolean)', 'execute') and not has_function_privilege(r, 'public.billing_price_note(text, numeric, text, text)', 'execute')
+  and not has_function_privilege(r, 'public.renewal_notice_done(uuid, boolean)', 'execute') and not has_function_privilege(r, 'public.billing_price_note(text, numeric, text, text, timestamptz)', 'execute')
   and not has_function_privilege(r, 'public.renewal_notice_kick()', 'execute') and not has_function_privilege(r, 'public.renewal_notice_due(boolean)', 'execute'), r || ' erişemez')
   from unnest(array['anon', 'authenticated']) r;
 select tst.check((select relrowsecurity from pg_class where oid = 'public.renewal_notices'::regclass), 'satır düzeyi güvenlik açık');

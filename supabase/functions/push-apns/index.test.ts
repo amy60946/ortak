@@ -7,7 +7,7 @@ import { registerHooks } from 'node:module';
 type Row = Record<string, any>;
 const SECRET = 's'.repeat(24);
 const HEX = (c: string) => c.repeat(64);
-const state = { notifications: [] as Row[], push_tokens: [] as Row[], claim: true as boolean, claims: 0, sent: [] as Row[], reply: (_: Row): [number, string] => [200, ''] };
+const state = { notifications: [] as Row[], push_tokens: [] as Row[], claim: true as boolean, open: { data: true, error: null } as Row, claims: 0, sent: [] as Row[], reply: (_: Row): [number, string] => [200, ''] };
 
 // supabase-js yerine: yalnız işlevin kullandığı zincir
 function from(table: 'notifications' | 'push_tokens') {
@@ -31,7 +31,7 @@ function from(table: 'notifications' | 'push_tokens') {
   };
   return q;
 }
-(globalThis as any).__db = { from, rpc: async (n: string) => { assert.equal(n, 'child_push_claim'); state.claims++; return { data: state.claim, error: null }; } };
+(globalThis as any).__db = { from, rpc: async (n: string) => { if (n === 'child_reminder_open') return state.open; assert.equal(n, 'child_push_claim'); state.claims++; return { data: state.claim, error: null }; } };
 registerHooks({
   resolve: (s, c, next) => s.startsWith('jsr:') ? { url: 'data:text/javascript,export const createClient=()=>globalThis.__db', shortCircuit: true } : next(s, c),
 });
@@ -43,7 +43,7 @@ const pem = async (alg: any, use: KeyUsage[]) => {
   return [mark('BEGIN'), Buffer.from(await crypto.subtle.exportKey('pkcs8', k.privateKey)).toString('base64'), mark('END')].join('\n');
 };
 const env: Record<string, string> = {
-  PUSH_SECRET: SECRET, APNS_KEY_ID: 'K', APNS_TEAM_ID: 'T', SUPABASE_URL: 'https://x.test', SUPABASE_SERVICE_ROLE_KEY: 'x',
+  PUSH_SECRET: SECRET, PUSH_RETRY_MS: '1', APNS_KEY_ID: 'K', APNS_TEAM_ID: 'T', SUPABASE_URL: 'https://x.test', SUPABASE_SERVICE_ROLE_KEY: 'x',
   APNS_KEY_P8: await pem({ name: 'ECDSA', namedCurve: 'P-256' }, ['sign', 'verify']),
   FCM_SERVICE_ACCOUNT: JSON.stringify({ project_id: 'p', client_email: 'e@x.test',
     private_key: await pem({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, ['sign', 'verify']) }),
@@ -65,7 +65,7 @@ await import('./index.ts');
 
 let id = 0;
 function world(n: Row, tokens: [string, string, string, string?][]) {
-  Object.assign(state, { claim: true, claims: 0, sent: [], reply: () => [200, ''] });
+  Object.assign(state, { claim: true, open: { data: true, error: null }, claims: 0, sent: [], reply: () => [200, ''] });
   const row = { id: ++id, user_id: 'u1', app: 'parent', kind: 'task_done', title: 'Nazlı adımı tamamladı: Kitap oku', body: 'Onayını bekliyor.',
     data: { task_id: 't1' }, push: true, read_at: null, apns_sent_at: null, created_at: new Date().toISOString(), ...n };
   state.notifications = [row];
@@ -147,4 +147,42 @@ test('geçersiz cihaz silinir, geçici hatada kalır; bir cihazın hatası ötek
   assert.deepEqual(await call(n.id), { sent: 1 });
   assert.deepEqual(state.push_tokens.map((t) => t.token), [HEX('c'), HEX('e'), 'android-1']);
   assert.deepEqual(state.sent.filter((s) => s.token === HEX('b')).map((s) => s.via), ['api.push.apple.com', 'api.sandbox.push.apple.com']);
+});
+test('geçici hata bir kez daha denenir ve aynı etiketle gider; kalıcı hata yeniden denenmez', async () => {
+  for (const bad of [[503, 'ServiceUnavailable'], [429, 'TooManyRequests'], [0, '']] as [number, string][]) {
+    const n = world({}, [[HEX('a'), 'u1', 'parent'], ['android-1', 'u1', 'parent', 'android']]);
+    const seen: Row = {};
+    state.reply = (c) => (seen[c.token] = (seen[c.token] ?? 0) + 1) === 1 ? bad : [200, ''];
+    assert.deepEqual(await call(n.id), { sent: 2 });
+    assert.deepEqual(to(), [HEX('a'), HEX('a'), 'android-1', 'android-1']);
+    assert.equal(state.sent[3].body.android.notification.tag, `n${n.id}`);
+  }
+  const n = world({}, [[HEX('a'), 'u1', 'parent']]);
+  state.reply = () => [400, 'PayloadTooLarge'];
+  assert.deepEqual(await call(n.id), { sent: 0 }); assert.equal(state.sent.length, 1);
+});
+test('gönderim sürerken başka hesaba geçen cihaza eski sahibin bildirimi gitmez, yeni kaydı silinmez', async () => {
+  const n = world({}, [[HEX('a'), 'u1', 'parent'], [HEX('b'), 'u1', 'parent']]);
+  state.reply = () => { state.push_tokens[1].user_id = 'u2'; return [200, '']; };
+  assert.deepEqual(await call(n.id), { sent: 1 });
+  assert.deepEqual(to(), [HEX('a')]);
+  const m = world({}, [[HEX('a'), 'u1', 'parent']]);
+  state.reply = () => { state.push_tokens[0].user_id = 'u2'; return [410, 'Unregistered']; };
+  await call(m.id);
+  assert.equal(state.push_tokens.length, 1);
+});
+test('Android: anahtar yalnız "kayıtlı değil" denince silinir, düz 404 cihazı düşürmez', async () => {
+  for (const [reason, left] of [['NOT_FOUND', 1], ['UNREGISTERED', 0]] as const) {
+    const n = world({}, [['android-1', 'u1', 'parent', 'android']]);
+    state.reply = () => [404, reason];
+    await call(n.id);
+    assert.equal(state.push_tokens.length, left, reason);
+  }
+});
+test('çocuk hatırlatması: sırada beklerken kapatıldıysa ya da sessiz saat başladıysa gitmez; denetim işlevi yoksa gider', async () => {
+  const kid = () => world({ app: 'child', kind: 'task_reminder', body: 'Akşam: 2 adım' }, [[HEX('d'), 'u1', 'child']]);
+  let n = kid(); state.open = { data: false, error: null };
+  await call(n.id); assert.equal(state.sent.length, 0);
+  n = kid(); state.open = { data: null, error: { message: 'yok' } };
+  await call(n.id); assert.equal(state.sent.length, 1);
 });
