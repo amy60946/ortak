@@ -12,6 +12,7 @@
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: Expo yolu kaldırıldı, sağlık verisi dayanağı (md. 6/3-a, 6/3-e, 6/4) ve 2018/10 eşlemesi (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): Takip Planı, davetteki taslak plan, takvim ekleri (takvim aktarımı, odalar) ve aile yorumu Moyo Mercek'ten koddan çıktığı için Kısaca, 2.2-a, 4.2 tablosu, 6.1-b/c/ç/f/ğ, 8.1 FCM satırı ve Ek-A asgari veri satırı güncellendi; 6.1-ç `uzman-gecis-v2` kapsamına daraldı; 4.3 özel nitelikli veri cümlesi (T7); avukata not 4 ve 14 kapandı.
+> 28 Aralık 2026 (ikinci tur): uzman kayıtları aile ya da çocuk silinince 30 gün salt okunur kalır, uzmana bildirim, notların dökümü (Oguz, son rapor Karar 5); ürün değişikliği tamamlanmadan bu metin yayımlanmaz.
 
 ## Kısaca
 
@@ -183,11 +184,12 @@ Apple (App Store), Android sürümünde Google (Google Play Faturalandırma) ve 
 
 ## 13. Sona erme: kayıtların çıktısı ve silme
 
-13.1. Sözleşme sona ermeden ya da Uzman hesabını silmeden önce Uzman, uzman kayıtlarının çıktısını Moyo Mercek'in araçlarıyla (yazdırılabilir ya da PDF olarak kaydedilebilir rapor, ilerleme notu) alabilir (Sözleşme md. 14.5). Platform ayrıca bir arşiv ya da dışa aktarma hizmeti taahhüt etmez; saklanması gereken kayıtları kendi sisteminde saklamak Uzmanın yükümlülüğüdür (Sözleşme md. 6.4).
+13.1. Sözleşme sona ermeden ya da Uzman hesabını silmeden önce Uzman, uzman kayıtlarının çıktısını Moyo Mercek'in araçlarıyla (yazdırılabilir ya da PDF olarak kaydedilebilir rapor, ilerleme notu ve notların dökümü) alabilir (Sözleşme md. 14.5). Platform ayrıca bir arşiv ya da dışa aktarma hizmeti taahhüt etmez; saklanması gereken kayıtları kendi sisteminde saklamak Uzmanın yükümlülüğüdür (Sözleşme md. 6.4).
 
 13.2. Platform uzman kayıtlarını:
    - a) Uzman hesabını sildiğinde Sözleşme md. 4.5'e ve madde 6.1-e'ye göre derhal;
-   - b) Sözleşme feshedildiğinde, fesih bildirim süresinin sonunda (derhal fesihte fesihten sonra 30 gün içinde)
+   - b) Sözleşme feshedildiğinde, fesih bildirim süresinin sonunda (derhal fesihte fesihten sonra 30 gün içinde);
+   - c) Ailenin hesabı ya da çocuğun profili silindiğinde, o aileye ait uzman kayıtlarını, Veri Sorumlusunun bu Ek'le verdiği talimat gereği 30 gün salt okunur sakladıktan sonra; bu sürede silme tarihi Veri Sorumlusuna uygulama içinde ve e-postayla bildirilir
    siler. Üyelik sona erdiğinde kayıtlar silinmez; klinik ya da Uzmanın hesabı silinene kadar saklanır (Sözleşme md. 14.4). Yedeklerdeki kopyalar en geç 30 gün içinde, yedekleme döngüsüyle silinir; bu sürede yedekler yalnız felaket kurtarma için kullanılır.
 
 13.3. Silme, yok etme ya da anonim hâle getirme, Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik'e uygun yapılır. Uzmanın yazılı talebi üzerine Platform silmenin yapıldığını yazılı olarak teyit eder. Kanunen saklanması gerekenler dışında Platform uzman kayıtlarının kopyasını tutmaz.

@@ -8,6 +8,7 @@
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme düzeni iki üründe kalktı. §5.1 alt kısım (e-posta özeti cümlesi; 8 Aralık 2026'da tümüyle çıktı, kayıt tutulmuyor: `migrations/20261208100000_trial_history_stop.sql`), §6.1 (Moyo Ebeveyn ücretsiz, üyelik ekranı yok), §6.2 (ücretsiz plan, Pro, Klinik), §7 (deneme bitişi bildirimi yerine Moyo Mercek ücretsiz plan metinleri).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): Moyo Mercek hesap silme uyarısı uygulamadaki yeni metne eşitlendi (T1; takip planları çıktı); Moyo Mercek belge yükleme satırı "koddan çıktı".
+> 28 Aralık 2026 (ikinci tur): uzman kayıtları aile ya da çocuk silinince 30 gün salt okunur kalır, uzmana bildirim, notların dökümü (Oguz, son rapor Karar 5); ürün değişikliği tamamlanmadan bu metin yayımlanmaz.
 
 ## Kısaca
 
@@ -87,7 +88,7 @@
 - *(Önceki uzun biçim: iki satır — sözleşme kutusu + ayrı aydınlatma satırı. Sözleşme Ek-3 bu kısa biçime göre güncellendi.)*
 - **Aile bağı bilgisi (kullanıcı kararı 20 Kasım 2026, B.8: "uzman kayıtlarının silineceğini uzmana en başta söylediğimizden emin ol"; Moyo Mercek penceresi uygular):** kabul satırının hemen üstünde tek küçük satır:
 
-> Aile paylaşımı bitirirse yeni kayıt göremezsin; aile hesabını ya da çocuğu silerse o aileye ait notların ve kayıtların da silinir. Saklaman gereken kayıtları raporla ya da ilerleme notuyla kendin al.
+> Aile paylaşımı bitirirse yeni kayıt göremezsin; aile hesabını ya da çocuğu silerse o aileye ait notların ve kayıtların 30 gün salt okunur kalır, sonra silinir. Saklaman gereken kayıtları raporla, ilerleme notuyla ya da notlarının dökümüyle kendin al.
 
   Karşılığı Uzman Hizmet Sözleşmesi 6.4-a ve Ek-3 kayıt satırı, Uzman Aydınlatma Metni 7. Uzman arayüzündeki sınır uyarısı değildir (3 Kasım 2026 kararı): veri akışını anlatır.
 - *Öneri (avukat dosyası, kullanıcı kararı bekler):* §15 satır 5 ("Moyo Mercek bir takip panelidir. …"); 3 Kasım 2026 kararıyla çelişebilir.
@@ -246,7 +247,7 @@ Moyo Mercek'te bu üst metin ve alt bilgiler kalkar (Oguz kararı 24 Aralık 202
 > - rutinler ve adımlar, onaylar, ödüller, İnci ve Güneş Taşı geçmişi,
 > - mesajlar, fotoğraflar ve sesli mesajlar,
 > - davranış kayıtları, davranış olayları ve tanışma yanıtları,
-> - uzman paylaşımları (uzmanın erişimi hemen biter) ve uzmanın bu çocuklar için tuttuğu notlar, hedefler ve takip planı,
+> - uzman paylaşımları (uzmanın erişimi hemen biter); uzmanın bu çocuklar için tuttuğu notlar ve hedefler 30 gün sonra silinir,
 > - oyun yedekleri.
 >
 > Çocuğunun cihazındaki Moyo Oyun'un aileyle bağlantısı kapanır.
@@ -541,7 +542,7 @@ Kaynak: avukat dosyası ("takip platformu" konumu; `sozlesme/hukuk_notlari.md` M
 3. **Moyo Oyun koşulları güncellenince oyun kilitlensin mi (2):** Veli yeni sürümü Moyo Ebeveyn'de onaylayana kadar çocuğun oyunu kilitlenmiyor (öneri: çocuğu cezalandırmamak). Bu, eski sürümle kullanımın sürmesi demek; hukuken kabul edilebilir mi?
 4. **Hesap silmede kalanlar (5):** "Ödeme kayıtları ve ekip işlem kaydı kalır" cümlesi (8 Aralık 2026: e-posta özeti cümleden çıktı, kayıt tutulmuyor) `42-saklama-imha-politikasi.md` süreleriyle birlikte onaylanmalı.
 5. **Ürün kararı / teyit gerekenler (yazılım):** Ekip sahibi silinince "kliniğe ait kayıtlar klinikte kalır" cümlesi sunucu davranışıyla teyit edilmeli. `kvkk_requests`'te çocuk alanı yok; "Kimin için?" seçimi bugün açıklamaya yazılıyor (ayrı sütun önerisi). Moyo Ebeveyn'de tek çocuk profilini silme ekranı yok (`README.md` sorun 5); 5.3 ve 10. bölüm buna göre yazıldı.
-6. **Hesap silmede uzman kayıtları (5.1):** Ebeveyne "uzmanın bu çocuklar için tuttuğu notlar da silinir" deniyor (bugünkü sistem). Kullanıcı kararı (20 Kasım 2026, B.8): sorun değil; uzmana kayıtta en baştan söylenir (§1.2).
+6. **Hesap silmede uzman kayıtları (5.1):** Ebeveyne "uzmanın bu çocuklar için tuttuğu notlar da silinir" deniyor (bugünkü sistem). Kullanıcı kararı (20 Kasım 2026, B.8): sorun değil; 28 Aralık 2026'da 30 günlük salt okunur süreyle yumuşatıldı (son rapor Karar 5); uzmana kayıtta en baştan söylenir (§1.2).
 7. **Karşılama anketi zorunlu oldu (Moyo Mercek, 28 Ekim 2026):** "Şimdilik geç" kaldırıldı. Aydınlatma metni ankete "isteğe bağlı" diyor ve dayanağı meşru menfaat (ürün geliştirme). Ürün araştırması için zorunlu veri toplamak ölçülülük ilkesiyle (KVKK md. 4) çelişebilir. Öneri: ekran kalsın ama her soruda "söylemek istemiyorum / diğer" seçeneği olsun (Joon'daki gibi, `03` J2); yoksa aydınlatma "zorunlu" olarak düzeltilip amacı (ör. meslek → şablon önerisi) somut yazılmalı.
 8. **Kısa metin önerileri (§15):** Moyo Mercek'teki iki satır (5 kayıt onayı, 6 not alanı ipucu) 3 Kasım 2026 kullanıcı kararıyla çelişebilir; kayıt onayındaki tek satırın ve alan ipucunun "sınır uyarısı" sayılıp sayılmayacağı kullanıcıya. 1'deki uzun onay satırı koruyucu maddelerin onaylandığını ispat için yeterli mi (kutu tek, metin uzuyor)?
 9. **Klinik silinince ailenin yanıtları (5.2) — karar verildi (kullanıcı, 20 Kasım 2026: 3A):** Paylaşım kaydı ya da klinik silinince (uzman hesabını siler; tek kişilik klinik ya da bireysel alan) ailenin kendi girdiği ebeveyn eğitimi yanıtları, uygulama kayıtları, yapılacak işaretleri ve davranış olayları **silinmez**: aileye açılmış eğitimin içeriğiyle (adı, modüller, uygulama görevleri, yapılacaklar) birlikte ailede salt okunur kopya olarak kalır, uzmanın ve kliniğin erişimi kapanır; taslak eğitim, uzmanın gözlem verisi, ustalık ölçütü ve hedef davranış tanımı silinir (olayda yalnız davranışın adı kalır). Aile hesabını ya da çocuğu silerse hepsi silinir. Sunucu: `supabase/migrations/20261120200000_family_keeps_records.sql` (öneri). 5.2 metni buna göre yazıldı. Avukata kalan: (a) uzmanın yazdığı eğitim içeriğinin (başlık, görev ve yapılacak metinleri) uzman hesabı silindikten sonra ailede kalması Uzman Hizmet Sözleşmesi 4.5 ve 9.6'ya eklenmeli mi; (b) paylaşım geri alınınca (satır silinmez) aile bugün bu kayıtları görmüyor, silinince görüyor: geri almada da aileye salt okunur kopya açılsın mı (ürün kararı).

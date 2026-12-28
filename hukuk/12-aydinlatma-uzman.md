@@ -13,6 +13,7 @@
 > 14 Aralık 2026: Expo yolu kaldırıldı (4.5) (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 23 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari Y; akislar 33): Google ve Apple ile giriş: 2.1, 2. bölüm tablosu, 4.5 sağlayıcı satırları. Danışana ait bilgi sağlayıcılara gitmez. Yayımlanmadı; Oguz onayı bekler.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): takvim ekleri (çalışma saatleri, odalar, takvim aktarımı, dış takvim) Moyo Mercek'ten koddan çıktığı için Kısaca, 2.1, 2.2, 3. tablo, 4.2 ve 7. tablodan çıktı; 1.3-a'dan takip planı; 4.4'te "Uzmanınızın yorumu" çıktı; Kısaca ve 4.8'e otomatik açıklamalar cümlesi (T28); avukata not 6 ve 13 kapandı.
+> 28 Aralık 2026 (ikinci tur): uzman kayıtları aile ya da çocuk silinince 30 gün salt okunur kalır, uzmana bildirim, notların dökümü (Oguz, son rapor Karar 5); ürün değişikliği tamamlanmadan bu metin yayımlanmaz.
 
 ## Kısaca
 
@@ -139,7 +140,7 @@ Süresi dolan veriler Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hal
 
 **Ailelerle ilgili kayıtlarınız (Veri İşleme Eki).** Bu kayıtlar ailenin paylaşımına bağlıdır ve bunu baştan bilmeniz gerekir:
 - Aile paylaşımı sonlandırınca o andan sonra ailenin yeni kayıtlarını göremezsiniz.
-- Aile hesabını ya da çocuğun profilini silerse, o aileye ait notlarınız ve kayıtlarınız da silinir. Bu kural ailenin kendi verisi üzerindeki kontrolünü ve silme hakkını korur; kayıtlar aileye bağlı takip kayıtlarıdır ve Moyo bir arşiv sistemi değildir.
+- Aile hesabını ya da çocuğun profilini silerse aile verisine erişiminiz hemen biter; o aileye ait notlarınız ve kayıtlarınız 30 gün yalnız size salt okunur açık kalır, size uygulamada ve e-postayla haber verilir, sonra silinir. Bu kural ailenin kendi verisi üzerindeki kontrolünü ve silme hakkını korur; kayıtlar aileye bağlı takip kayıtlarıdır ve Moyo bir arşiv sistemi değildir.
 - Kliniğinizin ücretli paketi bitince kayıtlar silinmez; klinik ücretsiz plana döner, ilk bağlanan 3 aile açık kalır, öteki ailelerin kayıtlarına erişiminiz ücretli paket alınana kadar kapanır. Kayıtlar klinik ya da hesabınız silinene kadar saklanır.
 - Siz hesabınızı silerseniz ailenin kendi girdiği kayıtlar (davranış olayları dahil) ailede kalır; sizin ve kliniğinizin bunlara erişimi kapanır.
 - Mevzuatın ve meslek kurallarının size yüklediği kayıt tutma ve saklama yükümlülüğü sizdedir. Saklamanız gereken kayıtları gerektiğinde raporla (yazdırarak ya da PDF olarak) ya da ilerleme notuyla kendiniz alır ve kendi sisteminizde saklarsınız.

@@ -16,6 +16,7 @@
 > 22 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari 32 Ek; araştırma hukuk/surumler/arastirma-2026-12-22.md 2–3, 4c): amaç 14 çocuğa hatırlatma ve "hatırlatma etkisiz" notu, 3. bölüm hatırlatma kaydı ve trafik kaydı, amaç 19c ve 7. bölüm trafik kaydı (5651), 11. bölüm yürürlük tarihi. Koordinatör kararı, Oguz'un 21 Aralık yetkisiyle.
 > 23 Aralık 2026: v5 toplu güncelleme taslağı (hukuk_notlari Y; akislar 33): Google ve Apple ile giriş: 3. bölüm kimlik satırı, 5. bölüm sağlayıcı satırı, 6. bölüm toplama yolu. Yayımlanmadı; Oguz onayı bekler.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): Kısaca'da yurt dışı aktarım cümlesi (T9); 5.3 Takip Bilgileri listesi Açık Rıza Metinleri 1.1 ile yeniden eşitlendi (takip planı ve dersler çıktı, `uzman-paylasim-v4`/`v5`), önceki uzmanın kayıtları `uzman-gecis-v2` kapsamına daraldı; 5.9'da "Uzmanınızın yorumu" çıktı; 9. bölüme giriş cümlesi (T37); 4. tabloda rıza anahtarı `uzman-gecis` sürümsüz; avukata not 16 ve 19 güncellendi.
+> 28 Aralık 2026 (ikinci tur): uzman kayıtları aile ya da çocuk silinince 30 gün salt okunur kalır, uzmana bildirim, notların dökümü (Oguz, son rapor Karar 5); ürün değişikliği tamamlanmadan bu metin yayımlanmaz.
 
 ## Kısaca
 
@@ -194,7 +195,7 @@ Hukuki sebepler 4. maddededir.
 
 Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süresi dolan veriyi siler, yok eder ya da anonim hâle getiririz. Bunu en geç altı ayda bir yaptığımız periyodik imha ile de denetleriz.
 
-**Hesabınızı sildiğinizde:** kişisel verileriniz silinir. Ailede başka ebeveyn yoksa aile ve ona bağlı her şey (çocuk profilleri, rutinler, mesajlar, İnci ve Güneş Taşı hareketleri, oyun yedekleri) de silinir. Ailede başka ebeveyn varsa aile verisi onun hesabında kalır. Kanunen saklamamız gereken kayıtlar (ör. ödeme kayıtları) ve denetim kaydı, sizi doğrudan tanıtan bilgi (e-posta) çıkarılarak yukarıdaki süreler boyunca tutulur. Daha önce satın alınmış bir aboneliğiniz varsa hesabınızı silmek App Store aboneliğinizi iptal etmez; aboneliği Apple'dan ayrıca kapatmanız gerekir.
+**Hesabınızı sildiğinizde:** kişisel verileriniz silinir. Ailede başka ebeveyn yoksa aile ve ona bağlı her şey (çocuk profilleri, rutinler, mesajlar, İnci ve Güneş Taşı hareketleri, oyun yedekleri) de silinir. Ailede başka ebeveyn varsa aile verisi onun hesabında kalır. Uzmanınızın bu çocuk için tuttuğu kendi notları ve hedefleri 30 gün daha yalnız uzmana açık kalır, sonra silinir; bu kayıtlarla ilgili haklarınızı uzmana karşı da kullanabilirsiniz. Kanunen saklamamız gereken kayıtlar (ör. ödeme kayıtları) ve denetim kaydı, sizi doğrudan tanıtan bilgi (e-posta) çıkarılarak yukarıdaki süreler boyunca tutulur. Daha önce satın alınmış bir aboneliğiniz varsa hesabınızı silmek App Store aboneliğinizi iptal etmez; aboneliği Apple'dan ayrıca kapatmanız gerekir.
 
 **Uygulamayı kaldırmak silmez:** Uygulamayı telefonunuzdan kaldırmak hesabınızı ve kayıtlarınızı silmez. Silmek için Aile › Hesap › Hesabımı sil yolunu ya da aşağıdaki yolu kullanın.
 
