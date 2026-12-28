@@ -1175,3 +1175,22 @@ Yeni veri ve yeni ekran yoktur; aileye giden içeriğin biçimi ve bölüm adlar
 13. **Grafik:** müdahale adı çizginin sağında, uygulandığı dönemin üstündedir (sağda yer yoksa solda, okla); önceki dönemin adı kendi bölümünün ortasındadır. Açıklama satırlarının her birinin başında grafikteki işaret durur. HD1 birimi sürede "ort. · 14 gün"; bugünün kesikli kutusu alçaktır.
 14. **Ekran okuyucu** bugünün rutin yüzdesini okumaz (gün bitmeden oran yanıltır).
 15. **Kayıtsız hafta (Oguz kararı, 28 Aralık 2026):** ebeveynin hiç işlem yapmadığı bitmiş hafta (pazartesi–pazar) rutinde de "kayıt yok"tur, onay oranının ne payına ne paydasına girer. İşlem §2.3'teki gibidir; o haftanın adımlarına sonradan verilen onay ya da ret de haftayı kayıtlı yapar, çocuğun yalnız kendi işareti yapmaz. Süren hafta kayıtsız sayılmaz. İşlem yapılan haftada onaysız gün paydada kalır. Kural rapor, aile sürümü, rutin kartı, rutin analizi, Hazırlık, ilerleme notu ve sayısal hedeflerde aynıdır; bütün dönem kayıtsızsa oran yerine "Kayıt yok" yazar. Ayrıntı'da kayıtsız hafta sayısı verilir.
+
+## 19. Rapor dili: ilk kayıtlar, karar uzmanda (Oguz'un kararı 28 Aralık 2026; yukarıdaki şablonların önüne geçer; clinic-app `claude/mercek-guvenlik`, yayın ayrı onay ister)
+
+İlke: rapor ölçüleni ve sorulacak soruyu yazar; müdahale kararını uzman verir. Gerekçe ve karşılaştırma clinic-app `docs/arastirma/rapor-literatur-2026-12.md` §7. Aile sürümünün metni değişmedi.
+
+| Yer | Önceki | Yeni |
+|---|---|---|
+| Veri süresi etiketi, eğilimden kısa veri | "İlk izlenim · n hafta", "Erken sinyal · n hafta", "Ön bulgu · son N gün" | "İlk kayıtlar · n hafta" (bu hafta başladıysa "İlk kayıtlar · bu hafta"), "İlk kayıtlar · son N gün"; "Eğilim · n hafta" aynı |
+| Kısa veri Bulgu cümlesi (§13 dahil) | "İlk izlenim: …", "Erken sinyal (ön bulgu): …" | "İlk kayıtlar: …" (cümlenin kalanı aynı) |
+| Öneri: R2 ya da R2a olumlu | "Müdahaleyi sürdürün.", "Bugünkü yaklaşımı sürdürün." | Ebeveyn kaydı açıkken "Kayıt aynı biçimde sürsün; düzeyin korunup korunmadığına sonraki raporda bakın."; kapalıyken "Düzeyin korunup korunmadığını görmek için ebeveyn kaydını açın." |
+| Aynı satır, değişim ölçütü karşılanmadıysa | "… sürdürün; değişimin oturduğunu görmek için kaydı 2–3 hafta daha izleyin." | "Kayıt aynı biçimde sürsün; 2–3 hafta sonra yeniden karşılaştırın."; kapalıyken "Değişimin sürüp sürmediğini görmek için ebeveyn kaydını açın." |
+| R15 eşleşmesi | "{adım} adımını sürdürün. Son 4 haftada olayların çoğu adımın …" | "Son 4 haftada olayların çoğu {adım} adımının …" |
+| Veri kiti | "Sıradaki odak {durum} durumu olsun: … bir strateji belirleyin." | "Olumlu tepki payı en düşük durum {durum}…; bu durumda ne yapıldığını seansta aileyle konuşun." |
+| Olumsuz, işaret yok | "… sürerse seansta bir müdahale belirleyin." | "… sürerse planı seansta gözden geçirin." |
+| Strateji | "{strateji} stratejisini sürdürmeyi konuşun." | "{strateji} stratejisini aileyle gözden geçirin." |
+| Özet › Seansta (yalnız olumlu konu varken) | "… için bugünkü yaklaşımı sürdürmeyi konuşun." | "… için evde neyin işe yaradığını sorun." |
+| Eylem planı (§14) | "müdahaleyi belirleyin ya da değiştirin", "Adımı küçültün … birini seçin", "… sürdürün" | "planı seansta gözden geçirin", "Adımı küçültmeyi … aileyle konuşun", "Kayıt aynı biçimde sürsün." |
+
+"Kanıt düzeyi" yalnız bu belgedeki kural adıdır; ekranda ve baskıda "Değişim ölçütü (çift ölçüt, CDC)" yazar.
