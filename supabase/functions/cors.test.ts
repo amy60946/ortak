@@ -57,10 +57,11 @@ test('izinli kaynak yansıtılır, öteki kaynakta başlık yok, Origin yoksa do
   assert.equal(e.headers.get('vary'), 'Origin');
 });
 
-test('ziyaret sayımı: leikki.com.tr/uzman uzman sitesi, öteki yollar ana site', () => {
+test('ziyaret sayımı: leikki.com.tr/uzman uzman sitesi, öteki yollar ana site', async () => {
   const s = readFileSync(new URL('./site-beacon/index.ts', import.meta.url), 'utf8');
   const harita = s.slice(s.indexOf('const SITES'), s.indexOf('};', s.indexOf('const SITES')) + 2).replace(': Record<string, string>', '');
-  const siteOf = new Function(`${harita}\n${s.slice(s.indexOf('// SITE-BAŞ'), s.indexOf('// SITE-SON'))}\nreturn siteOf;`)();
+  const kod = `${harita}\n${s.slice(s.indexOf('// SITE-BAŞ'), s.indexOf('// SITE-SON'))}\nexport { siteOf };`;
+  const { siteOf } = await import(`data:text/javascript,${encodeURIComponent(kod)}`);
   const L = 'https://leikki.com.tr', M = 'https://mercek.moyoapp.com.tr';
   assert.deepEqual(siteOf(L, '/uzman'), { site: 'mercek', path: '/' });
   assert.deepEqual(siteOf(L, '/uzman/'), { site: 'mercek', path: '/' });
