@@ -33,7 +33,7 @@ Ebeveyn, ailesinden **yalnız kendisi** ayrılır. Öteki ebeveyni çıkarma dü
 | Kod girilmemiş | `42501` / `mfa_required` | kod ekranı |
 | İşlev yok | `PGRST202` | genel hata metni; bu duruma düşülmez, çünkü ekran SQL uygulanmadan yayımlanmaz (bölüm 5) |
 
-Ölçüm: sunucu `family.left` olayını yazar (kişisel veri yok). Aynı dosya `account_delete_of` işlevine aile kilidi ekler: bir ebeveyn ayrılırken öteki hesabını silerse çocuklar ebeveynsiz kalmaz.
+Ölçüm: sunucu `family.left` olayını yazar (kişisel veri yok). Aynı dosya hata kaydının ekran listesine `LeaveFamily` ve `Security` adlarını ekler (`app_error_screens('parent')`); SQL uygulanana dek bu ekranlar `other` yazılır. Aynı dosya `account_delete_of` işlevine aile kilidi ekler: bir ebeveyn ayrılırken öteki hesabını silerse çocuklar ebeveynsiz kalmaz.
 
 ## 3. Ekran (Leikki: iPhone, iPad, Android, web)
 

@@ -4,6 +4,7 @@
 --   Ayrılan: hesabı açık kalır, kendi yeni ve boş ailesine geçer; eski ailenin çocuklarına, kayıtlarına, dosyalarına, bildirimlerine erişimi o an biter.
 --   Kalan aile: hiçbir çocuk kaydı silinmez; ayrılanın yazdıkları, çocuğun oyunu ve uzman paylaşımı aynen sürer.
 --   Tek ebeveyn ayrılamaz (çocuklar ebeveynsiz kalmasın): hint = last_parent.
+--   En sonda: hata kaydının ekran listesine Leikki'nin iki yeni ekranı eklenir (app_error_screens).
 --   Sözleşme: sozlesme/aileden-ayrilma.md. Test: test_family_leave.sql.
 -- Önkoşul: profiles, families, invite_codes, notify_parents (canlıda). İki adımlı doğrulama önerisinden bağımsızdır; o varsa kendiliğinden uyar.
 -- =====================================================================
@@ -101,6 +102,23 @@ begin
   delete from auth.users where id = p_uid;
 end $$;
 revoke execute on function public.account_delete_of(uuid) from public, anon, authenticated;
+
+-- Uygulama hata kaydının ekran listesi: Leikki'nin iki yeni ekranı (LeaveFamily, Security)
+-- Önceki tanım: migrations/20261225160000_app_errors.sql; başka değişiklik yok
+create or replace function public.app_error_screens(p_app text)
+returns text[] language sql immutable set search_path = '' as $$
+  select case p_app
+    when 'parent' then array['Abc', 'Aile', 'Ben', 'CarePlan', 'Chat', 'Clinician', 'CreateTask', 'DeleteAccount', 'DeviceSetup', 'ExpertAsk',
+      'ExpertCode', 'FinishSignUp', 'Forgot', 'Gelisim', 'GiftShop', 'GuestPass', 'Incident', 'Intake', 'Invite', 'Kvkk', 'LeaveFamily', 'LegalDocs', 'LegalText',
+      'LegalUpdate', 'Lesson', 'Login', 'Maceralar', 'NotificationSettings', 'Notifications', 'PasswordChange', 'Report', 'Review', 'Rewards',
+      'Routine', 'RoutineChart', 'Security', 'Setup', 'SignUp', 'Stones', 'Tabs', 'TaskDetails', 'Training', 'TrainingPlayer', 'TrainingTask', 'TrainingTodo',
+      'Uzmanim', 'Welcome']
+    when 'clinic' then array['auth', 'onboarding', 'clients', 'calendar', 'library', 'settings', 'membership', 'sample', 'notifications', 'invite',
+      'verification', 'client_training', 'client_behaviors', 'client_summary', 'client_routine', 'client_goals', 'client_sessions', 'client_notes',
+      'client_suggestions', 'client_report', 'client_details']
+    else array[]::text[] end
+$$;
+revoke execute on function public.app_error_screens(text) from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
 

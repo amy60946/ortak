@@ -126,3 +126,8 @@ select public.account_delete_of('00000000-0000-0000-0000-0000000000a1');
 select tst.check(exists (select 1 from public.children), 'iki ebeveynden biri silinince çocuk kalır');
 select public.account_delete_of('00000000-0000-0000-0000-0000000000a2');
 select tst.check(not exists (select 1 from public.children) and not exists (select 1 from public.families where id::text = (select v from tst.kv where k = 'aile')), 'son ebeveyn silinince aile silinir');
+
+-- hata kaydının ekran listesi: yalnız iki ad eklendi, uygulama kullanıcısı işlevi çağıramaz
+select tst.check(public.app_error_screens('parent') @> array['LeaveFamily', 'Security', 'Aile', 'Welcome'] and cardinality(public.app_error_screens('parent')) = 47
+  and cardinality(public.app_error_screens('clinic')) = 21, 'ekran listesi: iki yeni ad, ötekiler duruyor');
+select tst.check(not has_function_privilege('authenticated', 'public.app_error_screens(text)', 'execute'), 'ekran listesi istemciye kapalı');
