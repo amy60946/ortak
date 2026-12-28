@@ -93,22 +93,41 @@ def load_titles() -> None:
 
 # Ürün adları tek yerden: metinlerdeki ad değişirse yalnız bu tablonun sağ sütunu değişir (kaynak .md dosyaları aynı kalır).
 # Uzundan kısaya; yalnız büyük harfle başlayan tam sözcük eşleşir (ekler korunur: "Moyo'da"), adres ve bağlantılar etkilenmez.
+# Yeni ad (kullanıcı kararı 28 Aralık 2026): Leikki, Leikki Mercek, Leikki Oyun; ana adres leikki.com.tr.
 URUN_ADLARI = [
-    ('Moyo Mercek', 'Moyo Mercek'),
-    ('Moyo Ebeveyn', 'Moyo Ebeveyn'),
-    ('Moyo Oyun', 'Moyo Oyun'),
-    ('Moyo', 'Moyo'),
+    ('Moyo Mercek', 'Leikki Mercek'),
+    ('Moyo Ebeveyn', 'Leikki Ebeveyn'),
+    ('Moyo Oyun', 'Leikki Oyun'),
+    ('Moyo', 'Leikki'),
 ]
-_AD_RE = re.compile(r'(?<![\w/.@-])(' + '|'.join(re.escape(a) for a, _ in URUN_ADLARI) + r')(?![\w@-]|\.[a-z])')
+# Yalın adın ünlü uyumu değişince kesme işaretinden sonraki ek de değişir ("Moyo'nun" → "Leikki'nin").
+# Ekli adların (Mercek, Oyun, Ebeveyn) ekleri aynı kalır. Tabloda olmayan bir ek çıkarsa üretim durur.
+EK_UYUMU = {
+    'yu': 'yi', 'nun': 'nin', 'daki': 'deki', 'ya': 'ye', 'da': 'de', 'dan': 'den',
+    'yla': 'yle', 'nu': 'ni', 'dur': 'dir', 'yken': 'yken', 'ydu': 'ydi',
+}
+_AD_RE = re.compile(r"(?<![\w/.@-])(" + '|'.join(re.escape(a) for a, _ in URUN_ADLARI) + r")(?![\w@-]|\.[a-z])(?:(['’])(\w+))?")
 _AD = dict(URUN_ADLARI)
 # Alan adı da tek yerden (e-posta ve sayfa adresleri; teknik anahtarlar, ör. `moyo.appearance.v1`, değişmez).
 ALAN_ADLARI = [
-    ('moyoapp.com.tr', 'moyoapp.com.tr'),
+    ('moyoapp.com.tr', 'leikki.com.tr'),
 ]
 
 
+def _ad(m: 're.Match[str]') -> str:
+    eski, kesme, ek = m.group(1), m.group(2), m.group(3)
+    yeni = _AD[eski]
+    if not kesme:
+        return yeni
+    if ' ' not in eski and eski != yeni:
+        if ek not in EK_UYUMU:
+            raise SystemExit(f'ek uyumu tabloda yok: {eski}{kesme}{ek}')
+        ek = EK_UYUMU[ek]
+    return f'{yeni}{kesme}{ek}'
+
+
 def urun_adi(text: str) -> str:
-    text = _AD_RE.sub(lambda m: _AD[m.group(1)], text)
+    text = _AD_RE.sub(_ad, text)
     for eski, yeni in ALAN_ADLARI:
         text = text.replace(eski, yeni)
     return text
