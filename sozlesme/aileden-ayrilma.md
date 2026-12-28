@@ -37,14 +37,14 @@ Ebeveyn, ailesinden **yalnız kendisi** ayrılır. Öteki ebeveyni çıkarma dü
 
 ## 3. Ekran (Leikki: iPhone, iPad, Android, web)
 
-Yapıldı: parent-app `claude/aileden-ayril` (19faaf2, 28 Aralık 2026), yayımlanmadı.
+Yapıldı: parent-app `claude/aileden-ayril` (d216a73, 28 Aralık 2026), yayımlanmadı.
 
 Yer: Aile › Hesap › Hesabı yönet, "Aileden ayrıl". Yalnız ailede ikinci bir ebeveyn varken görünür.
 
 1. Dokununca onay ekranı. "Vazgeç" öndedir, "Aileden ayrıl" kırmızı metin düğmesidir. Ad yazdırma ya da şifre sorma yok: işlem yeni davetle geri alınabilir.
 2. Uzman paylaşımı varsa ve durdurmak istiyorsa ayrılmadan önce paylaşım ekranına bağlantı; ayrıldıktan sonra durduramaz.
 3. Abonelik cümlesi ve veri indirme bağlantısı yoktur: uygulamada abonelik kalmadı; verisinin kopyasını isteyen uygulamadaki başvuru formunu kullanır ("Verilerimin bir kopyasını almak"). Ayrıldıktan sonra verilen dosyada eski ailenin kaydı olmaz.
-4. Başarılı olunca uygulama yereldeki aile verisini, önbelleği, zamanlanmış seans hatırlatmalarını ve seçili çocuğu temizler, profili yeniden okur, "çocuk ekle / aileye katıl" başlangıcına döner. **19faaf2'de eksik:** telefonda kurulu seans hatırlatmaları ayrılınca silinmiyor (`leaveFamily` randevuları yeniden okutmuyor), uygulama yeniden öne gelene kadar çalabilir; `leaveFamily` sonunda `refreshSessions()` ya da `cancelSessionReminderSync()` çağrılmalı.
+4. Başarılı olunca uygulama yereldeki aile verisini, önbelleği, zamanlanmış seans hatırlatmalarını ve seçili çocuğu temizler, profili yeniden okur, "çocuk ekle / aileye katıl" başlangıcına döner.
 5. Ağ hatasında hiçbir şey değişmemiş sayılmaz: profil yeniden okunur, `family_id` değişmişse işlem olmuştur.
 
 | Yer | Metin |
