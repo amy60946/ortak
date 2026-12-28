@@ -395,7 +395,7 @@ Türkçe soru ve seçenek adları, sırası ve sağlık/çoklu seçim bilgisi: `
 | `relate_reminding`, `relate_rewards_fade`, `relate_no_energy` | ebeveyn | tek | `yes`, `no` |
 | `child_routine` | çocuk | tek | `yes`, `struggle`, `not_really` |
 | ~~`child_diagnosis`~~, ~~`child_medication`~~ (14 Kasım 2026'da kalktı; sunucu yazmaz, eski yanıtlar silinir) | çocuk | | |
-| `child_therapists` | çocuk | çoklu | `behavior`, `speech_ot`, `psych`, `other`, `none` |
+| ~~`child_therapists`~~ | çocuk | çoklu | **kaldırıldı (Oguz, 28 Aralık 2026; öneri `20261228200000_intake_therapists_removed.sql`):** yanıt yazılmaz, eskiler silinir |
 | `child_organizing`, `child_effort_avoid`, `child_waiting`, `child_rules_argue`, `child_tantrums`, `child_feelings`, `child_worry`, `child_transitions` | çocuk | tek | `every_day`, `most_days`, `some_days`, `never` (geçen hafta) |
 | `child_goals` | çocuk | çoklu | `chores`, `focus`, `impulses`, `bedtime`, `siblings`, `emotions`, `other` |
 | `child_interests` | çocuk | çoklu | `sports`, `books`, `games_tech`, `arts`, `music_dance`, `animals_nature`, `other` |
@@ -411,7 +411,7 @@ Tanışma yanıtlarından her çocuk için okunabilir tek kayıt (Oguz, 24 Aral�
 |---|---|---|
 | `routine` | `child_routine` | günlük düzen: `yes`, `struggle`, `not_really` |
 | `goals`, `interests`, `motivators` | `child_goals`, `child_interests`, `child_motivators` | seçenek anahtarları dizisi |
-| `works_with` | `child_therapists` | çalıştığı uzman türleri (`none` = yok) |
+| `works_with` | ~~`child_therapists`~~ | hep boş (soru kalktı, 28 Aralık 2026); bir sonraki profil değişikliğinde çıkar |
 | `frequency.<konu>` | sekiz "Geçen hafta…" sorusu (`organizing`, `effort_avoid`, `waiting`, `rules_argue`, `tantrums`, `feelings`, `worry`, `transitions`) | `value` (seçenek) + `level`: `never` 0, `some_days` 1, `most_days` 2, `every_day` 3 |
 | `often` | aynı sekiz soru | düzeyi 2 ve üstü olan konular, sıktan seyreğe |
 | `family` | `main_goal`, `other_goals`, `*_freq`, `relate_*` | aile yanıtları (uzmana verilmez) |
@@ -423,7 +423,7 @@ Yanıtlanmayan soru `null` ya da alan yok demektir; "sorun yok" diye okunmaz. To
 |---|---|---|
 | `intake_recommendations` | kapalı | `child_recommendation_profile` veri döndürür |
 | `intake_for_clinician` | kapalı | **Mercek'te gösteren ekran çıktı (27 Aralık 2026, etiket `arsiv/kapali-ozellikler-2026-12`).** `clinic_child_profile` veri döndürür; ayrıca `uzman-paylasim-v3` onayı ister (v3 = tanışma yanıtlarını kapsayan onay, metni henüz yok; v1 ve v2 kapsamaz) |
-| `intake_sensitive_consent` | kapalı | izin ekranı (`akislar.md` 36) ve kuralı: dokuz soru (`child_therapists` + sekiz sıklık) yalnız ebeveynin o çocuk için geçerli izniyle (`intake_consents`) tutulur; izinsiz eski yanıt profile girmez. Yeni Moyo sürümü testçilere ulaşınca ve yasal metin yayımlanınca açılır |
+| `intake_sensitive_consent` | kapalı | izin ekranı (`akislar.md` 36) ve kuralı: sekiz sıklık sorusu (uzman sorusu 28 Aralık 2026'da kalktı; sıklık soruları ilk mağaza sürümünde yok, sonraki sürümde `tanisma-yanitlari-v2` ile) yalnız ebeveynin o çocuk için geçerli izniyle (`intake_consents`) tutulur; izinsiz eski yanıt profile girmez. Yeni Moyo sürümü testçilere ulaşınca ve yasal metin yayımlanınca açılır |
 
 **Bugünkü öneriler değişmez:** `main_goal`, `other_goals`, `child_goals`, `child_routine` eskisi gibi doğrudan okunur (parent-app `src/lib/plan.ts`). İki bayrağı açma kararı 21 Ocak 2027'de Oguz'a hatırlatılır; ondan önce yasal metinler (aydınlatma, uzman için rıza listesi) güncellenir.
 
