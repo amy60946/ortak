@@ -108,13 +108,17 @@ select tst.check((select stones from public.gift_items where item_id = 'home_aqu
 select tst.check(not exists (select 1 from public.gift_items where item_id like 'food_%' or item_id like 'set_%'), 'yiyecek ve özel set dükkânda yok');
 select tst.check((public.send_gift('00000000-0000-0000-0000-00000000c0de', 'food_apple') ->> 'error') = 'unknown_item', 'dükkânda olmayan eşya');
 select tst.check((public.send_gift('00000000-0000-0000-0000-00000000c0de', 'home_aquarium') ->> 'error') = 'not_enough_stones', 'taş yetmezse gönderilmez');
+select tst.check((select r ->> 'error' = 'price_changed' and (r ->> 'price')::int = 2 from (select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', null, 1) as r) x), 'fiyat değiştiyse gönderilmez, yeni fiyat döner');
 select tst.check(tst.bal() = 5, 'başarısız denemeler taş düşmez');
 insert into tst.kv select 'gift', public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', '  Yeni gözlüğün!  ') ->> 'gift_id';
 select tst.check(tst.bal() = 3, 'hediye: 2 taş düşer');
 select tst.check((select from_name || '/' || note from public.child_gifts) = 'Anne/Yeni gözlüğün!', 'hediye kaydı: gönderen adı ve not');
-select tst.check((public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', repeat('x', 200)) ->> 'ok')::boolean, 'uzun not 140 karaktere kısaltılır');
+select tst.check((public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', repeat('x', 200), 2, '00000000-0000-0000-0000-0000000061f7') ->> 'ok')::boolean, 'uzun not 140 karaktere kısaltılır');
 select tst.check((select max(char_length(note)) from public.child_gifts) = 140, 'not 140 karakter');
 select tst.check(tst.bal() = 1, 'ikinci hediye: 1 taş kaldı');
+select tst.check((select (r ->> 'ok')::boolean and r ->> 'gift_id' = '00000000-0000-0000-0000-0000000061f7' and (r ->> 'balance')::int = 1 from (select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round', null, 2, '00000000-0000-0000-0000-0000000061f7') as r) x), 'aynı kimlikle yinelenen istek ilk hediyeyi döndürür');
+select tst.check(tst.bal() = 1 and (select count(*) from public.child_gifts) = 2, 'yinelenen istek taş düşmez, ikinci hediye yazmaz');
+select tst.fails($$select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'home_aquarium', null, 10, '00000000-0000-0000-0000-0000000061f7')$$, 'kullanılmış kimlik başka eşyayla kullanılamaz');
 
 select tst.as_user('00000000-0000-0000-0000-0000000000e1');
 select tst.fails($$select public.send_gift('00000000-0000-0000-0000-00000000c0de', 'glasses_round')$$, 'başka ailenin çocuğuna hediye gönderilemez');
