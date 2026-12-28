@@ -529,6 +529,8 @@ Not: Önceki uzmanın notları onun mesleki kaydıdır; aktarım yalnız ebeveyn
 
 ## 12. Takip planı: hedefler ve aile programı (aynı dosya, uygulandı)
 
+> **27 Aralık 2026: Moyo Mercek uygulamasından kodu çıktı** (clinic-app etiket `arsiv/kapali-ozellikler-2026-12`); sunucudaki tablo, işlev ve kayıtlar durur. Eski not, davranış kaydı ve seans kaydındaki bağlar okunur kalır.
+
 Biz tedavi yapmıyoruz; uzmanın kendi planını hızlı kurması için şablon (iskelet) sunuyoruz. Şablon kataloğu: `veri/takip_sablonlari.json` (7 alan, 27 hedef, 13 modül — 12 + "Gözlem ve zor an kaydı" girişi, 8 paket; kaynaklarıyla).
 
 | # | Kim | Adım | Veritabanı |
@@ -567,6 +569,8 @@ Kurallar: Aile `draft` öneriyi görmez ve karar veremez. Paylaşım bitince tas
 Öneri: **kalsın**, ama uzman davetiyle gelen ailede ayrı bir adım olmasın (yukarıda 6). Gerekçe: (1) ParentApp aile aboneliğiyle uzmansız da satılıyor; GameApp'ten gelen aile çocuğunu kendisi ekler; (2) kardeşler ve uzmana gitmeyen çocuklar; (3) uzman çocuk önerisini boş bırakabilir; (4) Joon da uzman daveti olsa bile ebeveynin "Manage Family" ile çocuk ekleyip silmesine izin veriyor. Uzman davetinde çocuk hazır gelir, ebeveyn yalnız kontrol edip onaylar; elle eklemede aynı ad uyarısı (6c).
 
 ## 14. Uzman doğrulama — seçenekler ve karar
+
+> **27 Aralık 2026: Moyo Mercek uygulamasından kodu çıktı** (clinic-app etiket `arsiv/kapali-ozellikler-2026-12`); sunucudaki tablo, işlev ve kayıtlar durur.
 
 Bugün uzman hesabı doğrulanmıyor; herkes "uzman" olarak kayıt olabilir. Şimdilik ParentApp'te uyarı + veli beyanı + sözleşme maddeleri (yukarıda, `hukuk_notlari.md` 3F–3H).
 
@@ -791,6 +795,8 @@ ParentApp olayları (bu bölüm): `invite.code` (`suggested`), `invite.tell`, `i
 
 ## 20. Seans planlama ve takip (uygulandı 5 Kasım 2026; ortak `migrations/20261105100000_sessions.sql`, `veritabani.md` 29, `durumlar.md` P18)
 
+> **27 Aralık 2026: çalışma saatleri, odalar, aileye açık randevu, takvim aktarımı ve dış takvim Moyo Mercek uygulamasından çıktı** (30 Kasım'dan beri gizliydi; clinic-app etiket `arsiv/kapali-ozellikler-2026-12`); sunucu tarafı durur. Seans, seans kaydı, aileye not ve saat önerisi aynen sürer.
+
 Kullanıcı isteği: "Önerdiğin beş alternatifin geliştirmesini yap; ParentApp'in yapması gereken adımları söyle." Belge ve benchmark: https://claude.ai/artifact/TiMrtycSVdzbeNTiii6oNP, önizleme: https://claude.ai/artifact/DpcEfMzky7SqNWfrivbAVd. Konum: seans, seanslar arası ev programıyla bağlanır (C "seans döngüsü"); A, B, D, E aynı tabloların üstünde.
 
 **ClinicApp (uzman):**
@@ -893,6 +899,8 @@ Olaylar (ParentApp): `lesson.start` (`key`, `assigned`), `lesson.open` (`key`), 
 
 ## 23. Ebeveyn eğitimi (**lansmanda kapalı**, bayrak `parent_training`, 27.4; uygulandı 9 Kasım 2026; ortak `migrations/20261110100000_parent_trainings.sql`, `veritabani.md` 32, `durumlar.md` P21)
 
+> **27 Aralık 2026: Moyo Mercek uygulamasından kodu çıktı** (clinic-app etiket `arsiv/kapali-ozellikler-2026-12`); sunucudaki tablo, işlev ve kayıtlar durur.
+
 Kullanıcı isteği (9 Kasım 2026): rakibin "Parent training" ekranlarına ve kütüphanesine **sadık kal**; Takip planı aile programı (`care_modules`) ve 5 Kasım ders düzeniyle (22, `parent_lessons`) **birleştirilmedi**, "sonra değerlendiririz". İçerik `veri/ebeveyn_egitimi_kutuphane.json` (131 öğe: okuma, çoktan seçmeli test, açık uçlu; özgün Türkçe; gözden geçiren uzman bekliyor; video ve PDF yok).
 
 | # | Kim | Adım | Veritabanı |
@@ -976,6 +984,8 @@ Kullanıcı isteği: hedef davranış ve rutin / adım önerileri geçmiş veriy
 - **Sonraki aşama (karar bekliyor):** gizlemenin cihazlar arası eşitlenmesi ve uzmanın öteki danışanlarındaki geçmişinden öneri (sunucu okuması); `rec.*` biriktikçe kaynak / sıra başına kabul oranıyla ağırlık ayarı. Dil modeli ve ince ayar ancak öneri metni üretmek gerekirse ve KVKK kararından sonra.
 
 ## 25. Bildirim ve e-posta sistemi (ÖNERİ, 17–18 Kasım 2026; kullanıcı isteği "kişiselleştirilmiş bildirim sistemi kur, rahatsız etmesin, benchmark al"; karar bekleyen maddeler aşağıda; SQL yazılmadı)
+
+> **27 Aralık 2026: Moyo Mercek'te cihazda planlanan hatırlatmalar (aşama 1) kalktı;** yalnız sunucu motoru, yalnız `invite_none` ve `invite_expiring`, bayrak `nudges_server_clinic` (kapalı).
 
 Belge (benchmark, iki ürünün mesaj tabloları, sınırlar, hukuk, plan): https://claude.ai/artifact/HxWKqZ6dG8k3wF9jNjfeda · kaynaklı tam rapor `clinic-app/docs/arastirma/bildirim-benchmark.md`.
 
@@ -1065,6 +1075,8 @@ Bayatlık: adım kuralları durumun başlamasından en çok 14 gün sonra (Merce
 **Moyo Mercek cihaz içi aşama 1 ile ilişki:** aynı kurallar ve sınırlar. Sunucu bayrağı açılınca (`client_config('clinic').flags`: `nudges_server_clinic`, tanımlı değilse `nudges_server`) ClinicApp cihaz içi planlamayı (`lifecycle_nudges`) kapatmalı ve planlı yerel hatırlatmaları silmeli, yoksa uzman iki kez alır (**Moyo Mercek penceresinin işi**). Fark: sunucu "süresi dolan davet" metninde yarın / bugün demez; deneme metninde gün sayısı yok (cuma kayması yüzünden).
 
 ## 26. İptal anında geri kazanım (ÖNERİ, 17–18 Kasım 2026; kullanıcı isteği "iptal etmeye çalışana özel teklif sun, benchmark al"; fiyat ve teklif derinliği kararı bekliyor)
+
+> **27 Aralık 2026: Moyo Mercek uygulamasından kodu çıktı** (clinic-app etiket `arsiv/kapali-ozellikler-2026-12`); sunucudaki tablo, işlev ve kayıtlar durur. "Aboneliği yönet" doğrudan mağazanın sayfasını açar.
 
 Belge: https://claude.ai/artifact/SyThEGYqrGKSf3bgHUzz6U · kaynaklı tam rapor `clinic-app/docs/arastirma/iptal-benchmark.md`.
 
