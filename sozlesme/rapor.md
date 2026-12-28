@@ -82,7 +82,7 @@ Yer:
 | birden çok tür | Öncelik: sıklık > süre > ABC; öteki türün değeri Ayrıntı'da | — |
 
 - Olay sayıları (zaman dağılımı, strateji, tepki) satır başınadır; `count` yalnız sıklık dizisinde kullanılır.
-- **Rutin onay oranı** havuzlu hesaplanır: Σ onaylanan adım-gün ÷ Σ planlanan adım-gün.
+- **Rutin onay oranı** havuzlu hesaplanır: Σ onaylanan adım-gün ÷ Σ planlanan adım-gün. Kayıtsız hafta orana girmez (§18 madde 15).
   - Adım-gün, `occursOn(adım, gün)` doğru olan, çocuğa atanmış her adım ve gündür.
   - Onaylanan, o günün `completions.status = 'approved'` satırıdır. İncelemesiz adımda "Yaptım" doğrudan `approved` olur.
   - Haftalık oran aynı formülle hafta içinde hesaplanır. Dönem oranı haftalık oranların ortalaması değildir.
@@ -1173,5 +1173,4 @@ Yeni veri ve yeni ekran yoktur; aileye giden içeriğin biçimi ve bölüm adlar
 12. **Rutin analizi:** tek adıma yazılan öneri o adımın kendi "Yapamam" nedeninden gelir. Dört kartın veri süresi aynıysa etiket yalnız başlıktadır.
 13. **Grafik:** müdahale adı çizginin sağında, uygulandığı dönemin üstündedir (sağda yer yoksa solda, okla); önceki dönemin adı kendi bölümünün ortasındadır. Açıklama satırlarının her birinin başında grafikteki işaret durur. HD1 birimi sürede "ort. · 14 gün"; bugünün kesikli kutusu alçaktır.
 14. **Ekran okuyucu** bugünün rutin yüzdesini okumaz (gün bitmeden oran yanıltır).
-
-**Karar bekleyen (Oguz):** rutin onay oranında, ebeveynin hiç işlem yapmadığı haftalar bugün paydada sayılır (§2.3) ve oranı düşürür; hedef davranışta aynı hafta "kayıt yok"tur. Moyo Mercek'in önerisi: hiç işlem yapılmayan haftalar rutinde de "kayıt yok" olsun, orana girmesin. Karar gelene kadar kural aynı kalır, raporun yöntem bölümü bunu açıkça yazar.
+15. **Kayıtsız hafta (Oguz kararı, 28 Aralık 2026):** ebeveynin hiç işlem yapmadığı bitmiş hafta (pazartesi–pazar) rutinde de "kayıt yok"tur, onay oranının ne payına ne paydasına girer. İşlem §2.3'teki gibidir; o haftanın adımlarına sonradan verilen onay ya da ret de haftayı kayıtlı yapar, çocuğun yalnız kendi işareti yapmaz. Süren hafta kayıtsız sayılmaz. İşlem yapılan haftada onaysız gün paydada kalır. Kural rapor, aile sürümü, rutin kartı, rutin analizi, Hazırlık, ilerleme notu ve sayısal hedeflerde aynıdır; bütün dönem kayıtsızsa oran yerine "Kayıt yok" yazar. Ayrıntı'da kayıtsız hafta sayısı verilir.
