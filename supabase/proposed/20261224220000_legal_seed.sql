@@ -668,7 +668,7 @@ Yürürlük tarihi: [TARİH]
 
 > **Merhaba!**
 >
-> Leikki Oyun'da oynarken oyun bazı şeyleri hatırlar: seviyeni, eşyalarını ve ailenin verdiği maceraları.
+> Bu oyunda oynarken oyun bazı şeyleri hatırlar: seviyeni, eşyalarını ve ailenin verdiği maceraları.
 > Bunları oyun çalışsın ve daha iyi olsun diye saklarız; kimseye satmayız.
 > Maceralarını ailen görür; ailen izin verirse bir uzman da görebilir.
 > Bu oyunda sadece ailen seninle konuşabilir; başka kimse sana yazamaz.

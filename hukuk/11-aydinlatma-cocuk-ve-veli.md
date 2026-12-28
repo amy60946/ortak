@@ -11,6 +11,7 @@
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; bildirim hizmeti cümleleri (Apple, Android sürümünde Google), açmadan silmede doğrulama iletisi, Kısım B'ye ebeveyn kapısı cümlesi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 22 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari 32 Ek; araştırma hukuk/surumler/arastirma-2026-12-22.md): 7.3 çocuğa hatırlatma ve ilk açılış izni (sayısız yazım kuralı), 7.1 okuma cihaz içinde (Android'de ağa çıkmayan okuyucu kararı), 4/5/9 hatırlatma kaydı ve 5651 trafik kaydı. Kısım B değişmedi. Koordinatör kararı, Oguz'un 21 Aralık yetkisiyle.
 > 26 Aralık 2026: çocuğa anlık bildirim açık başlar, ebeveyn kapatır (Oguz kararı; `hukuk_notlari` 32 Ek): 5. bölüm amaç satırı ve 7.3. Kısım B değişmedi.
+> 28 Aralık 2026: Kısım B'deki "hatırlar" cümlesi oyundaki metinle aynı yapıldı ("Bu oyunda oynarken …"; oyunun adı cümleden çıktı). Sesli okuma dosyası Oyun penceresinde.
 
 ## Kısaca
 
@@ -142,7 +143,7 @@ Yürürlük tarihi: [TARİH]
 
 > **Merhaba!**
 >
-> Moyo Oyun'da oynarken oyun bazı şeyleri hatırlar: seviyeni, eşyalarını ve ailenin verdiği maceraları.
+> Bu oyunda oynarken oyun bazı şeyleri hatırlar: seviyeni, eşyalarını ve ailenin verdiği maceraları.
 > Bunları oyun çalışsın ve daha iyi olsun diye saklarız; kimseye satmayız.
 > Maceralarını ailen görür; ailen izin verirse bir uzman da görebilir.
 > Bu oyunda sadece ailen seninle konuşabilir; başka kimse sana yazamaz.
