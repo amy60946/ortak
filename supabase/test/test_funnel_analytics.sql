@@ -88,9 +88,9 @@ update auth.users set created_at = tst.n() - interval '20 days' + interval '5 ho
 insert into public.children (id, family_id, name, avatar, user_id, created_at) values
   ('00000000-0000-0000-0000-00000000c0a1', tst.v('f1'), 'Nazlı', 'kedi', '00000000-0000-0000-0000-0000000000c1', tst.n() - interval '20 days' + interval '3 hours');
 insert into public.tasks (id, family_id, title, start_date, created_at)
-  values ('00000000-0000-0000-0000-0000000007a1', tst.v('f1'), 'Dişlerini fırçala', current_date - 20, tst.n() - interval '20 days' + interval '6 hours');
+  values ('00000000-0000-0000-0000-0000000007a1', tst.v('f1'), 'Dişlerini fırçala', public.tr_today() - 20, tst.n() - interval '20 days' + interval '6 hours');
 insert into public.completions (family_id, task_id, child_id, date, status, child_done_at, reviewed_at, reviewed_by, created_at)
-  values (tst.v('f1'), '00000000-0000-0000-0000-0000000007a1', '00000000-0000-0000-0000-00000000c0a1', current_date - 19, 'approved',
+  values (tst.v('f1'), '00000000-0000-0000-0000-0000000007a1', '00000000-0000-0000-0000-00000000c0a1', public.tr_today() - 19, 'approved',
           tst.n() - interval '19 days', tst.n() - interval '18 days', '00000000-0000-0000-0000-0000000000a1', tst.n() - interval '19 days');
 insert into public.activity_days (user_id, app, day)
   values ('00000000-0000-0000-0000-0000000000a1', 'parent', (tst.n() - interval '20 days')::date + 8);
@@ -129,7 +129,7 @@ insert into public.app_events (user_id, app, event, props, occurred_at) values
   ('00000000-0000-0000-0000-0000000000d2', 'clinic', 'membership.cancel_reason', '{"reason":"expensive"}', tst.n() - interval '1 day'),
   ('00000000-0000-0000-0000-0000000000d2', 'clinic', 'membership.cancel_reason', '{"reason":"few_clients"}', tst.n() - interval '1 day');
 insert into public.user_activity (user_id, app, first_seen_at, last_seen_at, last_active_date)
-  values ('00000000-0000-0000-0000-0000000000a2', 'parent', tst.n() - interval '20 days', tst.n() - interval '17 days', current_date - 17);
+  values ('00000000-0000-0000-0000-0000000000a2', 'parent', tst.n() - interval '20 days', tst.n() - interval '17 days', public.tr_today() - 17);
 
 -- Moyo Mercek: d1 bütün adımlar ücretliye kadar, d2 yalnız kayıt
 update public.clinicians set created_at = tst.n() - interval '400 days' where id not in ('00000000-0000-0000-0000-0000000000d1', '00000000-0000-0000-0000-0000000000d2');
@@ -168,16 +168,16 @@ set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 select tst.fails($$select count(*) from public.store_funnel_daily$$, 'ebeveyn App Store tablosunu okuyamaz');
 select tst.fails($$select count(*) from public.kpi_benchmarks$$, 'ebeveyn kıyas tablosunu okuyamaz');
-select tst.fails($$select public.admin_funnel('parent', current_date - 30, current_date)$$, 'admin olmayan huniyi göremez');
-select tst.fails($$select public.admin_subscription_health('parent', current_date - 30, current_date)$$, 'admin olmayan abonelik sağlığını göremez');
+select tst.fails($$select public.admin_funnel('parent', public.tr_today() - 30, public.tr_today())$$, 'admin olmayan huniyi göremez');
+select tst.fails($$select public.admin_subscription_health('parent', public.tr_today() - 30, public.tr_today())$$, 'admin olmayan abonelik sağlığını göremez');
 select tst.fails($$select public.admin_benchmarks()$$, 'admin olmayan kıyası göremez');
 select tst.fails($$select public.funnel_parent_steps(tst.v('f1'))$$, 'iç yardımcı istemciye kapalı');
-select tst.fails($$select * from public.funnel_cohort('parent', current_date - 30, current_date)$$, 'kohort işlevi istemciye kapalı');
+select tst.fails($$select * from public.funnel_cohort('parent', public.tr_today() - 30, public.tr_today())$$, 'kohort işlevi istemciye kapalı');
 select tst.as_user('00000000-0000-0000-0000-0000000000f1');
-select tst.fails($$select public.admin_funnel('parent', current_date - 30, current_date)$$, 'owner iki adımlı doğrulama olmadan göremez');
+select tst.fails($$select public.admin_funnel('parent', public.tr_today() - 30, public.tr_today())$$, 'owner iki adımlı doğrulama olmadan göremez');
 reset role;
 set role anon;
-select tst.fails($$select public.admin_funnel('parent', current_date - 30, current_date)$$, 'anon çağıramaz');
+select tst.fails($$select public.admin_funnel('parent', public.tr_today() - 30, public.tr_today())$$, 'anon çağıramaz');
 reset role;
 select tst.check(not has_function_privilege('anon', 'public.admin_funnel(text, date, date)', 'execute')
              and not has_function_privilege('anon', 'public.admin_funnel_people(text, text, date, date, integer)', 'execute')
@@ -189,10 +189,10 @@ select tst.check(not has_function_privilege('anon', 'public.admin_funnel(text, d
 -- ---------------------------------------------------------------- huni (izleyici okur)
 set role authenticated;
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f3');
-select tst.fails($$select public.admin_funnel('game', current_date - 30, current_date)$$, 'geçersiz ürün');
-select tst.fails($$select public.admin_funnel('parent', current_date, current_date - 1)$$, 'ters tarih aralığı');
-select tst.fails($$select public.admin_funnel('parent', current_date - 400, current_date)$$, 'en çok 1 yıl');
-insert into tst.res values ('p0', public.admin_funnel('parent', current_date - 30, current_date)::jsonb);
+select tst.fails($$select public.admin_funnel('game', public.tr_today() - 30, public.tr_today())$$, 'geçersiz ürün');
+select tst.fails($$select public.admin_funnel('parent', public.tr_today(), public.tr_today() - 1)$$, 'ters tarih aralığı');
+select tst.fails($$select public.admin_funnel('parent', public.tr_today() - 400, public.tr_today())$$, 'en çok 1 yıl');
+insert into tst.res values ('p0', public.admin_funnel('parent', public.tr_today() - 30, public.tr_today())::jsonb);
 select tst.check((tst.r('p0') ->> 'cohort_size')::int = 4, 'kohort: son 30 günde açılan 4 aile');
 select tst.check(tst.r('p0') -> 'store' = 'null'::jsonb, 'App Store verisi yokken store null');
 select tst.check(tst.step('p0', 'store_impression') -> 'count' = 'null'::jsonb and tst.step('p0', 'store_impression') ? 'note',
@@ -221,17 +221,17 @@ select tst.check(tst.r('p0') -> 'kpis' -> 'store_tap_through' = '{"value": null,
 select tst.check(tst.r('p0') -> 'cancel_reasons' = '[]'::jsonb, 'Moyo''da iptal nedeni olayı yok');
 
 -- ---------------------------------------------------------------- App Store verisi (yalnız owner) ve yüzdeler
-select tst.fails($$select public.admin_store_funnel_set('parent', current_date - 1, 1000, 200, 40, 'App Store Connect')$$, 'izleyici yazamaz');
+select tst.fails($$select public.admin_store_funnel_set('parent', public.tr_today() - 1, 1000, 200, 40, 'App Store Connect')$$, 'izleyici yazamaz');
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f2');
-select tst.fails($$select public.admin_store_funnel_set('parent', current_date - 1, 1000, 200, 40, 'App Store Connect')$$, 'destek yazamaz');
+select tst.fails($$select public.admin_store_funnel_set('parent', public.tr_today() - 1, 1000, 200, 40, 'App Store Connect')$$, 'destek yazamaz');
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f1');
-select tst.fails($$select public.admin_store_funnel_set('parent', current_date + 1, 1, 1, 1, 'gelecek gün')$$, 'gelecek gün reddedilir');
-select tst.fails($$select public.admin_store_funnel_set('parent', current_date - 1, -1, 1, 1, 'negatif')$$, 'negatif reddedilir');
+select tst.fails($$select public.admin_store_funnel_set('parent', public.tr_today() + 1, 1, 1, 1, 'gelecek gün')$$, 'gelecek gün reddedilir');
+select tst.fails($$select public.admin_store_funnel_set('parent', public.tr_today() - 1, -1, 1, 1, 'negatif')$$, 'negatif reddedilir');
 select tst.fails($$select public.admin_store_funnel_set('parent', public.tr_today() - 731, 1, 1, 1, 'iki yıldan eski')$$, 'iki yıldan eski gün reddedilir');
-select tst.fails($$select public.admin_store_funnel_set('parent', current_date - 1, 1, 1, 1, '')$$, 'gerekçesiz reddedilir');
-select public.admin_store_funnel_set('parent', current_date - 1, 900, 100, 10, 'App Store Connect');
-select public.admin_store_funnel_set('parent', current_date - 1, 1000, 200, 40, 'App Store Connect düzeltme');   -- üzerine yazar
-insert into tst.res values ('p1', public.admin_funnel('parent', current_date - 30, current_date)::jsonb);
+select tst.fails($$select public.admin_store_funnel_set('parent', public.tr_today() - 1, 1, 1, 1, '')$$, 'gerekçesiz reddedilir');
+select public.admin_store_funnel_set('parent', public.tr_today() - 1, 900, 100, 10, 'App Store Connect');
+select public.admin_store_funnel_set('parent', public.tr_today() - 1, 1000, 200, 40, 'App Store Connect düzeltme');   -- üzerine yazar
+insert into tst.res values ('p1', public.admin_funnel('parent', public.tr_today() - 30, public.tr_today())::jsonb);
 select tst.check(tst.r('p1') -> 'store' = '{"impressions": 1000, "page_views": 200, "downloads": 40}'::jsonb, 'aynı gün üzerine yazıldı (upsert)');
 select tst.check((tst.step('p1', 'store_page_view') ->> 'pct_of_first')::numeric = 20.0 and (tst.step('p1', 'signup') ->> 'pct_of_first')::numeric = 0.4
              and (tst.step('p1', 'signup') ->> 'pct_of_prev')::numeric = 10.0 and not tst.step('p1', 'store_impression') ? 'note',
@@ -239,13 +239,13 @@ select tst.check((tst.step('p1', 'store_page_view') ->> 'pct_of_first')::numeric
 select tst.check(tst.r('p1') -> 'kpis' -> 'store_tap_through' = '{"value": 20.0, "n": 1000}'::jsonb
              and tst.r('p1') -> 'kpis' -> 'store_page_conversion' = '{"value": 20.0, "n": 200}'::jsonb
              and tst.r('p1') -> 'kpis' -> 'download_to_signup' = '{"value": 10.0, "n": 40}'::jsonb, 'App Store kpi''ları {value, n}');
-select tst.check((select count(*) from public.admin_audit_list('config', 'store_funnel:parent:' || (current_date - 1)::text, 10)) = 2, 'iki yazım denetim kaydında');
-select public.admin_store_funnel_set('parent', current_date - 1, null, null, null, 'yanlış gün, sil');
-select tst.check(public.admin_funnel('parent', current_date - 30, current_date)::jsonb -> 'store' = 'null'::jsonb, 'üç değer boşsa gün silinir');
-select public.admin_store_funnel_set('parent', current_date - 1, 1000, 200, 40, 'App Store Connect');
+select tst.check((select count(*) from public.admin_audit_list('config', 'store_funnel:parent:' || (public.tr_today() - 1)::text, 10)) = 2, 'iki yazım denetim kaydında');
+select public.admin_store_funnel_set('parent', public.tr_today() - 1, null, null, null, 'yanlış gün, sil');
+select tst.check(public.admin_funnel('parent', public.tr_today() - 30, public.tr_today())::jsonb -> 'store' = 'null'::jsonb, 'üç değer boşsa gün silinir');
+select public.admin_store_funnel_set('parent', public.tr_today() - 1, 1000, 200, 40, 'App Store Connect');
 
 -- ---------------------------------------------------------------- Moyo Mercek hunisi
-insert into tst.res values ('c0', public.admin_funnel('clinic', current_date - 30, current_date)::jsonb);
+insert into tst.res values ('c0', public.admin_funnel('clinic', public.tr_today() - 30, public.tr_today())::jsonb);
 select tst.check((tst.r('c0') ->> 'cohort_size')::int = 2
              and (select string_agg(s ->> 'key' || '=' || coalesce(s ->> 'count', '-'), ',') from jsonb_array_elements(tst.r('c0') -> 'steps') s)
                  = 'store_impression=-,store_page_view=-,store_download=-,signup=2,survey_done=1,first_invite=1,family_linked=1,first_suggestion=1,active_w2=1,paid=1,renewed=0',
@@ -255,7 +255,7 @@ insert into public.feature_flags (key, enabled, rollout_pct) values ('parent_tra
   on conflict (key) do update set enabled = true, rollout_pct = 100;
 set role authenticated;
 select tst.check((select string_agg(s ->> 'key' || '=' || coalesce(s ->> 'count', '-'), ',')
-                    from jsonb_array_elements(public.admin_funnel('clinic', current_date - 30, current_date)::jsonb -> 'steps') s)
+                    from jsonb_array_elements(public.admin_funnel('clinic', public.tr_today() - 30, public.tr_today())::jsonb -> 'steps') s)
                  = 'store_impression=-,store_page_view=-,store_download=-,signup=2,survey_done=1,first_invite=1,family_linked=1,first_suggestion=1,active_w2=1,paid=1,renewed=0',
                  'ebeveyn eğitimi bayrağı açılsa da adımlar aynı ("İlk Etkin eğitim" yerine ilk rutin önerisi)');
 reset role;
@@ -273,7 +273,7 @@ select tst.check((public.funnel_clinic_steps('00000000-0000-0000-0000-0000000000
                  'atlanan anket: adım yazılır, adı "Karşılama anketi geçildi"');
 set role authenticated;
 select tst.check((select string_agg(s ->> 'key' || '=' || coalesce(s ->> 'count', '-'), ',')
-                    from jsonb_array_elements(public.admin_funnel('clinic', current_date - 30, current_date)::jsonb -> 'steps') s)
+                    from jsonb_array_elements(public.admin_funnel('clinic', public.tr_today() - 30, public.tr_today())::jsonb -> 'steps') s)
                  = 'store_impression=-,store_page_view=-,store_download=-,signup=2,survey_done=2,first_invite=1,family_linked=1,first_suggestion=1,active_w2=1,paid=1,renewed=0',
                  'anketi atlayan uzman huniden kayıtta düşmez, davette kalır');
 reset role;
@@ -285,11 +285,11 @@ select tst.check(tst.r('c0') -> 'kpis' -> 'signup_to_activation' = '{"value": 10
 
 -- ---------------------------------------------------------------- kişi listesi (yalnız owner / support; ad, e-posta, çocuk adı yok)
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f3');
-select tst.fails($$select public.admin_funnel_people('parent', 'child_added', current_date - 30, current_date)$$, 'izleyici kişi listesini göremez');
+select tst.fails($$select public.admin_funnel_people('parent', 'child_added', public.tr_today() - 30, public.tr_today())$$, 'izleyici kişi listesini göremez');
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f4');
-select tst.fails($$select public.admin_funnel_people('parent', 'child_added', current_date - 30, current_date)$$, 'finans kişi listesini göremez');
+select tst.fails($$select public.admin_funnel_people('parent', 'child_added', public.tr_today() - 30, public.tr_today())$$, 'finans kişi listesini göremez');
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f2');
-insert into tst.res values ('pp', public.admin_funnel_people('parent', 'child_added', current_date - 30, current_date)::jsonb);
+insert into tst.res values ('pp', public.admin_funnel_people('parent', 'child_added', public.tr_today() - 30, public.tr_today())::jsonb);
 select tst.check(jsonb_array_length(tst.r('pp')) = 1 and tst.r('pp') -> 0 ->> 'id' = tst.v('f2')::text
              and tst.r('pp') -> 0 ->> 'id_short' = left(tst.v('f2')::text, 8) and tst.r('pp') -> 0 ->> 'kind' = 'family',
                  'destek: çocuk ekleyip kalan aile B (id = aile kimliği, kind family)');
@@ -298,35 +298,35 @@ select tst.check(tst.r('pp') -> 0 ->> 'last_screen' = 'screen.family' and tst.r(
 select tst.check(not (tst.r('pp') -> 0 ?| array['email', 'name', 'nickname', 'child_name', 'children', 'parents'])
              and tst.r('pp')::text not like '%example.com%' and tst.r('pp')::text not like '%Efe%' and tst.r('pp')::text not like '%Anne%',
                  'kişi listesinde e-posta, ad, çocuk adı yok');
-select tst.check(public.admin_funnel_people('parent', 'store_download', current_date - 30, current_date)::jsonb = '[]'::jsonb, 'App Store adımı kişi bazında değil');
-select tst.fails($$select public.admin_funnel_people('parent', 'paid', current_date - 30, current_date)$$, 'Moyo ücretsizken ücretli adım yok');
-select tst.fails($$select public.admin_funnel_people('parent', 'trial_end', current_date - 30, current_date)$$, 'deneme adımı yok');
+select tst.check(public.admin_funnel_people('parent', 'store_download', public.tr_today() - 30, public.tr_today())::jsonb = '[]'::jsonb, 'App Store adımı kişi bazında değil');
+select tst.fails($$select public.admin_funnel_people('parent', 'paid', public.tr_today() - 30, public.tr_today())$$, 'Moyo ücretsizken ücretli adım yok');
+select tst.fails($$select public.admin_funnel_people('parent', 'trial_end', public.tr_today() - 30, public.tr_today())$$, 'deneme adımı yok');
 -- ödeme kısıtı açılırsa (ileride ücretli özellik) Moyo'nun ücretli adımları geri gelir
 reset role;
 update public.app_config set value = value || '{"enforce": true}' where key = 'billing';
 set role authenticated;
-insert into tst.res values ('p2', public.admin_funnel('parent', current_date - 30, current_date)::jsonb);
+insert into tst.res values ('p2', public.admin_funnel('parent', public.tr_today() - 30, public.tr_today())::jsonb);
 select tst.check((select string_agg(s ->> 'key', ',') from jsonb_array_elements(tst.r('p2') -> 'steps') s)
                  = 'store_impression,store_page_view,store_download,signup,email_verified,child_added,game_linked,first_routine,first_done,first_approved,active_d7,paid,renewed'
              and (tst.step('p2', 'paid') ->> 'count')::int = 1 and (tst.step('p2', 'renewed') ->> 'count')::int = 0
              and (tst.step('p2', 'renewed') ->> 'pct_of_prev')::numeric = 0, 'ödeme kısıtı açıkken: ücretli 1, yenileme 0');
 select tst.check((tst.drop_('p2', 'paid') ->> 'lost')::int = 1 and tst.drop_('p2', 'paid') -> 'top_exits' -> 0 ->> 'screen' = 'screen.paywall'
              and tst.drop_('p2', 'renewed') is null, 'ücretli olup yenilemeyen A; son adımda düşüş yok');
-select tst.check(jsonb_array_length(public.admin_funnel_people('parent', 'paid', current_date - 30, current_date)::jsonb) = 1
-             and jsonb_array_length(public.admin_funnel_people('parent', 'renewed', current_date - 30, current_date)::jsonb) = 0, 'ücretli kalan A, yenileyen yok');
+select tst.check(jsonb_array_length(public.admin_funnel_people('parent', 'paid', public.tr_today() - 30, public.tr_today())::jsonb) = 1
+             and jsonb_array_length(public.admin_funnel_people('parent', 'renewed', public.tr_today() - 30, public.tr_today())::jsonb) = 0, 'ücretli kalan A, yenileyen yok');
 reset role;
 update public.app_config set value = value || '{"enforce": false}' where key = 'billing';
 set role authenticated;
-select tst.fails($$select public.admin_funnel_people('parent', 'survey_done', current_date - 30, current_date)$$, 'öteki ürünün adımı reddedilir');
-select tst.check(public.admin_funnel_people('clinic', 'signup', current_date - 30, current_date)::jsonb -> 0 ->> 'kind' = 'user'
-             and public.admin_funnel_people('clinic', 'signup', current_date - 30, current_date)::jsonb -> 0 ->> 'id' = '00000000-0000-0000-0000-0000000000d2'
-             and public.admin_funnel_people('clinic', 'signup', current_date - 30, current_date)::jsonb -> 0 ->> 'state' = 'trial',
+select tst.fails($$select public.admin_funnel_people('parent', 'survey_done', public.tr_today() - 30, public.tr_today())$$, 'öteki ürünün adımı reddedilir');
+select tst.check(public.admin_funnel_people('clinic', 'signup', public.tr_today() - 30, public.tr_today())::jsonb -> 0 ->> 'kind' = 'user'
+             and public.admin_funnel_people('clinic', 'signup', public.tr_today() - 30, public.tr_today())::jsonb -> 0 ->> 'id' = '00000000-0000-0000-0000-0000000000d2'
+             and public.admin_funnel_people('clinic', 'signup', public.tr_today() - 30, public.tr_today())::jsonb -> 0 ->> 'state' = 'trial',
                  'Mercek: kayıtta kalan uzman (kind user, durum trial)');
-select tst.check(jsonb_array_length(public.admin_funnel_people('parent', 'signup', current_date - 30, current_date, 1)::jsonb) = 1, 'limit');
+select tst.check(jsonb_array_length(public.admin_funnel_people('parent', 'signup', public.tr_today() - 30, public.tr_today(), 1)::jsonb) = 1, 'limit');
 
 -- ---------------------------------------------------------------- abonelik sağlığı
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f3');
-insert into tst.res values ('h', public.admin_subscription_health('parent', current_date - 30, current_date)::jsonb);
+insert into tst.res values ('h', public.admin_subscription_health('parent', public.tr_today() - 30, public.tr_today())::jsonb);
 select tst.check((tst.r('h') ->> 'active_paid')::int = 2 and (tst.r('h') ->> 'in_trial')::int = 1 and (tst.r('h') ->> 'trials_started')::int = 3
              and (tst.r('h') ->> 'trials_ended')::int = 2 and (tst.r('h') ->> 'trial_to_paid_pct')::numeric = 50.0,
                  'Moyo: 2 aktif ücretli (A aylık, E yıllık ek sürede), 1 denemede (C), deneme biten 2''den 1''i ücretli');
@@ -342,7 +342,7 @@ select tst.check((select bool_and(extract(isodow from (w ->> 'week')::date) = 1 
                     from jsonb_array_elements(tst.r('h') -> 'weekly') w)
              and (select sum((w ->> 'paid')::int) from jsonb_array_elements(tst.r('h') -> 'weekly') w) = 2
              and (select sum((w ->> 'churned')::int) from jsonb_array_elements(tst.r('h') -> 'weekly') w) = 2, 'haftalar pazartesi (YYYY-MM-DD), toplamlar tutarlı');
-insert into tst.res values ('hc', public.admin_subscription_health('clinic', current_date - 30, current_date)::jsonb);
+insert into tst.res values ('hc', public.admin_subscription_health('clinic', public.tr_today() - 30, public.tr_today())::jsonb);
 select tst.check((tst.r('hc') ->> 'active_paid')::int = 1 and (tst.r('hc') ->> 'mrr_try')::numeric = 1199.99 and (tst.r('hc') ->> 'in_trial')::int = 1
              and tst.r('hc') -> 'kpis' -> 'signup_to_paid' = '{"value": 50.0, "n": 2}'::jsonb and not (tst.r('hc') -> 'kpis' ? 'trial_to_paid')
              and (select (p ->> 'active')::int from jsonb_array_elements(tst.r('hc') -> 'by_plan') p where p ->> 'plan' = 'solo_monthly') = 1,

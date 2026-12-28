@@ -43,7 +43,7 @@ insert into public.children (id, family_id, name, avatar) values ('00000000-0000
 select tst.as_user('00000000-0000-0000-0000-0000000000a2');
 insert into public.children (id, family_id, name, avatar) values ('00000000-0000-0000-0000-00000000cb01', public.my_family_id(), 'Kurban', 'kedi');
 insert into public.tasks (id, family_id, title, start_date, recurring, requires_review) values
-  ('00000000-0000-0000-0000-000000007b01', public.my_family_id(), 'Diş', current_date - 30, true, false);
+  ('00000000-0000-0000-0000-000000007b01', public.my_family_id(), 'Diş', public.tr_today() - 30, true, false);
 insert into public.task_assignments (task_id, child_id, family_id, difficulty, coins) values
   ('00000000-0000-0000-0000-000000007b01', '00000000-0000-0000-0000-00000000cb01', public.my_family_id(), 'easy', 10);
 insert into tst.kv select 'victim_code', code from public.create_invite_code('child', '00000000-0000-0000-0000-00000000cb01');
@@ -115,17 +115,17 @@ select tst.check((public.child_me() ->> 'balance')::int = 5 and (public.child_me
 
 -- Kurban çocuğun cihazı: tarih hilesi
 select tst.as_user('00000000-0000-0000-0000-0000000000c2');
-select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007b01', current_date - 2, 'pending')$$, 'iki gün önceki görev işaretlenemez');
-select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007b01', current_date + 2, 'pending')$$, 'iki gün sonraki görev işaretlenemez');
+select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007b01', public.tr_today() - 2, 'pending')$$, 'iki gün önceki görev işaretlenemez');
+select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007b01', public.tr_today() + 2, 'pending')$$, 'iki gün sonraki görev işaretlenemez');
 select tst.fails($$insert into public.completions (family_id, task_id, child_id, date, status)
-  values (public.my_any_family_id(), '00000000-0000-0000-0000-000000007b01', public.my_child_id(), current_date - 10, 'approved')$$, 'çocuk tamamlamayı doğrudan yazamaz');
+  values (public.my_any_family_id(), '00000000-0000-0000-0000-000000007b01', public.my_child_id(), public.tr_today() - 10, 'approved')$$, 'çocuk tamamlamayı doğrudan yazamaz');
 
 -- Saldırgan ebeveyn: başka aileye dokunamaz, yetki alanları yazılamaz
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 select tst.fails($$update public.profiles set family_id = tst.v('victim_fid')::uuid where id = auth.uid()$$, 'ebeveyn family_id yazamaz');
 select tst.fails($$update public.families set trial_started_at = now() + interval '10 years'$$, 'ebeveyn deneme başlangıcını yazamaz');
 select tst.fails($$insert into public.family_subscriptions (family_id, plan) values (public.my_family_id(), 'premium')$$, 'ebeveyn kendine premium yazamaz');
-select tst.fails($$select public.review_completion('00000000-0000-0000-0000-000000007b01', '00000000-0000-0000-0000-00000000cb01', current_date, 'approved')$$, 'başka ailenin görevini onaylayamaz');
+select tst.fails($$select public.review_completion('00000000-0000-0000-0000-000000007b01', '00000000-0000-0000-0000-00000000cb01', public.tr_today(), 'approved')$$, 'başka ailenin görevini onaylayamaz');
 select tst.fails($$select public.deduct_sun_stones('00000000-0000-0000-0000-00000000cb01', 1)$$, 'başka ailenin çocuğundan taş düşemez');
 select tst.fails($$select public.unlink_child_device('00000000-0000-0000-0000-00000000cb01')$$, 'başka ailenin cihaz bağlantısını kesemez');
 select tst.fails($$select public.weekly_goal('00000000-0000-0000-0000-00000000cb01')$$, 'başka ailenin haftalık hedefini okuyamaz');
