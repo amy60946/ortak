@@ -9,6 +9,9 @@ begin
   if not public.family_link_active(p_link_id) then raise exception 'link_not_active' using errcode = '42501'; end if;
   select * into l from public.clinic_links where id = p_link_id;
   perform pg_advisory_xact_lock(hashtextextended('slot:' || l.clinic_id::text, 0));
+  -- sıra beklerken klinik aileyi başka uzmana geçirmiş ya da paylaşım bitmiş olabilir: denetlenen ve yazılan uzman aynı olmalı
+  select * into l from public.clinic_links where id = p_link_id and status = 'active' for share;
+  if not found then raise exception 'link_not_active' using errcode = '42501'; end if;
   if not exists (select 1 from json_array_elements(public.family_booking_slots(p_link_id)) e
                  where (e ->> 'starts_at')::timestamptz = p_starts_at) then
     raise exception 'slot_not_available' using errcode = '22023';

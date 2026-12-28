@@ -66,7 +66,11 @@ select tst.fails($$select public.family_suggestions_accept(jsonb_build_array(jso
 select tst.check(public.family_suggestions_accept(jsonb_build_array(jsonb_build_object('suggestion_id', tst.u('505'), 'task', '{"reminder": "08:15"}'::jsonb),
   jsonb_build_object('suggestion_id', tst.u('506')), jsonb_build_object('suggestion_id', tst.u('507')))) = 3, 'üç değişiklik');
 select tst.check(((tst.task('701')).reminder)::text like '08:15%' and (tst.task('701')).title = 'Var olan 701' and (tst.task('702')).end_date = public.tr_today() and tst.task('703') is null, 'değişiklikler uygulandı');
-select tst.check(tst.st('505') = 'accepted:-' and tst.st('506') = 'accepted:-', 'değişiklik kararı yazıldı');
+select tst.check(tst.st('505') = 'accepted:-' and tst.st('506') = 'accepted:-' and tst.st('507') = 'accepted:-', 'değişiklik kararı yazıldı; silinen rutinin kararı da uzmanda durur');
+select tst.check(public.family_suggestions_accept(jsonb_build_array(jsonb_build_object('suggestion_id', tst.u('507')))) = 0, 'silinen rutinin isteği yeniden gelirse zararsız');
+select tst.fails($$select public.family_suggestions_accept(jsonb_build_array(tst.kabul('504', '804', 'Atamasız') || '{"children": []}'))$$, 'çocuğa atanmayan rutin kabul sayılmaz');
+select tst.fails($$select public.family_suggestions_accept(jsonb_build_array(tst.kabul('504', '804', 'Kardeşe') || jsonb_build_object('children', jsonb_build_array(jsonb_build_object('child_id', tst.u('c02'), 'difficulty', 'easy', 'coins', 5)))))$$, 'yalnız kardeşe atanan rutin kabul sayılmaz');
+select tst.check(tst.st('504') = 'pending:-' and tst.task('804') is null, 'atamasız kabul geri alındı');
 
 -- 5. Sınırlar: taslak, yabancı aile, boş, yinelenen, oturumsuz
 select tst.fails($$select public.family_suggestions_accept(jsonb_build_array(tst.kabul('508', '808', 'Taslak')))$$, 'taslak öneri aileye görünmez');
@@ -90,6 +94,8 @@ select tst.fails($$select public.family_links_revoke(array[tst.u('b01'), null])$
 select tst.check(public.family_links_revoke(array[tst.u('b01'), tst.u('b02'), tst.u('b01')]) = 2 and tst.links() = 'b01:revoked,b02:revoked,b0e:active', 'iki çocuk birlikte ayrıldı');
 select tst.check(public.family_links_revoke(array[tst.u('b01'), tst.u('b02')]) = 0, 'tekrar zararsız');
 reset role;
+-- bekleyen değişiklik önerisi hedefsiz kalamaz; rutin silinince birlikte gider
+select tst.fails($$update public.clinic_task_suggestions set status = 'pending' where id = tst.u('507')$$, 'hedefi olmayan değişiklik önerisi yeniden beklemeye alınamaz');
 select tst.check((select count(*) = 2 from public.clinic_links where revoked_by = tst.u('a01') and revoked_at is not null), 'kimin ayırdığı yazıldı');
 
 set role anon;

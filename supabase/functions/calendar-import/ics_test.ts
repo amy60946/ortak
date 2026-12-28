@@ -80,6 +80,7 @@ test('hafta içi her gün (DAILY + BYDAY) hafta sonunu göstermez', () => {
 test('çok büyük ya da bozuk takvim işlevi oyalamaz', () => {
   const t0 = Date.now();
   for (const kural of ['FREQ=DAILY', 'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU', 'FREQ=MONTHLY;COUNT=99999999', 'FREQ=YEARLY;BYMONTHDAY=30', 'FREQ=DAILY;INTERVAL=1000000000', 'FREQ=DAILY;INTERVAL=0'])
-    assert.ok(say(Array.from({ length: 1500 }, (_, i) => seri(':19700101T090000Z', kural, 'u' + i)).join('')).length <= 1000);
+    try { assert.ok(say(Array.from({ length: 1500 }, (_, i) => seri(':19700101T090000Z', kural, 'u' + i)).join('')).length <= 1000); }
+    catch (e) { assert.match(String(e), /too_many_repeats/); }   // yarım liste yerine açık hata
   assert.ok(Date.now() - t0 < 20000, `süre ${Date.now() - t0} ms`);
 });

@@ -159,7 +159,9 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
     const until = untilP ?? Infinity;
     const byday = (r.rrule.BYDAY || '').split(',').map((x) => DAYS[x.replace(/^[+-]?\d+/, '').toUpperCase()]).filter((x, i, a) => x !== undefined && a.indexOf(x) === i);
     if (freq === 'DAILY' && byday.length && interval === 1) freq = 'WEEKLY';   // "hafta içi her gün" (FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR)
-    if (freq === 'YEARLY') { freq = 'MONTHLY'; interval *= 12; }
+    const months = (r.rrule.BYMONTH || '').split(',').map(Number).filter((m) => m >= 1 && m <= 12);
+    const years = freq === 'YEARLY' && months.length ? interval : 0;   // "her yıl ocak ve temmuzda": aylar tek tek gezilir, yalnız seçilenler sayılır
+    if (freq === 'YEARLY') { freq = 'MONTHLY'; interval = years ? 1 : interval * 12; }
     const wait = fromMs - r.dur - r.start;   // dönemin başına kalan süre; öncesindeki örnekler yalnız sayılır
     let n = 0;
     const emit = (t: number) => {
@@ -199,6 +201,7 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
       for (let i = first; !stop; i += interval) {
         const base = new Date(Date.UTC(p.y, p.mo - 1 + i, 1));
         if (!(base.getTime() <= hardStop + DAY) || ++steps > MAX_STEPS) break;
+        if (months.length && (!months.includes(base.getUTCMonth() + 1) || (years && (base.getUTCFullYear() - p.y) % years))) continue;
         const dim = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
         const firstDow = base.getUTCDay();
         const days = nth.length
@@ -218,6 +221,8 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
       push(r, r.start);   // desteklenmeyen tekrar: yalnız ilk örnek
     }
   }
+  // yarım liste kaydedilirse listede olmayan etkinlikler silinir: hata verilir, önceki aktarım durur
+  if (steps > MAX_STEPS) throw new Error('too_many_repeats');
   return out.sort((a, b) => a.start.localeCompare(b.start));
 }
 

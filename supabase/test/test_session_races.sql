@@ -30,7 +30,8 @@ insert into public.clinic_availability (clinic_id, clinician_id, weekday, start_
 -- 1. Randevu alınırken kliniğin saat kilidi tutulur; aynı saat ikinci kez verilmez
 select tst.as_user(tst.u(2));
 insert into tst.kv select 'slot', public.family_booking_slots(tst.u(22)) -> 0 ->> 'starts_at';
-select tst.check((select v from tst.kv where k = 'slot') is not null, 'boş saat var');
+insert into tst.kv select 'slot2', public.family_booking_slots(tst.u(22)) -> 7 ->> 'starts_at';
+select tst.check((select count(v) from tst.kv where k in ('slot', 'slot2')) = 2, 'boş saat var');
 do $$
 declare s timestamptz := (select v::timestamptz from tst.kv where k = 'slot'); v uuid;
 begin
@@ -56,4 +57,16 @@ insert into public.rewards (id, family_id, title, cost) select tst.u(30), family
 insert into public.clinic_sessions (id, clinic_id, clinician_id, link_id, starts_at, duration_min, status, visible_to_family, offer_expires_at, created_by)
   select tst.u(40), clinic_id, tst.u(1), id, now() + interval '9 days', 45, 'offered', true, now() + interval '1 day', tst.u(1) from public.clinic_links where id = tst.u(22);
 select tst.check(public.stone_balance(tst.u(12)) = 10, 'tek ödüllük Güneş Taşı');
+-- aynı ailedeki iki ebeveyn (4 ve 5), geçecekleri iki aile (6 ve 7)
+insert into auth.users (id, is_anonymous, email, raw_user_meta_data) select tst.u(n), false, 'veli' || n || '@example.com', '{"nickname":"Veli"}' from generate_series(4, 7) n;
+update public.profiles set family_id = (select family_id from public.profiles where id = tst.u(4)) where id = tst.u(5);
+insert into public.children (id, family_id, name, avatar) select tst.u(14), family_id, 'Çocuk', 'bear' from public.profiles where id = tst.u(4);
+insert into public.invite_codes (code, family_id, kind, created_by, expires_at) select v.k, p.family_id, 'parent', p.id, now() + interval '1 hour' from (values ('AAAAA6', 6), ('AAAAA7', 7)) v(k, n) join public.profiles p on p.id = tst.u(v.n);
+-- ailenin kaydettiği iki davranış ve yanıt bekleyen randevu değişikliği isteği
+insert into public.clinic_target_behaviors (id, clinic_id, link_id, title, parent_logging, log_type, log_types, created_by)
+  select tst.u(x), clinic_id, id, 'Davranış ' || x, true, 'frequency', array['frequency'], tst.u(1) from public.clinic_links, (values (60), (61)) v(x) where id = tst.u(22);
+insert into public.clinic_sessions (id, clinic_id, clinician_id, link_id, starts_at, duration_min, status, visible_to_family, created_by)
+  select tst.u(41), clinic_id, tst.u(1), id, now() + interval '12 days', 45, 'planned', true, tst.u(1) from public.clinic_links where id = tst.u(23);
+insert into public.clinic_session_requests (id, session_id, clinic_id, family_id, options, status, expires_at, created_by)
+  select tst.u(42), tst.u(41), clinic_id, family_id, '[]', 'pending', now() + interval '1 day', tst.u(3) from public.clinic_links where id = tst.u(23);
 select 'SEANS YARIŞ TESTLERİ GEÇTİ' as sonuc;

@@ -227,6 +227,7 @@ select tst.fails($$select public.admin_store_funnel_set('parent', current_date -
 select tst.as_mfa('00000000-0000-0000-0000-0000000000f1');
 select tst.fails($$select public.admin_store_funnel_set('parent', current_date + 1, 1, 1, 1, 'gelecek gün')$$, 'gelecek gün reddedilir');
 select tst.fails($$select public.admin_store_funnel_set('parent', current_date - 1, -1, 1, 1, 'negatif')$$, 'negatif reddedilir');
+select tst.fails($$select public.admin_store_funnel_set('parent', public.tr_today() - 731, 1, 1, 1, 'iki yıldan eski')$$, 'iki yıldan eski gün reddedilir');
 select tst.fails($$select public.admin_store_funnel_set('parent', current_date - 1, 1, 1, 1, '')$$, 'gerekçesiz reddedilir');
 select public.admin_store_funnel_set('parent', current_date - 1, 900, 100, 10, 'App Store Connect');
 select public.admin_store_funnel_set('parent', current_date - 1, 1000, 200, 40, 'App Store Connect düzeltme');   -- üzerine yazar

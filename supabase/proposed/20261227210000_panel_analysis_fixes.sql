@@ -416,7 +416,7 @@ declare
   old jsonb;
 begin
   if p_product is null or p_product not in ('parent', 'clinic') then raise exception 'Geçersiz ürün (parent / clinic)'; end if;
-  if p_day is null or p_day > (now() at time zone 'Europe/Istanbul')::date or p_day < current_date - 730 then raise exception 'Gün bugünden ileri ya da 2 yıldan eski olamaz'; end if;
+  if p_day is null or p_day > (now() at time zone 'Europe/Istanbul')::date or p_day < (now() at time zone 'Europe/Istanbul')::date - 730 then raise exception 'Gün bugünden ileri ya da 2 yıldan eski olamaz'; end if;
   if p_impressions < 0 or p_page_views < 0 or p_downloads < 0 then raise exception 'Değerler negatif olamaz'; end if;
   if char_length(trim(coalesce(p_reason, ''))) < 3 then raise exception 'Gerekçe yaz (en az 3 harf)'; end if;
   select to_jsonb(s) - 'updated_by' into old from public.store_funnel_daily s where s.product = p_product and s.day = p_day;
@@ -495,8 +495,8 @@ begin
       bh as (select o.*, max(o.p) filter (where o.p <= 0.05 * o.rn / o.c) over () as crit from o)
       select bh.* from bh where bh.p <= bh.crit and bh.j ->> 'size' = 'clear' and bh.j ->> 'tone' = case p_rule when 'trend_down' then 'bad' else 'good' end and (bh.j ->> 'reach')::integer >= mn / 5 * 5
          -- tek haftalık bozulma week_break'te; "Yapamam" artışı tamamlama düşüşünün öteki yüzü
-         and not (p_rule = 'trend_down' and coalesce((bh.j -> 'week' ->> 'out')::boolean, false) and (bh.j ->> 'people')::integer >= mn / 5 * 5
-                   and exists (select 1 from public.insight_rules u where u.key = 'week_break' and u.enabled)
+         and not (p_rule = 'trend_down' and coalesce((bh.j -> 'week' ->> 'out')::boolean, false)
+                   and exists (select 1 from public.insight_rules u where u.key = 'week_break' and u.enabled and (bh.j ->> 'people')::integer >= greatest(u.min_n, k) / 5 * 5)
                    and exists (select 1 from public.analysis_goals() q where q.metric = bh.metric and ((bh.j -> 'week' ->> 'value')::numeric < (bh.j -> 'week' ->> 'low')::numeric) = (q.better = 'up')))
          and not (bh.metric = 'declined_rate' and exists (select 1 from bh o where o.metric = 'routine_rate' and o.j ->> 'size' = 'clear' and o.j ->> 'tone' = bh.j ->> 'tone'))
     loop
@@ -880,14 +880,15 @@ begin
                   'using', case when b.p >= k and q.did >= k then round(100.0 * q.did / b.p) end,                      -- Moyo'ya giren ailelerin yüzde kaçında en az bir rutin yapıldı
                   'per', case when q.did >= k then round(q.nin / q.did, 1) end,                                          -- yapan aile başına yapılan rutin
                   'rate', case when q.p >= k then round(100 * q.n / nullif(q.d, 0)) end,                               -- tamamlama
-                  'adding', case when b.p >= k and c.p >= k then round(100.0 * least(c.p, b.p) / b.p) end,              -- yeni rutin ekleyen aile
+                  'adding', case when b.p >= k and c.p >= k then round(100.0 * c.p / b.p) end,                          -- yeni rutin ekleyen aile (o hafta Moyo'ya girenlerden)
                   'approving', case when b.p >= k and a.p >= k then round(100.0 * least(a.p, b.p) / b.p) end) order by g.w)   -- onaylayan aile
                  from generate_series(0, 11) g(w)
                  left join (select x.w - h + 12 as w, count(*) as p from pg_temp.ua x where x.w >= h - 12 group by 1) b on b.w = g.w
                  left join (select r.w - h + 12 as w, count(distinct r.who) as p, count(distinct r.who) filter (where r.n > 0 and x.who is not null) as did, sum(r.n) as n, sum(r.d) as d, sum(r.n) filter (where x.who is not null) as nin
                               from pg_temp.rf r left join pg_temp.ua x on x.who = r.who and x.w = r.w where r.w >= h - 12 group by 1) q on q.w = g.w
                  left join (select ((t.created_at at time zone tz)::date - w0) / 7 as w, count(distinct t.family_id) as p from public.tasks t
-                             where (t.created_at at time zone tz)::date between w0 and p_to and t.family_id in (select x.who from pg_temp.ua x) group by 1) c on c.w = g.w
+                             join pg_temp.ua x on x.who = t.family_id and x.w = h - 12 + ((t.created_at at time zone tz)::date - w0) / 7
+                             where (t.created_at at time zone tz)::date between w0 and p_to group by 1) c on c.w = g.w
                  left join (select u.w - h + 12 as w, count(distinct u.who) as p from pg_temp.uk u where u.key in ('approve', 'parent_done') and u.w >= h - 12 group by 1) a on a.w = g.w));
   -- konu satırları: 10 aileden az konu "Konusu bulunamayan"a katılır
   update pg_temp.rf r set topic = 'other' where r.topic <> 'other' and r.topic not in (select q.topic from pg_temp.rf q where q.w >= w1 group by 1 having count(distinct q.who) >= k);

@@ -22,4 +22,14 @@ yaris 'Güneş Taşı bir kez harcanır' 02 "select public.give_reward(tst.u(12)
   "select public.stone_balance(tst.u(12))" 3
 yaris 'teklifin ikinci yanıtı birincisini ezmez' 02 "select public.family_offer_respond(tst.u(40), true)" 02 "select public.family_offer_respond(tst.u(40), false)" \
   "select status from public.clinic_sessions where id = tst.u(40)" planned
+yaris 'iki ebeveyn aynı anda ayrılınca çocuklar silinmez' 04 "select public.join_family('AAAAA6')" 05 "select public.join_family('AAAAA7')" \
+  "select count(*) from public.children where id = tst.u(14)" 1
+yaris '"olmadı" işaretinden sonra gelen kayıt işareti kaldırır' 02 "select public.family_behavior_none(tst.u(22), tst.u(60))" 02 "select public.family_incident_report(tst.u(22), tst.u(60), p_count => 1)" \
+  "select (select count(*) from public.behavior_none_days where behavior_id = tst.u(60)) || '/' || (select count(*) from public.behavior_incidents where behavior_id = tst.u(60))" 0/1
+yaris 'kayıt varken "olmadı" denemez' 02 "select public.family_incident_report(tst.u(22), tst.u(61), p_count => 1)" 02 "select public.family_behavior_none(tst.u(22), tst.u(61))" \
+  "select (select count(*) from public.behavior_none_days where behavior_id = tst.u(61)) || '/' || (select count(*) from public.behavior_incidents where behavior_id = tst.u(61))" 0/1
+yaris 'uzmanın yanıtı geri çekmeyle ezilmez' 01 "select public.clinic_session_request_answer(tst.u(42), 'keep')" 03 "select public.family_session_change_withdraw(tst.u(42))" \
+  "select status from public.clinic_session_requests where id = tst.u(42)" kept
+yaris 'paylaşım biterken randevu alınmaz' 03 "select public.revoke_clinic_link(tst.u(23))" 03 "select public.family_book_slot(tst.u(23), (select v::timestamptz from tst.kv where k = 'slot2'))" \
+  "select count(*) from public.clinic_sessions where link_id = tst.u(23) and starts_at = (select v::timestamptz from tst.kv where k = 'slot2')" 0
 echo "TAMAM: eş zamanlı istek denemeleri geçti"
