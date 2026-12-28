@@ -93,6 +93,7 @@ select tst.fails($$select public.clinic_kept_export((select v::uuid from tst.kv 
 select tst.fails('select * from public.clinic_kept_records', '3: tablo istemciye kapalı');
 select tst.fails('select * from public.clinic_kept_notices', '3: e-posta kuyruğu istemciye kapalı');
 select tst.fails('select public.clinic_kept_run()', '3: zamanlı iş istemciye kapalı');
+select tst.fails('select public.clinic_kept_prune()', '3: süresi dolanı silme istemciye kapalı');
 select tst.fails('select * from public.clinic_kept_notice_take(10)', '3: e-posta sahiplenme istemciye kapalı');
 select tst.as_user('00000000-0000-0000-0000-0000000000d2');
 select tst.in_clinic((select v::uuid from tst.kv where k = 'klinik'));
@@ -137,12 +138,25 @@ do $$ begin if (select v from tst.kv where k = 'kayit_tablosu') = 'false' then d
 
 -- 4. Bildirim: her alıcıya bir kez; çocuk adı yok; e-posta kuyruğu
 select tst.as_user(null);
+-- 4a. bir alıcının bildirimi hata verirse ötekiler sürer, süresi dolanın silinmesi geri alınmaz
+create function tst.bildirim_hatasi() returns trigger language plpgsql as $$ begin raise exception 'deneme hatası'; end $$;
+create trigger tst_bildirim_hatasi before insert on public.notifications for each row
+  when (new.user_id = '00000000-0000-0000-0000-0000000000d2' and new.kind = 'records_kept') execute function tst.bildirim_hatasi();
+insert into public.clinic_kept_records (clinic_id, link_id, reason, deleted_at, keep_until)
+  select v::uuid, '00000000-0000-0000-0000-0000000011af', 'family_deleted', now() - interval '31 days', now() - interval '1 day' from tst.kv where k = 'klinik';
+select tst.check((public.clinic_kept_run() ->> 'hata')::int = 1, '4a: hata veren tek kayıt sayılır');
+select tst.check((select count(*) from public.notifications where kind = 'records_kept') = 2
+                 and (select count(*) from public.clinic_kept_records where first_notice_at is null and keep_until > now()) = 1, '4a: ötekilerin bildirimi yazıldı, hata vereninki sonraya kaldı');
+select tst.check(public.clinic_kept_prune() = 1, '4a: süresi dolan bir kopya silindi');
+select tst.check(not exists (select 1 from public.clinic_kept_records where keep_until <= now()), '4a: süresi dolan kopya kalmadı');
+drop trigger tst_bildirim_hatasi on public.notifications;
 select public.clinic_kept_run();
 select tst.check((select count(*) from public.notifications where kind = 'records_kept' and user_id = '00000000-0000-0000-0000-0000000000d1') = 3,
                  '4: sahibe üç bildirim');
 select tst.check((select count(*) from public.notifications where kind = 'records_kept' and user_id = '00000000-0000-0000-0000-0000000000d2') = 1,
                  '4: erişimli üyeye yalnız kendi kaydı');
 select tst.check(not exists (select 1 from public.notifications where kind = 'records_kept' and (title || body) ~ '(Nazlı|Efe|Can)'), '4: bildirimde çocuk adı yok');
+select tst.check((select bool_and(body like 'O çocuk için tuttuğun notlar 30 gün daha salt okunur açık;%') from public.notifications where kind = 'records_kept'), '4: yeni silmede 30 gün yazar');
 select tst.check((select count(*) from public.clinic_kept_notices where stage = 'first') = 4, '4: dört ilk e-posta kuyrukta');
 select public.clinic_kept_run();
 select tst.check((select count(*) from public.notifications where kind = 'records_kept') = 4, '4: ikinci çalıştırma yinelemez');
@@ -152,6 +166,9 @@ update public.clinic_kept_records set deleted_at = now() - interval '28 days', k
 select public.clinic_kept_run();
 select tst.check((select count(*) from public.notifications where kind = 'records_kept' and data ->> 'last' = 'true') = 1
                  and (select count(*) from public.clinic_kept_notices where stage = 'last') = 1, '4: bitime 3 gün kala tek son bildirim');
+select tst.check((select body from public.notifications where kind = 'records_kept' and data ->> 'last' = 'true')
+                 = (select case reason when 'child_deleted' then 'Çocuk profilini' else 'Hesabını' end || ' silen bir aileye ait notların 3 gün sonra silinecek; saklaman gerekenleri şimdi al.'
+                      from public.clinic_kept_records where id = (select v::uuid from tst.kv where k = 'kopya')), '4: son bildirim silmenin nedenini doğru söyler');
 select public.clinic_kept_run();
 select tst.check((select count(*) from public.notifications where kind = 'records_kept' and data ->> 'last' = 'true') = 1, '4: son bildirim yinelenmez');
 
@@ -171,7 +188,7 @@ reset role;
 -- 6. Süre dolunca silinir; okuma null; e-postası düşer
 update public.clinic_kept_records set deleted_at = now() - interval '31 days', keep_until = now() - interval '1 day'
  where id = (select v::uuid from tst.kv where k = 'kopya');
-select public.clinic_kept_run();
+select public.clinic_kept_prune();
 select tst.check(not exists (select 1 from public.clinic_kept_records where id = (select v::uuid from tst.kv where k = 'kopya'))
                  and not exists (select 1 from public.clinic_kept_notices where kept_id = (select v::uuid from tst.kv where k = 'kopya')),
                  '6: süresi dolan kopya ve e-postaları silindi');
@@ -186,6 +203,11 @@ insert into public.clinic_links (id, clinic_id, clinician_id, family_id, child_i
     from (values ('00000000-0000-0000-0000-0000000011a4'::uuid, '00000000-0000-0000-0000-00000000c004'::uuid),
                  ('00000000-0000-0000-0000-0000000011a5'::uuid, '00000000-0000-0000-0000-00000000c005'::uuid)) x(id, child)
     join public.children c on c.id = x.child cross join public.clinicians m where m.id = '00000000-0000-0000-0000-0000000000d1';
+-- özgün silmeden önce gelinmeyen (kaydı yazılmamış) seans kopyada durumuyla durur; silmeden sonraki seans girmez
+insert into public.clinic_sessions (id, clinic_id, link_id, starts_at, status)
+  select gen_random_uuid(), l.clinic_id, l.id, now() - s.once, s.st
+    from public.clinic_links l, (values (interval '10 days', 'no_show'), (interval '2 days', 'planned')) s(once, st)
+   where l.id = '00000000-0000-0000-0000-0000000011a4';
 begin;
 select set_config('leikki.kept_deleted_at', (now() - interval '5 days')::text, true);
 delete from public.children where id = '00000000-0000-0000-0000-00000000c004';
@@ -196,6 +218,13 @@ select tst.check((select keep_until < now() + interval '26 days' from public.cli
                    where link_id = '00000000-0000-0000-0000-0000000011a4'), '7: süre özgün silme saatinden sayılır');
 select tst.check(not exists (select 1 from public.clinic_kept_records where link_id = '00000000-0000-0000-0000-0000000011a5'),
                  '7: 30 günü geçmiş silmede kopya yok');
+select tst.check((select jsonb_array_length(sessions) = 1 and sessions -> 0 ->> 'status' = 'no_show' and sessions -> 0 ? 'starts_at' and sessions -> 0 ->> 'observation' is null
+                    from public.clinic_kept_records where link_id = '00000000-0000-0000-0000-0000000011a4'), '7: metni boş seans tarihi ve durumuyla durur, silmeden sonraki seans girmez');
+select public.clinic_kept_run();
+select tst.check((select n.body like 'O çocuk için tuttuğun notlar % gününe kadar salt okunur açık;%'
+                         and n.body like '%' || public.legal_date_tr((k.keep_until at time zone 'Europe/Istanbul')::date) || '%'
+                    from public.clinic_kept_records k join public.notifications n on n.data ->> 'kept_id' = k.id::text
+                   where k.link_id = '00000000-0000-0000-0000-0000000011a4' limit 1), '7: kalan süre 30 günden kısaysa bildirim gerçek günü yazar');
 -- aynı bağ yedekten geri gelip yeniden silinirse kopya yinelenmez, süresi değişmez
 insert into tst.kv select 'sure', keep_until::text from public.clinic_kept_records where link_id = '00000000-0000-0000-0000-0000000011a4';
 insert into public.children (id, family_id, name, avatar) values

@@ -1280,8 +1280,9 @@ RLS açık, istemciye politika yok.
 | İşlev / tetikleyici | Ne | Çağıran |
 |---|---|---|
 | `clinic_links_keep` (`before delete on clinic_links`), `children_keep_clinic` (`before delete on children`) | klinik duruyor ve aile ya da çocuk silinmişse kopyayı `clinic_kept_take` ile alır; hata silmeyi durdurmaz | [S] |
-| `clinic_kept_list()`, `clinic_kept_record(p_id, p_platform)`, `clinic_kept_export(p_id, p_kind, p_platform)` | Moyo Mercek ekranı (biçim `akislar.md` 37.4); açma ve dışa aktarma erişim kaydına (`clinic_access_log` varsa) | [C] |
+| `clinic_kept_list()`, `clinic_kept_record(p_id, p_platform)`, `clinic_kept_export(p_id, p_kind, p_platform)` | Leikki Uzman ekranı (biçim `akislar.md` 37.4); açma ve dışa aktarma erişim kaydına (`clinic_access_log` varsa) | [C] |
 | `clinic_kept_visible`, `clinic_kept_log`, `clinic_kept_take`, `clinic_kept_recipients` | iç yardımcılar | [S] |
-| `clinic_kept_run()` | `pg_cron` `clinic-kept-run` 15 dakikada bir: süresi dolanı siler, `records_kept` bildirimleri ve e-posta kuyruğu, `clinic_kept_notice_kick` | [S] |
+| `clinic_kept_run()` | `pg_cron` `clinic-kept-run` 15 dakikada bir: `records_kept` bildirimleri ve e-posta kuyruğu, `clinic_kept_notice_kick` | [S] |
+| `clinic_kept_prune()` | `pg_cron` `clinic-kept-prune` 15 dakikada bir: süresi dolanı siler; bildirimden ayrı işlem | [S] |
 | `clinic_kept_notice_take(p_limit)`, `clinic_kept_notice_done(p_notice, p_sent)` | `kept-notice` işlevi (service_role) | [S] |
 

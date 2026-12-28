@@ -23,6 +23,8 @@ test('ilk e-posta: tarih, salt okunur, kendin al; çocuk ve aile adı, tanıtım
   assert.equal(m.subject, 'Notların 27 Ocak 2027 tarihine kadar açık');
   for (const s of ['hesabını ya da çocuğun profilini sildi', 'Aile verisine erişimin bitti', '27 Ocak 2027 tarihine kadar', 'salt okunur', 'PDF', 'sonra silinir'])
     assert.ok(m.text.includes(s), s);
+  assert.ok(!m.html.includes('30 gün daha'), 'kalan süre 30 günden kısa olabilir: başlık tarihi yazar');
+  assert.ok(m.text.includes("Leikki Uzman'da salt okunur"));
   assert.ok(!/indirim|kampanya|fırsat|ücretsiz|abonelik/i.test(m.text));
   assert.deepEqual([m.to, m.key], ['ece@ornek.com', 'kayit-sakla-n1']);
   assert.deepEqual(log.done, [['n1', true]]);
@@ -32,6 +34,7 @@ test('son e-posta: 3 gün kala, silinme tarihi', () => {
   const m = keptMail(row({ stage: 'last' }));
   assert.equal(m.subject, 'Notların 3 gün sonra silinecek');
   assert.ok(m.text.includes('27 Ocak 2027 tarihinde silinecek') && m.html.includes('3 gün sonra silinecek'));
+  assert.ok(m.text.includes('Hesabını ya da çocuğun profilini silen bir aileye ait'));   // yalnız çocuk silinmiş olabilir
 });
 
 test('gönderen ve yanıt adresi MAIL_FROM alanından; Idempotency-Key aynı', () => {

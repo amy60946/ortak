@@ -99,16 +99,16 @@ export function keptMail(r: Row): Mail {
   const subject = first ? `Notların ${date} tarihine kadar açık` : 'Notların 3 gün sonra silinecek';
   const lead = first
     ? 'Birlikte çalıştığın bir aile, hesabını ya da çocuğun profilini sildi. Aile verisine erişimin bitti.'
-    : 'Hesabını silen bir aileye ait kayıtların yakında silinecek.';
+    : 'Hesabını ya da çocuğun profilini silen bir aileye ait kayıtların yakında silinecek.';
   const what = first
-    ? `O çocuk için tuttuğun notlar, hedefler ve seans kayıtları ${date} tarihine kadar ${b.name}'te salt okunur açık. Saklaman gerekenleri bu sürede yazdırarak ya da PDF olarak kendin al; sonra silinir.`
+    ? `O çocuk için tuttuğun notlar, hedefler ve seans kayıtları ${date} tarihine kadar ${b.name}'da salt okunur açık. Saklaman gerekenleri bu sürede yazdırarak ya da PDF olarak kendin al; sonra silinir.`
     : `O çocuk için tuttuğun notlar, hedefler ve seans kayıtları ${date} tarihinde silinecek. Saklaman gerekenleri şimdi yazdırarak ya da PDF olarak al.`;
-  const foot = `Bu e-postayı, ${b.name}'teki kayıtların silinmeden önce haber vermek için gönderiyoruz.`;
+  const foot = `Bu e-postayı, ${b.name}'daki kayıtların silinmeden önce haber vermek için gönderiyoruz.`;
   return {
     subject,
-    text: [lead, what, `${b.name}'i aç: ${b.site}`, foot, `${b.name} · ${b.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n'),
-    html: mkShell({ brand: b, title: subject, pre: lead, heading: first ? 'Notların 30 gün daha açık' : 'Notların 3 gün sonra silinecek',
-      body: mkP(mkEsc(lead)) + mkP(mkEsc(what)) + mkButton(b.site, `${mkEsc(b.name)}'i aç`), foot: mkEsc(foot) }),
+    text: [lead, what, `${b.name}'ı aç: ${b.site}`, foot, `${b.name} · ${b.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n'),
+    html: mkShell({ brand: b, title: subject, pre: lead, heading: subject,
+      body: mkP(mkEsc(lead)) + mkP(mkEsc(what)) + mkButton(b.site, `${mkEsc(b.name)}'ı aç`), foot: mkEsc(foot) }),
   };
 }
 

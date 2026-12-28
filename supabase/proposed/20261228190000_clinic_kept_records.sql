@@ -18,7 +18,7 @@
 --   - deleted_replay silmeden önce set_config('leikki.kept_deleted_at', <özgün silme saati>, true) verirse süre o saatten
 --     sayılır; 30 günü geçmişse kopya açılmaz. Ayar yoksa süre dönüşte yeniden silindiği andan başlar.
 --   - Yedekten gelen, süresi dolmuş kopyaları ilk zamanlı iş siler (süre keep_until'e göre, oluşturma saatine göre değil).
--- Ekranlar: Moyo Mercek clinic_kept_list / clinic_kept_record (sozlesme/akislar.md 37). E-posta: functions/kept-notice.
+-- Ekranlar: Leikki Uzman clinic_kept_list / clinic_kept_record (sozlesme/akislar.md 37). E-posta: functions/kept-notice.
 -- Önkoşul: notifications, retention_job_log, finite_time_guard_attach. Test: test_clinic_kept.sql.
 -- =====================================================================
 
@@ -101,7 +101,7 @@ begin
                     'observation', r.observation, 'worked', r.worked, 'next_step', r.next_step)
                                     order by x.starts_at), '[]'::jsonb)
             from public.clinic_sessions x left join public.clinic_session_records r on r.session_id = x.id
-           where x.link_id = l.id and (x.starts_at <= now() or r.session_id is not null))
+           where x.link_id = l.id and (x.starts_at <= at or r.session_id is not null))
   on conflict (link_id) do nothing;
 exception when others then
   raise warning 'uzman kayıtlarının kopyası alınamadı: %', sqlerrm;   -- silme hiçbir koşulda durmaz
@@ -137,8 +137,9 @@ create or replace function public.children_keep_clinic() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   r record;
-  why text := case when exists (select 1 from public.families where id = old.family_id) then 'child_deleted' else 'family_deleted' end;
+  why text;
 begin
+  why := case when exists (select 1 from public.families where id = old.family_id) then 'child_deleted' else 'family_deleted' end;
   for r in select id from public.clinic_links where child_id = old.id loop
     perform public.clinic_kept_take(r.id, why, old.name);
   end loop;
@@ -152,7 +153,7 @@ drop trigger if exists children_keep_clinic on public.children;
 create trigger children_keep_clinic before delete on public.children
   for each row execute function public.children_keep_clinic();
 
--- ---------------------------------------------------------------- 3. okuma (Moyo Mercek; seçili çalışma alanı x-clinic-id)
+-- ---------------------------------------------------------------- 3. okuma (Leikki Uzman; seçili çalışma alanı x-clinic-id)
 -- Görebilen: kliniğin etkin üyesi olup klinik sahibi olan ya da bağı görebilen (viewers). Süresi dolan görünmez.
 create or replace function public.clinic_kept_list()
 returns jsonb language sql stable security definer set search_path = '' as $$
@@ -234,26 +235,44 @@ returns setof uuid language sql stable security definer set search_path = '' as 
 $$;
 revoke execute on function public.clinic_kept_recipients(uuid) from public, anon, authenticated;
 
+
+-- Süresi dolanı siler. Bildirimden ayrı iş ve ayrı işlem: bildirim ya da e-posta kuyruğu hata verse de 30 günlük silme geri alınmaz.
+create or replace function public.clinic_kept_prune()
+returns integer language plpgsql security definer set search_path = '' as $$
+declare
+  n integer;
+begin
+  delete from public.clinic_kept_records where keep_until <= now();
+  get diagnostics n = row_count;
+  begin
+    perform public.retention_job_log('29b_clinic_kept', n);
+  exception when others then
+    raise warning 'silme günlüğü yazılamadı: %', sqlerrm;
+  end;
+  return n;
+end $$;
+revoke execute on function public.clinic_kept_prune() from public, anon, authenticated;
+
 -- Bildirimde ve e-postada çocuğun adı yok.
 create or replace function public.clinic_kept_run()
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   k record;
   u uuid;
-  purged integer;
   first_n integer := 0;
   last_n integer := 0;
+  bad_n integer := 0;
 begin
-  delete from public.clinic_kept_records where keep_until <= now();
-  get diagnostics purged = row_count;
-  perform public.retention_job_log('29b_clinic_kept', purged);
-
   for k in select id, clinic_id, reason, keep_until from public.clinic_kept_records
-            where first_notice_at is null order by deleted_at for update skip locked loop
+            where first_notice_at is null and keep_until > now() order by deleted_at for update skip locked loop
+    begin
     for u in select public.clinic_kept_recipients(k.id) loop
       perform public.notify(u, 'clinic', 'records_kept',
         case k.reason when 'child_deleted' then 'Bir aile çocuk profilini sildi' else 'Bir aile hesabını sildi' end,
-        'O çocuk için tuttuğun notlar 30 gün daha salt okunur açık; saklaman gerekenleri bu sürede kendin al.',
+        'O çocuk için tuttuğun notlar '
+          || case when k.keep_until >= now() + interval '29 days' then '30 gün daha'   -- yedekten dönüşte ya da iş gecikince kalan süre kısadır: gerçek gün yazılır
+                  else public.legal_date_tr((k.keep_until at time zone 'Europe/Istanbul')::date) || ' gününe kadar' end
+          || ' salt okunur açık; saklaman gerekenleri bu sürede kendin al.',
         jsonb_build_object('kept_id', k.id, 'clinic_id', k.clinic_id));
       insert into public.clinic_kept_notices (kept_id, user_id, stage) values (k.id, u, 'first') on conflict do nothing;
     end loop;
@@ -262,23 +281,32 @@ begin
            last_notice_at = case when keep_until <= now() + interval '3 days' then now() else last_notice_at end
      where id = k.id;
     first_n := first_n + 1;
+    exception when others then   -- biri takılınca ötekiler sürer; bu kayıt sonraki çalışmada yeniden denenir
+      bad_n := bad_n + 1;
+      raise warning 'uzman kaydı bildirimi yazılamadı: %', sqlerrm;
+    end;
   end loop;
 
-  for k in select id, clinic_id from public.clinic_kept_records
-            where first_notice_at is not null and last_notice_at is null and keep_until <= now() + interval '3 days'
+  for k in select id, clinic_id, reason from public.clinic_kept_records
+            where first_notice_at is not null and last_notice_at is null and keep_until > now() and keep_until <= now() + interval '3 days'
             order by keep_until for update skip locked loop
+    begin
     for u in select public.clinic_kept_recipients(k.id) loop
       perform public.notify(u, 'clinic', 'records_kept', 'Notların 3 gün sonra silinecek',
-        'Hesabını silen bir aileye ait notların 3 gün sonra silinecek; saklaman gerekenleri şimdi al.',
+        case k.reason when 'child_deleted' then 'Çocuk profilini' else 'Hesabını' end || ' silen bir aileye ait notların 3 gün sonra silinecek; saklaman gerekenleri şimdi al.',
         jsonb_build_object('kept_id', k.id, 'clinic_id', k.clinic_id, 'last', true));
       insert into public.clinic_kept_notices (kept_id, user_id, stage) values (k.id, u, 'last') on conflict do nothing;
     end loop;
     update public.clinic_kept_records set last_notice_at = now() where id = k.id;
     last_n := last_n + 1;
+    exception when others then
+      bad_n := bad_n + 1;
+      raise warning 'uzman kaydı son bildirimi yazılamadı: %', sqlerrm;
+    end;
   end loop;
 
   perform public.clinic_kept_notice_kick();
-  return jsonb_build_object('silinen', purged, 'ilk', first_n, 'son', last_n);
+  return jsonb_build_object('ilk', first_n, 'son', last_n, 'hata', bad_n);
 end $$;
 revoke execute on function public.clinic_kept_run() from public, anon, authenticated;
 
@@ -346,12 +374,13 @@ revoke execute on function public.clinic_kept_notice_kick() from public, anon, a
 
 do $$ begin
   if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('clinic-kept-prune', '7-59/15 * * * *', $c$select public.clinic_kept_prune()$c$);
     perform cron.schedule('clinic-kept-run', '*/15 * * * *', $c$select public.clinic_kept_run()$c$);
   else
-    raise notice 'pg_cron yok: clinic_kept_run zamanlanmadı';
+    raise notice 'pg_cron yok: clinic_kept_prune ve clinic_kept_run zamanlanmadı';
   end if;
 exception when others then
-  raise notice 'clinic_kept_run zamanlanamadı: %', sqlerrm;
+  raise notice 'clinic_kept_prune ve clinic_kept_run zamanlanamadı: %', sqlerrm;
 end $$;
 
 select public.finite_time_guard_attach();
