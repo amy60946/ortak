@@ -76,6 +76,8 @@ declare
 begin
   select family_id into fid from public.profiles where id = p_uid;
   perform 1 from public.families where id = fid for update;   -- aileden ayrılma ya da öteki ebeveynin silmesiyle aynı anda çalışmasın
+  -- Aynı klinikteki iki uzman aynı anda silinirse klinik sahipsiz kalmasın (20261228100000_family_actions_safe.sql ile aynı satır)
+  perform 1 from public.clinics c where c.id in (select x.clinic_id from public.clinic_members x where x.clinician_id = p_uid and x.status = 'active') order by c.id for update;
   if fid is not null and not exists (select 1 from public.profiles where family_id = fid and id <> p_uid) then
     delete from public.families where id = fid;
   end if;

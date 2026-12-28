@@ -122,6 +122,7 @@ end $$;
 -- 6) hesap silme aynı aile kilidini kullanır ve bugünkü gibi çalışır
 select tst.check((select prosrc like '%from public.families where id = fid for update%' from pg_proc where oid = 'public.account_delete_of(uuid)'::regprocedure)
   and (select prosrc like '%from public.families where id = fid for update%' from pg_proc where oid = 'public.family_leave()'::regprocedure), 'ayrılma ve silme aynı aile kilidinde');
+select tst.check((select prosrc like '%from public.clinics c where c.id in%order by c.id for update%' from pg_proc where oid = 'public.account_delete_of(uuid)'::regprocedure), 'hesap silme klinikleri de kilitler (panel düzeltmesi korunur)');
 select public.account_delete_of('00000000-0000-0000-0000-0000000000a1');
 select tst.check(exists (select 1 from public.children), 'iki ebeveynden biri silinince çocuk kalır');
 select public.account_delete_of('00000000-0000-0000-0000-0000000000a2');
