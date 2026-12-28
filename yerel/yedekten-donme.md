@@ -45,11 +45,11 @@ Gerçek ailelerin verisi içerdiği için yalnız Oguz'un Mac'inde, disk şifrel
 2. **Silinenler listesi:** SQL Editor'de `select public.deleted_ledger_export();` çalıştırılır, çıkan metin saklanır. Veritabanı açılmıyorsa bu adım atlanır ve nota yazılır.
 3. **Dış çağrıları kes:** Edge Functions › Secrets içinde `PUSH_SECRET` geçici, yeni bir değerle değiştirilir. Eski anahtarla gelen bildirim, e-posta ve dosya silme çağrıları artık reddedilir.
 4. **Geri dön:** Supabase › Database › Backups › uygun gün › Restore. Bu sırada bütün uygulamalar kapalıdır.
-5. **Zamanlı işleri durdur:** açılır açılmaz `update cron.job set active = false;`
+5. **Zamanlı işleri durdur:** açılır açılmaz `select jobname, cron.alter_job(jobid, active := false) from cron.job where active;` çalıştırılır. Çıkan ad listesi saklanır; 8. adımda yalnız bunlar açılır.
 6. **Yeniden sil:** `select public.deleted_replay('<2. adımdaki metin>');`
 7. **Denetle:** `tools/yedek-denemesi/denetle.sql` ("dış çağrı eklentisi" satırı canlıda false çıkar, beklenir).
-8. **Aç:** yeni bir `PUSH_SECRET` hem Vault'a (`push_secret`) hem Edge Functions'a yazılır; `update cron.job set active = true;`; bakım kapatılır.
-9. **Bildir:** kaybolan kayıtlar için `hukuk/43` (veri ihlali prosedürü) aynı gün işletilir; kayıp da ihlal sayılabilir.
+8. **Aç:** yeni bir `PUSH_SECRET` hem Vault'a (`push_secret`) hem Edge Functions'a yazılır; `select cron.alter_job(jobid, active := true) from cron.job where jobname in (<5. adımdaki adlar>);`; bakım kapatılır.
+9. **Bildir:** kaybolan kayıtlar için `hukuk/43` (veri ihlali prosedürü) aynı gün açılır ve bildirim gerekip gerekmediği orada değerlendirilir.
 
 ## Oguz'dan öğrenilecekler
 
