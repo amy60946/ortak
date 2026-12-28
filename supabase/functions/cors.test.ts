@@ -24,21 +24,23 @@ const ok = () => new Response('{}', { headers: { 'Access-Control-Allow-Origin': 
 
 test('izin listesi türe göre', () => {
   const site = corsAllowList(['site'], env({}));
-  assert.ok(site.includes('https://moyoapp.com.tr') && site.includes('https://uzman.moyoapp.com.tr'));
+  for (const d of ['leikki.com.tr', 'moyoapp.com.tr'])   // ikincisi önceki alan adı
+    for (const h of ['', 'www.', 'ebeveyn.', 'mercek.', 'uzman.']) assert.ok(site.includes(`https://${h}${d}`), h + d);
+  assert.equal(site.length, 10);
   assert.ok(!site.includes('https://admin-panel.amy60946.workers.dev'));
-  assert.deepEqual(corsAllowList(['uzman'], env({})), ['https://uzman.moyoapp.com.tr']);
-  const panel = corsAllowList(['panel'], env({ ADMIN_PANEL_URL: 'https://admin.moyoapp.com.tr/destek?x=1' }));
-  assert.deepEqual(panel, ['https://admin-panel.amy60946.workers.dev', 'https://admin.moyoapp.com.tr']);
+  assert.deepEqual(corsAllowList(['uzman'], env({})), ['https://uzman.leikki.com.tr', 'https://uzman.moyoapp.com.tr']);
+  const panel = corsAllowList(['panel'], env({ ADMIN_PANEL_URL: 'https://admin.leikki.com.tr/destek?x=1' }));
+  assert.deepEqual(panel, ['https://admin-panel.amy60946.workers.dev', 'https://admin.leikki.com.tr']);
   // ADMIN_PANEL_URL yalnız panel türünde; http ve bozuk adres alınmaz
-  assert.ok(!corsAllowList(['uzman'], env({ ADMIN_PANEL_URL: 'https://admin.moyoapp.com.tr' })).includes('https://admin.moyoapp.com.tr'));
+  assert.ok(!corsAllowList(['uzman'], env({ ADMIN_PANEL_URL: 'https://admin.leikki.com.tr' })).includes('https://admin.leikki.com.tr'));
   const extra = corsAllowList(['uzman'], env({ CORS_EXTRA_ORIGINS: ' https://a.example/x , http://b.example, bozuk ' }));
-  assert.deepEqual(extra, ['https://uzman.moyoapp.com.tr', 'https://a.example']);
+  assert.deepEqual(extra, ['https://uzman.leikki.com.tr', 'https://uzman.moyoapp.com.tr', 'https://a.example']);
 });
 
 test('izinli kaynak yansıtılır, öteki kaynakta başlık yok, Origin yoksa dokunulmaz', async () => {
   const allow = corsAllowList(['uzman'], env({}));
-  const a = await withCors(rq('https://uzman.moyoapp.com.tr'), ok(), allow);
-  assert.equal(a.headers.get('access-control-allow-origin'), 'https://uzman.moyoapp.com.tr');
+  const a = await withCors(rq('https://uzman.leikki.com.tr'), ok(), allow);
+  assert.equal(a.headers.get('access-control-allow-origin'), 'https://uzman.leikki.com.tr');
   assert.match(a.headers.get('vary') ?? '', /Origin/);
   const b = await withCors(rq('https://evil.example'), ok(), allow);
   assert.equal(b.headers.get('access-control-allow-origin'), null);
@@ -46,9 +48,9 @@ test('izinli kaynak yansıtılır, öteki kaynakta başlık yok, Origin yoksa do
   assert.equal(c.headers.get('access-control-allow-origin'), null);
   assert.equal(c.status, 200); assert.equal(await c.text(), '{}');
   // yönlendirme (değiştirilemez başlıklı) yanıt da çalışır, Location korunur
-  const d = await withCors(rq('https://moyoapp.com.tr'), Response.redirect('https://moyoapp.com.tr/destek', 302), corsAllowList(['site'], env({})));
-  assert.equal(d.status, 302); assert.equal(d.headers.get('location'), 'https://moyoapp.com.tr/destek');
-  assert.equal(d.headers.get('access-control-allow-origin'), 'https://moyoapp.com.tr');
+  const d = await withCors(rq('https://leikki.com.tr'), Response.redirect('https://leikki.com.tr/destek', 302), corsAllowList(['site'], env({})));
+  assert.equal(d.status, 302); assert.equal(d.headers.get('location'), 'https://leikki.com.tr/destek');
+  assert.equal(d.headers.get('access-control-allow-origin'), 'https://leikki.com.tr');
   // Vary iki kez yazılmaz
   const e = await withCors(rq(null), new Response(null, { status: 204, headers: { Vary: 'Origin' } }), allow);
   assert.equal(e.headers.get('vary'), 'Origin');

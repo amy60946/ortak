@@ -1,4 +1,4 @@
-// renewal-notice: yıllık Moyo Mercek üyeliği yenilenmeden 30 gün önce klinik sahibine tek bilgi e-postası (sozlesme/akislar.md 35.6).
+// renewal-notice: yıllık Leikki Mercek üyeliği yenilenmeden 30 gün önce klinik sahibine tek bilgi e-postası (sozlesme/akislar.md 35.6).
 // Veritabanı çağırır (pg_cron → renewal_notice_kick, yalnız gönderilecek kayıt varken); istemci çağırmaz.
 // "Verify JWT" KAPALI yayınlanır (media-purge gibi). Yetki: x-push-secret başlığı = secret PUSH_SECRET (yeni anahtar gerekmez).
 // Secret: RENEWAL_EMAILS = 1 (gerçek üyelikler) ya da test (deneme satın almaları da); yoksa hiçbir şey gitmez ve kayıt alınmaz.

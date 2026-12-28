@@ -1,0 +1,50 @@
+# Adlar ve adresler (28 Aralık 2026)
+
+Ürün ailesinin adı **Leikki** oldu; alan adı `leikki.com.tr`. Bu depodaki eski belgelerde ve kayıtlarda geçen "Moyo", "Moyo Mercek" ve "Moyo Oyun" sırasıyla Leikki, Leikki Mercek ve Leikki Oyun demektir. Eski DURUM kayıtları ve uygulanmış göçler değiştirilmez.
+
+## 1. Adlar
+
+| Eski | Yeni | Ekler |
+|---|---|---|
+| Moyo | Leikki | Leikki'de, Leikki'den, Leikki'nin, Leikki'yi, Leikki'ye, Leikki'yle |
+| Moyo Mercek | Leikki Mercek | değişmez (Mercek'te, Mercek'in) |
+| Moyo Oyun | Leikki Oyun | değişmez (Oyun'da, Oyun'un) |
+
+Pofi Adası, Okti ve öteki içerik adları aynı kalır. Her cümle yeni ada göre okunur; ünlü uyumu değişir (Moyo'da → Leikki'de).
+Logo ve simge görselleri şimdilik aynı kalır, yeniden çizilmez. Görselin yanındaki yazı ve erişilebilirlik adı Leikki olur.
+
+## 2. Adresler
+
+| Eski | Yeni |
+|---|---|
+| moyoapp.com.tr | leikki.com.tr |
+| www.moyoapp.com.tr | www.leikki.com.tr (köke yönlenir) |
+| ebeveyn.moyoapp.com.tr | ebeveyn.leikki.com.tr |
+| uzman.moyoapp.com.tr | uzman.leikki.com.tr |
+| mercek.moyoapp.com.tr | mercek.leikki.com.tr |
+| destek@, noreply@, davet@ moyoapp.com.tr | aynı ad, @leikki.com.tr |
+| admin panel | değişmez, workers.dev adresinde kalır |
+
+Gelen e-posta için tek adres destek@leikki.com.tr'dir (Oguz'un 20 Kasım 2026 kararı). kvkk@ adresi açılmaz ve metinlerde kullanılmaz.
+
+Yollar aynı kalır: /yasal/*, /destek, /hesap-silme, /oyun/indir, /rutin-kartlari, /davet, /d/*, /auth, /blog/*, /.well-known/*.
+leikkiapp.com, leikkiapp.com.tr, leiki.com.tr, leyki.com.tr yalnız leikki.com.tr'ye yönlenir; hiçbir metinde ve kodda kullanılmaz.
+
+## 3. Kod kuralı: yeniyi yaz, eskiyi de kabul et
+
+- Kullanıcıya gösterilen ve uygulamanın ürettiği her adres yeni olur.
+- Gelen bağlantıda iki adres de kabul edilir (davet /d/*, /auth, QR). Eski adres listeden çıkarılmaz.
+- iOS `associatedDomains` ve Android `intentFilters`: eski satırlar kalır, yeniler eklenir (parent-app: leikki.com.tr ve ebeveyn.leikki.com.tr; clinic-app: uzman.leikki.com.tr).
+- `/.well-known/apple-app-site-association` ve `assetlinks.json` içeriği değişmez; aynı dosya iki adreste de durur.
+- Sitelerde canonical, sitemap, og:url ve JSON-LD yeni adrese döner. Eski site şimdilik yönlendirilmez, çalışmaya devam eder.
+
+## 4. Değişmeyecekler
+
+Paket kimlikleri, uygulama şemaları (parentapp, clinicapp, pofiadasi), abonelik ürün kodları, Supabase proje adresi, telefonda saklanan anahtarlar (ör. moyo.appearance.v1), Cloudflare Worker adları (moyo-site, moyo-ebeveyn, moyo-mercek, moyo-uzman, moyo-www, admin-panel), `x-moyo-*` başlıkları, tablo, sütun, işlev ve bayrak adları, eski DURUM kayıtları.
+
+## 5. Sunucu işlevleri ve e-posta
+
+- Tarayıcı izin listesi (CORS) iki alan adını da tanır: `supabase/functions/*/index.ts` içindeki ortak blok, denetimi `cors.test.ts`.
+- E-posta şablonları (`tools/eposta/uret.mjs`) iki alan adının `/auth` adresini de tanır: eski sürümü kullanan kişinin onay ve şifre bağlantısı çalışmaya devam eder.
+- `support` iki alan adını da "kendi adresimiz" sayar; oraya otomatik yanıt gitmez (döngü olmaz).
+- Yayın sırası: önce DNS, siteler ve Resend'de `leikki.com.tr` doğrulaması; sonra işlevler, şablonlar ve gizli değerler (`MAIL_FROM`, `BRAND_NAME`, `LEGAL_PUBLIC_URL`, varsa `INVITE_BASE_URL`); en son uygulama sürümleri.

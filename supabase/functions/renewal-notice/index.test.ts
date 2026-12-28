@@ -23,9 +23,9 @@ test('yenileme tarihi, tutar, iptal ve değiştirme yolu yazar; tanıtım yok; b
   assert.deepEqual(await run(d, NOW, false), { sent: 1, skipped: 0, failed: 0 });
   const m = log.mails[0];
   assert.equal(m.subject, 'Yıllık üyeliğin 25 Aralık 2027 tarihinde yenilenecek');
-  for (const s of ['Plan: Moyo Mercek Pro', 'Dönem: Yıllık', 'Yenileme tarihi: 25 Aralık 2027', 'Tutar: 11.999,99 TL / yıl', 'Ödeme: App Store', 'en az bir gün önce iptal et',
+  for (const s of ['Plan: Leikki Mercek Pro', 'Dönem: Yıllık', 'Yenileme tarihi: 25 Aralık 2027', 'Tutar: 11.999,99 TL / yıl', 'Ödeme: App Store', 'en az bir gün önce iptal et',
     'İptal etmek ya da planını değiştirmek için: iPhone', 'https://apps.apple.com/account/subscriptions', 'makbuz ya da fatura değildir']) assert.ok(m.text.includes(s), s);
-  assert.ok(m.html.includes('tanıtım değildir') && m.html.includes('https://mercek.moyoapp.com.tr/assets/icon.png'));
+  assert.ok(m.html.includes('tanıtım değildir') && m.html.includes('https://mercek.leikki.com.tr/assets/icon.png'));
   assert.ok(!/indirim|avantaj|fırsat|kampanya/i.test(m.text));
   assert.equal(m.id, 'yenileme-n1');
   assert.deepEqual(log.done, [['n1', true]]);
@@ -35,7 +35,7 @@ test('Google Play: kendi adı ve yolu', async () => {
   const p = 'com.clinicapp.uzman.clinic.yearly:yillik';
   const { d, log } = fake([row({ product_id: p })], { body: body({ store: 'play_store' }, p) });
   await run(d, NOW, false);
-  assert.ok(log.mails[0].text.includes('Moyo Mercek Klinik') && log.mails[0].text.includes('play.google.com/store/account/subscriptions') && !log.mails[0].text.includes('App Store'));
+  assert.ok(log.mails[0].text.includes('Leikki Mercek Klinik') && log.mails[0].text.includes('play.google.com/store/account/subscriptions') && !log.mails[0].text.includes('App Store'));
 });
 
 test('tutar bilinmiyorsa ya da plan değişecekse tahmin yazılmaz', async () => {

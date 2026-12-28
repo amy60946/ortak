@@ -22,16 +22,17 @@ const { MK_MOYO, MK_MERCEK, mkButton, mkCode, mkLink, mkNote, mkP, mkShell } = a
 
 // ---- Supabase Auth şablonları (Go html/template) ----
 // Hangi marka: bağlantının döneceği uygulama; bağlantısı olmayan e-postalarda hesabın türü (kayıtta yazılan account alanı).
-const MOYO_AUTH = 'https://ebeveyn.moyoapp.com.tr/auth';
-const MERCEK_AUTH = 'https://uzman.moyoapp.com.tr/auth';
-const VARS = `{{ $r := printf "%v" .RedirectTo }}{{ $m := or (eq $r "${MERCEK_AUTH}") (and (ne $r "${MOYO_AUTH}") (eq (printf "%v" .Data.account) "clinician")) }}`;
+// Her listede ikinci adres önceki alan adıdır (28 Aralık 2026): telefonda eski sürümü kalan kişi onu göndermeyi sürdürür.
+const q = (a) => a.map((x) => `"${x}"`).join(' ');
+const AILE_AUTH = q(['https://ebeveyn.leikki.com.tr/auth', 'https://ebeveyn.moyoapp.com.tr/auth']);
+const MERCEK_AUTH = q(['https://uzman.leikki.com.tr/auth', 'https://uzman.moyoapp.com.tr/auth']);
+const VARS = `{{ $r := printf "%v" .RedirectTo }}{{ $m := or (eq $r ${MERCEK_AUTH}) (and (not (eq $r ${AILE_AUTH})) (eq (printf "%v" .Data.account) "clinician")) }}`;
 const pick = (mercek, moyo) => (mercek === moyo ? moyo : `{{ if $m }}${mercek}{{ else }}${moyo}{{ end }}`);
 const BRAND = Object.fromEntries(Object.keys(MK_MOYO).map((k) => [k, pick(MK_MERCEK[k], MK_MOYO[k])]));
 const NAME = BRAND.name;
 // Bağlantı her cihazda çalışsın diye token_hash (akislar.md 30). Yalnız iki uygulamanın bilinen adresinde; yönetim paneli, eski
 // derlemeler (parentapp://, clinicapp://) ve başka adresler Supabase'in kendi bağlantısını (ConfirmationURL) almayı sürdürür.
-const link = (type) => `{{ if eq $r "${MERCEK_AUTH}" }}${MERCEK_AUTH}?token_hash={{ .TokenHash }}&amp;type=${type}` +
-  `{{ else if eq $r "${MOYO_AUTH}" }}${MOYO_AUTH}?token_hash={{ .TokenHash }}&amp;type=${type}{{ else }}{{ .ConfirmationURL }}{{ end }}`;
+const link = (type) => `{{ if eq $r ${MERCEK_AUTH} ${AILE_AUTH} }}{{ $r }}?token_hash={{ .TokenHash }}&amp;type=${type}{{ else }}{{ .ConfirmationURL }}{{ end }}`;
 const action = (type, label) => mkButton(link(type), label);
 const raw = (type) => mkNote(`Düğme açılmazsa: <a class="mk-m" href="${link(type)}" style="color:#5C5C5C">bu bağlantıyı aç</a>`);
 const ONCE = 'Bağlantı kısa bir süre geçerlidir ve bir kez kullanılır. Süresi geçerse uygulamadan yenisini isteyebilirsin.';
@@ -56,12 +57,12 @@ const AUTH = {
   password_changed: { title: 'Şifren değişti', pre: `${NAME} hesabının şifresi değiştirildi.`,
     foot: `${FOOT} Güvenlik bildirimidir; şifren her değiştiğinde gönderilir.`,
     body: mkP(`${NAME} hesabının şifresi az önce değiştirildi. Öteki cihazlardaki oturumların kapatıldı.`) + mkP('Sen değiştirdiysen yapman gereken bir şey yok.') +
-      mkP(`<strong>Sen değiştirmediysen</strong> giriş ekranındaki “Şifremi unuttum” ile hemen yeni şifre belirle ve ${mkLink('https://moyoapp.com.tr/destek', 'bize yaz')}.`) },
+      mkP(`<strong>Sen değiştirmediysen</strong> giriş ekranındaki “Şifremi unuttum” ile hemen yeni şifre belirle ve ${mkLink('https://leikki.com.tr/destek', 'bize yaz')}.`) },
 };
 for (const [name, t] of Object.entries(AUTH)) {
-  // "Moyo Mercek’e" / "Moyo’ya": ek marka adına göre
+  // "Leikki Mercek’e" / "Leikki’ye": ek marka adına göre
   const html = mkShell({ brand: BRAND, title: t.title, pre: t.pre, heading: t.title, body: t.body, foot: t.foot })
-    .replaceAll(`${NAME}’ya`, pick('Moyo Mercek’e', 'Moyo’ya'));
+    .replaceAll(`${NAME}’ya`, pick('Leikki Mercek’e', 'Leikki’ye'));
   writeFileSync(file(`supabase/templates/auth/${name}.html`), VARS + html);
 }
 

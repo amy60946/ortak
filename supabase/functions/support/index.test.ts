@@ -44,7 +44,7 @@ test('gönderim: talep numarası; bot sessizce "tamam" alır ama kayıt açılma
 
 test('ekip bildirimi: talep no, uygulama, konu, panel bağlantısı; e-posta, ad ve mesaj yok', async () => {
   const m = teamNotice('D-ABC234', clean(good), 'https://panel.example.com/');
-  assert.equal(m.subject, 'Yeni destek talebi D-ABC234 · Moyo · Hata');
+  assert.equal(m.subject, 'Yeni destek talebi D-ABC234 · Leikki · Hata');
   assert.ok(m.text.includes('Panelde aç: https://panel.example.com/#/destek'));
   for (const part of [m.subject, m.text, m.html]) {
     assert.ok(!part.includes('veli@example.com') && !part.includes('Ayşe') && !part.includes('açılmıyor'));
@@ -77,7 +77,7 @@ test('kaynak: anahtar eşleşince Worker\'ın ilettiği adres; eşleşmezse işl
   // `cf-worker` başlığı (her Cloudflare Worker'ının alt isteğinde; saldırganın kendi Worker'ı da ekler) kaynaksız yol açmaz:
   // anahtarsız ya da yanlış anahtarla gelen istek, her doğrudan çağıran gibi işlevin gördüğü kendi adresiyle sayılır;
   // anahtar eşleşince yine iletilen adres
-  const wk = { 'cf-worker': 'moyoapp.com.tr', 'cf-connecting-ip': '104.16.0.1' };
+  const wk = { 'cf-worker': 'leikki.com.tr', 'cf-connecting-ip': '104.16.0.1' };
   assert.equal(sourceOf(req({ ...wk, 'x-moyo-client-ip': '203.0.113.5' }), withKey), '104.16.0.1');
   assert.equal(sourceOf(req({ ...wk }), withKey), '104.16.0.1');
   assert.equal(sourceOf(req({ ...wk, 'x-moyo-client-ip': '203.0.113.5', 'x-moyo-forward-key': 'yanlis'.repeat(4) }), withKey), '104.16.0.1');
@@ -110,7 +110,7 @@ test('kaynak: anahtar eşleşince Worker\'ın ilettiği adres; eşleşmezse işl
   for (const k of ['busy', 'too_many', 'too_many_source']) {
     const r = await handle(post(good), env, async () => ({ error: k }));
     const t = (await r.json()).error as string;
-    assert.ok(t.endsWith('ya da destek@moyoapp.com.tr adresine yazın.'), t); assert.ok(!/[–—]| - /.test(t), t);
+    assert.ok(t.endsWith('ya da destek@leikki.com.tr adresine yazın.'), t); assert.ok(!/[–—]| - /.test(t), t);
   }
 });
 
@@ -143,7 +143,7 @@ function fakeDeps(over: Record<string, unknown> = {}) {
   const deps: any = {
     create: async () => ({ ref: 'D-FORM23' }),
     inbound: async (x: any) => { log.inbound.push(x); return { ok: true, ref: 'D-ABC234', request_id: 'r1', new: true, reopened: false, ack: true,
-                                                                ack_message_id: 'a1', ack_body: 'Merhaba,\n\nAlındı D-ABC234.\n\nMoyo Destek', notify: true }; },
+                                                                ack_message_id: 'a1', ack_body: 'Merhaba,\n\nAlındı D-ABC234.\n\nLeikki Destek', notify: true }; },
     reply: async (jwt: string, apikey: string, x: any) => { log.reply.push({ jwt, apikey, x });
       return { data: { message_id: 'o1', to: 'veli@example.com', subject: 'Re: Abonelik [D-ABC234]', ref: 'D-ABC234', body: x.body, name: 'Ayşe Örnek' }, error: null }; },
     copy: async (jwt: string, apikey: string, id: string) => { log.copy.push({ jwt, apikey, id }); return { data: { hesap: { eposta: 'veli@example.com' } }, error: null }; },
@@ -179,10 +179,10 @@ test('ekip uyarısı adresi: yalnız tanımlı, tek ve bizim alan adımızda olm
   const e = (v: string) => (k: string) => (k === 'SUPPORT_NOTIFY_TO' ? v : '');
   assert.equal(notifyTarget(() => ''), null);
   assert.equal(notifyTarget(e(' Sahip@Example.org ')), 'sahip@example.org');
-  for (const v of ['destek@moyoapp.com.tr', 'DESTEK@MOYOAPP.COM.TR', 'a@posta.moyoapp.com.tr', 'a@moyoapp.com.tr.', 'a@x.com,b@y.com', 'Ad <a@x.com>', 'yok'])
+  for (const v of ['destek@leikki.com.tr', 'DESTEK@LEIKKI.COM.TR', 'destek@moyoapp.com.tr', 'DESTEK@MOYOAPP.COM.TR', 'a@posta.moyoapp.com.tr', 'a@posta.leikki.com.tr', 'a@leikki.com.tr.', 'a@x.com,b@y.com', 'Ad <a@x.com>', 'yok'])
     assert.equal(notifyTarget(e(v)), null, v);
-  assert.equal(isOwnDomain('x@moyoapp.com.tr'), true); assert.equal(isOwnDomain('x@notmoyoapp.com.tr'), false);
-  assert.equal(isOwnDomain('x@moyoapp.com.tr.evil.com'), false);
+  assert.equal(isOwnDomain('x@leikki.com.tr'), true); assert.equal(isOwnDomain('x@notleikki.com.tr'), false);
+  assert.equal(isOwnDomain('x@leikki.com.tr.evil.com'), false);
   const mod = await import('./index.ts');
   assert.equal((mod as Record<string, unknown>).NOTIFY_TO, undefined);
 });
@@ -252,9 +252,9 @@ test('/support/inbound: yeni talep → otomatik yanıt (başlıklar) + içeriksi
   assert.deepEqual(log.inbound[0].attachments, [{ name: 'kimlik.jpg', size: 1200, type: 'image/jpeg' }]);
   assert.equal(log.mails.length, 1);
   const m = log.mails[0];
-  assert.equal(m.to, 'veli@example.com'); assert.equal(m.from, 'Moyo Destek <destek@moyoapp.com.tr>'); assert.equal(m.idem, 'support-a1');
+  assert.equal(m.to, 'veli@example.com'); assert.equal(m.from, 'Leikki Destek <destek@leikki.com.tr>'); assert.equal(m.idem, 'support-a1');
   assert.equal(m.subject, 'Re: Aboneliği iptal etmek istiyorum [D-ABC234]');
-  assert.equal(m.text, 'Merhaba,\n\nAlındı D-ABC234.\n\nMoyo Destek', 'saklanan metin gönderilir');
+  assert.equal(m.text, 'Merhaba,\n\nAlındı D-ABC234.\n\nLeikki Destek', 'saklanan metin gönderilir');
   assert.deepEqual(m.headers, { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All',
                                 'In-Reply-To': '<m1@mail.example.com>', References: '<m1@mail.example.com>' });
   assert.deepEqual(log.sent, [['a1', true, null]]);
@@ -274,7 +274,7 @@ test('/support/inbound: gönderilemeyen yanıt kayda kısa kodla; ayar yoksa not
   await handleInbound(inReq(mail), ienv(), off.deps);
   assert.deepEqual(off.log.sent, [['a1', false, 'not_configured']]); assert.equal(off.log.mails.length, 0);
   const own = fakeDeps();
-  await handleInbound(inReq(mail), ienv({ SUPPORT_NOTIFY_TO: 'destek@moyoapp.com.tr' }), own.deps);
+  await handleInbound(inReq(mail), ienv({ SUPPORT_NOTIFY_TO: 'destek@leikki.com.tr' }), own.deps);
   assert.equal(own.log.notices.length, 0, 'destek@ adresine uyarı gitmez (yeni talep açardı)');
   const none = fakeDeps();
   await handleInbound(inReq(mail), ienv({ SUPPORT_NOTIFY_TO: '' }), none.deps);
@@ -287,7 +287,7 @@ test('/support/inbound: gönderilemeyen yanıt kayda kısa kodla; ayar yoksa not
   assert.equal(quiet.log.notices.length + quiet.log.mails.length, 0);
   // bizim alan adımızdan ya da otomatik iletiye yanıt gitmez (SQL zaten ack vermez; işlev de göndermez)
   const loop = fakeDeps();
-  await handleInbound(inReq({ ...mail, from: 'ekip@moyoapp.com.tr' }), ienv(), loop.deps);
+  await handleInbound(inReq({ ...mail, from: 'ekip@leikki.com.tr' }), ienv(), loop.deps);
   await handleInbound(inReq({ ...mail, auto: true }), ienv(), loop.deps);
   assert.equal(loop.log.mails.length, 0); assert.deepEqual(loop.log.sent, [['a1', false, 'skipped'], ['a1', false, 'skipped']]);
 });
@@ -305,21 +305,21 @@ test('yanıt konusu: önekler ve numaralar atılır, numara bir kez (SQL support
 
 test('posta kurucuları: Kimden, Message-ID başlığı, HTML kaçışı, panel yanıtı', async () => {
   const { ackMail, ackBody, replyMail, fromAddress, messageIdHeader, textToHtml } = await import('./index.ts');
-  assert.equal(fromAddress(() => ''), 'Moyo Destek <destek@moyoapp.com.tr>');
-  assert.equal(fromAddress((k) => (k === 'SUPPORT_FROM' ? 'Moyo Yardım <yardim@moyoapp.com.tr>' : '')), 'Moyo Yardım <yardim@moyoapp.com.tr>');
-  assert.equal(fromAddress((k) => (k === 'SUPPORT_FROM' ? 'kotu\r\nBcc: x@y.com <a@b.com>' : '')), 'Moyo Destek <destek@moyoapp.com.tr>');
+  assert.equal(fromAddress(() => ''), 'Leikki Destek <destek@leikki.com.tr>');
+  assert.equal(fromAddress((k) => (k === 'SUPPORT_FROM' ? 'Leikki Yardım <yardim@leikki.com.tr>' : '')), 'Leikki Yardım <yardim@leikki.com.tr>');
+  assert.equal(fromAddress((k) => (k === 'SUPPORT_FROM' ? 'kotu\r\nBcc: x@y.com <a@b.com>' : '')), 'Leikki Destek <destek@leikki.com.tr>');
   assert.equal(messageIdHeader('m1@x'), '<m1@x>'); assert.equal(messageIdHeader('<m1@x>'), '<m1@x>');
   assert.equal(messageIdHeader('a b@x'), null); assert.equal(messageIdHeader('a\r\nBcc: z@x'), null); assert.equal(messageIdHeader(''), null);
   const a = ackMail({ ref: 'D-ABC234', subject: '', body: null, messageId: 'bozuk id', to: 'v@example.com' }, () => '');
-  assert.equal(a.text, ackBody('D-ABC234')); assert.ok(a.text.includes('D-ABC234') && a.text.endsWith('Moyo Destek'));
+  assert.equal(a.text, ackBody('D-ABC234')); assert.ok(a.text.includes('D-ABC234') && a.text.endsWith('Leikki Destek'));
   assert.deepEqual(a.headers, { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' });
   assert.equal(a.subject, 'Re: Destek talebiniz [D-ABC234]');
   assert.ok(!/[–—]/.test(ackBody('D-X')), 'tire yok');
   const html = textToHtml('<script>a</script>\n\nb & c');
   assert.ok(html.includes('&lt;script&gt;a&lt;/script&gt;</p>') && html.includes('b &amp; c</p>') && !html.includes('<script'));
-  assert.ok(html.includes('https://moyoapp.com.tr/img/apple-touch-icon.png') && html.includes('>Moyo Destek</td>'));
+  assert.ok(html.includes('https://leikki.com.tr/img/apple-touch-icon.png') && html.includes('>Leikki Destek</td>'));
   const r = replyMail({ message_id: 'o1', to: 'veli@example.com', subject: 'Re: Abonelik [D-ABC234]', ref: 'D-ABC234', body: 'Merhaba <b>', name: 'Ayşe "x" <Örnek>' }, () => '');
-  assert.equal(r.to, '"Ayşe x Örnek" <veli@example.com>'); assert.equal(r.replyTo, 'destek@moyoapp.com.tr');
+  assert.equal(r.to, '"Ayşe x Örnek" <veli@example.com>'); assert.equal(r.replyTo, 'destek@leikki.com.tr');
   assert.equal(r.subject, 'Re: Abonelik [D-ABC234]'); assert.equal(r.headers, undefined, 'In-Reply-To yok');
   assert.ok(r.text.startsWith('Merhaba <b>\n\nTalep numaranız D-ABC234.')); assert.ok(r.html.includes('Merhaba &lt;b&gt;'));
   assert.equal(replyMail({ message_id: 'o1', to: 'v@example.com', subject: '', ref: 'D-ABC234', body: 'x', name: null }, () => '').to, 'v@example.com');
@@ -392,7 +392,7 @@ test('/support/export: kopya alınmadan yanıt yazılmaz; dosyalar okunur ve ka�
   const r = await serve(rq(), ienv(), deps);
   assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true, status: 'answered' });
   assert.deepEqual(log.copy, [{ jwt: 'jwt-admin', apikey: 'k', id: '11111111-2222-4333-8444-555555555555' }]);
-  assert.deepEqual(log.mails[0].attachments.map((x: any) => x.filename), ['moyo-veri-kopyasi.html', 'moyo-veri-kopyasi.json']);
+  assert.deepEqual(log.mails[0].attachments.map((x: any) => x.filename), ['leikki-veri-kopyasi.html', 'leikki-veri-kopyasi.json']);
   assert.equal(log.mails[0].to, '"Ayşe Örnek" <veli@example.com>');
   assert.equal((await serve(rq({ origin: 'https://evil.example' }), ienv(), deps)).status, 403);
   for (const [copy, status, error] of [

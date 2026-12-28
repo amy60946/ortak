@@ -13,8 +13,11 @@ import (
 )
 
 const (
-	moyo   = "https://ebeveyn.moyoapp.com.tr/auth"
-	mercek = "https://uzman.moyoapp.com.tr/auth"
+	aile   = "https://ebeveyn.leikki.com.tr/auth"
+	mercek = "https://uzman.leikki.com.tr/auth"
+	// önceki alan adı: telefonda eski sürümü kalan kişi bunu gönderir
+	eskiAile   = "https://ebeveyn.moyoapp.com.tr/auth"
+	eskiMercek = "https://uzman.moyoapp.com.tr/auth"
 	conf   = "https://ornek.supabase.co/auth/v1/verify?token=pkce_abc123&type=signup&redirect_to=x"
 )
 
@@ -46,8 +49,10 @@ func TestSablonlar(t *testing.T) {
 		mercekMi  bool
 		yeni      bool // token_hash bağlantısı
 	}{
-		{"moyo", moyo, map[string]any{"name": "A"}, false, true},
-		{"moyo-google", moyo, map[string]any{"account": "parent"}, false, true},
+		{"aile", aile, map[string]any{"name": "A"}, false, true},
+		{"eski-aile", eskiAile, uzman, false, true},
+		{"eski-mercek", eskiMercek, nil, true, true},
+		{"aile-google", aile, map[string]any{"account": "parent"}, false, true},
 		{"mercek", mercek, uzman, true, true},
 		{"mercek-yarim-kayit", mercek, nil, true, true},
 		{"donus-yok-uzman", "", uzman, true, false},
@@ -57,15 +62,15 @@ func TestSablonlar(t *testing.T) {
 	}
 	for ad, tip := range tur {
 		for _, d := range durumlar {
-			veri := map[string]any{"SiteURL": "https://ebeveyn.moyoapp.com.tr", "ConfirmationURL": conf, "Email": "ayse@example.com",
+			veri := map[string]any{"SiteURL": "https://ebeveyn.leikki.com.tr", "ConfirmationURL": conf, "Email": "ayse@example.com",
 				"NewEmail": "yeni@example.com", "Token": "482913", "TokenHash": "pkce_abc123", "Data": d.hesap}
 			if d.donus != "" {
 				veri["RedirectTo"] = d.donus
 			}
 			h := uret(t, ad, veri)
-			isim, simge, oteki := "Moyo", "https://moyoapp.com.tr/img/apple-touch-icon.png", "https://mercek.moyoapp.com.tr/assets/icon.png"
+			isim, simge, oteki := "Leikki", "https://leikki.com.tr/img/apple-touch-icon.png", "https://mercek.leikki.com.tr/assets/icon.png"
 			if d.mercekMi {
-				isim, simge, oteki = "Moyo Mercek", oteki, simge
+				isim, simge, oteki = "Leikki Mercek", oteki, simge
 			}
 			yer := ad + "/" + d.ad
 			if !strings.Contains(h, ">"+isim+"</td>") || !strings.Contains(h, `src="`+simge+`"`) || strings.Contains(h, oteki) {
