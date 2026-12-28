@@ -6,21 +6,21 @@
 // Kime gideceğine veritabanı karar verir (clinic_kept_notice_take). E-postada çocuğun adı, ailenin adı ve kaydın içeriği yoktur.
 // Günlüğe adres ve kimlik yazılmaz, yalnız sayı.
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Moyo ve Moyo Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
 export type MkBrand = { name: string; icon: string; tint: string; accent: string; site: string; siteName: string };
 export const MK_MOYO: MkBrand = {
-  name: 'Moyo', icon: 'https://moyoapp.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
-  site: 'https://moyoapp.com.tr', siteName: 'moyoapp.com.tr',
+  name: 'Leikki', icon: 'https://leikki.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
+  site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 export const MK_MERCEK: MkBrand = {
-  name: 'Moyo Mercek', icon: 'https://mercek.moyoapp.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.moyoapp.com.tr', siteName: 'mercek.moyoapp.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
-export const MK_SUPPORT_URL = 'https://moyoapp.com.tr/destek';
-export const MK_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/gizlilik';
+export const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
+export const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';
 const MK_FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
 export const mkEsc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 // Parçalar: metin HTML olarak verilir (dışarıdan gelen değer önce mkEsc'ten geçer)
