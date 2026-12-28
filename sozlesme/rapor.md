@@ -79,7 +79,7 @@ Yer:
 | sıklık | Haftadaki olayların `count` toplamı (boş `count` = 1) | — |
 | yalnız ABC | Haftadaki olay sayısı | — |
 | süre | Haftadaki olayların `duration_min` ortancası (dakika) | Haftadaki olay sayısı |
-| birden çok tür | Öncelik: sıklık > süre > ABC; öteki türün değeri Ayrıntı'da | — |
+| birden çok tür | Öncelik: sıklık > ABC > süre (28 Aralık 2026; önce sıklık > süre > ABC). Süre yalnız tek başına seçiliyse ana değerdir; öteki durumda Ayrıntı'dadır. Neden: olay sayısı her türde vardır, sonradan süre eklenen davranışın grafiği geçmişini kaybetmez | Süre seçiliyse süre ortancası |
 
 - Olay sayıları (zaman dağılımı, strateji, tepki) satır başınadır; `count` yalnız sıklık dizisinde kullanılır.
 - **Rutin onay oranı** havuzlu hesaplanır: Σ onaylanan adım-gün ÷ Σ planlanan adım-gün. Kayıtsız hafta orana girmez (§18 madde 15).
