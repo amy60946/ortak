@@ -1,5 +1,5 @@
 -- Sunucu bildirim motoru (migrations/20261120230000_nudge_engine.sql): bayrak kapalıyken hiçbir şey; kurallar; sessiz saat
--- (Moyo 21–08, Mercek hafta içi 08:30–19:00); günde 1, 7 günde 2, o gün açıldıysa yok, 3 yanıtsız → 14 gün ara;
+-- (Leikki 21–08, Mercek hafta içi 08:30–19:00); günde 1, 7 günde 2, o gün açıldıysa yok, 3 yanıtsız → 14 gün ara;
 -- %10 karşılaştırma grubu (Mercek'in cihaz içi özetiyle aynı); tercih (tips); hesap bilgisi sınır dışı; açılma, dönüşüm,
 -- panel istatistiği, kural aç / kapat, metinde ad / yer tutucu yok, yetki.
 \set ON_ERROR_STOP on
@@ -78,11 +78,11 @@ select tst.check(public.nudge_clinic_trial_day('2026-11-24 15:00+03') = '2026-11
 
 -- ---------------------------------------------------------------- metinler
 select tst.check((select count(*) from public.nudge_rules) = 14
-             and (select count(*) from public.nudge_rules where product = 'parent') = 8, '14 kural (Moyo 8, Moyo Mercek 6)');
+             and (select count(*) from public.nudge_rules where product = 'parent') = 8, '14 kural (Leikki 8, Leikki Mercek 6)');
 select tst.check(not exists (select 1 from public.nudge_rules
                               where title ~ '[{}<>$%]' or body ~ '[{}<>$%]' or body ~* '(indirim|kampanya|ücretsiz ay|fırsat|TL\M)'),
                  'kural metinlerinde yer tutucu, ad alanı, indirim / kampanya yok');
-select tst.check(not exists (select 1 from public.nudge_rules where (product = 'parent' and title <> 'Moyo') or (product = 'clinic' and title <> 'Moyo Mercek')),
+select tst.check(not exists (select 1 from public.nudge_rules where (product = 'parent' and title <> 'Leikki') or (product = 'clinic' and title <> 'Leikki Mercek')),
                  'başlık ürün adı');
 select tst.check(not exists (select 1 from public.nudge_rules where body ~* 'görev'), 'aile ve uzman metninde "rutin" / "adım" (görev yok)');
 
@@ -134,7 +134,7 @@ update public.clinics set trial_ends_at = tst.at(3, '15:00') where created_by = 
 set role authenticated;
 select tst.as_user(tst.u('a5'));
 select tst.check(public.parent_notification_prefs_set('tips', false)::jsonb @> '{"step_done": true, "day_complete": true, "tips": false, "retry_done": true}',
-                 'Moyo tercihi: tips anahtarı (varsayılan açık)');
+                 'Leikki tercihi: tips anahtarı (varsayılan açık)');
 select tst.as_user(tst.u('a1'));
 select tst.check(public.parent_notification_prefs()::jsonb ->> 'tips' = 'true', 'tips varsayılan açık');
 select tst.fails($$select public.clinician_notification_prefs()$$, 'ebeveyn uzman tercihini okuyamaz');
@@ -219,10 +219,10 @@ select tst.check(tst.r('run2') -> 'results' = '{"done": 11, "skipped_pref": 1, "
              and (select count(*) from public.notifications where kind = 'nudge') = 9
              and (select count(*) from public.nudge_log) = 13, 'yeniden çalışma: tekrar gönderim yok, atlama kaydı günde bir');
 
--- ---------------------------------------------------------------- sessiz saat ve sınırlar (Moyo)
+-- ---------------------------------------------------------------- sessiz saat ve sınırlar (Leikki)
 select tst.check(public.nudge_try(tst.u('a8'), tst.rule('parent_review_waiting'), 'q1', '{}', tst.at(0, '21:00')) = 'skipped_quiet'
              and public.nudge_try(tst.u('a8'), tst.rule('parent_review_waiting'), 'q1', '{}', tst.at(1, '07:59')) = 'skipped_quiet',
-                 'Moyo 21:00–08:00 sessiz');
+                 'Leikki 21:00–08:00 sessiz');
 select tst.check(public.nudge_try(tst.u('a8'), tst.rule('parent_review_waiting'), 'q1', '{}', tst.at(1, '08:00')) = 'sent', '08:00 gönderilir');
 select tst.check(public.nudge_try(tst.u('a8'), tst.rule('parent_review_waiting'), 'q2', '{}', tst.at(1, '15:00')) = 'skipped_limit'
              and (tst.log('a8', 'parent_review_waiting', 'q2')).detail = 'daily', 'günde en çok 1');
@@ -233,7 +233,7 @@ select tst.check(public.nudge_try(tst.u('a8'), tst.rule('parent_review_waiting')
 insert into public.notifications (user_id, app, kind, title, body, data, family_id, created_at)
   values (tst.u('b7'), 'parent', 'day_complete', 'Gün tamam', '', '{}', tst.fam('b7'), tst.at(0, '09:00'));
 select tst.check(public.nudge_try(tst.u('b7'), tst.rule('parent_review_waiting'), 'o1', '{}', tst.at(0, '12:00')) = 'skipped_limit'
-             and (tst.log('b7', 'parent_review_waiting', 'o1')).detail = 'daily', 'Moyo: o gün telefona başka bildirim gittiyse ipucu yok');
+             and (tst.log('b7', 'parent_review_waiting', 'o1')).detail = 'daily', 'Leikki: o gün telefona başka bildirim gittiyse ipucu yok');
 -- hesap bilgisi: karşılaştırma grubu, günlük sınır ve "bugün açtı" dışında; en erken 10:00
 select tst.check(public.nudge_try(tst.u('a4'), tst.rule('parent_trial_ending'), 't1', '{}', tst.at(0, '09:30')) = 'wait'
              and public.nudge_try(tst.u('a4'), tst.rule('parent_trial_ending'), 't1', '{}', tst.at(0, '10:30')) = 'sent',
@@ -241,7 +241,7 @@ select tst.check(public.nudge_try(tst.u('a4'), tst.rule('parent_trial_ending'), 
 select tst.check(public.nudge_try(tst.u('a7'), tst.rule('parent_trial_ending'), 't1', '{}', tst.at(0, '12:00')) = 'sent',
                  'deneme hatırlatması uygulama açılan günde de gider');
 
--- ---------------------------------------------------------------- Moyo Mercek: hafta içi 08:30–19:00, tercih
+-- ---------------------------------------------------------------- Leikki Mercek: hafta içi 08:30–19:00, tercih
 select tst.check(public.nudge_try(tst.u('d6'), tst.rule('clinic_training_draft'), 'm1', '{}', tst.at(3, '12:00')) = 'skipped_quiet'
              and public.nudge_try(tst.u('d6'), tst.rule('clinic_training_draft'), 'm1', '{}', tst.at(0, '08:29')) = 'skipped_quiet'
              and public.nudge_try(tst.u('d6'), tst.rule('clinic_training_draft'), 'm1', '{}', tst.at(0, '19:01')) = 'skipped_quiet',
@@ -301,17 +301,17 @@ select tst.check((tst.log('a5', 'parent_child_none')).converted_at is null, 'atl
 set role authenticated;
 select tst.as_mfa(tst.u('f3'));
 insert into tst.res values ('st', public.admin_nudge_stats('parent', current_date, current_date + 30)::jsonb);
-select tst.check(jsonb_array_length(tst.r('st')) = 8, 'Moyo: 8 kural satırı');
+select tst.check(jsonb_array_length(tst.r('st')) = 8, 'Leikki: 8 kural satırı');
 select tst.check((select s - 'label' - 'category' - 'feature_flag' - 'flag_on' from jsonb_array_elements(tst.r('st')) s where s ->> 'rule' = 'parent_child_none')
                  = '{"rule": "parent_child_none", "enabled": true, "sent": 1, "opened": 1, "converted": 1, "holdout": 1, "holdout_converted": 0,
                      "lift_pct": 100.0, "skipped": {"limit": 1, "quiet": 0, "pref": 1}}'::jsonb,
                  'istatistik: gönderilen 1, açılan 1, geçen 1, karşılaştırma 1 (0 geçti) → fark 100 puan');
 select tst.check((select bool_and(s -> 'feature_flag' = 'null'::jsonb and (s ->> 'flag_on')::boolean) from jsonb_array_elements(tst.r('st')) s),
-                 'Moyo kuralları bayraksız (feature_flag boş, flag_on true)');
+                 'Leikki kuralları bayraksız (feature_flag boş, flag_on true)');
 select tst.check((select s -> 'lift_pct' from jsonb_array_elements(tst.r('st')) s where s ->> 'rule' = 'parent_inactive_7d') = 'null'::jsonb,
                  'karşılaştırma grubu yoksa fark null');
 select tst.check((select (s ->> 'sent')::int from jsonb_array_elements(public.admin_nudge_stats('clinic', current_date, current_date + 30)::jsonb) s
-                   where s ->> 'rule' = 'clinic_invite_none_1') = 1, 'Moyo Mercek istatistiği');
+                   where s ->> 'rule' = 'clinic_invite_none_1') = 1, 'Leikki Mercek istatistiği');
 select tst.check(jsonb_array_length(public.admin_nudge_rules()::jsonb) = 14, 'izleyici kural listesini görür');
 select tst.fails($$select public.admin_nudge_rule_set('parent_child_none', false, 'deneme')$$, 'izleyici kuralı kapatamaz');
 select tst.as_mfa(tst.u('f2'));
