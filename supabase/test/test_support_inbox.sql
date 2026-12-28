@@ -128,7 +128,7 @@ select tst.put('e1', tst.mail(' Veli@Example.com ', E'Aboneliği iptal\r\netmek 
 reset role;
 select tst.check(tst.v('e1') @> '{"ok":true,"new":true,"reopened":false,"ack":true,"notify":true}'
                  and tst.v('e1') ->> 'ref' ~ '^D-[A-Z0-9]{6}$' and (tst.v('e1') ->> 'ack_message_id') is not null
-                 and tst.v('e1') ->> 'ack_body' like '%' || (tst.v('e1') ->> 'ref') || '%', 'yeni e-posta talebi: alındı yanıtı ve uyarı');
+                 and tst.v('e1') ->> 'ack_body' like '%' || (tst.v('e1') ->> 'ref') || '%' and tst.v('e1') ->> 'ack_body' like '%Leikki Destek', 'yeni e-posta talebi: alındı yanıtı ve uyarı');
 select tst.check((select channel = 'email' and app = 'other' and topic = 'other' and status = 'new' and email = 'veli@example.com'
                          and name = 'Ayşe Örnek' and subject = 'Aboneliği iptal etmek istiyorum' and message like 'Merhaba,%iptal etmek istiyorum.'
                          and kvkk_due_at is null
@@ -154,6 +154,7 @@ set role service_role;
 select tst.put('auto', tst.mail('mailer-daemon@example.net', 'Tatildeyim', 'Ofis dışındayım', null, '', true, 'pass'));
 select tst.put('own', tst.mail('ekip@moyoapp.com.tr', 'Deneme', 'İç deneme iletisi'));
 select tst.put('own2', tst.mail('a@posta.MOYOAPP.com.tr', 'Deneme', 'Alt alan adı'));
+select tst.put('own3', tst.mail('ekip@leikki.com.tr', 'Deneme', 'Yeni alan adı'));
 select tst.put('fail', tst.mail('sahte@example.org', 'Hesabım', 'Şifremi unuttum', null, '', false, 'fail'));
 select tst.put('bad', tst.mail('adres-degil', 'x', 'y'));
 select tst.put('empty', tst.mail('bos@example.com', '', E'  \r\n  '));
@@ -161,7 +162,7 @@ select tst.put('one', tst.mail('tek@example.com', 'Kısa', 'a'));
 reset role;
 select tst.check(tst.v('auto') @> '{"ok":true,"new":true,"ack":false,"notify":true}' and tst.v('auto') -> 'ack_message_id' = 'null'::jsonb
                  and tst.nmsg(tst.id('auto')) = 1, 'otomatik iletiye alındı yanıtı yok (uyarı var)');
-select tst.check(tst.v('own') @> '{"ack":false}' and tst.v('own2') @> '{"ack":false}', 'bizim alan adımıza (alt alan adı dahil) otomatik yanıt yok');
+select tst.check(tst.v('own') @> '{"ack":false}' and tst.v('own2') @> '{"ack":false}' and tst.v('own3') @> '{"ack":false}', 'bizim alan adlarımıza (eski, yeni, alt alan adı) otomatik yanıt yok');
 select tst.check(tst.v('fail') @> '{"ok":true,"new":true,"ack":false}', 'doğrulaması başarısız gönderene otomatik yanıt yok (geri saçılma)');
 select tst.check(tst.v('bad') = '{"ok":false,"error":"invalid"}'::jsonb, 'geçersiz gönderen reddedilir');
 select tst.check((select message = '(boş ileti)' and subject is null from public.support_requests where id = tst.id('empty'))
@@ -435,7 +436,7 @@ select tst.as_user('00000000-0000-0000-0000-0000000000f2', 'aal2');
 select tst.put('cn', public.admin_support_canned());
 select tst.check((select array_agg(e ->> 'title' order by n) from jsonb_array_elements(tst.v('cn')) with ordinality t(e, n))
                    = '{"Şifre sıfırlama","Aboneliği iptal etme","Uygulama hatası","Uzman hesabı","KVKK başvurusu alındı"}'
-                 and (select bool_and(e ->> 'body' like 'Merhaba,%Moyo Destek' and e ?& array['id', 'title', 'body', 'position', 'updated_at'])
+                 and (select bool_and(e ->> 'body' like 'Merhaba,%Leikki Destek' and e ?& array['id', 'title', 'body', 'position', 'updated_at'])
                         from jsonb_array_elements(tst.v('cn')) e), 'beş hazır yanıt tohumlandı, sırayla');
 select tst.put('cid', to_jsonb(public.admin_support_canned_save(null, 'Ekip daveti', E'Merhaba,\n\nAyarlar › Ekip.\n\nMoyo Destek', null, 'yeni hazır yanıt')));
 select tst.check((select e ->> 'title' = 'Ekip daveti' and (e ->> 'position')::int = 6 from jsonb_array_elements(public.admin_support_canned()) e

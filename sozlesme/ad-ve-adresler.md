@@ -25,6 +25,8 @@ Pofi Adası, Okti ve öteki içerik adları aynı kalır. Her cümle yeni ada g�
 | destek@, noreply@, davet@ moyoapp.com.tr | aynı ad, @leikki.com.tr |
 | admin panel | değişmez, workers.dev adresinde kalır |
 
+Gönderilen e-postalar 28 Aralık 2026'dan beri yalnız @leikki.com.tr'den çıkar; Resend anahtarları eski alan adıyla göndermez.
+
 Gelen e-posta için tek adres destek@leikki.com.tr'dir (Oguz'un 20 Kasım 2026 kararı). kvkk@ adresi açılmaz ve metinlerde kullanılmaz.
 
 `mercek.leikki.com.tr` açılmaz. Uzman uygulaması iki yerde "Uzman" adını taşır: tanıtım `leikki.com.tr/uzman`, uygulama `uzman.leikki.com.tr`. Paketler Leikki Uzman Pro ve Leikki Uzman Klinik olur.
