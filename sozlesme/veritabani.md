@@ -1267,3 +1267,11 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 | `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
 | `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
 | `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |
+
+## 57. Uzman girişinde ikinci adım ve erişim kaydı (öneri 28 Aralık 2026, uygulanmadı; testler `test_clinician_mfa.sql`, `test_clinic_access_log.sql`)
+
+Davranış, ekran sırası ve açma adımları `uzman-guvenligi.md`. Burada yalnız veritabanı tarafı.
+
+- **`proposed/20261228150000_clinician_mfa.sql`**: `my_clinic_id()` ve `clinic_link_visible(link)` ikinci adımı arar (bayrak `clinician_mfa`, kapalı). `clinic_calendar_feeds` ve `notifications` (yalnız `app = 'clinic'`) için kısıtlayıcı okuma kuralı. Tablolar `clinician_mfa_recovery`, `clinician_mfa_review` istemciye kapalı.
+- **`proposed/20261228160000_clinic_access_log.sql`**: `clinic_access_log` (yalnız ekleme; değiştirme ve silme tetikleyiciyle engelli), `clinic_open_grants`. On bir klinik tablosunda `erisim_kaydi_insert / update / delete` tetikleyicileri. `clinic_notes`, `abc_events`, `behavior_incidents`, `behavior_none_days`, `completions`, `completion_events` için kısıtlayıcı "uzman: önce dosya açılır" kuralı ve `clinic_inherited_records` denetimi (bayrak `clinic_access_required`, kapalı).
+- **Yeni klinik işlevi yazarken:** çocuk verisi veren her işlev `clinician_access()`, `clinic_link_visible()` ya da `my_clinic_id()` üzerinden geçer; doğrudan `clinician_id = auth.uid()` ile çocuk verisi okunmaz (ikinci adımı atlar). Yeni ayrıntı tablosuna "uzman: önce dosya açılır" kuralı ve değişiklik tetikleyicisi eklenir.
