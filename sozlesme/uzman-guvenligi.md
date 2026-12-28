@@ -16,7 +16,7 @@ iPhone, iPad, Android ve web aynı kuralı izler.
 Kullanıcı Hesap › Güvenlik'ten **kendisi açar**. Açan kişi yeni girişte şifresinden (ya da Google / Apple'dan) sonra telefonundaki doğrulama uygulamasının 6 haneli kodunu yazar (Supabase TOTP). Açmayan bugünkü gibi girer; girişte kurulum ekranı, hatırlatma ya da zorlama yoktur. Kod yalnız **yeni girişte** sorulur; uygulama açık kaldıkça ya da yeniden açılınca sorulmaz. "Bu cihazda 30 gün sorma" seçeneği yoktur.
 
 **Kural sunucudadır** ve kişinin kendi doğrulamasına bağlıdır: doğrulanmış kaydı olan hesabın ikinci adımı geçmemiş oturumunda
-- uzman için `my_clinic_id()` boş döner, `clinic_link_visible()` kapalıdır: danışan, not, davet, takvim, mesaj, ses dosyası okunamaz, yazılamaz;
+- uzman için `my_clinic_id()` boş döner, `clinic_link_visible()` kapalıdır: danışan, not, davet, takvim, mesaj, ses dosyası okunamaz, yazılamaz; uzman bilgisi değişmez, başka kliniğin ekibine katılınamaz;
 - ebeveyn için `my_family_id()` ve `my_any_family_id()` boş döner: çocuk, rutin, davranış kaydı, uzman paylaşımı, fotoğraf okunamaz, yazılamaz; başka aileye katılma, aileden ayrılma ve profil değişikliği de kapalıdır;
 - ikisinde de bildirimler okunmaz, veri indirilemez, hesap silinemez.
 

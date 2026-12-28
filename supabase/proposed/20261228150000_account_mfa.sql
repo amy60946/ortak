@@ -8,7 +8,8 @@
 --   Bayrak `account_mfa` KAPALI gelir: kapalıyken ayar görünmez ve hiçbir hesap etkilenmez. Panel yöneticilerinin doğrulaması aynı hesapta durduğu
 --   için bu gereklidir: bayrak, iki uygulamanın kod soran sürümü çıkmadan açılırsa yönetici kendi Leikki hesabını eski sürümde boş görür.
 --   Telefonunu kaybeden: tek kullanımlık 8 kurtarma kodu (yalnız özeti saklanır) ya da panelden sıfırlama (owner / support, gerekçeli).
--- Önkoşul (canlıda): 20261105090000_workspaces.sql, 20261201120000_free_plans.sql, 20261023000000_admin.sql.
+-- Önkoşul (canlıda): 20261105090000_workspaces.sql, 20261201120000_free_plans.sql, 20261023000000_admin.sql,
+--   20261224190000_child_intake_profile.sql.
 -- Sözleşme: sozlesme/uzman-guvenligi.md. Test: test_account_mfa.sql.
 -- =====================================================================
 
@@ -151,12 +152,25 @@ returns uuid language sql stable security definer set search_path = '' as $$
   select coalesce(public.my_family_id(), (select family_id from public.children where user_id = auth.uid()))
 $$;
 
+-- Önceki tanım: migrations/20261224190000_child_intake_profile.sql; aileyi profilden doğrudan okuyordu, artık aile kapısından geçer
+create or replace function public.child_recommendation_profile(p_child uuid)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  if auth.uid() is null or not exists (select 1 from public.children c where c.id = p_child and c.family_id = public.my_family_id()) then
+    raise exception 'Çocuk bulunamadı' using errcode = '42501';
+  end if;
+  if not public.flag_on(auth.uid(), 'intake_recommendations') then return null; end if;
+  return public.child_intake_profile_of(p_child, true);
+end $$;
+revoke execute on function public.child_recommendation_profile(uuid) from public, anon;
+grant execute on function public.child_recommendation_profile(uuid) to authenticated;
+
 -- Bildirim metni çocuğun adını taşıyabilir (Leikki ve Mercek)
 drop policy if exists "bildirim: ikinci adım" on public.notifications;
 create policy "bildirim: ikinci adım" on public.notifications as restrictive for select to authenticated
   using ((select public.account_mfa_ok()));
 
--- Kendi profilini değiştirme ve başka aileye katılma (join_family) profil satırından geçer
+-- Kendi profilini değiştirme, başka aileye (join_family) ve başka kliniğe (clinic_join_team) katılma kişinin kendi satırından geçer
 create or replace function public.account_mfa_profile_guard()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
@@ -166,6 +180,8 @@ end $$;
 revoke execute on function public.account_mfa_profile_guard() from public, anon, authenticated;
 drop trigger if exists account_mfa_profile_guard on public.profiles;
 create trigger account_mfa_profile_guard before update on public.profiles for each row execute function public.account_mfa_profile_guard();
+drop trigger if exists account_mfa_profile_guard on public.clinicians;
+create trigger account_mfa_profile_guard before update on public.clinicians for each row execute function public.account_mfa_profile_guard();
 
 -- Veri indirme (ebeveynde çocuk kayıtlarını içerir): günlük sayaç satırı yazılırken denetlenir, işlevin gövdesi değişmez
 create or replace function public.account_mfa_export_guard()

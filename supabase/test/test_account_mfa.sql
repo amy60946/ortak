@@ -100,6 +100,20 @@ select tst.as_user('00000000-0000-0000-0000-0000000000d1');
 insert into public.clinic_notes (clinic_id, link_id, author_id, body)
   values ((select v::uuid from tst.kv where k = 'clinic'), (select v::uuid from tst.kv where k = 'linkN'), '00000000-0000-0000-0000-0000000000d1', 'not');
 
+-- 0) çocuk kaydı okuyan, istemciye açık her işlev bir kapıdan geçer (aileyi ya da kliniği auth.uid() ile doğrudan bulan işlev ikinci adımı atlar)
+do $$ declare v text; begin
+  select string_agg(p.proname, ', ') into v from pg_proc p
+   where p.pronamespace = 'public'::regnamespace and p.prosecdef and has_function_privilege('authenticated', p.oid, 'execute') and p.proname !~ '^admin_'
+     and p.prosrc ~ 'auth\.uid\(\)' and p.prosrc ~ 'public\.(children|clinic_links|tasks|completions|abc_events|messages)\M'
+     and p.prosrc ~ 'public\.(profiles|clinicians|clinic_members)\M'
+     and p.prosrc !~ '(my_family_id|my_any_family_id|my_clinic_id|my_child_id|clinic_link_visible|clinician_access|clinic_link_mine|account_mfa_)'
+     and p.proname not in ('join_family', 'clinic_join_team',   -- kişinin kendi satırındaki korumadan geçer
+                           'redeem_child_code',                 -- çocuk cihazının (anonim) işi
+                           'family_book_slot',                  -- family_link_active → my_family_id
+                           'kvkk_request_create');              -- yalnız başvuru yazar, çocuk verisi döndürmez
+  perform tst.check(v is null, 'kapısız işlev yok: ' || coalesce(v, '-'));
+end $$;
+
 -- 1) bayrak kapalı, doğrulaması olan hesap da (panel yöneticisi gibi) etkilenmez
 reset role;
 insert into public.clinic_calendar_feeds (clinician_id, clinic_id, token) select '00000000-0000-0000-0000-0000000000d1', (select v::uuid from tst.kv where k = 'clinic'), 'belirtec-belirtec-belirtec-belirtec'
@@ -145,6 +159,7 @@ select tst.check((select count(*) from public.clinic_attention_summary()) = 0, '
 select tst.check(not public.clinic_sees_child_any('00000000-0000-0000-0000-00000000c001'), 'tek adım: ses dosyası kapısı kapalı');
 select tst.fails(format('insert into public.clinic_notes (clinic_id, link_id, author_id, body) values (%L, %L, auth.uid(), %L)',
   (select v from tst.kv where k = 'clinic'), (select v from tst.kv where k = 'linkN'), 'x'), 'tek adım: not yazılamaz');
+select tst.check(tst.hint($$update public.clinicians set name = 'x' where id = auth.uid()$$) is distinct from 'hata yok' or not exists (select 1 from public.clinicians where name = 'x'), 'tek adım: uzman kendi satırını değiştiremez');
 insert into tst.kv select 'd1_sonra', tst.gorunen()::text;
 do $$ declare k text; begin
   -- yalnız kişinin kendi hesap satırları ve herkese açık içerik kalabilir; danışan, davet, takvim ve klinik kayıtları kalamaz
@@ -173,6 +188,7 @@ do $$ declare t text; begin
     end if;
   end loop;
 end $$;
+select tst.fails($$select public.child_recommendation_profile('00000000-0000-0000-0000-00000000c001')$$, 'tek adım: çocuğun öneri profili okunamaz');
 select tst.check(tst.hint('select public.my_data_export()') = 'mfa_required', 'tek adım: veri indirilemez');
 select tst.check(tst.hint('select public.parent_setup_complete()') = 'mfa_required', 'tek adım: profil değişmez');
 select tst.check(tst.hint($$select public.account_delete_of('00000000-0000-0000-0000-0000000000a1')$$) is distinct from 'hata yok', 'tek adım: istemci silme işlevini doğrudan çağıramaz');
