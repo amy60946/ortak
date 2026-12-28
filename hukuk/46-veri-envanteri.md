@@ -165,6 +165,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `clinic_access_log` | K13 | uzmanın çocuk kaydını açması, değiştirmesi, dışa aktarması: uzman, klinik, bağ ve çocuk kimlik numarası, saat, işlem, bölüm, cihaz türü; ad ve metin yok; 5 yıl (öneri 28 Aralık 2026, `20261228160000`, uygulanmadı) |
 | `clinic_open_grants` | K13 | açılan danışan dosyasının 12 saatlik okuma izni; 7 gün sonra silinir (aynı öneri) |
 | `clinician_mfa_recovery` | K13 | uzmanın kurtarma kodlarının özeti (kodun kendisi saklanmaz); hesapla birlikte silinir (öneri 28 Aralık 2026, `20261228150000`, uygulanmadı) |
+| `deleted_ledger` | K13 | silinen hesap ve çocuğun rastgele kimlik numarası ve saati; yedekten dönülürse yeniden silmek için; 30 gün (öneri 28 Aralık 2026, `20261228170000`, uygulanmadı) |
 | `clinician_mfa_review` | — | mağaza inceleme hesabının süreli izni; uydurma aile (aynı öneri) |
 | `user_flags` | K13 | |
 | `legal_acceptances` | K14 | rastgele kimlik, e-posta/ad yok |

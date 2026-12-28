@@ -31,7 +31,7 @@ Claude'da bütün pencereler **Island Game** projesinin altında açılır (GitH
 | `sozlesme/uzman-guvenligi.md` | Leikki Mercek girişinde ikinci adım, otomatik kilit, uzman erişim kaydı, kurtarma, mağaza inceleme hesabı, açma sırası. |
 | `sozlesme/paylasim.md` | Sosyal medya paylaşımı: Marketing paketi → panelde owner onayı → paylaşım servisi (Zernio). |
 | `DURUM.md` | Ortak karar ve değişiklik günlüğü (en yeni üstte). |
-| `yerel/` | Pencereleri kullanıcının bilgisayarında kurma: adımlar, kurulum betikleri (`kur.sh`, `kur.ps1`), pencere `CLAUDE.md` şablonları, yerel kurallar. |
+| `yerel/` | Pencereleri kullanıcının bilgisayarında kurma: adımlar, kurulum betikleri (`kur.sh`, `kur.ps1`), pencere `CLAUDE.md` şablonları, yerel kurallar. Yedekten geri dönme: `yerel/yedekten-donme.md` (prova aracı `tools/yedek-denemesi/`). |
 
 > Sözleşme dosyalarındaki "Kaynak:" satırları özgün kod yollarını gösterir (`parent-app/...`, `game-app/...`); SQL artık bu depodaki `supabase/` altındadır.
 
