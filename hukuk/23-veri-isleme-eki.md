@@ -13,6 +13,7 @@
 > 14 Aralık 2026: Expo yolu kaldırıldı, sağlık verisi dayanağı (md. 6/3-a, 6/3-e, 6/4) ve 2018/10 eşlemesi (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): Takip Planı, davetteki taslak plan, takvim ekleri (takvim aktarımı, odalar) ve aile yorumu Moyo Mercek'ten koddan çıktığı için Kısaca, 2.2-a, 4.2 tablosu, 6.1-b/c/ç/f/ğ, 8.1 FCM satırı ve Ek-A asgari veri satırı güncellendi; 6.1-ç `uzman-gecis-v2` kapsamına daraldı; 4.3 özel nitelikli veri cümlesi (T7); avukata not 4 ve 14 kapandı.
 > 28 Aralık 2026 (ikinci tur): uzman kayıtları aile ya da çocuk silinince 30 gün salt okunur kalır, uzmana bildirim, notların dökümü (Oguz, son rapor Karar 5); ürün değişikliği tamamlanmadan bu metin yayımlanmaz.
+> 28 Aralık 2026 (üçüncü tur): iki adımlı doğrulama Moyo Mercek ve Moyo Ebeveyn'de isteğe bağlı, uzman erişim kaydı açık, otomatik kilit yalnız Moyo Mercek'te (Oguz, son rapor Karar 4; `sozlesme/uzman-guvenligi.md`): Kısaca, 5.5, 7.6, Ek-A teknik tedbirler ve 2018/10 tablosu (T15, 3/e farkı açıkça yazıldı), avukata not 26. Sunucu ve ekranlar yayımlanmadan bu metin yayımlanmaz. Ek-A saklama satırında imha süresi `42` ile eşitlendi (en geç 3 ay; T40).
 
 ## Kısaca
 
@@ -20,7 +21,7 @@
 - **Yalnız talimatla:** Platform bu kayıtları yalnız sizin talimatınızla ve hizmeti sunmak için işler; satmaz, reklamda ya da yapay zekâ eğitiminde kullanmaz.
 - **Önceden verdiğiniz talimatlar:** aileye gönderdiğiniz kısmı aileye göstermek, sizin adınıza davet e-postası göndermek, ebeveyn açıkça izin verirse kayıtlarınızı adınız gizlenerek sonraki uzmana salt okunur açmak, ebeveyn hesabını silince ilgili kayıtları silmek.
 - **Özel nitelikli veri içerebilecek alanlar korunur:** serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir.
-- **Güvenlik:** gizlilik taahhüdü vermiş, rolle sınırlı, iki adımlı girişli ekip; satır düzeyi güvenlik, şifreli bağlantı, silinemez denetim kaydı (Ek-A).
+- **Güvenlik:** gizlilik taahhüdü vermiş, rolle sınırlı, iki adımlı girişli ekip; satır düzeyi güvenlik, şifreli bağlantı, silinemez denetim kaydı; uzmanların çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi silinemez erişim kaydına yazılır; Moyo Mercek kullanılmadığında kilitlenir. Moyo Mercek'te iki adımlı doğrulama isteğe bağlıdır; Hesap › Güvenlik'ten açmanızı öneririz (Ek-A).
 - **Alt işleyenler:** güncel liste yayımlanır; değişiklikten önce bildirilir, itiraz edebilirsiniz.
 - **Yurt dışı:** alt işleyenlerin veri işleme sözleşmelerindeki güvenceler; yeterlilik kararı ya da imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanılır ve standart sözleşme 5 iş günü içinde Kurul'a bildirilir (9.2).
 - **İhlal:** öğrendiğimizde gecikmeksizin ve her durumda en geç 24 saat içinde size bildiririz; Kurul'a 72 saat içindeki bildiriminizde size yardım ederiz.
@@ -91,7 +92,7 @@
 
 5.4. **Ekip ve erişim.** Uzman (klinik sahibi), uzman kayıtlarına yalnız o aileyle çalışması gereken ekip üyelerinin erişmesini sağlar, ekip üyelerine gizlilik yükümlülüğünü bildirir ve ayrılan ekip üyesini derhal ekipten çıkarır.
 
-5.5. **Hesap ve cihaz güvenliği.** Uzman şifresini, Moyo Mercek'e eriştiği cihazları ve yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu) korur.
+5.5. **Hesap ve cihaz güvenliği.** Uzman şifresini, Moyo Mercek'e eriştiği cihazları ve yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu) korur. Moyo Mercek'te iki adımlı doğrulama isteğe bağlıdır ve Uzman tarafından Hesap › Güvenlik'ten açılır. Kurul'un 2018/10 sayılı kararı özel nitelikli verilere uzaktan erişimde en az iki kademeli kimlik doğrulama istediği için Platform, veri sorumlusu olan Uzmana iki adımlı doğrulamayı açmasını ve kurtarma kodlarını telefonundan ayrı, güvenli bir yerde saklamasını önerir.
 
 5.6. **Başvurular ve bildirimler.** Uzman kayıtlarıyla ilgili ilgili kişi başvurularını yanıtlamak (md. 11, 13), uzman kayıtlarını etkileyen bir veri ihlalini Kurul'a ve ilgililere bildirmek (md. 12/5) ve varsa VERBİS kaydı yükümlülüğü Uzmandadır. Platform bunlarda madde 10 ve 11'deki gibi yardım eder.
 
@@ -123,7 +124,7 @@
 
 7.5. **Yardım.** Platform; ilgili kişi başvurularının yanıtlanmasında (madde 11), veri ihlali bildiriminde (madde 10) ve Kurul'un sorularının yanıtlanmasında, işlemenin niteliğini ve elindeki bilgileri göz önünde tutarak makul ölçüde yardım eder.
 
-7.6. **Kayıt.** Platform yaptığı işlemlerin ve yetkili ekip erişimlerinin kaydını tutar.
+7.6. **Kayıt.** Platform yaptığı işlemlerin ve yetkili ekip erişimlerinin kaydını tutar. Uzmanın ve ekip üyelerinin çocuk kayıtlarını açmasını, dışa aktarmasını ve uzman kayıtlarında yaptığı ekleme, değiştirme ve silmeyi Ek-A'daki uzman erişim kaydına yazar.
 
 ## 8. Alt işleyenler
 
@@ -225,6 +226,9 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 | Devralınan kayıtların korunması | Sonraki uzman tablolara doğrudan erişemez; yalnız kimlik gizleyen ve salt okuyan bir sunucu işlevi kullanılır | var |
 | Özel dosyalar | Mesaj medyası ve davranış kayıtlarındaki ses kayıtları özel kovalarda; yalnız imzalı, kısa süreli bağlantıyla açılır | var |
 | Kimlik doğrulama | Şifreler kimlik doğrulama sağlayıcısında geri çevrilemez biçimde özetlenmiş; yönetim panelinde iki adımlı doğrulama zorunlu | var |
+| İki adımlı doğrulama (Moyo Mercek ve Moyo Ebeveyn) | İsteğe bağlı; kullanıcı kendisi açar (Moyo Mercek'te Hesap › Güvenlik, Moyo Ebeveyn'de Aile › Hesap › İki adımlı doğrulama). Açan kullanıcıdan yeni girişte şifreden (ya da Google veya Apple girişinden) sonra doğrulama uygulamasının 6 haneli kodu istenir; kodu girilmemiş oturum kayıtları okuyamaz ve değiştiremez (kural sunucuda). Kurtarma kodları yalnız geri çevrilemez özetiyle tutulur. Kodu ve kurtarma kodu olmayan kişide doğrulama yalnız hesabın kayıtlı e-postasından gelen istek ve ek kanıtla kapatılır | yapılacak (mağaza incelemesinden önce) |
+| Otomatik kilit (yalnız Moyo Mercek) | Uygulama arka planda ya da dokunulmadan 5 dakika kalınca (paylaşılan cihaz işaretliyse 2 dakika) kilitlenir; kilitliyken ekran görünmez. Cihaz kilidiyle (yüz, parmak izi ya da cihaz şifresi; biyometrik bilgi cihazda kalır, Platforma gelmez), doğrulama koduyla ya da şifreyle açılır; kilitli 12 saat geçerse oturum kapanır | yapılacak (mağaza incelemesinden önce) |
+| Uzman erişim kaydı | Uzmanın bir çocuğun dosyasını açması, rapor ya da ilerleme notunu yazdırması veya kopyalaması ve uzman kayıtlarında yaptığı ekleme, değiştirme ve silme; uzman, klinik, çocuk, işlem, cihaz türü ve zamanla değiştirilemez ve silinemez bir kayda yazılır. Kayda ad, not ya da davranış metni yazılmaz. Dosya açma kaydı yazılmadan çocuğun ayrıntılı kayıtları uzmana açılmaz. Kayıt Uzmana ve aileye uygulamada gösterilmez; yönetim panelinde yalnız sahip rolü gerekçe yazarak görür ve bu bakış da denetim kaydına geçer. 5 yıl saklanır, sonra otomatik silinir; uzman ya da çocuk silinse de süre dolana kadar kimlik numarasıyla kalır | yapılacak (mağaza incelemesinden önce) |
 | Kötüye kullanım sınırları | Kod deneme sınırı (IP dahil), davet e-postası gönderim sınırları, olay kaydı sınırları | var |
 | Gizli anahtar yönetimi | Gizli anahtarlar yalnız sunucu sırlarında; uygulamalara yalnız herkese açık (publishable) anahtar girer | var |
 | Güvenlik testleri | Rol bazlı güvenlik matrisi testleri; sızma denemesi ve güvenlik taramalarının bulgularının düzeltilmesi | var; canlıdan önce ve önemli değişikliklerde tekrarlanır |
@@ -242,7 +246,7 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 | Gizlilik taahhütnamesi | Yetkili ekip üyeleri ve çalışanlardan yazılı taahhüt | yapılacak |
 | Farkındalık eğitimi | Yetkili ekip için KVKK ve güvenlik eğitimi | yapılacak |
 | Veri ihlali prosedürü | Tespit, değerlendirme, uzmana bildirim (en geç 24 saat), Kurul'a 72 saat, kayıt | yapılacak |
-| Saklama ve imha politikası | Süreler, periyodik imha (en geç 6 ayda bir), zamanlanmış silme işi | yapılacak |
+| Saklama ve imha politikası | Süreler, imha yükümlülüğü doğan veride en geç 3 ay, üç ayda bir elle gözden geçirme, zamanlanmış silme işi | yapılacak |
 | Kişisel veri envanteri | Veri kategorileri, amaçlar, alıcılar, süreler | yapılacak |
 | Alt işleyen sözleşmeleri | Her alt işleyenle veri işleme sözleşmesi ve gerekiyorsa md. 9 standart sözleşmesi + Kurul'a bildirim | yapılacak |
 | Erişimlerin gözden geçirilmesi | Yönetim paneli yetkililerinin düzenli kontrolü; ayrılanın yetkisinin derhal kaldırılması | yapılacak (dönemi belirlenecek) |
@@ -255,9 +259,9 @@ Kurul'un 31.01.2018 tarihli ve 2018/10 sayılı "Özel Nitelikli Kişisel Verile
 |---|---|---|
 | Çalışanların eğitimi ve gizlilik taahhüdü | İdari tedbirler: gizlilik taahhütnamesi, farkındalık eğitimi | yukarıdaki satırlardaki durum |
 | Yetkilerin sınırlanması ve düzenli kontrolü | Teknik tedbirler: satır düzeyi erişim kontrolü, girişsiz erişimin engellenmesi. İdari tedbirler: rol ve yetki, erişimlerin gözden geçirilmesi | erişim sınırı var; gözden geçirme yukarıdaki satırdaki durum |
-| İşlemlerin kaydı | Teknik tedbirler: değiştirilemez denetim kaydı | yönetim işlemleri için var |
+| İşlemlerin kaydı | Teknik tedbirler: değiştirilemez denetim kaydı, uzman erişim kaydı | yönetim işlemleri için var; uzmanın çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi için yapılacak (mağaza incelemesinden önce). Ailenin kendi uygulamasındaki işlemler bu kayda girmez |
 | Şifreleme ve anahtarların ayrı tutulması | Teknik tedbirler: iletim güvenliği, gizli anahtar yönetimi, durağan veri şifrelemesi | iletim ve anahtar: var; durağan: sağlayıcı beyanıyla teyit edilecek |
-| Uzaktan erişimde iki adımlı doğrulama | Teknik tedbirler: kimlik doğrulama (yönetim paneli) | var |
+| Uzaktan erişimde iki adımlı doğrulama | Teknik tedbirler: kimlik doğrulama, iki adımlı doğrulama, otomatik kilit | Yönetim panelinde zorunlu: var. Moyo Mercek ve Moyo Ebeveyn'de isteğe bağlı; kullanıcı açar: yapılacak (mağaza incelemesinden önce). Kararın 3/e bendi uzaktan erişimde en az iki kademeli doğrulama ister; uygulamalarda bu adım kullanıcının seçimine bırakıldığı için iki adımlı doğrulamayı açmamış hesapta bu bent karşılanmış olmaz. Otomatik kilit, uzman erişim kaydı ve satır düzeyi erişim kontrolü bu açığı azaltır, kapatmaz |
 | Aktarımda şifreli kanal | Bütün bağlantılar TLS ile; özel dosyalar imzalı, kısa süreli bağlantıyla açılır | var |
 
 ---
@@ -290,3 +294,4 @@ Kurul'un 31.01.2018 tarihli ve 2018/10 sayılı "Özel Nitelikli Kişisel Verile
 23. **10 Aralık 2026 (v2), eşdeğer koruma (8.2):** "aynı ya da ona eşdeğer koruma" cümlesi Gizlilik Politikası v2 ve öteki aydınlatma metinleriyle aynı biçimde eklendi; "daha az koruyucu olmayan" ölçütüyle birlikte yeterli mi? (12 Aralık 2026: avukata kalır, A1; Gizlilik Politikası notu 17 ve Alt İşleyenler notu 12 ile aynı belgelere dayanıyor; kaynak hukuk/surumler/arastirma-2026-12-12.md.)
 24. **12 Aralık 2026, Android (akislar.md 29):** Android sürümü yayında değil; 8.1 tablosuna Google'ın bildirim hizmeti (Firebase Cloud Messaging) ve üyelik için Google Play Faturalandırma "yalnız Android sürümünde" diye eklendi. Ekleme 8.3'teki bildirim usulüne tabi olur: Android sürümü yayına girmeden en az 30 gün önce uzmanlara bildirilmesi gerekir.
 25. **14 Aralık 2026, Ek-A'da 2018/10 eşlemesi:** Yalnız var olan ya da yukarıda zaten durumu yazılı tedbirler eşlendi. Kararın 1. maddesindeki özel nitelikli veri için ayrı politika ve prosedür belgesi bugün yok; metne vaat olarak yazılmadı, iş kalemi `48-yurt-disi-aktarim-takibi.md` 5. bölümde. Fiziksel ortam güvenliği barındırma sağlayıcısında; durağan şifrelemeyle birlikte sağlayıcı beyanıyla teyit edilecek. İşlem kaydı bugün yalnız yönetim işlemlerini kapsıyor; uzmanların kayıt görüntülemesinin ayrıca kaydedilmesi gerekip gerekmediği avukata ya da ürün kararına kalır.
+26. **28 Aralık 2026, iki adımlı doğrulama ve uzman erişim kaydı (Oguz, son rapor Karar 4):** Not 25'teki görüntüleme sorusu ürün kararıyla kapandı: uzmanın dosya açması, dışa aktarması ve değişiklikleri erişim kaydına yazılır (5 yıl; ebeveynin kendi uygulamasındaki işlemler kapsam dışı). İki adımlı doğrulama ise Moyo Mercek ve Moyo Ebeveyn'de isteğe bağlıdır (Oguz'un kararı); Kurul 2018/10 3/e uzaktan erişimde en az iki kademeli doğrulama istediği için doğrulamayı açmamış hesapta bu bent karşılanmaz. Ek-A'da bu fark açıkça yazıldı; 5.5'te Uzmana açması önerilir. Soru: veri sorumlusu Uzmanın kendi seçimine bırakılan ve otomatik kilit ile erişim kaydıyla desteklenen bu düzen, Platformun md. 12/2'deki ortak sorumluluğu bakımından yeterli mi; yoksa en azından Moyo Mercek'te her uzmandan istenmeli mi?

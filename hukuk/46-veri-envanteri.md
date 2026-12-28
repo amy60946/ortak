@@ -8,6 +8,7 @@
 > 12 Aralık 2026: Android sürümü için Google (G) alıcısı, tanıtım sitesi ziyaretçisi (Z) ve K16 tanıtım sitesi ölçümü eklendi (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/46-veri-envanteri.md). Sürüm v1 kaldı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (`supabase/proposed/20261214120000_push_without_expo.sql`); X alıcısı çıktı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v1 kaldı.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): "Verimi indir" ekranı iki uygulamada da yok (T2); K7'den takip planı, ders ve ebeveyn eğitimi (Açık Rıza Metinleri 1.1 ile aynı kapsam); K9 ve `clinician_verifications`: belge yükleme Moyo Mercek'ten koddan çıktı; takvim ve oda tablolarına "kullanılmıyor" notu.
+> 28 Aralık 2026 (üçüncü tur): K13'e iki adımlı doğrulama kayıtları ve uzman erişim kaydı; 2. bölüm tedbirleri; Ek A'ya `account_mfa_recovery`, `clinic_access_log`, `clinic_open_grants` (Oguz, son rapor Karar 4; `sozlesme/uzman-guvenligi.md`; öneri SQL'leri uygulanmadı).
 
 ## Kısaca
 
@@ -36,7 +37,7 @@ Yurt dışı: Supabase Frankfurt, Almanya (AB; Türkiye dışı); A, R, M, G ABD
 | K10 | Uzman karşılama anketi | U | meslek, zorluklar, yararlı özellikler, geliş nedeni | Ürün geliştirme | md. 5/2-f meşru menfaat (20 Kasım 2026'dan beri her adımda "Geç" var, `hukuk_notlari.md` P.6) | — | 13 |
 | K11 | Abonelik ve ödeme | E, U | plan, durum, bitiş, mağaza işlem kimliği, ödeme olayları | Aboneliğin yürütülmesi | md. 5/2-c; vergi kaydı md. 5/2-ç | A, R, G (Android sürümünde) | 14, 15 |
 | K12 | Kullanım, cihaz ve bildirim | E, Ç, U | uygulama açma günleri, oturum sayısı, sürüm, platform, ekran/olay adları (içerik yok), bildirim jetonu, uygulama içi bildirimler | Hizmetin işletilmesi, ürün ölçümü, bildirim gönderimi | md. 5/2-f meşru menfaat (üçüncü taraf analiz yok); bildirim md. 5/2-c | A, G (Android sürümünde; bildirim jetonu ve metni) | 18, 19, 20 |
-| K13 | Güvenlik ve ekip işlemleri | E, Ç, U, T | kod denemeleri, ekip rolü, ekip işlemleri denetim kaydı (gerekçe, önce/sonra), kişiye özel ayar istisnaları | Kötüye kullanımı önleme, hesap verebilirlik; 5651 trafik kaydı (`traffic_log`) | md. 5/2-f; md. 12 (güvenlik); trafik kaydı md. 5/2-ç | C | 17, 17a, 22 |
+| K13 | Güvenlik ve ekip işlemleri | E, Ç, U, T | kod denemeleri, ekip rolü, ekip işlemleri denetim kaydı (gerekçe, önce/sonra), kişiye özel ayar istisnaları; isteğe bağlı iki adımlı doğrulama (doğrulama uygulaması kaydı kimlik doğrulama hizmetinde, kurtarma kodlarının yalnız özeti); uzman erişim kaydı (uzmanın çocuk dosyasını açması, dışa aktarması, değiştirmesi; içerik yok) | Kötüye kullanımı önleme, hesap verebilirlik; 5651 trafik kaydı (`traffic_log`) | md. 5/2-f; md. 12 (güvenlik); trafik kaydı md. 5/2-ç | C | 17, 17a, 22 |
 | K14 | Hukuki işlemler | E, U, (Ç veli eliyle) | yasal metin onay kaydı (rastgele kimlikle), KVKK başvuruları (yanıt e-postası dahil) | İspat, başvuruların yanıtlanması | md. 5/2-ç hukuki yükümlülük; md. 5/2-e hakkın tesisi | C | 23, 24 |
 | K15 | Destek talepleri | E, U (formda yetişkin beyanıyla), `destek@`'e yazan herkes | e-posta, isteğe bağlı ad, uygulama, konu, mesaj, ekibin iç notu; destek kutusu önerisiyle (`migrations/20261122100000_support_inbox.sql`, uygulanınca): `destek@`'e gelen e-postanın gönderen adı ve adresi, konu satırı, düz metni (en çok 20 000 karakter), Message-ID'si, gönderen doğrulama sonucu (SPF/DKIM/DMARC), eklerin yalnız adı, boyutu ve türü (ek içeriği saklanmaz), ekibin yanıtları ve otomatik "alındı" yanıtı | Talebin yanıtlanması | md. 5/2-c (kullanıcıysa) / md. 5/2-f; KVKK başvurusu niteliğindeyse md. 5/2-ç | C (form sayfası; gelen e-posta Email Routing ve panelin Worker'ından geçer), M (yanıtlar ve otomatik yanıt; ekibe giden uyarıda içerik yok) | 25 |
 | K16 | Tanıtım sitesi ölçümü | Z | yalnız çerez onayı verilirse: `_ga`, `_fbp` çerezleri ve sayfa görüntüleme bilgisi (**şu an yüklenmez**; ölçüm kimlikleri derlemede verilmedi). Onay seçimi ziyaretçinin tarayıcısında kalır, bize gelmez | Ziyaret ve reklam ölçümü | md. 5/1 açık rıza (çerez onayı); yurt dışı aktarım dayanağı avukatta (A2) | GA, MP | çerez süreleri `47` |
@@ -44,7 +45,7 @@ Yurt dışı: Supabase Frankfurt, Almanya (AB; Türkiye dışı); A, R, M, G ABD
 
 ## 2. Teknik ve idari tedbirler (md. 12)
 
-Satır düzeyi güvenlik (herkes yalnız kendi ailesini/kliniğini görür; her yeni tabloda zorunlu ve testli), girişsiz rolün hiçbir işleve erişememesi (`test_security.sql`), TLS, özel dosya kovaları ve kısa süreli imzalı bağlantı, ekip panelinde iki adımlı doğrulama + rol + gerekçe + silinemez denetim kaydı, panelden dışa aktarmanın gerekçeyle kayda geçmesi, zamanlanmış imha işi ve imha kaydı, sistem sağlığı izleme ve alarm (`sozlesme/admin.md`), veri ihlali prosedürü (`43`), şifre/anahtarın depo dışında tutulması.
+Satır düzeyi güvenlik (herkes yalnız kendi ailesini/kliniğini görür; her yeni tabloda zorunlu ve testli), girişsiz rolün hiçbir işleve erişememesi (`test_security.sql`), TLS, özel dosya kovaları ve kısa süreli imzalı bağlantı, ekip panelinde iki adımlı doğrulama + rol + gerekçe + silinemez denetim kaydı, Moyo Ebeveyn ve Moyo Mercek'te isteğe bağlı iki adımlı doğrulama (kural sunucuda), Moyo Mercek'te otomatik kilit, uzmanın çocuk kayıtlarına erişiminin silinemez kaydı (öneri SQL'leri uygulanmadı; `sozlesme/uzman-guvenligi.md`), panelden dışa aktarmanın gerekçeyle kayda geçmesi, zamanlanmış imha işi ve imha kaydı, sistem sağlığı izleme ve alarm (`sozlesme/admin.md`), veri ihlali prosedürü (`43`), şifre/anahtarın depo dışında tutulması.
 
 ## 3. İlgili kişinin hakları (md. 11)
 
@@ -163,6 +164,9 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `code_attempts` | K13 | |
 | `traffic_log` | K13 | yer sağlayıcı trafik kaydı (5651 md. 5/3): Moyo ve Moyo Oyun açılışı ile aile mesajı için IP, zaman, işlem türü; içerik yok; 1 yıl; hukuki sebep md. 5/2-ç (öneri `migrations/20261222110000_traffic_log.sql`) |
 | `admin_audit` | K13 | |
+| `account_mfa_recovery` | K13 | iki adımlı doğrulama kurtarma kodlarının SHA-256 özeti ve kullanıldığı an; kod tutulmaz; doğrulama kapanınca, kodlar yenilenince ya da hesap silinince silinir (`42` 17b). Öneri `20261228150000_account_mfa.sql`, uygulanmadı |
+| `clinic_access_log` | K13 | uzman erişim kaydı: uzman, klinik, paylaşım, çocuk kimliği, işlem (açma, dışa aktarma, ekleme, değiştirme, silme), alan, cihaz türü, zaman; ad ve metin yok; yalnız sahip rolü gerekçeyle görür; 5 yıl (`42` 22a); hukuki sebep md. 5/2-ç (md. 12). Öneri `20261228160000_clinic_access_log.sql`, uygulanmadı |
+| `clinic_open_grants` | K13 | uzmanın çocuk dosyasını açma izni (uzman, paylaşım, zaman); 12 saat geçerli; paylaşım ya da uzman silinince silinir. Aynı öneri, uygulanmadı |
 | `user_flags` | K13 | |
 | `legal_acceptances` | K14 | rastgele kimlik, e-posta/ad yok |
 | `marketing_consents` | K14 | tanıtım e-postası izni defteri: açma / kapatma, zaman, o anki e-posta adresi, gösterilen metnin sürümü, yer, platform; hesapla birlikte silinir; uygulandı 23 Aralık 2026, `migrations/20261223140000`, bayrak `marketing_consent` kapalı |

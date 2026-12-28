@@ -16,6 +16,7 @@
 > 24 Aralık 2026: v6 taslağı (yalnız bilgi, yeniden onay yok): 3. bölümde ve 12. bölüm saklama tablosunda tamamlanmamış Google / Apple kaydının kendiliğinden silinmesi (`migrations/20261223210000_social_signup_cleanup.sql`; süre `hukuk/42`'de, metinde "kısa süre": değişebilecek sayı yazılmaz). Aynı taslağa 24 Aralık öğleden sonra eklendi: çocuğun "Yapamam" işaretleri ve nedeni (2., 3. ve 8. bölüm; uzman bunu görür: Moyo'daki rıza ekranının "Paylaşılır" listesi `clinicTexts.ts`, Uzman Hizmet Sözleşmesi 7.5, clinic-app `src/lib/clinic.ts` `decline_reason`) ve uzmanın gördüğü davranış kaydında ses kaydı (clinic-app `AbcVoice`); 8. bölümdeki uzman listesi, uzmanın koddaki erişimiyle bire bir yazıldı (ebeveyn adları, adım notu ve motivasyon, "Bugün olmadı", takip planı zorluk/engel/not, adım durum geçmişi `completion_events`, onayda verilen Güneş Taşı sayısı `completions.stones`). Yayımlanmadı; Oguz onayı bekler.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): 4. bölüm ve uzmanın rolünde takip planı çıktı (Moyo Mercek'ten koddan çıktı); 8. bölüm "Uzman ne görür?" Açık Rıza Metinleri 1.1 ile yeniden eşitlendi (takip planı ve dersler çıktı), "Siz ne görürsünüz?" takip planı çıktı; 9. bölümde "Uzmanınızın yorumu" çıktı.
 > 28 Aralık 2026 (ikinci tur): uzman kayıtları aile ya da çocuk silinince 30 gün salt okunur kalır, uzmana bildirim, notların dökümü (Oguz, son rapor Karar 5); ürün değişikliği tamamlanmadan bu metin yayımlanmaz.
+> 28 Aralık 2026 (üçüncü tur): isteğe bağlı iki adımlı doğrulama, Moyo Mercek otomatik kilidi ve uzman erişim kaydı (Oguz, son rapor Karar 4; `sozlesme/uzman-guvenligi.md`): 4. bölüme erişim kaydı, 11. bölüm, 12. tablo. Sunucu ve ekranlar yayımlanmadan bu metin yayımlanmaz. 12. bölümde imha süresi `42` ile eşitlendi (en geç 3 ay; T40); 3. bölümde takip planı kalıntısı çıktı (Moyo'dan da çıkıyor).
 
 ## Kısaca
 
@@ -110,7 +111,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 
 **Tanışma yanıtları:** İlk kurulumda verdiğiniz yanıtlar (hedefler, bizi nereden duyduğunuz, çocuğun düzeni, ilgi alanları, motive edenler gibi). Bunları uygulamayı size göre ayarlamak, size destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanırız. Çocuğun bir uzmanla çalışıp çalışmadığı ve geçen hafta bazı davranışların sıklığı (dokuz soru) yalnız açık rızanızla sorulur ve saklanır; rıza vermezseniz atlanır, Aile › Hesap'tan geri alınca silinir. Bu yanıtlar yalnız ileride kişisel öneriler içindir ve başka amaçla kullanılmaz; bugün öneriler bunları kullanmaz.
 
-**Uzman paylaşımı ve takip planı:** Uzmanla paylaşım onaylarınız (hangi metnin hangi sürümünü, ne zaman onayladığınız); uzmanın gönderdiği takip planını uygulama kayıtlarınız ("bugün uyguladım", zorluk derecesi, uygulayamama nedeni). Ayrıntı 8. bölümde.
+**Uzman paylaşımı:** Uzmanla paylaşım onaylarınız (hangi metnin hangi sürümünü, ne zaman onayladığınız). Ayrıntı 8. bölümde.
 
 **Ücret:** Moyo Ebeveyn ücretsizdir; uygulamada satın alma ya da abonelik yoktur. Daha önce App Store'dan bir abonelik satın alındıysa satıcı Apple'dır; kart bilgileriniz bize gelmez, biz yalnız aboneliğin durumunu (ürün, dönem sonu, işlem kimliği) görürüz.
 
@@ -131,6 +132,8 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 **Üyelik:** Moyo Mercek 3 aileye kadar ücretsizdir; daha fazla aile için ücretli paket (Pro ya da Klinik) App Store (Android sürümünde Google Play) üzerinden satılır; kart bilgisi bize gelmez. Paket bitince klinik ücretsiz plana döner; ilk bağlanan 3 aile dışındaki ailelerin verisi silinmez ama uzman o aileleri ücretli paket alınana kadar göremez.
 
 **Web:** Moyo Mercek'in web sürümü yalnız oturumu açık tutmak ve seçimlerinizi hatırlamak için zorunlu tarayıcı depolaması kullanır; analiz ya da reklam çerezi yoktur. Ayrıntı: Web Çerez Politikası (`cerez-clinicapp-web`).
+
+**Erişim kaydı:** Uzmanın bir çocuğun dosyasını açması, rapor ya da ilerleme notunu yazdırması veya kopyalaması ve kayıtlarda yaptığı ekleme, değiştirme ve silme; hangi uzman, hangi çocuk, hangi işlem ve ne zaman bilgisiyle silinemez bir kayda yazılır. Kayda ad, not ya da davranış metni yazılmaz. Bu kayıt uygulamada aileye ve uzmana gösterilmez; ekibimizin en yetkili rolü yalnız güvenlik ve kötüye kullanım incelemesi, veri ihlali, başvurular ve kanuni yükümlülük için gerekçe yazarak bakar (11. bölüm).
 
 **Uzmanın aile kayıtlarında rolümüz:** Uzmanın birlikte çalıştığı aile hakkında girdiği notlar, hedefler, değerlendirmeler ve öteki kayıtlar bakımından veri sorumlusu uzman ya da kliniğidir; biz bu kayıtları onun adına ve talimatıyla saklayan **veri işleyeniz**. Uzman girdiği her kaydı kendi beyanıyla ve kendi sorumluluğunda girer; Moyo bu içeriği denetlemez, doğrulamaz, bunun için sorumluluk ya da yükümlülük üstlenmez. Bu kayıtlarla ilgili başvurular öncelikle uzmana ya da kliniğe yapılır; biz uzmana teknik olarak yardım ederiz.
 
@@ -238,6 +241,9 @@ Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 - Veritabanında her kullanıcı yalnız kendi ailesini ya da kliniğini görebilir (satır düzeyi güvenlik). Çocuğun cihazı yalnız kendi profilini görür.
 - Mesaj fotoğrafları, çocuk profil fotoğrafları ve ses kayıtları özel depolama alanlarında durur; yalnız kısa süreli, imzalı bağlantıyla açılır.
 - Ekip paneli iki adımlı doğrulama, rol, gerekçe ve silinemez kayıtla korunur.
+- Moyo Ebeveyn ve Moyo Mercek'te iki adımlı doğrulamayı hesap ayarlarındaki Güvenlik bölümünden kendiniz açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden sonra telefonunuzdaki doğrulama uygulamasının kodu istenir. Kurtarma kodlarınızın yalnız geri çevrilemez özetini tutarız.
+- Moyo Mercek kullanılmadığında birkaç dakika sonra kilitlenir ve kilitliyken ekranı görünmez; cihaz kilidi, doğrulama kodu ya da şifreyle açılır. Yüz ve parmak izi bilgisi cihazda kalır, bize gelmez.
+- Uzmanın çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi silinemez bir erişim kaydına yazılır (4. bölüm).
 - Bir veri ihlali olursa yasal süreler içinde Kişisel Verileri Koruma Kurulu'na ve etkilenen kişilere bildiririz.
 
 Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunuzun cihazına bağlantı kodunu yalnız siz girin.
@@ -254,6 +260,8 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Onay hatırlatmalarının kaydı (kime, kaçıncı hatırlatma, ne zaman gönderildiği ve son gün) | Hesap onaylanınca ya da silinince silinir |
 | Giriş kodu deneme kayıtları | 15 dakika ile 1 gün arası |
 | Ekip işlemleri kaydı | 5 yıl; silinen kullanıcının e-postası bu kayda yazılmaz |
+| Uzman erişim kaydı (içerik yok) | 5 yıl; uzman ya da çocuk silinse de süre dolana kadar kimlik numarasıyla kalır |
+| İki adımlı doğrulama kaydı ve kurtarma kodlarının özeti | Doğrulama kapatılana ya da hesap silinene kadar |
 | Abonelik ve ödeme kayıtları | 10 yıl (vergi ve ticaret mevzuatının istediği süre) |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
 | Çocuğa hatırlatma kayıtları | Kısa süre; kendiliğinden silinir |
@@ -265,7 +273,7 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Destek için kayıtlara bakma ve düzeltme kayıtları (uzman kayıtları için verilen izinler dahil) | 3 yıl; hesap ya da aile silinince bakma kaydı silinir, düzeltmenin eski ve yeni değeri boşaltılır, yalnız hangi alanın ne zaman düzeltildiği kalır |
 | Destek önerilerinin kapatıldığını gösteren kayıt | Yeniden açana ya da hesabınız silinene kadar; gidiş sonuçları saklanmaz |
 
-Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süre dolan veriyi en geç 6 ayda bir yaptığımız periyodik imhayla siler, yok eder ya da kimliksiz hâle getiririz.
+Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. Süresi dolan veriyi en geç 3 ay içinde siler, yok eder ya da kimliksiz hâle getiririz; bunun çoğunu her gece çalışan otomatik silme yapar, üç ayda bir de elle gözden geçiririz.
 
 ## 13. Hesabınızı silmek
 

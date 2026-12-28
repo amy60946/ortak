@@ -14,6 +14,7 @@
 > 14 Aralık 2026: 16.1'den "yedek yolda Expo" çıktı, Expo yolu kaldırıldı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 23 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari Y): Google ve Apple ile kayıt ve giriş (4. madde hesap). Yayımlanmadı; Oguz onayı bekler.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): 1.4'e Moyo Oyun'un çocuk adına yasal temsilci olarak kabulü (T39); 11.3 içerik izni yeniden yazıldı (T33); 11.4'e hukuka aykırı içerik bildirimi (T32); 18.2 Tüketici Hakem Heyeti zorunluluğu ve dava öncesi arabuluculuk (T31); önceki uzman kayıtları rızası `uzman-gecis` diye sürümsüz yazıldı (v2 geldi).
+> 28 Aralık 2026 (üçüncü tur): 7.5–7.7 aileden ayrılma: ebeveyn yalnız kendini ayırır, tek ebeveyn ayrılamaz (Oguz, son rapor Karar 6; `sozlesme/aileden-ayrilma.md`; öteki ebeveyni çıkarma ve destekten çıkarma yok); 4.6 isteğe bağlı iki adımlı doğrulama (Karar 4); 3.2 sonuna betimleyici kayıt aracı cümlesi (Karar 7, T22); 15.4 ve 15.5'te ödenen ücretle sınırlayan tavan kalktı (Karar 9, T17); avukata not 1 ve 18. Ayrılma ekranı ve sunucusu yayımlanmadan bu metin yayımlanmaz.
 
 ## Kısaca
 
@@ -54,7 +55,7 @@
 
 3.1. Moyo Ebeveyn ile rutin ve adım oluşturur, çocuğunuzun "Yaptım"larını onaylar, ödülleri yönetir, çocuğunuzla mesajlaşır, davranış kaydı tutarsınız. İsterseniz kayıtlarınızı bir uzmanla paylaşır ve uzmanınızın tanımladığı davranışlar için olay bildirirsiniz.
 
-3.2. **Tanı, tedavi ve acil durum.** Moyo sağlık hizmeti sunmaz, tanı koymaz, tedavi önermez; hiçbir gösterge tanı ya da puan değildir. Acil durum ve kriz hizmeti değildir; acil durumda 112 aranır. Moyo sağlık hizmeti, uzaktan sağlık hizmeti ya da tıbbi cihaz değildir; tıbbi bir amaçla tasarlanmamıştır. Kayıtlar ve olay bildirimleri bir uzmana anında ulaşmaz. Moyo uzman istihdam etmez; uzman ile aile arasında aracılık ya da yönlendirme yapmaz. Uzmanların kendi programlarını kurması için şablon sunar.
+3.2. **Tanı, tedavi ve acil durum.** Moyo sağlık hizmeti sunmaz, tanı koymaz, tedavi önermez; hiçbir gösterge tanı ya da puan değildir. Acil durum ve kriz hizmeti değildir; acil durumda 112 aranır. Moyo sağlık hizmeti, uzaktan sağlık hizmeti ya da tıbbi cihaz değildir; tıbbi bir amaçla tasarlanmamıştır. Kayıtlar ve olay bildirimleri bir uzmana anında ulaşmaz. Moyo uzman istihdam etmez; uzman ile aile arasında aracılık ya da yönlendirme yapmaz. Uzmanların kendi programlarını kurması için şablon sunar. Moyo, ailenin günlük rutin ve davranış kayıtlarını tutması ve görmesi için bir kayıt aracıdır; bir hastalığın, gelişimsel bir bozukluğun ya da engelin tanısı, tahmini, izlenmesi ya da tedavisi için tasarlanmamıştır. Uygulamadaki özetler ve uzmanınızın gönderdiği raporların kayıtlardan üretilen kısmı yalnız kayıtları betimler (ör. kayıt sayısı, önceki döneme göre değişim); tanı koymaz, müdahale ya da tedavi önermez.
 
 3.3. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Moyo bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Moyo sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Davranış kaydındaki şiddet derecesi, olay bildirimindeki çocuğun tepkisi ve takip planındaki zorluk bildirimi sizin gözleminizdir.
 
@@ -75,6 +76,8 @@
 4.4. Hesabınızın izinsiz kullanıldığını düşünürseniz şifrenizi değiştirin ve `destek@moyoapp.com.tr` adresine yazın.
 
 4.5. Çocuğun giriş kodu ve ikinci ebeveyn davet kodu 15 dakika geçerlidir ve bir kez kullanılır. Uzmanın aile daveti 3 gün geçerlidir. Kötüye kullanımı önlemek için hatalı kod denemeleri sınırlanır.
+
+4.6. İki adımlı doğrulamayı **Aile › Hesap › İki adımlı doğrulama**'dan açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden (ya da Google veya Apple girişinden) sonra telefonunuzdaki doğrulama uygulamasının 6 haneli kodu istenir. Size verilen kurtarma kodlarını telefonunuzdan ayrı, güvenli bir yerde saklayın. Doğrulama uygulamanıza ve kurtarma kodlarınıza erişemezseniz doğrulamayı ancak hesabınıza kayıtlı e-posta adresinden yazdığınızda ve ek kimlik doğrulamasından sonra kapatırız; bu birkaç gün sürebilir.
 
 ### 5. Veli beyanı ve çocuk hesabından sorumluluk
 
@@ -119,6 +122,12 @@
 7.3. Katılan ebeveynin önceki ailesinde başka ebeveyn yoksa, o eski aile **ve bütün verisi silinir.** Uygulama bunu katılmadan önce uyarır.
 
 7.4. Ebeveynlerden biri hesabını silerse aile ve veriler diğer ebeveynin hesabında kalır.
+
+7.5. **Aileden ayrılma.** Ailede başka bir ebeveyn varsa aileden yalnız kendinizi ayırabilirsiniz: **Aile › Hesap › Hesabı yönet › Aileden ayrıl**. Ayrıldığınız anda çocukların profillerine, rutinlere, kayıtlara, mesajlara, bildirimlere ve uzman paylaşımına erişiminiz biter. Kayıtlar silinmez, ailede kalan ebeveynde sürer; aile içinde yazdıklarınız da ailenin kaydı olarak ailede kalır. Hesabınız, e-postanız ve şifreniz açık kalır; yeni bir aile kurabilir ya da davet koduyla bir aileye katılabilirsiniz. Kalan ebeveynin göndereceği yeni davet koduyla aileye geri katılabilirsiniz. Aileden ayrılmak, kişisel verilerinize ilişkin KVKK başvuru haklarınızı ortadan kaldırmaz (Aydınlatma Metni 9 ve 10. bölüm).
+
+7.6. **Uzman paylaşımı ve çocuğun cihazı.** Ayrıldıktan sonra uzman paylaşımı sürer ve kalan ebeveynin yönetimindedir; paylaşımı durdurmak istiyorsanız bunu ayrılmadan önce yapın. Çocuğun Moyo Oyun cihazı aileye bağlı kalır. Kendi telefonunuzda çocuğun girişi varsa kalan ebeveyn o cihazın bağlantısını kaldırabilir (5.3).
+
+7.7. **Tek ebeveyn.** Ailedeki tek ebeveyn sizseniz aileden ayrılamazsınız; çocukların kayıtları ebeveynsiz kalmaz. Moyo Ebeveyn'i bırakmak isterseniz hesabınızı silebilirsiniz (14.1).
 
 ### 8. Ücret
 
@@ -200,9 +209,9 @@ Moyo Ebeveyn, Moyo Oyun ve Moyo Uzman'ın yazılımı, tasarımı, karakterleri,
 
 15.3. **Kararlar.** Kayıtlara dayanarak verilen her karar kullanıcının kendi kararıdır. Moyo kayıtları değerlendirmez, yorumlamaz, kimseyi yönlendirmez. Rutinler, ödüller, taş düşürme, mesajlar ve çocuğunuzun cihaz kullanımıyla ilgili kararlar da sizindir.
 
-15.4. **Bizim sorumluluğumuz.** Hizmeti makul özenle sunarız. Kontrolümüz dışındaki olaylardan (Apple'ın hizmetleri, internet ve cihaz arızaları, doğal afet gibi mücbir sebepler) doğan zararlardan, kanunun izin verdiği ölçüde sorumlu değiliz. **Sorumluluğun sınırı.** Moyo'nun sorumluluğu, yasanın izin verdiği en geniş ölçüde, doğrudan zararlarla ve son 12 ayda ödenen ücretle sınırlıdır. Kast, ağır kusur ve tüketicinin vazgeçilemez hakları saklıdır.
+15.4. **Bizim sorumluluğumuz.** Hizmeti makul özenle sunarız. Kontrolümüz dışındaki olaylardan (Apple'ın hizmetleri, internet ve cihaz arızaları, doğal afet gibi mücbir sebepler) doğan zararlardan, kanunun izin verdiği ölçüde sorumlu değiliz. **Sorumluluğun sınırı.** Sorumluluğumuz kanuna göre belirlenir. Bu Koşullar, kanunun tüketici olarak size tanıdığı hakları sınırlamaz; kast ve ağır kusurdan doğan sorumluluğumuz hiçbir durumda sınırlanmaz.
 
-15.5. **Saklı kalan hükümler.** Bu maddedeki hiçbir hüküm, 15.4'teki sınır dahil:
+15.5. **Saklı kalan hükümler.** Bu maddedeki hiçbir hüküm, 15.4 dahil:
 - kast ya da ağır kusurumuzdan doğan sorumluluğumuzu kaldırmaz (TBK md. 115);
 - tüketici olarak kanundan doğan haklarınızı sınırlamaz (6502 sayılı Kanun);
 - kişisel verilerin güvenliğini sağlama yükümlülüğümüzü size ya da uzmana devretmez (KVKK md. 12).
@@ -270,7 +279,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 ## Avukata notlar
 
-1. **Sorumluluk sınırları (G, F) ve "Bu uzmanı tanıyorum ve çocuğun velisiyim" beyanı** tüketici mevzuatı karşısında ne ölçüde geçerli? 15. maddenin TKHK md. 5 (haksız şart) ve TBK md. 20–25 (genel işlem koşulları; özellikle md. 24 tek yanlı aleyhe değişiklik yasağı ve md. 25 içerik denetimi) karşısındaki durumu. Avukat dosyasının çekirdek maddesi 9 (doğrudan zarar ve son 12 ayda ödenen ücret sınırı) 15.4'e eklendi; ücretsiz planda ödenen ücret sıfır olduğu için tüketiciye karşı haksız şart riski doğar mı? Çekirdek 2 ("arşiv sistemi tutmaz") ile 14.1'deki saklama ve silme anlatımı çelişir mi?
+1. **Sorumluluk sınırları (G, F) ve "Bu uzmanı tanıyorum ve çocuğun velisiyim" beyanı** tüketici mevzuatı karşısında ne ölçüde geçerli? 15. maddenin TKHK md. 5 (haksız şart) ve TBK md. 20–25 (genel işlem koşulları; özellikle md. 24 tek yanlı aleyhe değişiklik yasağı ve md. 25 içerik denetimi) karşısındaki durumu. Avukat dosyasının çekirdek maddesi 9 (doğrudan zarar ve ödenen ücret sınırı) 15.4'ten 28 Aralık 2026'da çıktı (Oguz, son rapor Karar 9): ücretsiz hizmette bu sınır sıfır sorumluluk demekti ve Haksız Şartlar Yönetmeliği Ek-1 örneklerine giriyordu; 15.4 artık sorumluluğu kanuna bırakır. Çekirdek 2 ("arşiv sistemi tutmaz") ile 14.1'deki saklama ve silme anlatımı çelişir mi?
 2. **Abonelikte satıcının Apple olması:** TKHK md. 48 ön bilgilendirme ve Mesafeli Sözleşmeler Yönetmeliği yükümlülükleri bize mi, Apple'a mı düşer? md. 15/1-ğ cayma istisnası için tüketicinin "anında ifaya onayı" Apple'ın satın alma ekranıyla sağlanmış sayılır mı? Abonelik Sözleşmeleri Yönetmeliği'nin (fesih kolaylığı, yenileme öncesi bilgilendirme) App Store aboneliğine bize düşen yükümlülükleri neler? Hizmet tamamen sonlandırılırsa (13.4) peşin ödenmiş yıllık dönemin iadesi nasıl yazılmalı?
 3. **(Kapandı, 7 Aralık 2026: Moyo Ebeveyn ücretsiz; 8.4 kaldırıldı.) Klinik bağlantısıyla ücretsiz tam özellik (8.4):** çocuğun verisini ücretli bir klinikle paylaşan aile premium oluyor (`family_premium`, yalnız ücretli klinik). Bu avantaj, uzmanla paylaşım açık rızasının "özgür irade" şartını zedeler mi? Gerekirse avantaj uzmanın daveti/üyeliğine bağlanacak biçimde yeniden yazılmalı. (Not: `akislar.md` 5.8 #6 "deneme dahil", `veritabani.md` 6.3 ve SQL "yalnız ücretli" diyor; metin SQL'e göre yazıldı.)
 4. **Yaş şartı (4.1):** 18 yaş şartı uygun mu; ergin olmayan veli (ör. evlenerek ergin olan) durumu.
@@ -287,7 +296,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 15. **(Kapandı, 7 Aralık 2026: Moyo Ebeveyn'de satış yok; 8.11 kaldırıldı.) İndirim teklifi (8.11; kullanıcı kararı 5f):** iptal anında aylık planda %50 indirim (Moyo Ebeveyn 2 ay), yıllıkta yok. Metin genel tutuldu (rakam yazılmadı); koşullar teklif ekranında. Apple'ın teklif kodu ya da tanıtım teklifi kurallarına ve Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği'ne (iptali zorlaştırmama) uygun mu?
 16. **Çocuğun hak ve yükümlülükleri (5.2; kullanıcı, C.12b):** veli yasal temsilci olarak kullanır ve üstlenir (TMK md. 342); çocuğun kendi KVKK hakları veli eliyle kullanılır. Çocuğun haksız fiilinden velinin sorumluluğu (TMK md. 369, TBK md. 66) bu maddeyle karışmamalı mı?
 17. 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı; metinden çıkarıldı, açılırken `hukuk/ek-ebeveyn-egitimi.md`'den geri eklenir (yeni sürüm). Not 10 o zaman yeniden geçerli olur.
-18. **Ücretsiz plan ve ileride ücretli özellik (8.1; 7 Aralık 2026):** Moyo Ebeveyn ücretsiz; App Store'daki iki ürün satıştan kaldırılır (kullanıcı). 8.7, kapanmadan önce satın alınmış bir abonelik olabileceği için kaldı (canlıda gerçek abone olup olmadığı doğrulanmadı). "İleride ücretli özellik gelirse önceden bildirilir ve ayrıca onay istenir" sözü TBK md. 24 ve 17.2 ile uyumlu mu; yeni ücretli özellik için ayrı sürüm ve yeniden onay yeterli mi? 15.4'teki "son 12 ayda ödenen ücret" sınırı ücretsiz hizmette sıfıra iner (not 1).
+18. **Ücretsiz plan ve ileride ücretli özellik (8.1; 7 Aralık 2026):** Moyo Ebeveyn ücretsiz; App Store'daki iki ürün satıştan kaldırılır (kullanıcı). 8.7, kapanmadan önce satın alınmış bir abonelik olabileceği için kaldı (canlıda gerçek abone olup olmadığı doğrulanmadı). "İleride ücretli özellik gelirse önceden bildirilir ve ayrıca onay istenir" sözü TBK md. 24 ve 17.2 ile uyumlu mu; yeni ücretli özellik için ayrı sürüm ve yeniden onay yeterli mi? 15.4'teki ücret sınırı 28 Aralık 2026'da kalktı (not 1).
 19. **10 Aralık 2026 (v2), tek taraflı değişiklik ve "olduğu gibi" (13.1, 13.2):** 13.1 özellik ekleme, değiştirme ve kaldırmayı bize bırakıyor (esaslı özellikte yalnız önceden bildirim); 13.2 hizmeti "olduğu gibi" sunuyor. Ücretsiz hizmette bu iki madde TKHK md. 5 ve Haksız Şartlar Yönetmeliği (Ek liste: tek taraflı değişiklik, hizmetin niteliğinde haklı sebepsiz değişiklik) ve TBK md. 24 karşısında geçerli mi? Metne dokunulmadı. (12 Aralık 2026: avukata kalır, A3; TKHK ve Haksız Şartlar Yönetmeliği için güvenilir kaynak okunmadı; kaynak hukuk/surumler/arastirma-2026-12-12.md.)
 20. **10 Aralık 2026 (v2), ücretsiz hizmette tüketici işlemi ve uyuşmazlık yolu (18):** Moyo Ebeveyn ücretsiz olduğu için parasal değer sıfır; Tüketici Hakem Heyeti ve Tüketici Mahkemesi yolunun ücretsiz hizmette de aynı yazılması yerinde mi; 18.2'deki "arabulucuya başvurmak kanunen gerekebilir" ifadesi yeterli mi? Metne dokunulmadı. (12 Aralık 2026: avukata kalır, A3; cevap gelene kadar 18. madde metinde kalır; kaynak hukuk/surumler/arastirma-2026-12-12.md.)
 21. **10 Aralık 2026 (v2), esaslı değişiklik bildirimi (17.2):** `[SÜRE]` hâlâ boş; "onaylamazsanız hesabınızı silebilirsiniz" seçeneği, onay vermeyen kullanıcının eski sürümle sürdürememesi bakımından TBK md. 24 ve Haksız Şartlar Yönetmeliği'ne uygun mu; bildirimin e-postayla da yapılması gerekir mi? Metne dokunulmadı. (12 Aralık 2026: süre 30 gün, bildirim uygulamada ve e-postayla, hak ve yükümlülük değiştiren değişiklikte yeniden onay olarak yazıldı (karar 18, öneri uygulandı, Oguz onayına bağlı). Hukuken yeterliliği avukata kalır, A3; kaynak hukuk/surumler/arastirma-2026-12-12.md.)

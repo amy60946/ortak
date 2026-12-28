@@ -9,6 +9,7 @@
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): Moyo Mercek hesap silme uyarısı uygulamadaki yeni metne eşitlendi (T1; takip planları çıktı); Moyo Mercek belge yükleme satırı "koddan çıktı".
 > 28 Aralık 2026 (ikinci tur): uzman kayıtları aile ya da çocuk silinince 30 gün salt okunur kalır, uzmana bildirim, notların dökümü (Oguz, son rapor Karar 5); ürün değişikliği tamamlanmadan bu metin yayımlanmaz.
+> 28 Aralık 2026 (üçüncü tur): yeni 5.4 Moyo Ebeveyn aileden ayrılma ekranı (Oguz, son rapor Karar 6; parent-app `claude/aileden-ayril`, `sozlesme/aileden-ayrilma.md` §3); metinler ekrandaki sözlerle aynı. Ekran ve sunucu yayımlanmadan bu metin yayımlanmaz.
 
 ## Kısaca
 
@@ -289,6 +290,33 @@ Alt kısım, onay ve düğme 5.1 ile aynı.
 ### 5.3 Moyo Oyun
 
 Hesap silme ekranı yoktur (çocuğun hesabı yok). Ebeveyn kapısı › Bilgi ekranında cihaz bağlantısının kaldırılması ve silme yolu anlatılır (bkz. 10). Moyo Ebeveyn'de tek çocuk profilini silme ekranı bugün yok (`README.md` sorun 5); yapılınca metin "Moyo Ebeveyn › Aile › çocuk › Profili sil" olur.
+
+### 5.4 Moyo Ebeveyn — aileden ayrılma
+
+| Uygulama | Ekran | Bağlı belge | Sunucu |
+|---|---|---|---|
+| Moyo Ebeveyn | Aile › Hesap › Hesabı yönet › Aileden ayrıl (yalnız ailede başka ebeveyn varken görünür) | `kosullar-parentapp` 7.5–7.7; `aydinlatma-ebeveyn` 5.1 | `family_leave()` |
+
+Ebeveyn yalnız kendini ayırır; öteki ebeveyni çıkarma düğmesi yoktur. Ad yazdırma ya da şifre sorma yoktur: işlem yeni davet koduyla geri alınabilir. "Vazgeç" öndedir, "Aileden ayrıl" kırmızı metin düğmesidir.
+
+**Onay ekranı:**
+> **Bu aileden ayrılmak istiyor musun?**
+> Çocukların kayıtlarını, rutinlerini ve bildirimlerini artık görmezsin. Kayıtlar silinmez, ailedeki diğer ebeveynde kalır. Hesabın açık kalır.
+> Fikrini değiştirirsen diğer ebeveynin göndereceği yeni davet koduyla geri katılabilirsin.
+
+**Uzman paylaşımı varsa (ayrı kutu):**
+> Uzman paylaşımı sürer ve diğer ebeveyn yönetir. Durdurmak istersen ayrılmadan önce yap.
+> <u>Uzman paylaşımını aç</u>
+
+> [ Vazgeç ]
+> Aileden ayrıl
+
+**Ailedeki tek ebeveynse (ayrılma yerine):**
+> **Ailedeki tek ebeveyn sensin, bu yüzden ayrılamazsın.**
+> Moyo'yu bırakmak istersen hesabını silebilirsin.
+> <u>Hesabımı sil</u> (5.1'deki ekran)
+
+**Sonra:** "Aileden ayrıldın. Yeni bir başlangıç yapabilir ya da davet koduyla bir aileye katılabilirsin." Kalan ebeveyne bildirim: "… aileden ayrıldı. Çocuk kayıtları ve varsa uzman paylaşımı sende sürüyor."
 
 ## 6. Üyelik ekranı (Apple 3.1.2)
 

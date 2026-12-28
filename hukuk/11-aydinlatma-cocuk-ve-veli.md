@@ -13,6 +13,7 @@
 > 26 Aralık 2026: çocuğa anlık bildirim açık başlar, ebeveyn kapatır (Oguz kararı; `hukuk_notlari` 32 Ek): 5. bölüm amaç satırı ve 7.3. Kısım B değişmedi.
 > 28 Aralık 2026: Kısım B'deki "hatırlar" cümlesi oyundaki metinle aynı yapıldı ("Bu oyunda oynarken …"; oyunun adı cümleden çıktı). Sesli okuma dosyası Oyun penceresinde.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): 3.1, 3.2 ve 3. tabloda "anonim oturum" yerine "oturum" (rastgele kimlik çocukla ilişkilendirildiği için kişisel veri); 4. tabloda md. 5/2-c'nin dayanağı (veli, çocuk adına yasal temsilci olarak kabul eder); 6. bölümde yurt dışı aktarım cümlesi.
+> 28 Aralık 2026 (üçüncü tur): 6. bölüm sonuna aileden ayrılan ebeveyn (Oguz, son rapor Karar 6; `sozlesme/aileden-ayrilma.md`). Ayrılma ekranı ve sunucusu yayımlanmadan bu metin yayımlanmaz.
 
 ## Kısaca
 
@@ -100,6 +101,7 @@
 - **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Sizin destek talebinizde çocuğun son 90 günlük rutinlerine ve ödüllerine bakabilir; çocuğun adını ve doğum gününü yalnız hesabınıza kayıtlı e-posta adresinden yazılı isteğinizle düzeltir. Mesaj içerikleri ekip ekranlarında gösterilmez.
 - **Destek önerileri:** ekibimiz, rutin zorlaştığında size uygulama içinde öneri sunabilmek için çocuğun rutin gidişine (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta) bakar; bu incelemede çocuğun adı gösterilmez, yalnız yaş grubu görünür. Davranış kayıtları, mesajlar ve uzman kayıtları girmez. Puan, tanı ya da reklam için değildir. Dayanak meşru menfaattir (md. 5/2-f); Moyo Ebeveyn'de **Aile › Hesap**'tan istediğiniz an kapatırsınız.
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.
+- **Aileden ayrılan ebeveyn:** ailede iki ebeveyn varsa her biri Moyo Ebeveyn'de yalnız kendini aileden ayırabilir (Aile › Hesap › Hesabı yönet › Aileden ayrıl). Ayrılan ebeveyn o andan sonra çocuğunuzun maceralarını, işaretlerini ve mesajlarını göremez. Kayıtlar silinmez, ailede kalan ebeveynde sürer. Çocuğunuzun cihazı aileye bağlı kalır; oyun ve ilerleme değişmez. Ayrılan ebeveynin telefonunda çocuğun girişi varsa kalan ebeveyn o cihazın bağlantısını kaldırabilir. Ayrıntı Moyo Ebeveyn Kullanım Koşulları 7. maddede.
 
 Çocuğunuz oyunda yabancılarla konuşamaz, başka oyuncuları göremez, kimseyle eşleşmez.
 
