@@ -9,11 +9,11 @@ const env = { brand: '', baseUrl: '', storeUrl: '' };
 
 test('konu: ad var, unvan yok; gövdede unvan + ad + kod', () => {
   const b = buildInviteEmail(inv, env);
-  assert.equal(b.subject, 'Ece Kaya sizi Moyo uygulamasına davet ediyor');
-  assert.ok(b.text.includes('Klinik Psikolog Ece Kaya (Mavi Çocuk Merkezi) sizi Moyo uygulamasına ABC123 koduyla davet ediyor.'));
+  assert.equal(b.subject, 'Ece Kaya sizi Leikki uygulamasına davet ediyor');
+  assert.ok(b.text.includes('Klinik Psikolog Ece Kaya (Mavi Çocuk Merkezi) sizi Leikki uygulamasına ABC123 koduyla davet ediyor.'));
   assert.ok(b.html.includes('<strong>Klinik Psikolog Ece Kaya</strong> (Mavi Çocuk Merkezi)'));
   assert.ok(b.html.includes('>ABC123<'));
-  assert.equal(b.fromName, 'Ece Kaya · Moyo');
+  assert.equal(b.fromName, 'Ece Kaya · Leikki');
 });
 
 test('son geçerlilik İstanbul saatiyle', () => {
@@ -38,7 +38,7 @@ test('alan adı yokken bağlantı yok, kod adımları var; varken bağlantı', (
 
 test('aydınlatma metni bağlantısı ayar olmadan da her davette var (Uzman Sözleşmesi 7.3)', () => {
   const a = buildInviteEmail(inv, env);
-  assert.equal(INVITE_PRIVACY_URL, 'https://moyoapp.com.tr/yasal/aydinlatma-ebeveyn');
+  assert.equal(INVITE_PRIVACY_URL, 'https://leikki.com.tr/yasal/aydinlatma-ebeveyn');
   assert.ok(a.text.includes(`Kişisel verileriniz: ${INVITE_PRIVACY_URL}`));
   assert.ok(a.html.includes(`href="${INVITE_PRIVACY_URL}"`) && a.html.includes('Kişisel verileriniz</a>'));
 });
@@ -83,7 +83,7 @@ test('uzmanın yazdığı ad, unvan ve klinik adından bağlantı ve adres çık
   for (const x of ['a.b.c.d', 'x.y/z', 'evil.example', 'b\u00ADit.ly']) assert.ok(!/\S\.\S/.test(nameSafe(x)), nameSafe(x));
   const m = buildInviteEmail({ code: 'ABC234', token: null, expires_at: '2026-11-25T10:00:00Z', to: 'a@b.co',
     clinician: 'Ece https://kotu.example', title: 'Psikolog www.x.com', clinic: 'Klinik kotu@x.com' },
-    { brand: 'Moyo', baseUrl: '', storeUrl: '' });
+    { brand: 'Leikki', baseUrl: '', storeUrl: '' });
   for (const part of [m.subject, m.text, m.html, m.fromName]) assert.ok(!/kotu\.example|www\.x|kotu@x/.test(part), part);
 });
 
@@ -118,7 +118,7 @@ test('ad alanları izin listesiyle: benzer noktalar, yalıtıcılar, köşeli ay
   assert.ok(!b.html.includes('<script') && !b.html.includes('<a href=//e') && !b.html.includes('evil\uFE52com'));
   assert.ok(!/evil\.com|evil\uFE52com|\u2067/.test(b.text), b.text);
   assert.equal(buildInviteEmail({ ...inv, clinician: "Dr. Ayşe O'Brien", clinic: 'Ada & Deniz Klinik' }, env).subject,
-               "Dr. Ayşe O'Brien sizi Moyo uygulamasına davet ediyor");
+               "Dr. Ayşe O'Brien sizi Leikki uygulamasına davet ediyor");
 });
 
 test('ad alanları: başka alfabelerin nokta benzeri harf/rakamları, NFKC öncesi nokta eşlemesi, telefon numarası (yeniden test 4)', async () => {
@@ -152,7 +152,7 @@ test('ad alanları: başka alfabelerin nokta benzeri harf/rakamları, NFKC önce
   }
   // gerçek adlar değişmez (Türkçe harfler NFC'de birleşik; ayrıştırılmış yazım da aynı sonuca çıkar)
   for (const ok of ['Çağrı Şükrü Öztürk İğdır ı', 'Klinik 2', 'Dr. Ali 3', 'Ayşe Nur Öztürk-Şahin', "O'Brien", 'O’Brien',
-                    'Klinik & Danışmanlık', 'Moyo Klinik Ltd. Şti.', 'Uzm. Psk. Elif Kaya', 'Şube 2024', 'İŞ BANKASI', 'Ğülşen Âşık Ümit Ünal']) {
+                    'Klinik & Danışmanlık', 'Leikki Klinik Ltd. Şti.', 'Uzm. Psk. Elif Kaya', 'Şube 2024', 'İŞ BANKASI', 'Ğülşen Âşık Ümit Ünal']) {
     assert.equal(nameSafe(ok), ok);
   }
   assert.equal(nameSafe('C\u0327ag\u0306ri S\u0327u\u0308kru\u0308 O\u0308ztu\u0308rk'), 'Çağri Şükrü Öztürk');
@@ -166,24 +166,24 @@ test('ad, unvan ya da klinik adı temizlikten sonra boşsa yansız metin (yenide
   const m = (clinician: string, title: string, clinic: string) =>
     buildInviteEmail({ ...inv, clinician, title, clinic }, env);
   const a = m('evil.com', 'Uzm.', '...');
-  assert.equal(a.subject, 'Uzmanınız sizi Moyo uygulamasına davet ediyor');
-  assert.equal(a.fromName, 'Uzmanınız · Moyo');
-  assert.ok(a.text.includes('Uzmanınız sizi Moyo uygulamasına ABC123 koduyla davet ediyor.'), a.text);
+  assert.equal(a.subject, 'Uzmanınız sizi Leikki uygulamasına davet ediyor');
+  assert.equal(a.fromName, 'Uzmanınız · Leikki');
+  assert.ok(a.text.includes('Uzmanınız sizi Leikki uygulamasına ABC123 koduyla davet ediyor.'), a.text);
   assert.ok(a.html.includes('<strong>Uzmanınız</strong> sizi') && !a.html.includes('Uzm.') && !a.text.includes('Uzmanınız ('));
   const b = m('Ali Bizi arayın 0850 123 45 67', '', 'Mavi Klinik');
-  assert.equal(b.subject, 'Ali Bizi arayın sizi Moyo uygulamasına davet ediyor');
-  assert.equal(b.fromName, 'Ali Bizi arayın · Moyo');
+  assert.equal(b.subject, 'Ali Bizi arayın sizi Leikki uygulamasına davet ediyor');
+  assert.equal(b.fromName, 'Ali Bizi arayın · Leikki');
   for (const part of [b.subject, b.fromName, b.text, b.html]) assert.ok(!/0850|123 45/.test(part), part);
   const c = m('Ece Kaya', 'Psikolog', '.-. \u0660\u0660');
-  assert.ok(c.text.includes('Psikolog Ece Kaya sizi Moyo') && !c.text.includes('()') && !c.html.includes('()'), c.text);
+  assert.ok(c.text.includes('Psikolog Ece Kaya sizi Leikki') && !c.text.includes('()') && !c.html.includes('()'), c.text);
   const d = m('evil\uA78Fcom destek', 'Uzm.', 'Klinik\u0660com');
-  assert.equal(d.subject, 'destek sizi Moyo uygulamasına davet ediyor');
-  assert.equal(d.fromName, 'destek · Moyo');
+  assert.equal(d.subject, 'destek sizi Leikki uygulamasına davet ediyor');
+  assert.equal(d.fromName, 'destek · Leikki');
   for (const part of [d.subject, d.fromName, d.text, d.html]) assert.ok(!/evil|\uA78F|\u0660/.test(part), part);
 });
 
 test('marka: simge (sabit PNG) ve ad üstte; izleme adresi yok', () => {
   const b = buildInviteEmail(inv, env);
-  assert.ok(b.html.includes('src="https://moyoapp.com.tr/img/apple-touch-icon.png"') && b.html.includes('>Moyo</td>'));
+  assert.ok(b.html.includes('src="https://leikki.com.tr/img/apple-touch-icon.png"') && b.html.includes('>Leikki</td>'));
   assert.equal((b.html.match(/<img /g) ?? []).length, 1);
 });

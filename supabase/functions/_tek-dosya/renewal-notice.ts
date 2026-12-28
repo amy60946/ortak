@@ -1,7 +1,7 @@
 // ÜRETİLDİ — elle düzenlenmez. Kaynak: supabase/functions/renewal-notice/index.ts + ../billing-webhook/mail.ts (tek dosyada birleşik).
 // Neden: Supabase panelindeki editörde ikinci dosya eklemek hata verdi (11 Kasım 2026); bu dosya tek başına yapıştırılır.
 // Kaynak değişirse yeniden üretilir (python3 tools/tek_dosya.py renewal-notice); iki sürümün derlenmiş çıktısı aynı olmalıdır.
-// renewal-notice: yıllık Moyo Mercek üyeliği yenilenmeden 30 gün önce klinik sahibine tek bilgi e-postası (sozlesme/akislar.md 35.6).
+// renewal-notice: yıllık Leikki Uzman üyeliği yenilenmeden 30 gün önce klinik sahibine tek bilgi e-postası (sozlesme/akislar.md 35.6).
 // Veritabanı çağırır (pg_cron → renewal_notice_kick, yalnız gönderilecek kayıt varken); istemci çağırmaz.
 // "Verify JWT" KAPALI yayınlanır (media-purge gibi). Yetki: x-push-secret başlığı = secret PUSH_SECRET (yeni anahtar gerekmez).
 // Secret: RENEWAL_EMAILS = 1 (gerçek üyelikler) ya da test (deneme satın almaları da); yoksa hiçbir şey gitmez ve kayıt alınmaz.
@@ -10,28 +10,28 @@
 // iptal, iade ya da ödeme sorunu olduysa e-posta gitmez. Günlüğe adres ve kimlik yazılmaz, yalnız sayı.
 // Panele yapıştırılacak hâli: supabase/functions/_tek-dosya/renewal-notice.ts
 // ---- ../billing-webhook/mail.ts (birleşik) ----
-// Moyo Mercek üyelik e-postaları (24 Aralık 2026; sozlesme/akislar.md 35): RevenueCat olayından konu + metin + HTML çıkarır.
+// Leikki Uzman üyelik e-postaları (24 Aralık 2026; sozlesme/akislar.md 35): RevenueCat olayından konu + metin + HTML çıkarır.
 // Ağ ve veritabanı yok, testli: node --experimental-strip-types --test supabase/functions/billing-webhook/mail.test.ts
 // Makbuz ve fatura DEĞİLDİR: ödemeyi App Store / Google Play alır, makbuzu onlar gönderir; metin bunu söyler. Tutar yalnız olayda
 // mağazadan gelen gerçek tutar varsa yazılır (fiyat tablomuzdan tahmin edilmez). Yenilemede e-posta gitmez (mağaza makbuzu yeter).
-// Moyo (ebeveyn) ücretsizdir, onun ürünlerine e-posta yoktur.
+// Leikki (ebeveyn) ücretsizdir, onun ürünlerine e-posta yoktur.
 
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Moyo ve Moyo Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
 type MkBrand = { name: string; icon: string; tint: string; accent: string; site: string; siteName: string };
 const MK_MOYO: MkBrand = {
-  name: 'Moyo', icon: 'https://moyoapp.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
-  site: 'https://moyoapp.com.tr', siteName: 'moyoapp.com.tr',
+  name: 'Leikki', icon: 'https://leikki.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
+  site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 const MK_MERCEK: MkBrand = {
-  name: 'Moyo Mercek', icon: 'https://mercek.moyoapp.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.moyoapp.com.tr', siteName: 'mercek.moyoapp.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
-const MK_SUPPORT_URL = 'https://moyoapp.com.tr/destek';
-const MK_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/gizlilik';
+const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
+const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';
 const MK_FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
 const mkEsc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 // Parçalar: metin HTML olarak verilir (dışarıdan gelen değer önce mkEsc'ten geçer)
@@ -95,7 +95,7 @@ type MembershipMail = { kind: MembershipKind; productId: string; subject: string
 const PLAN_RE = /^com\.clinicapp\.uzman\.(solo|clinic)\.(monthly|yearly)(?::.*)?$/;
 function planOf(product: unknown) {
   const m = typeof product === 'string' ? PLAN_RE.exec(product) : null;
-  return m ? { name: `Moyo Mercek ${m[1] === 'solo' ? 'Pro' : 'Klinik'}`, period: m[2] === 'yearly' ? 'Yıllık' : 'Aylık', per: m[2] === 'yearly' ? 'yıl' : 'ay' } : null;
+  return m ? { name: `Leikki Uzman ${m[1] === 'solo' ? 'Pro' : 'Klinik'}`, period: m[2] === 'yearly' ? 'Yıllık' : 'Aylık', per: m[2] === 'yearly' ? 'yıl' : 'ay' } : null;
 }
 // of: "App Store'un", at: "App Store'da", from: "App Store'dan"
 const STORES: Record<string, { name: string; at: string; url: string; cancel: string }> = {
@@ -187,7 +187,7 @@ function membershipMail(e: any, nowMs: number): MembershipMail | null {
       subject = 'Üyeliğin sona erdi';
       lead = `${plan.name} üyeliğin bitti. ${free}`;
       rows = [...base, ...(end ? [['Bittiği gün', end] as [string, string]] : [])];
-      notes = ['Yeniden üye olmak istersen: Moyo Mercek › Hesap › Üyelik.'];
+      notes = ['Yeniden üye olmak istersen: Leikki Uzman › Hesap › Üyelik.'];
       break;
     case 'refunded':
       subject = 'Üyeliğin iade edildi';
@@ -197,7 +197,7 @@ function membershipMail(e: any, nowMs: number): MembershipMail | null {
       break;
   }
   return { kind, productId: e.product_id, ...compose({ subject, lead, rows, notes, button, url: store.url,
-    foot: 'Bu e-posta Moyo Mercek üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.' }) };
+    foot: 'Bu e-posta Leikki Uzman üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.' }) };
 }
 
 function compose(o: { subject: string; lead: string; rows: [string, string][]; notes: string[]; button: string; url: string; foot: string }) {
@@ -208,7 +208,7 @@ function compose(o: { subject: string; lead: string; rows: [string, string][]; n
     foot: o.foot,
   });
   const text = ['Merhaba,', o.lead, o.rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `${o.button}: ${o.url}`, ...o.notes, support,
-    `Moyo Mercek · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
+    `Leikki Uzman · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
   return { subject: o.subject, text, html };
 }
 
@@ -232,7 +232,7 @@ function renewalMail(r: Renewal): { subject: string; text: string; html: string 
       `Ödemeyi ${store.name} alır, makbuzunu da ${store.name} gönderir. Bu e-posta makbuz ya da fatura değildir.`,
     ],
     button: 'Üyeliği yönet', url: store.url,
-    foot: 'Bu e-posta yıllık Moyo Mercek üyeliğinin yaklaşan yenilemesi için bir kez gönderildi; tanıtım değildir.',
+    foot: 'Bu e-posta yıllık Leikki Uzman üyeliğinin yaklaşan yenilemesi için bir kez gönderildi; tanıtım değildir.',
   });
 }
 
@@ -252,7 +252,7 @@ function mailRequest(m: { subject: string; text: string; html: string }, o: { to
   return {
     url: 'https://api.resend.com/emails',
     headers: { Authorization: `Bearer ${o.key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `uyelik-${o.eventId}`.slice(0, 256) },
-    body: { from: `Moyo Mercek <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@moyoapp.com.tr', subject: m.subject, text: m.text, html: m.html },
+    body: { from: `Leikki Uzman <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@leikki.com.tr', subject: m.subject, text: m.text, html: m.html },
   };
 }
 // ---- index.ts devamı ----
