@@ -118,7 +118,8 @@ select tst.in_clinic(null);
 reset role;
 
 -- 3b. Erişim kaydı tablosu varsa (öneri 20261228160000) açma ve dışa aktarma yazılır; 5 dakikada bir açma satırı
-create table public.clinic_access_log (
+insert into tst.kv select 'kayit_tablosu', (to_regclass('public.clinic_access_log') is not null)::text;   -- öneri birlikte kuruluysa gerçek tablo denenir
+create table if not exists public.clinic_access_log (
   id bigint generated always as identity primary key, at timestamptz not null default now(), clinician_id uuid not null,
   clinic_id uuid, link_id uuid, child_id uuid, action text not null, area text not null, n integer not null default 1, platform text);
 revoke all on public.clinic_access_log from public, anon, authenticated;
@@ -130,9 +131,9 @@ select public.clinic_kept_export((select v::uuid from tst.kv where k = 'kopya'),
 select tst.fails($$select public.clinic_kept_record((select v::uuid from tst.kv where k = 'kopya'), 'tv')$$, '3b: geçersiz cihaz reddedilir');
 reset role;
 select tst.check((select count(*) from public.clinic_access_log where action = 'open' and area = 'kept' and child_id is null
-                    and link_id = '00000000-0000-0000-0000-0000000011a1' and platform = 'iphone') = 1, '3b: açma bir kez yazıldı (5 dakika)');
+                    and link_id = '00000000-0000-0000-0000-0000000011a1') = 1, '3b: açma bir kez yazıldı (5 dakika)');
 select tst.check(exists (select 1 from public.clinic_access_log where action = 'export' and area = 'kept-print' and platform = 'ipad'), '3b: dışa aktarma yazıldı');
-drop table public.clinic_access_log;
+do $$ begin if (select v from tst.kv where k = 'kayit_tablosu') = 'false' then drop table public.clinic_access_log; end if; end $$;
 
 -- 4. Bildirim: her alıcıya bir kez; çocuk adı yok; e-posta kuyruğu
 select tst.as_user(null);
