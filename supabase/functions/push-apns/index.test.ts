@@ -171,6 +171,13 @@ test('gönderim sürerken başka hesaba geçen cihaza eski sahibin bildirimi git
   await call(m.id);
   assert.equal(state.push_tokens.length, 1);
 });
+test('ilk deneme hata aldı, beklerken paylaşım bitti: silinen bildirim yeniden denenmez', async () => {
+  const n = world({ app: 'clinic', kind: 'abc_event' }, [[HEX('a'), 'u1', 'clinic']]);
+  state.reply = () => { state.notifications = []; return [503, '']; };
+  assert.deepEqual(await call(n.id), { sent: 0 });
+  assert.equal(state.sent.length, 1);
+});
+
 test('Android: anahtar yalnız "kayıtlı değil" denince silinir, düz 404 cihazı düşürmez', async () => {
   for (const [reason, left] of [['NOT_FOUND', 1], ['UNREGISTERED', 0]] as const) {
     const n = world({}, [['android-1', 'u1', 'parent', 'android']]);
@@ -183,6 +190,12 @@ test('çocuk hatırlatması: sırada beklerken kapatıldıysa ya da sessiz saat 
   const kid = () => world({ app: 'child', kind: 'task_reminder', body: 'Akşam: 2 adım' }, [[HEX('d'), 'u1', 'child']]);
   let n = kid(); state.open = { data: false, error: null };
   await call(n.id); assert.equal(state.sent.length, 0);
-  n = kid(); state.open = { data: null, error: { message: 'yok' } };
+  n = kid(); state.open = { data: null, error: { code: 'PGRST202', message: 'yok' } };
+  await call(n.id); assert.equal(state.sent.length, 1);
+  // ayar okunamadıysa gönderilmez
+  n = kid(); state.open = { data: null, error: { code: '57014', message: 'zaman aşımı' } };
+  await call(n.id); assert.equal(state.sent.length, 0);
+  // ilk deneme geçici hata aldı, yeniden denemeden önce sessiz saat başladı
+  n = kid(); state.reply = () => { state.open = { data: false, error: null }; return [503, '']; };
   await call(n.id); assert.equal(state.sent.length, 1);
 });

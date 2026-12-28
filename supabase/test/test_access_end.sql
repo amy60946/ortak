@@ -70,6 +70,13 @@ insert into public.clinic_sessions (id, clinic_id, clinician_id, link_id, starts
   (tst.id('53'), tst.u('mavi'), tst.id('d2'), tst.id('11'), now() - interval '2 days', 45, 'individual', 'in_person', true, tst.id('d1'));
 select public.session_notify_clinician(tst.id('51'), 'session_unavailable', 'Aile gelemiyor', 'özel açıklama');
 select tst.check(tst.n('d2') = 1 and tst.n('d3') = 0 and tst.n('d1') = 0, 'uzmansız randevunun haberi yalnız sorumluya');
+-- sorumlusu değişmiş danışanın randevusu eski uzmanda kalmış olsa da haber yeni sorumluya gider
+insert into public.clinic_sessions (id, clinic_id, clinician_id, link_id, starts_at, duration_min, kind, mode, visible_to_family, created_by) values
+  (tst.id('54'), tst.u('mavi'), tst.id('d3'), tst.id('11'), now() + interval '7 days', 45, 'individual', 'in_person', true, tst.id('d1'));
+select public.session_notify_clinician(tst.id('54'), 'session_unavailable', 'Aile gelemiyor', '');
+select tst.check(tst.n('d2') = 2 and tst.n('d3') = 0, 'eski sorumluya gitmez, yenisine gider');
+delete from public.notifications where user_id = tst.id('d2') and data ->> 'session_id' = tst.id('54')::text;
+delete from public.clinic_sessions where id = tst.id('54');
 select public.session_notify_clinician(tst.id('52'), 'session_unavailable', 'Not', '');
 select tst.check(tst.n('d1') = 1 and tst.n('d3') = 0 and tst.n('d2') = 1, 'danışansız seans yalnız sahibine');
 
@@ -89,6 +96,18 @@ set role authenticated;
 select public.revoke_clinic_link(tst.id('11'));
 reset role;
 select tst.check(tst.n('d2', 'abc_event') = 0 and tst.n('d2', 'clinic_shared') = 0 and tst.n('d2', 'behavior_incident') = 1 and tst.n('d1', 'abc_event') = 0 and tst.n('d2', 'clinic_revoked') = 1, 'paylaşım bitti: bildirimler silindi');
+
+-- 3b. Tek işlemde yazılan iki davranış kaydı ve iki çocuğun birlikte paylaşımı: gerçek toplu bildirim de kliniğini taşır ve paylaşım bitince silinir
+update public.clinic_links set status = 'active', revoked_at = null where id = tst.id('11');
+delete from public.notifications;
+insert into public.abc_events (family_id, child_id, occurred_at, antecedent, behavior, consequence, intensity, created_by)
+select c.family_id, c.id, now() - make_interval(mins => i), 'Ödev', 'Ağladı', 'Mola', 3, tst.id('a1') from public.children c, generate_series(1, 2) i where c.id = tst.id('c1');
+select tst.check((select count(*) = 1 and bool_and(data ->> 'clinic_id' = tst.v('mavi') and child_id is null) from public.notifications where user_id = tst.id('d2') and kind = 'abc_event'), 'toplu davranış bildirimi kliniğini taşır');
+select tst.as_user(tst.id('a1'));
+set role authenticated;
+select public.revoke_clinic_link(tst.id('11'));
+reset role;
+select tst.check(tst.n('d2', 'abc_event') = 0, 'paylaşım bitti: gerçek toplu bildirim de silindi');
 
 -- 4. İptal olan randevu yeniden açılamaz; geçmiş seansın sonucu yazılabilir
 select tst.as_user(tst.id('d1'));

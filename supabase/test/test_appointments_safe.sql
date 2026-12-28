@@ -96,6 +96,7 @@ select tst.check(public.family_offer_respond(tst.u('o1'), true) = 'planned' and 
 select tst.fails($$select public.family_offer_respond(tst.u('o2'), true)$$, 'kapanan öneri alınamaz', 'offer_not_found');
 -- iptal ve silme: liste kaydı beklemeye döner
 select tst.as_user(tst.id('d1'));
+select tst.fails($$select public.clinic_session_set_status(tst.u('o2'), 'planned')$$, 'başka saati alınmış kaydın kapanan önerisi yeniden açılmaz', 'session_closed');
 update tst.kv set v = public.clinic_waitlist_save(tst.id('11')) where k = 'w';
 update tst.kv set v = public.clinic_waitlist_offer(tst.u('w'), tst.tr(5, '10:00')) where k = 'o1';
 select tst.check(tst.w() = 'offered' and public.clinic_session_set_status(tst.u('o1'), 'cancelled', null, true) = 'cancelled' and tst.w() = 'waiting', 'iptal edilen öneri');

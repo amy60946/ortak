@@ -303,7 +303,8 @@ begin
   if tg_op = 'DELETE' then row_ := old; else row_ := new; end if;
   if is_approved and was_approved and new.stones is distinct from old.stones then   -- verilen taş düzeltildi: yalnız fark yazılır
     select a.difficulty into diff from public.task_assignments a where a.task_id = row_.task_id and a.child_id = row_.child_id;
-    if not found then return null; end if;
+    -- Ataması sonradan kaldırılmış adımda da ebeveynin yazdığı taş geçerli; zorluk yalnız taş yazılmamışsa gerekir
+    if not found and new.stones is null then return null; end if;
     select coalesce(sum(l.amount), 0) into n from public.sun_stone_ledger l
       where l.child_id = row_.child_id and l.reason in ('task', 'task_undo') and split_part(l.ref, ':', 1) = row_.id::text;
     amt := coalesce(new.stones, public.stones_for_difficulty(diff)) - n;
@@ -434,10 +435,10 @@ begin
       values (fam, uid, public.stones_for_difficulty(diff), 'task', k || ':' || extract(epoch from clock_timestamp())::text);
     end if;
   else
-    delete from public.parent_completions where task_id = p_task_id and user_id = uid and date = p_date;
+    delete from public.parent_completions where task_id = p_task_id and user_id = uid and date = p_date and family_id = fam;   -- önceki ailede yapılmış adım yeni ailenin taşından düşülmez
     if found then
       select coalesce(sum(amount), 0) into n from public.parent_stone_ledger
-        where user_id = uid and reason in ('task', 'task_undo') and split_part(ref, ':', 1) = k;
+        where user_id = uid and family_id = fam and reason in ('task', 'task_undo') and split_part(ref, ':', 1) = k;
       if n > 0 then
         insert into public.parent_stone_ledger (family_id, user_id, amount, reason, ref)
         values (fam, uid, -n, 'task_undo', k || ':' || extract(epoch from clock_timestamp())::text);

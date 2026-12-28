@@ -544,7 +544,8 @@ AS $function$
     select d.id, d.period_end from public.renewal_notice_due(p_sandbox) d order by d.period_end
      limit least(greatest(p_limit, 1), 200)
     on conflict (subscription_id) do update
-       set notice_id = gen_random_uuid(), period_end = excluded.period_end, claimed_at = now(), tried_at = now(), sent_at = null
+       set notice_id = case when r.sent_at is null and r.period_end = excluded.period_end then r.notice_id else gen_random_uuid() end,   -- aynı dönemin yarıda kalan e-postası aynı kimlikle: ikinci kopya çıkmaz
+           period_end = excluded.period_end, claimed_at = now(), tried_at = now(), sent_at = null
      where r.claimed_at < now() - case when r.sent_at is null then interval '20 hours' else interval '180 days' end   -- yarıda kalan gönderim yeniden alınır
     returning r.subscription_id, r.notice_id
   ), again as (
@@ -708,6 +709,7 @@ declare
   st text := case when coalesce(p_close, false) then 'closed' else 'answered' end;
   mid uuid;
   old public.support_messages%rowtype;
+  wrote boolean := false;
 begin
   if b = '' then raise exception 'Yanıt boş olamaz'; end if;
   if char_length(b) > 20000 then raise exception 'Yanıt en çok 20 000 karakter'; end if;
@@ -718,8 +720,13 @@ begin
   if p_op is not null then select * into old from public.support_messages where op_id = p_op or id = p_op limit 1; end if;
   if old.id is not null then   -- aynı işlemin yeniden denenmesi
     if old.request_id <> r.id or old.direction <> 'out' or old.auto then raise exception 'Geçersiz işlem kimliği'; end if;
+    -- Konuşmadaki "Yeniden gönder" yalnız metni yollar: veri kopyası eksik gider ve gönderilmiş sayılırdı
+    if old.op_id is distinct from p_op and exists (select 1 from public.approval_decisions d where d.id = old.op_id and d.attach) then
+      raise exception 'Bu ileti veri kopyasıyla gider; "Onay bekleyenler" sayfasındaki karttan yeniden gönder'; end if;
+    -- Kişi o iletiden sonra yazdıysa yeniden deneme talebin durumunu değiştirmez: yeni iletisi açık kalır
+    wrote := exists (select 1 from public.support_messages m where m.request_id = r.id and m.direction = 'in' and m.created_at > old.created_at);
     if old.send_status = 'sent' then
-      if coalesce(p_close, false) and r.status = 'answered' then   -- yanıt gitmiş, kişi o günden beri yazmamış: kapatma isteği yerine gelir
+      if coalesce(p_close, false) and r.status = 'answered' and not wrote then   -- yanıt gitmiş, kişi o günden beri yazmamış: kapatma isteği yerine gelir
         update public.support_requests set status = 'closed', handled_by = me, updated_at = now() where id = r.id;
         perform public.admin_log(me, 'support.reply', 'system', 'support:' || r.ref, 'Yanıt gitmişti, talep kapatıldı', jsonb_build_object('status', r.status), jsonb_build_object('status', 'closed'));
         r.status := 'closed';
@@ -729,6 +736,7 @@ begin
     end if;
     update public.support_messages set send_status = 'pending', send_error = null where id = old.id;
     mid := old.id; b := old.body;
+    if wrote then st := r.status; end if;
   else
     insert into public.support_messages (request_id, direction, author, body, send_status, op_id)
     values (r.id, 'out', me, b, 'pending', p_op) returning id into mid;
@@ -739,7 +747,7 @@ begin
   perform public.admin_log(me, 'support.reply', 'system', 'support:' || r.ref, case when old.id is null then 'Destek yanıtı gönderildi' else 'Destek yanıtı yeniden denendi' end,
                            jsonb_build_object('status', r.status), jsonb_build_object('status', st));
   return jsonb_build_object('message_id', mid, 'to', r.email, 'subject', public.support_reply_subject(r.subject, r.ref),
-                            'ref', r.ref, 'body', b, 'name', nullif(r.name, ''));
+                            'ref', r.ref, 'body', b, 'name', nullif(r.name, ''), 'status', st);
 end $function$;
 
 create or replace function public.admin_funnel_stages(p_product text, p_from date, p_to date)
@@ -783,7 +791,7 @@ begin
         'did', case when p_product <> 'child' then f.did end,
         'of_joined', case when d.key not like 'store\_%' and w.a > 0 and (f.n = 0 or f.n >= k) then case when k = 1 then round(100.0 * f.n / w.a, 1) else round(100.0 * (f.n / z.r) / (w.a / z.r)) end end,   -- çocukta yuvarlanmış sayılardan
         -- geçiş oranı: yalnız süresi dolanlar; çocukta geçemeyenler de 10'dan azsa gizli (fark çıkarılamasın)
-        'passed', case when d.main and f.can >= greatest(k, 1) and (k = 1 or (f.from_prev >= k and (f.can - f.from_prev >= k or f.can = f.from_prev))) then f.from_prev end,   -- 'pass' ile aynı gizlilik koşulu
+        'passed', case when k = 1 and d.main and f.can >= 1 then f.from_prev end,   -- çocukta yalnız oran: sayılar yuvarlanır, tam sayı onlarla çelişirdi
         'pass', case when d.main and f.can >= greatest(k, 1) and (k = 1 or (f.from_prev >= k and (f.can - f.from_prev >= k or f.can = f.from_prev))) then round(100.0 * f.from_prev / f.can, case when k = 1 then 1 else 0 end) end,
         'can', case when d.main and f.can >= k then f.can / z.r * z.r end,
         'prev_pass', case when d.main and q.can >= greatest(k, 10) and (k = 1 or (q.from_prev >= k and (q.can - q.from_prev >= k or q.can = q.from_prev))) then round(100.0 * q.from_prev / q.can, case when k = 1 then 1 else 0 end) end,

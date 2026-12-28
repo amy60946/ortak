@@ -55,8 +55,18 @@ select public.review_completion(tst.u('701'), tst.u('c01'), public.tr_today(), '
 select tst.check(tst.led((select v::uuid from tst.kv where k = 'c')) = '1/3', '1''e inince fark geri alınır, tekrar satır eklemez');
 select public.review_completion(tst.u('701'), tst.u('c01'), public.tr_today(), 'approved', 'Harika');
 select tst.check(tst.led((select v::uuid from tst.kv where k = 'c')) = '1/3' and (tst.comp(public.tr_today())).stones = 1, 'yalnız not eklenince verilen taş değişmez');
+-- adımın ataması kaldırıldıktan sonra verilen taş düzeltilirse kayıt ile bakiye aynı kalır
+reset role;
+create table tst.atama as select * from public.task_assignments where task_id = tst.u('701') and child_id = tst.u('c01');
+delete from public.task_assignments where task_id = tst.u('701') and child_id = tst.u('c01');
+set role authenticated;
+select public.review_completion(tst.u('701'), tst.u('c01'), public.tr_today(), 'approved', p_stones => 5, p_expected => 'approved');
+select tst.check(tst.led((select v::uuid from tst.kv where k = 'c')) = '5/4' and (tst.comp(public.tr_today())).stones = 5, 'ataması kalkmış adımda düzeltilen taş bakiyeye de yazılır');
+reset role;
+insert into public.task_assignments select * from tst.atama;
+set role authenticated;
 select public.review_completion(tst.u('701'), tst.u('c01'), public.tr_today(), 'pending');
-select tst.check(tst.led((select v::uuid from tst.kv where k = 'c')) = '0/4', 'onay geri alınınca net sıfır');
+select tst.check(tst.led((select v::uuid from tst.kv where k = 'c')) = '0/5', 'onay geri alınınca net sıfır');
 
 -- 3. O gün olmayan ya da çocuğa atanmamış adım onaylanamaz; var olan eski kayıt geri alınabilir
 select tst.fails($$select public.review_completion(tst.u('701'), tst.u('c01'), public.tr_today() + 1, 'approved', p_stones => 3, p_expected => 'none')$$, 'tek günlük adım ertesi gün onaylanamaz', 'not_on_date');
@@ -69,6 +79,17 @@ select tst.check(tst.led((select v::uuid from tst.kv where k = 'c')) like '0/%',
 
 -- 4. Ebeveyn adımı: günü değişince de geri alınır; olmayan güne yeni işaret konmaz
 insert into tst.kv select 'p', public.parent_task_done(tst.u('702'), public.tr_today())::text;
+-- önceki ailesinde yaptığı adımı yeni ailesindeyken geri almak iki ailenin de kaydına dokunmaz
+reset role;
+insert into public.families (id) values (tst.u('f99'));
+create table tst.aile as select family_id from public.parent_completions;
+update public.parent_completions set family_id = tst.u('f99');
+set role authenticated;
+select tst.check(public.parent_task_done(tst.u('702'), public.tr_today(), false) = (select v::integer from tst.kv where k = 'p'), 'başka ailede yapılmış adımın taşı geri alınmaz');
+reset role;
+select tst.check((select count(*) = 1 from public.parent_completions), 'önceki ailenin işareti durur');
+update public.parent_completions set family_id = (select family_id from tst.aile);
+set role authenticated;
 update public.tasks set start_date = public.tr_today() + 1 where id = tst.u('702');
 select tst.check(public.parent_task_done(tst.u('702'), public.tr_today(), false) = (select v::integer - public.stones_for_difficulty('hard') from tst.kv where k = 'p'), 'verilen taş geri alındı');
 select tst.check(tst.n('select count(*) from public.parent_completions') = 0, 'işaret kalktı');

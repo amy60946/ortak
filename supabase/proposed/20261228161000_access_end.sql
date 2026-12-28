@@ -101,6 +101,7 @@ create or replace function public.clinic_session_set_status(p_id uuid, p_status 
 AS $function$
 declare s public.clinic_sessions; v text := p_status; st public.clinic_session_settings;
 begin
+  perform 1 from public.clinic_waitlist w where w.id = (select x.waitlist_id from public.clinic_sessions x where x.id = p_id) for update;   -- kilit sırası: önce bekleme kaydı
   select * into s from public.clinic_sessions where id = p_id for update;
   if s.id is null or not public.clinic_session_visible(p_id) then raise exception 'session_not_found' using errcode = 'P0002'; end if;
   if p_status not in ('planned', 'done', 'no_show', 'cancelled', 'late_cancel', 'postponed') then
@@ -108,6 +109,11 @@ begin
   end if;
   if p_status = 'planned' and s.status <> 'planned' and s.link_id is not null and not public.clinic_link_mine(s.link_id) then
     raise exception 'link_not_visible' using errcode = '42501';   -- paylaşımı biten ailenin randevusu yeniden açılmaz
+  end if;
+  -- Aynı bekleme kaydının başka bir saati alındıysa kapanan öneri yeniden açılmaz: aileye iki randevu yazılırdı
+  if p_status = 'planned' and s.status <> 'planned' and s.waitlist_id is not null and exists (
+       select 1 from public.clinic_sessions x where x.waitlist_id = s.waitlist_id and x.id <> s.id and x.status = 'planned') then
+    raise exception 'session_closed' using errcode = '22023';
   end if;
   if p_status in ('done', 'no_show') and s.starts_at > now() + interval '30 minutes' then
     raise exception 'session_not_started' using errcode = '22023';
@@ -154,9 +160,11 @@ begin
   select x.clinic_id, x.clinician_id, x.link_id, l.child_id into s
     from public.clinic_sessions x left join public.clinic_links l on l.id = x.link_id where x.id = p_session;
   if s.clinic_id is null then return; end if;
-  -- Seansın uzmanı; ekipten çıktıysa ya da atanmadıysa danışanı görebilenler; seans bir danışana bağlı değilse klinik sahibi
+  -- Seansın uzmanı, danışanı hâlâ görebiliyorsa; ekipten çıktıysa, sorumlu değiştiyse ya da atanmadıysa danışanı görebilenler;
+  -- seans bir danışana bağlı değilse klinik sahibi
   who := array(select m.clinician_id from public.clinic_members m
-                where m.clinic_id = s.clinic_id and m.status = 'active' and m.clinician_id = s.clinician_id);
+                where m.clinic_id = s.clinic_id and m.status = 'active' and m.clinician_id = s.clinician_id
+                  and (s.link_id is null or m.role = 'owner' or m.clinician_id in (select * from public.clinic_link_recipients(s.link_id))));
   if who = '{}' and s.link_id is not null then who := array(select * from public.clinic_link_recipients(s.link_id)); end if;
   if who = '{}' then who := array[null::uuid]; end if;
   foreach u in array who loop
@@ -327,7 +335,68 @@ $$;
 revoke execute on function public.child_reminder_open(uuid, timestamptz) from public, anon, authenticated;
 grant execute on function public.child_reminder_open(uuid, timestamptz) to service_role;
 
+-- Birden çok kaydı ya da çocuğu tek bildirimde toplayan iletiler de kliniğini taşır; yoksa paylaşım bitince silinemezdi
+create or replace function public.abc_events_notify()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ set search_path = ''
+AS $function$
+declare r record;
+begin
+  for r in
+    select l.clinic_id, rc.rid, count(*) as n, string_agg(c.name, ', ' order by c.name) as names,
+           max(n.intensity) as intensity, bool_or(n.audio_path is not null) as has_audio,
+           (array_agg(n.child_id))[1] as first_child,
+           jsonb_agg(jsonb_build_object('abc_id', n.id, 'child_id', n.child_id)) as items
+      from new_rows n
+      join public.clinic_links l on l.child_id = n.child_id and l.status = 'active'
+      join public.children c on c.id = n.child_id
+      cross join lateral public.clinic_link_recipients(l.id) as rc(rid)
+     group by l.clinic_id, rc.rid
+  loop
+    perform public.notify(r.rid, 'clinic', 'abc_event', 'Yeni davranış kaydı: ' || r.names,
+      'Şiddet ' || r.intensity || '/5' || case when r.has_audio then ' · 🎤 sesli kayıt' else '' end,
+      jsonb_build_object('clinic_id', r.clinic_id, 'items', r.items, 'abc_id', (r.items -> 0 ->> 'abc_id'), 'child_id', r.first_child), null,
+      case when r.n = 1 then r.first_child end);
+  end loop;
+  return null;
+end $function$;
+
+create or replace function public.clinic_links_notify_insert()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ set search_path = ''
+AS $function$
+declare r record;
+begin
+  for r in
+    select n.clinic_id, rc.rid, n.family_id, count(*) as n_children,
+           string_agg(c.name, ', ' order by c.name) as names, (array_agg(n.child_id))[1] as first_child,
+           jsonb_agg(jsonb_build_object('link_id', n.id, 'child_id', n.child_id)) as links
+      from new_rows n
+      join public.children c on c.id = n.child_id
+      cross join lateral public.clinic_link_recipients(n.id) as rc(rid)
+     group by n.clinic_id, rc.rid, n.family_id
+  loop
+    perform public.notify(r.rid, 'clinic', 'clinic_shared',
+      case when r.n_children = 1 then 'Yeni paylaşım: ' || r.names else r.n_children || ' çocuk paylaşıldı' end,
+      'Aile rıza verdi: ' || r.names || '. Rutinleri ve kayıtları artık görebilirsin.',
+      jsonb_build_object('clinic_id', r.clinic_id, 'links', r.links, 'family_id', r.family_id), null,
+      case when r.n_children = 1 then r.first_child end);
+  end loop;
+  return null;
+end $function$;
+
 -- Daha önce kalmış olanlar (tek sefer; yeniden çalıştırmak zararsız)
+update public.notifications n set data = n.data || jsonb_build_object('clinic_id', x.clinic_id)
+  from (select o.id, (select l.clinic_id from public.clinic_links l join public.clinic_members m on m.clinic_id = l.clinic_id and m.clinician_id = o.user_id
+                       where l.child_id in (select (e ->> 'child_id')::uuid from jsonb_array_elements(coalesce(o.data -> 'items', o.data -> 'links')) e)
+                       order by (l.status = 'active') desc, l.consent_at desc limit 1) as clinic_id
+          from public.notifications o
+         where o.app = 'clinic' and not o.data ? 'clinic_id' and jsonb_typeof(coalesce(o.data -> 'items', o.data -> 'links')) = 'array') x
+ where n.id = x.id and x.clinic_id is not null;
 delete from public.notifications n using public.children c
  where n.app = 'child' and n.child_id = c.id and c.user_id is distinct from n.user_id;
 delete from public.notifications n using public.profiles p

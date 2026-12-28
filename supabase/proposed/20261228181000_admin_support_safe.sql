@@ -9,11 +9,13 @@
 do $$ begin
   if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'support_messages' and column_name = 'op_id') then return; end if;
   alter table public.support_messages add column op_id uuid;
-  -- bugüne kadar gönderilmiş onaylı kopyalar gönderilmiş sayılmaya devam eder
+  -- Bugüne kadar gönderilmiş onaylı kopyalar gönderilmiş sayılmaya devam eder: yalnız metni kararın metniyle aynı olan ileti.
+  -- Karardan sonraki sıradan bir yanıt kopya sayılmaz, yoksa gerçek kopya hiç gönderilemezdi
   update public.support_messages m set op_id = x.id
     from (select distinct on (d.id) d.id, m2.id as mid from public.approval_decisions d
             join public.support_messages m2 on m2.request_id = d.request_id and m2.direction = 'out' and not m2.auto
                                            and m2.send_status = 'sent' and m2.created_at >= d.decided_at
+                                           and m2.body = public.support_clean_body(d.mail, 20001)
            where d.attach order by d.id, m2.created_at) x
    where m.id = x.mid;
 end $$;
@@ -74,6 +76,8 @@ declare
   ok boolean := coalesce(p_ok, false);
   m public.support_messages%rowtype;
 begin
+  -- Kilit sırası yanıt yazmayla aynı: önce talep, sonra ileti
+  perform 1 from public.support_requests r where r.id = (select x.request_id from public.support_messages x where x.id = p_message) for update;
   update public.support_messages
      set send_status = case when ok then 'sent' else 'failed' end,
          sent_at = case when ok then now() end,
@@ -110,7 +114,10 @@ create or replace function public.approval_mailed(p_decision uuid) returns boole
 language sql stable security definer set search_path = '' as $function$
   select exists (select 1 from public.approval_decisions d join public.support_messages m on m.request_id = d.request_id
                   where d.id = p_decision and m.direction = 'out' and not m.auto and m.send_status = 'sent'
-                    and case when d.attach then m.op_id = d.id else m.created_at >= d.decided_at end)
+                    -- Kararın kendi iletisi: panel kararın kimliğiyle gönderir. Kimliksiz eski iletide metin aynı olmalı; araya giren sıradan
+                    -- bir yanıt, gitmemiş karar e-postasını gitmiş göstermez
+                    and (m.op_id = d.id or (not d.attach and m.op_id is null and m.created_at >= d.decided_at
+                                            and m.body = public.support_clean_body(d.mail, 20001))))
 $function$;
 revoke execute on function public.approval_mailed(uuid) from public, anon, authenticated;
 

@@ -67,6 +67,32 @@ update public.support_requests set status = 'in_progress' where id = tst.u('501'
 set role authenticated;
 select tst.check(public.admin_support_reply(tst.u('501'), 'Merhaba', true, tst.u('9001')) ->> 'status' = 'in_progress', 'kişi yeniden yazdıysa eski yanıtın yinelenmesi talebi kapatmaz');
 select tst.check(public.admin_support_reply(tst.u('501'), 'Merhaba') ->> 'message_id' <> tst.v('m1'), 'kimliksiz çağrı (eski işlev) yeni ileti açar');
+-- Yanıt gitmeden kişi yeniden yazdı: eski yanıtın "Gönder ve kapat" ile yinelenmesi talebi kapatmaz, yeni iletisi görünür kalır
+select tst.keep('y1', public.admin_support_reply(tst.u('502'), 'Bakıyoruz', true, tst.u('9002')) ->> 'message_id');
+reset role;
+update public.support_messages set created_at = now() - interval '1 hour' where id = tst.v('y1')::uuid;
+insert into public.support_messages (request_id, direction, body) values (tst.u('502'), 'in', 'Bir şey daha var');
+update public.support_requests set status = 'in_progress' where id = tst.u('502');
+set role authenticated;
+select tst.check(public.admin_support_reply(tst.u('502'), 'Bakıyoruz', true, tst.u('9002')) ->> 'status' = 'in_progress' and tst.s($$select status from public.support_requests where id = tst.u('502')$$) = 'in_progress', 'gitmemiş yanıtın yinelenmesi yeni iletiyi kapatmaz');
+reset role;
+select public.support_message_sent(tst.v('y1')::uuid, true, null);
+update public.support_requests set status = 'answered' where id = tst.u('502');   -- başka yönetici yanıtladı
+set role authenticated;
+select tst.check(public.admin_support_reply(tst.u('502'), 'Bakıyoruz', true, tst.u('9002')) ->> 'status' = 'answered', 'gitmiş yanıtın yinelenmesi de kapatmaz');
+-- Kararın e-postası: araya giren sıradan yanıt kararı gitmiş göstermez; veri kopyası konuşmadan yeniden gönderilemez
+reset role;
+insert into public.approval_decisions (id, request_id, ref, kind, decision, done, mail, attach, admin_id, decided_at) values
+  (tst.u('9101'), tst.u('502'), 'D-TEST02', 'reply', 'reject', '', 'Karar metni', false, tst.u('f1'), now() - interval '1 minute'),
+  (tst.u('9102'), tst.u('502'), 'D-TEST02', 'access', 'approve', '', 'Kopya ektedir', true, tst.u('f1'), now() - interval '1 minute');
+insert into public.support_messages (id, request_id, direction, body, send_status, sent_at, op_id) values
+  (tst.u('9201'), tst.u('502'), 'out', 'Sıradan yanıt', 'sent', now(), null), (tst.u('9202'), tst.u('502'), 'out', 'Kopya ektedir', 'failed', null, tst.u('9102'));
+select tst.check(not public.approval_mailed(tst.u('9101')) and not public.approval_mailed(tst.u('9102')), 'sıradan yanıt karar e-postası sayılmaz');
+insert into public.support_messages (request_id, direction, body, send_status, sent_at) values (tst.u('502'), 'out', 'Karar metni', 'sent', now());
+select tst.check(public.approval_mailed(tst.u('9101')), 'eski işlevin kimliksiz gönderdiği karar metni sayılır');
+set role authenticated;
+select tst.fails($$select public.admin_support_reply(tst.u('502'), 'Kopya ektedir', false, tst.u('9202'))$$, 'veri kopyasıyla gider', 'kopya iletisi konuşmadan yeniden gönderilmez');
+select tst.check(public.admin_support_reply(tst.u('502'), 'Kopya ektedir', false, tst.u('9102')) ->> 'message_id' = tst.u('9202')::text, 'karttan yeniden gönderilir');
 reset role;
 -- eşzamanlı iki denemede önce hata, sonra başarı yazılırsa ileti gitmiş sayılır
 insert into public.support_messages (id, request_id, direction, author, body, send_status) values (tst.u('9100'), tst.u('501'), 'out', tst.u('f2'), 'x', 'pending');

@@ -1281,7 +1281,10 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 |---|---|
 | `billing_apply(..., p_as_of)` | Okunduğu anla yazılır: geç yazılan eski okuma yeni durumu (iade, bitiş) geri çevirmez. |
 | `billing_price_note(..., p_at)` | Tutar ve bekleyen plan değişikliği olay zamanına göre; yeniden gelen eski ödeme yenisini silmez. |
-| `set_family_subscription` | Elle verilen premium, daha erken bitecek mağaza aboneliğiyle ezilmez. |
+| `family_entitlements` (yeni tablo, yalnız sunucu) | Ailenin premium hakkı kaynağına göre ayrı satırdır: `store`, `web`, `manual`. `family_subscriptions` bunlardan türetilir: süren hak, birden çoksa geç biten; hiçbiri sürmüyorsa son yazılan. Uygulamalar eskisi gibi `family_subscriptions` okur. |
+| `set_family_subscription` | Kendi kaynağının satırını yazar; elle verilen premium ile mağaza aboneliği birbirini ezmez. Zamanı olmayan yazma, son 10 dakikada zamanlı yazılmış kaydı değiştirmez. `admin_revoke_premium` yalnız elle verileni kaldırır. |
+| İki ebeveynin aboneliği | `billing-webhook` iki ebeveyni birlikte okur; ötekinin kaydı okunamazsa olay yeniden denenir. |
+| Klinik ödemesi | İlk alımda ve klinik değişiminde kilit sırası sabittir; aynı sipariş süreyi ikinci kez uzatmaz. |
 | Klinik üyeliği | Bitmiş üyelik aynı ürünle başka klinikte yeniden alınırsa yeni kliniğe geçer; süren üyelik klinik değiştirmez. |
 
 **`20261228161000_access_end.sql`** (test `test_access_end.sql`; işlev `push-apns`)
@@ -1289,8 +1292,11 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | Ne | Kural |
 |---|---|
 | Erişim bitince | Paylaşım durdu, uzman ekipten çıktı, sorumlu değişti, ebeveyn başka aileye geçti ya da cihaz ayrıldı: o kişiye gitmiş, o çocuğu ya da aileyi anlatan bildirimler silinir, bekleyen telefon bildirimi gitmez. "Paylaşım durduruldu" haberi kalır. |
-| Uzmanı kalmamış randevu | Haber o danışanı görebilenlere, yoksa klinik sahibine gider. |
+| Uzmanı kalmamış ya da sorumlusu değişmiş randevu | Haber o danışanı bugün görebilenlere, yoksa klinik sahibine gider. |
+| Toplu bildirim (`abc_event`, `clinic_shared`) | `clinic_id` taşır; paylaşım bitince o da silinir. |
+| Telefon bildirimi | Her denemeden (yeniden deneme dahil) hemen önce cihazın sahibi, bildirimin durduğu ve hatırlatma izni yeniden okunur; okunamazsa gönderilmez. |
 | Ekipten çıkan uzman | Eski ekip isteği kapanır. |
+| Kapanan randevu önerisi | Aynı bekleme kaydının başka saati alındıysa yeniden açılmaz (`session_closed`). |
 | Rutin onayı | Kaydın kimliği, çocuğu ve günü doğrudan yazmayla değişmez; "kim onayladı" yazan kişidir. |
 
 **`20261228171000_appointments_safe.sql`** (test `test_appointments_safe.sql`): `akislar.md` randevu ve bekleme listesi bölümleri. "Kabul et" farklı bir saatle gelirse yanıt `status: 'rescheduled'` olur; paylaşımı bitmiş danışanın iptal randevusunu yeniden açma `link_not_visible` verir.
@@ -1301,7 +1307,7 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 |---|---|
 | `support_messages.op_id`, `admin_support_reply(..., p_op)` | Aynı işlem kimliği tek ileti: yarım kalan gönderim aynı satırı tamamlar, gönderilmişse `already: true`. |
 | `admin_approval_export` | Veri kopyası onay başına tek ileti (`_op` = karar kimliği). |
-| `approval_mailed(uuid)` | [iç] Kararın e-postası gitti mi. |
+| `approval_mailed(uuid)` | [iç] Kararın e-postası gitti mi: kararın kimliğini ya da (eski kayıtta) birebir metnini taşıyan ileti. Araya giren sıradan yanıt sayılmaz. |
 | `clinic_invite_email_take` | `attempt` de döner; işlev sağlayıcıya deneme başına tek anahtar verir. |
 | `admin_kvkk_request_update` | Sonuçlanmış karar tersine çevrilmez. |
 | Boş gönderilen not | `null` eski notu korur, boş metin siler (`admin_support_update`, `admin_breach_save`). |
@@ -1312,7 +1318,7 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 |---|---|
 | `code_throttled()` | Hesap ve ağ adresi başına sıraya girer: aynı anda gelen istekler sınırı aşamaz. |
 | `spend_coins` | Aynı `p_tx` başka ürün ya da adetle gelirse `tx_mismatch`; coin düşmez. |
-| `deduct_sun_stones(..., p_request_id)` | Yinelenen istek bir kez düşer; kimliksiz çağrı eskisi gibi. |
+| `deduct_sun_stones(..., p_request_id)` | Yinelenen istek bir kez düşer; aynı kimlik başka miktar, not ya da kişiyle gelirse `tx_mismatch`. Kimliksiz çağrı eskisi gibi. |
 | `storage_trash_take` | Alınan satır 15 dakika sahiplenilir (`claimed_at`); silinemeyen belge ötekileri bekletmez. |
 | `storage_trash_left(kova)` | [S] Silinmeyi bekleyen satır sayısı (sahiplenilenler dahil). |
 
@@ -1324,5 +1330,5 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | `retention_run` | Aynı anda bir kez çalışır. Kabul edilmiş ama kullanılmamış davet, kabulden 30 gün sonra bitmiş sayılır; ad ve e-posta saklama süresi sonunda boşalır. |
 | Uzmanın hesap silmesi | `clinic_routines`, `clinic_plan_templates`, `clinic_behavior_phases`, `clinic_report_targets`, `clinic_target_behaviors`: `created_by` boşalır, denetim silmeyi durdurmaz. `created_by`'ı yabancı anahtarla boşalan her yeni tabloda koruma tetikleyicisi bunu geçirmelidir. |
 | Bekleme listesi, hedef davranış bildirimi | Aynı anda gelen iki işlem birbirini görür. |
-| `admin_support_reply` | Gitmiş yanıt yinelenince `status` gerçek durumu döner; kapatma isteği yalnız talep `answered` ise yerine gelir. |
-| `admin_funnel_stages` | Adımda `passed` (geçen sayısı), `pass` ile aynı gizlilik koşulunda. |
+| `admin_support_reply` | Gitmiş yanıt yinelenince `status` gerçek durumu döner; kapatma isteği yalnız talep `answered` ise ve kişi o iletiden sonra yazmadıysa yerine gelir. Veri kopyası taşıyan ileti konuşmadan yeniden gönderilmez, onay kartından gönderilir. |
+| `admin_funnel_stages` | Adımda `passed` (geçen sayısı); çocuk hunisinde yalnız oran (`pass`). |

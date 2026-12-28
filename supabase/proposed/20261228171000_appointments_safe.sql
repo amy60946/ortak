@@ -1,5 +1,5 @@
 -- Randevu, bekleme listesi ve rapor dönemi: Astra 6.3 incelemesi (28 Aralık 2026) bulguları. Tekrar çalıştırılabilir. 20261228161000'dan sonra.
--- 1. Saati geçmiş ama "yapıldı" işaretlenmemiş seansın notu, seans silinerek kaybolmaz (gelecekteki planlı seans eskisi gibi notuyla silinir).
+-- 1. Saati geçmiş ama "yapıldı" işaretlenmemiş seansın notu, seans silinerek kaybolmaz (gelecekteki planlı seans 1 Aralık kararındaki gibi notuyla silinir).
 -- 2. Ailenin önerdiği günün başka bir saati "kabul edildi" sayılmaz: saat değişikliği olarak yazılır, aile yeni saati görür ve yanıtlar.
 -- 3. Boş eylem randevuyu iptal etmez (işlem reddedilir).
 -- 4. Bekleme listesinde bir öneri alınınca ötekiler kapanır; biri geri çevrilince öteki açık öneri bozulmaz; kayıt silinince önerisi de kapanır;
@@ -16,6 +16,8 @@ create or replace function public.clinic_session_delete(p_id uuid, p_scope text 
 AS $function$
 declare s public.clinic_sessions; v_n int;
 begin
+  -- Kilit sırası her yerde aynı: önce bekleme kaydı, sonra seans (aile aynı anda yanıtlarsa iki işlem birbirini beklemesin)
+  perform 1 from public.clinic_waitlist w where w.id = (select x.waitlist_id from public.clinic_sessions x where x.id = p_id) for update;
   select * into s from public.clinic_sessions where id = p_id for update;
   if s.id is null or not public.clinic_session_visible(p_id) then raise exception 'session_not_found' using errcode = 'P0002'; end if;
   if (s.status not in ('planned', 'offered') or s.starts_at <= now()) and exists (select 1 from public.clinic_session_records r where r.session_id = p_id) then
@@ -162,7 +164,8 @@ begin
     join public.clinic_links l on l.id = x.link_id and l.status = 'active' and l.family_id = public.my_family_id()
    where x.id = p_id and x.status = 'offered' for update of x;
   if s.id is null then raise exception 'offer_not_found' using errcode = 'P0002'; end if;
-  if s.offer_expires_at <= now() or s.starts_at <= now() or (s.waitlist_id is not null and w is distinct from 'offered') then raise exception 'offer_expired' using errcode = '22023'; end if;
+  -- Kilit beklerken geçen süre de sayılır (now() işlemin başındaki saattir)
+  if s.offer_expires_at <= clock_timestamp() or s.starts_at <= clock_timestamp() or (s.waitlist_id is not null and w is distinct from 'offered') then raise exception 'offer_expired' using errcode = '22023'; end if;
   v := case when p_accept then 'planned' else 'cancelled' end;
   update public.clinic_sessions set status = v, status_at = now(), status_by = auth.uid(), offer_expires_at = null,
          family_response = case when p_accept then 'ok' end, family_responded_at = now(),

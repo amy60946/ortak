@@ -48,7 +48,7 @@ select tst.check((select count(*) from t2) = 1 and exists (select 1 from t2 join
   'giden yeniden alınmaz; sonucu belirsiz olan aynı kimlikle denenir');
 update public.renewal_notices set claimed_at = now() - interval '21 hours', tried_at = now() - interval '2 hours';
 create temp table t3b as select * from public.renewal_notice_take();
-select tst.check((select count(*) from t3b) = 1 and (select product_id = 'klinik' and not retry and notice_id not in (select notice_id from t1) from t3b), 'yarıda kalan gönderim 20 saat sonra yeni kimlikle yeniden alınır; giden alınmaz');
+select tst.check((select count(*) from t3b) = 1 and (select product_id = 'klinik' and not retry and notice_id in (select notice_id from t1) from t3b), 'yarıda kalan gönderim 20 saat sonra aynı kimlikle yeniden alınır (ikinci e-posta çıkmaz); giden alınmaz');
 select tst.check((select count(*) from public.renewal_notice_take()) = 0, 'hemen ardından bir daha alınmaz');
 select public.renewal_notice_done(notice_id, false) from t3b;
 select tst.check((select count(*) from public.renewal_notices) = 1, 'kesin gitmeyen bırakılır, gitmiş kayıt silinmez');
