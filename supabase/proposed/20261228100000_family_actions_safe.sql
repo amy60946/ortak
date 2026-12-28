@@ -66,6 +66,61 @@ begin
   return new;
 end $$;
 
+-- 1b. Hesap silme: son iki ebeveyn aynı anda silerse çocukların kaydı sahipsiz kalıyordu; klinikte de sahip silerken yerine geçecek uzman aynı anda ayrılabiliyordu.
+create or replace function public.account_delete_of(p_uid uuid)
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  fid uuid;
+  r record;
+  heir uuid;
+  sole uuid[] := '{}';
+begin
+  select family_id into fid from public.profiles where id = p_uid;
+  perform 1 from public.families where id = fid for update;   -- join_family ile aynı kilit
+  perform 1 from public.clinics c where c.id in (select x.clinic_id from public.clinic_members x where x.clinician_id = p_uid and x.status = 'active') order by c.id for update;
+  if fid is not null and not exists (select 1 from public.profiles where family_id = fid and id <> p_uid) then
+    delete from public.families where id = fid;
+  end if;
+  if exists (select 1 from public.clinicians where id = p_uid) then
+    for r in select x.clinic_id, x.role from public.clinic_members x where x.clinician_id = p_uid and x.status = 'active' loop
+      select y.clinician_id into heir from public.clinic_members y
+       where y.clinic_id = r.clinic_id and y.status = 'active' and y.clinician_id <> p_uid
+       order by (y.role <> 'owner'), y.joined_at limit 1;
+      if heir is null then
+        sole := sole || r.clinic_id;
+      elsif r.role = 'owner' then
+        update public.clinic_members set role = 'owner' where clinic_id = r.clinic_id and clinician_id = heir;
+        update public.clinicians set role = 'owner' where id = heir and clinic_id = r.clinic_id;
+        update public.clinic_links set clinician_id = heir where clinic_id = r.clinic_id and clinician_id = p_uid;
+      else
+        update public.clinic_links set clinician_id = null where clinic_id = r.clinic_id and clinician_id = p_uid;
+      end if;
+    end loop;
+    -- kimsenin varsayılan alanı silinecek alanda kalmasın (başka uzmanın satırı silinmesin)
+    update public.clinicians m set clinic_id = public.clinician_personal_workspace_for(m.id), role = 'owner'
+     where m.id <> p_uid and m.clinic_id = any (sole);
+    delete from public.clinics where id = any (sole) or personal_of = p_uid;
+  end if;
+  delete from auth.users where id = p_uid;
+end $$;
+create or replace function public.clinic_leave()
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  cid uuid := public.my_clinic_id();
+  nm text := coalesce(nullif((select name from public.clinicians where id = auth.uid()), ''), 'Bir uzman');
+  r record;
+begin
+  if cid is null then raise exception 'not_member'; end if;
+  if (select personal_of from public.clinics where id = cid) is not null then raise exception 'personal_workspace'; end if;
+  perform 1 from public.clinics where id = cid for update;   -- account_delete_of ile aynı kilit
+  if public.my_clinic_role() = 'owner' then raise exception 'owner_cannot_leave'; end if;
+  perform public.clinic_member_end(cid, auth.uid());
+  for r in select clinician_id from public.clinic_members where clinic_id = cid and role = 'owner' and status = 'active' loop
+    perform public.notify(r.clinician_id, 'clinic', 'team_left', nm || ' ekipten ayrıldı', '',
+      jsonb_build_object('clinic_id', cid, 'clinician_id', auth.uid()));
+  end loop;
+end $$;
+
 -- 2. Uzman daveti: planın hazırlandığı çocuk zaten paylaşılıyorsa plan kardeşine uygulanıyordu. Artık davet harcanmadan açık hata verilir.
 create or replace function public.redeem_clinic_invite_children(p_code text, p_child_ids uuid[], p_share_history boolean default false,
                                                                p_consent_version text default null, p_plan_child uuid default null,

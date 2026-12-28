@@ -110,6 +110,6 @@ select tst.check(tst.olay(6, 2) <> tst.olay(5, 3) and tst.n('select count(*) fro
 -- 8. Kilitler ve gün sınırı: aynı anda gelen isteklerin sonucu es_zamanli.sh'te denenir
 reset role;
 select tst.check(bool_and(pg_get_functiondef(p.oid) ~* 'for update|pg_advisory_xact_lock'), 'kilitli: ' || string_agg(proname, ', ')) from pg_proc p
- where pronamespace = 'public'::regnamespace and proname in ('join_family', 'family_session_change_withdraw', 'family_training_module_complete', 'family_behavior_none', 'behavior_incidents_clear_none', 'child_record_boost', 'family_incident_report', 'family_training_log');
+ where pronamespace = 'public'::regnamespace and proname in ('join_family', 'account_delete_of', 'clinic_leave', 'family_session_change_withdraw', 'family_training_module_complete', 'family_behavior_none', 'behavior_incidents_clear_none', 'child_record_boost', 'family_incident_report', 'family_training_log');
 select tst.check(not exists (select 1 from pg_proc p where pronamespace = 'public'::regnamespace and proname in ('child_record_boost', 'child_set_status', 'parent_task_done', 'review_completion', 'tasks_free_limit') and pg_get_functiondef(p.oid) ~* 'current_date'),
   'gün sınırı İstanbul gününe göre');

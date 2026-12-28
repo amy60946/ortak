@@ -57,10 +57,10 @@ insert into public.rewards (id, family_id, title, cost) select tst.u(30), family
 insert into public.clinic_sessions (id, clinic_id, clinician_id, link_id, starts_at, duration_min, status, visible_to_family, offer_expires_at, created_by)
   select tst.u(40), clinic_id, tst.u(1), id, now() + interval '9 days', 45, 'offered', true, now() + interval '1 day', tst.u(1) from public.clinic_links where id = tst.u(22);
 select tst.check(public.stone_balance(tst.u(12)) = 10, 'tek ödüllük Güneş Taşı');
--- aynı ailedeki iki ebeveyn (4 ve 5), geçecekleri iki aile (6 ve 7)
-insert into auth.users (id, is_anonymous, email, raw_user_meta_data) select tst.u(n), false, 'veli' || n || '@example.com', '{"nickname":"Veli"}' from generate_series(4, 7) n;
-update public.profiles set family_id = (select family_id from public.profiles where id = tst.u(4)) where id = tst.u(5);
-insert into public.children (id, family_id, name, avatar) select tst.u(14), family_id, 'Çocuk', 'bear' from public.profiles where id = tst.u(4);
+-- aynı ailedeki iki ebeveyn (4 ve 5), geçecekleri iki aile (6 ve 7), hesabını silecek iki ebeveyn (8 ve 9)
+insert into auth.users (id, is_anonymous, email, raw_user_meta_data) select tst.u(n), false, 'veli' || n || '@example.com', '{"nickname":"Veli"}' from generate_series(4, 9) n;
+update public.profiles p set family_id = q.family_id from public.profiles q where (p.id, q.id) in ((tst.u(5), tst.u(4)), (tst.u(9), tst.u(8)));
+insert into public.children (id, family_id, name, avatar) select tst.u(10 + n), family_id, 'Çocuk', 'bear' from public.profiles, (values (4), (8)) v(n) where id = tst.u(n);
 insert into public.invite_codes (code, family_id, kind, created_by, expires_at) select v.k, p.family_id, 'parent', p.id, now() + interval '1 hour' from (values ('AAAAA6', 6), ('AAAAA7', 7)) v(k, n) join public.profiles p on p.id = tst.u(v.n);
 -- ailenin kaydettiği iki davranış ve yanıt bekleyen randevu değişikliği isteği
 insert into public.clinic_target_behaviors (id, clinic_id, link_id, title, parent_logging, log_type, log_types, created_by)

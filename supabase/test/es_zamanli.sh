@@ -24,6 +24,8 @@ yaris 'teklifin ikinci yanıtı birincisini ezmez' 02 "select public.family_offe
   "select status from public.clinic_sessions where id = tst.u(40)" planned
 yaris 'iki ebeveyn aynı anda ayrılınca çocuklar silinmez' 04 "select public.join_family('AAAAA6')" 05 "select public.join_family('AAAAA7')" \
   "select count(*) from public.children where id = tst.u(14)" 1
+yaris 'iki ebeveyn aynı anda hesabını silince aile kaydı kalmaz' 08 "reset role; select public.account_delete_of(tst.u(8))" 09 "reset role; select public.account_delete_of(tst.u(9))" \
+  "select count(*) from public.children where id = tst.u(18)" 0
 yaris '"olmadı" işaretinden sonra gelen kayıt işareti kaldırır' 02 "select public.family_behavior_none(tst.u(22), tst.u(60))" 02 "select public.family_incident_report(tst.u(22), tst.u(60), p_count => 1)" \
   "select (select count(*) from public.behavior_none_days where behavior_id = tst.u(60)) || '/' || (select count(*) from public.behavior_incidents where behavior_id = tst.u(60))" 0/1
 yaris 'kayıt varken "olmadı" denemez' 02 "select public.family_incident_report(tst.u(22), tst.u(61), p_count => 1)" 02 "select public.family_behavior_none(tst.u(22), tst.u(61))" \
