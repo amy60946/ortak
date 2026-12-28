@@ -539,5 +539,197 @@ begin
   return m.id;
 end $$;
 
+-- 13. Yeniden denenen kayıt: bağlantı koptuğunda aynı davranış kaydı ya da uygulama kaydı ikinci kez gelirse rapora iki kez girmez.
+create or replace function public.family_incident_report(p_link uuid, p_behavior uuid default null, p_occurred_at timestamptz default null,
+  p_count int default null, p_duration_min int default null, p_antecedent text default '', p_consequence text default '',
+  p_strategy text default '', p_response int default null, p_other_behavior text default '',
+  p_antecedent_choice text default null, p_consequence_choice text default null)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare
+  l record; v_bid uuid; v_types text[]; v_aopts jsonb; v_copts jsonb; v_at timestamptz := coalesce(p_occurred_at, now()); v_id uuid;
+  v_name text; v_freq boolean; v_abc boolean; v_dur boolean; v_ach text; v_cch text;
+  v_atext text := btrim(coalesce(p_antecedent, '')); v_ctext text := btrim(coalesce(p_consequence, ''));
+begin
+  select * into l from public.clinic_links where id = p_link and status = 'active' and family_id = public.my_family_id();
+  if l.id is null then raise exception 'link_not_found'; end if;
+  if v_at > now() + interval '5 minutes' or v_at < now() - interval '30 days' then raise exception 'date_out_of_range'; end if;
+  if p_response is not null and (p_response < 1 or p_response > 5) then raise exception 'response_invalid'; end if;
+  if p_behavior is not null then
+    select b.id, b.log_types, b.antecedent_options, b.consequence_options into v_bid, v_types, v_aopts, v_copts
+      from public.clinic_target_behaviors b
+     where b.id = p_behavior and b.link_id = l.id and not b.archived and b.parent_logging;
+    if v_bid is null then raise exception 'behavior_not_found'; end if;
+    v_ach := public.behavior_choice_of(p_antecedent_choice, v_aopts, 'antecedent_choice_invalid');
+    v_cch := public.behavior_choice_of(p_consequence_choice, v_copts, 'consequence_choice_invalid');
+    v_freq := 'frequency' = any (v_types);
+    v_abc := 'abc' = any (v_types);
+    v_dur := 'duration' = any (v_types);
+    if v_freq and (p_count is null or p_count < 1) then raise exception 'count_required'; end if;
+    if v_abc and ((coalesce(v_ach, 'Diğer') = 'Diğer' and v_atext = '') or (coalesce(v_cch, 'Diğer') = 'Diğer' and v_ctext = '')) then
+      raise exception 'abc_required';
+    end if;
+    if v_dur and p_duration_min is null then raise exception 'duration_required'; end if;
+  else
+    if nullif(btrim(coalesce(p_antecedent_choice, '')), '') is not null then raise exception 'antecedent_choice_invalid'; end if;
+    if nullif(btrim(coalesce(p_consequence_choice, '')), '') is not null then raise exception 'consequence_choice_invalid'; end if;
+    if char_length(btrim(coalesce(p_other_behavior, ''))) = 0 then raise exception 'behavior_required'; end if;
+  end if;
+  select coalesce(nullif(trim(p.name), ''), p.nickname) into v_name from public.profiles p where p.id = auth.uid();
+  perform pg_advisory_xact_lock(hashtextextended('retry:' || auth.uid()::text, 0));   -- yanıtı kaybolan kayıt yeniden gönderilirse ikinci satır açılmaz
+  select x.id into v_id from public.behavior_incidents x where x.created_at > now() - interval '10 minutes'
+     and x.link_id is not distinct from l.id
+     and x.behavior_id is not distinct from v_bid
+     and x.other_behavior is not distinct from (case when v_bid is null then left(btrim(p_other_behavior), 120) else '' end)
+     and x.occurred_at is not distinct from v_at
+     and x.count is not distinct from (case when v_bid is null or v_freq then p_count end)
+     and x.duration_min is not distinct from (case when v_bid is null or v_dur then p_duration_min end)
+     and x.antecedent is not distinct from (case when v_bid is null or v_abc or v_ach is not null then left(v_atext, 500) else '' end)
+     and x.consequence is not distinct from (case when v_bid is null or v_abc or v_cch is not null then left(v_ctext, 500) else '' end)
+     and x.antecedent_choice is not distinct from v_ach
+     and x.consequence_choice is not distinct from v_cch
+     and x.strategy is not distinct from left(btrim(coalesce(p_strategy, '')), 200)
+     and x.response is not distinct from p_response
+     and x.reporter_id is not distinct from auth.uid()
+   order by x.created_at limit 1;
+  if v_id is not null then return v_id; end if;
+  insert into public.behavior_incidents (link_id, family_id, child_id, behavior_id, log_type, log_types, other_behavior, occurred_at,
+                                         count, duration_min, antecedent, consequence, antecedent_choice, consequence_choice,
+                                         strategy, response, reporter_id, reporter_name)
+  values (l.id, l.family_id, l.child_id, v_bid, v_types[1], v_types,
+          case when v_bid is null then left(btrim(p_other_behavior), 120) else '' end, v_at,
+          case when v_bid is null or v_freq then p_count end,
+          case when v_bid is null or v_dur then p_duration_min end,
+          case when v_bid is null or v_abc or v_ach is not null then left(v_atext, 500) else '' end,
+          case when v_bid is null or v_abc or v_cch is not null then left(v_ctext, 500) else '' end,
+          v_ach, v_cch,
+          left(btrim(coalesce(p_strategy, '')), 200), p_response, auth.uid(), left(coalesce(v_name, ''), 80))
+  returning id into v_id;
+  return v_id;
+end $$;
+create or replace function public.family_training_log(p_task uuid, p_day date default null, p_count int default null,
+  p_successes int default null, p_attempts int default null, p_minutes int default null, p_reflection text default '')
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare k record; v_day date := coalesce(p_day, (now() at time zone 'Europe/Istanbul')::date); v_id uuid;
+begin
+  select * into k from public.parent_training_tasks where id = p_task and not archived;
+  if k.id is null or not public.training_family_actor(k.training_id) then raise exception 'training_not_found'; end if;
+  if v_day > (now() at time zone 'Europe/Istanbul')::date or v_day < (now() at time zone 'Europe/Istanbul')::date - 14 then
+    raise exception 'day_out_of_range';
+  end if;
+  if k.measure = 'frequency' and p_count is null then raise exception 'count_required'; end if;
+  if k.measure = 'accuracy' and (p_successes is null or p_attempts is null) then raise exception 'attempts_required'; end if;
+  if k.measure = 'duration' and p_minutes is null then raise exception 'minutes_required'; end if;
+  perform pg_advisory_xact_lock(hashtextextended('retry:' || auth.uid()::text, 0));   -- yanıtı kaybolan kayıt yeniden gönderilirse ikinci satır açılmaz
+  select x.id into v_id from public.parent_training_logs x
+   where x.task_id = k.id and x.created_by = auth.uid() and x.day = v_day and x.created_at > now() - interval '2 minutes'
+     and x.count is not distinct from case when k.measure = 'frequency' then p_count end
+     and x.successes is not distinct from case when k.measure = 'accuracy' then p_successes end
+     and x.attempts is not distinct from case when k.measure = 'accuracy' then p_attempts end
+     and x.minutes is not distinct from case when k.measure = 'duration' then p_minutes end
+     and x.reflection = left(coalesce(p_reflection, ''), 255) limit 1;
+  if v_id is not null then return v_id; end if;
+  insert into public.parent_training_logs (task_id, training_id, family_id, day, count, successes, attempts, minutes, reflection, created_by)
+  values (k.id, k.training_id, public.my_family_id(), v_day,
+          case when k.measure = 'frequency' then p_count end,
+          case when k.measure = 'accuracy' then p_successes end,
+          case when k.measure = 'accuracy' then p_attempts end,
+          case when k.measure = 'duration' then p_minutes end,
+          left(coalesce(p_reflection, ''), 255), auth.uid())
+  returning id into v_id;
+  return v_id;
+end $$;
+
+-- 14. Ücretsiz plandaki etkin adım sınırı İstanbul gününe göre: gece 00.00 ile 03.00 arasında dünün tek günlük adımı sayılmaz.
+create or replace function public.tasks_free_limit() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  cfg jsonb := public.billing_config();
+begin
+  if not ((new.end_date is null or new.end_date >= public.tr_today()) and (new.recurring or new.start_date >= public.tr_today())) then
+    return new;
+  end if;
+  if tg_op = 'UPDATE' and new.family_id = old.family_id and (old.end_date is null or old.end_date >= public.tr_today())
+     and (old.recurring or old.start_date >= public.tr_today()) then
+    return new;
+  end if;
+  if public.family_full_access(new.family_id) then return new; end if;
+  perform pg_advisory_xact_lock(hashtextextended('tasks_free:' || new.family_id::text, 0));
+  if (select count(*) from public.tasks t where t.family_id = new.family_id and t.id <> new.id
+        and (t.end_date is null or t.end_date >= public.tr_today())
+        and (t.recurring or t.start_date >= public.tr_today())) >= (cfg ->> 'free_max_tasks')::int then
+    raise exception 'Ücretsiz planda en çok % etkin adım olabilir', cfg ->> 'free_max_tasks'
+      using errcode = 'P0001', hint = 'premium_required';
+  end if;
+  return new;
+end $$;
+
+-- 15. Uzmanın randevuyu değiştirmesi ya da silmesi: satır kilitli okunur; aynı anda gelen ikinci değişiklik eski bilgiyle yazmaz.
+create or replace function public.clinic_session_update(p_id uuid, p jsonb, p_scope text default 'one')
+returns json language plpgsql security definer set search_path = '' as $$
+declare
+  s public.clinic_sessions;
+  v_delta interval := interval '0';
+  v_room uuid; v_clin uuid; v_pkg uuid; v_vis boolean; v_min int;
+  v_fee numeric := public.session_fee_of(p);
+  v_n int := 0; v_conf jsonb := '[]'; r record;
+begin
+  select * into s from public.clinic_sessions where id = p_id for update;
+  if s.id is null or not public.clinic_session_visible(p_id) then raise exception 'session_not_found' using errcode = 'P0002'; end if;
+  v_room := case when p ? 'room_id' then nullif(p ->> 'room_id', '')::uuid else s.room_id end;
+  v_clin := case when p ? 'clinician_id' then coalesce(nullif(p ->> 'clinician_id', '')::uuid, s.clinician_id) else s.clinician_id end;
+  v_pkg := case when p ? 'package_id' then nullif(p ->> 'package_id', '')::uuid else s.package_id end;
+  v_vis := case when p ? 'visible_to_family' then coalesce((p ->> 'visible_to_family')::boolean, false) and s.link_id is not null
+                else s.visible_to_family end;
+  v_min := coalesce((p ->> 'duration_min')::int, s.duration_min);
+  perform public.session_check_refs(s.link_id, case when v_clin is distinct from s.clinician_id then v_clin end, v_room, v_pkg);
+  if p ? 'starts_at' then v_delta := (p ->> 'starts_at')::timestamptz - s.starts_at; end if;
+  if v_delta <> interval '0' and s.starts_at + v_delta < now() - interval '5 minutes' then
+    raise exception 'session_in_past' using errcode = '22023';
+  end if;
+  for r in select x.* from public.clinic_sessions x
+            where x.id = p_id or (p_scope = 'following' and s.series_id is not null and x.series_id = s.series_id
+                                  and x.starts_at > s.starts_at and x.status = 'planned')
+            order by x.starts_at for update loop
+    update public.clinic_sessions set
+      starts_at = r.starts_at + v_delta, duration_min = v_min,
+      kind = coalesce(p ->> 'kind', r.kind), mode = coalesce(p ->> 'mode', r.mode), room_id = v_room, clinician_id = v_clin,
+      title = case when p ? 'title' then nullif(btrim(p ->> 'title'), '') else r.title end,
+      visible_to_family = v_vis, package_id = v_pkg,
+      fee = case when p ? 'fee' then v_fee else r.fee end,
+      family_response = case when v_delta <> interval '0' then null else r.family_response end,
+      family_note = case when v_delta <> interval '0' then null else r.family_note end,
+      updated_at = now()
+    where id = r.id;
+    v_conf := v_conf || public.session_conflicts(r.clinic_id, v_clin, v_room, r.starts_at + v_delta, v_min, r.id);
+    v_n := v_n + 1;
+  end loop;
+  if v_vis and (v_delta <> interval '0' or (v_vis and not s.visible_to_family)) and s.status = 'planned' then
+    perform public.session_notify_family(p_id, case when s.visible_to_family then 'session_changed' else 'session_scheduled' end,
+      case when s.visible_to_family then 'Randevu değişti' else 'Yeni randevu' end,
+      public.session_when(s.starts_at + v_delta) || case when v_n > 1 then ' (ve sonraki ' || (v_n - 1) || ' seans)' else '' end);
+  end if;
+  return json_build_object('updated', v_n, 'conflicts', v_conf);
+end $$;
+create or replace function public.clinic_session_delete(p_id uuid, p_scope text default 'one')
+returns int language plpgsql security definer set search_path = '' as $$
+declare s public.clinic_sessions; v_n int;
+begin
+  select * into s from public.clinic_sessions where id = p_id for update;
+  if s.id is null or not public.clinic_session_visible(p_id) then raise exception 'session_not_found' using errcode = 'P0002'; end if;
+  if s.status not in ('planned', 'offered') and exists (select 1 from public.clinic_session_records r where r.session_id = p_id) then
+    raise exception 'session_has_record' using errcode = '23503';
+  end if;
+  if s.visible_to_family and s.status in ('planned', 'offered') and s.starts_at > now() then
+    perform public.session_notify_family(p_id, 'session_cancelled', 'Randevu iptal edildi',
+      public.session_when(s.starts_at) || case when p_scope = 'following' and s.series_id is not null then ' ve sonraki seanslar' else '' end);
+  end if;
+  delete from public.clinic_sessions x
+   where (x.id = p_id or (p_scope = 'following' and s.series_id is not null and x.series_id = s.series_id
+                          and x.starts_at > s.starts_at and x.status = 'planned'))
+     and (x.status in ('planned', 'offered') or not exists (select 1 from public.clinic_session_records r where r.session_id = x.id));
+  get diagnostics v_n = row_count;
+  return v_n;
+end $$;
+
 select public.finite_time_guard_attach();
 notify pgrst, 'reload schema';

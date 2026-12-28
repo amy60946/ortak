@@ -95,9 +95,21 @@ select tst.check(tst.n('select count(*) from public.clinic_links') = 1 and tst.n
 select public.redeem_clinic_invite_children((select v from tst.kv where k = 'i2'), array[tst.u('c02')], p_plan_child => tst.u('c02'));
 select tst.check(tst.n('select count(*) from public.clinic_goals g join public.clinic_links l on l.id = g.link_id where l.child_id = tst.u(''c02'')') = 1, 'doğru çocuk seçilince plan gelir');
 
--- 7. Kilitler ve gün sınırı: aynı anda gelen isteklerin sonucu es_zamanli.sh'te denenir
+-- 7. Yeniden denenen davranış kaydı ikinci satır açmaz; saati, sayısı ya da kişisi farklı kayıt ayrı durur
+reset role;
+insert into public.clinic_target_behaviors (id, clinic_id, link_id, title, parent_logging, log_type, log_types, created_by)
+  select tst.u('b01'), clinic_id, id, 'Yere yatma', true, 'frequency', array['frequency'], tst.u('d01') from public.clinic_links where child_id = tst.u('c01');
+create or replace function tst.olay(dk integer, kac integer) returns uuid language sql as $$
+  select public.family_incident_report((select id from public.clinic_links where child_id = tst.u('c01')), tst.u('b01'), date_trunc('hour', now()) - make_interval(mins => dk), p_count => kac, p_strategy => 'Bekledim', p_response => 3) $$;
+grant execute on function tst.olay to authenticated;
+set role authenticated; select tst.as_user('a01');
+insert into tst.kv select 'o', tst.olay(5, 2)::text;
+select tst.check(tst.olay(5, 2)::text = (select v from tst.kv where k = 'o') and tst.n('select count(*) from public.behavior_incidents') = 1, 'aynı kayıt yeniden gelirse ilk kayıt döner');
+select tst.check(tst.olay(6, 2) <> tst.olay(5, 3) and tst.n('select count(*) from public.behavior_incidents') = 3, 'farklı saat ya da sayı ayrı kayıttır');
+
+-- 8. Kilitler ve gün sınırı: aynı anda gelen isteklerin sonucu es_zamanli.sh'te denenir
 reset role;
 select tst.check(bool_and(pg_get_functiondef(p.oid) ~* 'for update|pg_advisory_xact_lock'), 'kilitli: ' || string_agg(proname, ', ')) from pg_proc p
- where pronamespace = 'public'::regnamespace and proname in ('join_family', 'family_session_change_withdraw', 'family_training_module_complete', 'family_behavior_none', 'behavior_incidents_clear_none', 'child_record_boost');
-select tst.check(not exists (select 1 from pg_proc p where pronamespace = 'public'::regnamespace and proname in ('child_record_boost', 'child_set_status', 'parent_task_done', 'review_completion') and pg_get_functiondef(p.oid) ~* 'current_date'),
+ where pronamespace = 'public'::regnamespace and proname in ('join_family', 'family_session_change_withdraw', 'family_training_module_complete', 'family_behavior_none', 'behavior_incidents_clear_none', 'child_record_boost', 'family_incident_report', 'family_training_log');
+select tst.check(not exists (select 1 from pg_proc p where pronamespace = 'public'::regnamespace and proname in ('child_record_boost', 'child_set_status', 'parent_task_done', 'review_completion', 'tasks_free_limit') and pg_get_functiondef(p.oid) ~* 'current_date'),
   'gün sınırı İstanbul gününe göre');

@@ -49,7 +49,7 @@ select tst.check(not exists (select 1 from public.clinic_sessions), 'es_zamanli.
 
 -- 2. Seansın durumunu değiştiren her işlev satırı kilitleyerek okur
 select tst.check(bool_and(pg_get_functiondef(p.oid) ~ 'for update'), 'seans işlevleri satırı kilitler: ' || string_agg(proname, ', '))
-  from pg_proc p where pronamespace = 'public'::regnamespace and proname in ('family_offer_respond', 'family_session_cancel', 'family_session_respond', 'family_session_change_request', 'clinic_session_set_status', 'clinic_session_request_answer');
+  from pg_proc p where pronamespace = 'public'::regnamespace and proname in ('family_offer_respond', 'family_session_cancel', 'family_session_respond', 'family_session_change_request', 'clinic_session_set_status', 'clinic_session_update', 'clinic_session_delete', 'clinic_session_request_answer');
 
 -- 3. es_zamanli.sh verisi: tek ödüle yetecek Güneş Taşı ve yanıt bekleyen boş saat teklifi
 insert into public.sun_stone_ledger (family_id, child_id, amount, reason, ref) select family_id, id, 10 - public.stone_balance(id), 'goal', 'es-zamanli' from public.children where id = tst.u(12);
