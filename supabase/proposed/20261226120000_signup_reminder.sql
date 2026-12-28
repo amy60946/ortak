@@ -111,13 +111,14 @@ returns table (user_id uuid) language sql stable security definer set search_pat
 $$;
 revoke execute on function public.signup_reminder_second() from public, anon, authenticated;
 
--- Yeniden denenecekler: sonucu belirsiz gönderim 50 dakika, kesin gitmeyen 20 saat sonra; en çok 10 gün
+-- Yeniden denenecekler: sonucu belirsiz gönderim 50 dakika, kesin gitmeyen 20 saat sonra; 10 günde gitmeyen ilk hatırlatma haftada bir
 create or replace function public.signup_reminder_retry()
 returns table (user_id uuid) language sql stable security definer set search_path = '' as $$
   select r.user_id from public.signup_reminders r
-   where r.sent_at is null and r.claimed_at > now() - interval '10 days'
+   where r.sent_at is null and (r.claimed_at > now() - interval '10 days' or r.round = 1)
      and (r.round = 1 or r.last_day >= (now() at time zone 'Europe/Istanbul')::date)
-     and r.tried_at < now() - case when r.failed then interval '20 hours' else interval '50 minutes' end
+     and r.tried_at < now() - case when r.claimed_at <= now() - interval '10 days' then interval '7 days'
+                                   when r.failed then interval '20 hours' else interval '50 minutes' end
      and public.signup_waiting(r.user_id)
 $$;
 revoke execute on function public.signup_reminder_retry() from public, anon, authenticated;

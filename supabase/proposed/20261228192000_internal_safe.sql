@@ -497,20 +497,7 @@ begin
   end loop;
 end $$;
 
--- ---------------------------------------------------------------- 4) gönderilemeyen ilk hatırlatma
-create or replace function public.signup_reminder_retry()
- RETURNS TABLE(user_id uuid)
- LANGUAGE sql
- STABLE SECURITY DEFINER
- set search_path = ''
-AS $function$
-  select r.user_id from public.signup_reminders r
-   where r.sent_at is null and (r.claimed_at > now() - interval '10 days' or r.round = 1)
-     and (r.round = 1 or r.last_day >= (now() at time zone 'Europe/Istanbul')::date)
-     and r.tried_at < now() - case when r.claimed_at <= now() - interval '10 days' then interval '7 days'   -- 10 günde gitmediyse haftada bir
-                                   when r.failed then interval '20 hours' else interval '50 minutes' end
-     and public.signup_waiting(r.user_id)
-$function$;
+-- 4) Gönderilemeyen ilk hatırlatma: 20261226120000_signup_reminder.sql içinde (o öneri henüz uygulanmadı; bu dosya ona bağlı değil)
 
 -- ---------------------------------------------------------------- 5) yarıda kalan yenileme bilgisi
 create or replace function public.renewal_notice_due(p_sandbox boolean DEFAULT false)

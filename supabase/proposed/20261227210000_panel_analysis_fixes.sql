@@ -2,6 +2,7 @@
 -- Yalnız var olan işlevlerin gövdesi değişir; imza, tablo ve yetki aynı kalır. Tekrar çalıştırılabilir. Test: test_panel_analysis_fixes.sql.
 
 -- 1. Müşteriler: boş değer her sıralamada sonda; aktif gün en çok 30; ebeveyn, takma adı varken gerçek adıyla da bulunur; klinikte "Bitiş" görünen tarihe göre
+--    Uzman bağlantısı listelerden çıktı: çocuğun uzmana bağlı olması dolaylı sağlık bilgisidir (hukuk_notlari AD); yalnız tek ailenin ekranında görünür.
 create or replace function public.admin_customers(p_app text, p_segment text default 'all', p_q text default '',
                                                   p_sort text default 'created_at', p_desc boolean default true,
                                                   p_limit integer default 50, p_offset integer default 0)
@@ -25,7 +26,7 @@ begin
 
   if p_app = 'parent' then
     allowed := array['created_at', 'name', 'state', 'trial_ends_at', 'period_end', 'children', 'linked', 'last_seen',
-                     'active_days_30', 'tasks_30', 'approved_30', 'pending_reviews', 'clinic_links'];
+                     'active_days_30', 'tasks_30', 'approved_30', 'pending_reviews'];
     segs := array['all', 'new', 'trial', 'trial_ending', 'premium', 'clinic', 'expired', 'pending', 'inactive', 'at_risk', 'no_child', 'no_device'];
     with f as materialized (
       select fa.id, fa.name, fa.created_at, public.family_access_of(fa.id) as acc,
@@ -42,7 +43,6 @@ begin
              (select count(*) from public.tasks t where t.family_id = fa.id and t.created_at >= d30) as tasks_30,
              (select count(*) from public.completions c where c.family_id = fa.id and c.status = 'approved' and c.created_at >= d30) as approved_30,
              (select count(*) from public.completions c where c.family_id = fa.id and c.status = 'pending') as pending_reviews,
-             (select count(*) from public.clinic_links l where l.family_id = fa.id and l.status = 'active') as clinic_links,
              exists (select 1 from public.push_tokens t join public.profiles p on p.id = t.user_id
                       where p.family_id = fa.id and t.app = 'parent') as push
         from public.families fa
@@ -53,7 +53,7 @@ begin
                'days_left', f.acc -> 'days_left', 'period_end', f.acc -> 'period_end', 'auto_renew', f.acc -> 'auto_renew',
                'children', f.children, 'linked', f.linked, 'last_seen', f.last_seen, 'active_days_30', f.active_days_30,
                'tasks_30', f.tasks_30, 'approved_30', f.approved_30, 'pending_reviews', f.pending_reviews,
-               'clinic_links', f.clinic_links, 'push', f.push) as j,
+               'push', f.push) as j,
              array_remove(array[
                'all',
                case when f.created_at >= now() - interval '7 days' then 'new' end,
@@ -83,7 +83,7 @@ begin
 
   elsif p_app = 'child' then
     allowed := array['created_at', 'name', 'family', 'age_band', 'last_seen', 'active_days_30', 'level', 'coins', 'done_30', 'approved_30'];
-    segs := array['all', 'new', 'linked', 'unlinked', 'active_7', 'inactive', 'clinic'];
+    segs := array['all', 'new', 'linked', 'unlinked', 'active_7', 'inactive'];
     with c as materialized (
       select ch.id, ch.name, ch.avatar, ch.age_band, ch.created_at, ch.family_id, fa.name as family, ch.user_id is not null as linked,
              (select a.last_seen_at from public.user_activity a where a.user_id = ch.user_id and a.app = 'child') as last_seen,
@@ -93,7 +93,6 @@ begin
              (select coalesce(sum(l.amount), 0) from public.coin_ledger l where l.child_id = ch.id) as coins,
              (select count(*) from public.completions m where m.child_id = ch.id and m.child_done_at >= d30) as done_30,
              (select count(*) from public.completions m where m.child_id = ch.id and m.status = 'approved' and m.created_at >= d30) as approved_30,
-             exists (select 1 from public.clinic_links l where l.child_id = ch.id and l.status = 'active') as clinic,
              (select string_agg(coalesce(u.email::text, '') || ' ' || coalesce(p.nickname, '') || ' ' || coalesce(p.name, ''), ' ')
                 from public.profiles p left join auth.users u on u.id = p.id where p.family_id = ch.family_id) as parents_hay
         from public.children ch join public.families fa on fa.id = ch.family_id
@@ -102,14 +101,13 @@ begin
                'id', c.id, 'name', c.name, 'avatar', c.avatar, 'age_band', c.age_band, 'created_at', c.created_at,
                'family_id', c.family_id, 'family', c.family, 'linked', c.linked, 'last_seen', c.last_seen, 'app_version', c.app_version,
                'active_days_30', c.active_days_30, 'level', c.level, 'coins', c.coins, 'done_30', c.done_30,
-               'approved_30', c.approved_30, 'clinic', c.clinic) as j,
+               'approved_30', c.approved_30) as j,
              array_remove(array[
                'all',
                case when c.created_at >= now() - interval '7 days' then 'new' end,
                case when c.linked then 'linked' else 'unlinked' end,
                case when c.last_seen >= now() - interval '7 days' then 'active_7' end,
-               case when c.linked and (c.last_seen is null or c.last_seen < now() - interval '14 days') then 'inactive' end,
-               case when c.clinic then 'clinic' end], null) as tags,
+               case when c.linked and (c.last_seen is null or c.last_seen < now() - interval '14 days') then 'inactive' end], null) as tags,
              lower(coalesce(c.name, '') || ' ' || coalesce(c.family, '') || ' ' || c.id::text || ' ' || coalesce(c.parents_hay, '')) as hay
         from c
     )

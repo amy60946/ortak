@@ -77,6 +77,9 @@ select tst.check((tst.c('child', 'linked') -> 'rows' -> 0 ->> 'name') = 'Efe', '
 select tst.check((tst.c('child', 'unlinked') -> 'rows' -> 0 ->> 'name') = 'Zeynep', 'bağlanmamış çocuk');
 select tst.check((tst.c('child', 'active_7') -> 'rows' -> 0 ->> 'coins')::int = 25, 'coin bakiyesi');
 select tst.check((tst.c('child', 'all', 'baba@') -> 'rows' -> 0 ->> 'name') = 'Zeynep', 'ebeveyn e-postasıyla çocuk arama');
+-- uzman bağlantısı listelerde yok (hukuk_notlari AD)
+select tst.check(not (tst.c('child')::jsonb -> 'segments' ? 'clinic') and not (tst.c('child')::jsonb -> 'rows' -> 0 ? 'clinic'), 'çocuk listesinde uzman bağlantısı yok');
+select tst.check(not (tst.c('parent')::jsonb -> 'rows' -> 0 ? 'clinic_links') and tst.c('parent')::jsonb -> 'segments' ? 'clinic', 'aile listesinde uzman sayısı yok, üyelik durumu kalır');
 
 -- ClinicApp
 select tst.check((tst.c('clinic') ->> 'total')::int = 1, 'bütün klinikler');
