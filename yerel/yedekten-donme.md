@@ -57,4 +57,4 @@ Gerçek ailelerin verisi içerdiği için yalnız Oguz'un Mac'inde, disk şifrel
 
 - **Pro plan** (28 Aralık 2026'da ayda 25 $; ilk proje dahil): günlük yedek, 7 gün saklanır. En çok 24 saatlik kayıp demektir. `CANLIYA_ALMA.md` 1.1'e göre mağazaya çıkmadan önce zaten şarttı.
 - **Zamana dönük geri yükleme (PITR)** ayrıca ayda yaklaşık 100 $: lansman için gerekmez, kullanıcı sayısı artınca yeniden bakılır.
-- Canlıda çalıştırılacak sıradaki SQL'ler, ilk günlük yedek göründükten sonra çalıştırılmalı.
+- **Karar (Oguz, 28 Aralık 2026):** Pro plana ilk gerçek kullanıcıdan önce geçilir. Sıradaki SQL'lerden hemen önce elle yedek alınır ve denenir: `elle-yedek.md`.
