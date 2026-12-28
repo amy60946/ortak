@@ -26,11 +26,11 @@ values ('gizlilik', 'v7', 'Gizlilik Politikası', '{parent,child,clinic,web}', f
 
 ## 1. Biz kimiz, bu metin neyi kapsar?
 
-"İşleten": Leikki'yi işleten gerçek kişi **[AD SOYAD]** (adres ve iletişim aşağıda); bütün yasal metinlerimizde bu kişi "İşleten" diye anılır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu politika Leikki'nin üç uygulamasını, bu uygulamaların internet sayfalarını ve gönderdiği e-postaları kapsar:
+"İşleten": Leikki'yi işleten gerçek kişi **[AD SOYAD]** (adres ve iletişim aşağıda); bütün yasal metinlerimizde bu kişi "İşleten" diye anılır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu politika Leikki'nin üç uygulamasını, bu uygulamaların internet sayfalarını ve gönderdiği e-postaları kapsar:
 
 - **Leikki Ebeveyn**: ebeveyn uygulaması (iPhone ve iPad; telefonda "Leikki" adıyla görünür),
 - **Leikki Oyun**: çocuğun oyunu (iPhone, iPad ve Android),
-- **Leikki Mercek (ailelere dönük ekranlarda Leikki Uzman)**: uzman uygulaması (iPhone, iPad ve web).
+- **Leikki Uzman (ailelere dönük ekranlarda Leikki Uzman)**: uzman uygulaması (iPhone, iPad ve web).
 
 Uygulamaların Android sürümleri yayımlandığında bu politika onları da kapsar; Android'e özgü farklar ilgili bölümlerde "Android sürümünde" diye yazılıdır. Leikki'yi tanıtan internet sitelerimiz 5A. bölümdedir.
 
@@ -45,12 +45,12 @@ Bu politika genel çerçevedir. Hangi verinin hangi hukuki sebeple işlendiğini
 | Kim için | Metin |
 |---|---|
 | Ebeveynler | Ebeveyn Aydınlatma Metni ([Leikki Ebeveyn Aydınlatma Metni](/yasal/aydinlatma-ebeveyn)) |
-| Uzmanlar | Uzman Aydınlatma Metni ([Leikki Mercek Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) |
+| Uzmanlar | Uzman Aydınlatma Metni ([Leikki Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) |
 | Leikki Oyun'u oynayan çocuk ve velisi | Çocuk ve Veli Aydınlatma Metni ([Leikki Oyun Aydınlatma Metni (Veli ve Çocuk)](/yasal/aydinlatma-cocuk)) |
 
 Bu politika ile aydınlatma metinleri birlikte okunur.
 
-**Hizmetimizin sınırı:** Leikki sağlık hizmeti sunmaz, tanı koymaz, tedavi önermez; hiçbir gösterge tanı ya da puan değildir. Acil durum ve kriz hizmeti değildir; acil durumda **112** aranır. Leikki sağlık hizmeti, uzaktan sağlık hizmeti ya da tıbbi cihaz değildir; tıbbi bir amaçla tasarlanmamıştır. Uzman istihdam etmeyiz; uzman ile aile arasında aracılık ya da yönlendirme yapmayız. Leikki Mercek, uzmanın kendi tanıdığı aileyle çalışması için bir araçtır.
+**Hizmetimizin sınırı:** Leikki sağlık hizmeti sunmaz, tanı koymaz, tedavi önermez; hiçbir gösterge tanı ya da puan değildir. Acil durum ve kriz hizmeti değildir; acil durumda **112** aranır. Leikki sağlık hizmeti, uzaktan sağlık hizmeti ya da tıbbi cihaz değildir; tıbbi bir amaçla tasarlanmamıştır. Uzman istihdam etmeyiz; uzman ile aile arasında aracılık ya da yönlendirme yapmayız. Leikki Uzman, uzmanın kendi tanıdığı aileyle çalışması için bir araçtır.
 
 **Kayıtların niteliği:** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Leikki bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz.
 
@@ -95,7 +95,7 @@ Bu politika ile aydınlatma metinleri birlikte okunur.
 
 Leikki'deki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Leikki sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Serbest metin alanlarına tanı, ilaç ya da sağlık bilgisi yazmamanızı isteriz. Yine de bu alanlara yazılanlar dahil bütün kayıtlarınız korunur: başka aileler göremez, bir uzmana yalnız açık rızanızla açılır.
 
-**Tanışma yanıtları:** İlk kurulumda verdiğiniz yanıtlar (hedefler, bizi nereden duyduğunuz, çocuğun düzeni, ilgi alanları, motive edenler gibi). Bunları uygulamayı size göre ayarlamak, size destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanırız. Çocuğun bir uzmanla çalışıp çalışmadığı ve geçen hafta bazı davranışların sıklığı (dokuz soru) yalnız açık rızanızla sorulur ve saklanır; rıza vermezseniz atlanır, Aile › Hesap'tan geri alınca silinir. Bu yanıtlar yalnız ileride kişisel öneriler içindir ve başka amaçla kullanılmaz; bugün öneriler bunları kullanmaz.
+**Tanışma yanıtları:** İlk kurulumda verdiğiniz yanıtlar (hedefler, bizi nereden duyduğunuz, çocuğun düzeni, ilgi alanları, motive edenler gibi). Bunları uygulamayı size göre ayarlamak, size destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanırız. Tanı, ilaç, çocuğun bir uzmanla çalışıp çalışmadığı ya da davranışlarının sıklığı sorulmaz.
 
 **Uzman paylaşımı:** Uzmanla paylaşım onaylarınız (hangi metnin hangi sürümünü, ne zaman onayladığınız). Ayrıntı 8. bölümde.
 
@@ -105,7 +105,7 @@ Leikki'deki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına
 
 **Kim görür?** Ailenizdeki diğer ebeveyn(ler). Çocuğunuz oyunda kendi maceralarını, sizinle yazışmalarını ve ödüllerini görür. Uzman yalnız sizin izninizle (8. bölüm).
 
-## 4. Leikki Mercek
+## 4. Leikki Uzman
 
 **Hesap:** Ad, unvan, e-posta, klinik adı, ekipteki rol. Google ya da Apple ile girişte Leikki Ebeveyn için 3. bölümde yazılanlar aynen geçerlidir.
 
@@ -115,9 +115,9 @@ Leikki'deki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına
 
 **Davet bilgileri:** Uzman bir aileyi davet ederken ebeveynin adını ve e-postasını, çocuğun adını ya da takma adını ve yaş grubunu girer. Bu bilgi yalnız daveti iletmek ve ebeveynin onayına sunmak için tutulur. Kullanılmayan davet 3 günde, bağlanmış ama onaylanmamış davet en geç 30 günde silinir. Davet 3 gün geçerlidir; davet başına ebeveyne en çok 3 e-posta (ilk gönderim ve yeniden gönderimler) gider. Bu e-postalar reklam içermez; çocuğun adı ve sağlık bilgisi e-postaya yazılmaz.
 
-**Üyelik:** Leikki Mercek 3 aileye kadar ücretsizdir; daha fazla aile için ücretli paket (Pro ya da Klinik) App Store (Android sürümünde Google Play) üzerinden satılır; kart bilgisi bize gelmez. Paket bitince klinik ücretsiz plana döner; ilk bağlanan 3 aile dışındaki ailelerin verisi silinmez ama uzman o aileleri ücretli paket alınana kadar göremez.
+**Üyelik:** Leikki Uzman 3 aileye kadar ücretsizdir; daha fazla aile için ücretli paket (Pro ya da Klinik) App Store (Android sürümünde Google Play) üzerinden satılır; kart bilgisi bize gelmez. Paket bitince klinik ücretsiz plana döner; ilk bağlanan 3 aile dışındaki ailelerin verisi silinmez ama uzman o aileleri ücretli paket alınana kadar göremez.
 
-**Web:** Leikki Mercek'in web sürümü yalnız oturumu açık tutmak ve seçimlerinizi hatırlamak için zorunlu tarayıcı depolaması kullanır; analiz ya da reklam çerezi yoktur. Ayrıntı: Web Çerez Politikası ([Leikki Mercek ve Leikki Ebeveyn Web Çerez Politikası](/yasal/cerez-clinicapp-web)).
+**Web:** Leikki Uzman'ın web sürümü yalnız oturumu açık tutmak ve seçimlerinizi hatırlamak için zorunlu tarayıcı depolaması kullanır; analiz ya da reklam çerezi yoktur. Ayrıntı: Web Çerez Politikası ([Leikki Uzman ve Leikki Ebeveyn Web Çerez Politikası](/yasal/cerez-clinicapp-web)).
 
 **Erişim kaydı:** Uzmanın bir çocuğun dosyasını açması, rapor ya da ilerleme notunu yazdırması veya kopyalaması ve kayıtlarda yaptığı ekleme, değiştirme ve silme; hangi uzman, hangi çocuk, hangi işlem ve ne zaman bilgisiyle silinemez bir kayda yazılır. Kayda ad, not ya da davranış metni yazılmaz. Bu kayıt uygulamada aileye ve uzmana gösterilmez; ekibimizin en yetkili rolü yalnız güvenlik ve kötüye kullanım incelemesi, veri ihlali, başvurular ve kanuni yükümlülük için gerekçe yazarak bakar (11. bölüm).
 
@@ -126,7 +126,7 @@ Leikki'deki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına
 ## 5. Üç uygulamada ortak kayıtlar
 
 - **Kullanım kayıtları:** Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform ve hangi ekranın ya da özelliğin kullanıldığını gösteren olay adları. Bu kayıtlarda serbest metin, mesaj içeriği ya da sağlık bilgisi yoktur. Kendi sunucumuzda tutulur; üçüncü taraf analiz aracına gitmez. Amaç: hizmetin çalıştığını ölçmek, hataları bulmak, ürünü geliştirmek.
-- **Hata kayıtları (Leikki ve Leikki Mercek):** Uygulamada bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü, sizinle ilişkilendirilmeden kendi sunucumuzda tutulur. Bu kayıtlarda hesap, çocuk, oturum ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yoktur; üçüncü taraf hata izleme aracına gitmez. Bağlantı yoksa kayıt gönderilene kadar cihazınızda kısa bir süre bekleyebilir; gönderilince ya da süresi dolunca cihazdan silinir. Amaç: hataları bulup düzeltmek.
+- **Hata kayıtları (Leikki ve Leikki Uzman):** Uygulamada bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü, sizinle ilişkilendirilmeden kendi sunucumuzda tutulur. Bu kayıtlarda hesap, çocuk, oturum ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yoktur; üçüncü taraf hata izleme aracına gitmez. Bağlantı yoksa kayıt gönderilene kadar cihazınızda kısa bir süre bekleyebilir; gönderilince ya da süresi dolunca cihazdan silinir. Amaç: hataları bulup düzeltmek.
 - **Bildirim kayıtları:** Size giden uygulama içi bildirimler ve okunup okunmadığı. Anlık bildirimin başlığında ya da metninde çocuğunuzun adı, adımın ya da ödülün adı, uzman önerisinin başlığı ve çocuğunuzun yazdığı mesajın başı (en çok 120 karakter) görünebilir (ör. "Efe adımı tamamladı: Diş fırçala"); bu metin Apple'ın bildirim hizmetiyle, Android sürümünde Google'ın bildirim hizmetiyle (Firebase Cloud Messaging) telefona iletilir. Bildirim metnine sağlık bilgisi konmaz. Çocuğa giden hatırlatmaların kaydı da tutulur (hangi adım, hangi gün, gönderildi mi ya da neden atlandı).
 - **Trafik kaydı:** Leikki Ebeveyn ve Leikki Oyun'un açıldığı ve aile mesajı gönderildiği zaman ile o andaki IP adresi. Mesajın içeriği bu kayda yazılmaz. Aile içi mesajları barındırdığımız için 5651 sayılı Kanun'un istediği kayıttır; yalnız yetkili makamın usulüne uygun talebinde kullanılır.
 - **Giriş kodu deneme kayıtları:** Kod tahminiyle kötüye kullanımı önlemek için hatalı denemeler IP adresiyle birlikte kısa süre (15 dakika ile 1 gün arası) tutulur.
@@ -196,7 +196,7 @@ Ekibimiz hesap bilgilerinize ve kullanım kayıtlarınıza yalnız şu amaçlarl
 - **Yazılı isteğinizle düzeltme:** ekibimiz bir kaydı yalnız hesabınıza kayıtlı e-posta adresinden yazdığınız ve "Bu talebi siz mi gönderdiniz?" sorumuza aynı adresten onay verdiğiniz istek üzerine düzeltir. Düzeltilebilenler: çocuğun adı ve doğum günü; ebeveynin adı ve takma adı; rutinin başlığı, açıklaması, başlangıç ve bitiş günü, hatırlatması; davranış kayıtlarının ve uzmanınıza bildirdiğiniz davranış olaylarının zamanı, yazıları, şiddeti, sayısı ve süresi. Silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Eski ve yeni değer, isteğiniz ve gerekçe 3 yıl saklanır; hesabınızı silerseniz değerler silinir. Düzeltilen kayıtta "destek tarafından düzeltildi" işareti görünür; kayıt uzmanınızla paylaşılıyorsa uzmanınız da görür.
 - Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında **gösterilmez**.
 - **Uzman kayıtları:** uzmanın notları, seans kayıtları ve aileye gönderdiği raporlar için veri sorumlusu uzmandır; biz onun adına ve talimatıyla işleriz. Uzmanın notları, seans kayıtları ve rapora kendi yazdığı not ("Uzmanınızın notu") destek ve yönetim ekranlarında gösterilmez; ekibimiz bunları açmaz ve düzeltmez. Ekibimizin en yetkili rolü, uzmanın ya da ailenin destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, uzmanın sözleşmedeki talimatıyla ve gerekçe yazarak, aileye gönderilmiş bir raporun ailenin kayıtlarından üretilen kısmına (sayılar, tablolar ve grafikler) bakabilir. Her açılış silinemez bir kayda geçer; uzman istediğinde açılışların listesini veririz. Aileye gönderilmiş rapor değiştirilmez. Ebeveynin isteğiyle uzman kaydı değiştirilmez; bu tür istekleri uzmana iletiriz.
-- Tanışma yanıtlarını kişi bazında yalnız yönetim panelinde sahip yetkisi olan kişi, gerekçe yazarak görür ve her açılış kayda geçer: rızaya bağlı dokuz yanıtı yalnız öneri sistemini hazırlamak için, öteki yanıtları yalnız destek için. Destek ekranlarında tanışma yanıtları görünmez. Öteki ekip üyeleri yalnız kimliksiz toplamları görür.
+- Tanışma yanıtlarını kişi bazında yalnız yönetim panelinde sahip yetkisi olan kişi, gerekçe yazarak ve yalnız destek için görür; her açılış kayda geçer. Destek ekranlarında tanışma yanıtları görünmez. Öteki ekip üyeleri yalnız kimliksiz toplamları görür.
 
 ## 10. Hizmet sağlayıcılarımız ve yurt dışına aktarım
 
@@ -206,10 +206,10 @@ Hizmeti sunmak için bizim adımıza ve talimatımızla çalışan hizmet sağla
 |---|---|---|
 | Supabase | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Frankfurt, Almanya; AB bölgesi |
 | Apple | App Store satışı ve aboneliği (satıcı Apple'dır), anlık bildirim (APNs) | ABD / AB |
-| Google | Android sürümünde: anlık bildirim (Firebase Cloud Messaging; Google Analytics kapalı) ve Leikki Mercek üyeliğinin Google Play'de satışı (satıcı Google'dır) | Küresel |
-| RevenueCat | Leikki Mercek üyelik durumunun doğrulanması. Leikki Ebeveyn'de bugün satış olmasa da uygulama iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliğini RevenueCat'e iletir | ABD |
-| Resend | İşlem e-postaları (hesap doğrulama, şifre sıfırlama ve e-posta değişikliği, uzman daveti, açıksa Leikki Mercek üyelik bildirimleri) ve destek yazışmalarına giden yanıtlar | ABD / AB |
-| Cloudflare | Alan adı; ekip yönetim panelinin, Leikki Mercek ve Leikki Ebeveyn web sürümlerinin ve tanıtım sitelerinin barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Küresel ağ |
+| Google | Android sürümünde: anlık bildirim (Firebase Cloud Messaging; Google Analytics kapalı) ve Leikki Uzman üyeliğinin Google Play'de satışı (satıcı Google'dır) | Küresel |
+| RevenueCat | Leikki Uzman üyelik durumunun doğrulanması. Leikki Ebeveyn'de bugün satış olmasa da uygulama iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliğini RevenueCat'e iletir | ABD |
+| Resend | İşlem e-postaları (hesap doğrulama, şifre sıfırlama ve e-posta değişikliği, uzman daveti, açıksa Leikki Uzman üyelik bildirimleri) ve destek yazışmalarına giden yanıtlar | ABD / AB |
+| Cloudflare | Alan adı; ekip yönetim panelinin, Leikki Uzman ve Leikki Ebeveyn web sürümlerinin ve tanıtım sitelerinin barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Küresel ağ |
 
 Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Listesi** ([Hizmet Sağlayıcılar (Alt İşleyenler) Listesi](/yasal/alt-isleyenler)). Yeni bir sağlayıcı eklemeden önce listeyi güncelleriz. Tanıtım sitelerindeki ölçüm ve reklam araçları 5A. bölümdedir.
 
@@ -227,8 +227,8 @@ Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 - Veritabanında her kullanıcı yalnız kendi ailesini ya da kliniğini görebilir (satır düzeyi güvenlik). Çocuğun cihazı yalnız kendi profilini görür.
 - Mesaj fotoğrafları, çocuk profil fotoğrafları ve ses kayıtları özel depolama alanlarında durur; yalnız kısa süreli, imzalı bağlantıyla açılır.
 - Ekip paneli iki adımlı doğrulama, rol, gerekçe ve silinemez kayıtla korunur.
-- Leikki Ebeveyn ve Leikki Mercek'te iki adımlı doğrulamayı hesap ayarlarındaki Güvenlik bölümünden kendiniz açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden sonra telefonunuzdaki doğrulama uygulamasının kodu istenir. Kurtarma kodlarınızın yalnız geri çevrilemez özetini tutarız.
-- Leikki Mercek kullanılmadığında birkaç dakika sonra kilitlenir ve kilitliyken ekranı görünmez; cihaz kilidi, doğrulama kodu ya da şifreyle açılır. Yüz ve parmak izi bilgisi cihazda kalır, bize gelmez.
+- Leikki Ebeveyn ve Leikki Uzman'da iki adımlı doğrulamayı hesap ayarlarındaki Güvenlik bölümünden kendiniz açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden sonra telefonunuzdaki doğrulama uygulamasının kodu istenir. Kurtarma kodlarınızın yalnız geri çevrilemez özetini tutarız.
+- Leikki Uzman kullanılmadığında birkaç dakika sonra kilitlenir ve kilitliyken ekranı görünmez; cihaz kilidi, doğrulama kodu ya da şifreyle açılır. Yüz ve parmak izi bilgisi cihazda kalır, bize gelmez.
 - Uzmanın çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi silinemez bir erişim kaydına yazılır (4. bölüm).
 - Bir veri ihlali olursa yasal süreler içinde Kişisel Verileri Koruma Kurulu'na ve etkilenen kişilere bildiririz.
 
@@ -253,7 +253,7 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Çocuğa hatırlatma kayıtları | Kısa süre; kendiliğinden silinir |
 | Trafik kaydı (IP ve zaman) | 1 yıl (5651 sayılı Kanun); hesap silinse de bu süre dolunca silinir |
 | Kullanım kayıtları | 25 ay; sonra yalnız kimliksiz toplamlar kalır |
-| Hata kayıtları (kimliksiz; Leikki ve Leikki Mercek) | En çok 90 gün |
+| Hata kayıtları (kimliksiz; Leikki ve Leikki Uzman) | En çok 90 gün |
 | KVKK başvuru kayıtları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl; istenmeyen (spam) iletiler 30 gün |
 | Destek için kayıtlara bakma ve düzeltme kayıtları (uzman kayıtları için verilen izinler dahil) | 3 yıl; hesap ya da aile silinince bakma kaydı silinir, düzeltmenin eski ve yeni değeri boşaltılır, yalnız hangi alanın ne zaman düzeltildiği kalır |
@@ -263,12 +263,12 @@ Silinen veriler yedeklerden de en geç 30 gün içinde kendiliğinden çıkar. S
 
 ## 13. Hesabınızı silmek
 
-- **Leikki Ebeveyn ve Leikki Mercek:** Leikki Ebeveyn'de Aile › Hesap › Hesabımı sil, Leikki Mercek'te Hesap › Hesabı sil. Ailede başka ebeveyn yoksa aile, çocuk profilleri ve onlara bağlı her şey (rutinler ve adımlar, mesajlar, fotoğraflar, ses kayıtları, İnci ve taş hareketleri, oyun yedekleri, uzman paylaşımları) silinir; uzmanın aile verisine erişimi hemen biter. Uzmanın bu çocuklar için tuttuğu kendi notları ve hedefleri, uzmanın kendi kaydına alabilmesi için 30 gün daha yalnız uzmana açık kalır, bu sürede yeni bilgi eklenemez ve sonra silinir. Başka ebeveyn varsa aile onda kalır, yalnız sizin hesabınız silinir. Tek kişilik klinikte klinik ve kayıtları silinir; ekipte başka uzman varsa klinik kalır.
+- **Leikki Ebeveyn ve Leikki Uzman:** Leikki Ebeveyn'de Aile › Hesap › Hesabımı sil, Leikki Uzman'da Hesap › Hesabı sil. Ailede başka ebeveyn yoksa aile, çocuk profilleri ve onlara bağlı her şey (rutinler ve adımlar, mesajlar, fotoğraflar, ses kayıtları, İnci ve taş hareketleri, oyun yedekleri, uzman paylaşımları) silinir; uzmanın aile verisine erişimi hemen biter. Uzmanın bu çocuklar için tuttuğu kendi notları ve hedefleri, uzmanın kendi kaydına alabilmesi için 30 gün daha yalnız uzmana açık kalır, bu sürede yeni bilgi eklenemez ve sonra silinir. Başka ebeveyn varsa aile onda kalır, yalnız sizin hesabınız silinir. Tek kişilik klinikte klinik ve kayıtları silinir; ekipte başka uzman varsa klinik kalır.
 - **Leikki Oyun:** Çocuğun ayrı hesabı yoktur. Ebeveyn, Leikki Ebeveyn'den çocuğun cihaz bağlantısını kaldırabilir ya da hesabını silerek (ailede başka ebeveyn yoksa) aileyi silebilir; oyunun bağlantısı kapanır ve oyun bu cihazdaki kaydı siler (sunucudaki yedek, aile silinmedikçe kalır ve yeni kodla geri gelir). Bir çocuğun profilini ya da yalnız oyun yedeğini silmek isterseniz aşağıdaki yoldan başvurabilirsiniz; en geç 30 gün içinde sileriz.
 - **Google ya da Apple ile girdiyseniz:** şifreniz yoksa silmeden önce kimliğinizi doğrulamak için aynı yolla yeniden giriş istenir. Apple ile girdiyseniz silerken uygulamamızın Apple'daki giriş iznini de kaldırmaya çalışırız; kaldırılamazsa hesabınız yine silinir, izni Apple Kimliği ayarlarınızdan da kaldırabilirsiniz.
 - **Uygulamayı kaldırmak silmez:** Uygulamayı telefonunuzdan kaldırmak hesabınızı ve kayıtlarınızı silmez. Silmek için yukarıdaki hesap silme yolunu kullanın.
 - **Uygulamayı açmadan:** Uygulamayı açamıyorsanız hesabınıza kayıtlı e-posta adresinizden `destek@leikki.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://leikki.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz. Saklamak zorunda olduğumuz kayıtları ve sürelerini 12. bölümde yazdık.
-- **Abonelik:** Leikki Mercek'te ücretli paketiniz varsa hesabı silmek aboneliği durdurmaz. Aboneliği iPhone ya da iPad'de Ayarlar › adınız › Abonelikler'den, Android sürümünde Google Play › Ödemeler ve abonelikler'den ayrıca iptal edin.
+- **Abonelik:** Leikki Uzman'da ücretli paketiniz varsa hesabı silmek aboneliği durdurmaz. Aboneliği iPhone ya da iPad'de Ayarlar › adınız › Abonelikler'den, Android sürümünde Google Play › Ödemeler ve abonelikler'den ayrıca iptal edin.
 - Kanunen saklamak zorunda olduğumuz kayıtlar (ör. ödeme kayıtları) ve ekip işlemleri kaydı, sizi doğrudan tanıtan bilgi (e-posta) çıkarılarak süresi dolana kadar saklanır.
 
 ## 14. Haklarınız ve başvuru
@@ -283,7 +283,7 @@ KVKK md. 11 uyarınca şunları isteyebilirsiniz: verinizin işlenip işlenmedi�
 
 **Açık rızanızı geri almak:** Uzmanla paylaşım ve önceki uzman kayıtlarının yeni uzmana açılması için verdiğiniz açık rızayı Leikki Ebeveyn'de Uzmanım bölümünden istediğiniz an geri alırsınız (paylaşım için uzmanın sayfasında "Uzmanı kaldır"); uzmanın erişimi hemen biter. Tanıtım iletisi göndermeye başlarsak bunun iznini 15. bölümde anlatıldığı gibi kapatırsınız. Mikrofon, fotoğraf ve bildirim izinlerini telefonunuzun ayarlarından kapatırsınız. Rızayı geri almanız, o ana kadar yapılmış işlemeyi geçersiz kılmaz.
 
-**Başvuru yolları:** uygulamada Yasal ve gizlilik › KVKK başvurusu (Leikki Ebeveyn'de Aile › Hesap altında, Leikki Mercek'te Hesap altında; hesabınıza bağlıdır, kimliğinizi ayrıca kanıtlamanız gerekmez); `destek@leikki.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın); 1. bölümdeki adrese yazılı ve imzalı; KEP: [KEP ADRESİ].
+**Başvuru yolları:** uygulamada Yasal ve gizlilik › KVKK başvurusu (Leikki Ebeveyn'de Aile › Hesap altında, Leikki Uzman'da Hesap altında; hesabınıza bağlıdır, kimliğinizi ayrıca kanıtlamanız gerekmez); `destek@leikki.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın); 1. bölümdeki adrese yazılı ve imzalı; KEP: [KEP ADRESİ].
 
 Başvurunuzu en geç **30 gün** içinde **ücretsiz** yanıtlarız. Çocuğunuz adına veli olarak başvurabilirsiniz. Yanıttan memnun kalmazsanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz. Ayrıntı: **KVKK Başvuru Usulü** ([KVKK Başvuru Usulü](/yasal/kvkk-basvuru)).
 
@@ -345,7 +345,7 @@ values ('aydinlatma-ebeveyn', 'v7', 'Leikki Ebeveyn Aydınlatma Metni', '{parent
 | MERSİS / VKN | `[MERSİS/VKN]` |
 | İletişim (KVKK başvuruları dahil) | `destek@leikki.com.tr` (KVKK başvurusunda konu: "KVKK başvurusu") |
 
-"Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Leikki Ebeveyn, Leikki Oyun ve uzmanların kullandığı Leikki Uzman aynı veri sorumlusunun ürünleridir ve aynı sunucuları kullanır.
+"Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Leikki Ebeveyn, Leikki Oyun ve uzmanların kullandığı Leikki Uzman aynı veri sorumlusunun ürünleridir ve aynı sunucuları kullanır.
 
 ### 3. Hangi verileri işliyoruz
 
@@ -357,7 +357,7 @@ values ('aydinlatma-ebeveyn', 'v7', 'Leikki Ebeveyn Aydınlatma Metni', '{parent
 | **Rutin ve ödül kayıtları** | Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri; onay ya da ret kararınız ve isteğe bağlı notunuz; İnci (oyun içi puan) hareketleri; Güneş Taşı hareketleri (taş düşürürken yazdığınız neden dahil); ödülleriniz ve çocuğun ödül istekleri; kendi adımlarınız, Güneş Taşlarınız ve çocuğunuza oyunda gönderdiğiniz hediyeler |
 | **Mesajlar** | Siz ve çocuğunuz arasındaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar; okundu bilgisi |
 | **Davranış kayıtları ve olaylar** | Davranış kaydı: öncesi, davranış, sonucu, sizin verdiğiniz şiddet derecesi (1–5) ve isteğe bağlı ses kaydı. Davranış olayı (uzmanınızın tanımladığı hedef davranış için bildirdiğiniz): zaman, sayı ya da süre, öncesi ve sonrası, denediğiniz strateji, çocuğun tepkisi (1–5) ve yazdığınız açıklama. Derece ve tepki sizin gözleminizdir; puan ya da tanı değildir. |
-| **Tanışma yanıtları** | İlk kurulumdaki sorular: hedefleriniz, bizi nereden duyduğunuz, rutin ve hatırlatma yüzünden tartışma sıklığı, çocuğun günlük düzeni, çocuk için hedefleriniz, ilgi alanları, onu motive eden şeyler. Yanıtlar hazır seçeneklerdir; tanı ya da ilaç sorulmaz. **Yalnız açık rızanızla (Açık Rıza Metinleri 3. bölüm):** çocuğun bir uzmanla (davranış terapisti, dil-konuşma terapisti ya da ergoterapist, psikolog ya da psikiyatrist) çalışıp çalışmadığı ve geçen hafta bazı günlük davranışların sıklığı (dokuz soru). Rıza vermezseniz bu sorular atlanır. |
+| **Tanışma yanıtları** | İlk kurulumdaki sorular: hedefleriniz, bizi nereden duyduğunuz, rutin ve hatırlatma yüzünden tartışma sıklığı, çocuğun günlük düzeni, çocuk için hedefleriniz, ilgi alanları, onu motive eden şeyler. Yanıtlar hazır seçeneklerdir; tanı, ilaç, çocuğun bir uzmanla çalışıp çalışmadığı ya da davranışlarının sıklığı sorulmaz. |
 | **Uzmanla ilgili kayıtlar** | Hangi çocuğu hangi uzmanla paylaştığınız; onaylarınızın metin sürümü ve zamanı; önceki uzman kayıtlarının aktarım izni; uzmanın rutin ve adım önerilerine verdiğiniz kararlar; uzmanın açtığı randevulara verdiğiniz yanıt ("Geleceğiz" / "Uygun değil") ve notunuz. |
 | **Uzmanın davetle getirdiği bilgiler** | Uzman sizi davet ederken adınızı, e-posta adresinizi ve çocuğunuzun adını ve yaş grubunu girmiş olabilir (bkz. 5.4) |
 | **Abonelik** | Leikki Ebeveyn ücretsizdir; yalnız daha önce App Store'dan satın alınmış bir abonelik varsa: plan, dönem sonu, abonelik durumu, mağaza işlem kimliği. **Kart bilgileriniz bize gelmez; Apple'da kalır.** iPhone ve iPad'de oturum açtığınızda hesabınızın rastgele kimliği abonelik hizmetine (RevenueCat) iletilir (bkz. 5.5). |
@@ -379,10 +379,10 @@ Her amacın hukuki sebebi aşağıdaki tabloda, kendi satırında yazılıdır. 
 | 3 | Rutin, adım onayı, İnci, Güneş Taşı, ödül ve hediyeleri çalıştırmak | Rutin ve ödül kayıtları | md. 5/2-c |
 | 4 | Siz ve çocuğunuz arasında mesajlaşma | Mesajlar | md. 5/2-c |
 | 5 | Davranış kaydı tutmanız | Davranış kayıtları (davranış kaydı) | md. 5/2-c |
-| 6 | Uygulamayı ailenize göre düzenlemek (öneriler hedeflerinizi, çocuğun günlük düzenini ve hatırlatma ile tartışma sıklığına verdiğiniz yanıtları kullanır), destek vermek | Tanışma yanıtları (rızaya bağlı dokuz soru hariç) | md. 5/2-c; destek için md. 5/2-f |
-| 7 | Ürünü geliştirmek: yanıtların **kimliksiz toplamları**, "bizi nereden duydunuz" | Tanışma yanıtları (rızaya bağlı dokuz soru hariç) | md. 5/2-f |
-| 7-b | Ürünü geliştirmek, hatalı çalışan işlevleri bulmak ve yapılan değişikliklerin işe yarayıp yaramadığını ölçmek: rutin, onay, ödül, İnci, hatırlatma, üyelik ve davranış kayıtlarının yalnız sayılarından kimliksiz toplamlar (tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar; rutin adı yalnız kendi veritabanımızda otomatik olarak bir konu adına (ör. ödev, uyku) çevrilir; ad kimseye gösterilmez, kopyalanmaz ve yapay zekâ servisine gönderilmez; davranış kayıtlarına yazdıklarınız okunmaz; rızaya bağlı dokuz yanıt ve uzmana bildirilen davranış olayları girmez) | Kullanım kayıtları; rutin adları (yalnız konuya çevrilir); rutin, ödül ve İnci kayıtları, davranış kayıtları, abonelik (yalnız sayılar) | md. 5/2-f |
-| 7-a | Rızaya bağlı dokuz yanıtı saklamak ve ileride kişisel öneriler için kullanmak; öneri sistemini hazırlamak için yetkili tek kişinin gerekçeyle incelemesi (bugün öneriler bu yanıtları kullanmaz; kullanmaya başlamadan önce size haber verilir). Başka amaçla kullanılmaz | Rızaya bağlı tanışma yanıtları | md. 6/3-a ve md. 5/1 — açık rıza (Açık Rıza Metinleri 3. bölüm) |
+| 6 | Uygulamayı ailenize göre düzenlemek (öneriler hedeflerinizi, çocuğun günlük düzenini ve hatırlatma ile tartışma sıklığına verdiğiniz yanıtları kullanır), destek vermek | Tanışma yanıtları | md. 5/2-c; destek için md. 5/2-f |
+| 7 | Ürünü geliştirmek: yanıtların **kimliksiz toplamları**, "bizi nereden duydunuz" | Tanışma yanıtları | md. 5/2-f |
+| 7-b | Ürünü geliştirmek, hatalı çalışan işlevleri bulmak ve yapılan değişikliklerin işe yarayıp yaramadığını ölçmek: rutin, onay, ödül, İnci, hatırlatma, üyelik ve davranış kayıtlarının yalnız sayılarından kimliksiz toplamlar (tek bir aile ya da çocuğun tanınamayacağı büyüklükte gruplar; rutin adı yalnız kendi veritabanımızda otomatik olarak bir konu adına (ör. ödev, uyku) çevrilir; ad kimseye gösterilmez, kopyalanmaz ve yapay zekâ servisine gönderilmez; davranış kayıtlarına yazdıklarınız okunmaz; uzmana bildirilen davranış olayları girmez) | Kullanım kayıtları; rutin adları (yalnız konuya çevrilir); rutin, ödül ve İnci kayıtları, davranış kayıtları, abonelik (yalnız sayılar) | md. 5/2-f |
+| 7-a | Bu satır kaldırılmıştır: tanışmada çocuğun bir uzmanla çalışıp çalışmadığı ve davranış sıklığı sorulmaz | — | — |
 | 8 | Uzmanınızın tanımladığı hedef davranışlar için olay bildirmenizi çalıştırmak; bunları uzmanınıza göstermek | Davranış olayları | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
 | 9 | Çocuğunuzun kayıtlarını seçtiğiniz uzmanla paylaşmak | Uzmanla ilgili kayıtlar + paylaşılan kayıtlar (5.3) | md. 5/1 ve md. 6/3-a açık rıza (`uzman-paylasim`) |
 | 10 | Önceki uzmanın kayıtlarını yeni uzmana açmak | Önceki uzman kayıtları | md. 6/3-a açık rıza (`uzman-gecis`) |
@@ -452,7 +452,7 @@ Leikki Ebeveyn'de bugün satın alma yoktur. Daha önce bir abonelik satın alı
 
 **5.8. İşletme devri.** Birleşme, devir ya da varlık satışı olursa veriler aynı amaçlarla ve aynı koruma düzeyiyle devralan tarafa geçebilir. Sizi önceden bilgilendiririz; hesabınızı silme hakkınız saklıdır.
 
-**5.9. Yetkili ekibimizin erişimi.** Ekibimizin yetkili üyeleri yalnız destek talebinizi yanıtlamak, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Erişim iki adımlı girişle ve gerekçe yazılarak yapılır; her erişim değiştirilemez bir denetim kaydına geçer. Destek talebinizde en yetkili rol (sahip), talep numarasını ve gerekçesini yazarak, yalnız ailenizin son 90 günlük rutinlerine, ödül ve İnci hareketlerine, davranış kayıtlarınıza ve uzmanınıza bildirdiğiniz davranış olaylarına bakabilir; davranış kaydının yazılı kısmı yalnız talebiniz onunla ilgiliyse açılır. Kayıtlarınız yalnız ailenize kayıtlı bir ebeveynin, kayıtlı e-posta adresinden yazdığı talep üzerine açılır; istediğinizde açılışların listesini (tarih ve talep numarası) veririz. Kaydınızı yalnız hesabınıza kayıtlı e-posta adresinden yazdığınız ve "Bu talebi siz mi gönderdiniz?" sorumuza aynı adresten onay verdiğiniz istek üzerine, belirli alanlarda düzeltiriz (Gizlilik Politikası 9. bölüm); silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Düzeltilen kayıtta "destek tarafından düzeltildi" işareti görünür, kayıt uzmanınızla paylaşılıyorsa uzmanınız da görür. **Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez.** Uzmanınızın notları, seans kayıtları ve rapora kendi yazdığı not ("Uzmanınızın notu") ekip ekranlarında gösterilmez; ekibimiz bunları açmaz. Uzmanınızın size gönderdiği raporun sizin kayıtlarınızdan üretilen kısmına (sayılar, tablolar ve grafikler) ise ekibimizin en yetkili rolü, uzmanın ya da sizin destek talebinizi çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, uzmanın sözleşmedeki talimatıyla ve gerekçe yazarak bakabilir; her açılış silinemez bir kayda geçer. Raporun dayandığı kendi kayıtlarınıza destek talebinizle yukarıdaki yolla bakılır. Sizin isteğinizle uzman kaydı değiştirilmez, isteğinizi uzmanınıza iletiriz. Tanışma yanıtlarınızı kişi bazında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir (rızaya bağlı dokuz yanıtı yalnız öneri sistemini hazırlamak için); destek ekranlarında tanışma yanıtları görünmez; öteki ekip üyeleri yalnız kimliksiz toplamları görür.
+**5.9. Yetkili ekibimizin erişimi.** Ekibimizin yetkili üyeleri yalnız destek talebinizi yanıtlamak, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Erişim iki adımlı girişle ve gerekçe yazılarak yapılır; her erişim değiştirilemez bir denetim kaydına geçer. Destek talebinizde en yetkili rol (sahip), talep numarasını ve gerekçesini yazarak, yalnız ailenizin son 90 günlük rutinlerine, ödül ve İnci hareketlerine, davranış kayıtlarınıza ve uzmanınıza bildirdiğiniz davranış olaylarına bakabilir; davranış kaydının yazılı kısmı yalnız talebiniz onunla ilgiliyse açılır. Kayıtlarınız yalnız ailenize kayıtlı bir ebeveynin, kayıtlı e-posta adresinden yazdığı talep üzerine açılır; istediğinizde açılışların listesini (tarih ve talep numarası) veririz. Kaydınızı yalnız hesabınıza kayıtlı e-posta adresinden yazdığınız ve "Bu talebi siz mi gönderdiniz?" sorumuza aynı adresten onay verdiğiniz istek üzerine, belirli alanlarda düzeltiriz (Gizlilik Politikası 9. bölüm); silme, onay, İnci ya da Güneş Taşı değişikliği bu yolla yapılmaz. Düzeltilen kayıtta "destek tarafından düzeltildi" işareti görünür, kayıt uzmanınızla paylaşılıyorsa uzmanınız da görür. **Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez.** Uzmanınızın notları, seans kayıtları ve rapora kendi yazdığı not ("Uzmanınızın notu") ekip ekranlarında gösterilmez; ekibimiz bunları açmaz. Uzmanınızın size gönderdiği raporun sizin kayıtlarınızdan üretilen kısmına (sayılar, tablolar ve grafikler) ise ekibimizin en yetkili rolü, uzmanın ya da sizin destek talebinizi çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, uzmanın sözleşmedeki talimatıyla ve gerekçe yazarak bakabilir; her açılış silinemez bir kayda geçer. Raporun dayandığı kendi kayıtlarınıza destek talebinizle yukarıdaki yolla bakılır. Sizin isteğinizle uzman kaydı değiştirilmez, isteğinizi uzmanınıza iletiriz. Tanışma yanıtlarınızı kişi bazında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; destek ekranlarında tanışma yanıtları görünmez; öteki ekip üyeleri yalnız kimliksiz toplamları görür.
 
 ### 6. Verileri nasıl topluyoruz
 
@@ -470,7 +470,7 @@ Hukuki sebepler 4. maddededir.
 
 | Veri | Süre |
 |---|---|
-| Hesap, aile ve çocuk verisi (rutinler, mesajlar, ödüller, davranış kayıtları, tanışma yanıtları) | Hesap silinene kadar; silmede derhal. Rızaya bağlı dokuz tanışma yanıtı ayrıca rızanızı Aile › Hesap'tan geri aldığınızda silinir |
+| Hesap, aile ve çocuk verisi (rutinler, mesajlar, ödüller, davranış kayıtları, tanışma yanıtları) | Hesap silinene kadar; silmede derhal. |
 | Davranış olayları, randevular | Uzmanla paylaşıma bağlıdır: paylaşım durunca size ve uzmana kapanır. Uzmanın hesabı ya da kliniği silinirse sizin bildirdiğiniz davranış olayları sizde salt okunur kalır; uzmanın bunlara erişimi kapanır. Aile ya da çocuk silinince hepsi silinir |
 | Uzmanla paylaşım | Paylaşımı durdurana kadar. Uzmanın kendi notları: klinik ya da tek kişilik klinikte uzman hesabı silinene kadar |
 | Uzman davetindeki bilgiler (e-posta, çocuk adı) | 3 gün (ailenize bağlanmamış davet) / en geç 30 gün (bağlanmış ama onaylanmamış davet) |
@@ -579,7 +579,7 @@ values ('aydinlatma-cocuk', 'v6', 'Leikki Oyun Aydınlatma Metni (Veli ve Çocuk
 
 İşleten (Leikki'yi işleten gerçek kişi; Gizlilik Politikası 1. bölüm): `[AD SOYAD]`, `[ADRES]`, `[MERSİS/VKN]`. İletişim (KVKK başvuruları dahil): `destek@leikki.com.tr`.
 
-"Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+"Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 ### 3. Oyun çocuğunuzu nasıl tanır
 
@@ -694,11 +694,11 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('aydinlatma-uzman', 'v6', 'Leikki Mercek Uzman Aydınlatma Metni', '{clinic}', true, $md$# Leikki Mercek Uzman Aydınlatma Metni
+values ('aydinlatma-uzman', 'v6', 'Leikki Uzman Aydınlatma Metni', '{clinic}', true, $md$# Leikki Uzman Aydınlatma Metni
 
 ## Kısaca
 
-- **Kim:** Leikki Mercek'i İşleten işletir (1.1). Sizin (uzmanın) hesap verileriniz için veri sorumlusu biziz. Ailelerle çalışırken girdiğiniz kayıtlarda veri sorumlusu sizsiniz (ya da kliniğiniz), biz veri işleyeniz; ayrıntı **Veri İşleme Eki**'nde.
+- **Kim:** Leikki Uzman'ı İşleten işletir (1.1). Sizin (uzmanın) hesap verileriniz için veri sorumlusu biziz. Ailelerle çalışırken girdiğiniz kayıtlarda veri sorumlusu sizsiniz (ya da kliniğiniz), biz veri işleyeniz; ayrıntı **Veri İşleme Eki**'nde.
 - **Ne topluyoruz:** adınız, unvanınız, e-postanız, klinik adınız, çalıştığınız klinikler ve ekip rolünüz; üyelik bilgisi; karşılama anketi yanıtlarınız; içerik barındırmayan kullanım kayıtları; bir çocuğun kaydını açtığınızı, dışa aktardığınızı ya da değiştirdiğinizi gösteren erişim kaydı.
 - **Neden:** hesabınızı açmak ve hizmeti sunmak, ailelere ve ekibinize kim olduğunuzu göstermek, üyeliğinizi yürütmek, güvenliği sağlamak ve ürünü kimliksiz toplamlarla geliştirmek.
 - **Aileler ne görür:** adınız, unvanınız, klinik adınız; aileye gösterilmesini seçtiğiniz randevular. Davet e-postasında gönderen adınız görünür; aile yanıtlarsa yanıt e-posta adresinize gelir.
@@ -713,19 +713,19 @@ values ('aydinlatma-uzman', 'v6', 'Leikki Mercek Uzman Aydınlatma Metni', '{cli
 
 1.1. Kişisel verileriniz, veri sorumlusu sıfatıyla Leikki'yi işleten gerçek kişi `[AD SOYAD]` ("İşleten", "Platform", "biz"; Gizlilik Politikası 1. bölüm) tarafından işlenir. Adres: `[ADRES]`. MERSİS/VKN: `[MERSİS/VKN]`. İletişim: `destek@leikki.com.tr` (bütün konular; kişisel veri başvurularında konu: "KVKK başvurusu").
 
-1.2. Platform; çocuklar için Leikki Oyun, ebeveynler için Leikki Ebeveyn ve uzmanlar için Leikki Mercek uygulamalarını işletir. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde Platforma yüklenen hak ve yükümlülükler, veri sorumlusu olarak onu işleten kişiye aittir. Bu metin, **Leikki Mercek hesabı açan uzmanların ve klinik ekip üyelerinin kendi kişisel verilerini** kapsar.
+1.2. Platform; çocuklar için Leikki Oyun, ebeveynler için Leikki Ebeveyn ve uzmanlar için Leikki Uzman uygulamalarını işletir. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde Platforma yüklenen hak ve yükümlülükler, veri sorumlusu olarak onu işleten kişiye aittir. Bu metin, **Leikki Uzman hesabı açan uzmanların ve klinik ekip üyelerinin kendi kişisel verilerini** kapsar.
 
 1.3. Bu metnin kapsamı dışında kalanlar:
-   - a) **Uzman kayıtları** (ailelerle çalışırken yazdığınız notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları, etiketler ve davet formuna girdiğiniz ebeveyn ve çocuk bilgileri): Bu kayıtlarda veri sorumlusu siz (ya da kliniğiniz), Platform veri işleyendir; rollerimiz ve yükümlülüklerimiz **Veri İşleme Eki**'nde ([Veri İşleme Eki (Leikki Mercek Uzman Hizmet Sözleşmesi, Ek-1)](/yasal/veri-isleme-eki)) düzenlenir. Bu kayıtları kendi beyanınızla ve kendi sorumluluğunuzda girersiniz; Leikki içeriği denetlemez, doğrulamaz, bunun için sorumluluk ya da yükümlülük üstlenmez.
+   - a) **Uzman kayıtları** (ailelerle çalışırken yazdığınız notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları, etiketler ve davet formuna girdiğiniz ebeveyn ve çocuk bilgileri): Bu kayıtlarda veri sorumlusu siz (ya da kliniğiniz), Platform veri işleyendir; rollerimiz ve yükümlülüklerimiz **Veri İşleme Eki**'nde ([Veri İşleme Eki (Leikki Uzman Hizmet Sözleşmesi, Ek-1)](/yasal/veri-isleme-eki)) düzenlenir. Bu kayıtları kendi beyanınızla ve kendi sorumluluğunuzda girersiniz; Leikki içeriği denetlemez, doğrulamaz, bunun için sorumluluk ya da yükümlülük üstlenmez.
    - b) **Aile verisi** (ebeveynin Leikki Ebeveyn'de oluşturduğu rutinler ve adımlar, tamamlamalar, davranış kayıtları ve olayları gibi veriler): Bunlar ebeveyn aydınlatma metnine tabidir; siz bu verileri yalnız ebeveynin açık rızasıyla ve paylaşım sürdükçe görürsünüz.
 
-1.4. Bu metinde "Uzman" Leikki Mercek hesabı açan gerçek kişiyi, "Klinik" uzmanın Leikki Mercek'te çalıştığı alanı (kendi bireysel hesabı ya da bir kliniğin ekip hesabı; bir uzman birden çok klinikte çalışabilir), "Klinik sahibi" kliniği kuran ya da sahipliği devralan uzmanı, "Ekip üyesi" klinik sahibinin ekibe katılma isteğini kabul ederek kliniğe katılan uzmanı anlatır. Aile: uzmanın Leikki Mercek'te birlikte çalıştığı ebeveyn ve çocuk.
+1.4. Bu metinde "Uzman" Leikki Uzman hesabı açan gerçek kişiyi, "Klinik" uzmanın Leikki Uzman'da çalıştığı alanı (kendi bireysel hesabı ya da bir kliniğin ekip hesabı; bir uzman birden çok klinikte çalışabilir), "Klinik sahibi" kliniği kuran ya da sahipliği devralan uzmanı, "Ekip üyesi" klinik sahibinin ekibe katılma isteğini kabul ederek kliniğe katılan uzmanı anlatır. Aile: uzmanın Leikki Uzman'da birlikte çalıştığı ebeveyn ve çocuk.
 
 1.5. **Genel ilke.** Leikki, kullanıcıların kendi kayıtlarını tutması ve isterse paylaşması için bir araç sunar. Leikki; ebeveyn, çocuk ve uzman arasındaki ilişkinin, kullanıcıların girdiği kayıtların ve bu kayıtlara dayanarak verilen kararların tarafı değildir ve bunlar için bir sorumluluk ya da yükümlülük üstlenmez. Bu ilke yasanın izin verdiği en geniş ölçüde geçerlidir; kast, ağır kusur, tüketicinin vazgeçilemez hakları ve kişisel verilerin korunmasına ilişkin kanuni yükümlülükler saklıdır. Her kullanıcı kendi girdiği kayıttan sorumludur.
 
 ## 2. İşlediğimiz kişisel veriler ve toplama yöntemi
 
-2.1. Aşağıdaki verileri, siz Leikki Mercek'e (iPhone, iPad ya da web) girdiğinizde ve uygulamayı kullandıkça otomatik yollarla; üyelik bilgisini ayrıca Apple'dan (Android sürümünde Google Play'den) ve RevenueCat'ten gelen bildirimlerle topluyoruz. Google ya da Apple ile girmeyi seçerseniz ad, e-posta ve hesap kimliğinizi o sağlayıcıdan alırız.
+2.1. Aşağıdaki verileri, siz Leikki Uzman'a (iPhone, iPad ya da web) girdiğinizde ve uygulamayı kullandıkça otomatik yollarla; üyelik bilgisini ayrıca Apple'dan (Android sürümünde Google Play'den) ve RevenueCat'ten gelen bildirimlerle topluyoruz. Google ya da Apple ile girmeyi seçerseniz ad, e-posta ve hesap kimliğinizi o sağlayıcıdan alırız.
 
 | Kategori | Veriler | Nereden |
 |---|---|---|
@@ -733,14 +733,14 @@ values ('aydinlatma-uzman', 'v6', 'Leikki Mercek Uzman Aydınlatma Metni', '{cli
 | İletişim | E-posta adresi (Apple ile girişte isterseniz Apple'ın verdiği gizli iletme adresi) | Kayıt ekranı; siz seçerseniz Google ya da Apple |
 | Mesleki bilgi | Klinik adı, çalışma biçimi (bireysel / klinik), çalıştığınız klinikler ve her birindeki rolünüz (sahip / üye), kliniğe katılma tarihi, sizi ekibe ekleyen uzmanın adı, kişisel kodunuz ve ekibe katılma istekleri, size atanan ya da sorumlusu olduğunuz aileler | Kayıt, ekip istekleri, klinik sahibinin atamaları |
 | Hesap güvenliği | Şifre (yalnız kimlik doğrulama sağlayıcısında, geri çevrilemez biçimde özetlenmiş; biz göremeyiz), oturum bilgileri, kod deneme kayıtları (IP adresi dahil). İki adımlı doğrulamayı açarsanız doğrulama uygulamanızın kaydı (kimlik doğrulama sağlayıcısında) ve kurtarma kodlarınızın yalnız geri çevrilemez özeti. Otomatik kilidi yüz ya da parmak iziyle açarsanız bu bilgi cihazınızda kalır, bize gelmez | Giriş, kod ve Hesap › Güvenlik ekranları |
-| Erişim kaydı | Bir çocuğun dosyasını açtığınız, rapor ya da ilerleme notunu yazdırdığınız, PDF olarak kaydettiğiniz ya da kopyaladığınız ve uzman kayıtlarında ekleme, değiştirme ya da silme yaptığınız an; hangi çocuk ve klinik, hangi işlem, cihaz türü. Ad, not ya da davranış metni yazılmaz | Leikki Mercek, otomatik |
-| Karşılama anketi | Mesleğiniz, ailelerle çalışırken zorlandığınız alanlar, işinize yarayacak özellikler, Leikki Mercek'e geliş nedeniniz (yalnız klinik sahibine sorulur); anketi ya da bir adımını geçtiyseniz bu bilgi | İlk girişte bir kez gösterilen anket ekranı; her adım "Geç" ile atlanabilir |
-| Üyelik | Plan (ücretsiz plan, Pro ya da Klinik), klinikteki aile sayısı ve kilitli aileler, dönem (aylık / yıllık), dönem sonu, otomatik yenileme durumu, mağaza işlem kimliği, ödeme olayları; RevenueCat'te hesabınıza bağlı rastgele kullanıcı kimliği. **Kart bilginiz bizde değil, Apple'dadır.** | Leikki Mercek üyelik ekranı, Apple, RevenueCat |
-| Bildirim | Cihazınızın bildirim jetonu, size gönderilen bildirimler ve okunma bilgisi | Leikki Mercek (iPhone, iPad) |
-| Kullanım kayıtları | Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform, kullandığınız ekran ve özelliklerin olay adları (serbest metin ve içerik yazılmaz) | Leikki Mercek, otomatik |
-| Hata kayıtları | Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü; sizinle ilişkilendirilmez, hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz; bağlantı yoksa gönderilene kadar cihazda kısa süre bekleyebilir | Leikki Mercek, otomatik |
+| Erişim kaydı | Bir çocuğun dosyasını açtığınız, rapor ya da ilerleme notunu yazdırdığınız, PDF olarak kaydettiğiniz ya da kopyaladığınız ve uzman kayıtlarında ekleme, değiştirme ya da silme yaptığınız an; hangi çocuk ve klinik, hangi işlem, cihaz türü. Ad, not ya da davranış metni yazılmaz | Leikki Uzman, otomatik |
+| Karşılama anketi | Mesleğiniz, ailelerle çalışırken zorlandığınız alanlar, işinize yarayacak özellikler, Leikki Uzman'a geliş nedeniniz (yalnız klinik sahibine sorulur); anketi ya da bir adımını geçtiyseniz bu bilgi | İlk girişte bir kez gösterilen anket ekranı; her adım "Geç" ile atlanabilir |
+| Üyelik | Plan (ücretsiz plan, Pro ya da Klinik), klinikteki aile sayısı ve kilitli aileler, dönem (aylık / yıllık), dönem sonu, otomatik yenileme durumu, mağaza işlem kimliği, ödeme olayları; RevenueCat'te hesabınıza bağlı rastgele kullanıcı kimliği. **Kart bilginiz bizde değil, Apple'dadır.** | Leikki Uzman üyelik ekranı, Apple, RevenueCat |
+| Bildirim | Cihazınızın bildirim jetonu, size gönderilen bildirimler ve okunma bilgisi | Leikki Uzman (iPhone, iPad) |
+| Kullanım kayıtları | Uygulamayı açtığınız günler, oturum sayısı, uygulama sürümü, platform, kullandığınız ekran ve özelliklerin olay adları (serbest metin ve içerik yazılmaz) | Leikki Uzman, otomatik |
+| Hata kayıtları | Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü, platform ve işletim sisteminin ana sürümü; sizinle ilişkilendirilmez, hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz; bağlantı yoksa gönderilene kadar cihazda kısa süre bekleyebilir | Leikki Uzman, otomatik |
 | Destek ve denetim | Destek yazışmalarınız; yetkili ekibimizin hesabınızda yaptığı işlemlerin denetim kaydı (kim, ne, ne zaman, hangi gerekçeyle) | Destek kanalları, yönetim paneli |
-| Yazar bilgisi | Uzman kayıtlarından hangisini sizin yazdığınız | Leikki Mercek, otomatik |
+| Yazar bilgisi | Uzman kayıtlarından hangisini sizin yazdığınız | Leikki Uzman, otomatik |
 
 2.2. Sizden **özel nitelikli kişisel veri** (ör. kendi sağlık veriniz) ya da T.C. kimlik numaranızı istemeyiz.
 
@@ -761,7 +761,7 @@ values ('aydinlatma-uzman', 'v6', 'Leikki Mercek Uzman Aydınlatma Metni', '{cli
 
 ## 4. Verileriniz kimlere, hangi amaçla aktarılır
 
-4.1. **Ailelere görünen bilgiler.** Sizin davet ettiğiniz ya da sizinle paylaşım yapan ebeveynler Leikki Ebeveyn'de (orada uzman ürününün adı Leikki Uzman'dır) şunları görür: adınız, unvanınız, klinik adınız (bireysel hesapta yalnız unvanınız ve adınız). Leikki uzman hakkında bir doğrulama ya da yetki beyanı göstermez. Aileye gösterilmesini seçtiğiniz randevularda gün, saat, süre, tür, yer, girdiyseniz seans ücreti ve adınız görünür. Aileye gönderdiğiniz raporlar, notunuz ve gönderim anındaki adınız ve unvanınızla birlikte ailenin uygulamasında durur. Davet e-postasında gönderen adı olarak adınız ve Leikki adı, metinde unvanınız ve klinik adınız yer alır; aile bu e-postayı yanıtlarsa yanıt sizin e-posta adresinize gider ve aile adresinizi görür. Ebeveyn, kendi Leikki Ebeveyn ekranında daha önce çalıştığı uzmanların adlarını görmeye devam edebilir. Bu aktarımın amacı, ebeveynin çocuğunun verisini kiminle paylaştığını bilerek karar vermesidir (md. 5/2-c, md. 8).
+4.1. **Ailelere görünen bilgiler.** Sizin davet ettiğiniz ya da sizinle paylaşım yapan ebeveynler Leikki Ebeveyn'de şunları görür: adınız, unvanınız, klinik adınız (bireysel hesapta yalnız unvanınız ve adınız). Leikki uzman hakkında bir doğrulama ya da yetki beyanı göstermez. Aileye gösterilmesini seçtiğiniz randevularda gün, saat, süre, tür, yer, girdiyseniz seans ücreti ve adınız görünür. Aileye gönderdiğiniz raporlar, notunuz ve gönderim anındaki adınız ve unvanınızla birlikte ailenin uygulamasında durur. Davet e-postasında gönderen adı olarak adınız ve Leikki adı, metinde unvanınız ve klinik adınız yer alır; aile bu e-postayı yanıtlarsa yanıt sizin e-posta adresinize gider ve aile adresinizi görür. Ebeveyn, kendi Leikki Ebeveyn ekranında daha önce çalıştığı uzmanların adlarını görmeye devam edebilir. Bu aktarımın amacı, ebeveynin çocuğunun verisini kiminle paylaştığını bilerek karar vermesidir (md. 5/2-c, md. 8).
 
 4.2. **Ekibinize görünen bilgiler.** Aynı klinikteki uzmanlar adınızı, unvanınızı ve ekip rolünüzü görür. Klinik sahibi; ekip üyelerinin katılma tarihini, kimin eklediğini, ekip üyelerinin gönderdiği aile davetlerini ve bunların durumunu görür. Sizi ekibine eklemek isteyen klinik sahibi, kişisel kodunuzu yazınca adınızı ve unvanınızı görür. Birden çok klinikte çalışıyorsanız, bir kliniğin sahibi başka yerlerdeki seans saatlerinizi o kliniğin takviminde yalnız "dolu" olarak görür (öteki klinik ve aile bilgisi olmadan). Karşılama anketi yanıtlarınız ekibinize ve ailelere **görünmez**.
 
@@ -777,7 +777,7 @@ values ('aydinlatma-uzman', 'v6', 'Leikki Mercek Uzman Aydınlatma Metni', '{cli
 | Google | Android sürümünde: bildirim gönderimi (Firebase Cloud Messaging; Firebase Analytics kullanılmaz) ve Google Play'de üyelik satışı (Google Play Faturalandırma; satıcı Google'dır) | Bildirim jetonu ve bildirim metni; üyelik işlemleri | Küresel |
 | RevenueCat | Üyelik durumunun doğrulanması (App Store ve, Android sürümünde, Google Play) | Rastgele kullanıcı kimliği, klinik kimliği, satın alma kayıtları, cihaz ve işletim sistemi bilgisi | ABD |
 | Resend | İşlem e-postaları (hesap e-postaları: doğrulama, şifre sıfırlama, e-posta değişikliği; sizin adınıza aile daveti; bu e-postalar açıksa üyelik bildirimleri: başlama, plan değişikliği, yıllık üyelikte yenileme öncesi hatırlatma, yenileme, ödeme sorunu, sona erme, iade) ve destek yazışmalarına giden yanıtlar | E-posta adresiniz, adınız, unvanınız, klinik adınız, üyelik bildirimlerinde üyelik bilgileri (paket, tutar, tarihler), e-posta içeriği | ABD / AB |
-| Cloudflare | Yönetim panelinin ve Leikki Mercek web sürümünün sayfalarının barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Yetkili ekibin ekranına gelen hesap ve üyelik bilgileri; web sürümünü açtığınızda bağlantı kayıtları (IP adresi, tarayıcı bilgisi); destek e-postasının gönderen adresi, konusu ve içeriği | Küresel |
+| Cloudflare | Yönetim panelinin ve Leikki Uzman web sürümünün sayfalarının barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta orada saklanmaz) | Yetkili ekibin ekranına gelen hesap ve üyelik bilgileri; web sürümünü açtığınızda bağlantı kayıtları (IP adresi, tarayıcı bilgisi); destek e-postasının gönderen adresi, konusu ve içeriği | Küresel |
 | Google (Gmail SMTP) — yalnız test dönemi | Test e-postaları | E-posta adresi, e-posta içeriği | ABD |
 
 Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçlarıyla kullanmaz. Verinizi paylaştığımız bu sağlayıcılar, verinizi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür; bunu her biriyle yaptığımız sözleşme (veri işleme ve gizlilik şartları) güvence altına alır. Alıcı grupları: barındırma ve veritabanı hizmeti, uygulama mağazası ve bildirim hizmeti, üyelik doğrulama hizmeti, e-posta hizmeti, barındırma ve e-posta yönlendirme hizmeti.
@@ -788,7 +788,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 
 4.7. **İşletme devri.** Platformun birleşmesi, devri ya da varlık satışı hâlinde verileriniz, aynı amaçlarla ve aynı koruma düzeyiyle devralan tarafa aktarılabilir; sizi önceden bilgilendiririz ve hesabınızı silme hakkınız saklıdır.
 
-4.8. **Yapmadıklarımız.** Verilerinizi satmayız, kiralamayız; reklam ağlarıyla paylaşmayız; profil çıkarıp pazarlama yapmayız; Leikki Mercek'te üçüncü taraf analiz ya da izleme aracı kullanmayız (tanıtım sitelerimizde ölçüm aracı yalnız çerez bandında onay verirseniz yüklenir; Tanıtım Siteleri Çerez Politikası); verilerinizi yapay zekâ hizmetine göndermeyiz. Raporlardaki otomatik açıklamalar önceden belirlenmiş kurallarla üretilir; kişisel verilerinizi bir üretken yapay zekâ hizmetine göndermeyiz.
+4.8. **Yapmadıklarımız.** Verilerinizi satmayız, kiralamayız; reklam ağlarıyla paylaşmayız; profil çıkarıp pazarlama yapmayız; Leikki Uzman'da üçüncü taraf analiz ya da izleme aracı kullanmayız (tanıtım sitelerimizde ölçüm aracı yalnız çerez bandında onay verirseniz yüklenir; Tanıtım Siteleri Çerez Politikası); verilerinizi yapay zekâ hizmetine göndermeyiz. Raporlardaki otomatik açıklamalar önceden belirlenmiş kurallarla üretilir; kişisel verilerinizi bir üretken yapay zekâ hizmetine göndermeyiz.
 
 ## 5. Yurt dışına aktarım
 
@@ -847,8 +847,8 @@ haklarına sahipsiniz.
 ## 9. Başvuru yolu
 
 9.1. Başvurunuzu şu yollardan biriyle yapabilirsiniz:
-- Leikki Mercek içinden: Hesap › Yasal ve gizlilik › KVKK başvurusu (hesabınıza bağlıdır, kimliğinizi ayrıca kanıtlamanız gerekmez);
-- Leikki Mercek'te kayıtlı e-posta adresinizden `destek@leikki.com.tr` adresine (konu: "KVKK başvurusu");
+- Leikki Uzman içinden: Hesap › Yasal ve gizlilik › KVKK başvurusu (hesabınıza bağlıdır, kimliğinizi ayrıca kanıtlamanız gerekmez);
+- Leikki Uzman'da kayıtlı e-posta adresinizden `destek@leikki.com.tr` adresine (konu: "KVKK başvurusu");
 - kayıtlı elektronik posta (KEP), güvenli elektronik imza ya da mobil imzayla;
 - yazılı olarak 1.1'de yazan adrese.
 
@@ -858,11 +858,11 @@ haklarına sahipsiniz.
 
 9.4. **Uzman kayıtlarına ilişkin başvurular:** Bir ebeveyn ya da başka bir kişi, sizin girdiğiniz uzman kayıtlarıyla ilgili olarak bize başvurursa başvuruyu Veri İşleme Eki'ndeki usulle size iletiriz.
 
-9.5. **Hesap silme:** Hesabınızı Leikki Mercek içinden (Hesap › Hesabı sil) silebilirsiniz. Uygulamaya giremiyorsanız silmeyi uygulamayı açmadan da isteyebilirsiniz: kayıtlı e-posta adresinizden `destek@leikki.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://leikki.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz. Ücretli paketiniz varsa App Store üyeliğiniz Apple hesabınızdan (Android sürümünde Google Play üyeliğiniz Google hesabınızdan) ayrıca iptal edilmelidir; hesap silmek üyeliği kendiliğinden iptal etmez.
+9.5. **Hesap silme:** Hesabınızı Leikki Uzman içinden (Hesap › Hesabı sil) silebilirsiniz. Uygulamaya giremiyorsanız silmeyi uygulamayı açmadan da isteyebilirsiniz: kayıtlı e-posta adresinizden `destek@leikki.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://leikki.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz. Ücretli paketiniz varsa App Store üyeliğiniz Apple hesabınızdan (Android sürümünde Google Play üyeliğiniz Google hesabınızdan) ayrıca iptal edilmelidir; hesap silmek üyeliği kendiliğinden iptal etmez.
 
 ## 10. Değişiklikler
 
-Bu metin değişirse yeni sürümü Leikki Mercek'te ve herkese açık adreste yayımlarız; esaslı değişiklikleri uygulama içinde ve e-postayla bildiririz. Her sürüm, anahtarı ve sürüm numarasıyla kayıt altındadır.
+Bu metin değişirse yeni sürümü Leikki Uzman'da ve herkese açık adreste yayımlarız; esaslı değişiklikleri uygulama içinde ve e-postayla bildiririz. Her sürüm, anahtarı ve sürüm numarasıyla kayıt altındadır.
 
 ---
 $md$)
@@ -889,7 +889,7 @@ values ('kosullar-parentapp', 'v6', 'Leikki Ebeveyn Kullanım Koşulları', '{pa
 
 ### 1. Taraflar ve kapsam
 
-1.1. Bu koşullar, Leikki'yi işleten gerçek kişi `[AD SOYAD]` ("İşleten", "biz"; Gizlilik Politikası 1. bölüm) ile Leikki Ebeveyn'i kullanan ebeveyn ("siz") arasındaki sözleşmedir. **Hizmet sağlayıcı.** "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Adresimiz `[ADRES]`, MERSİS/VKN `[MERSİS/VKN]`.
+1.1. Bu koşullar, Leikki'yi işleten gerçek kişi `[AD SOYAD]` ("İşleten", "biz"; Gizlilik Politikası 1. bölüm) ile Leikki Ebeveyn'i kullanan ebeveyn ("siz") arasındaki sözleşmedir. **Hizmet sağlayıcı.** "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Adresimiz `[ADRES]`, MERSİS/VKN `[MERSİS/VKN]`.
 
 1.2. Kişisel verilerinizin nasıl işlendiği **Leikki Ebeveyn Aydınlatma Metni**'nde ([Leikki Ebeveyn Aydınlatma Metni](/yasal/aydinlatma-ebeveyn)) anlatılır. Aydınlatma metni bu sözleşmenin parçası değildir; bilgi verir.
 
@@ -1156,7 +1156,7 @@ values ('kosullar-gameapp', 'v4', 'Leikki Oyun Kullanım Koşulları', '{child}'
 
 ### 1. Kapsam ve kabul
 
-1.1. Bu koşullar, Leikki'yi işleten gerçek kişi `[AD SOYAD]` ("İşleten", "biz"; Gizlilik Politikası 1. bölüm) ile çocuğunu Leikki Oyun'a bağlayan veli ("siz") arasındadır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+1.1. Bu koşullar, Leikki'yi işleten gerçek kişi `[AD SOYAD]` ("İşleten", "biz"; Gizlilik Politikası 1. bölüm) ile çocuğunu Leikki Oyun'a bağlayan veli ("siz") arasındadır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 1.2. Bu koşulları **çocuğunuz kabul etmez.** Çocuğunuzu oyuna ilk kez bağlamadan önce Leikki Ebeveyn'de siz, veli ya da yasal temsilci olarak kabul edersiniz. Onayınız metnin sürümü ve zamanıyla kaydedilir.
 
@@ -1251,20 +1251,20 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{clinic}', true, $md$# Leikki Mercek Uzman Hizmet Sözleşmesi
+values ('sozlesme-uzman', 'v6', 'Leikki Uzman Hizmet Sözleşmesi', '{clinic}', true, $md$# Leikki Uzman Hizmet Sözleşmesi
 
 ## Kısaca
 
-- **Leikki bir takip aracıdır:** Leikki, aile üyelerinin günlük rutin ve sorumlulukları kendi tercihleriyle kaydetmesini ve bu kayıtları görmesini sağlayan dijital bir takip aracıdır. Leikki Mercek, ebeveynin izniyle paylaştığı çocuğun ev rutinini takip etmenize; not, hedef ve rutin ve adım önerisi hazırlamanıza yarar.
+- **Leikki bir takip aracıdır:** Leikki, aile üyelerinin günlük rutin ve sorumlulukları kendi tercihleriyle kaydetmesini ve bu kayıtları görmesini sağlayan dijital bir takip aracıdır. Leikki Uzman, ebeveynin izniyle paylaştığı çocuğun ev rutinini takip etmenize; not, hedef ve rutin ve adım önerisi hazırlamanıza yarar.
 - **Sağlık hizmeti değildir:** Leikki sağlık hizmeti sunmaz, tanı koymaz, tedavi önermez; hiçbir gösterge tanı ya da puan değildir. Leikki sağlık hizmeti, uzaktan sağlık hizmeti ya da tıbbi cihaz değildir; tıbbi bir amaçla tasarlanmamıştır. Uzman istihdam etmez; aile ile uzman arasında aracılık ya da yönlendirme yapmaz; belirli bir sonuç taahhüt etmez.
 - **Acil durum ve kriz izleme hizmeti değildir:** Ailenin kayıtları size gecikmeyle ulaşabilir. Risk gördüğünüzde 112'yi aramak ve aileyi uygun yere yönlendirmek sizin mesleki sorumluluğunuzdadır. Bu sınırlar uygulama ekranlarında ayrıca uyarı olarak tekrarlanmaz.
 - **Mesleki sorumluluk sizdedir:** unvanınızın ve yetkinizin doğruluğu, mesleki değerlendirmeniz, meslek etiği, ebeveynin bilgilendirilmesi ve onayı, meslek sırrı, kayıt tutma ve saklama yükümlülüğü. Leikki kayıtları saklar ve gösterir; arşiv ya da dışa aktarma hizmeti taahhüt etmez. Kayıtlarınızı kendi beyanınızla ve sorumluluğunuzda girersiniz; bu kayıtlarda veri sorumlusu sizsiniz, Leikki veri işleyendir.
 - **Aile bağı:** aile paylaşımı sonlandırınca ailenin kayıtlarını artık göremezsiniz (önceki kayıtlar dahil; kendi notlarınız sizde kalır); aile hesabını ya da çocuğu silerse aile verisine erişiminiz hemen biter; o aileye ait kendi notlarınız ve kayıtlarınız 30 gün yalnız sizin görebileceğiniz biçimde salt okunur kalır, size uygulamada ve e-postayla haber verilir ve sürenin sonunda silinir. Saklamanız gereken kayıtları bu sürede raporla, ilerleme notuyla ya da notlarınızın dökümüyle (yazdırarak ya da PDF olarak) kendiniz alırsınız.
 - **Leikki ilişkinin tarafı değildir:** aileyle aranızdaki mesleki ilişki (hizmet, ücret, randevu, iletişim, öneriler) yalnız sizin aranızdadır.
-- **Hesap güvenliği:** hesabınızı ve cihazlarınızı korumak sizdedir. İki adımlı doğrulama isteğe bağlıdır; çocukların kayıtlarına eriştiğiniz için Hesap › Güvenlik'ten açmanızı öneririz. Leikki Mercek kullanılmadığında birkaç dakika sonra kilitlenir. Bir çocuğun dosyasını açmanız, kayıtları dışa aktarmanız ve kayıtlarda yaptığınız değişiklikler silinemez bir erişim kaydına yazılır (4.6).
+- **Hesap güvenliği:** hesabınızı ve cihazlarınızı korumak sizdedir. İki adımlı doğrulama isteğe bağlıdır; çocukların kayıtlarına eriştiğiniz için Hesap › Güvenlik'ten açmanızı öneririz. Leikki Uzman kullanılmadığında birkaç dakika sonra kilitlenir. Bir çocuğun dosyasını açmanız, kayıtları dışa aktarmanız ve kayıtlarda yaptığınız değişiklikler silinemez bir erişim kaydına yazılır (4.6).
 - **Davet:** yalnız tanıdığınız ve hizmet verdiğiniz ailelere; çocuk için yalnız ad ya da takma ad ve yaş grubu; sağlık bilgisi yazılmaz. Paylaşım yalnız ebeveynin onayıyla açılır, ebeveyn istediği an durdurur.
 - **Kayıtlarınız:** Ebeveyn izin verirse sonraki uzmana adınız gizlenerek salt okunur açılabilir; buna şimdiden izin veriyorsunuz.
-- **Ücretsiz plan ve üyelik:** Leikki Mercek 3 aileye kadar ücretsizdir (ekip hesabında kliniğin toplamı); daha fazla aile için ücretli Pro ya da Klinik paketi gerekir. Paketi App Store üzerinden (satıcı Apple; Android sürümünde Google Play üzerinden) klinik sahibi birey olarak öder; iptal Apple ya da Google Play hesap ayarlarından. Paket bitince klinik ücretsiz plana döner: ilk bağlanan 3 aile açık kalır, ötekiler kilitlenir; veriler silinmez, paket yenilenince bütün aileler yeniden açılır.
+- **Ücretsiz plan ve üyelik:** Leikki Uzman 3 aileye kadar ücretsizdir (ekip hesabında kliniğin toplamı); daha fazla aile için ücretli Pro ya da Klinik paketi gerekir. Paketi App Store üzerinden (satıcı Apple; Android sürümünde Google Play üzerinden) klinik sahibi birey olarak öder; iptal Apple ya da Google Play hesap ayarlarından. Paket bitince klinik ücretsiz plana döner: ilk bağlanan 3 aile açık kalır, ötekiler kilitlenir; veriler silinmez, paket yenilenince bütün aileler yeniden açılır.
 - **Sorumluluk:** Leikki'nin sorumluluğu, yasanın izin verdiği en geniş ölçüde, doğrudan zararlarla ve son 12 ayda ödenen ücretle sınırlıdır; kast, ağır kusur, veri güvenliği yükümlülüğü ve kanunen sınırlanamayan hâller hariç.
 - **Ekler:** Veri İşleme Eki bu sözleşmenin parçasıdır; kişisel verileriniz için Uzman Aydınlatma Metni'ni okuyun.
 
@@ -1272,36 +1272,36 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 ## 1. Taraflar, kabul ve sözleşmenin parçaları
 
-1.1. Bu sözleşme, Leikki'yi işleten ve `[ADRES]` adresinde bulunan gerçek kişi `[AD SOYAD]` ("İşleten"; Gizlilik Politikası 1. bölüm) ile Leikki Mercek'te hesap açan ya da bir kliniğin ekibine katılan uzman ("Uzman") arasında kurulur. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu sözleşmede Leikki'ye ya da Platforma yüklenen hak, yükümlülük ve sorumluluklar, onu işleten kişiye (`[AD SOYAD]`) aittir.
+1.1. Bu sözleşme, Leikki'yi işleten ve `[ADRES]` adresinde bulunan gerçek kişi `[AD SOYAD]` ("İşleten"; Gizlilik Politikası 1. bölüm) ile Leikki Uzman'da hesap açan ya da bir kliniğin ekibine katılan uzman ("Uzman") arasında kurulur. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu sözleşmede Leikki'ye ya da Platforma yüklenen hak, yükümlülük ve sorumluluklar, onu işleten kişiye (`[AD SOYAD]`) aittir.
 
-1.2. Uzman, hesap açarken kayıt ekranındaki onay kutusunu işaretleyerek bu sözleşmeyi okuduğunu ve kabul ettiğini beyan eder. Bir kliniğin ekibine sonradan katılan uzmandan ayrıca onay alınmaz; kendi hesabını açarken verdiği onay geçerlidir. Platform, onaylanan metnin anahtarını, sürümünü ve onay zamanını kaydeder. Sözleşme metni onaydan önce ve her zaman Leikki Mercek'te (Ayarlar › Yasal ve gizlilik) ve herkese açık adreste okunabilir.
+1.2. Uzman, hesap açarken kayıt ekranındaki onay kutusunu işaretleyerek bu sözleşmeyi okuduğunu ve kabul ettiğini beyan eder. Bir kliniğin ekibine sonradan katılan uzmandan ayrıca onay alınmaz; kendi hesabını açarken verdiği onay geçerlidir. Platform, onaylanan metnin anahtarını, sürümünü ve onay zamanını kaydeder. Sözleşme metni onaydan önce ve her zaman Leikki Uzman'da (Ayarlar › Yasal ve gizlilik) ve herkese açık adreste okunabilir.
 
-1.3. Aşağıdakiler bu sözleşmenin ayrılmaz parçasıdır: **Ek-1 Veri İşleme Eki** ([Veri İşleme Eki (Leikki Mercek Uzman Hizmet Sözleşmesi, Ek-1)](/yasal/veri-isleme-eki)), **Ek-2 Alt işleyenler listesi**, **Ek-3 Leikki Mercek'teki kısa bilgilendirme metinleri** (bu belgenin sonunda). **Uzman Aydınlatma Metni** ([Leikki Mercek Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) sözleşme değil, KVKK md. 10 uyarınca yapılan bilgilendirmedir.
+1.3. Aşağıdakiler bu sözleşmenin ayrılmaz parçasıdır: **Ek-1 Veri İşleme Eki** ([Veri İşleme Eki (Leikki Uzman Hizmet Sözleşmesi, Ek-1)](/yasal/veri-isleme-eki)), **Ek-2 Alt işleyenler listesi**, **Ek-3 Leikki Uzman'daki kısa bilgilendirme metinleri** (bu belgenin sonunda). **Uzman Aydınlatma Metni** ([Leikki Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) sözleşme değil, KVKK md. 10 uyarınca yapılan bilgilendirmedir.
 
-1.4. Uzman, Leikki Mercek'i mesleki faaliyeti kapsamında kullandığını kabul eder.
+1.4. Uzman, Leikki Uzman'ı mesleki faaliyeti kapsamında kullandığını kabul eder.
 
 ## 2. Tanımlar
 
 | Terim | Anlamı |
 |---|---|
-| Leikki ya da Platform | İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer (madde 1.1). Bu sözleşmede Leikki'ye ya da Platforma ilişkin hak, yükümlülük ve sorumluluklar onu işleten kişiye (`[AD SOYAD]`) aittir |
-| Leikki Mercek | Platformun uzmanlar için sunduğu iPhone ve iPad uygulaması ve web sürümü (ailelere dönük ekranlarda adı Leikki Uzman) |
+| Leikki ya da Platform | İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer (madde 1.1). Bu sözleşmede Leikki'ye ya da Platforma ilişkin hak, yükümlülük ve sorumluluklar onu işleten kişiye (`[AD SOYAD]`) aittir |
+| Leikki Uzman | Platformun uzmanlar için sunduğu iPhone ve iPad uygulaması ve web sürümü |
 | Leikki Ebeveyn | Platformun ebeveynler için sunduğu uygulama |
 | Leikki Oyun | Platformun çocuklar için sunduğu oyun |
-| Klinik | Uzmanın Leikki Mercek'te çalıştığı alan: uzmanın kendi bireysel hesabı ya da bir kliniğin ekip hesabı. Bir uzman birden çok klinikte çalışabilir |
+| Klinik | Uzmanın Leikki Uzman'da çalıştığı alan: uzmanın kendi bireysel hesabı ya da bir kliniğin ekip hesabı. Bir uzman birden çok klinikte çalışabilir |
 | Klinik sahibi | Kliniği kuran ya da sahipliği devralan uzman |
 | Ekip üyesi | Klinik sahibinin ekibe katılma isteğini kabul ederek kliniğe katılan uzman |
 | Koltuk | Bir klinikte aynı anda çalışabilecek uzman sayısı |
 | Ebeveyn | Çocuğun velisi ya da yasal temsilcisi olduğunu beyan eden Leikki Ebeveyn kullanıcısı |
-| Aile | Uzmanın Leikki Mercek'te birlikte çalıştığı ebeveyn ve çocuk |
+| Aile | Uzmanın Leikki Uzman'da birlikte çalıştığı ebeveyn ve çocuk |
 | Paylaşım | Ebeveynin bir çocuğu açık rızasıyla bir klinikle paylaşması; etkin olduğu sürece uzman o çocuğun aile verisini salt okur |
 | Aile verisi | Ebeveynin ve çocuğun Leikki Ebeveyn ve Leikki Oyun'da oluşturduğu veriler (rutinler ve adımlar, atamalar, tamamlamalar, "Yapamam" nedenleri, ebeveyn notları, davranış kayıtları ve ses kayıtları, davranış olayları gibi) |
-| Uzman kayıtları | Uzmanın Leikki Mercek'e bir aile için girdiği notlar, hedefler ve değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans randevuları ve seans kayıtları, etiketler ve davet bilgileri |
+| Uzman kayıtları | Uzmanın Leikki Uzman'a bir aile için girdiği notlar, hedefler ve değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans randevuları ve seans kayıtları, etiketler ve davet bilgileri |
 | Şablonlar | Platformun sunduğu adım şablonları, hazır rutinler ve rapor biçimleri |
 
 ## 3. Hizmetin tanımı ve niteliği
 
-3.1. **Ne sunuyoruz.** Leikki, aile üyelerinin günlük rutin ve sorumlulukları kendi tercihleriyle kaydetmesini ve bu kayıtları görmesini sağlayan dijital bir takip aracıdır. Leikki Mercek, bu aracın uzmanlara yönelik bölümüdür ve uzmanın:
+3.1. **Ne sunuyoruz.** Leikki, aile üyelerinin günlük rutin ve sorumlulukları kendi tercihleriyle kaydetmesini ve bu kayıtları görmesini sağlayan dijital bir takip aracıdır. Leikki Uzman, bu aracın uzmanlara yönelik bölümüdür ve uzmanın:
    - a) aileyi davet etmesine ve ebeveynin onayıyla paylaşılan çocuğun aile verisini salt okumasına,
    - b) aile için not tutmasına, hedef tanımlamasına ve değerlendirme yapmasına,
    - c) aileye rutin ve adım önerisi ve hedef davranış göndermesine,
@@ -1310,17 +1310,17 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
    - e) klinik ekibini ve aile atamalarını yönetmesine
    yarayan bir yazılım aracıdır.
 
-3.2. **Sağlık hizmeti değildir.** Leikki sağlık hizmeti sunmaz, tanı koymaz, tedavi önermez; hiçbir gösterge tanı ya da puan değildir. Acil durum ve kriz hizmeti değildir; acil durumda 112 aranır. Leikki sağlık hizmeti, uzaktan sağlık hizmeti ya da tıbbi cihaz değildir; tıbbi bir amaçla tasarlanmamıştır. Platform uzman istihdam etmez; uzman ile aile arasında aracılık, eşleştirme ya da yönlendirme yapmaz; uzman rehberi ya da listesi yayımlamaz. Leikki Mercek, ailenin kaydettiği rutin ve davranış bilgilerini betimleyici tablo ve grafiklerle özetleyen bir kayıt aracıdır; bir hastalığın, gelişimsel bir bozukluğun ya da engelin tanısı, tahmini, izlenmesi ya da tedavisinin belirlenmesi için tasarlanmamıştır. Raporlar yalnız ölçüleni (kayıt sayısı, kapsanan günler, önceki döneme göre değişim) ve seansta aileyle konuşulabilecek konuları yazar; az sayıda haftaya dayanan özeti "İlk kayıtlar" diye ayırır ve bir müdahale önermez. Müdahaleye ve tedaviye ilişkin karar Uzmana aittir.
+3.2. **Sağlık hizmeti değildir.** Leikki sağlık hizmeti sunmaz, tanı koymaz, tedavi önermez; hiçbir gösterge tanı ya da puan değildir. Acil durum ve kriz hizmeti değildir; acil durumda 112 aranır. Leikki sağlık hizmeti, uzaktan sağlık hizmeti ya da tıbbi cihaz değildir; tıbbi bir amaçla tasarlanmamıştır. Platform uzman istihdam etmez; uzman ile aile arasında aracılık, eşleştirme ya da yönlendirme yapmaz; uzman rehberi ya da listesi yayımlamaz. Leikki Uzman, ailenin kaydettiği rutin ve davranış bilgilerini betimleyici tablo ve grafiklerle özetleyen bir kayıt aracıdır; bir hastalığın, gelişimsel bir bozukluğun ya da engelin tanısı, tahmini, izlenmesi ya da tedavisinin belirlenmesi için tasarlanmamıştır. Raporlar yalnız ölçüleni (kayıt sayısı, kapsanan günler, önceki döneme göre değişim) ve seansta aileyle konuşulabilecek konuları yazar; az sayıda haftaya dayanan özeti "İlk kayıtlar" diye ayırır ve bir müdahale önermez. Müdahaleye ve tedaviye ilişkin karar Uzmana aittir.
 
 3.2-a. **Uzman ile aile arasındaki ilişki.** Uzman ile aile arasındaki mesleki ilişki (hizmet, ücret, randevu, iletişim ve öneriler) yalnız onların arasındadır; Leikki bu ilişkinin tarafı, aracısı ya da güvencesi değildir. Her kullanıcı kendi girdiği kayıttan sorumludur. Mesleki kararlar Uzmanındır (madde 6.1).
 
-3.3. **Göstergeler, içerik ve sonuç.** Leikki Mercek'teki oranlar, grafikler, hedef değerlendirmeleri ve raporlar, ailenin uygulamada bıraktığı kayıtların özetidir; zekâ ya da dikkat puanı da değildir ve mesleki değerlendirmenin yerini tutmaz. Leikki'nin içeriği (hazır rutinler) genel bilgilendirmedir, mesleki değerlendirmenin yerini tutmaz. Şablonlar ve içerikler uzmanın önerilerini hızlı hazırlaması için sunulur; bir şablonun ya da içeriğin aileye uygun olup olmadığına uzman karar verir. Bu içeriğe dayanılarak verilen kararlardan ve bunların sonuçlarından, yasanın izin verdiği en geniş ölçüde, Leikki sorumlu değildir; kast, ağır kusur ve tüketicinin vazgeçilemez hakları saklıdır. Leikki belirli bir sonuç, gelişme ya da davranış değişikliği taahhüt etmez.
+3.3. **Göstergeler, içerik ve sonuç.** Leikki Uzman'daki oranlar, grafikler, hedef değerlendirmeleri ve raporlar, ailenin uygulamada bıraktığı kayıtların özetidir; zekâ ya da dikkat puanı da değildir ve mesleki değerlendirmenin yerini tutmaz. Leikki'nin içeriği (hazır rutinler) genel bilgilendirmedir, mesleki değerlendirmenin yerini tutmaz. Şablonlar ve içerikler uzmanın önerilerini hızlı hazırlaması için sunulur; bir şablonun ya da içeriğin aileye uygun olup olmadığına uzman karar verir. Bu içeriğe dayanılarak verilen kararlardan ve bunların sonuçlarından, yasanın izin verdiği en geniş ölçüde, Leikki sorumlu değildir; kast, ağır kusur ve tüketicinin vazgeçilemez hakları saklıdır. Leikki belirli bir sonuç, gelişme ya da davranış değişikliği taahhüt etmez.
 
-3.4. **Acil durum ve kriz izleme hizmeti değildir.** Leikki Mercek kriz izleme ya da acil uyarı aracı değildir. Ailenin kayıtları Uzmana gecikmeyle ulaşabilir; Platform bu kayıtları değerlendirmez ve anlık olarak gözden geçirmez. Uzman; çocuğun ya da başkasının hayatı, sağlığı veya güvenliği için risk gördüğünde 112'yi aramaktan, aileyi uygun sağlık kuruluşuna yönlendirmekten kendisi sorumludur. Uzman, mesleki statüsüne ve somut olaya göre doğan acil yardım ve bildirim yükümlülüklerini (ör. Türk Ceza Kanunu md. 278; sağlık mesleği mensuplarında md. 280) kendisi yerine getirir. Leikki Mercek kayıtları sürekli izlemez, risk tespiti yapmaz ve acil yardım hizmeti sunmaz; Platformun kanundan doğan bildirim yükümlülükleri saklıdır (Gizlilik Politikası, "Kanuni zorunluluk").
+3.4. **Acil durum ve kriz izleme hizmeti değildir.** Leikki Uzman kriz izleme ya da acil uyarı aracı değildir. Ailenin kayıtları Uzmana gecikmeyle ulaşabilir; Platform bu kayıtları değerlendirmez ve anlık olarak gözden geçirmez. Uzman; çocuğun ya da başkasının hayatı, sağlığı veya güvenliği için risk gördüğünde 112'yi aramaktan, aileyi uygun sağlık kuruluşuna yönlendirmekten kendisi sorumludur. Uzman, mesleki statüsüne ve somut olaya göre doğan acil yardım ve bildirim yükümlülüklerini (ör. Türk Ceza Kanunu md. 278; sağlık mesleği mensuplarında md. 280) kendisi yerine getirir. Leikki Uzman kayıtları sürekli izlemez, risk tespiti yapmaz ve acil yardım hizmeti sunmaz; Platformun kanundan doğan bildirim yükümlülükleri saklıdır (Gizlilik Politikası, "Kanuni zorunluluk").
 
-3.4-a. **Sınırların bildirimi.** 3.2–3.4'teki sınırlar Leikki Mercek ekranlarında ayrıca uyarı olarak tekrarlanmaz; Uzman bu sözleşmeyi kabul ederek bunları bildiğini kabul eder. Uzmanın dışa aktardığı belgelerin (rapor, ilerleme notu) altında tek satır yer alır: "Ailenin uygulamada bıraktığı kayıtların özetidir; tanı ya da değerlendirme değildir." (Ek-3). Uzmanın yazdırırken rapora eklediği yorum yalnız o belgede yer alır; kaydedilmez ve aileye gitmez.
+3.4-a. **Sınırların bildirimi.** 3.2–3.4'teki sınırlar Leikki Uzman ekranlarında ayrıca uyarı olarak tekrarlanmaz; Uzman bu sözleşmeyi kabul ederek bunları bildiğini kabul eder. Uzmanın dışa aktardığı belgelerin (rapor, ilerleme notu) altında tek satır yer alır: "Ailenin uygulamada bıraktığı kayıtların özetidir; tanı ya da değerlendirme değildir." (Ek-3). Uzmanın yazdırırken rapora eklediği yorum yalnız o belgede yer alır; kaydedilmez ve aileye gitmez.
 
-3.5. **Uzaktan sağlık hizmeti aracı değildir.** Leikki Mercek'te uzman ile aile arasında görüntülü ya da sesli görüşme ve serbest mesajlaşma özelliği yoktur. Uzman aileye yalnız rutin ve adım önerisi (kısa not dahil), hedef davranış, randevu bilgisi (girdiyse seans ücreti dahil), hatırlatma ve rapor (en çok 2000 karakterlik "Uzmanınızın notu" dahil; gönderilen rapor düzeltilemez ve geri çekilemez) gönderebilir; ebeveyn yalnız bunlara bağlı kısa yanıt ve not bırakabilir. Ebeveyn önerileri Leikki'de görür; bir öneriyi ekleyip eklememek ve ayarlarını değiştirmek ebeveynin kararıdır. Uzman, Leikki Mercek'i uzaktan muayene, tanı, tedavi ya da psikoterapi hizmeti sunmak için kullanmaz; bu hizmetleri mevzuata uygun kendi kanallarından verir. Uzmanın notu tek yönlü bir bilgilendirmedir ve bu hizmetlerin yerine geçmez.
+3.5. **Uzaktan sağlık hizmeti aracı değildir.** Leikki Uzman'da uzman ile aile arasında görüntülü ya da sesli görüşme ve serbest mesajlaşma özelliği yoktur. Uzman aileye yalnız rutin ve adım önerisi (kısa not dahil), hedef davranış, randevu bilgisi (girdiyse seans ücreti dahil), hatırlatma ve rapor (en çok 2000 karakterlik "Uzmanınızın notu" dahil; gönderilen rapor düzeltilemez ve geri çekilemez) gönderebilir; ebeveyn yalnız bunlara bağlı kısa yanıt ve not bırakabilir. Ebeveyn önerileri Leikki'de görür; bir öneriyi ekleyip eklememek ve ayarlarını değiştirmek ebeveynin kararıdır. Uzman, Leikki Uzman'ı uzaktan muayene, tanı, tedavi ya da psikoterapi hizmeti sunmak için kullanmaz; bu hizmetleri mevzuata uygun kendi kanallarından verir. Uzmanın notu tek yönlü bir bilgilendirmedir ve bu hizmetlerin yerine geçmez.
 
 3.6. **Hizmetin sunumu.** Hizmet olduğu gibi sunulur; kesintisiz ya da hatasız olacağı taahhüt edilmez. Bakım, güncelleme, hizmet sağlayıcı kesintisi ya da mücbir sebep nedeniyle hizmet geçici olarak durabilir. Platform özellik ekleyebilir; bir özelliği yalnız haklı bir sebeple (mevzuat ya da yetkili makam kararı, güvenlik ve veri koruma gereği, uygulama mağazası ya da hizmet sağlayıcı kuralının değişmesi, teknik zorunluluk ya da hizmetin iyileştirilmesi) değiştirebilir ya da kaldırabilir; uzmanın ödediği hizmetin esaslı bir bölümünü kaldıracaksa bunu en az 30 gün önce bildirir ve uzman o dönemin sonunda üyeliğini yenilememe hakkına sahiptir.
 
@@ -1344,8 +1344,8 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 4.5. **Hesabın silinmesi ve ekip.** Uzman hesabını sildiğinde: tek kişilik klinik bütün uzman kayıtları, paylaşımları, davetleri ve üyelik kayıtlarıyla birlikte silinir (aileye daha önce gönderilmiş raporlar, gönderim anındaki ad ve unvanla birlikte ailenin uygulamasında kalır); ekipte başka uzman varsa klinik ve kayıtları kalır, hesabını silen klinik sahibiyse sahiplik kliniğin en eski üyesine geçer, ekip üyesiyse sorumlusu olduğu aileler klinik sahibine kalır. Klinik silindiğinde ailelerin Leikki Ebeveyn'deki kendi kayıtları silinmez: ailenin bildirdiği davranış olayları ailede salt okunur kalır; Uzmanın ve kliniğin bunlara erişimi kapanır. App Store üyeliği Apple hesabından ayrıca iptal edilir.
 
 4.6. **Hesap güvenliği ve erişim kaydı.**
-   - a) **İki adımlı doğrulama.** Uzman, Leikki Mercek'te Hesap › Güvenlik'ten iki adımlı doğrulamayı açabilir. Açınca yeni girişte şifreden (ya da Google veya Apple girişinden) sonra telefonundaki doğrulama uygulamasının ürettiği 6 haneli kod istenir; kod girilmeden danışan kayıtları açılmaz. İki adımlı doğrulama isteğe bağlıdır. Leikki Mercek çocukların kayıtlarına erişim sağladığı için Platform, Uzmana iki adımlı doğrulamayı açmasını ve kurtarma kodlarını telefonundan ayrı, güvenli bir yerde saklamasını önerir. Doğrulama uygulamasına ve kurtarma kodlarına erişimini kaybeden Uzmanın doğrulaması, yalnız hesabın kayıtlı e-postasından gelen istekle ve ek kimlik doğrulamasından sonra kapatılır.
-   - b) **Otomatik kilit.** Leikki Mercek arka planda ya da dokunulmadan 5 dakika kalınca kilitlenir; Uzman cihazı "Bu cihazı başkaları da kullanıyor" diye işaretlediyse süre 2 dakikadır. Kilitliyken ekran görünmez. Kilit cihaz kilidiyle (yüz, parmak izi ya da cihaz şifresi), doğrulama koduyla ya da şifreyle açılır; yüz ve parmak izi bilgisi cihazda kalır, Platforma gelmez. Uzman, hesabı açık bir cihazı başkasının kullanımına bırakmaz.
+   - a) **İki adımlı doğrulama.** Uzman, Leikki Uzman'da Hesap › Güvenlik'ten iki adımlı doğrulamayı açabilir. Açınca yeni girişte şifreden (ya da Google veya Apple girişinden) sonra telefonundaki doğrulama uygulamasının ürettiği 6 haneli kod istenir; kod girilmeden danışan kayıtları açılmaz. İki adımlı doğrulama isteğe bağlıdır. Leikki Uzman çocukların kayıtlarına erişim sağladığı için Platform, Uzmana iki adımlı doğrulamayı açmasını ve kurtarma kodlarını telefonundan ayrı, güvenli bir yerde saklamasını önerir. Doğrulama uygulamasına ve kurtarma kodlarına erişimini kaybeden Uzmanın doğrulaması, yalnız hesabın kayıtlı e-postasından gelen istekle ve ek kimlik doğrulamasından sonra kapatılır.
+   - b) **Otomatik kilit.** Leikki Uzman arka planda ya da dokunulmadan 5 dakika kalınca kilitlenir; Uzman cihazı "Bu cihazı başkaları da kullanıyor" diye işaretlediyse süre 2 dakikadır. Kilitliyken ekran görünmez. Kilit cihaz kilidiyle (yüz, parmak izi ya da cihaz şifresi), doğrulama koduyla ya da şifreyle açılır; yüz ve parmak izi bilgisi cihazda kalır, Platforma gelmez. Uzman, hesabı açık bir cihazı başkasının kullanımına bırakmaz.
    - c) **Erişim kaydı.** Uzmanın bir çocuğun dosyasını açması, rapor ya da ilerleme notunu yazdırması, PDF olarak kaydetmesi veya kopyalaması ve uzman kayıtlarında yaptığı ekleme, değiştirme ve silme; uzman, klinik, çocuk, işlem, cihaz türü ve zaman bilgisiyle silinemez bir erişim kaydına yazılır. Kayda ad, not ya da davranış metni yazılmaz. Erişim kaydı Uzmana ve aileye uygulamada gösterilmez; Platformun en yetkili rolü bu kayda yalnız güvenlik ve kötüye kullanım incelemesi, veri ihlali, ilgili kişi başvurusu ve kanuni yükümlülük için, gerekçe yazarak bakar ve bu bakış da denetim kaydına geçer. Kayıt 5 yıl saklanır, sonra otomatik silinir; Uzman ya da çocuk silinse de süre dolana kadar kimlik numarasıyla kalır (Veri İşleme Eki, Ek-A).
 
 ## 5. Uzmanın beyan ve taahhütleri
@@ -1353,21 +1353,21 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 5.1. Uzman;
    - a) kimliğinin, mesleki unvanının ve meslek icra yetkisinin doğru olduğunu; yalnız hukuken sahip olduğu unvanları kullanacağını (klinik psikolog, dil ve konuşma terapisti, ergoterapist gibi sağlık meslek unvanlarını diploma ya da meslek belgesi olmadan kullanmayacağını, 1219 sayılı Kanun ek md. 13) ve faaliyetini mesleki yetki sınırları içinde yürüteceğini,
    - b) mesleğini yürürlükteki mevzuata ve bağlı olduğu meslek kuruluşunun kurallarına uygun icra ettiğini,
-   - c) Leikki Mercek'te yalnız tanıdığı ve hizmet verdiği ailelere davet gönderdiğini, davet bağlantısını ya da kodunu yalnız ilgili ebeveyne ilettiğini,
-   - ç) Leikki Mercek'i yalnız aileye verdiği mesleki hizmet kapsamında ve çocuğun yararına kullanacağını
+   - c) Leikki Uzman'da yalnız tanıdığı ve hizmet verdiği ailelere davet gönderdiğini, davet bağlantısını ya da kodunu yalnız ilgili ebeveyne ilettiğini,
+   - ç) Leikki Uzman'ı yalnız aileye verdiği mesleki hizmet kapsamında ve çocuğun yararına kullanacağını
    beyan ve taahhüt eder.
 
 5.2. Gerçeğe aykırı beyan ya da kötüye kullanım hâlinde Platform hesabı derhal askıya alabilir ya da kapatabilir, ilgili kayıtları yetkili mercilerle paylaşabilir; Uzman bundan doğan zararı tazmin eder (madde 15.5).
 
 ## 6. Mesleki sorumluluk ve etik
 
-6.1. **Mesleki kararlar uzmanındır.** Kayıtlara dayanarak verilen her karar kullanıcının kendi kararıdır. Leikki kayıtları mesleki olarak değerlendirmez ve kimseyi yönlendirmez; Leikki Mercek'in kayıtlardan kurallara göre otomatik ürettiği özet, "Bulgu" ve "İlk kayıtlar" cümleleri ve seansta aileyle konuşulabilecek konuları anlatan cümleler yalnız yardımcıdır; ölçüleni betimler, bir müdahale önermez, bağlayıcı değildir, kararı uzman verir. Uzman kayıtlarının, rutin ve adım önerilerinin ve hedef davranışların içeriği uzmanın mesleki kararıdır. Uzman girdiği her kaydı kendi beyanıyla ve kendi sorumluluğunda girer; Leikki bu içeriği denetlemez, doğrulamaz, onaylamaz ve bunun için bir sorumluluk ya da yükümlülük üstlenmez.
+6.1. **Mesleki kararlar uzmanındır.** Kayıtlara dayanarak verilen her karar kullanıcının kendi kararıdır. Leikki kayıtları mesleki olarak değerlendirmez ve kimseyi yönlendirmez; Leikki Uzman'ın kayıtlardan kurallara göre otomatik ürettiği özet, "Bulgu" ve "İlk kayıtlar" cümleleri ve seansta aileyle konuşulabilecek konuları anlatan cümleler yalnız yardımcıdır; ölçüleni betimler, bir müdahale önermez, bağlayıcı değildir, kararı uzman verir. Uzman kayıtlarının, rutin ve adım önerilerinin ve hedef davranışların içeriği uzmanın mesleki kararıdır. Uzman girdiği her kaydı kendi beyanıyla ve kendi sorumluluğunda girer; Leikki bu içeriği denetlemez, doğrulamaz, onaylamaz ve bunun için bir sorumluluk ya da yükümlülük üstlenmez.
 
-6.2. **Meslek etiği ve onam.** Uzman, bağlı olduğu meslek kuruluşunun etik kurallarına (ör. Türk Psikologlar Derneği Etik Yönetmeliği) uyar. Ebeveyni Leikki Mercek'i kullanacağı konusunda bilgilendirmek ve meslek kurallarının gerektirdiği onamı almak uzmanın yükümlülüğüdür. Ebeveynin Leikki Ebeveyn'de verdiği paylaşım onayı (`uzman-paylasim`) ve önceki uzman kayıtlarına ilişkin açık rızası (`uzman-gecis`), Platformun sistemindeki paylaşımın dayanağıdır; uzmanın meslek kurallarından doğan bilgilendirme ve onam yükümlülüğünün yerine geçmez. Leikki Mercek'teki aile onayı bir veri paylaşım iznidir; uzmanın sunduğu hizmet için mevzuat gereğince alınması gereken bilgilendirilmiş rıza ya da onamın yerine geçmez.
+6.2. **Meslek etiği ve onam.** Uzman, bağlı olduğu meslek kuruluşunun etik kurallarına (ör. Türk Psikologlar Derneği Etik Yönetmeliği) uyar. Ebeveyni Leikki Uzman'ı kullanacağı konusunda bilgilendirmek ve meslek kurallarının gerektirdiği onamı almak uzmanın yükümlülüğüdür. Ebeveynin Leikki Ebeveyn'de verdiği paylaşım onayı (`uzman-paylasim`) ve önceki uzman kayıtlarına ilişkin açık rızası (`uzman-gecis`), Platformun sistemindeki paylaşımın dayanağıdır; uzmanın meslek kurallarından doğan bilgilendirme ve onam yükümlülüğünün yerine geçmez. Leikki Uzman'daki aile onayı bir veri paylaşım iznidir; uzmanın sunduğu hizmet için mevzuat gereğince alınması gereken bilgilendirilmiş rıza ya da onamın yerine geçmez.
 
-6.3. **Meslek sırrı ve gizlilik.** Uzman, Leikki Mercek'te öğrendiği bilgiler bakımından meslek sırrı yükümlülüğü altındadır. Yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu), ekran görüntülerini ve Leikki Mercek'e eriştiği cihazları korur; ortak kullanılan bilgisayarda oturumunu kapatır; aileye ilişkin bilgiyi yalnız mesleki gereklilik ölçüsünde paylaşır. Raporu ya da ilerleme notunu e-postayla gönderecekse şifreli bir dosya olarak ya da kayıtlı elektronik posta (KEP) ile gönderir; taşınabilir bir ortama (USB bellek gibi) aktarıyorsa dosyayı şifreler.
+6.3. **Meslek sırrı ve gizlilik.** Uzman, Leikki Uzman'da öğrendiği bilgiler bakımından meslek sırrı yükümlülüğü altındadır. Yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu), ekran görüntülerini ve Leikki Uzman'a eriştiği cihazları korur; ortak kullanılan bilgisayarda oturumunu kapatır; aileye ilişkin bilgiyi yalnız mesleki gereklilik ölçüsünde paylaşır. Raporu ya da ilerleme notunu e-postayla gönderecekse şifreli bir dosya olarak ya da kayıtlı elektronik posta (KEP) ile gönderir; taşınabilir bir ortama (USB bellek gibi) aktarıyorsa dosyayı şifreler.
 
-6.4. **Kayıt tutma ve saklama yükümlülüğü uzmanındır.** Uzman, mesleki değerlendirmesinden, birlikte çalıştığı aileyle ilişkisinden ve mevzuatın kendisine yüklediği kayıt tutma ve saklama yükümlülüklerinden kendisi sorumludur; bu yükümlülükler Leikki'ye geçmez. Leikki kayıtları saklar ve gösterir (madde 9.1); Platform bir arşiv ya da dışa aktarma hizmeti taahhüt etmez (madde 14.5). Ebeveyn paylaşımı durdurduğunda uzmanın o çocuğun aile verisine erişimi hemen biter; ebeveyn hesabını ya da çocuğun profilini sildiğinde o çocuğa bağlı paylaşım hemen, uzman kayıtları 30 gün salt okunur kaldıktan sonra silinir (madde 6.4-b); üyelik bittiğinde erişim kapanır (madde 10.7). Uzman, mevzuat ya da meslek kuralları gereği saklaması gereken kayıtları Leikki Mercek'ten bağımsız olarak kendi sisteminde saklar.
+6.4. **Kayıt tutma ve saklama yükümlülüğü uzmanındır.** Uzman, mesleki değerlendirmesinden, birlikte çalıştığı aileyle ilişkisinden ve mevzuatın kendisine yüklediği kayıt tutma ve saklama yükümlülüklerinden kendisi sorumludur; bu yükümlülükler Leikki'ye geçmez. Leikki kayıtları saklar ve gösterir (madde 9.1); Platform bir arşiv ya da dışa aktarma hizmeti taahhüt etmez (madde 14.5). Ebeveyn paylaşımı durdurduğunda uzmanın o çocuğun aile verisine erişimi hemen biter; ebeveyn hesabını ya da çocuğun profilini sildiğinde o çocuğa bağlı paylaşım hemen, uzman kayıtları 30 gün salt okunur kaldıktan sonra silinir (madde 6.4-b); üyelik bittiğinde erişim kapanır (madde 10.7). Uzman, mevzuat ya da meslek kuralları gereği saklaması gereken kayıtları Leikki Uzman'dan bağımsız olarak kendi sisteminde saklar.
 
 6.4-a. **Aile bağı koparsa.** Uzman, hesap açarken aşağıdakileri bildiğini kabul eder:
    - a) Aile paylaşımı sonlandırınca Uzman ailenin kayıtlarını, önceki kayıtlar dahil, artık göremez; kendi notları ve hedefleri Uzmanda kalır (madde 7.6).
@@ -1377,7 +1377,7 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 6.5. **İçerik sorumluluğu ve en az veri.** Girilen kaydın doğruluğu ve içeriği girene aittir. Serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir; yazılan bilginin sorumluluğu yazandadır. Uzman, serbest metin alanlarına (not, etiket, hedef açıklaması, seans kaydı, ebeveyne not) yalnız mesleki olarak gerekli bilgiyi yazar; kendisinin, ailenin ya da üçüncü kişilerin kimlik ve iletişim bilgilerini yazmaz.
 
-6.6. **Uzmanın kendi işlemesi.** Uzman, Leikki Mercek dışında kendi mesleki işi için yaptığı işlemelerde aileye kendi aydınlatmasını yapar ve kendi hukuki sebebine dayanır. KVKK md. 6/3-e'deki istisna yalnız sır saklama yükümlülüğü altındaki kişilerin ya da yetkili kurumların tıbbi teşhis, tedavi ve bakım amacıyla işlemesine uygulanır; her meslek için kendiliğinden geçerli değildir.
+6.6. **Uzmanın kendi işlemesi.** Uzman, Leikki Uzman dışında kendi mesleki işi için yaptığı işlemelerde aileye kendi aydınlatmasını yapar ve kendi hukuki sebebine dayanır. KVKK md. 6/3-e'deki istisna yalnız sır saklama yükümlülüğü altındaki kişilerin ya da yetkili kurumların tıbbi teşhis, tedavi ve bakım amacıyla işlemesine uygulanır; her meslek için kendiliğinden geçerli değildir.
 
 ## 7. Aile daveti, çocuk bilgisi ve paylaşım
 
@@ -1399,7 +1399,7 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 ## 9. Uzman kayıtlarının niteliği ve uzman değişiminde aktarım
 
-9.1. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Leikki bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Leikki'deki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Leikki sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Uzmanın Leikki Mercek'e girdiği notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar ve seans kayıtları, ebeveynin rızasıyla paylaşılan çocuğa ilişkin kayıtlardır. Notlar, hedef değerlendirmeleri ve seans kayıtları aileye gösterilmez; uzmanın aileye açık bıraktığı hedefler, gönderdiği rutin ve adım önerileri, ebeveyn kaydına açtığı hedef davranışlar ve aileye gösterilmesini seçtiği randevular ilgili ebeveynlere gösterilir.
+9.1. **Kayıtların niteliği.** Uygulamadaki kayıtlar, kullanıcıların kendi girdiği takip kayıtlarıdır. Leikki bu kayıtları saklar ve gösterir; bir sağlık kaydı, hasta dosyası ya da arşiv sistemi tutmaz. Leikki'deki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına ilişkin kendi girdiği takip kayıtlarıdır; Leikki sağlık verisi ya da başka özel nitelikli veri istemez ve bu amaçla işlemez. Uzmanın Leikki Uzman'a girdiği notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar ve seans kayıtları, ebeveynin rızasıyla paylaşılan çocuğa ilişkin kayıtlardır. Notlar, hedef değerlendirmeleri ve seans kayıtları aileye gösterilmez; uzmanın aileye açık bıraktığı hedefler, gönderdiği rutin ve adım önerileri, ebeveyn kaydına açtığı hedef davranışlar ve aileye gösterilmesini seçtiği randevular ilgili ebeveynlere gösterilir.
 
 9.2. **Süreklilik için aktarım.** Ebeveyn çocuğun takibini başka bir uzmana taşıdığında ve açıkça izin verdiğinde, bu kayıtlar sonraki uzmana salt okunur olarak açılabilir. **Uzman bu aktarıma şimdiden izin verir** ve bu izin Veri İşleme Eki'nde Platforma verilmiş bir talimattır.
 
@@ -1419,15 +1419,15 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 ## 10. Ücretsiz plan, üyelik ve ödeme
 
-10.1. **Paketler.** Leikki Mercek, ücretsiz plan (madde 10.4) ve ücretli Pro ve Klinik paketleriyle sunulur; ücretli paketler aylık ya da yıllık dönemlidir. Paketlerin içeriği, koltuk sayısı ve KDV dahil fiyatı Leikki Mercek'in Üyelik ekranında ve App Store'da satın almadan önce gösterilir.
+10.1. **Paketler.** Leikki Uzman, ücretsiz plan (madde 10.4) ve ücretli Pro ve Klinik paketleriyle sunulur; ücretli paketler aylık ya da yıllık dönemlidir. Paketlerin içeriği, koltuk sayısı ve KDV dahil fiyatı Leikki Uzman'ın Üyelik ekranında ve App Store'da satın almadan önce gösterilir.
 
 10.2. **Satıcı Apple'dır.** Üyelik App Store üzerinden, uygulama içi satın alma olarak satılır. Ödeme, faturalama, iade ve otomatik yenileme Apple'ın kurallarına ve Apple Medya Hizmetleri Hüküm ve Koşulları'na tabidir. Platform kart bilgisini görmez; üyelik durumunu Apple ve RevenueCat'ten gelen bildirimlerle doğrular. Satın almaya ilişkin belge ve makbuzlar Apple tarafından sağlanır. Android sürümünde üyelik Google Play Faturalandırma ile satılır; ödeme, iade ve otomatik yenileme Google Play'in kurallarına tabidir ve Platform üyelik durumunu Google ve RevenueCat'ten gelen bildirimlerle doğrular.
 
-10.3. **Ödeyen klinik sahibidir.** Üyeliği yalnız klinik sahibi, kendi Apple hesabıyla ve birey olarak satın alır. Üyelik kliniğe aittir ve paketin izin verdiği ölçüde kliniğin bütün ekibine erişim sağlar; ekip üyeleri o klinik için ayrıca ödeme yapmaz. Pro pakette yalnız klinik sahibi erişir. Birden çok klinikte çalışan uzman için üyelik ve ücretsiz plan sınırı her klinikte ayrıdır: kendi bireysel hesabında 3'ten fazla ailesi olan uzman bunun için ayrıca üyelik alır. Leikki Mercek web sürümünde satın alma yapılmaz; iPhone ya da iPad'deki Leikki Mercek'te alınan üyelik, uzman hesabına bağlı olduğu için web sürümünde de geçerlidir.
+10.3. **Ödeyen klinik sahibidir.** Üyeliği yalnız klinik sahibi, kendi Apple hesabıyla ve birey olarak satın alır. Üyelik kliniğe aittir ve paketin izin verdiği ölçüde kliniğin bütün ekibine erişim sağlar; ekip üyeleri o klinik için ayrıca ödeme yapmaz. Pro pakette yalnız klinik sahibi erişir. Birden çok klinikte çalışan uzman için üyelik ve ücretsiz plan sınırı her klinikte ayrıdır: kendi bireysel hesabında 3'ten fazla ailesi olan uzman bunun için ayrıca üyelik alır. Leikki Uzman web sürümünde satın alma yapılmaz; iPhone ya da iPad'deki Leikki Uzman'da alınan üyelik, uzman hesabına bağlı olduğu için web sürümünde de geçerlidir.
 
-10.4. **Ücretsiz plan.** Her klinik ücretsiz planla açılır; ödeme bilgisi istenmez. Ücretsiz planda Leikki Mercek'in bütün özellikleri açıktır; sınır, klinikte paylaşımı süren **3 (üç) aile**dir. Aynı ailenin birden çok çocuğu tek aile sayılır; ekip hesabında sınır uzman başına değil, bütün kliniğin toplamıdır. Klinikte 3 aile varken yeni aile daveti gönderilemez; 4. aile için ücretli pakete (Pro ya da Klinik) geçilir. Ücretsiz planda hiçbir ücret alınmaz.
+10.4. **Ücretsiz plan.** Her klinik ücretsiz planla açılır; ödeme bilgisi istenmez. Ücretsiz planda Leikki Uzman'ın bütün özellikleri açıktır; sınır, klinikte paylaşımı süren **3 (üç) aile**dir. Aynı ailenin birden çok çocuğu tek aile sayılır; ekip hesabında sınır uzman başına değil, bütün kliniğin toplamıdır. Klinikte 3 aile varken yeni aile daveti gönderilemez; 4. aile için ücretli pakete (Pro ya da Klinik) geçilir. Ücretsiz planda hiçbir ücret alınmaz.
 
-10.5. **Otomatik yenileme ve iptal.** App Store üyelikleri, iptal edilmedikçe her dönem sonunda aynı süre için otomatik yenilenir ve ücret Apple hesabına yansıtılır. Klinik sahibi üyeliğini her zaman Apple hesabının abonelik ayarlarından (iPhone/iPad: Ayarlar › Apple hesabı › Abonelikler) iptal edebilir; yenilemenin durması için iptalin Apple'ın belirlediği süre içinde (bugün dönem bitiminden en az 24 saat önce) yapılması gerekir. İptal, ödenmiş dönemin sonunda geçerli olur. Android sürümünde iptal Google Play'deki abonelik ayarlarından yapılır. Leikki Mercek hesabını silmek üyeliği kendiliğinden iptal etmez. Kendiliğinden yenilenecek yıllık üyeliklerde Platform, yenilemeden önce klinik sahibinin Leikki Mercek'e kayıtlı e-posta adresine planı, yenileme tarihini, biliniyorsa son olağan dönemde ödenen tutarı (bilinmiyorsa mağazadaki abonelik sayfasının yolunu) ve iptal ile plan değiştirme yolunu bildiren bir bilgi e-postası gönderir. Bu e-posta bilgi içindir: yenileme için ayrıca onay istenmez, e-postada tanıtım ya da teklif yer almaz. Yenilemede alınacak tutarı mağaza belirler.
+10.5. **Otomatik yenileme ve iptal.** App Store üyelikleri, iptal edilmedikçe her dönem sonunda aynı süre için otomatik yenilenir ve ücret Apple hesabına yansıtılır. Klinik sahibi üyeliğini her zaman Apple hesabının abonelik ayarlarından (iPhone/iPad: Ayarlar › Apple hesabı › Abonelikler) iptal edebilir; yenilemenin durması için iptalin Apple'ın belirlediği süre içinde (bugün dönem bitiminden en az 24 saat önce) yapılması gerekir. İptal, ödenmiş dönemin sonunda geçerli olur. Android sürümünde iptal Google Play'deki abonelik ayarlarından yapılır. Leikki Uzman hesabını silmek üyeliği kendiliğinden iptal etmez. Kendiliğinden yenilenecek yıllık üyeliklerde Platform, yenilemeden önce klinik sahibinin Leikki Uzman'a kayıtlı e-posta adresine planı, yenileme tarihini, biliniyorsa son olağan dönemde ödenen tutarı (bilinmiyorsa mağazadaki abonelik sayfasının yolunu) ve iptal ile plan değiştirme yolunu bildiren bir bilgi e-postası gönderir. Bu e-posta bilgi içindir: yenileme için ayrıca onay istenmez, e-postada tanıtım ya da teklif yer almaz. Yenilemede alınacak tutarı mağaza belirler.
 
 10.6. **Elle tanımlanan üyelik ve ek erişim.** Platform; pilot çalışma, kurumsal anlaşma ya da benzeri durumlarda kliniğe yönetim paneli üzerinden süreli üyelik tanımlayabilir. Bu üyeliğin koşulları ve süresi uzmana ayrıca yazılı olarak bildirilir. Platform, kendi takdiriyle bir kliniğe süreli ek erişim de tanıyabilir; bu sürede kliniğin bütün aileleri açıktır. Süre sonunda ücretli pakete geçilmezse klinik madde 10.7'ye göre ücretsiz plana döner.
 
@@ -1441,11 +1441,11 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 10.11. **İndirim teklifleri.** Platform zaman zaman indirim teklif edebilir. Teklifi kabul etmek zorunlu değildir; teklifi reddetme seçeneği teklif kadar görünür olur, hiçbir seçenek önceden seçili gelmez ve iptal yolu her zaman açıktır (madde 10.5).
 
-10.12. **Kilitli aile.** Ücretsiz planda 3'ten fazla aile klinikle bağlı olabilir (ör. önceden gönderilmiş bir davetle, ailenin kendi bağlantı koduyla ya da ücretli paket bitince). Bu durumda klinikle ilk bağlanan 3 aile açıktır; ötekiler kilitlidir. Kilitli ailenin verisi silinmez ve paylaşım sürer, ancak klinikteki uzmanlar o ailenin aile verisini ve o aile için tutulan uzman kayıtlarını göremez ve o aileden gelen olaylar uzmana bildirim olarak gitmez; Leikki Mercek kilitli aileyi yalnız çocuğun adı ve bağlanma tarihiyle gösterir. Açık ailelerden biri paylaşımı sonlandırırsa sıradaki kilitli aile kendiliğinden açılır. Ücretli paket alınınca bütün aileler hemen açılır.
+10.12. **Kilitli aile.** Ücretsiz planda 3'ten fazla aile klinikle bağlı olabilir (ör. önceden gönderilmiş bir davetle, ailenin kendi bağlantı koduyla ya da ücretli paket bitince). Bu durumda klinikle ilk bağlanan 3 aile açıktır; ötekiler kilitlidir. Kilitli ailenin verisi silinmez ve paylaşım sürer, ancak klinikteki uzmanlar o ailenin aile verisini ve o aile için tutulan uzman kayıtlarını göremez ve o aileden gelen olaylar uzmana bildirim olarak gitmez; Leikki Uzman kilitli aileyi yalnız çocuğun adı ve bağlanma tarihiyle gösterir. Açık ailelerden biri paylaşımı sonlandırırsa sıradaki kilitli aile kendiliğinden açılır. Ücretli paket alınınca bütün aileler hemen açılır.
 
 ## 11. Kabul edilemez kullanım
 
-11.1. Uzman Leikki Mercek'i şu amaçlarla kullanamaz:
+11.1. Uzman Leikki Uzman'ı şu amaçlarla kullanamaz:
    - a) tanımadığı ya da hizmet vermediği kişilere davet göndermek; davet özelliğini toplu, istenmeyen ya da reklam ve pazarlama amaçlı ileti için kullanmak;
    - b) başkası adına hesap açmak; sahip olmadığı bir unvanı, belgeyi ya da yetkiyi beyan etmek; hesabını ya da koltuğunu başkasıyla paylaşmak;
    - c) çocukla Leikki üzerinden doğrudan iletişim kurmaya çalışmak; ebeveynden çocuğun oyun giriş kodunu ya da QR'ını istemek; çocuğun cihazına bağlanmaya çalışmak;
@@ -1459,7 +1459,7 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 ## 12. Fikri mülkiyet
 
-12.1. **Platformun hakları.** Leikki Mercek, Leikki Ebeveyn ve Leikki Oyun yazılımları, arayüzleri, markaları, şablonları (adım şablonları, hazır rutinler, rapor biçimleri) ve Platformun hazırladığı metinler Platforma ya da lisans verenlerine aittir. Platform, uzmana sözleşme süresince Leikki Mercek'i mesleki hizmeti için kullanma hakkını münhasır olmayan, devredilemeyen ve alt lisans verilemeyen biçimde tanır. Şablonların ve içeriklerin dayandığı kaynaklardaki üçüncü kişi hakları saklıdır. Uzman, Leikki Mercek'ten hukuka uygun olarak aldığı rapor ve ilerleme notu çıktılarını, geçerli bir işleme sebebi ve mesleki saklama yükümlülüğü sürdüğü ölçüde sözleşme sona erdikten sonra da kendi mesleki kayıtlarında kullanabilir. Bu izin Leikki'ye ait şablonların ayrıca çoğaltılmasını, dağıtılmasını ya da satılmasını kapsamaz.
+12.1. **Platformun hakları.** Leikki Uzman, Leikki Ebeveyn ve Leikki Oyun yazılımları, arayüzleri, markaları, şablonları (adım şablonları, hazır rutinler, rapor biçimleri) ve Platformun hazırladığı metinler Platforma ya da lisans verenlerine aittir. Platform, uzmana sözleşme süresince Leikki Uzman'ı mesleki hizmeti için kullanma hakkını münhasır olmayan, devredilemeyen ve alt lisans verilemeyen biçimde tanır. Şablonların ve içeriklerin dayandığı kaynaklardaki üçüncü kişi hakları saklıdır. Uzman, Leikki Uzman'dan hukuka uygun olarak aldığı rapor ve ilerleme notu çıktılarını, geçerli bir işleme sebebi ve mesleki saklama yükümlülüğü sürdüğü ölçüde sözleşme sona erdikten sonra da kendi mesleki kayıtlarında kullanabilir. Bu izin Leikki'ye ait şablonların ayrıca çoğaltılmasını, dağıtılmasını ya da satılmasını kapsamaz.
 
 12.2. **Uzmanın hakları.** Uzmanın uzman kayıtlarına yazdığı özgün içerik (notlar, hedef tanımları, değerlendirmeler, önerilerdeki özgün metinler) uzmana ya da aralarındaki ilişkiye göre kliniğe aittir. Uzman bir şablonu ya da içeriği uyarladığında şablonun ya da içeriğin kendisi Platformun kalır; uzmanın eklediği özgün kısım uzmanın olur.
 
@@ -1471,7 +1471,7 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 ## 13. Kişisel veriler ve Platforma verilen yetkiler
 
-13.1. **Uzmanın kendi verileri** Uzman Aydınlatma Metni'nde ([Leikki Mercek Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) anlatıldığı şekilde işlenir.
+13.1. **Uzmanın kendi verileri** Uzman Aydınlatma Metni'nde ([Leikki Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) anlatıldığı şekilde işlenir.
 
 13.2. **Uzman kayıtları** bakımından Uzman (klinik) veri sorumlusu, Platform veri işleyendir; tarafların rolleri ve yükümlülükleri **Veri İşleme Eki**'nde düzenlenir.
 
@@ -1493,16 +1493,16 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 14.1. **Süre.** Sözleşme belirsiz sürelidir; uzman hesabını silene ya da sözleşme feshedilene kadar sürer. Ücretli üyelik dönemleri madde 10'a tabidir.
 
-14.2. **Uzmanın feshi.** Uzman sözleşmeyi her zaman Leikki Mercek'teki "Hesabı sil" (Hesap › Hesabı sil) ile sona erdirebilir. Hesap silindiğinde bu sözleşme sona erer. Tek kişilik klinikte klinik de silinir; ekipte klinik sahibiyse sahiplik ekipteki en eski üyeye geçer, ekip üyesiyse yalnız kendi hesabı silinir. Uygulamaya giremiyorsa hesabının silinmesini uygulamayı açmadan da isteyebilir: kayıtlı e-posta adresinden `destek@leikki.com.tr` adresine yazar (konu: "KVKK başvurusu: hesap silme") ya da `https://leikki.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçer; Platform talebi, kayıtlı adrese gönderdiği doğrulama iletisi onaylandığında işleme alır, hesabı en geç 30 gün içinde siler ve sonucu aynı adrese bildirir. Uygulamayı cihazdan kaldırmak hesabı silmez. Üyeliğin iptali madde 10.5'e göre Apple (Android sürümünde Google Play) hesabından ayrıca yapılır.
+14.2. **Uzmanın feshi.** Uzman sözleşmeyi her zaman Leikki Uzman'daki "Hesabı sil" (Hesap › Hesabı sil) ile sona erdirebilir. Hesap silindiğinde bu sözleşme sona erer. Tek kişilik klinikte klinik de silinir; ekipte klinik sahibiyse sahiplik ekipteki en eski üyeye geçer, ekip üyesiyse yalnız kendi hesabı silinir. Uygulamaya giremiyorsa hesabının silinmesini uygulamayı açmadan da isteyebilir: kayıtlı e-posta adresinden `destek@leikki.com.tr` adresine yazar (konu: "KVKK başvurusu: hesap silme") ya da `https://leikki.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçer; Platform talebi, kayıtlı adrese gönderdiği doğrulama iletisi onaylandığında işleme alır, hesabı en geç 30 gün içinde siler ve sonucu aynı adrese bildirir. Uygulamayı cihazdan kaldırmak hesabı silmez. Üyeliğin iptali madde 10.5'e göre Apple (Android sürümünde Google Play) hesabından ayrıca yapılır.
 
 14.3. **Platformun feshi.** Platform;
    - a) madde 5 ya da 11'e ağır ya da tekrarlanan aykırılık, kanuni zorunluluk veya ailelerin ya da çocukların korunması gibi haklı bir sebeple derhal,
    - b) haklı sebep olmaksızın en az 30 gün önceden bildirimle
-   sözleşmeyi feshedebilir. (b) hâlinde ve Platformun Leikki Mercek hizmetini tümüyle sona erdirmesi hâlinde bildirim süresi en az 90 gün olur; Uzman bu süre içinde madde 14.5'teki araçlarla kayıtlarının çıktısını alabilir.
+   sözleşmeyi feshedebilir. (b) hâlinde ve Platformun Leikki Uzman hizmetini tümüyle sona erdirmesi hâlinde bildirim süresi en az 90 gün olur; Uzman bu süre içinde madde 14.5'teki araçlarla kayıtlarının çıktısını alabilir.
 
 14.4. **Üyeliği sona eren klinikte saklama.** Üyelik bittikten sonra uzman kayıtları silinmez; klinik ya da Uzmanın hesabı silinene kadar saklanır. Bu sürede kilitli ailelere ait kayıtlara erişim kapalıdır (madde 10.7, 10.12); üyelik yenilenince erişim kaldığı yerden açılır. Uzmanın hesap bilgileri hesap silinene kadar kalır.
 
-14.5. **Kayıtların çıktısı.** Uzman, sözleşme sona ermeden ya da hesabını silmeden önce Leikki Mercek'in sunduğu araçlarla (yazdırılabilir ya da PDF olarak kaydedilebilir rapor, ilerleme notu ve notların dökümü) kayıtlarının çıktısını alabilir. Bu araçlar bir kolaylıktır; Platform ayrıca bir arşiv ya da dışa aktarma hizmeti taahhüt etmez. Saklaması gereken kayıtları kendi sisteminde saklamak Uzmanın yükümlülüğüdür (madde 6.4). Bu çıktılar aile verisinden özet içerebilir; bunlar bakımından madde 6.3 ve 13.3 uygulanır. Uzmanın kendi kişisel verilerine ilişkin kanuni hakları (Uzman Aydınlatma Metni) saklıdır.
+14.5. **Kayıtların çıktısı.** Uzman, sözleşme sona ermeden ya da hesabını silmeden önce Leikki Uzman'ın sunduğu araçlarla (yazdırılabilir ya da PDF olarak kaydedilebilir rapor, ilerleme notu ve notların dökümü) kayıtlarının çıktısını alabilir. Bu araçlar bir kolaylıktır; Platform ayrıca bir arşiv ya da dışa aktarma hizmeti taahhüt etmez. Saklaması gereken kayıtları kendi sisteminde saklamak Uzmanın yükümlülüğüdür (madde 6.4). Bu çıktılar aile verisinden özet içerebilir; bunlar bakımından madde 6.3 ve 13.3 uygulanır. Uzmanın kendi kişisel verilerine ilişkin kanuni hakları (Uzman Aydınlatma Metni) saklıdır.
 
 14.6. **Silme.** Hesap silindiğinde veriler madde 4.5'e göre derhal silinir; yedeklerden silinme Veri İşleme Eki'ndeki süre içinde tamamlanır. Kanunen saklanması gereken kayıtlar (ör. ödeme kayıtları) ve değiştirilemez denetim kaydı, kişiyi doğrudan tanımlayan bilgi (e-posta) çıkarılarak saklama süresince tutulur.
 
@@ -1530,7 +1530,7 @@ values ('sozlesme-uzman', 'v6', 'Leikki Mercek Uzman Hizmet Sözleşmesi', '{cli
 
 ## 16. Sözleşmenin değişmesi ve yeniden onay
 
-16.1. **Esaslı değişiklik.** Uzmanın hak ve yükümlülüklerini, kişisel verilerin işlenmesini ya da ücreti etkileyen değişiklikler, yürürlüğe girmeden en az 30 gün önce uygulama içinde ve kayıtlı e-postaya bildirilir. Yeni sürüm, uzmanın Leikki Mercek açılışında **yeniden onayıyla** yürürlüğe girer. Uzman yeni sürümü onaylamazsa Leikki Mercek'i kullanamaz ancak kayıtlarının çıktısını alma (madde 14.5) ve hesabını silme hakkı saklıdır; bu süre içinde veriler silinmez.
+16.1. **Esaslı değişiklik.** Uzmanın hak ve yükümlülüklerini, kişisel verilerin işlenmesini ya da ücreti etkileyen değişiklikler, yürürlüğe girmeden en az 30 gün önce uygulama içinde ve kayıtlı e-postaya bildirilir. Yeni sürüm, uzmanın Leikki Uzman açılışında **yeniden onayıyla** yürürlüğe girer. Uzman yeni sürümü onaylamazsa Leikki Uzman'ı kullanamaz ancak kayıtlarının çıktısını alma (madde 14.5) ve hesabını silme hakkı saklıdır; bu süre içinde veriler silinmez.
 
 16.2. **Esaslı olmayan değişiklik.** Yalnız uzmanın lehine olan, maddi hataları düzelten ya da uzmana yeni bir yükümlülük, ücret ya da hak kaybı getirmeyen isteğe bağlı bir özelliği tanıtan değişiklikler uygulama içi bildirimle yürürlüğe girer. Kanunen kabul gerektiren değişikliklerde ayrıca onay alınır.
 
@@ -1558,7 +1558,7 @@ Uzman bu sözleşmeden doğan hak ve yükümlülüklerini Platformun yazılı on
 
 20.1. **Bölünebilirlik.** Bu sözleşmenin bir hükmü geçersiz sayılırsa diğer hükümler geçerliliğini korur; geçersiz hüküm, amacına en yakın geçerli hükümle yorumlanır.
 
-20.2. **Bütünlük.** Bu sözleşme ve ekleri, Leikki Mercek kullanımına ilişkin taraflar arasındaki anlaşmanın tamamıdır. Elle tanımlanan üyelik (madde 10.6) için yapılan yazılı anlaşma, o üyeliğe özgü konularda bu sözleşmeden önce gelir.
+20.2. **Bütünlük.** Bu sözleşme ve ekleri, Leikki Uzman kullanımına ilişkin taraflar arasındaki anlaşmanın tamamıdır. Elle tanımlanan üyelik (madde 10.6) için yapılan yazılı anlaşma, o üyeliğe özgü konularda bu sözleşmeden önce gelir.
 
 20.3. **Haktan feragat sayılmama.** Platformun bir hakkını kullanmaması ya da geç kullanması, o haktan feragat ettiği anlamına gelmez.
 
@@ -1568,12 +1568,12 @@ Uzman bu sözleşmeden doğan hak ve yükümlülüklerini Platformun yazılı on
 
 ## Ek-1 ve Ek-2
 
-- **Ek-1:** Veri İşleme Eki — [Veri İşleme Eki (Leikki Mercek Uzman Hizmet Sözleşmesi, Ek-1)](/yasal/veri-isleme-eki) (anahtar [Veri İşleme Eki (Leikki Mercek Uzman Hizmet Sözleşmesi, Ek-1)](/yasal/veri-isleme-eki)).
+- **Ek-1:** Veri İşleme Eki — [Veri İşleme Eki (Leikki Uzman Hizmet Sözleşmesi, Ek-1)](/yasal/veri-isleme-eki) (anahtar [Veri İşleme Eki (Leikki Uzman Hizmet Sözleşmesi, Ek-1)](/yasal/veri-isleme-eki)).
 - **Ek-2:** Alt işleyenler listesi — [Hizmet Sağlayıcılar (Alt İşleyenler) Listesi](/yasal/alt-isleyenler).
 
-## Ek-3: Leikki Mercek'teki kısa bilgilendirme metinleri
+## Ek-3: Leikki Uzman'daki kısa bilgilendirme metinleri
 
-Leikki Mercek ekranlarında yalnız aşağıdaki kısa metinler ve geri alınamaz işlemlerden önceki uyarılar (paylaşımı sonlandırma, rapor gönderme, ekipten çıkarma ya da ayrılma) bulunur; paylaşım, davet, öneri, rapor, hesap türleri ve KVKK başvurusuyla ilgili öteki bilgiler ekranda tekrarlanmaz, bu sözleşmede (3.4-a, 3.5, 4.2, 7.1, 7.3, 7.6) ve Uzman Aydınlatma Metni'ndedir (Oguz kararı 24 Aralık 2026). Bu metinler sözleşmenin yorumunda dikkate alınır. Uygulama dili "sen" hitabıdır.
+Leikki Uzman ekranlarında yalnız aşağıdaki kısa metinler ve geri alınamaz işlemlerden önceki uyarılar (paylaşımı sonlandırma, rapor gönderme, ekipten çıkarma ya da ayrılma) bulunur; paylaşım, davet, öneri, rapor, hesap türleri ve KVKK başvurusuyla ilgili öteki bilgiler ekranda tekrarlanmaz, bu sözleşmede (3.4-a, 3.5, 4.2, 7.1, 7.3, 7.6) ve Uzman Aydınlatma Metni'ndedir (Oguz kararı 24 Aralık 2026). Bu metinler sözleşmenin yorumunda dikkate alınır. Uygulama dili "sen" hitabıdır.
 
 | Yer | Metin |
 |---|---|
@@ -1590,35 +1590,35 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('veri-isleme-eki', 'v5', 'Veri İşleme Eki (Leikki Mercek Uzman Hizmet Sözleşmesi, Ek-1)', '{clinic}', true, $md$# Veri İşleme Eki (Leikki Mercek Uzman Hizmet Sözleşmesi, Ek-1)
+values ('veri-isleme-eki', 'v5', 'Veri İşleme Eki (Leikki Uzman Hizmet Sözleşmesi, Ek-1)', '{clinic}', true, $md$# Veri İşleme Eki (Leikki Uzman Hizmet Sözleşmesi, Ek-1)
 
 ## Kısaca
 
-- **Roller:** Ailelerle çalışırken Leikki Mercek'e girdiğiniz kayıtlarda (notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları, davet bilgileri) **kliniğiniz veri sorumlusu**, **Platform veri işleyen**dir. Bu kayıtları kendi beyanınızla ve kendi sorumluluğunuzda girersiniz; Leikki içeriği denetlemez, doğrulamaz, sorumluluk ve yükümlülük üstlenmez.
+- **Roller:** Ailelerle çalışırken Leikki Uzman'a girdiğiniz kayıtlarda (notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, seans kayıtları, davet bilgileri) **kliniğiniz veri sorumlusu**, **Platform veri işleyen**dir. Bu kayıtları kendi beyanınızla ve kendi sorumluluğunuzda girersiniz; Leikki içeriği denetlemez, doğrulamaz, sorumluluk ve yükümlülük üstlenmez.
 - **Yalnız talimatla:** Platform bu kayıtları yalnız sizin talimatınızla ve hizmeti sunmak için işler; satmaz, reklamda ya da yapay zekâ eğitiminde kullanmaz.
 - **Önceden verdiğiniz talimatlar:** aileye gönderdiğiniz kısmı aileye göstermek, sizin adınıza davet e-postası göndermek, ebeveyn açıkça izin verirse kayıtlarınızı adınız gizlenerek sonraki uzmana salt okunur açmak, ebeveyn hesabını silince ilgili kayıtları silmek.
 - **Özel nitelikli veri içerebilecek alanlar korunur:** serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir.
-- **Güvenlik:** gizlilik taahhüdü vermiş, rolle sınırlı, iki adımlı girişli ekip; satır düzeyi güvenlik, şifreli bağlantı, silinemez denetim kaydı; uzmanların çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi silinemez erişim kaydına yazılır; Leikki Mercek kullanılmadığında kilitlenir. Leikki Mercek'te iki adımlı doğrulama isteğe bağlıdır; Hesap › Güvenlik'ten açmanızı öneririz (Ek-A).
+- **Güvenlik:** gizlilik taahhüdü vermiş, rolle sınırlı, iki adımlı girişli ekip; satır düzeyi güvenlik, şifreli bağlantı, silinemez denetim kaydı; uzmanların çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi silinemez erişim kaydına yazılır; Leikki Uzman kullanılmadığında kilitlenir. Leikki Uzman'da iki adımlı doğrulama isteğe bağlıdır; Hesap › Güvenlik'ten açmanızı öneririz (Ek-A).
 - **Alt işleyenler:** güncel liste yayımlanır; değişiklikten önce bildirilir, itiraz edebilirsiniz.
 - **Yurt dışı:** alt işleyenlerin veri işleme sözleşmelerindeki güvenceler; yeterlilik kararı ya da imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanılır ve standart sözleşme 5 iş günü içinde Kurul'a bildirilir (9.2).
 - **İhlal:** öğrendiğimizde gecikmeksizin ve her durumda en geç 24 saat içinde size bildiririz; Kurul'a 72 saat içindeki bildiriminizde size yardım ederiz.
-- **Sona erince:** kayıtlarınızın çıktısını Leikki Mercek'in araçlarıyla alabilirsiniz; hesabınız ya da sözleşme sona erince kayıtlar silinir. Ücretli paket bitince kayıtlar silinmez; klinik ücretsiz plana döner, ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına erişim kapanır. Leikki arşiv ya da dışa aktarma hizmeti taahhüt etmez.
+- **Sona erince:** kayıtlarınızın çıktısını Leikki Uzman'ın araçlarıyla alabilirsiniz; hesabınız ya da sözleşme sona erince kayıtlar silinir. Ücretli paket bitince kayıtlar silinmez; klinik ücretsiz plana döner, ilk bağlanan 3 aile dışındaki ailelerin kayıtlarına erişim kapanır. Leikki arşiv ya da dışa aktarma hizmeti taahhüt etmez.
 
 ---
 
 ## 1. Taraflar, konu ve öncelik
 
-1.1. Bu Ek, Leikki Mercek Uzman Hizmet Sözleşmesi'nin ("Sözleşme") ayrılmaz parçasıdır ve Sözleşme'nin onaylanmasıyla birlikte kabul edilir. Sözleşme'de tanımlanan terimler (ör. Aile, Aile verisi, Uzman kayıtları) bu Ek'te aynı anlamda kullanılır.
+1.1. Bu Ek, Leikki Uzman Hizmet Sözleşmesi'nin ("Sözleşme") ayrılmaz parçasıdır ve Sözleşme'nin onaylanmasıyla birlikte kabul edilir. Sözleşme'de tanımlanan terimler (ör. Aile, Aile verisi, Uzman kayıtları) bu Ek'te aynı anlamda kullanılır.
 
 1.2. Taraflar:
    - a) **Veri sorumlusu:** Uzmanın çalıştığı klinik. Kliniğin tüzel kişiliği ya da ayrı bir işletmesi varsa o; yoksa klinik sahibi uzman. Tek kişilik klinikte ve uzmanın bireysel hesabında uzmanın kendisi. Ekip üyeleri, veri sorumlusunun yetkisiyle ve onun adına hareket eden kişilerdir. Bu Ek'te kısaca "**Uzman**" denir.
-   - b) **Veri işleyen:** İşleten (kimlik ve adres: Uzman Hizmet Sözleşmesi 1.1 ve Gizlilik Politikası 1. bölüm). "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu Ek'te Platforma yüklenen hak ve yükümlülükler, veri işleyen olarak onu işleten kişiye aittir.
+   - b) **Veri işleyen:** İşleten (kimlik ve adres: Uzman Hizmet Sözleşmesi 1.1 ve Gizlilik Politikası 1. bölüm). "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu Ek'te Platforma yüklenen hak ve yükümlülükler, veri işleyen olarak onu işleten kişiye aittir.
 
 1.3. Kişisel verilere ilişkin konularda bu Ek ile Sözleşme arasında çelişki olursa bu Ek uygulanır.
 
 ## 2. Roller ve kapsam
 
-2.1. **Uzman kayıtları.** Uzmanın Leikki Mercek'e girdiği uzman kayıtları (madde 4.2) bakımından Uzman veri sorumlusu, Platform veri işleyendir. Platform bu kayıtları Uzman adına, bu Ek'teki talimatlar çerçevesinde işler. Uzman girdiği her kaydı kendi beyanıyla ve kendi sorumluluğunda girer; Leikki bu içeriği denetlemez, doğrulamaz ve bunun için bir sorumluluk ya da yükümlülük üstlenmez (Sözleşme md. 6.1).
+2.1. **Uzman kayıtları.** Uzmanın Leikki Uzman'a girdiği uzman kayıtları (madde 4.2) bakımından Uzman veri sorumlusu, Platform veri işleyendir. Platform bu kayıtları Uzman adına, bu Ek'teki talimatlar çerçevesinde işler. Uzman girdiği her kaydı kendi beyanıyla ve kendi sorumluluğunda girer; Leikki bu içeriği denetlemez, doğrulamaz ve bunun için bir sorumluluk ya da yükümlülük üstlenmez (Sözleşme md. 6.1).
 
 2.2. **Kapsam dışında kalanlar.** Bu Ek aşağıdakileri kapsamaz:
    - a) **Uzmanın kendi hesap verisi** (ad, unvan, e-posta, çalıştığı klinikler, üyelik, anket, kullanım kayıtları): Platform veri sorumlusudur; Uzman Aydınlatma Metni'ne tabidir.
@@ -1630,9 +1630,9 @@ values ('veri-isleme-eki', 'v5', 'Veri İşleme Eki (Leikki Mercek Uzman Hizmet 
 
 | | |
 |---|---|
-| Konu | Leikki Mercek hizmetinin Sözleşme'ye göre sunulması |
+| Konu | Leikki Uzman hizmetinin Sözleşme'ye göre sunulması |
 | Niteliği | Kaydetme, saklama, yedekleme, düzenleme; Uzmana ve klinik sahibinin yetkilendirdiği ekip üyelerine gösterme; Uzmanın gönderdiği kısmı ilgili ebeveynlere gösterme ve bildirim gönderme; Uzman adına davet e-postası gönderme ve daveti eşleştirme; ebeveynin açık rızasıyla sonraki uzmana salt okunur açma; silme ve imha |
-| Amaç | Uzmanın aileyle yürüttüğü mesleki çalışmanın Leikki Mercek üzerinden desteklenmesi |
+| Amaç | Uzmanın aileyle yürüttüğü mesleki çalışmanın Leikki Uzman üzerinden desteklenmesi |
 | Süre | Sözleşme süresince ve madde 13'teki sona erme süreçleri tamamlanana kadar |
 
 ## 4. İlgili kişi grupları ve veri kategorileri
@@ -1669,7 +1669,7 @@ values ('veri-isleme-eki', 'v5', 'Veri İşleme Eki (Leikki Mercek Uzman Hizmet 
 
 5.4. **Ekip ve erişim.** Uzman (klinik sahibi), uzman kayıtlarına yalnız o aileyle çalışması gereken ekip üyelerinin erişmesini sağlar, ekip üyelerine gizlilik yükümlülüğünü bildirir ve ayrılan ekip üyesini derhal ekipten çıkarır.
 
-5.5. **Hesap ve cihaz güvenliği.** Uzman şifresini, Leikki Mercek'e eriştiği cihazları ve yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu) korur. Leikki Mercek'te iki adımlı doğrulama isteğe bağlıdır ve Uzman tarafından Hesap › Güvenlik'ten açılır. Kurul'un 2018/10 sayılı kararı özel nitelikli verilere uzaktan erişimde en az iki kademeli kimlik doğrulama istediği için Platform, veri sorumlusu olan Uzmana iki adımlı doğrulamayı açmasını ve kurtarma kodlarını telefonundan ayrı, güvenli bir yerde saklamasını önerir.
+5.5. **Hesap ve cihaz güvenliği.** Uzman şifresini, Leikki Uzman'a eriştiği cihazları ve yazdırdığı ya da indirdiği belgeleri (rapor, ilerleme notu) korur. Leikki Uzman'da iki adımlı doğrulama isteğe bağlıdır ve Uzman tarafından Hesap › Güvenlik'ten açılır. Kurul'un 2018/10 sayılı kararı özel nitelikli verilere uzaktan erişimde en az iki kademeli kimlik doğrulama istediği için Platform, veri sorumlusu olan Uzmana iki adımlı doğrulamayı açmasını ve kurtarma kodlarını telefonundan ayrı, güvenli bir yerde saklamasını önerir.
 
 5.6. **Başvurular ve bildirimler.** Uzman kayıtlarıyla ilgili ilgili kişi başvurularını yanıtlamak (md. 11, 13), uzman kayıtlarını etkileyen bir veri ihlalini Kurul'a ve ilgililere bildirmek (md. 12/5) ve varsa VERBİS kaydı yükümlülüğü Uzmandadır. Platform bunlarda madde 10 ve 11'deki gibi yardım eder.
 
@@ -1684,10 +1684,10 @@ values ('veri-isleme-eki', 'v5', 'Veri İşleme Eki (Leikki Mercek Uzman Hizmet 
    - e) **Hesap silme ve ekipten ayrılma:** Uzman hesabını sildiğinde tek kişilik klinikte bütün uzman kayıtlarını silmek; ekipte başka uzman varsa kayıtları klinikte bırakmak, klinik sahibi hesabını siliyorsa sahipliği en eski üyeye devretmek, ekip üyesi hesabını siliyorsa onun sorumlu olduğu aileleri klinik sahibine bırakmak. Klinik silindiğinde ailenin bildirdiği davranış olaylarını ailede salt okunur bırakmak; hedef davranış tanımını silmek (olayda yalnız davranışın adı kalır). Bir ekip üyesi klinikten ayrıldığında ya da çıkarıldığında kayıtları klinikte bırakmak ve onun o klinikteki erişimini derhal kapatmak.
    - f) **Destek:** Uzmanın talebi üzerine, yalnız o talebi çözmek için ve kayıt altında hesap ve klinik bilgilerine bakmak. Ayrıca Uzman, Platformun en yetkili rolünün; Uzmanın ya da ailenin destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, gerekçe yazarak aileye gönderilmiş raporların ailenin kayıtlarından üretilen kısmını (sayılar, tablolar ve grafikler) görmesine bu Ekle talimat verir. Rapor değiştirilmez. Her açılış silinemez bir kayda geçer ve 3 yıl saklanır; Platform, Uzman istediğinde açılışların listesini (tarih ve neden) verir. Uzmanın notları, seans kayıtları ve rapora yazdığı not ("Uzmanınızın notu") yönetim ekranlarında gösterilmez; Platform bunları açmaz ve düzeltmez. Ailenin isteğiyle uzman kaydı değiştirilmez; böyle bir istek Uzmana iletilir (madde 5.6 ve 11).
    - g) **Üyelik bitince:** Sözleşme md. 10.7, 10.12 ve 14.4'e göre kliniği ücretsiz plana döndürmek ve kilitli ailelerin kayıtlarına erişimi kapatmak; kayıtları silmeden, klinik ya da Uzmanın hesabı silinene kadar tutmak; ücretli paket alınınca erişimi yeniden açmak.
-   - ğ) Bu bent kaldırılmıştır (takvim aboneliği Leikki Mercek'ten çıktı).
+   - ğ) Bu bent kaldırılmıştır (takvim aboneliği Leikki Uzman'dan çıktı).
    - h) **Hizmetin izlenmesi:** hizmetin çalıştığını, hızını ve hatalarını izlemek için uzman kayıtları üzerinde otomatik teknik işlemler yapmak (ör. kaydın yazılıp yazılmadığı, boyutu, işlem süresi, hata kodu). Bu işlemlerde kayıt içeriği hiçbir kişiye gösterilmez, içerikten kişiye bağlı bir sonuç saklanmaz; içerik ürün geliştirme, istatistik ya da yapay zekâ eğitimi için kullanılmaz.
 
-6.2. **Ek talimatlar.** Uzman ek talimatlarını Leikki Mercek'teki ayarlar ve araçlarla ya da yazılı olarak (`destek@leikki.com.tr`) verir. Platform, bir talimatın mevzuata aykırı olduğunu düşünürse bunu Uzmana derhal bildirir ve aykırılık giderilene kadar o talimatı uygulamayabilir.
+6.2. **Ek talimatlar.** Uzman ek talimatlarını Leikki Uzman'daki ayarlar ve araçlarla ya da yazılı olarak (`destek@leikki.com.tr`) verir. Platform, bir talimatın mevzuata aykırı olduğunu düşünürse bunu Uzmana derhal bildirir ve aykırılık giderilene kadar o talimatı uygulamayabilir.
 
 ## 7. Platformun (veri işleyenin) yükümlülükleri
 
@@ -1713,7 +1713,7 @@ values ('veri-isleme-eki', 'v5', 'Veri İşleme Eki (Leikki Mercek Uzman Hizmet 
 | Resend | Uzman adına davet e-postası: ebeveynin e-posta adresi ve e-posta içeriği (içerikte çocuğun adı ve Uzmanın notu yoktur) | ABD / AB |
 | Apple (APNs) | Uzmana ve ebeveyne gönderilen bildirimlerin iletilmesi; bildirim metni | ABD / AB |
 | Google (Firebase Cloud Messaging), yalnız Android sürümünde | Uzmana ve ebeveyne Android cihazda gönderilen bildirimlerin iletilmesi; bildirim jetonu ve bildirim metni (çocuğun adı, öneri başlığı gibi kısa bilgiler; uzman notlarının metni gönderilmez; Firebase Analytics kapalı) | ABD |
-| Cloudflare | Yönetim panelinin ve Leikki Mercek web sürümünün sayfalarının barındırılması; uzman kayıtlarının içeriği yönetim panelinde gösterilmez, yalnız sayılar | Küresel |
+| Cloudflare | Yönetim panelinin ve Leikki Uzman web sürümünün sayfalarının barındırılması; uzman kayıtlarının içeriği yönetim panelinde gösterilmez, yalnız sayılar | Küresel |
 | Google (Gmail SMTP) — yalnız test dönemi | Test davet e-postaları; canlı kullanımda kullanılmaz | ABD |
 
 Apple (App Store), Android sürümünde Google (Google Play Faturalandırma) ve RevenueCat yalnız üyelik bilgisini işler; uzman kayıtlarına erişmez.
@@ -1746,7 +1746,7 @@ Apple (App Store), Android sürümünde Google (Google Play Faturalandırma) ve 
 
 11.1. Platforma uzman kayıtlarıyla ilgili bir başvuru gelirse Platform başvuruyu 5 iş günü içinde Uzmana iletir ve Uzmanın talimatı olmadan bu kayıtlar hakkında esasa ilişkin yanıt vermez. Başvuru Platformun veri sorumlusu olduğu verileri de kapsıyorsa o kısmı Platform kendisi yanıtlar. KVKK md. 13'teki 30 günlük süre her iki taraf için de gözetilir.
 
-11.2. Platform, Uzmanın başvuruyu yanıtlayabilmesi için uzman kayıtlarını bulma, düzeltme, silme ve ilgili kişiye verilecek bilgiyi hazırlama işlemlerinde Leikki Mercek araçlarıyla ya da destek talebiyle yardım eder.
+11.2. Platform, Uzmanın başvuruyu yanıtlayabilmesi için uzman kayıtlarını bulma, düzeltme, silme ve ilgili kişiye verilecek bilgiyi hazırlama işlemlerinde Leikki Uzman araçlarıyla ya da destek talebiyle yardım eder.
 
 11.3. Ebeveynin Leikki Ebeveyn'de kullandığı paylaşımı durdurma ve önceki uzman kayıtlarının aktarımını geri alma hakları, Uzmanın ayrıca talimatına gerek olmadan Platform tarafından derhal uygulanır (madde 6.1-ç ve 6.1-d).
 
@@ -1762,7 +1762,7 @@ Apple (App Store), Android sürümünde Google (Google Play Faturalandırma) ve 
 
 ## 13. Sona erme: kayıtların çıktısı ve silme
 
-13.1. Sözleşme sona ermeden ya da Uzman hesabını silmeden önce Uzman, uzman kayıtlarının çıktısını Leikki Mercek'in araçlarıyla (yazdırılabilir ya da PDF olarak kaydedilebilir rapor, ilerleme notu ve notların dökümü) alabilir (Sözleşme md. 14.5). Platform ayrıca bir arşiv ya da dışa aktarma hizmeti taahhüt etmez; saklanması gereken kayıtları kendi sisteminde saklamak Uzmanın yükümlülüğüdür (Sözleşme md. 6.4).
+13.1. Sözleşme sona ermeden ya da Uzman hesabını silmeden önce Uzman, uzman kayıtlarının çıktısını Leikki Uzman'ın araçlarıyla (yazdırılabilir ya da PDF olarak kaydedilebilir rapor, ilerleme notu ve notların dökümü) alabilir (Sözleşme md. 14.5). Platform ayrıca bir arşiv ya da dışa aktarma hizmeti taahhüt etmez; saklanması gereken kayıtları kendi sisteminde saklamak Uzmanın yükümlülüğüdür (Sözleşme md. 6.4).
 
 13.2. Platform uzman kayıtlarını:
    - a) Uzman hesabını sildiğinde Sözleşme md. 4.5'e ve madde 6.1-e'ye göre derhal;
@@ -1800,8 +1800,8 @@ Bu Ek, Sözleşme ile birlikte yürürlüğe girer ve madde 13'teki süreçler t
 | Devralınan kayıtların korunması | Sonraki uzman tablolara doğrudan erişemez; yalnız kimlik gizleyen ve salt okuyan bir sunucu işlevi kullanılır | var |
 | Özel dosyalar | Mesaj medyası ve davranış kayıtlarındaki ses kayıtları özel kovalarda; yalnız imzalı, kısa süreli bağlantıyla açılır | var |
 | Kimlik doğrulama | Şifreler kimlik doğrulama sağlayıcısında geri çevrilemez biçimde özetlenmiş; yönetim panelinde iki adımlı doğrulama zorunlu | var |
-| İki adımlı doğrulama (Leikki Mercek ve Leikki Ebeveyn) | İsteğe bağlı; kullanıcı kendisi açar (Leikki Mercek'te Hesap › Güvenlik, Leikki Ebeveyn'de Aile › Hesap › İki adımlı doğrulama). Açan kullanıcıdan yeni girişte şifreden (ya da Google veya Apple girişinden) sonra doğrulama uygulamasının 6 haneli kodu istenir; kodu girilmemiş oturum kayıtları okuyamaz ve değiştiremez (kural sunucuda). Kurtarma kodları yalnız geri çevrilemez özetiyle tutulur. Kodu ve kurtarma kodu olmayan kişide doğrulama yalnız hesabın kayıtlı e-postasından gelen istek ve ek kanıtla kapatılır | yapılacak (mağaza incelemesinden önce) |
-| Otomatik kilit (yalnız Leikki Mercek) | Uygulama arka planda ya da dokunulmadan 5 dakika kalınca (paylaşılan cihaz işaretliyse 2 dakika) kilitlenir; kilitliyken ekran görünmez. Cihaz kilidiyle (yüz, parmak izi ya da cihaz şifresi; biyometrik bilgi cihazda kalır, Platforma gelmez), doğrulama koduyla ya da şifreyle açılır; kilitli 12 saat geçerse oturum kapanır | yapılacak (mağaza incelemesinden önce) |
+| İki adımlı doğrulama (Leikki Uzman ve Leikki Ebeveyn) | İsteğe bağlı; kullanıcı kendisi açar (Leikki Uzman'da Hesap › Güvenlik, Leikki Ebeveyn'de Aile › Hesap › İki adımlı doğrulama). Açan kullanıcıdan yeni girişte şifreden (ya da Google veya Apple girişinden) sonra doğrulama uygulamasının 6 haneli kodu istenir; kodu girilmemiş oturum kayıtları okuyamaz ve değiştiremez (kural sunucuda). Kurtarma kodları yalnız geri çevrilemez özetiyle tutulur. Kodu ve kurtarma kodu olmayan kişide doğrulama yalnız hesabın kayıtlı e-postasından gelen istek ve ek kanıtla kapatılır | yapılacak (mağaza incelemesinden önce) |
+| Otomatik kilit (yalnız Leikki Uzman) | Uygulama arka planda ya da dokunulmadan 5 dakika kalınca (paylaşılan cihaz işaretliyse 2 dakika) kilitlenir; kilitliyken ekran görünmez. Cihaz kilidiyle (yüz, parmak izi ya da cihaz şifresi; biyometrik bilgi cihazda kalır, Platforma gelmez), doğrulama koduyla ya da şifreyle açılır; kilitli 12 saat geçerse oturum kapanır | yapılacak (mağaza incelemesinden önce) |
 | Uzman erişim kaydı | Uzmanın bir çocuğun dosyasını açması, rapor ya da ilerleme notunu yazdırması veya kopyalaması ve uzman kayıtlarında yaptığı ekleme, değiştirme ve silme; uzman, klinik, çocuk, işlem, cihaz türü ve zamanla değiştirilemez ve silinemez bir kayda yazılır. Kayda ad, not ya da davranış metni yazılmaz. Dosya açma kaydı yazılmadan çocuğun ayrıntılı kayıtları uzmana açılmaz. Kayıt Uzmana ve aileye uygulamada gösterilmez; yönetim panelinde yalnız sahip rolü gerekçe yazarak görür ve bu bakış da denetim kaydına geçer. 5 yıl saklanır, sonra otomatik silinir; uzman ya da çocuk silinse de süre dolana kadar kimlik numarasıyla kalır | yapılacak (mağaza incelemesinden önce) |
 | Kötüye kullanım sınırları | Kod deneme sınırı (IP dahil), davet e-postası gönderim sınırları, olay kaydı sınırları | var |
 | Gizli anahtar yönetimi | Gizli anahtarlar yalnız sunucu sırlarında; uygulamalara yalnız herkese açık (publishable) anahtar girer | var |
@@ -1835,7 +1835,7 @@ Kurul'un 31.01.2018 tarihli ve 2018/10 sayılı "Özel Nitelikli Kişisel Verile
 | Yetkilerin sınırlanması ve düzenli kontrolü | Teknik tedbirler: satır düzeyi erişim kontrolü, girişsiz erişimin engellenmesi. İdari tedbirler: rol ve yetki, erişimlerin gözden geçirilmesi | erişim sınırı var; gözden geçirme yukarıdaki satırdaki durum |
 | İşlemlerin kaydı | Teknik tedbirler: değiştirilemez denetim kaydı, uzman erişim kaydı | yönetim işlemleri için var; uzmanın çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi için yapılacak (mağaza incelemesinden önce). Ailenin kendi uygulamasındaki işlemler bu kayda girmez |
 | Şifreleme ve anahtarların ayrı tutulması | Teknik tedbirler: iletim güvenliği, gizli anahtar yönetimi, durağan veri şifrelemesi | iletim ve anahtar: var; durağan: sağlayıcı beyanıyla teyit edilecek |
-| Uzaktan erişimde iki adımlı doğrulama | Teknik tedbirler: kimlik doğrulama, iki adımlı doğrulama, otomatik kilit | Yönetim panelinde zorunlu: var. Leikki Mercek ve Leikki Ebeveyn'de isteğe bağlı; kullanıcı açar: yapılacak (mağaza incelemesinden önce). Kararın 3/e bendi uzaktan erişimde en az iki kademeli doğrulama ister; uygulamalarda bu adım kullanıcının seçimine bırakıldığı için iki adımlı doğrulamayı açmamış hesapta bu bent karşılanmış olmaz. Otomatik kilit, uzman erişim kaydı ve satır düzeyi erişim kontrolü bu açığı azaltır, kapatmaz |
+| Uzaktan erişimde iki adımlı doğrulama | Teknik tedbirler: kimlik doğrulama, iki adımlı doğrulama, otomatik kilit | Yönetim panelinde zorunlu: var. Leikki Uzman ve Leikki Ebeveyn'de isteğe bağlı; kullanıcı açar: yapılacak (mağaza incelemesinden önce). Kararın 3/e bendi uzaktan erişimde en az iki kademeli doğrulama ister; uygulamalarda bu adım kullanıcının seçimine bırakıldığı için iki adımlı doğrulamayı açmamış hesapta bu bent karşılanmış olmaz. Otomatik kilit, uzman erişim kaydı ve satır düzeyi erişim kontrolü bu açığı azaltır, kapatmaz |
 | Aktarımda şifreli kanal | Bütün bağlantılar TLS ile; özel dosyalar imzalı, kısa süreli bağlantıyla açılır | var |
 
 ---
@@ -1854,11 +1854,10 @@ values ('acik-riza-metinleri', 'v5', 'Leikki Ebeveyn Açık Rıza Metinleri', '{
 - Onay kutuları **hiçbir zaman önceden işaretli gelmez.** Her onay kendi ekranında, kendi metniyle sorulur.
 - **Uzmanla paylaşım:** yalnız seçtiğin uzman ve seçtiğin çocuk. Paylaşılanlar uygulamada bıraktığın ve "Takip Bilgileri" diye tek tek sayılan kayıtlardır. Uzman kayıtları yalnız okur.
 - **Önceki uzman kayıtları:** yeni uzmana yalnız okunur açılır; önceki uzmanın adı gizlenir.
-- **Tanışmadaki dokuz soru:** çocuğun bir uzmanla çalışıp çalışmadığı ve geçen haftaki bazı davranışların sıklığı yalnız onay verirsen sorulur ve saklanır; vermezsen atlanır.
 - Her onayı **istediğin an geri alırsın;** erişim hemen biter.
 - Hangi rızayı ne zaman verdiğin, metnin sürümüyle birlikte kaydedilir.
 
-"İşleten": Leikki'yi işleten gerçek kişi; kimlik ve iletişim bilgileri Gizlilik Politikası'nın 1. bölümünde yazılıdır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+"İşleten": Leikki'yi işleten gerçek kişi; kimlik ve iletişim bilgileri Gizlilik Politikası'nın 1. bölümünde yazılıdır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
 ## Bütün rıza ekranları için ortak kurallar
 
@@ -1968,43 +1967,11 @@ Kutu boş bırakılırsa yeni uzmanla paylaşım yine olur (1. bölüm), ama ön
 
 ---
 
-## 3. Tanışmadaki sorular
-| Anahtar | tanisma-yanitlari-v1 | Sürüm | v1 | Durum | Yürürlükte |
-| Nerede | Leikki Ebeveyn › ilk kurulum › tanışma, bu dokuz sorudan hemen önce (bir kez) | Dayanak | KVKK md. 3/1-a, md. 5/1, md. 6/3-a, md. 10 |
+## 3. Bu bölüm kaldırıldı
 
-### 3.1 Kapsam
-
-Yalnız şu dokuz soru: çocuğun bir uzmanla (davranış terapisti, dil-konuşma terapisti ya da ergoterapist, psikolog ya da psikiyatrist) çalışıp çalışmadığı ve "Geçen hafta ne sıklıkla…" diye başlayan sekiz davranış sıklığı sorusu. Liste kapalıdır; yeni bir soru eklenirse sürüm değişir ve rıza yeniden istenir. Tanışmanın öteki soruları (hedefler, çocuğun günlük düzeni, ilgi alanları, motive edenler) bu rızaya bağlı değildir.
-
-### 3.2 Ekranda gösterilecek metin
-
-Başlık: **"[Çocuğun adı] için kişisel öneriler"**
-
-Açıklama: "İleride kişisel öneriler için çocuğunla ilgili dokuz soru soracağız."
-
-Rıza cümlesi (düğmelerin hemen üstünde):
-
-> *Yanıtlarımın, kişisel öneriler için saklanıp kullanılmasına **açık rıza** veriyorum.*
-
-Düğmeler (aynı büyüklükte, yan yana): **"Atla"** · **"Onayla"**. Altında: "Reddetmen uygulamayı kullanmanı engellemez."
-
-Öneriler bu yanıtları kullanmaya başladığında amaç değişmediği için yeni rıza gerekmez; ebeveyne haber verilir. Ekrandaki metin değişirse (ör. "İleride" sözcüğü kalkarsa) sürüm adı değişir; önceki onaylar geçerli kalır.
-
-"açık rıza" bağlantısı dokununca şunu açar:
-
-> - **Hangi yanıtlar:** çocuğunun bir uzmanla çalışıp çalışmadığı ve geçen hafta bazı davranışların ne sıklıkta olduğu (dokuz soru).
-> - **Bugün:** bu yanıtlar yalnız saklanır; öneriler bunları henüz kullanmaz. Kullanmaya başlamadan önce sana haber veririz.
-> - **Kim görür:** Leikki ekibinde yalnız yetkili tek kişi, gerekçe yazarak ve yalnız öneri sistemini hazırlamak için; her erişim kayda geçer. Bu yanıtlar başka bir amaçla (ör. genel istatistik ya da pazarlama) kullanılmaz. Uzmanın görmesi için ayrıca onayın istenir.
-> - **Ne kadar:** onayını geri alana ya da hesabını silene kadar. **Aile › Hesap**'tan istediğin an geri alırsın; geri alınca bu yanıtlar silinir.
-
-### 3.3 Ret, geri alma ve kayıt
-
-- **"Atla":** dokuz soru sorulmaz, yanıt saklanmaz; kurulum öteki sorularla sürer.
-- **Geri alma:** Aile › Hesap. Rızaya bağlı yanıtlar silinir; daha sonra yeniden onay verilirse sorular yeniden sorulabilir.
-- **Kayıt:** onaylayan ebeveyn, çocuk, zaman ve sürüm (`tanisma-yanitlari-v1`) saklanır; geri alma zamanı da yazılır.  Geri almada o ebeveynin o çocuk için verdiği dokuz yanıt silinir.
+Tanışmada çocuğun bir uzmanla çalışıp çalışmadığı ve davranışlarının sıklığı sorulmaz; bu yüzden bu bölümde bir onay yoktur.
 
 ---
-
 
 ## 4. Bu bölüm kaldırıldı
 
@@ -2023,11 +1990,11 @@ on conflict (key, version) do update set title = excluded.title, apps = excluded
 where public.legal_documents.status = 'draft';
 
 insert into public.legal_documents (key, version, title, apps, requires_acceptance, body_md)
-values ('cerez-clinicapp-web', 'v5', 'Leikki Mercek ve Leikki Ebeveyn Web Çerez Politikası', '{clinic,web}', false, $md$# Leikki Mercek ve Leikki Ebeveyn Web Çerez Politikası
+values ('cerez-clinicapp-web', 'v5', 'Leikki Uzman ve Leikki Ebeveyn Web Çerez Politikası', '{clinic,web}', false, $md$# Leikki Uzman ve Leikki Ebeveyn Web Çerez Politikası
 
 ## Kısaca
 
-- Leikki Mercek web ve Leikki Ebeveyn web yalnız **zorunlu** tarayıcı depolaması kullanır: oturumunuzu açık tutmak ve ekranda yaptığınız seçimleri hatırlamak için.
+- Leikki Uzman web ve Leikki Ebeveyn web yalnız **zorunlu** tarayıcı depolaması kullanır: oturumunuzu açık tutmak ve ekranda yaptığınız seçimleri hatırlamak için.
 - **Analiz, reklam, sosyal medya ya da üçüncü taraf izleme çerezi kullanmayız**; tarayıcı parmak izi gibi başka izleme yöntemleri de kullanmayız.
 - Kullanımı ölçmek için tuttuğumuz kayıtlar sunucumuzda, içerik barındırmadan tutulur; bunun için tarayıcınıza izleme çerezi yerleştirilmez.
 - Zorunlu depolama için onayınız istenmez (Kurul'un çerez rehberi); bu metin bilgilendirme amaçlıdır.
@@ -2039,9 +2006,9 @@ values ('cerez-clinicapp-web', 'v5', 'Leikki Mercek ve Leikki Ebeveyn Web Çerez
 
 ## 1. Kapsam ve veri sorumlusu
 
-1.1. Bu politika, İşleten ("biz"; Leikki'yi işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Leikki Mercek'in ve Leikki Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+1.1. Bu politika, İşleten ("biz"; Leikki'yi işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Leikki Uzman'ın ve Leikki Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
-1.2. Leikki Mercek'in ve Leikki Ebeveyn'in telefon ve tablet uygulamaları tarayıcı çerezi kullanmaz; uygulama içindeki veri saklama Uzman Aydınlatma Metni'nde ([Leikki Mercek Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) ve Leikki Ebeveyn Aydınlatma Metni'nde ([Leikki Ebeveyn Aydınlatma Metni](/yasal/aydinlatma-ebeveyn)) anlatılmıştır. Aile davet bağlantısının açılış sayfası (ebeveynlere yönelik) bu politikanın kapsamında değildir; bugünkü hâliyle çerez ya da tarayıcı depolaması kullanmaz. Leikki'yi tanıtan internet sitelerimiz (`leikki.com.tr`, `mercek.leikki.com.tr`) **Tanıtım Siteleri Çerez Politikası**'ndadır (`cerez-tanitim`).
+1.2. Leikki Uzman'ın ve Leikki Ebeveyn'in telefon ve tablet uygulamaları tarayıcı çerezi kullanmaz; uygulama içindeki veri saklama Uzman Aydınlatma Metni'nde ([Leikki Uzman Aydınlatma Metni](/yasal/aydinlatma-uzman)) ve Leikki Ebeveyn Aydınlatma Metni'nde ([Leikki Ebeveyn Aydınlatma Metni](/yasal/aydinlatma-ebeveyn)) anlatılmıştır. Aile davet bağlantısının açılış sayfası (ebeveynlere yönelik) bu politikanın kapsamında değildir; bugünkü hâliyle çerez ya da tarayıcı depolaması kullanmaz. Leikki'yi tanıtan internet sitelerimiz (`leikki.com.tr`, `mercek.leikki.com.tr`) **Tanıtım Siteleri Çerez Politikası**'ndadır (`cerez-tanitim`).
 
 ## 2. Çerez ve yerel depolama nedir
 
@@ -2051,7 +2018,7 @@ values ('cerez-clinicapp-web', 'v5', 'Leikki Mercek ve Leikki Ebeveyn Web Çerez
 
 ## 3. Kullandığımız depolama
 
-### 3.1. Leikki Mercek web (`uzman.leikki.com.tr`)
+### 3.1. Leikki Uzman web (`uzman.leikki.com.tr`)
 
 | Ne | Tür | Amaç | Ne kadar kalır | Taraf | Kategori |
 |---|---|---|---|---|---|
@@ -2079,11 +2046,11 @@ Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işa
 
 Leikki Ebeveyn web'de de aile verisi, mesaj ya da not tarayıcıda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır.
 
-**Yazı tipleri ve betikler:** Leikki Mercek web ve Leikki Ebeveyn web yazı tiplerini ve simgelerini kendi sunucumuzdan yükler (Google Fonts gibi dış hizmetlere istek gitmez); üçüncü taraf betik yüklenmez. Web sürümlerinde satın alma yoktur; Leikki Mercek üyeliği iPhone ya da iPad'deki Leikki Mercek'ten App Store ile alınır.
+**Yazı tipleri ve betikler:** Leikki Uzman web ve Leikki Ebeveyn web yazı tiplerini ve simgelerini kendi sunucumuzdan yükler (Google Fonts gibi dış hizmetlere istek gitmez); üçüncü taraf betik yüklenmez. Web sürümlerinde satın alma yoktur; Leikki Uzman üyeliği iPhone ya da iPad'deki Leikki Uzman'dan App Store ile alınır.
 
 ## 4. Kullanmadıklarımız
 
-4.1. Leikki Mercek web'de ve Leikki Ebeveyn web'de şunlar **yoktur**:
+4.1. Leikki Uzman web'de ve Leikki Ebeveyn web'de şunlar **yoktur**:
 - analiz ya da istatistik çerezleri (ör. üçüncü taraf ziyaretçi analiz araçları),
 - reklam, yeniden hedefleme ya da sosyal medya çerezleri ve pikselleri,
 - tarayıcı parmak izi ya da cihazınızı çerezsiz tanımaya yönelik başka yöntemler,
@@ -2123,13 +2090,13 @@ KVKK md. 11'deki haklarınızı ve başvuru yollarını Uzman Aydınlatma Metni'
 
 9.2. İleride zorunlu olmayan bir çerez ya da depolama (ör. analiz) eklemeye karar verirsek: önce bu politikayı güncelleriz, web sürümüne kabul ve reddin eşit kolaylıkta sunulduğu bir onay ekranı ekleriz ve **açık rızanızı almadan** o depolamayı kullanmayız. Onayınızı istediğiniz an geri alabilirsiniz.
 
-9.3. **Tanıtım siteleri.** Leikki'yi tanıttığımız internet sitelerinde (`leikki.com.tr`, `mercek.leikki.com.tr`) kullanılan çerezler, çerezsiz sayım ve ileride yalnız onayınızla yüklenebilecek ölçüm ve reklam araçları **Tanıtım Siteleri Çerez Politikası**'nda (`cerez-tanitim`) anlatılır. Uygulamaların içinde ve web sürümlerinde (Leikki Oyun, Leikki Ebeveyn, Leikki Mercek) reklam ya da izleme aracı kullanılmaz.
+9.3. **Tanıtım siteleri.** Leikki'yi tanıttığımız internet sitelerinde (`leikki.com.tr`, `mercek.leikki.com.tr`) kullanılan çerezler, çerezsiz sayım ve ileride yalnız onayınızla yüklenebilecek ölçüm ve reklam araçları **Tanıtım Siteleri Çerez Politikası**'nda (`cerez-tanitim`) anlatılır. Uygulamaların içinde ve web sürümlerinde (Leikki Oyun, Leikki Ebeveyn, Leikki Uzman) reklam ya da izleme aracı kullanılmaz.
 
 ---
 
 ## Politikaya nereden ulaşılır
 
-Yalnız zorunlu depolama kullanıldığı için web sürümlerinde onay ya da bilgilendirme bandı gösterilmez. Bu politikaya giriş, kayıt ve Hesap sayfalarının alt bilgisindeki "Çerez Politikası" bağlantısından, Leikki Mercek'te giriş yaptıktan sonra Hesap › Yasal ve gizlilik altından her zaman ulaşılır. Analiz ya da reklam amaçlı bir çerez eklenirse önce bu politika güncellenir ve onayınız istenir.
+Yalnız zorunlu depolama kullanıldığı için web sürümlerinde onay ya da bilgilendirme bandı gösterilmez. Bu politikaya giriş, kayıt ve Hesap sayfalarının alt bilgisindeki "Çerez Politikası" bağlantısından, Leikki Uzman'da giriş yaptıktan sonra Hesap › Yasal ve gizlilik altından her zaman ulaşılır. Analiz ya da reklam amaçlı bir çerez eklenirse önce bu politika güncellenir ve onayınız istenir.
 
 ---
 $md$)
@@ -2142,14 +2109,14 @@ values ('alt-isleyenler', 'v6', 'Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 
 ## Kısaca
 
-Leikki Ebeveyn, Leikki Oyun ve Leikki Mercek'i (ailelere dönük ekranlarda Leikki Uzman) çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve yurt dışı aktarımı hangi güvenceyle yaptığımızı gösterir. Uygulamalarda reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Tanıtım sitelerimizde Google Analytics yalnız çerez onayıyla çalışır (9. satır); Meta pikseli yüklenmez (10. satır). Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
+Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'ı çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve yurt dışı aktarımı hangi güvenceyle yaptığımızı gösterir. Uygulamalarda reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Tanıtım sitelerimizde Google Analytics yalnız çerez onayıyla çalışır (9. satır); Meta pikseli yüklenmez (10. satır). Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
 
 **Aktarımın amacı:** Verinin bu sağlayıcılara ve yurt dışına aktarılmasının amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Sağlayıcılar veriyi kendi amaçları için kullanamaz. Her sağlayıcı verinizi Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür (5. bölüm).
 
 ## 1. Tanımlar
 
 - **Veri sorumlusu:** İşleten ("biz"). "İşleten": Leikki'yi işleten gerçek kişi; kimlik ve iletişim bilgileri Gizlilik Politikası'nın 1. bölümünde yazılıdır.
-- **Leikki ya da Platform:** "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+- **Leikki ya da Platform:** "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 - **Alt işleyen (hizmet sağlayıcı):** Kişisel veriyi yalnız bizim adımıza ve talimatımızla işleyen şirket. Veriyi kendi amaçları için kullanamaz.
 - **Bağımsız veri sorumlusu:** Veriyi kendi amaçları için de işleyen ve kendi gizlilik politikasına tabi olan şirket (ör. App Store satışında Apple).
 
@@ -2158,13 +2125,13 @@ Leikki Ebeveyn, Leikki Oyun ve Leikki Mercek'i (ailelere dönük ekranlarda Leik
 | # | Sağlayıcı | Rol | Ne için | Hangi uygulama | Konum | Durum |
 |---|---|---|---|---|---|---|
 | 1 | Supabase | Alt işleyen | Veritabanı, kimlik doğrulama, dosya depolama, sunucu işlevleri | Üçü + ekip paneli | Frankfurt, Almanya; AB bölgesi | Kullanımda |
-| 2 | Apple | Satışta ve Apple ile girişte bağımsız veri sorumlusu; bildirimde alt işleyen | App Store satışı ve aboneliği; anlık bildirim (APNs); Apple ile giriş (iPhone ve iPad, isteğe bağlı) | Üçü (giriş: Leikki Ebeveyn, Leikki Mercek) | ABD / AB | Kullanımda (giriş: açılınca) |
+| 2 | Apple | Satışta ve Apple ile girişte bağımsız veri sorumlusu; bildirimde alt işleyen | App Store satışı ve aboneliği; anlık bildirim (APNs); Apple ile giriş (iPhone ve iPad, isteğe bağlı) | Üçü (giriş: Leikki Ebeveyn, Leikki Uzman) | ABD / AB | Kullanımda (giriş: açılınca) |
 | 3 | Expo | Artık alt işleyen değil | Önceki yedek bildirim yolu | Yok | Yok | Kaldırıldı (14 Aralık 2026), bkz. 3.3 |
-| 4 | RevenueCat | Alt işleyen | Abonelik durumunun doğrulanması | Leikki Mercek; Leikki Ebeveyn'in iPhone ve iPad sürümü (satış yok, bkz. 3.4) | ABD | Kullanımda |
-| 5 | Resend | Alt işleyen | İşlem e-postaları ve destek yazışmalarına giden yanıtlar (otomatik "alındı" yanıtı dahil) | Leikki Ebeveyn, Leikki Mercek | ABD / AB | Kullanımda |
-| 6 | Cloudflare | Alt işleyen | Alan adı ve DNS; ekip yönetim panelinin, Leikki Mercek web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin / destek sayfalarının barındırılması (destek formunun içeriği Cloudflare üzerinden geçer, orada saklanmaz); destek@ adresine gelen e-postaların Email Routing ile alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz) | Ekip paneli, Leikki Mercek ve Leikki Ebeveyn web sürümleri, leikki.com.tr ve mercek.leikki.com.tr sayfaları (/yasal, /destek dahil) | Küresel ağ | Kullanımda |
-| 7 | Google (Gmail SMTP) | Alt işleyen | Yalnız test dönemi e-postaları | Leikki Mercek (davet) | ABD | **Yalnız test; canlıdan önce kaldırılır** |
-| 8 | Google (Firebase Cloud Messaging, Google Play, Google ile giriş) | Bildirimde alt işleyen; Google Play satışında ve Google ile girişte bağımsız veri sorumlusu | Google ile giriş (isteğe bağlı; Leikki Ebeveyn ve Leikki Mercek, bütün sürümler); Android sürümünde anlık bildirim; Leikki Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma) | Leikki Ebeveyn, Leikki Mercek, Leikki Oyun (Android sürümü) | Küresel | Bildirim ve satış: Android sürümü yayına girince; Google ile giriş: açılınca |
+| 4 | RevenueCat | Alt işleyen | Abonelik durumunun doğrulanması | Leikki Uzman; Leikki Ebeveyn'in iPhone ve iPad sürümü (satış yok, bkz. 3.4) | ABD | Kullanımda |
+| 5 | Resend | Alt işleyen | İşlem e-postaları ve destek yazışmalarına giden yanıtlar (otomatik "alındı" yanıtı dahil) | Leikki Ebeveyn, Leikki Uzman | ABD / AB | Kullanımda |
+| 6 | Cloudflare | Alt işleyen | Alan adı ve DNS; ekip yönetim panelinin, Leikki Uzman web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin / destek sayfalarının barındırılması (destek formunun içeriği Cloudflare üzerinden geçer, orada saklanmaz); destek@ adresine gelen e-postaların Email Routing ile alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz) | Ekip paneli, Leikki Uzman ve Leikki Ebeveyn web sürümleri, leikki.com.tr ve mercek.leikki.com.tr sayfaları (/yasal, /destek dahil) | Küresel ağ | Kullanımda |
+| 7 | Google (Gmail SMTP) | Alt işleyen | Yalnız test dönemi e-postaları | Leikki Uzman (davet) | ABD | **Yalnız test; canlıdan önce kaldırılır** |
+| 8 | Google (Firebase Cloud Messaging, Google Play, Google ile giriş) | Bildirimde alt işleyen; Google Play satışında ve Google ile girişte bağımsız veri sorumlusu | Google ile giriş (isteğe bağlı; Leikki Ebeveyn ve Leikki Uzman, bütün sürümler); Android sürümünde anlık bildirim; Leikki Uzman üyeliğinin Google Play'de satışı (Google Play Faturalandırma) | Leikki Ebeveyn, Leikki Uzman, Leikki Oyun (Android sürümü) | Küresel | Bildirim ve satış: Android sürümü yayına girince; Google ile giriş: açılınca |
 | 9 | Google (Google Analytics) | Alt işleyen | Tanıtım sitelerinde ziyaret ölçümü; yalnız çerez onayıyla | leikki.com.tr, mercek.leikki.com.tr | ABD / İrlanda | Kullanımda (yalnız onayla) |
 | 10 | Meta Platforms (Meta pikseli) | Alt işleyen | Tanıtım sitelerinde reklam ölçümü; yalnız çerez onayıyla | leikki.com.tr, mercek.leikki.com.tr (ana sayfalar) | ABD / İrlanda | **Şu an yüklenmez** |
 
@@ -2187,7 +2154,7 @@ Leikki Ebeveyn, Leikki Oyun ve Leikki Mercek'i (ailelere dönük ekranlarda Leik
 | | |
 |---|---|
 | Rol | **App Store satışı ve aboneliği:** satıcı Apple'dır, ödeme ve Apple Kimliği bilgileri bakımından bağımsız veri sorumlusudur (Apple'ın gizlilik politikası geçerlidir). **Apple ile giriş:** giriş ekranı Apple'ındır; Apple Kimliği bakımından bağımsız veri sorumlusudur. **Anlık bildirim (APNs):** bizim talimatımızla bildirimi cihaza iletir |
-| Amaç | Abonelik satışı, yenileme, iade; Leikki Ebeveyn, Leikki Oyun ve Leikki Mercek'e anlık bildirim iletmek; kişi seçerse Leikki Ebeveyn ve Leikki Mercek'e Apple ile giriş (iPhone ve iPad) |
+| Amaç | Abonelik satışı, yenileme, iade; Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'a anlık bildirim iletmek; kişi seçerse Leikki Ebeveyn ve Leikki Uzman'a Apple ile giriş (iPhone ve iPad) |
 | Veri | Bize gelen: işlem kimliği, ürün, dönem sonu, yenileme durumu (kart bilgisi bize gelmez). Apple'a giden: cihazın bildirim anahtarı ve bildirim başlığı ile metni (ör. "Elif adımı tamamladı" — çocuğun adı geçebilir). Apple ile girişte bize gelen: ad, e-posta (kişi isterse Apple'ın gizli iletme adresi), Apple'ın verdiği hesap kimliği; hesap silinirken giriş izni Apple'da kaldırılmaya çalışılır, kaldırılamazsa silme yine yapılır |
 | İlgili kişiler | Ebeveynler, uzmanlar (satış); ebeveynler, çocuklar, uzmanlar (bildirim) |
 | Konum | ABD / AB |
@@ -2202,7 +2169,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | | |
 |---|---|
 | Rol | Alt işleyen |
-| Amaç | Leikki Mercek üyeliğinin (App Store ve, Android sürümünde, Google Play) geçerli olup olmadığını doğrulamak ve durum değişikliğini (yenileme, iptal, iade) sunucumuza bildirmek. Leikki Ebeveyn'de bugün satış yoktur; ama iPhone ve iPad sürümü, derlemesinde RevenueCat anahtarı bulunduğunda, oturum açılınca hesabın rastgele kimliğini RevenueCat'e iletir |
+| Amaç | Leikki Uzman üyeliğinin (App Store ve, Android sürümünde, Google Play) geçerli olup olmadığını doğrulamak ve durum değişikliğini (yenileme, iptal, iade) sunucumuza bildirmek. Leikki Ebeveyn'de bugün satış yoktur; ama iPhone ve iPad sürümü, derlemesinde RevenueCat anahtarı bulunduğunda, oturum açılınca hesabın rastgele kimliğini RevenueCat'e iletir |
 | Veri | Uygulama kullanıcı kimliği (Supabase'in verdiği rastgele kimlik; ad ve e-posta gönderilmez), satın alma kayıtları (ürün, işlem kimliği, tarih, durum, mağaza ülkesi) ve kütüphanenin doğrulama için gönderdiği teknik bilgiler (uygulama sürümü, işletim sistemi gibi) |
 | İlgili kişiler | Klinik sahibi uzmanlar; Leikki Ebeveyn'i iPhone ya da iPad'de kullanan ebeveynler |
 | Konum | ABD |
@@ -2225,9 +2192,9 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | | |
 |---|---|
 | Rol | Alt işleyen |
-| Amaç | Alan adının (leikki.com.tr) DNS hizmeti; ekibimizin kullandığı yönetim panelinin, Leikki Mercek'in web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin ve destek sayfalarının barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz); yayına hazırlanan sayfaların erişim kilidi (Cloudflare Access; giriş yapanı tanıyan zorunlu güvenlik çerezi) |
+| Amaç | Alan adının (leikki.com.tr) DNS hizmeti; ekibimizin kullandığı yönetim panelinin, Leikki Uzman'ın web uygulamasının, tanıtım ve davet sayfalarının ve herkese açık yasal metin ve destek sayfalarının barındırılması; destek@ adresine gelen e-postaların alınıp destek kaydına iletilmesi (e-posta Cloudflare'da saklanmaz); yayına hazırlanan sayfaların erişim kilidi (Cloudflare Access; giriş yapanı tanıyan zorunlu güvenlik çerezi) |
 | Veri | Ekip üyesinin oturum bilgisi; panelde görüntülenen kullanıcı verisi Cloudflare ağından şifreli bağlantıyla geçer; ağ düzeyinde ziyaretçi IP adresleri; destek@ adresine yazanların e-posta adresi, adı, e-postanın konusu ve içeriği (yalnız iletim sırasında). Sitelere erişimde Cloudflare güvenlik ve trafik amacıyla IP adresi ve tarayıcı bilgisini işler; bu bilgi kişisel veri sayılır ve [SÜRE] saklanır. Ziyaret sayımı tek tek kişiyi tanımaz. |
-| İlgili kişiler | Ekip üyeleri; panelde kaydı görüntülenen ebeveyn, çocuk ve uzmanlar; sayfaları ve Leikki Mercek web uygulamasını açan ziyaretçiler |
+| İlgili kişiler | Ekip üyeleri; panelde kaydı görüntülenen ebeveyn, çocuk ve uzmanlar; sayfaları ve Leikki Uzman web uygulamasını açan ziyaretçiler |
 | Konum | Küresel ağ |
 | Aktarım güvencesi | Cloudflare müşteri veri işleme sözleşmesi (DPA): https://www.cloudflare.com/cloudflare-customer-dpa/ |
 
@@ -2246,7 +2213,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | | |
 |---|---|
 | Rol | **Anlık bildirim (Firebase Cloud Messaging):** bizim talimatımızla bildirimi Android cihaza iletir. **Google Play satışı:** satıcı Google'dır, ödeme ve Google hesabı bilgileri bakımından bağımsız veri sorumlusudur (Google'ın gizlilik politikası geçerlidir). **Google ile giriş:** giriş ekranı Google'ındır; Google hesabı bakımından bağımsız veri sorumlusudur |
-| Amaç | Leikki Ebeveyn, Leikki Mercek ve Leikki Oyun'un Android sürümüne anlık bildirim iletmek (Leikki Oyun'da yalnız veli açarsa; Firebase ölçümü kapalı); Leikki Mercek üyeliğinin Google Play'de satışı (Google Play Faturalandırma); kişi seçerse Leikki Ebeveyn ve Leikki Mercek'e Google ile giriş |
+| Amaç | Leikki Ebeveyn, Leikki Uzman ve Leikki Oyun'un Android sürümüne anlık bildirim iletmek (Leikki Oyun'da yalnız veli açarsa; Firebase ölçümü kapalı); Leikki Uzman üyeliğinin Google Play'de satışı (Google Play Faturalandırma); kişi seçerse Leikki Ebeveyn ve Leikki Uzman'a Google ile giriş |
 | Veri | Google ile girişte bize gelen: ad, e-posta, Google'ın verdiği hesap kimliği ve profil fotoğrafı adresi (kullanılmaz); rehber, takvim ya da Drive izni istenmez; girişte çocuk, aile ya da danışan bilgisi Google'a gitmez. Google'a giden (bildirim): cihazın bildirim anahtarı, bildirim başlığı ve metni (sağlık bilgisi ve davranış ayrıntısı konmaz). Bize gelen (satış): ürün, dönem, yenileme durumu (kart bilgisi bize gelmez). Firebase Analytics kullanılmaz. Leikki Oyun'da veli bildirimi açmadıkça çocuğa bildirim gitmez; çocuğa giden bildirim metni geneldir, ad taşımaz |
 | İlgili kişiler | Ebeveynler, uzmanlar; Leikki Oyun'u kullanan çocuklar (cihazın bildirim anahtarı); bildirim metninde adı geçen çocuklar (bildirim); klinik sahibi uzmanlar (satış) |
 | Konum | Küresel |
@@ -2306,7 +2273,7 @@ Her alt işleyenle yazılı bir veri işleme sözleşmesi yapar ya da sağlayıc
 | Değişiklik | Ne yaparız | Ne zaman |
 |---|---|---|
 | Yeni alt işleyen ya da mevcut bir alt işleyene yeni veri türü veya yeni ülke | (1) Sağlayıcının veri işleme sözleşmesini kabul eder, bağlantısını bu listeye ekleriz; (2) bu listenin yeni sürümünü ve Gizlilik Politikası 10. bölümünü yayımlarız; (3) uygulama içinde "Hizmet sağlayıcı listemiz güncellendi" bildirimi gösteririz; değişiklik özel nitelikli veri içerebilecek kayıtları ya da yeni bir amacı kapsıyorsa onay gerektiren metinlerde yeniden onay isteriz; (4) standart sözleşme imzalandıysa Kurul'a bildirim yaparız | Kullanmaya başlamadan **önce**; Kurul bildirimi imzadan sonra 5 iş günü içinde |
-| Uzmanlar için (Veri İşleme Eki) | Yeni alt işleyen uzmanlara e-postayla ve Leikki Mercek'te duyurulur. Uzman makul gerekçeyle itiraz edebilir; çözüm bulunamazsa sözleşmeyi cezasız sona erdirebilir ve kayıtlarının silinmesini isteyebilir | Kullanmaya başlamadan en az 30 gün önce |
+| Uzmanlar için (Veri İşleme Eki) | Yeni alt işleyen uzmanlara e-postayla ve Leikki Uzman'da duyurulur. Uzman makul gerekçeyle itiraz edebilir; çözüm bulunamazsa sözleşmeyi cezasız sona erdirebilir ve kayıtlarının silinmesini isteyebilir | Kullanmaya başlamadan en az 30 gün önce |
 | Acil değişiklik (güvenlik açığı, sağlayıcının hizmeti aniden kesmesi) | Değişikliği yaparız, sonra yukarıdaki adımları tamamlarız | En geç 7 gün içinde |
 | Alt işleyenin çıkarılması | Listeyi güncelleriz; sağlayıcıdan verinin silindiğini teyit ederiz | Çıkarıldığında |
 
@@ -2324,18 +2291,18 @@ values ('kvkk-basvuru', 'v4', 'KVKK Başvuru Usulü', '{parent,child,clinic,web}
 ## Kısaca
 
 - Kişisel verilerinizle ilgili her talebi bize iletebilirsiniz: bilgi almak, kopyasını istemek, düzeltmek, silmek, itiraz etmek, kimlere aktarıldığını öğrenmek, zararın giderilmesini istemek.
-- **En kolay yol:** uygulamanın içinden **KVKK başvurusu**: Leikki Ebeveyn'de Aile › Hesap › Yasal ve gizlilik, Leikki Mercek (ailelere dönük ekranlarda Leikki Uzman) uygulamasında Hesap › Yasal ve gizlilik. Hesabınıza bağlıdır; kimliğinizi ayrıca kanıtlamanız gerekmez.
+- **En kolay yol:** uygulamanın içinden **KVKK başvurusu**: Leikki Ebeveyn'de Aile › Hesap › Yasal ve gizlilik, Leikki Uzman uygulamasında Hesap › Yasal ve gizlilik. Hesabınıza bağlıdır; kimliğinizi ayrıca kanıtlamanız gerekmez.
 - Diğer yollar: `destek@leikki.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın), `https://leikki.com.tr/destek` sayfasındaki destek formu (konu: "Kişisel veriler (KVKK)"), [ADRES] adresine imzalı dilekçe, KEP. Bu yollar uygulamayı açmadan da çalışır; hesabınızın silinmesini de bu yollarla isteyebilirsiniz.
 - En geç **30 gün** içinde, **ücretsiz** yanıt veririz.
 - Çocuğunuz adına veli olarak başvurabilirsiniz.
 - Uzmanın aileyle ilgili notları gibi kayıtlarda başvurunuzu uzmanın kliniğine yönlendirebiliriz (8. bölüm).
 
-"İşleten": Leikki'yi işleten gerçek kişi; kimlik ve iletişim bilgileri Gizlilik Politikası'nın 1. bölümünde yazılıdır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde "biz", Leikki'yi işleten veri sorumlusunu ([AD SOYAD]) anlatır.
+"İşleten": Leikki'yi işleten gerçek kişi; kimlik ve iletişim bilgileri Gizlilik Politikası'nın 1. bölümünde yazılıdır. "Leikki" ya da "Platform": İşleten tarafından işletilen uygulamaların (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) tümü; tekil ve çoğul kullanım birbirinin yerine geçer. Bu metinde "biz", Leikki'yi işleten veri sorumlusunu ([AD SOYAD]) anlatır.
 
 ## 1. Kimler başvurabilir?
 
 - Leikki Ebeveyn kullanan ebeveynler.
-- Leikki Mercek kullanan uzmanlar.
+- Leikki Uzman kullanan uzmanlar.
 - Leikki Oyun'u oynayan çocuklar adına velileri ya da yasal temsilcileri.
 - Bir uzmanın davet ettiği ama henüz kayıt olmamış ebeveynler.
 - Hesabını silmiş eski kullanıcılar ve bize yazışma yoluyla verisini iletmiş herkes.
@@ -2346,7 +2313,7 @@ Başkası adına başvuru için noter onaylı vekâletname gerekir (velinin çoc
 
 | Yol | Nasıl | Kimlik |
 |---|---|---|
-| **Uygulama içi** (önerilen) | Leikki Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu; Leikki Mercek'te Hesap › Yasal ve gizlilik › KVKK başvurusu. Başvurunuzun durumunu aynı ekranda "Başvurularım" altında görürsünüz | Hesabınızla giriş yapmış olmanız yeterlidir |
+| **Uygulama içi** (önerilen) | Leikki Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu; Leikki Uzman'da Hesap › Yasal ve gizlilik › KVKK başvurusu. Başvurunuzun durumunu aynı ekranda "Başvurularım" altında görürsünüz | Hesabınızla giriş yapmış olmanız yeterlidir |
 | **E-posta** | `destek@leikki.com.tr` (bütün konular için tek adresimiz; konu satırına "KVKK başvurusu" yazmanızı rica ederiz) | Sistemimizde kayıtlı e-posta adresinizden göndermeniz ya da güvenli elektronik imza veya mobil imza kullanmanız gerekir |
 | **Destek formu** | `https://leikki.com.tr/destek` sayfasında konu olarak "Kişisel veriler (KVKK)" seçin; formda sistemimizde kayıtlı e-posta adresinizi yazın | Kayıtlı e-posta adresinize bir doğrulama bağlantısı göndeririz; onayladığınızda başvuruyu almış sayarız (4. bölüm) |
 | **Yazılı** | [ADRES] adresine ıslak imzalı dilekçe; elden, posta ya da noter aracılığıyla | İmza ve 3. bölümdeki bilgiler |
@@ -2363,7 +2330,7 @@ Uygulamaya giremiyorsanız ya da uygulamayı sildiyseniz e-posta, destek formu, 
 - Tebligata esas yerleşim yeri ya da iş yeri adresiniz.
 - Varsa bildirime esas e-posta adresiniz ve telefonunuz.
 - Talebinizin konusu ve varsa belgeleriniz.
-- Hangi uygulamayla ilgili olduğu (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) ve çocuk adına başvuruyorsanız hangi çocuk.
+- Hangi uygulamayla ilgili olduğu (Leikki Ebeveyn, Leikki Oyun, Leikki Uzman) ve çocuk adına başvuruyorsanız hangi çocuk.
 
 Uygulama içi başvuruda adınız ve e-posta adresiniz hesabınızdan gelir.
 
@@ -2385,7 +2352,7 @@ Amacımız verinizi başkasına vermemektir.
 | Verinizin işlenip işlenmediğini öğrenmek; işlenmişse bilgi istemek; amacını ve amaca uygun kullanılıp kullanılmadığını öğrenmek | Hangi verinizi, hangi amaçla, hangi hukuki sebeple işlediğimizi ve ne kadar sakladığımızı yazarız | Gizlilik Politikası ve aydınlatma metinleri |
 | Verinizin bir kopyasını almak | Hesabınıza ait verilerin okunabilir bir dökümünü güvenli bir bağlantıyla göndeririz. Başka kişilere ait veriler (ör. diğer ebeveynin yazdıkları) ayıklanabilir | Bugün uygulamada indirme ekranı yoktur; kopyayı bu sayfadaki yollarla başvurarak istersiniz |
 | Eksik ya da yanlış verinin düzeltilmesi | Düzeltir, sonucunu bildiririz | Profil ve çocuk bilgilerini düzenlemek |
-| Verinin silinmesi ya da yok edilmesi | Şartlar oluşmuşsa siler, sonucunu bildiririz. Kanunen saklamak zorunda olduğumuz kayıtları (ör. ödeme kayıtları) yalnız o amaçla ve süresi kadar tutarız | Hesabımı sil (Leikki Ebeveyn'de Aile › Hesap, Leikki Mercek'te Hesap); mesaj ve kayıtları silmek. Tek bir çocuk profilinin silinmesini ve uygulamayı açamadığınızda hesabınızın silinmesini başvuruyla istersiniz |
+| Verinin silinmesi ya da yok edilmesi | Şartlar oluşmuşsa siler, sonucunu bildiririz. Kanunen saklamak zorunda olduğumuz kayıtları (ör. ödeme kayıtları) yalnız o amaçla ve süresi kadar tutarız | Hesabımı sil (Leikki Ebeveyn'de Aile › Hesap, Leikki Uzman'da Hesap); mesaj ve kayıtları silmek. Tek bir çocuk profilinin silinmesini ve uygulamayı açamadığınızda hesabınızın silinmesini başvuruyla istersiniz |
 | Verinin yurt içinde ya da yurt dışında aktarıldığı kişileri öğrenmek | Alıcıları ve ülkelerini yazarız | Hizmet Sağlayıcılar Listesi ([Hizmet Sağlayıcılar (Alt İşleyenler) Listesi](/yasal/alt-isleyenler)) |
 | Düzeltme ve silmenin, verinin aktarıldığı kişilere bildirilmesi | Verinin aktarıldığı hizmet sağlayıcılara ve gerekiyorsa uzmana bildiririz | — |
 | Yalnız otomatik sistemlerle yapılan bir analizin aleyhinize sonucuna itiraz | İtirazınızı inceleriz. Bugün sizin hakkınızda yalnız otomatik sistemlerle sonuç doğuran bir karar vermiyoruz | — |

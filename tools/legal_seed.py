@@ -93,18 +93,26 @@ def load_titles() -> None:
 
 # Ürün adları tek yerden: metinlerdeki ad değişirse yalnız bu tablonun sağ sütunu değişir (kaynak .md dosyaları aynı kalır).
 # Uzundan kısaya; yalnız büyük harfle başlayan tam sözcük eşleşir (ekler korunur: "Moyo'da"), adres ve bağlantılar etkilenmez.
-# Yeni ad (kullanıcı kararı 28 Aralık 2026): Leikki, Leikki Mercek, Leikki Oyun; ana adres leikki.com.tr.
+# Yeni ad (kullanıcı kararı 28 Aralık 2026): Leikki, Leikki Uzman, Leikki Oyun; ana adres leikki.com.tr.
+# Uzman uygulamasının adı "Leikki Mercek" değil "Leikki Uzman" (Oguz, 28 Aralık 2026). "Moyo Mercek Uzman Hizmet
+# Sözleşmesi" gibi yerlerde "Uzman" iki kez yazılmasın diye uzun kalıp önce gelir.
 URUN_ADLARI = [
-    ('Moyo Mercek', 'Leikki Mercek'),
+    ('Moyo Mercek Uzman', 'Leikki Uzman'),
+    ('Moyo Mercek', 'Leikki Uzman'),
     ('Moyo Ebeveyn', 'Leikki Ebeveyn'),
     ('Moyo Oyun', 'Leikki Oyun'),
     ('Moyo', 'Leikki'),
 ]
 # Yalın adın ünlü uyumu değişince kesme işaretinden sonraki ek de değişir ("Moyo'nun" → "Leikki'nin").
-# Ekli adların (Mercek, Oyun, Ebeveyn) ekleri aynı kalır. Tabloda olmayan bir ek çıkarsa üretim durur.
+# Ekli adlardan Oyun ve Ebeveyn'in ekleri aynı kalır; "Moyo Mercek" → "Leikki Uzman"da son ses ve ünlü değişir
+# ("Mercek'te" → "Uzman'da"). Tabloda olmayan bir ek çıkarsa üretim durur.
 EK_UYUMU = {
     'yu': 'yi', 'nun': 'nin', 'daki': 'deki', 'ya': 'ye', 'da': 'de', 'dan': 'den',
     'yla': 'yle', 'nu': 'ni', 'dur': 'dir', 'yken': 'yken', 'ydu': 'ydi',
+}
+UZMAN_EK = {
+    'te': 'da', 'ten': 'dan', 'teki': 'daki', 'tekiler': 'dakiler', 'e': 'a', 'i': 'ı', 'in': 'ın', 'ini': 'ını',
+    'ine': 'ına', 'inde': 'ında', 'inden': 'ından', 'le': 'la', 'tir': 'dır', 'li': 'lı',
 }
 _AD_RE = re.compile(r"(?<![\w/.@-])(" + '|'.join(re.escape(a) for a, _ in URUN_ADLARI) + r")(?![\w@-]|\.[a-z])(?:(['’])(\w+))?")
 _AD = dict(URUN_ADLARI)
@@ -119,7 +127,11 @@ def _ad(m: 're.Match[str]') -> str:
     yeni = _AD[eski]
     if not kesme:
         return yeni
-    if ' ' not in eski and eski != yeni:
+    if eski in ('Moyo Mercek', 'Moyo Mercek Uzman'):
+        if ek not in UZMAN_EK:
+            raise SystemExit(f'ek uyumu tabloda yok: {eski}{kesme}{ek}')
+        ek = UZMAN_EK[ek]
+    elif ' ' not in eski and eski != yeni:
         if ek not in EK_UYUMU:
             raise SystemExit(f'ek uyumu tabloda yok: {eski}{kesme}{ek}')
         ek = EK_UYUMU[ek]

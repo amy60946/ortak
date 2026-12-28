@@ -8,7 +8,7 @@
 > 12 Aralık 2026: Android sürümü için Google (G) alıcısı, tanıtım sitesi ziyaretçisi (Z) ve K16 tanıtım sitesi ölçümü eklendi (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/46-veri-envanteri.md). Sürüm v1 kaldı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (`supabase/proposed/20261214120000_push_without_expo.sql`); X alıcısı çıktı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v1 kaldı.
 > 28 Aralık 2026: son hizalama (rapor 2026-12-28): "Verimi indir" ekranı iki uygulamada da yok (T2); K7'den takip planı, ders ve ebeveyn eğitimi (Açık Rıza Metinleri 1.1 ile aynı kapsam); K9 ve `clinician_verifications`: belge yükleme Moyo Mercek'ten koddan çıktı; takvim ve oda tablolarına "kullanılmıyor" notu.
-> 28 Aralık 2026 (üçüncü tur): K13'e iki adımlı doğrulama kayıtları ve uzman erişim kaydı; 2. bölüm tedbirleri; Ek A'ya `account_mfa_recovery`, `clinic_access_log`, `clinic_open_grants` (Oguz, son rapor Karar 4; `sozlesme/uzman-guvenligi.md`; öneri SQL'leri uygulanmadı).
+> 28 Aralık 2026 (üçüncü tur): K13'e iki adımlı doğrulama kayıtları ve uzman erişim kaydı; 2. bölüm tedbirleri; Ek A'ya `account_mfa_recovery`, `clinic_access_log`, `clinic_open_grants` (Oguz, son rapor Karar 4; `sozlesme/uzman-guvenligi.md`; öneri SQL'leri uygulanmadı). Tanışmadaki rızaya bağlı sorular ilk mağaza sürümünde yok (Oguz, 28 Aralık 2026: mağaza etiketine Sağlık eklenmez; sıklık soruları sonraki sürümde `tanisma-yanitlari-v2` ile gelir, taslak `hukuk/taslak-tanisma-yanitlari-v2.md`; "hangi uzmanla çalışıyor" sorusu kalıcı olarak kalktı).
 
 ## Kısaca
 
@@ -80,7 +80,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `messages` | K5 | medya `mail` kovasında |
 | `abc_events` | K6 | ses `abc` kovasında; isteğe bağlı uzman hedefi (`goal_id`, 3 Kasım 2026) |
 | `intake_answers` | K2, K6 | tanışma yanıtları (aile ve çocuk; hazır seçenek anahtarları, serbest metin yok): hedefler, düzen, çalışılan uzmanlar, haftalık gözlem soruları (günlük davranış maddeleri dahil); özel nitelikli veri içerebilir. Tanı/ilaç soruları ve açık rıza `saglik-yanit-v1` 14 Kasım 2026'da kalktı, var olan yanıtlar silindi; `consent_version` sütunu doldurulmuyor. Kişi bazlı yanıtları panelde yalnız owner görür (`admin_intake`), toplamlar kimliksiz |
-| `intake_consents` | K14 | tanışmadaki dokuz sorunun açık rıza defteri: ebeveyn, çocuk, onay / geri alma, zaman, gösterilen metnin sürümü, platform; hesapla ya da çocukla birlikte silinir; geri alınca dokuz yanıt (`intake_answers`) silinir; `20261224200000_intake_consent.sql`, uygulandı 25 Aralık 2026 |
+| `intake_consents` | K14 | tanışmadaki dokuz sorunun açık rıza defteri: ebeveyn, çocuk, onay / geri alma, zaman, gösterilen metnin sürümü, platform; hesapla ya da çocukla birlikte silinir; geri alınca dokuz yanıt (`intake_answers`) silinir; `20261224200000_intake_consent.sql`, uygulandı 25 Aralık 2026; **28 Aralık 2026: ilk sürümde kullanılmıyor** (sorular sorulmaz; sıklık soruları sonraki sürümde `tanisma-yanitlari-v2` ile, uzman sorusu kalıcı olarak kalktı) |
 | `parent_assignments` | K3 | ebeveynin kendi görevleri (kime, zorluk) |
 | `parent_completions` | K3 | ebeveynin "Yaptım" işaretleri |
 | `parent_stone_ledger` | K3 | ebeveynin Güneş Taşı defteri (görev, hediye, ders uygulaması) |

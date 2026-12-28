@@ -48,7 +48,7 @@
 | Terim | Anlamı |
 |---|---|
 | Moyo ya da Platform | İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer (madde 1.1). Bu sözleşmede Moyo'ya ya da Platforma ilişkin hak, yükümlülük ve sorumluluklar onu işleten kişiye (`[AD SOYAD]`) aittir |
-| Moyo Mercek | Platformun uzmanlar için sunduğu iPhone ve iPad uygulaması ve web sürümü (ailelere dönük ekranlarda adı Moyo Uzman) |
+| Moyo Mercek | Platformun uzmanlar için sunduğu iPhone ve iPad uygulaması ve web sürümü |
 | Moyo Ebeveyn | Platformun ebeveynler için sunduğu uygulama |
 | Moyo Oyun | Platformun çocuklar için sunduğu oyun |
 | Klinik | Uzmanın Moyo Mercek'te çalıştığı alan: uzmanın kendi bireysel hesabı ya da bir kliniğin ekip hesabı. Bir uzman birden çok klinikte çalışabilir |

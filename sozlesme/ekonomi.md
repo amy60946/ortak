@@ -381,7 +381,7 @@ Adaya yerleştirme kazanılan toplamla sürer; ödül harcaması ve ceza adadaki
 
 ## 9. Abonelik fiyatları (gerçek para; kullanıcı kararı 20 Kasım 2026)
 
-Coin, XP ve Güneş Taşı paraya bağlı değildir; bu bölüm yalnız App Store aboneliklerinin fiyatıdır. Fiyatlar **KDV dahil**, Türkiye mağazası. Yıllık = aylığın 10 katı (12 ay kullanılır, 10 ay ödenir; **indirim %16,67**, tanıtımda "2 ay ücretsiz").
+Coin, XP ve Güneş Taşı paraya bağlı değildir; bu bölüm yalnız App Store aboneliklerinin fiyatıdır. Fiyatlar **KDV dahil**, Türkiye mağazası. Yıllık = aylığın 10 katı (12 ay kullanılır, 10 ay ödenir; fark %16,67). Tanıtımda **"12 ay, 10 ay fiyatına"** ve yanında yıllık toplam ile aylık karşılığı ("₺X/yıl · ayda ₺Y'ye gelir"); "ücretsiz", "bedava", "indirim" ya da "%17" denmez (Oguz, 28 Aralık 2026; `hukuk/45` 1.5).
 
 | Ürün | App Store ürün kimliği | Aylık | Yıllık | Yıllığın aylık karşılığı |
 |---|---|---|---|---|

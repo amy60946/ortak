@@ -12,7 +12,7 @@
 ## Kısaca
 
 - Kişisel verilerinizle ilgili her talebi bize iletebilirsiniz: bilgi almak, kopyasını istemek, düzeltmek, silmek, itiraz etmek, kimlere aktarıldığını öğrenmek, zararın giderilmesini istemek.
-- **En kolay yol:** uygulamanın içinden **KVKK başvurusu**: Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik, Moyo Mercek (ailelere dönük ekranlarda Moyo Uzman) uygulamasında Hesap › Yasal ve gizlilik. Hesabınıza bağlıdır; kimliğinizi ayrıca kanıtlamanız gerekmez.
+- **En kolay yol:** uygulamanın içinden **KVKK başvurusu**: Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik, Moyo Mercek uygulamasında Hesap › Yasal ve gizlilik. Hesabınıza bağlıdır; kimliğinizi ayrıca kanıtlamanız gerekmez.
 - Diğer yollar: `destek@moyoapp.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın), `https://moyoapp.com.tr/destek` sayfasındaki destek formu (konu: "Kişisel veriler (KVKK)"), [ADRES] adresine imzalı dilekçe, KEP. Bu yollar uygulamayı açmadan da çalışır; hesabınızın silinmesini de bu yollarla isteyebilirsiniz.
 - En geç **30 gün** içinde, **ücretsiz** yanıt veririz.
 - Çocuğunuz adına veli olarak başvurabilirsiniz.

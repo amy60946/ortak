@@ -248,7 +248,7 @@ Güncellenecek metinler (Koordinatör; SQL uygulanınca) — **yapıldı 20 Kas�
 
 Geçiş notu: SQL uygulanıp metinler güncellenene kadar koşullar 7 gün der, ürün 14 gün verir (vaat edilenden fazlası; düşük risk, yine de kısa tutulmalı).
 
-### Q. Yıllık abonelik rozeti "2 ay ücretsiz" (20 Kasım 2026; kullanıcı kararı, kapandı)
+### Q. Yıllık abonelik rozeti "2 ay ücretsiz" (20 Kasım 2026; kullanıcı kararı, kapandı; **28 Aralık 2026: yerine "12 ay, 10 ay fiyatına"**, bkz. AF sonu)
 
 Fiyat kararı (kullanıcı, 20 Kasım 2026; `ekonomi.md` 9): Moyo Premium aylık 349,99 TL, yıllık 3.499,99 TL (aylığın 10 katı, indirim %16,67). Ebeveyn penceresi yıllık rozet için üç seçenek sundu: "10 ay fiyatına 12 ay" (öneri; "ücretsiz" sözcüğü yok), "%16 avantajlı" (önceki yöntem), "2 ay ücretsiz" (koordinatörün önerisi). **Kullanıcı "2 ay ücretsiz"i seçti.**
 
@@ -551,3 +551,13 @@ Kaynaklar: https://business.safety.google/adsprocessorterms/ , https://business.
   - **Karar 9 (sorumluluk tavanı):** `20` 15.4 ve 15.5, `21` §11 T17 metniyle; iki dosyanın avukata notları güncellendi; Kısaca'larda tavan yoktu. `22` 15.3 ve Kısaca'daki tavan kalır.
   - **Karar 2'nin bir parçası:** `10` 4. tablo satır 6 ayracı ("öneriler hedeflerinizi, çocuğun günlük düzenini ve hatırlatma ile tartışma sıklığına verdiğiniz yanıtları kullanır"). Aynı söz `01` ve `20` 16.4'te yoktu. Dokuz soru, `30` §3 ve "bugün öneriler bu yanıtları kullanmaz" cümlelerine dokunulmadı.
   - **Karar 10:** ekibin talep beklemeden bildirimine dair cümle hiçbir metinde yok. `22` 3.4'teki "Platformun kanundan doğan bildirim yükümlülükleri saklıdır" (T23) bir saklı tutma cümlesidir, kaldırılmadı.
+
+**28 Aralık 2026, üçüncü tur (Oguz'un 16.16 yanıtları, koordinatör aktardı; avukat görüşü değildir):**
+- **Karar 2 ve 3, tanışma soruları ve mağaza etiketi:** Oguz App Store etiketine Sağlık eklenmesini istemiyor. Bu yüzden davranış sıklığı soruları ve rızası ilk mağaza sürümünde yok; metinlerden çıktı (`10` tanışma satırı, amaç 6, 7, 7-a, 7-b, 5.9, saklama; `01` 3. ve 9. bölüm; `30` Kısaca ve 3. bölüm; `42` 5-a; `46`; `00`). Sıklık soruları sonraki bir Leikki sürümüyle, `tanisma-yanitlari-v2` metni ve güncel etiketle gelir: taslak `hukuk/taslak-tanisma-yanitlari-v2.md` (yayımlanmaz). "Hangi uzmanla çalışıyor" sorusu kalıcı olarak kalkar (öneri okumuyor, başka amacı yok; KVKK md. 4/2 ölçülülük). Sunucu ve panel değişikliği ayrı dalda, SQL ayrıca onay ister. Sorusuz Leikki'de ve Leikki Uzman'da Health gerekip gerekmediği yeniden araştırılıyor (`Koordinator/arastirmalar/2026-12-28-aktarim-ga-etiket.md`).
+- **12b:** yıllık paket "12 ay, 10 ay fiyatına" (`45` 1.5, `ekonomi.md` 9); Q kararının yerine geçer. Tanıtım sitesindeki "2 ay ücretsiz" rozeti uzman penceresinde.
+- **12d (yanıt gelmedi, önerildiği gibi):** 5651 değerlendirmesi `20` avukata not 7'de: aile ve uzman içeriği herkese açık değil, yer sağlayıcı bildirimi şimdi zorunlu görülmedi. Kaldırma cümlesi `20` 11.4'te zaten var. İletişim sayfası Karar 8'i (telefon) bekler.
+- **11 (yanıt gelmedi):** Apple'a bireysel hesapla; Google Play'de uzman uygulaması dahili testte. Metin değişikliği yok.
+- **Ad:** uzman uygulamasının adı her yerde **Leikki Uzman** ("Leikki Mercek" kullanılmaz). Kaynak .md'ler "Moyo Mercek" yazar; `tools/legal_seed.py` bunu ünlü ve ses uyumuyla çevirir (Mercek'te → Uzman'da, Mercek'in → Uzman'ın). "(ailelere dönük ekranlarda … Uzman)" ayraçları kalktı.
+- **Hata kaydı açılacak:** gizlilik maddesi zaten bu pakette (yayın SQL'i `app_config.app_errors.legal_ready` açar); ek iş yok.
+- **Karar 4 düzeltmesi:** Leikki'de yol Aile › Hesap › İki adımlı doğrulama (parent-app `claude/iki-adimli`), Leikki Uzman'da Hesap › Güvenlik.
+- **Açık:** Karar 1 (yurt dışı aktarım) ve 12a (Google Analytics) için "standart, kolay uygulama" araştırması sürüyor.
