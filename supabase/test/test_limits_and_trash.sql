@@ -1,4 +1,4 @@
--- Kod denemesi, mağaza harcaması, taş düşme, silme kuyruğu (20261228190000_limits_and_trash.sql)
+-- Kod denemesi, mağaza harcaması, taş düşme, silme kuyruğu (20261228191000_limits_and_trash.sql)
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;

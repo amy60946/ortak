@@ -143,7 +143,7 @@ Kod biçimi:
 | `adjust` | Elle düzeltme | Kısıtta var; **yazan fonksiyon yok** (yalnız service role) | ± | — |
 | `welcome` | Hoş geldin coini (coin kuralının tek istisnası; `ekonomi.md` §2.4). Öneri `20261024100000_welcome_coins_first_reward`, uygulandı 24 Ekim 2026. | `claim_welcome_coins()` (oyun, ilk beslemede) | + (20) | `welcome` (çocuk başına tek satır) |
 
-`spend_coins` hata kodları (`error`): `null` (başarılı), `unknown_item`, `not_enough_coins`, `level_locked` (`20261019020000_server_rules`, uygulandı 19 Ekim), `tx_mismatch` (aynı `p_tx` başka ürün ya da adetle; öneri `20261228190000`; oyunda genel red).
+`spend_coins` hata kodları (`error`): `null` (başarılı), `unknown_item`, `not_enough_coins`, `level_locked` (`20261019020000_server_rules`, uygulandı 19 Ekim), `tx_mismatch` (aynı `p_tx` başka ürün ya da adetle; öneri `20261228191000`; oyunda genel red).
 `claim_welcome_coins` hata kodları (`error`): `null` (başarılı, 20 coin yazıldı), `already_claimed` (daha önce alındı, yazılmadı). Ekranda gösterim: ParentApp coin geçmişi gösterirse `welcome` = "Hoş geldin hediyesi". Oyun eşlemesi (`ServiceError`): `NotEnoughCoins`, `UnknownItem`, diğerleri `Rejected`; HTTP 0/5xx → `Network` (kuyrukta kalır), 401/403 → `Unauthorized`.
 
 ---

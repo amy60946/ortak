@@ -336,7 +336,7 @@ SQL: `supabase/migrations/20261022100000_codes_15min.sql`, `20261022110000_subsc
 | `child_messages(p_limit default 100)` | O | Sohbet (eskiden yeniye) + `from_name` + `from_avatar` (ebeveyn satırında gönderenin `profiles.avatar`'ı; `migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026) |
 | `sun_stones_spendable(p_child_id)` | P (aile), O (yalnız kendisi) | Harcanabilir bakiye (`child_me.sun_stones_spendable` da). `child_me.sun_stones` = kazanılan (ada), değişmedi |
 | `give_reward(p_child_id, p_reward_id, p_quantity default 1)` | P | `{request_id, balance}` |
-| `deduct_sun_stones(p_child_id, p_amount, p_note, p_request_id?)` | P | `{balance}`; `p_request_id` (uuid, öneri `20261228190000`) aynı isteğin tekrarını ikinci kez düşmez |
+| `deduct_sun_stones(p_child_id, p_amount, p_note, p_request_id?)` | P | `{balance}`; `p_request_id` (uuid, öneri `20261228191000`) aynı isteğin tekrarını ikinci kez düşmez |
 | `request_reward(p_reward_id, p_quantity default 1)` | O | `{request_id, status}` (öneri §12: + `first`; ilk talepte ebeveyn bildirimi `data.first = true`) |
 | `cancel_reward_request(p_request_id)` | O | Bekleyen isteği geri çeker |
 | `decide_reward_request(p_request_id, p_approve, p_note)` | P | `{status, balance}` |
@@ -1306,7 +1306,7 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | `admin_kvkk_request_update` | Sonuçlanmış karar tersine çevrilmez. |
 | Boş gönderilen not | `null` eski notu korur, boş metin siler (`admin_support_update`, `admin_breach_save`). |
 
-**`20261228190000_limits_and_trash.sql`** (test `test_limits_and_trash.sql`, `es_zamanli.sh`; işlevler `verify-doc`, `clinician-verify`, `media-purge`)
+**`20261228191000_limits_and_trash.sql`** (test `test_limits_and_trash.sql`, `es_zamanli.sh`; işlevler `verify-doc`, `clinician-verify`, `media-purge`)
 
 | Ne | Kural |
 |---|---|
