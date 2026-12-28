@@ -1279,7 +1279,7 @@ Davranış, ekran sırası ve açma adımları `uzman-guvenligi.md`. Burada yaln
 
 ## 58. Silinenler listesi ve yedekten dönme (öneri 28 Aralık 2026, uygulanmadı; test `test_deleted_ledger.sql`)
 
-`proposed/20261228170000_deleted_ledger.sql`: hesap (`auth.users`) ve çocuk silinince rastgele kimlik numarası `deleted_ledger`'a yazılır (30 gün; `hukuk/42` "İmha kaydı" sözü). `deleted_ledger_export()` ve `deleted_replay(liste)` yalnız SQL Editor'den. Silme, liste yazılamasa da sürer. Adımlar ve prova `yerel/yedekten-donme.md`, araç `tools/yedek-denemesi/`.
+`proposed/20261228170000_deleted_ledger.sql`: hesap (`auth.users`) ve çocuk silinince rastgele kimlik numarası `deleted_ledger`'a yazılır (30 gün; `hukuk/42` "İmha kaydı" sözü). `deleted_ledger_export()` ve `deleted_replay(liste)` yalnız SQL Editor'den. Dışa alınan her satır özgün silme saatini taşır (`{kind, id, at}`); yeniden silerken `deleted_replay` bu saati `leikki.kept_deleted_at` ayarıyla tetikleyicilere verir, böylece bu listenin ve uzmanın 30 gün salt okunur kayıtlarının (`akislar.md` 37) süresi dönüş gününden değil ilk silmeden sayılır. Saatsiz liste de kabul edilir (süre o an başlar). Silme, liste yazılamasa da sürer. Adımlar ve prova `yerel/yedekten-donme.md`, araç `tools/yedek-denemesi/`.
 
 ## 59. Aileden ayrılma (öneri 28 Aralık 2026, uygulanmadı; test `test_family_leave.sql`)
 

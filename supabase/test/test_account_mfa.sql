@@ -164,6 +164,15 @@ select tst.check(public.my_family_id() is null and public.my_any_family_id() is 
 select tst.check(tst.cnt('public.children') = 0 and tst.cnt('public.abc_events') = 0 and tst.cnt('public.tasks') = 0 and tst.cnt('public.notifications') = 0 and tst.cnt('public.clinic_links') = 0,
   'tek adım: çocuk, davranış kaydı, rutin, bildirim ve uzman paylaşımı görünmez');
 insert into tst.kv select 'a1_sonra', tst.gorunen()::text;
+do $$ declare t text; begin
+  -- yalnız kendi hesap satırları ve herkese açık içerik kalabilir
+  for t in select jsonb_object_keys((select v::jsonb from tst.kv where tst.kv.k = 'a1_sonra')) loop
+    raise notice 'tek adımda ebeveynin gördüğü tablo: %', t;
+    if not exists (select 1 from tst.kv where tst.kv.k = 'd1_sonra' and v::jsonb ? t) and t not in ('profiles') then
+      raise exception 'TEST BAŞARISIZ: tek adımla ebeveyne görünen tablo %', t;
+    end if;
+  end loop;
+end $$;
 select tst.check(tst.hint('select public.my_data_export()') = 'mfa_required', 'tek adım: veri indirilemez');
 select tst.check(tst.hint('select public.parent_setup_complete()') = 'mfa_required', 'tek adım: profil değişmez');
 select tst.check(tst.hint($$select public.account_delete_of('00000000-0000-0000-0000-0000000000a1')$$) is distinct from 'hata yok', 'tek adım: istemci silme işlevini doğrudan çağıramaz');

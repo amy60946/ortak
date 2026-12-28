@@ -6,6 +6,8 @@
 --   Kullanım (yalnız SQL Editor; adımlar yerel/yedekten-donme.md):
 --     dönmeden önce : select public.deleted_ledger_export();          → çıkan metni kopyala
 --     döndükten sonra: select public.deleted_replay('<kopyalanan metin>');
+--   Her satırın özgün silme saati de taşınır: yeniden silinen kaydın süreleri (bu liste ve uzmanın 30 gün salt okunur kayıtları,
+--   20261228190000_clinic_kept_records.sql) dönüş gününden değil ilk silme anından sayılır.
 --   Aile satırı listeye yazılmaz: ebeveyn başka aileye katılınca boş kalan ailesi silinir, dönüşte onu silmek ebeveynin verisini götürürdü.
 -- Önkoşul: account_delete_of ve retention_job_log göçleri. Test: test_deleted_ledger.sql.
 -- =====================================================================
@@ -23,7 +25,9 @@ revoke all on public.deleted_ledger from public, anon, authenticated;
 create or replace function public.deleted_ledger_add()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.deleted_ledger (kind, id) values (tg_argv[0], old.id) on conflict (kind, id) do update set deleted_at = now();
+  insert into public.deleted_ledger (kind, id, deleted_at)
+  values (tg_argv[0], old.id, coalesce(nullif(current_setting('leikki.kept_deleted_at', true), '')::timestamptz, now()))
+  on conflict (kind, id) do update set deleted_at = excluded.deleted_at;
   return null;
 exception when others then
   raise warning 'silinenler listesine yazılamadı: %', sqlerrm;   -- silme hiçbir koşulda durmaz
@@ -37,7 +41,7 @@ create trigger deleted_ledger_child after delete on public.children for each row
 
 create or replace function public.deleted_ledger_export()
 returns jsonb language sql stable security definer set search_path = '' as $$
-  select coalesce(jsonb_agg(jsonb_build_object('kind', kind, 'id', id) order by deleted_at), '[]'::jsonb) from public.deleted_ledger
+  select coalesce(jsonb_agg(jsonb_build_object('kind', kind, 'id', id, 'at', deleted_at) order by deleted_at), '[]'::jsonb) from public.deleted_ledger
 $$;
 revoke execute on function public.deleted_ledger_export() from public, anon, authenticated;
 
@@ -49,7 +53,8 @@ declare
   c integer := 0;
 begin
   if jsonb_typeof(p_rows) is distinct from 'array' then raise exception 'Liste bekleniyor'; end if;
-  for r in select x ->> 'kind' as kind, (x ->> 'id')::uuid as id from jsonb_array_elements(p_rows) x loop
+  for r in select x ->> 'kind' as kind, (x ->> 'id')::uuid as id, least((x ->> 'at')::timestamptz, now()) as at from jsonb_array_elements(p_rows) x loop
+    perform set_config('leikki.kept_deleted_at', coalesce(r.at::text, ''), true);   -- tetikleyiciler özgün silme saatini buradan okur
     if r.kind = 'account' and exists (select 1 from auth.users where id = r.id) then
       perform public.account_delete_of(r.id);
       a := a + 1;
@@ -58,6 +63,7 @@ begin
       if found then c := c + 1; end if;
     end if;
   end loop;
+  perform set_config('leikki.kept_deleted_at', '', true);
   return jsonb_build_object('hesap', a, 'cocuk', c);
 end $$;
 revoke execute on function public.deleted_replay(jsonb) from public, anon, authenticated;
