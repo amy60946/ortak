@@ -20,7 +20,7 @@ Ebeveyn, ailesinden **yalnız kendisi** ayrılır. Öteki ebeveyni çıkarma dü
 | Ona atanmış ebeveyn rutinleri | Atama kalkar, yaptığı günler ailenin geçmişinde kalır |
 | Aileyi kuran ayrılırsa | Kuruculuk (`families.created_by`) kalan en eski ebeveyne geçer |
 | Kalan ebeveyn | Bildirim alır: `parent_left`, "… aileden ayrıldı", "Çocuk kayıtları ve varsa uzman paylaşımı sende sürüyor." `data.profile_id` |
-| Abonelik | Mağaza aboneliği ödeyen **kişiye** bağlıdır. Ödeyen ayrılırsa eski aile ödenmiş dönemin sonuna kadar Premium kalır; sonraki yenileme ayrılanın yeni ailesine yazılır. Ayrılmak aboneliği iptal etmez. Ücretsiz deneme yeniden başlamaz (deneme hesabın onay tarihinden sayılır) |
+| Abonelik (yalnız sunucu kuralı; Leikki 8 Aralık 2026'dan beri ücretsiz, ekranda geçmez) | Mağaza aboneliği ödeyen **kişiye** bağlıdır. Ödeyen ayrılırsa eski aile ödenmiş dönemin sonuna kadar Premium kalır; sonraki yenileme ayrılanın yeni ailesine yazılır. Ayrılmak aboneliği iptal etmez. Ücretsiz deneme yeniden başlamaz (deneme hesabın onay tarihinden sayılır) |
 | İki adımlı doğrulama | Açıksa kod girilmeden ayrılamaz (`mfa_required`, `uzman-guvenligi.md`) |
 
 ## 2. Sunucu
@@ -29,20 +29,22 @@ Ebeveyn, ailesinden **yalnız kendisi** ayrılır. Öteki ebeveyni çıkarma dü
 
 | Ret | Kod / ipucu | Ekranda |
 |---|---|---|
-| Tek ebeveyn | `P0001` / `last_parent` | "Ailedeki tek ebeveyn sensin, bu yüzden ayrılamazsın." + "Hesabını silmek istersen: Ayarlar › Hesabı sil" |
+| Tek ebeveyn | `P0001` / `last_parent` | "Ailedeki tek ebeveyn sensin, bu yüzden ayrılamazsın." + "Leikki'yi bırakmak istersen hesabını silebilirsin." + "Hesabımı sil" bağlantısı |
 | Kod girilmemiş | `42501` / `mfa_required` | kod ekranı |
-| İşlev yok | `PGRST202` | düğme gösterilmez |
+| İşlev yok | `PGRST202` | genel hata metni; bu duruma düşülmez, çünkü ekran SQL uygulanmadan yayımlanmaz (bölüm 5) |
 
 Ölçüm: sunucu `family.left` olayını yazar (kişisel veri yok). Aynı dosya `account_delete_of` işlevine aile kilidi ekler: bir ebeveyn ayrılırken öteki hesabını silerse çocuklar ebeveynsiz kalmaz.
 
 ## 3. Ekran (Leikki: iPhone, iPad, Android, web)
 
-Yer: Ayarlar › Aile (ebeveynlerin listelendiği yer), en altta "Aileden ayrıl". Yalnız ailede ikinci bir ebeveyn varken görünür.
+Yapıldı: parent-app `claude/aileden-ayril` (19faaf2, 28 Aralık 2026), yayımlanmadı.
+
+Yer: Aile › Hesap › Hesabı yönet, "Aileden ayrıl". Yalnız ailede ikinci bir ebeveyn varken görünür.
 
 1. Dokununca onay ekranı. "Vazgeç" öndedir, "Aileden ayrıl" kırmızı metin düğmesidir. Ad yazdırma ya da şifre sorma yok: işlem yeni davetle geri alınabilir.
-2. Uzman paylaşımı varsa ve durdurmak istiyorsa ayrılmadan önce paylaşım ekranına bağlantı; ayrıldıktan sonra durduramaz. "Önce verilerimi indir" bağlantısı (ayrıldıktan sonra indirilen dosyada eski ailenin kaydı olmaz).
-3. Aile Premium ise abonelik cümlesi ve "Aboneliği yönet" bağlantısı.
-4. Başarılı olunca uygulama yereldeki aile verisini, önbelleği, zamanlanmış yerel bildirimleri ve seçili çocuğu temizler, profili yeniden okur, "çocuk ekle / aileye katıl" başlangıcına döner.
+2. Uzman paylaşımı varsa ve durdurmak istiyorsa ayrılmadan önce paylaşım ekranına bağlantı; ayrıldıktan sonra durduramaz.
+3. Abonelik cümlesi ve veri indirme bağlantısı yoktur: uygulamada abonelik kalmadı; verisinin kopyasını isteyen uygulamadaki başvuru formunu kullanır ("Verilerimin bir kopyasını almak"). Ayrıldıktan sonra verilen dosyada eski ailenin kaydı olmaz.
+4. Başarılı olunca uygulama yereldeki aile verisini, önbelleği, zamanlanmış seans hatırlatmalarını ve seçili çocuğu temizler, profili yeniden okur, "çocuk ekle / aileye katıl" başlangıcına döner. **19faaf2'de eksik:** telefonda kurulu seans hatırlatmaları ayrılınca silinmiyor (`leaveFamily` randevuları yeniden okutmuyor), uygulama yeniden öne gelene kadar çalabilir; `leaveFamily` sonunda `refreshSessions()` ya da `cancelSessionReminderSync()` çağrılmalı.
 5. Ağ hatasında hiçbir şey değişmemiş sayılmaz: profil yeniden okunur, `family_id` değişmişse işlem olmuştur.
 
 | Yer | Metin |
@@ -51,7 +53,6 @@ Yer: Ayarlar › Aile (ebeveynlerin listelendiği yer), en altta "Aileden ayrıl
 | Onay başlığı | Bu aileden ayrılmak istiyor musun? |
 | Onay metni | Çocukların kayıtlarını, rutinlerini ve bildirimlerini artık görmezsin. Kayıtlar silinmez, ailedeki diğer ebeveynde kalır. Hesabın açık kalır. |
 | Uzman varsa | Uzman paylaşımı sürer ve diğer ebeveyn yönetir. Durdurmak istersen ayrılmadan önce yap. |
-| Premium varsa | Aboneliği sen ödüyorsan ayrılmak aboneliği iptal etmez. İptali mağazadaki abonelik ayarlarından yapabilirsin. |
 | Geri dönüş | Fikrini değiştirirsen diğer ebeveynin göndereceği yeni davet koduyla geri katılabilirsin. |
 | Sonuç | Aileden ayrıldın. Yeni bir başlangıç yapabilir ya da davet koduyla bir aileye katılabilirsin. |
 
@@ -59,4 +60,9 @@ Eski sürümler: düğme yoktur; aynı hesabın eski sürümlü öteki cihazı b
 
 ## 4. Denenecekler
 
-İki ebeveynden kuran ve davetle katılan ayrı ayrı; tek ebeveyn; iki cihaz açıkken ayrılma; çevrimdışı deneme; uzman paylaşımı ve seans takvimi; Leikki Oyun'da çocuğun oturumu; Premium aile; geri katılma; dört platform.
+İki ebeveynden kuran ve davetle katılan ayrı ayrı; tek ebeveyn; iki cihaz açıkken ayrılma; çevrimdışı deneme; uzman paylaşımı ve seans takvimi; Leikki Oyun'da çocuğun oturumu; telefonda kurulu seans hatırlatmasının kalkması; geri katılma; dört platform.
+
+## 5. Açma sırası
+
+1. `20261228180000_family_leave.sql` uygulanır (Oguz'un ayrı onayıyla). Düğmesi olmayan sürümlerde hiçbir şey değişmez.
+2. Ekranı taşıyan sürüm (`claude/aileden-ayril`) ancak bundan sonra yayımlanır; bayrak yoktur.

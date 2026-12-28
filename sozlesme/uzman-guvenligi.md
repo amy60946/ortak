@@ -121,12 +121,15 @@ Ek bir şey gerekmez: inceleme hesapları iki adımlı doğrulamayı açmaz, şi
 
 ## 6. Açma sırası
 
+`account_mfa` mağaza incelemesinden **önce** açılır: Apple ve Google'ın gördüğü sürümde ayar yerinde ve denenmiş olur.
+
 1. İki SQL uygulanır. Giriş davranışı değişmez; erişim kaydının değişiklik ve dosya açma satırları yazılmaya, Mercek'in yeni sürümünde otomatik kilit çalışmaya başlar.
-2. Leikki ve Mercek'in yeni sürümleri dört platformda çıkar (bayrak kapalıyken ayar görünmez).
+2. Leikki ve Mercek'in kod ekranını taşıyan yeni sürümleri TestFlight'a, Play dahili testine ve web'e çıkar (bayrak kapalıyken ayar görünmez).
 3. `account_mfa` yalnız ekibin deneme uzmanına ve deneme ebeveynine açılır (`admin_set_user_flag`); dört platformda açma, girişte kod, kurtarma, kapatma denenir. `clinic_access_required` aynı deneme uzmanında denenir.
-4. Panelden `app.parent` ve `app.clinic` `min_version` yeni sürüme çekilir. **Bu adım atlanmaz:** eski sürüm kod ekranını bilmez; doğrulamayı açan kişi eski sürümlü öteki cihazında boş aile ya da klinik görür. Eski sürüm dosya açmayı da bildirmez.
+4. Panelden `app.parent` ve `app.clinic` `min_version` bu yeni sürüme çekilir. **Bu adım atlanmaz:** eski sürüm kod ekranını bilmez; doğrulamayı açan kişi eski sürümlü öteki cihazında boş aile ya da klinik görür. Eski sürüm dosya açmayı da bildirmez.
 5. `account_mfa` herkese açılır (ayar görünür olur, kimse zorlanmaz).
 6. `clinic_access_required` herkese açılır: bundan sonra kayıtsız okuma kalmaz.
+7. İki uygulama mağaza incelemesine ancak bundan sonra ve Oguz'un açık onayıyla gider. Mağaza taslağına bağlı derleme 2. adımdaki ya da daha yeni bir sürümdür; eskisi `min_version` yüzünden "güncelle" ekranında kalır.
 
 **Geri alma:** bayrak kapatılır; SQL geri alınmaz. `account_mfa` kapatılırsa doğrulaması olanlar da yalnız şifreyle girer. Bayrak herkese açıkken kişiye özel "kapalı" kaydı kapıyı açmaz.
 
