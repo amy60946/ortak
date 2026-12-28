@@ -151,14 +151,14 @@ Benchmark: gruplama [Sentry](https://docs.sentry.io/concepts/data-management/eve
 **Açma sırası:** (1) SQL çalışır. (2) Moyo ve Moyo Mercek'in gönderen sürümü yayımlanır. (3) Gizlilik metninin hata kaydı maddesi yayımlanır; yayın SQL'i `app_config.app_errors.legal_ready` = true yazar. (4) Panel → Ayarlar → Bayraklar → `app_errors` açılır. (3) olmadan sunucu bayrağı reddeder (hint `legal_pending`), kişiye özel istisna da açılamaz.
 **Saklama:** en çok 90 gün (`app_errors_prune()`, her gece; 89 günü dolan silinir). Uzatmak metin değişikliği ister.
 
-### Uzman güvenliği (öneri `proposed/20261228150000_clinician_mfa.sql`, `proposed/20261228160000_clinic_access_log.sql`, 28 Aralık 2026; uygulanmadı; ayrıntı `uzman-guvenligi.md`)
+### Hesap güvenliği (öneri `proposed/20261228150000_account_mfa.sql`, `proposed/20261228160000_clinic_access_log.sql`, 28 Aralık 2026; uygulanmadı; ayrıntı `uzman-guvenligi.md`)
 
 | RPC | Rol | Ne |
 |---|---|---|
-| `admin_clinician_mfa_reset(user, reason)` | owner, support | Telefonunu ve kurtarma kodlarını kaybeden uzmanın doğrulamasını ve oturumlarını siler. Panel, kimlik denetiminin iki kanıtı (`uzman-guvenligi.md` 4) işaretlenmeden uygulamaz ve hangi kanıtın alındığını gerekçeye ekler. Denetim: `clinician.mfa_reset` |
+| `admin_account_mfa_reset(user, reason)` | owner, support | Telefonunu ve kurtarma kodlarını kaybeden uzmanın ya da ebeveynin iki adımlı doğrulamasını ve oturumlarını siler. Panel, kimlik denetiminin iki kanıtı (`uzman-guvenligi.md` 4) işaretlenmeden uygulamaz ve hangi kanıtın alındığını gerekçeye ekler. Doğrulaması olmayan hesapta ve yöneticide reddeder. Denetim: `account.mfa_reset` |
 | `admin_clinic_access(reason, child, clinician, days 1..1830)` | owner | Uzman erişim kaydı: `at, clinician_id, clinician, clinic, child_id, action, area, n, platform`; en çok 1000 satır, en yeni üstte. Çocuk ya da uzman zorunlu. Bakış da denetim kaydına yazılır: `clinic_access.view` |
 
-Bayraklar (Panel › Özellikler): `clinician_mfa`, `clinic_access_required`. İkisi de kapalı gelir; açma sırası `uzman-guvenligi.md` 6 (önce `app.clinic` `min_version`).
+Bayraklar (Panel › Özellikler): `account_mfa` (iki uygulamada isteğe bağlı ayarı gösterir), `clinic_access_required`. İkisi de kapalı gelir; açma sırası `uzman-guvenligi.md` 6 (önce `app.parent` ve `app.clinic` `min_version`).
 
 ## Uygulamaların okuması: `client_config(app)`
 

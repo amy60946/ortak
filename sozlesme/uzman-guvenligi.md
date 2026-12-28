@@ -1,53 +1,72 @@
-# Leikki Mercek: uzman hesabının güvenliği
+# Hesap güvenliği: iki adımlı doğrulama, otomatik kilit, uzman erişim kaydı
 
-> 28 Aralık 2026, kullanıcı kararı ("Basla", paket 2): Mercek girişine ikinci adım, otomatik kilit ve uzman erişim kaydı. Sunucu tarafı öneri olarak hazır, **uygulanmadı**; iki bayrak da kapalı gelir. Yayın ve SQL ayrıca kullanıcı onayı ister.
-> SQL: `supabase/proposed/20261228150000_clinician_mfa.sql`, `supabase/proposed/20261228160000_clinic_access_log.sql`. Testler: `test_clinician_mfa.sql`, `test_clinic_access_log.sql`.
+> 28 Aralık 2026, kullanıcı kararları: "Basla" (paket 2); "İki adımlı doğrulama entegre edilebilir, leikki mercek ve leikki için ancak hesap ayarlarında aktif edilme süreci olsun"; erişim kaydı: "aç". Sunucu tarafı öneri olarak hazır, **uygulanmadı**. Yayın ve SQL ayrıca kullanıcı onayı ister.
+> SQL: `supabase/proposed/20261228150000_account_mfa.sql`, `supabase/proposed/20261228160000_clinic_access_log.sql`. Testler: `test_account_mfa.sql`, `test_clinic_access_log.sql`.
 
-Kapsam yalnız Leikki Mercek (iPhone, iPad, Android, web). Leikki ve Leikki Oyun girişleri değişmez.
+| Bölüm | Leikki (ebeveyn) | Leikki Mercek (uzman) | Leikki Oyun |
+|---|---|---|---|
+| 1. İki adımlı doğrulama (isteğe bağlı) | var | var | yok |
+| 2. Otomatik kilit | yok | var | yok |
+| 3. Erişim kaydı | yok | var | yok |
 
-## 1. İkinci adım
+iPhone, iPad, Android ve web aynı kuralı izler.
 
-Uzman her zamanki gibi girer (şifre, Google ya da Apple), sonra telefonundaki doğrulama uygulamasının 6 haneli kodunu yazar (Supabase TOTP). Kod yalnız **yeni girişte** sorulur; uygulama açık kaldıkça ya da yeniden açılınca sorulmaz. "Bu cihazda 30 gün sorma" seçeneği yoktur.
+## 1. İki adımlı doğrulama (isteğe bağlı)
 
-**Kural sunucudadır.** Bayrak `clinician_mfa` açıkken ikinci adımı geçmemiş oturumda `my_clinic_id()` boş döner ve `clinic_link_visible()` kapalıdır: danışan, not, davet, takvim, mesaj, ses dosyası ve Mercek bildirimleri okunamaz, yazılamaz. Uygulamadaki ekran yalnız yol gösterir.
+Kullanıcı Hesap › Güvenlik'ten **kendisi açar**. Açan kişi yeni girişte şifresinden (ya da Google / Apple'dan) sonra telefonundaki doğrulama uygulamasının 6 haneli kodunu yazar (Supabase TOTP). Açmayan bugünkü gibi girer; girişte kurulum ekranı, hatırlatma ya da zorlama yoktur. Kod yalnız **yeni girişte** sorulur; uygulama açık kaldıkça ya da yeniden açılınca sorulmaz. "Bu cihazda 30 gün sorma" seçeneği yoktur.
+
+**Kural sunucudadır** ve kişinin kendi doğrulamasına bağlıdır: doğrulanmış kaydı olan hesabın ikinci adımı geçmemiş oturumunda
+- uzman için `my_clinic_id()` boş döner, `clinic_link_visible()` kapalıdır: danışan, not, davet, takvim, mesaj, ses dosyası okunamaz, yazılamaz;
+- ebeveyn için `my_family_id()` ve `my_any_family_id()` boş döner: çocuk, rutin, davranış kaydı, uzman paylaşımı, fotoğraf okunamaz, yazılamaz; başka aileye katılma, aileden ayrılma ve profil değişikliği de kapalıdır;
+- ikisinde de bildirimler okunmaz, veri indirilemez, hesap silinemez.
+
+Doğrulaması olmayan hesap, aynı ailedeki öteki ebeveyn ve çocuğun cihazı etkilenmez. Uygulamadaki ekran yalnız yol gösterir.
+
+**Bayrak `account_mfa` (kapalı gelir)** özelliği iki uygulamada birden açar: kapalıyken ayar görünmez, kural çalışmaz. Kod soran sürümler yayınlanmadan açılmaz: aynı hesabı eski sürümde kullanan kişi boş ekran görür. Panel yöneticisinin panel doğrulaması aynı hesapta durduğundan yönetici, bayrak açılınca Leikki ve Mercek'te de kodla girer.
 
 | İşlev | Kim | Ne |
 |---|---|---|
-| `clinician_mfa_state()` | giriş yapmış uzman | `{required, ok, aal2, recovery_left}` |
-| `clinician_mfa_recovery_create()` | ikinci adımı geçmiş uzman | 8 tek kullanımlık kurtarma kodu; yalnız bu yanıtta görünür, eskileri geçersiz olur |
-| `clinician_mfa_recover(p_code)` | yalnız birinci adımı geçmiş uzman | Kod doğruysa `{ok:true}`: eski doğrulama ve **bütün oturumlar** silinir. Yanlışsa HTTP 400, çok denemede 429 (15 dakika) |
-| `admin_clinician_mfa_reset(p_user, p_reason)` | panel: owner, support | Madde 4; denetim kaydı `clinician.mfa_reset` |
-| `clinician_mfa_review_set` / `_off` | yalnız SQL Editor | Madde 5 |
+| `account_mfa_state()` | giriş yapmış uzman ya da ebeveyn | `{available, enabled, ok, aal2, recovery_left}` |
+| `account_mfa_recovery_create()` | doğrulaması açık, kodu girmiş kişi | 8 tek kullanımlık kurtarma kodu; yalnız bu yanıtta görünür, eskileri geçersiz olur |
+| `account_mfa_recover(p_code)` | doğrulaması açık, yalnız birinci adımı geçmiş kişi | Kod doğruysa `{ok:true}`: doğrulama **kapanır**, kalan kodlar ve **bütün oturumlar** silinir. Yanlışsa HTTP 400, çok denemede 429 (15 dakika) |
+| `admin_account_mfa_reset(p_user, p_reason)` | panel: owner, support | Madde 4; denetim kaydı `account.mfa_reset` |
+
+`available`: ayar gösterilsin mi (bayrak). `enabled`: kişinin doğrulanmış kaydı var mı. `ok`: kayıtlara geçilebilir mi; doğrulaması olmayanda hep `true`. İkinci adım isteyen ret: HTTP 403, `42501`, ipucu `mfa_required`. Yönetici hesabında kurtarma kodu yoktur (ipucu `admin_account`).
 
 ### Uygulamadaki sıra
 
-1. Oturum açılınca, `ConfigGate`'ten sonra ve `NotificationsProvider` / `WorkspaceProvider`'dan **önce** `clinician_mfa_state()` sorulur. `ok:false` iken başka klinik çağrısı yapılmaz: boş dönen alan "kliniğin yok" sanılıp yeni klinik açtırılmamalıdır.
-2. İşlev bulunamazsa (SQL henüz yok) bugünkü akış sürer. Ağ hatasında "Tekrar dene" gösterilir; hata durumunda panel açılmaz.
-3. `ok:false` ise `mfa.listFactors()`:
-   - Doğrulanmış kayıt **var** → kod ekranı: `mfa.challengeAndVerify({factorId, code})`.
-   - Kayıt **yok** → kurulum ekranı. Önce yarım kalmış (doğrulanmamış) TOTP kayıtları `mfa.unenroll` ile silinir, sonra `mfa.enroll({factorType:'totp', issuer:'Leikki Mercek'})`. Aynı telefonda kurulum yapan uzman için `totp.uri` "Doğrulama uygulamasında aç" düğmesiyle açılır; kare kod ikinci cihaz içindir; `totp.secret` kopyalanabilir.
-   - Kurulum bitince `clinician_mfa_recovery_create()`; kodlar "Kaydettim" denmeden kapanmaz. Kodlar kayda, hata bildirimine ya da ölçüme yazılmaz.
-4. Doğrulama başarılıysa oturum yenilenir ve panel açılır. Supabase o hesabın ikinci adımı geçmemiş öteki oturumlarını kapatır.
-5. **Şifre ve e-posta değişikliği:** doğrulaması olan hesapta Supabase ikinci adımsız değişikliği `insufficient_aal` ile reddeder. "Şifremi unuttum" bağlantısıyla gelen uzman **önce kodu**, sonra yeni şifreyi girer (`recovery`, `passwordChange` ekranlarından önce kod ekranı).
+1. Oturum açılınca, aile ya da klinik verisi okunmadan **önce** `account_mfa_state()` sorulur. `ok:false` iken başka çağrı yapılmaz: boş dönen aile ya da klinik "yok" sanılıp kurulum ekranı ya da yeni klinik açtırılmamalıdır.
+2. İşlev bulunamazsa (SQL henüz yok) bugünkü akış sürer. Ağ hatasında "Tekrar dene" gösterilir; hata durumunda kayıtlar açılmaz.
+3. `ok:false` ise `mfa.listFactors()` → doğrulanmış kayıtla kod ekranı: `mfa.challengeAndVerify({factorId, code})`. Ekranda "Doğrulama uygulamama erişemiyorum" ve "Çıkış yap" vardır.
+4. Doğrulama başarılıysa oturum yenilenir ve uygulama açılır. Supabase o hesabın ikinci adımı geçmemiş öteki oturumlarını kapatır.
+5. **Şifre ve e-posta değişikliği:** doğrulaması olan hesapta Supabase ikinci adımsız değişikliği `insufficient_aal` ile reddeder. "Şifremi unuttum" bağlantısıyla gelen kişi **önce kodu**, sonra yeni şifreyi girer.
 6. **Şifre yeniden sorulan yerler:**
    - **Hesap › Şifre değiştir:** mevcut şifre ayrı, saklanmayan bir oturumla denetlenir; ana oturum birinci adıma düşmez. Sunucu `insufficient_aal` dönerse kod aynı formda istenir. Koşul: Supabase'de "Secure password change" kapalı kalır (`akislar.md` 31); açılırsa 24 saatten eski oturumda şifre değişmez.
-   - **Hesap silme:** silme yakın tarihli giriş aradığı için oturum yenilenir ve birinci adıma düşer. Doğrulaması olan uzmandan kod **aynı pencerede, silmeden önce** istenir (`verifyCode`, sonra `delete_account`). Sunucu ikinci adımsız silmeyi reddeder (42501, ipucu `mfa_required`): silme geri alınamaz, yalnız şifreyi ele geçiren biri yapamamalı. Vazgeçilirse kapı, pencere kapanınca kodu ister.
-7. Hesap › Güvenlik: durum, ikinci bir doğrulama uygulaması ekleme (telefon değişimine en kolay hazırlık), kurtarma kodlarını yenileme. Son doğrulama kaldırılamaz (bayrak açıkken).
+   - **Hesap silme:** silme yakın tarihli giriş aradığı için oturum yenilenir ve birinci adıma düşer. Doğrulaması olan kişiden kod **aynı pencerede, silmeden önce** istenir. Sunucu ikinci adımsız silmeyi reddeder: silme geri alınamaz, yalnız şifreyi ele geçiren biri yapamamalı. Vazgeçilirse kapı, pencere kapanınca kodu ister.
+
+### Hesap › Güvenlik ekranı (iki uygulama)
+
+Satır yalnız `available` ya da `enabled` doğruysa görünür.
+
+- **Kapalıyken:** kısa açıklama ve "Aç". Önce yarım kalmış (doğrulanmamış) TOTP kayıtları `mfa.unenroll` ile silinir, sonra `mfa.enroll({factorType:'totp', issuer:'Leikki'` ya da `'Leikki Mercek'})`. Aynı telefonda kuran için `totp.uri` "Doğrulama uygulamasında aç" düğmesiyle açılır; kare kod ikinci cihaz içindir; `totp.secret` kopyalanabilir. İlk kod doğrulanınca `account_mfa_recovery_create()`; kodlar "Kaydettim" denmeden kapanmaz. Kodlar kayda, hata bildirimine ya da ölçüme yazılmaz.
+- **Açıkken:** durum, ikinci bir doğrulama uygulaması ekleme (telefon değişimine en kolay hazırlık), kurtarma kodlarını yenileme (kalan sayı `recovery_left`), "Kapat". Kapatma onay ister ve `mfa.unenroll` ile yapılır (oturum ikinci adımı geçmiş olmalı); hemen ardından `account_mfa_state()` çağrılır, sunucu kalan kurtarma kodlarını siler.
 
 ### Ekran metni (taslak)
 
-| Yer | Metin |
-|---|---|
-| Kurulum başlığı | Çocuk kayıtlarını koruyalım |
-| Kurulum açıklaması | Girişte şifrenden sonra telefonundaki doğrulama uygulamasından 6 haneli bir kod isteyeceğiz. Şifren başkasının eline geçse bile danışanlarının kayıtları kapalı kalır. |
-| Uygulaması yoksa | Telefonunda doğrulama uygulaması yoksa: iPhone'da Parolalar uygulaması bu işi yapar. Android'de Google Authenticator yükleyebilirsin. |
-| Kod ekranı | Doğrulama uygulamandaki 6 haneli kodu yaz |
-| Yanlış kod | Kod doğru değil. Uygulamadaki en yeni kodu yaz. Olmuyorsa telefonunun saatinin otomatik ayarlı olduğunu kontrol et. |
-| Kurtarma bağlantısı | Doğrulama uygulamama erişemiyorum |
-| Kurtarma ekranı | Kurtarma kodlarından birini yaz. Eski doğrulaman kaldırılır, bütün cihazlardan çıkış yapılır ve yeniden kurarsın. |
-| Kodu da yoksa | Kurtarma kodun yoksa destek@leikki.com.tr adresine kayıtlı e-postandan yaz. Kimliğini doğruladıktan sonra yardımcı oluruz. |
+| Yer | Leikki | Leikki Mercek |
+|---|---|---|
+| Ayar satırı | İki adımlı doğrulama | aynı |
+| Açıklama | Açarsan yeni bir cihazda girerken şifrenden sonra telefonundaki doğrulama uygulamasından 6 haneli bir kod isteriz. Şifren başkasının eline geçse bile çocuğunun kayıtları kapalı kalır. | … Şifren başkasının eline geçse bile danışanlarının kayıtları kapalı kalır. |
+| Uygulaması yoksa | Telefonunda doğrulama uygulaması yoksa: iPhone'da Parolalar uygulaması bu işi yapar. Android'de Google Authenticator yükleyebilirsin. | aynı |
+| Kurtarma kodları | Telefonunu kaybedersen bu kodlardan biriyle girersin. Her kod bir kez çalışır. Telefonundan ayrı, güvenli bir yerde sakla. | aynı |
+| Kod ekranı | Doğrulama uygulamandaki 6 haneli kodu yaz | aynı |
+| Yanlış kod | Kod doğru değil. Uygulamadaki en yeni kodu yaz. Olmuyorsa telefonunun saatinin otomatik ayarlı olduğunu kontrol et. | aynı |
+| Kurtarma bağlantısı | Doğrulama uygulamama erişemiyorum | aynı |
+| Kurtarma ekranı | Kurtarma kodlarından birini yaz. İki adımlı doğrulama kapanır ve bütün cihazlardan çıkış yapılır. Şifrenle yeniden girersin; istersen ayarlardan yeniden açarsın. | aynı |
+| Kodu da yoksa | Kurtarma kodun yoksa destek@leikki.com.tr adresine kayıtlı e-postandan yaz. Kimliğini doğruladıktan sonra yardımcı oluruz. | aynı |
+| Kapatma onayı | İki adımlı doğrulama kapansın mı? Yeni girişlerde yalnız şifren sorulur. | aynı |
 
-## 2. Otomatik kilit (yalnız uygulama)
+## 2. Otomatik kilit (yalnız Leikki Mercek, yalnız uygulama)
 
 | Durum | Kilit süresi | Nasıl açılır |
 |---|---|---|
@@ -56,8 +75,8 @@ Uzman her zamanki gibi girer (şifre, Google ya da Apple), sonra telefonundaki d
 | Web | 5 dakika hareketsizlik (seçiliyse 2) | 6 haneli kod |
 
 - Kilit, `mfa.challengeAndVerify` ile açılır; şifre istenmez, böylece oturum birinci adıma düşmez ve Google / Apple ile girenler de açabilir.
-- Doğrulaması henüz olmayan uzman (bayrak kapalıyken): telefonda cihaz kilidi; web'de, paylaşılan cihazda ve cihaz kilidi olmayan telefonda şifresi (ayrı oturumla denetlenir, yazılmakta olan not kaybolmaz). Şifresi de yoksa (yalnız Google / Apple) çıkış yapıp yeniden girer.
-- **Ne zaman başlar:** kilit bayrağa bağlı değildir. Yeni sürüm yüklüyse, `clinician_mfa_state()` sunucuda bulunduğu anda (yani SQL uygulanınca) herkeste çalışır; SQL'den önce uygulama bugünkü gibidir.
+- İki adımlı doğrulamayı açmamış uzman: telefonda cihaz kilidi; web'de, paylaşılan cihazda ve cihaz kilidi olmayan telefonda şifresi (ayrı oturumla denetlenir, yazılmakta olan not kaybolmaz). Şifresi de yoksa (yalnız Google / Apple) çıkış yapıp yeniden girer.
+- **Ne zaman başlar:** kilit bayrağa bağlı değildir. Yeni sürüm yüklüyse, `account_mfa_state()` sunucuda bulunduğu anda (yani SQL uygulanınca) herkeste çalışır; SQL'den önce uygulama bugünkü gibidir.
 - Süre, uygulamaya dönüldüğünde saatten hesaplanır; arka planda sayaca güvenilmez. Uygulama yeniden açılınca kilit sürer.
 - Kilitliyken alttaki ekran **görünmez, dokunulmaz ve ekran okuyucuya kapalıdır**, ama kapatılmaz: yazılmakta olan not kaybolmaz.
 - Uygulama arka plana geçerken (`inactive`) sade bir kapak gösterilir; uygulama geçiş ekranında çocuk adı görünmez. Android'de aynı koruma.
@@ -68,7 +87,7 @@ Uzman her zamanki gibi girer (şifre, Google ya da Apple), sonra telefonundaki d
 
 ## 3. Uzman erişim kaydı
 
-Hangi uzman, hangi çocuğun kaydını, ne zaman açtı, değiştirdi ya da dışa aktardı. Kayıtta ad, not ya da davranış metni **yoktur**. Aileye ve uzmana gösterilmez.
+Kullanıcı kararı 28 Aralık 2026: **açılacak**. Hangi uzman, hangi çocuğun kaydını, ne zaman açtı, değiştirdi ya da dışa aktardı. "Çocuğumun kaydına kim baktı?" sorusunun ve çalınan hesabın yanıtı buradadır. Kayıtta ad, not ya da davranış metni **yoktur**. Aileye ve uzmana gösterilmez.
 
 | Yol | Nasıl yazılır |
 |---|---|
@@ -88,38 +107,33 @@ Sıra: (1) ikinci doğrulama uygulaması, (2) kurtarma kodu, (3) destek. Destek 
 
 1. İstek, hesabın **kayıtlı e-postasından** gelmiş olmalı. Başka adresten gelen istek işleme alınmaz.
 2. Ekip o e-postaya kendisi yeni bir ileti yazar ve yanıt bekler (gelen iletinin "yanıtla"sı kullanılmaz).
-3. Ek kanıt: hesabın mesleki belge başvurusundaki ad ve kurum bilgisi sorulur ya da kayıtlı kurum telefonundan aranır. Kimlik belgesi fotoğrafı istenmez.
+3. Ek kanıt. Kimlik belgesi fotoğrafı istenmez.
+   - **Uzman:** mesleki belge başvurusundaki ad ve kurum bilgisi sorulur ya da kayıtlı kurum telefonundan aranır.
+   - **Ebeveyn:** kayıtlı e-postaya "3 gün sonra iki adımlı doğrulamanı kapatacağız, sen istemediysen hemen yaz" iletisi gönderilir ve 3 gün beklenir; itiraz gelirse sıfırlanmaz. Çocuğun adı, yaşı ya da rutinleri kanıt sayılmaz: öteki ebeveyn de bilir.
 4. İki kanıt da tamamsa panelden sıfırlanır; gerekçeye hangi iki kanıtın alındığı yazılır (belge içeriği değil).
-5. Uzmana kayıtlı e-postasından haber verilir: "Doğrulaman sıfırlandı. Sen istemediysen hemen yaz."
+5. Kişiye kayıtlı e-postasından haber verilir: "İki adımlı doğrulaman kapatıldı. Sen istemediysen hemen yaz."
 
-E-postayı bilmek ya da yalnız destek ekibine yazmak sıfırlama için yetmez. Yönetici hesapları bu yoldan sıfırlanamaz. Sıfırlamadan önce açılmış bir oturum anahtarı en çok kendi süresi kadar (Supabase varsayılanı 1 saat) çalışabilir; çalınan telefon bildiriminde bu süre uzmana söylenir.
+E-postayı bilmek ya da yalnız destek ekibine yazmak sıfırlama için yetmez. Yönetici hesapları bu yoldan sıfırlanamaz. Sıfırlamadan önce açılmış bir oturum anahtarı en çok kendi süresi kadar (Supabase varsayılanı 1 saat) çalışabilir; çalınan telefon bildiriminde bu süre kişiye söylenir.
 
 ## 5. Mağaza inceleme hesabı
 
-İnceleyicinin doğrulama uygulaması kurması beklenemez. Genel bir istisna yoktur; yalnız SQL Editor'den, **süreli** (en çok 60 gün) ve **tek deneme ailesine** bağlı izin verilir:
-
-```sql
-select public.clinician_mfa_review_set('<uzman deneme hesabı>', '<ebeveyn deneme hesabı>', 30, 'App Review');
-select public.clinician_mfa_review_off('<uzman deneme hesabı>');   -- inceleme bitince
-```
-
-Bu hesap ikinci adımsız girer ama yalnız o ailenin uydurma kayıtlarını görür; sonradan gerçek bir aile bağlansa bile onun verisi açılmaz. E-posta adresleri bu depoya yazılmaz. Bayrak kapalıyken hiçbir şey yapmak gerekmez.
+Ek bir şey gerekmez: inceleme hesapları iki adımlı doğrulamayı açmaz, şifreyle girer. Özelliğin yeri inceleme notuna yazılır (Hesap › Güvenlik).
 
 ## 6. Açma sırası
 
-1. İki SQL uygulanır (davranış değişmez; yalnız değişiklik kaydı çalışmaya başlar).
-2. Mercek'in yeni sürümü dört platformda çıkar (bayraklar kapalıyken eskisi gibi çalışır).
-3. `clinician_mfa` yalnız ekibin deneme uzmanına açılır (`admin_set_user_flag`), dört platformda denenir. Sonra `clinic_access_required` aynı hesapta.
-4. Uzmanlara tarih önceden e-postayla bildirilir.
-5. Panelden `app.clinic` `min_version` yeni sürüme çekilir. **Bu adım atlanmaz:** eski sürüm kod ekranını bilmez ve boş dönen alanı "klinik yok" sanabilir.
-6. Mağaza incelemesi sürüyorsa madde 5'teki izin verilir.
-7. `clinician_mfa` herkese açılır, sorun yoksa birkaç gün sonra `clinic_access_required`.
+1. İki SQL uygulanır. Giriş davranışı değişmez; erişim kaydının değişiklik ve dosya açma satırları yazılmaya, Mercek'in yeni sürümünde otomatik kilit çalışmaya başlar.
+2. Leikki ve Mercek'in yeni sürümleri dört platformda çıkar (bayrak kapalıyken ayar görünmez).
+3. `account_mfa` yalnız ekibin deneme uzmanına ve deneme ebeveynine açılır (`admin_set_user_flag`); dört platformda açma, girişte kod, kurtarma, kapatma denenir. `clinic_access_required` aynı deneme uzmanında denenir.
+4. Panelden `app.parent` ve `app.clinic` `min_version` yeni sürüme çekilir. **Bu adım atlanmaz:** eski sürüm kod ekranını bilmez; doğrulamayı açan kişi eski sürümlü öteki cihazında boş aile ya da klinik görür. Eski sürüm dosya açmayı da bildirmez.
+5. `account_mfa` herkese açılır (ayar görünür olur, kimse zorlanmaz).
+6. `clinic_access_required` herkese açılır: bundan sonra kayıtsız okuma kalmaz.
 
-**Geri alma:** bayrak kapatılır; SQL geri alınmaz. Bayrak herkese açıkken kişiye özel "kapalı" kaydı kapıyı açmaz.
+**Geri alma:** bayrak kapatılır; SQL geri alınmaz. `account_mfa` kapatılırsa doğrulaması olanlar da yalnız şifreyle girer. Bayrak herkese açıkken kişiye özel "kapalı" kaydı kapıyı açmaz.
 
 ## 7. Bilerek dışarıda bırakılanlar
 
+- **Zorunlu kılmak:** kullanıcı kararı isteğe bağlı olması. Uzman sözleşmesinde ya da güvenlik metninde "uzman girişinde iki adımlı doğrulama zorunludur" denmez.
 - **Takvim aboneliği** (`calendar-feed`): Google / Apple Takvim ikinci adımı geçemez; gizli adresle çalışır, çocuk adı taşımaz (isteğe bağlı baş harf). Adresin okunması ikinci adım ister.
 - **Üyelik ödemesi ve mesleki belge** Edge Function'ları: çocuk verisi vermez.
-- **Kendi verisini indirme ve yasal onay:** ikinci adımdan önce de çalışır; indirilen dosyada çocuk kaydı yoktur.
-- **Doğrulaması olmayan uzmanın hesap silmesi:** ikinci adım kurdurulmaz, yalnız yeni giriş istenir.
+- **Yasal onay, destek iletisi, bildirim ayarları ve cihazın bildirim adresi:** ikinci adımdan önce de çalışır; çocuk verisi vermez.
+- **Leikki Oyun:** çocuğun cihazı ebeveynin doğrulamasından etkilenmez.

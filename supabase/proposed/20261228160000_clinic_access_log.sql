@@ -9,12 +9,12 @@
 --     3) Dışa aktarma: PDF, CSV, yazdırma, paylaşma başlayınca uygulama clinic_access_export çağırır (cihazda olduğu için bildirime dayanır).
 --   Bayrak KAPALI gelir; kapalıyken okuma davranışı bugünküyle aynıdır.
 -- Sınır: danışan listesi, özet ve takvim ekranı "açma" sayılmaz; seans kaydı okuması bayrağın dışında kalır (takvim topluca okur).
--- Önkoşul: 20261228150000_clinician_mfa.sql.
+-- Önkoşul: 20261228150000_account_mfa.sql.
 -- Sözleşme: sozlesme/uzman-guvenligi.md. Test: test_clinic_access_log.sql.
 -- =====================================================================
 
 do $$ begin
-  if to_regprocedure('public.clinician_mfa_ok()') is null then raise exception 'Önce 20261228150000_clinician_mfa.sql çalıştırılmalı'; end if;
+  if to_regprocedure('public.account_mfa_ok()') is null then raise exception 'Önce 20261228150000_account_mfa.sql çalıştırılmalı'; end if;
 end $$;
 
 insert into public.feature_flags (key, enabled, description) values
