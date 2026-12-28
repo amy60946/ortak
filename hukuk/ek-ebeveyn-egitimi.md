@@ -1,6 +1,7 @@
 # Ek: ebeveyn eğitimi ve kısa ebeveyn dersleri (lansmanda kapalı; geri ekleme kaynağı)
 
 > İç belge, yayımlanmaz (`tools/legal_seed.py` yüklemez). 23 Kasım 2026.
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): ebeveyn eğitimi ve kütüphane 27 Aralık 2026'da Moyo Mercek'ten koddan çıktı (clinic-app PR 196; etiket `arsiv/kapali-ozellikler-2026-12`); Moyo Ebeveyn'den çıkışı parent-app PR 164 ile. İçerik iç arşiv olarak kalır; geri gelirse metin yeniden incelenir ve `30` §1.1'e yeni rıza sürümüyle eklenir.
 
 ## Neden var
 

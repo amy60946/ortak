@@ -6,6 +6,7 @@
 > Kapsam ayrımı: uygulamaların web sürümleri (uzman.moyoapp.com.tr, ebeveyn.moyoapp.com.tr) `hukuk/40` ile anlatılır ve analiz ya da reklam çerezi kullanmaz. Bu metin yalnız tanıtım sitelerini anlatır. Siteler yetişkinlere (ebeveynler, ebeveyn adayları, uzmanlar) yöneliktir; çocuklara yönelik değildir.
 > Yayın metni "---" çizgisinin altıdır. clinic-app `tools/cati-sayfa/cerez-metin.md` bu bölümün kopyasıdır, eşit tutulur (sayfa oradan üretilir).
 > 12 Aralık 2026: tutarlılık düzeltmeleri (sürüm v1 kaldı; araştırma hukuk/surumler/arastirma-2026-12-12.md, değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/): Google Analytics ve Meta pikselinin bugün yüklenmediği, çerezsiz sayımın IP kaydetmediği cümlesi ve dokunulan düğme türü, 4.3'teki dayanak yer tutucusu, 1.2'deki politika adı. clinic-app'teki kopya bu değişikliklerle eşitlenmeli (Moyo Mercek penceresi).
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): 3.1 sonuna Cloudflare'ın sitelere erişimde IP ve tarayıcı bilgisini işlediği cümlesi (T47; süre `[SÜRE]` açık).
 
 > **Google Analytics açılınca (Oguz 25 Aralık 2026, 14.52: "çerez politikasını hukuki zeminle ... güncelle; Google Analytics aktif ettiğimizde çerez içeriğini de güncel canlıya alırsın"; hukuk_notlari AE):** yayın metninde şu yerler değişir, sürüm v2 olur, clinic-app kopyası (`tools/cati-sayfa/cerez-metin.md`) ve bant metni (`site/assets/cerez.js`, Analiz kategorisi) eşitlenir (Moyo Mercek penceresi); kimlikle aynı derlemede yayına girer:
 > - 1.1 (hemen de yayına alınabilir, GA'dan bağımsız): yer tutucu yok; "Moyo'yu işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde". Site sayfası yer tutucu doldurmaz; bu metne `[...]` yazılmaz.
@@ -80,7 +81,7 @@
 | `_ga`, `_ga_<kimlik>` | Analiz (onayla) | Google (Google Analytics) | Ziyaretlerin ve site içi gezinmenin istatistiği; hangi içeriğin işe yaradığını anlamak | 13 ay |
 | `_fbp`, `_fbc` | Pazarlama (şu an kullanılmaz) | Meta (Meta pikseli) | Instagram ve Facebook reklamlarımızın kaç kişiyi siteye getirdiğini ölçmek ve reklamlarımızı ilgilenebilecek kişilere göstermek | 90 gün |
 
-3.1. **Çerezsiz sayım** kişisel veri içermez: sayfa adresinden yalnız yol (ör. `/ebeveyn/`), geldiğiniz sitenin adı (ör. instagram.com), bağlantıdaki kampanya etiketi, dokunduğunuz düğmenin türü (ör. "Giriş yap") ve cihaz türü (telefon, tablet, bilgisayar) günlük toplama eklenir. IP adresiniz, tarayıcı bilginiz ya da bir kimlik saklanmaz. Tarayıcınızda "izlenmek istemiyorum" (Do Not Track, Global Privacy Control) ayarı açıksa sayılmazsınız.
+3.1. **Çerezsiz sayım** kişisel veri içermez: sayfa adresinden yalnız yol (ör. `/ebeveyn/`), geldiğiniz sitenin adı (ör. instagram.com), bağlantıdaki kampanya etiketi, dokunduğunuz düğmenin türü (ör. "Giriş yap") ve cihaz türü (telefon, tablet, bilgisayar) günlük toplama eklenir. IP adresiniz, tarayıcı bilginiz ya da bir kimlik saklanmaz. Tarayıcınızda "izlenmek istemiyorum" (Do Not Track, Global Privacy Control) ayarı açıksa sayılmazsınız. Sitelere erişimde Cloudflare güvenlik ve trafik amacıyla IP adresi ve tarayıcı bilgisini işler; bu bilgi kişisel veri sayılır ve [SÜRE] saklanır. Ziyaret sayımı tek tek kişiyi tanımaz.
 
 3.2. **Google Analytics** yalnız "Analiz" iznini verdiğinizde yüklenir. Google sinyalleri ve reklam kişiselleştirmesi kapalıdır; Google Analytics IP adresinizi saklamaz.
 

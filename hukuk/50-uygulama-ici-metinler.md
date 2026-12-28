@@ -7,6 +7,7 @@
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`): her zaman görünen hesap silme metinlerinden (§5.1, §5.2) eğitim ve ders sözleri çıktı; yalnız eğitime ve derslere ait metinler (§13 ebeveyn dersleri ve kaynak kütüphanesi, §15 satır 2'deki eğitim yanıtı) bayrak açıkken gösterilir. Özgün metin `hukuk/ek-ebeveyn-egitimi.md`.
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme düzeni iki üründe kalktı. §5.1 alt kısım (e-posta özeti cümlesi; 8 Aralık 2026'da tümüyle çıktı, kayıt tutulmuyor: `migrations/20261208100000_trial_history_stop.sql`), §6.1 (Moyo Ebeveyn ücretsiz, üyelik ekranı yok), §6.2 (ücretsiz plan, Pro, Klinik), §7 (deneme bitişi bildirimi yerine Moyo Mercek ücretsiz plan metinleri).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): Moyo Mercek hesap silme uyarısı uygulamadaki yeni metne eşitlendi (T1; takip planları çıktı); Moyo Mercek belge yükleme satırı "koddan çıktı".
 
 ## Kısaca
 
@@ -274,7 +275,7 @@ Moyo Mercek'te bu üst metin ve alt bilgiler kalkar (Oguz kararı 24 Aralık 202
 **Klinik sahibinin aktif mağaza üyeliği varsa:** 5.1'deki kutu, metin "Klinik üyeliğin Apple'da devam ediyor…" (web'de: "Üyeliğini iPhone/iPad'deki App Store ayarlarından iptal et.").
 
 **Tek kişilik klinik:**
-> **Kliniğin ve içindeki her şey silinir:** danışan paylaşımları, notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, takip planları, davetler ve üyelik kaydı. Ailelerin Moyo Ebeveyn'deki kendi verileri silinmez; yalnız seninle paylaşımları biter. Ailenin hedef davranışlara bildirdiği olaylar (davranışın adıyla) ailede kalır; sen ve kliniğin bunlara artık erişemezsiniz. Kayıtların, ailenin izniyle sonraki uzmana aktarımı da sona erer. Mevzuatın sana yüklediği kayıt saklama yükümlülüğü sende; saklaman gereken kayıtları silmeden önce indir ya da yazdır.
+> **Kliniğin ve içindeki her şey silinir:** danışan paylaşımları, notlar, davranış hedefleri, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, davetler ve üyelik kaydı. Ailelerin Moyo Ebeveyn'deki kendi verileri silinmez; yalnız seninle paylaşımları biter. Ailenin hedef davranışlara bildirdiği olaylar (davranışın adıyla) ailede kalır; sen ve kliniğin bunlara artık erişemezsiniz. Kayıtların, ailenin izniyle sonraki uzmana aktarımı da sona erer. Mevzuatın sana yüklediği kayıt saklama yükümlülüğü sende; saklaman gereken kayıtları silmeden önce rapordan PDF olarak kaydet ya da yazdır.
 
 **Ekipte başka uzman varken klinik sahibi:**
 > Klinik kalır; sahiplik ekibin en eski üyesine ({ad}) geçer. Kliniğe ait kayıtlar klinikte kalır. Yalnız senin hesabın silinir.
@@ -433,7 +434,7 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 
 | Uygulama | Ekran | Bağlı belge |
 |---|---|---|
-| Moyo Mercek | ~~Belgeni yükle (bayrak `clinician_verification` açıkken)~~ **Özellik kullanılmıyor** (kullanıcı kararı 20 Kasım 2026: belge yükleme sistemden kaldırıldı; `clinician_verifications` tablosu durur, yeniden açılırsa önce metinler; herkese açık metinlerden belge, rozet, e-Devlet ve BACB anlatımı çıktı) | — |
+| Moyo Mercek | ~~Belgeni yükle (bayrak `clinician_verification` açıkken)~~ **Özellik koddan çıktı** (27 Aralık 2026; kullanıcı kararı 20 Kasım 2026: belge yükleme sistemden kaldırıldı; `clinician_verifications` tablosu durur, yeniden açılırsa önce metinler; herkese açık metinlerden belge, rozet, e-Devlet ve BACB anlatımı çıktı) | — |
 
 > ~~Belgen yalnız inceleme için okunur, karar verilince silinir; kimlik numaran saklanmaz. Sana "Belge yüklendi: <meslek>", ailelere "Uzman diploma belgesini yükledi" görünür; Moyo bir doğrulama ya da yetki beyanı vermez.~~ (kullanılmıyor)
 

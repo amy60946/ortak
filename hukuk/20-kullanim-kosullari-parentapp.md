@@ -13,6 +13,7 @@
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
 > 14 Aralık 2026: 16.1'den "yedek yolda Expo" çıktı, Expo yolu kaldırıldı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v2 kaldı. Yayımlanmadı.
 > 23 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari Y): Google ve Apple ile kayıt ve giriş (4. madde hesap). Yayımlanmadı; Oguz onayı bekler.
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): 1.4'e Moyo Oyun'un çocuk adına yasal temsilci olarak kabulü (T39); 11.3 içerik izni yeniden yazıldı (T33); 11.4'e hukuka aykırı içerik bildirimi (T32); 18.2 Tüketici Hakem Heyeti zorunluluğu ve dava öncesi arabuluculuk (T31); önceki uzman kayıtları rızası `uzman-gecis` diye sürümsüz yazıldı (v2 geldi).
 
 ## Kısaca
 
@@ -34,9 +35,9 @@
 
 1.2. Kişisel verilerinizin nasıl işlendiği **Moyo Ebeveyn Aydınlatma Metni**'nde (`aydinlatma-ebeveyn`) anlatılır. Aydınlatma metni bu sözleşmenin parçası değildir; bilgi verir.
 
-1.3. Açık rıza gerektiren işlemler (uzmanla paylaşım `uzman-paylasim`, önceki uzman kayıtlarının aktarımı `uzman-gecis-v1`) bu koşulların içinde değildir. Ayrı ekranlarda, ayrı metinlerle sorulur. Reddetmeniz Moyo Ebeveyn'i kullanmanızı engellemez.
+1.3. Açık rıza gerektiren işlemler (uzmanla paylaşım `uzman-paylasim`, önceki uzman kayıtlarının aktarımı `uzman-gecis`) bu koşulların içinde değildir. Ayrı ekranlarda, ayrı metinlerle sorulur. Reddetmeniz Moyo Ebeveyn'i kullanmanızı engellemez.
 
-1.4. Çocuğunuzun kullandığı Moyo Oyun için ayrıca **Moyo Oyun Kullanım Koşulları** (`kosullar-gameapp`) geçerlidir. Onları da veli olarak siz kabul edersiniz.
+1.4. Çocuğunuzun kullandığı Moyo Oyun için ayrıca **Moyo Oyun Kullanım Koşulları** (`kosullar-gameapp`) geçerlidir. Onları da veli olarak siz kabul edersiniz. Moyo Oyun'u çocuğunuz adına, yasal temsilcisi olarak kabul edersiniz; öteki işlemlerin hukuki sebebi Aydınlatma Metni'nde ayrıca yazılıdır.
 
 ### 2. Tanımlar
 
@@ -99,7 +100,7 @@
 
 6.4. **Uzmanın davetindeki çocuk bilgisi.** Uzman sizi davet ederken çocuğunuzun adını ve yaş grubunu girmiş olabilir. Bu bilgi siz kontrol edip onaylayana kadar yalnız davet kaydında tutulur; onaylamazsanız ya da davet süresi dolarsa silinir. Davet size ait değilse "Bu davet bana ait değil" deyin.
 
-6.5. **Kapsam ve geri alma.** Hangi çocuğu hangi uzmanla paylaştığınızı, önceki uzman kayıtlarının aktarımını (`uzman-gecis-v1`) ve bunların ne zaman biteceğini siz yönetirsiniz. Uzmanım bölümünden istediğiniz an durdurursunuz; uzmanın erişimi hemen biter.
+6.5. **Kapsam ve geri alma.** Hangi çocuğu hangi uzmanla paylaştığınızı, önceki uzman kayıtlarının aktarımını (`uzman-gecis`) ve bunların ne zaman biteceğini siz yönetirsiniz. Uzmanım bölümünden istediğiniz an durdurursunuz; uzmanın erişimi hemen biter.
 
 6.6. **Uzmanın önerileri.** Uzman size rutin ve adım önerebilir, hedef davranış tanımlayabilir, randevu açabilir ve takip planı gönderebilir. Bunları kabul etmek, değiştirmek, uygulamak ya da reddetmek size kalmıştır.
 
@@ -159,9 +160,9 @@ Bu kurallara aykırılıkta 14.2. madde uygulanır.
 
 11.2. **İçerik sorumluluğu.** Girilen kaydın doğruluğu ve içeriği girene aittir. Serbest metin alanlarına tanı, ilaç ya da başkasına ait sağlık bilgisi yazılmaması istenir; yazılan bilginin sorumluluğu yazandadır. Gönderdiğiniz yazı, fotoğraf, ses kaydı, adım açıklaması, not, davranış kaydı ve olay bildirimi çocuğunuza uygun olmalı ve başkalarının haklarını ihlal etmemelidir.
 
-11.3. **İçeriğin sahibi sizsiniz.** Bize yalnız hizmeti sunmak için (saklamak, ailenize ve izin verdiğiniz uzmana göstermek, yedeklemek) sınırlı, ücretsiz ve devredilemez bir kullanım izni verirsiniz. Bu izin hesabınız silinince biter.
+11.3. **İçeriğin sahibi sizsiniz.** İçeriğiniz üzerindeki haklarınız sizde kalır. Hizmeti sunmak için gereken ölçüde içeriğinizi saklamamıza, yedeklememize, uygulamada göstermek için küçük önizleme ve sıkıştırılmış kopya oluşturmamıza ve ailenize ve izin verdiğiniz uzmana göstermemize izin verirsiniz. Bu izin hesabınız silinince biter.
 
-11.4. Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarımızda gösterilmez. Hukuka aykırı bir içerik bize bildirilirse ya da usulüne uygun kanuni bir talep olursa, yalnız o içerikle sınırlı inceleme yapabilir, içeriği kaldırabilir ya da hesabı askıya alabiliriz.
+11.4. Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarımızda gösterilmez. Hukuka aykırı bir içerik bize bildirilirse ya da usulüne uygun kanuni bir talep olursa, yalnız o içerikle sınırlı inceleme yapabilir, içeriği kaldırabilir ya da hesabı askıya alabiliriz. Hukuka aykırı olduğunu düşündüğünüz bir içeriği, bulunduğu yeri ve gerekçenizi yazarak `destek@moyoapp.com.tr` adresine bildirebilirsiniz; bildirimi inceler, gerekirse içeriği kaldırır ya da hesabı askıya alırız.
 
 11.5. Kötüye kullanımı önlemek için mesaj sayısına ve uzunluğuna sınır uygulanır.
 
@@ -222,7 +223,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 16.4. **Tanışma yanıtları.** İlk kurulumda verdiğiniz yanıtlar uygulamayı ailenize göre düzenlemek, destek vermek ve **kimliksiz toplamlar** hâlinde ürünü geliştirmek için kullanılır. Tanı ya da ilaç sorulmaz. Yanıtlarınızı kişi bazında ekip ekranında yalnız en yetkili rol (sahip) gerekçe yazarak açabilir; öteki ekip üyeleri yalnız kimliksiz toplamları görür. Yanıtlar uzmanla paylaşılmaz. Yanıtlarınızı değiştirmek ya da silmek için uygulamada ayrı bir ekran yoktur; düzeltilmesini ya da silinmesini KVKK başvurusuyla isteyebilirsiniz (14.1).
 
-16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim`, `uzman-gecis-v1`) verilir; bu madde onların yerine geçmez.
+16.5. **Uzmanla paylaşım ve önceki uzman kayıtları.** Bunlar ayrı onay ekranlarıyla (`uzman-paylasim`, `uzman-gecis`) verilir; bu madde onların yerine geçmez.
 
 16.6. **Kullanım verisi.** Uygulamayı açtığınız günler, sürüm, platform ve kullandığınız ekran ve özelliklerin adları; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek ve aileleri kullanım biçimine göre gruplayıp destek önceliği belirlemek için işlenir (aile grupları; fiyat, erişim ya da tanıtım farkı için kullanılmaz). Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü ve platform, sizinle ilişkilendirilmeden kaydedilir. Bu kayıtlarda serbest metin, mesaj ya da kayıt içeriği yoktur; üçüncü taraf reklam, izleme ya da hata izleme aracı kullanılmaz.
 
@@ -249,7 +250,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 18.1. Bu sözleşmeye Türk hukuku uygulanır. Bir sorununuz olursa önce `destek@moyoapp.com.tr` adresine yazmanızı rica ederiz; bu zorunlu değildir.
 
-18.2. Uyuşmazlıklarda, her yıl Ticaret Bakanlığının ilan ettiği parasal sınırın altında kalan konularda **Tüketici Hakem Heyetine**, sınırın üstündekilerde **Tüketici Mahkemesine** başvurabilirsiniz. Tüketici Mahkemesinde dava açmadan önce arabulucuya başvurmak kanunen gerekebilir.
+18.2. Ticaret Bakanlığının her yıl ilan ettiği parasal sınırın altında kalan uyuşmazlıklarda **Tüketici Hakem Heyetine** başvurmanız zorunludur. Sınırı aşan uyuşmazlıklarda dava açmadan önce arabulucuya başvurmanız kanunen gerekir; anlaşma olmazsa **Tüketici Mahkemesinde** dava açabilirsiniz.
 
 18.3. Başvuruyu kendi yerleşim yerinizdeki ya da işlemin yapıldığı yerdeki Tüketici Hakem Heyetine ya da Tüketici Mahkemesine yapabilirsiniz.
 

@@ -12,6 +12,7 @@
 > 22 Aralık 2026: v4 toplu güncelleme taslağı (hukuk_notlari 32 Ek; araştırma hukuk/surumler/arastirma-2026-12-22.md): 7.3 çocuğa hatırlatma ve ilk açılış izni (sayısız yazım kuralı), 7.1 okuma cihaz içinde (Android'de ağa çıkmayan okuyucu kararı), 4/5/9 hatırlatma kaydı ve 5651 trafik kaydı. Kısım B değişmedi. Koordinatör kararı, Oguz'un 21 Aralık yetkisiyle.
 > 26 Aralık 2026: çocuğa anlık bildirim açık başlar, ebeveyn kapatır (Oguz kararı; `hukuk_notlari` 32 Ek): 5. bölüm amaç satırı ve 7.3. Kısım B değişmedi.
 > 28 Aralık 2026: Kısım B'deki "hatırlar" cümlesi oyundaki metinle aynı yapıldı ("Bu oyunda oynarken …"; oyunun adı cümleden çıktı). Sesli okuma dosyası Oyun penceresinde.
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): 3.1, 3.2 ve 3. tabloda "anonim oturum" yerine "oturum" (rastgele kimlik çocukla ilişkilendirildiği için kişisel veri); 4. tabloda md. 5/2-c'nin dayanağı (veli, çocuk adına yasal temsilci olarak kabul eder); 6. bölümde yurt dışı aktarım cümlesi.
 
 ## Kısaca
 
@@ -48,9 +49,9 @@
 
 ### 3. Oyun çocuğunuzu nasıl tanır
 
-3.1. Çocuğunuz oyuna e-posta ya da şifreyle girmez. Oyun cihazda, ad ya da e-posta istemeyen **anonim bir oturum** açar. Bu oturuma rastgele bir kimlik verilir.
+3.1. Çocuğunuz oyuna e-posta ya da şifreyle girmez. Oyun cihazda, ad ya da e-posta istemeyen bir oturum açar. Bu oturuma rastgele bir kimlik verilir; bu kimlik çocuğunuzla ilişkilendirildiği için kişisel veri sayılır.
 
-3.2. Siz Moyo Ebeveyn'de bir giriş kodu ürettiğinizde (yazı ya da QR olarak), kod 15 dakika geçerlidir ve bir kez kullanılır. Çocuğunuz kodu yazınca ya da QR'ı okutunca bu anonim oturum, sizin açtığınız çocuk profiline bağlanır.
+3.2. Siz Moyo Ebeveyn'de bir giriş kodu ürettiğinizde (yazı ya da QR olarak), kod 15 dakika geçerlidir ve bir kez kullanılır. Çocuğunuz kodu yazınca ya da QR'ı okutunca bu oturum, sizin açtığınız çocuk profiline bağlanır.
 
 3.3. Oturum anahtarı cihazın güvenli alanında (iOS anahtar zinciri, Android güvenli depolama) tutulur. Oyun sonraki açılışlarda sessizce devam eder.
 
@@ -61,7 +62,7 @@
 | Kategori | Veriler |
 |---|---|
 | Sizin Moyo Ebeveyn'de girdiğiniz | Çocuğun adı ya da takma adı, simgesi, yaş grubu (oyun bunları gösterir ve yaşa uygun ayarları seçer) |
-| Oturum | Cihazın anonim oturum kimliği |
+| Oturum | Cihazın oturum kimliği |
 | Oyun kaydı | Seviye, deneyim puanı (XP), evcil hayvanın durumu, eşyalar, adanın düzeni. Cihazda tutulur; sunucuda yedeği vardır. |
 | İnci | İnci bakiyesi ve oyun içi harcamalar |
 | Maceralar | Sizin Moyo Ebeveyn'de verdiğiniz rutin ve adımlar (oyunda her adım bir macera olarak görünür); çocuğun "Yaptım" ve "Yapamam" işaretleri; sizin onayınız, retiniz ve notunuz; zor bir macerada çift yıldız teklifine verdiği yanıt ve haftalık hedefte aldığı taş |
@@ -77,7 +78,7 @@
 
 | Ne için | Hukuki sebep (KVKK) |
 |---|---|
-| Oyunu çocuğunuzun profiline bağlamak ve oturumu sürdürmek | md. 5/2-c — veli olarak sizinle kurulan sözleşmenin ifası |
+| Oyunu çocuğunuzun profiline bağlamak ve oturumu sürdürmek | md. 5/2-c — çocuğunuz adına yasal temsilcisi olarak kabul ettiğiniz Moyo Oyun hizmetinin ifası (yalnız oyunun sunulması için doğrudan gereken veriler) |
 | Maceraları göstermek, "Yaptım"ı size iletmek, onaylanan macera için İnci ve Güneş Taşı yazmak | md. 5/2-c |
 | Oyun kaydını yedeklemek (cihaz değişince kaldığı yerden devam) | md. 5/2-c |
 | Aile içi mesajlaşma, ödül istekleri ve hediyeler | md. 5/2-c |
@@ -95,7 +96,7 @@
 - **Siz ve ailenizdeki diğer ebeveyn:** maceraları, "Yaptım" ve "Yapamam"ları, İnci ve Güneş Taşı bakiyesini, mesajları, ödül isteklerini görürsünüz.
 - **Kardeşler:** birbirinin mesajlarını ve hesabını görmez. Her cihaz yalnız kendi çocuğunun profilini görür.
 - **Uzman — yalnız sizin açık rızanızla:** Çocuğunuzu Moyo Ebeveyn'de bir uzmanla paylaşırsanız uzman, Moyo Uzman'da profil bilgilerini, maceraları (sizin verdiğiniz adımları), "Yaptım" ve "Yapamam" işaretlerini ("Yapamam" nedeni dahil) **yalnız okur**. Oyun kaydını, mesajları, İnci hareketlerini, Güneş Taşı bakiyesini ve harcamalarını göremez. Paylaşımı istediğiniz an durdurursunuz.
-- **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs) gönderilir; Android sürümünde çocuğa anlık bildirim gönderilmez. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Yurt dışına aktarım KVKK md. 9'a uygun güvencelerle yapılır (ayrıntı: Moyo Ebeveyn Aydınlatma Metni 5.5–5.6).
+- **Hizmet sağlayıcılar:** veriler Supabase sunucularında (Frankfurt, Almanya; AB bölgesi) tutulur; bildirimler Apple'ın bildirim hizmetiyle (APNs) gönderilir; Android sürümünde çocuğa anlık bildirim gönderilmez. Bu alıcılar barındırma ve veritabanı hizmeti ile bildirim hizmetidir. Sağlayıcılar veriyi yalnız bizim adımıza işler; veriyi bu metinde anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür, bunu her biriyle yaptığımız sözleşme güvence altına alır. Kayıtların saklanması ve bildirimlerin iletilmesi için bazı bilgiler yurt dışındaki hizmet sağlayıcılarına gider; hangi bilginin kime, hangi ülkeye ve neden gittiği Moyo Ebeveyn Aydınlatma Metni 5.5 ve 5.6'dadır.
 - **Yetkili ekibimiz:** yalnız destek, güvenlik ve kanuni yükümlülük için, iki adımlı girişle, gerekçe yazarak ve kayıt altında erişir. Sizin destek talebinizde çocuğun son 90 günlük rutinlerine ve ödüllerine bakabilir; çocuğun adını ve doğum gününü yalnız hesabınıza kayıtlı e-posta adresinden yazılı isteğinizle düzeltir. Mesaj içerikleri ekip ekranlarında gösterilmez.
 - **Destek önerileri:** ekibimiz, rutin zorlaştığında size uygulama içinde öneri sunabilmek için çocuğun rutin gidişine (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar, son 12 hafta) bakar; bu incelemede çocuğun adı gösterilmez, yalnız yaş grubu görünür. Davranış kayıtları, mesajlar ve uzman kayıtları girmez. Puan, tanı ya da reklam için değildir. Dayanak meşru menfaattir (md. 5/2-f); Moyo Ebeveyn'de **Aile › Hesap**'tan istediğiniz an kapatırsınız.
 - **Yetkili kurumlar:** yalnız usulüne uygun talep olursa ve talep kapsamıyla sınırlı olarak.

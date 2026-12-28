@@ -7,6 +7,7 @@
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`): K11 ve `guest_passes`, `referral_rewards`, `trial_history` satırları. 8 Aralık 2026: K11'den e-posta özeti çıktı (kayıt tutulmuyor).
 > 12 Aralık 2026: Android sürümü için Google (G) alıcısı, tanıtım sitesi ziyaretçisi (Z) ve K16 tanıtım sitesi ölçümü eklendi (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/46-veri-envanteri.md). Sürüm v1 kaldı.
 > 14 Aralık 2026: Expo yolu kaldırıldı (`supabase/proposed/20261214120000_push_without_expo.sql`); X alıcısı çıktı (değişiklik listesi hukuk/surumler/degisiklikler-2026-12-14/). Sürüm v1 kaldı.
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): "Verimi indir" ekranı iki uygulamada da yok (T2); K7'den takip planı, ders ve ebeveyn eğitimi (Açık Rıza Metinleri 1.1 ile aynı kapsam); K9 ve `clinician_verifications`: belge yükleme Moyo Mercek'ten koddan çıktı; takvim ve oda tablolarına "kullanılmıyor" notu.
 
 ## Kısaca
 
@@ -29,9 +30,9 @@ Yurt dışı: Supabase Frankfurt, Almanya (AB; Türkiye dışı); A, R, M, G ABD
 | K4 | Oyun kaydı | Ç | seviye, XP, eşyalar, ada düzeni | Oyunun sürmesi, cihaz değişince geri yükleme | md. 5/2-c | — | 2, 30 |
 | K5 | Aile içi iletişim içeriği | E, Ç | mesaj yazısı, fotoğraf, sesli mesaj, çıkartma, okundu | Ebeveyn ile çocuk arasında mesajlaşma | md. 5/2-c | — | 3 |
 | K6 | Davranış kayıtları ve davranış olayları (özel nitelikli veri içerebilecek kayıtlar) | E, Ç | davranış kaydı: öncül–davranış–sonuç, şiddet, ses kaydı, zaman; davranış olayı (uzmanın hedef davranışına ebeveynin bildirimi): zaman, sayı/süre, öncesi–sonrası, denenen strateji, çocuğun tepkisi (1–5, ebeveyn gözlemi) | Ebeveynin gözlem günlüğü; rızayla uzmanla paylaşım | md. 5/2-c; uzmanla paylaşım **açık rıza** `uzman-paylasim-v1`; kayıt md. 6 kapsamına girerse ebeveynin kendi kaydının dayanağı avukatta (`hukuk_notlari.md`) | Uz (rızayla) | 4 (davranış kaydı), 9 (davranış olayı) |
-| K7 | Uzmanla paylaşım ve uzmanın aile kayıtları (özel nitelikli veri içerebilecek kayıtlar) | Ç, E, U | paylaşım ve rıza sürümü, uzman notları (aile görmez), hedefler, değerlendirmeler, rutin ve adım önerileri, takip planı ve ev programı kayıtları (takip planı lansmanda bayrakla kapalı), uzmanın önerdiği ebeveyn dersi ve ebeveynin o dersteki uygulama günleri (öneriden sonrası), ebeveyn eğitimi (modül tamamlama, test ve açık uçlu yanıtlar, uygulama kayıtları, yapılacaklar; uzmanın gözlem verisi aile görmez), hedef davranışlar ve stratejiler, seans randevuları ve seans kayıtları (psikolog/terapistle randevunun varlığı özel nitelikli veri içerebilir, md. 6), uzmanın elle yazdığı seans ücreti (aileye gösterilen randevuda aile de görür; `20261123200000`, uygulandı 24 Kasım 2026), uzmanın sistem içinden aileye gönderdiği raporlar (ailenin arşivinde; `20261123100000`, uygulandı) | Uzmanın aileyle çalışması | Paylaşım: **açık rıza** `uzman-paylasim-v1`, geçiş `uzman-gecis-v1`; uzman kayıtlarında veri sorumlusu uzman (klinik), Moyo veri işleyen (kullanıcı kararı 20 Kasım 2026; avukat teyidi) | Uz, C | 7, 9, 9a |
+| K7 | Uzmanla paylaşım ve uzmanın aile kayıtları (özel nitelikli veri içerebilecek kayıtlar) | Ç, E, U | paylaşım ve rıza sürümü, uzman notları (aile görmez), hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar ve stratejiler, seans randevuları ve seans kayıtları (psikolog/terapistle randevunun varlığı özel nitelikli veri içerebilir, md. 6), uzmanın elle yazdığı seans ücreti (aileye gösterilen randevuda aile de görür; `20261123200000`, uygulandı 24 Kasım 2026), uzmanın sistem içinden aileye gönderdiği raporlar (ailenin arşivinde; `20261123100000`, uygulandı) | Uzmanın aileyle çalışması | Paylaşım: **açık rıza** `uzman-paylasim-v1`, geçiş `uzman-gecis-v1`; uzman kayıtlarında veri sorumlusu uzman (klinik), Moyo veri işleyen (kullanıcı kararı 20 Kasım 2026; avukat teyidi) | Uz, C | 7, 9, 9a |
 | K8 | Klinik, ekip ve davet | U, D | klinik adı, ekip rolü, koltuk; davette ebeveyn adı/e-postası, çocuğun adı ve yaş grubu, davet kanalı; uzmanın rutin ve şablon kütüphanesi | Klinik hesabı ve aile daveti | md. 5/2-c (uzman); D için uzmanın beyanı + md. 5/2-f — avukat | M (davet e-postası) | 8, 10 |
-| K9 | Mesleki belge incelemesi (**özellik kullanılmıyor**, kullanıcı 20 Kasım 2026; `clinician_verifications` tablosu durur, yeniden açılırsa önce metinler) | U | belge dosyası (karar anında silinir), özet (üniversite, bölüm, derece, yıl), barkod, BACB no, karar | Rozet: ailelere "Uzman diploma belgesini yükledi", uzmana "Belge yüklendi: <meslek>" (Moyo doğrulama ya da yetki beyanı vermez; özellik lansmanda kapalı, bayrak `clinician_verification`) | md. 5/2-c (uzmanın talebi); T.C. kimlik no saklanmaz | — | 11, 12 |
+| K9 | Mesleki belge incelemesi (**belge yükleme 27 Aralık 2026'da Moyo Mercek'ten koddan çıktı**; `clinician_verifications` tablosu durur, yeniden açılırsa önce metinler) | U | belge dosyası (karar anında silinir), özet (üniversite, bölüm, derece, yıl), barkod, BACB no, karar | Rozet: ailelere "Uzman diploma belgesini yükledi", uzmana "Belge yüklendi: <meslek>" (Moyo doğrulama ya da yetki beyanı vermez; özellik lansmanda kapalı, bayrak `clinician_verification`) | md. 5/2-c (uzmanın talebi); T.C. kimlik no saklanmaz | — | 11, 12 |
 | K10 | Uzman karşılama anketi | U | meslek, zorluklar, yararlı özellikler, geliş nedeni | Ürün geliştirme | md. 5/2-f meşru menfaat (20 Kasım 2026'dan beri her adımda "Geç" var, `hukuk_notlari.md` P.6) | — | 13 |
 | K11 | Abonelik ve ödeme | E, U | plan, durum, bitiş, mağaza işlem kimliği, ödeme olayları | Aboneliğin yürütülmesi | md. 5/2-c; vergi kaydı md. 5/2-ç | A, R, G (Android sürümünde) | 14, 15 |
 | K12 | Kullanım, cihaz ve bildirim | E, Ç, U | uygulama açma günleri, oturum sayısı, sürüm, platform, ekran/olay adları (içerik yok), bildirim jetonu, uygulama içi bildirimler | Hizmetin işletilmesi, ürün ölçümü, bildirim gönderimi | md. 5/2-f meşru menfaat (üçüncü taraf analiz yok); bildirim md. 5/2-c | A, G (Android sürümünde; bildirim jetonu ve metni) | 18, 19, 20 |
@@ -47,7 +48,7 @@ Satır düzeyi güvenlik (herkes yalnız kendi ailesini/kliniğini görür; her 
 
 ## 3. İlgili kişinin hakları (md. 11)
 
-"Verimi indir" (`my_data_export`; Moyo Ebeveyn ve Moyo Mercek ayarlarında) ve panelden destek rolüyle dışa aktarma (`admin_user_export`): hesabın ve velisi olunan çocukların kayıtları; diğer ebeveynin yazdıkları ayıklanır. Silme: uygulama içi "Hesabımı sil". Başvuru: `44-kvkk-basvuru-usulu.md`.
+"Verimi indir" (`my_data_export`) sunucuda hazır; ekranı bugün iki uygulamada da yok. Kopya, başvuru üzerine panelden destek rolüyle (`admin_user_export`) verilir: hesabın ve velisi olunan çocukların kayıtları; diğer ebeveynin yazdıkları ayıklanır. Silme: uygulama içi "Hesabımı sil". Başvuru: `44-kvkk-basvuru-usulu.md`.
 
 ## Ek A. Tablo → kategori
 
@@ -119,20 +120,20 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `clinic_session_requests` | K7 | ebeveynin seans için yeni gün / saat önerisi (en çok 3 gün, günün bölümü ya da saat, ebeveynin notu ≤ 300), uzmanın yanıtı ve notu, durum; klinik tablodan, aile `family_sessions` ile son öneriyi okur; seans silinince silinir (`migrations/20261201100000_session_changes.sql`, uygulandı 1 Aralık 2026) |
 | `clinic_session_packages` | K7 | seans paketi (seans sayısı; ödeme yok) |
 | `clinic_waitlist` | K7 | bekleme listesi ve uygun gün notu |
-| `clinic_external_events` | K7 | uzmanın dış takviminden okunan etkinlik (başlık, saat); yalnız uzmanın kendisi görür |
+| `clinic_external_events` | K7 | uzmanın dış takviminden okunan etkinlik (başlık, saat); yalnız uzmanın kendisi görür (27 Aralık 2026'dan beri uygulamalarda kullanılmıyor; tablo durur) |
 | `clinics` | K8 | |
 | `clinic_invites` | K8 | ebeveyn adı/e-postası 30 gün sonra boşaltılır (imha işi) |
 | `clinic_routines` | K8 | uzmanın rutin kütüphanesi |
 | `clinic_plan_templates` | K8 | uzmanın plan şablonları |
-| `clinic_rooms` | K8 | oda ve şube adı |
+| `clinic_rooms` | K8 | oda ve şube adı (27 Aralık 2026'dan beri uygulamalarda kullanılmıyor; tablo durur) |
 | `clinic_members` | K8 | uzmanın hangi klinik alanlarında ve hangi rolle çalıştığı, katılma/ayrılma tarihi, ekleyen |
 | `clinic_member_requests` | K8 | kliniğin uzmanı ekibe ekleme isteği ve sonucu |
 | `clinician_codes` | K1 | uzmanın kalıcı kişisel kodu (yalnız kendisi görür) |
 | `clinic_session_settings` | K8 | geç iptal süresi, hatırlatma dakikaları, randevu alma ayarı |
-| `clinic_availability` | K8 | uzmanın çalışma saatleri |
-| `clinic_calendar_feeds` | K8 | takvim aboneliği belirteci (uzmanın kendisi) |
-| `clinic_calendar_sources` | K8 | uzmanın dış takvim adresi (gizli iCal bağlantısı) |
-| `clinician_verifications` | K9 | dosya `verify` kovasında, karar anında silinir; özellik kullanılmıyor (kullanıcı 20 Kasım 2026), tablo durur |
+| `clinic_availability` | K8 | uzmanın çalışma saatleri (27 Aralık 2026'dan beri uygulamalarda kullanılmıyor; tablo durur) |
+| `clinic_calendar_feeds` | K8 | takvim aboneliği belirteci (uzmanın kendisi) (27 Aralık 2026'dan beri uygulamalarda kullanılmıyor; tablo durur) |
+| `clinic_calendar_sources` | K8 | uzmanın dış takvim adresi (gizli iCal bağlantısı) (27 Aralık 2026'dan beri uygulamalarda kullanılmıyor; tablo durur) |
+| `clinician_verifications` | K9 | dosya `verify` kovasında, karar anında silinir; belge yükleme 27 Aralık 2026'da Moyo Mercek'ten koddan çıktı, tablo durur |
 | `clinician_surveys` | K10 | |
 | `family_subscriptions` | K11 | |
 | `billing_subscriptions` | K11 | |
