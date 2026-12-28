@@ -1,5 +1,5 @@
 -- =====================================================================
--- Leikki Mercek: uzman erişim kaydı (ÖNERİ, 28 Aralık 2026; kullanıcı 28 Aralık 2026: "Basla"). Tekrar çalıştırılabilir.
+-- Leikki Uzman: uzman erişim kaydı (ÖNERİ, 28 Aralık 2026; kullanıcı 28 Aralık 2026: "Basla"). Tekrar çalıştırılabilir.
 --   Hangi uzman, hangi çocuğun kaydını, ne zaman açtı, değiştirdi ya da dışa aktardı? Kayıt yalnız sunucuda durur; aileye ve uzmana
 --   gösterilmez, panelden yalnız owner gerekçe yazarak okur. Kayıtta çocuğun adı, not ya da davranış metni YOKTUR (yalnız kimlik numarası).
 --   Üç yol:
@@ -18,7 +18,7 @@ do $$ begin
 end $$;
 
 insert into public.feature_flags (key, enabled, description) values
-  ('clinic_access_required', false, 'Mercek danışan kayıtları yalnız dosya açma kaydıyla okunur (kapalı: önce açmayı bildiren Mercek sürümü yayınlanır)')
+  ('clinic_access_required', false, 'Leikki Uzman danışan kayıtları yalnız dosya açma kaydıyla okunur (kapalı: önce açmayı bildiren Leikki Uzman sürümü yayınlanır)')
 on conflict (key) do nothing;
 
 -- ---------------------------------------------------------------- tablolar (istemciye tamamen kapalı)

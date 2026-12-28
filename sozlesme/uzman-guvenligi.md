@@ -3,7 +3,7 @@
 > 28 Aralık 2026, kullanıcı kararları: "Basla" (paket 2); "İki adımlı doğrulama entegre edilebilir, leikki mercek ve leikki için ancak hesap ayarlarında aktif edilme süreci olsun"; erişim kaydı: "aç". Sunucu tarafı öneri olarak hazır, **uygulanmadı**. Yayın ve SQL ayrıca kullanıcı onayı ister.
 > SQL: `supabase/proposed/20261228150000_account_mfa.sql`, `supabase/proposed/20261228160000_clinic_access_log.sql`. Testler: `test_account_mfa.sql`, `test_clinic_access_log.sql`.
 
-| Bölüm | Leikki (ebeveyn) | Leikki Mercek (uzman) | Leikki Oyun |
+| Bölüm | Leikki (ebeveyn) | Leikki Uzman (uzman) | Leikki Oyun |
 |---|---|---|---|
 | 1. İki adımlı doğrulama (isteğe bağlı) | var | var | yok |
 | 2. Otomatik kilit | yok | var | yok |
@@ -22,7 +22,7 @@ Kullanıcı Hesap › Güvenlik'ten **kendisi açar**. Açan kişi yeni girişte
 
 Doğrulaması olmayan hesap, aynı ailedeki öteki ebeveyn ve çocuğun cihazı etkilenmez. Uygulamadaki ekran yalnız yol gösterir.
 
-**Bayrak `account_mfa` (kapalı gelir)** özelliği iki uygulamada birden açar: kapalıyken ayar görünmez, kural çalışmaz. Kod soran sürümler yayınlanmadan açılmaz: aynı hesabı eski sürümde kullanan kişi boş ekran görür. Panel yöneticisinin panel doğrulaması aynı hesapta durduğundan yönetici, bayrak açılınca Leikki ve Mercek'te de kodla girer.
+**Bayrak `account_mfa` (kapalı gelir)** özelliği iki uygulamada birden açar: kapalıyken ayar görünmez, kural çalışmaz. Kod soran sürümler yayınlanmadan açılmaz: aynı hesabı eski sürümde kullanan kişi boş ekran görür. Panel yöneticisinin panel doğrulaması aynı hesapta durduğundan yönetici, bayrak açılınca Leikki ve Leikki Uzman'da da kodla girer.
 
 | İşlev | Kim | Ne |
 |---|---|---|
@@ -48,12 +48,12 @@ Doğrulaması olmayan hesap, aynı ailedeki öteki ebeveyn ve çocuğun cihazı 
 
 Satır yalnız `available` ya da `enabled` doğruysa görünür.
 
-- **Kapalıyken:** kısa açıklama ve "Aç". Önce yarım kalmış (doğrulanmamış) TOTP kayıtları `mfa.unenroll` ile silinir, sonra `mfa.enroll({factorType:'totp', issuer:'Leikki'` ya da `'Leikki Mercek'})`. Aynı telefonda kuran için `totp.uri` "Doğrulama uygulamasında aç" düğmesiyle açılır; kare kod ikinci cihaz içindir; `totp.secret` kopyalanabilir. İlk kod doğrulanınca `account_mfa_recovery_create()`; kodlar "Kaydettim" denmeden kapanmaz. Kodlar kayda, hata bildirimine ya da ölçüme yazılmaz.
+- **Kapalıyken:** kısa açıklama ve "Aç". Önce yarım kalmış (doğrulanmamış) TOTP kayıtları `mfa.unenroll` ile silinir, sonra `mfa.enroll({factorType:'totp', issuer:'Leikki'` ya da `'Leikki Uzman'})`. Aynı telefonda kuran için `totp.uri` "Doğrulama uygulamasında aç" düğmesiyle açılır; kare kod ikinci cihaz içindir; `totp.secret` kopyalanabilir. İlk kod doğrulanınca `account_mfa_recovery_create()`; kodlar "Kaydettim" denmeden kapanmaz. Kodlar kayda, hata bildirimine ya da ölçüme yazılmaz.
 - **Açıkken:** durum, ikinci bir doğrulama uygulaması ekleme (telefon değişimine en kolay hazırlık), kurtarma kodlarını yenileme (kalan sayı `recovery_left`), "Kapat". Kapatma onay ister ve `mfa.unenroll` ile yapılır (oturum ikinci adımı geçmiş olmalı); hemen ardından `account_mfa_state()` çağrılır, sunucu kalan kurtarma kodlarını siler.
 
 ### Ekran metni (taslak)
 
-| Yer | Leikki | Leikki Mercek |
+| Yer | Leikki | Leikki Uzman |
 |---|---|---|
 | Ayar satırı | İki adımlı doğrulama | aynı |
 | Açıklama | Açarsan yeni bir cihazda girerken şifrenden sonra telefonundaki doğrulama uygulamasından 6 haneli bir kod isteriz. Şifren başkasının eline geçse bile çocuğunun kayıtları kapalı kalır. | … Şifren başkasının eline geçse bile danışanlarının kayıtları kapalı kalır. |
@@ -66,7 +66,7 @@ Satır yalnız `available` ya da `enabled` doğruysa görünür.
 | Kodu da yoksa | Kurtarma kodun yoksa destek@leikki.com.tr adresine kayıtlı e-postandan yaz. Kimliğini doğruladıktan sonra yardımcı oluruz. | aynı |
 | Kapatma onayı | İki adımlı doğrulama kapansın mı? Yeni girişlerde yalnız şifren sorulur. | aynı |
 
-## 2. Otomatik kilit (yalnız Leikki Mercek, yalnız uygulama)
+## 2. Otomatik kilit (yalnız Leikki Uzman, yalnız uygulama)
 
 | Durum | Kilit süresi | Nasıl açılır |
 |---|---|---|
@@ -123,8 +123,8 @@ Ek bir şey gerekmez: inceleme hesapları iki adımlı doğrulamayı açmaz, şi
 
 `account_mfa` mağaza incelemesinden **önce** açılır: Apple ve Google'ın gördüğü sürümde ayar yerinde ve denenmiş olur.
 
-1. İki SQL uygulanır. Giriş davranışı değişmez; erişim kaydının değişiklik ve dosya açma satırları yazılmaya, Mercek'in yeni sürümünde otomatik kilit çalışmaya başlar.
-2. Leikki ve Mercek'in kod ekranını taşıyan yeni sürümleri TestFlight'a, Play dahili testine ve web'e çıkar (bayrak kapalıyken ayar görünmez).
+1. İki SQL uygulanır. Giriş davranışı değişmez; erişim kaydının değişiklik ve dosya açma satırları yazılmaya, Leikki Uzman'ın yeni sürümünde otomatik kilit çalışmaya başlar.
+2. Leikki ve Leikki Uzman'ın kod ekranını taşıyan yeni sürümleri TestFlight'a, Play dahili testine ve web'e çıkar (bayrak kapalıyken ayar görünmez).
 3. `account_mfa` yalnız ekibin deneme uzmanına ve deneme ebeveynine açılır (`admin_set_user_flag`); dört platformda açma, girişte kod, kurtarma, kapatma denenir. `clinic_access_required` aynı deneme uzmanında denenir.
 4. Panelden `app.parent` ve `app.clinic` `min_version` bu yeni sürüme çekilir. **Bu adım atlanmaz:** eski sürüm kod ekranını bilmez; doğrulamayı açan kişi eski sürümlü öteki cihazında boş aile ya da klinik görür. Eski sürüm dosya açmayı da bildirmez.
 5. `account_mfa` herkese açılır (ayar görünür olur, kimse zorlanmaz).

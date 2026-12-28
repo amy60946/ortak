@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Hesapta iki adımlı doğrulama, İSTEĞE BAĞLI (ÖNERİ, 28 Aralık 2026). Tekrar çalıştırılabilir.
 --   Oguz 28 Aralık 2026: "İki adımlı doğrulama entegre edilebilir, leikki mercek ve leikki için ancak hesap ayarlarında aktif edilme süreci olsun".
---   Uzman (Leikki Mercek) ve ebeveyn (Leikki) hesap ayarlarından açar (Supabase TOTP). Açan kişi yeni girişte 6 haneli kodu da yazar;
+--   Uzman (Leikki Uzman) ve ebeveyn (Leikki) hesap ayarlarından açar (Supabase TOTP). Açan kişi yeni girişte 6 haneli kodu da yazar;
 --   açmayan bugünkü gibi girer. Çocuk (Leikki Oyun) girişi değişmez.
 --   Kural SUNUCUDA: doğrulaması olan hesabın ikinci adımı geçmemiş oturumu (aal1) aile, klinik ve danışan kaydı okuyamaz, yazamaz.
 --   Kapı: my_clinic_id(), clinic_link_visible(), my_family_id(), my_any_family_id(); ayrıca bildirimler, takvim adresi, veri indirme, profil, hesap silme.
@@ -25,7 +25,7 @@ do $$ begin
 end $$;
 
 insert into public.feature_flags (key, enabled, description) values
-  ('account_mfa', false, 'Hesap ayarlarında iki adımlı doğrulama, isteğe bağlı (kapalı: önce kod soran Leikki ve Mercek sürümleri yayınlanır)')
+  ('account_mfa', false, 'Hesap ayarlarında iki adımlı doğrulama, isteğe bağlı (kapalı: önce kod soran Leikki ve Leikki Uzman sürümleri yayınlanır)')
 on conflict (key) do nothing;
 
 -- ---------------------------------------------------------------- tablo (istemciye tamamen kapalı)
@@ -165,7 +165,7 @@ end $$;
 revoke execute on function public.child_recommendation_profile(uuid) from public, anon;
 grant execute on function public.child_recommendation_profile(uuid) to authenticated;
 
--- Bildirim metni çocuğun adını taşıyabilir (Leikki ve Mercek)
+-- Bildirim metni çocuğun adını taşıyabilir (Leikki ve Leikki Uzman)
 drop policy if exists "bildirim: ikinci adım" on public.notifications;
 create policy "bildirim: ikinci adım" on public.notifications as restrictive for select to authenticated
   using ((select public.account_mfa_ok()));
