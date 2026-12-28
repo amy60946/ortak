@@ -1,4 +1,4 @@
--- Ödeme kayıtları (20261228150000_billing_safe.sql): eski okuma yeniyi ezmez, elle verilen premium korunur, bitmiş üyelik yeni kliniğe geçer,
+-- Ödeme kayıtları (20261228151000_billing_safe.sql): eski okuma yeniyi ezmez, elle verilen premium korunur, bitmiş üyelik yeni kliniğe geçer,
 -- tutar ve plan değişikliği olay sırasıyla, aynı ödül kodu iki aileye gitmez
 \set ON_ERROR_STOP on
 create schema if not exists tst;

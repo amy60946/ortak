@@ -1,4 +1,4 @@
--- Randevu, bekleme listesi, seri düzenleme ve rapor dönemi (20261228170000_appointments_safe.sql)
+-- Randevu, bekleme listesi, seri düzenleme ve rapor dönemi (20261228171000_appointments_safe.sql)
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;

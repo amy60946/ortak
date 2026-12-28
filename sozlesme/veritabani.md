@@ -670,7 +670,7 @@ Seans uzmanın kendi kaydıdır. Tablolara **yalnız okuma** politikası var; ya
 | `clinic_session_create(p jsonb) → {ids, conflicts}` | uzman | tek ya da `repeat` weekly/biweekly + `count` (≤ 52). `visible_to_family` ise aileye **tek** `session_scheduled`. Çakışmalar (oda / uzman) uyarı olarak döner, engellemez |
 | `clinic_session_update(id, p jsonb, scope 'one'\|'following') → {updated, conflicts}` | uzman | saat kayması serideki sonraki planlılara aynı ölçüde; saat değişince aile yanıtı sıfırlanır, aileye tek `session_changed` |
 | `clinic_session_set_status(id, status, reason?, waive?) → status` | uzman | `cancelled` iptal süresinin (`cancel_hours`) içindeyse `late_cancel` olur (`waive` ile iptal kalır); `done`/`no_show` başlamadan (30 dk öncesine kadar) yazılmaz; gelecekteki planlı iptal/ertelemede aileye `session_cancelled` |
-| `clinic_session_delete(id, scope)` | uzman | kaydı olan seans silinmez (`session_has_record`); öneri `20261228170000`: saati geçmiş planlı seansın notu da kayıttır |
+| `clinic_session_delete(id, scope)` | uzman | kaydı olan seans silinmez (`session_has_record`); öneri `20261228171000`: saati geçmiş planlı seansın notu da kayıttır |
 | `clinic_session_record_save(session, p jsonb)` | uzman | kaydı yazar (upsert) |
 | `clinic_busy(from, to)` | uzman | klinikteki dolu saatler (uzman, oda), danışan bilgisi olmadan; ≤ 62 gün |
 | `clinic_session_settings()`, `clinic_session_settings_save(p)` | uzman / sahip | ayar |
@@ -943,7 +943,7 @@ Akış: `destek@moyoapp.com.tr` → Cloudflare Email Routing ("Send to a Worker"
 | `support_canned_replies` | Hazır yanıtlar: `title` (1–80), `body` (1–5000), `position`, `updated_at`; tablo boşken beş tohum (Şifre sıfırlama, Aboneliği iptal etme, Uygulama hatası, Uzman hesabı, KVKK başvurusu alındı). RLS açık, politika yok. |
 | `support_inbound_drops` | Sınır nedeniyle alınmayan gelen e-posta sayacı (saat, sayı; kişisel veri yok; 8 gün). RLS açık, politika yok. |
 | `support_inbound_email(from, from_name, subject, body, message_id, refs, attachments, auto, auth)` | Yalnız service_role. Eşleşme: konudaki `[D-XXXXXX]` ve talebin e-postası gönderenle aynı; yoksa References / In-Reply-To'daki Message-ID aynı gönderenin gelen iletisi; yoksa yeni talep (`app`/`topic` `other`, ad ≤ 80). Başkasının numarası yeni talep açar. Eski konuşma: `answered`/`closed` → `new` (yeniden açılır), `spam` kalır. Sınır (e-postayla gelen iletiler, 24 saat): aynı adresten 20'den sonra istenmeyen talebe (gövde 2000; aynı günün istenmeyen talebine eklenir), 100'den ya da sistemde 2000'den sonra `{"ok":false,"error":"dropped"}`. `ack` (otomatik yanıt): yeni talep, otomatik ileti değil, gönderen `moyoapp.com.tr` (alt alan adları dahil) değil, `auth` `fail` değil, o adrese 24 saatte 3'ten az. Dönüş `{ok, ref, request_id, new, reopened, ack, ack_message_id, ack_body, notify}` ya da `{ok, duplicate, ref}`. Danışma kilitleri: Message-ID → gönderen → sistem. |
-| `support_message_sent(ileti, ok, hata)` | Yalnız service_role. Bekleyen giden iletiye bir kez; öneri `20261228180000`: sonradan gelen "gönderildi" bilgisi "gönderilemedi"nin yerine geçer, tersi olmaz; gönderilemeyen insan yanıtında talep `in_progress`. |
+| `support_message_sent(ileti, ok, hata)` | Yalnız service_role. Bekleyen giden iletiye bir kez; öneri `20261228181000`: sonradan gelen "gönderildi" bilgisi "gönderilemedi"nin yerine geçer, tersi olmaz; gönderilemeyen insan yanıtında talep `in_progress`. |
 | `admin_support_requests(durum, limit)` | `open` · `answered` · `closed` · `spam` · `all` · `kvkk` (konu `privacy`, kapanmamış, istenmeyen değil; `kvkk_due_at` sırası). Öteki sekmeler `last_message_at` en yeni önce. Alanlara `message_count` eklendi; kaynak özetleri dönmez. |
 | `admin_support_thread(id)` | `{request, messages[{id, created_at, direction, auto, author_name, from_email, body, attachments, auth, send_status, send_error}], previous[{id, ref, created_at, status, subject}] (aynı e-posta, en çok 10), account{kind: parent / clinician / both / null, user_id}}` |
 | `admin_support_reply(id, gövde, kapat=false)` | Giden ileti (`pending`), durum `answered` / `closed`, denetim `support.reply`; dönüş `{message_id, to, subject, ref, body, name}`, konu `Re: <konu ya da Destek talebiniz> [D-XXXXXX]` (numara bir kez). Boş gövde ve `spam` talep reddedilir. |
@@ -1275,7 +1275,7 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 
 Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge Function'lar ilgili SQL'den **sonra** yayınlanır.
 
-**`20261228150000_billing_safe.sql`** (test `test_billing_safe.sql`; işlev `billing-webhook`)
+**`20261228151000_billing_safe.sql`** (test `test_billing_safe.sql`; işlev `billing-webhook`)
 
 | Ne | Kural |
 |---|---|
@@ -1284,7 +1284,7 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | `set_family_subscription` | Elle verilen premium, daha erken bitecek mağaza aboneliğiyle ezilmez. |
 | Klinik üyeliği | Bitmiş üyelik aynı ürünle başka klinikte yeniden alınırsa yeni kliniğe geçer; süren üyelik klinik değiştirmez. |
 
-**`20261228160000_access_end.sql`** (test `test_access_end.sql`; işlev `push-apns`)
+**`20261228161000_access_end.sql`** (test `test_access_end.sql`; işlev `push-apns`)
 
 | Ne | Kural |
 |---|---|
@@ -1293,9 +1293,9 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | Ekipten çıkan uzman | Eski ekip isteği kapanır. |
 | Rutin onayı | Kaydın kimliği, çocuğu ve günü doğrudan yazmayla değişmez; "kim onayladı" yazan kişidir. |
 
-**`20261228170000_appointments_safe.sql`** (test `test_appointments_safe.sql`): `akislar.md` randevu ve bekleme listesi bölümleri. "Kabul et" farklı bir saatle gelirse yanıt `status: 'rescheduled'` olur; paylaşımı bitmiş danışanın iptal randevusunu yeniden açma `link_not_visible` verir.
+**`20261228171000_appointments_safe.sql`** (test `test_appointments_safe.sql`): `akislar.md` randevu ve bekleme listesi bölümleri. "Kabul et" farklı bir saatle gelirse yanıt `status: 'rescheduled'` olur; paylaşımı bitmiş danışanın iptal randevusunu yeniden açma `link_not_visible` verir.
 
-**`20261228180000_admin_support_safe.sql`** (test `test_admin_support_safe.sql`; işlevler `support`, `invite-email`, `renewal-notice`, `signup-reminder`)
+**`20261228181000_admin_support_safe.sql`** (test `test_admin_support_safe.sql`; işlevler `support`, `invite-email`, `renewal-notice`, `signup-reminder`)
 
 | Ne | Kural |
 |---|---|

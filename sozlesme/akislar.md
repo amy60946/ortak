@@ -185,7 +185,7 @@ Kurallar: kod "O" + 5 karakter (aile kodlarının alfabesinde O, I, L, 0, 1 yok,
 | 1 | [P] ya da [K] | "Paylaşımı durdur". | `revoke_clinic_link(link_id)` → `status='revoked'`, `revoked_at`, `revoked_by` |
 | 2 | [S] | Uzmanın o çocuğa erişimi **hemen** biter (politikalar yalnız `active` bağlantıya bakar). Uzmanın kendi notları/hedefleri klinikte kalır. | — |
 | 3 | [P] | Paylaşımı biten bağlantının bekleyen önerileri ParentApp'te gösterilmez. | `lib/clinic.ts` süzgeci |
-| 4 | [S] | Klinikteki kişilere daha önce gitmiş, o çocuğu anlatan bildirimler silinir; "Paylaşım durduruldu" haberi kalır (öneri `20261228160000`). | `notifications` |
+| 4 | [S] | Klinikteki kişilere daha önce gitmiş, o çocuğu anlatan bildirimler silinir; "Paylaşım durduruldu" haberi kalır (öneri `20261228161000`). | `notifications` |
 
 ### 5.4 Uzmanın görev önerisi
 | # | Uygulama | Adım | Veritabanı |
@@ -849,7 +849,7 @@ ClinicApp olayları: `screen.calendar`, `session.create` (`repeat`, `n`, `visibl
    - Uzman seansı takvimden kendisi taşır ya da iptal ederse bekleyen öneri `superseded` olur; aile o durumda yalnız takvim değişikliği bildirimini alır.
 3. **Aileye not** (Moyo Mercek 11, kullanıcı kararı 30 Kasım): Seans notlarının altında ayrı "Aileye not" alanı ve "Aileye gönder" → `clinic_session_family_note(p_session, p_note)` → `{saved, notified}`. Yalnız bu alan aileye gider; gözlem, çalışılan, sonraki adım, gündem klinikte kalır. Kendiliğinden kaydedilen seans notları (`clinic_session_record_save`) bu alana dokunmaz. Boş gönderim notu kaldırır. Aileye gösterilmeyen seansta alan kapalı (`session_not_visible_to_family`). En çok 1000 karakter. Bildirim aynı seansta 10 dakikada en çok bir kez (düzeltmeler yeni bildirim göndermez).
 4. **Geçmişe seans yok** (Moyo Mercek 15): `clinic_session_create` ve saati değiştiren `clinic_session_update` geçmiş zamanı reddeder (`session_in_past`, 5 dakika pay); saati değişmeyen düzeltme (tür, ücret, oda) geçmiş seansta yapılır.
-5. **Silme:** planlı ya da teklif edilmiş seans notu olsa da silinir (not da silinir); yapılmış ya da kapanmış seans kaydı varsa silinmez (`session_has_record`). Saati geçmiş planlı seansın notu da kayıttır, silinmez (öneri `20261228170000`).
+5. **Silme:** planlı ya da teklif edilmiş seans notu olsa da silinir (not da silinir); yapılmış ya da kapanmış seans kaydı varsa silinmez (`session_has_record`). Saati geçmiş planlı seansın notu da kayıttır, silinmez (öneri `20261228171000`).
 6. Olaylar (öneri): `session.request_answer` (`action`), `session.family_note` (`notified`).
 
 **Moyo Ebeveyn olayları (öneri):** `session.change_request` (`n` gün sayısı, `has_time`), `session.change_withdraw`, `session.family_cancel`.

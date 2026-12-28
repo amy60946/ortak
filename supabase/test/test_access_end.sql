@@ -1,4 +1,4 @@
--- Erişim bitince eski bildirimler ve bekleyen işler kalmaz (20261228160000_access_end.sql)
+-- Erişim bitince eski bildirimler ve bekleyen işler kalmaz (20261228161000_access_end.sql)
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;

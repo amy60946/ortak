@@ -1,4 +1,4 @@
--- Yönetici işlemleri, destek yanıtı, davet e-postası (20261228180000_admin_support_safe.sql)
+-- Yönetici işlemleri, destek yanıtı, davet e-postası (20261228181000_admin_support_safe.sql)
 \set ON_ERROR_STOP on
 
 create schema if not exists tst;

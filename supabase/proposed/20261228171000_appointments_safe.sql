@@ -1,4 +1,4 @@
--- Randevu, bekleme listesi ve rapor dönemi: Astra 6.3 incelemesi (28 Aralık 2026) bulguları. Tekrar çalıştırılabilir. 20261228160000'dan sonra.
+-- Randevu, bekleme listesi ve rapor dönemi: Astra 6.3 incelemesi (28 Aralık 2026) bulguları. Tekrar çalıştırılabilir. 20261228161000'dan sonra.
 -- 1. Saati geçmiş ama "yapıldı" işaretlenmemiş seansın notu, seans silinerek kaybolmaz (gelecekteki planlı seans eskisi gibi notuyla silinir).
 -- 2. Ailenin önerdiği günün başka bir saati "kabul edildi" sayılmaz: saat değişikliği olarak yazılır, aile yeni saati görür ve yanıtlar.
 -- 3. Boş eylem randevuyu iptal etmez (işlem reddedilir).
