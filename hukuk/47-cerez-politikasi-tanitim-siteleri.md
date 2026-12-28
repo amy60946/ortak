@@ -54,14 +54,14 @@
 - Google Analytics yalnız onayınızla yüklenir; onay verirseniz ölçüm verileri Google'a, yurt dışına aktarılır (4.3). Meta pikseli yüklenmez; kullanmaya başlarsak bu politikayı önce güncelleriz.
 - Siteye ilk girişinizde **Kabul et**, **Reddet** ya da **Ayarlar** seçebilirsiniz. Reddetmek de kabul etmek kadar kolaydır; reddederseniz sitenin bütün içeriği yine açıktır.
 - Seçiminizi çerez bandının göründüğü sayfaların altındaki **Çerez ayarları** bağlantısından istediğiniz an değiştirebilirsiniz.
-- Moyo uygulamalarında (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) analiz ya da reklam çerezi yoktur; bu politika yalnız tanıtım sitelerini anlatır.
+- Leikki uygulamalarında (Leikki Ebeveyn, Leikki Oyun, Leikki Mercek) analiz ya da reklam çerezi yoktur; bu politika yalnız tanıtım sitelerini anlatır.
 - Siteler yetişkinler (ebeveynler ve uzmanlar) içindir. Çocuğunuzun verisi bu sitelerde toplanmaz.
 
 ## 1. Kapsam ve veri sorumlusu
 
-1.1. Bu politika, İşleten ("biz"; Moyo'yu işleten gerçek kişi; kimlik ve adres bilgileri [Gizlilik Politikası](https://moyoapp.com.tr/yasal/gizlilik) 1. bölümde) tarafından yayımlanan tanıtım sitelerinde (**moyoapp.com.tr** ve alt sayfaları: Moyo Ebeveyn, Hakkımızda, Güvenlik ve gizlilik, Blog; ve **mercek.moyoapp.com.tr**) kullanılan çerezleri ve benzeri teknolojileri anlatır.
+1.1. Bu politika, İşleten ("biz"; Leikki'yi işleten gerçek kişi; kimlik ve adres bilgileri [Gizlilik Politikası](https://leikki.com.tr/yasal/gizlilik) 1. bölümde) tarafından yayımlanan tanıtım sitelerinde (**leikki.com.tr** ve alt sayfaları: Leikki Ebeveyn, Hakkımızda, Güvenlik ve gizlilik, Blog; ve **mercek.leikki.com.tr**) kullanılan çerezleri ve benzeri teknolojileri anlatır.
 
-1.2. Moyo Ebeveyn ve Moyo Mercek'in web sürümleri (ebeveyn.moyoapp.com.tr, uzman.moyoapp.com.tr) ve uygulamalar bu politikanın kapsamında değildir; onlar için Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası ve aydınlatma metinleri geçerlidir. Uzmanın gönderdiği aile davet sayfası çerez ve ölçüm kullanmaz.
+1.2. Leikki Ebeveyn ve Leikki Mercek'in web sürümleri (ebeveyn.leikki.com.tr, uzman.leikki.com.tr) ve uygulamalar bu politikanın kapsamında değildir; onlar için Leikki Mercek ve Leikki Ebeveyn Web Çerez Politikası ve aydınlatma metinleri geçerlidir. Uzmanın gönderdiği aile davet sayfası çerez ve ölçüm kullanmaz.
 
 ## 2. Çerez nedir
 
@@ -73,7 +73,7 @@
 
 | Ad | Kategori | Kim yerleştirir | Amaç | Süre |
 |---|---|---|---|---|
-| `moyo_cerez` | Zorunlu | Biz (birinci taraf; moyoapp.com.tr ve alt alan adları) | Çerez seçiminizi hatırlamak, bandı tekrar göstermemek | 12 ay |
+| `moyo_cerez` | Zorunlu | Biz (birinci taraf; leikki.com.tr ve alt alan adları) | Çerez seçiminizi hatırlamak, bandı tekrar göstermemek | 12 ay |
 | `CF_Authorization` | Zorunlu | Cloudflare (erişim kilidi) | Siteler herkese açılana kadar yalnız ekibimizin girişini doğrulamak | Oturum süresince |
 | `__cf_bm` | Zorunlu | Cloudflare | Kötü amaçlı otomatik trafiği ayırt etmek (güvenlik; yalnız Cloudflare bot koruması açıksa) | 30 dakika |
 | Çerezsiz sayım | Çerez yok | Biz | Hangi sayfanın kaç kez açıldığını, ziyaretin hangi siteden ya da kampanyadan geldiğini ve cihaz türünü günlük toplam olarak saymak | Toplam sayılar tutulur; kişi, IP ve çerez tutulmaz |
@@ -84,7 +84,7 @@
 
 3.2. **Google Analytics** yalnız "Analiz" iznini verdiğinizde yüklenir. Google sinyalleri ve reklam kişiselleştirmesi kapalıdır; Google Analytics IP adresinizi saklamaz.
 
-3.3. Meta pikseli şu an kullanılmaz; kullanmaya başlarsak bu politikayı önce güncelleriz. O zaman da **Meta pikseli** yalnız "Pazarlama" iznini verdiğinizde ve yalnız genel tanıtım sayfalarında (ana sayfalar, Moyo Ebeveyn sayfası, fiyat sayfası) yüklenir. Blog yazıları ve kurumsal sayfalarda çalışmaz.
+3.3. Meta pikseli şu an kullanılmaz; kullanmaya başlarsak bu politikayı önce güncelleriz. O zaman da **Meta pikseli** yalnız "Pazarlama" iznini verdiğinizde ve yalnız genel tanıtım sayfalarında (ana sayfalar, Leikki Ebeveyn sayfası, fiyat sayfası) yüklenir. Blog yazıları ve kurumsal sayfalarda çalışmaz.
 
 3.4. Formlara yazdığınız bilgiler, e-posta adresiniz ya da çocuğunuza ait herhangi bir bilgi bu araçlara gönderilmez.
 
@@ -108,6 +108,6 @@
 
 ## 6. Haklarınız ve iletişim
 
-6.1. KVKK md. 11'deki haklarınızı (bilgi isteme, düzeltme, silme, itiraz ve diğerleri) `https://moyoapp.com.tr/yasal/kvkk-basvuru` adresinden kullanabilirsiniz. Sorularınız için: `destek@moyoapp.com.tr`.
+6.1. KVKK md. 11'deki haklarınızı (bilgi isteme, düzeltme, silme, itiraz ve diğerleri) `https://leikki.com.tr/yasal/kvkk-basvuru` adresinden kullanabilirsiniz. Sorularınız için: `destek@leikki.com.tr`.
 
 6.2. Bu politikayı değiştirdiğimizde güncel hâlini bu sayfada yayımlarız; sürüm ve tarih başlıkta yazar.
