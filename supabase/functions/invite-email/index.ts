@@ -208,13 +208,16 @@ const reply = (body: unknown, status = 200) => Response.json(body, { status, hea
 export type Mail = { fromName: string; to: string; replyTo?: string; subject: string; text: string; html: string };
 
 // Canlı: Resend (alan adı doğrulanmış olmalı)
-async function sendResend(key: string, fromAddr: string, m: Mail) {
+export async function sendResend(key: string, fromAddr: string, m: Mail, idem: string | null = null) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...(idem ? { 'Idempotency-Key': idem } : {}) },
     body: JSON.stringify({ from: `${m.fromName} <${fromAddr}>`, to: [m.to], ...(m.replyTo ? { reply_to: m.replyTo } : {}),
                            subject: m.subject, text: m.text, html: m.html }),
+    signal: AbortSignal.timeout(15000),
   });
+  // Aynı anahtarla farklı içerik: önceki deneme Resend'e ulaşmış demektir
+  if (r.status === 409 && idem && (await r.json().catch(() => null))?.name === 'invalid_idempotent_request') return;
   if (!r.ok) throw new Error(`resend ${r.status}`);
 }
 
@@ -280,7 +283,11 @@ if (typeof Deno !== 'undefined') {
     let ok = true;
     let detail = '';
     try {
-      if (resend) await sendResend(env('RESEND_API_KEY'), env('MAIL_FROM'), mail);
+      if (resend) {
+        // Sonucu belirsiz kalan gönderim yeniden denenirse aynı anahtar gider, ikinci e-posta çıkmaz (attempt başarısızlıkta artmaz)
+        const n = (inv as { attempt?: number }).attempt;
+        await sendResend(env('RESEND_API_KEY'), env('MAIL_FROM'), mail, n ? `davet-${inv.code}-${n}` : null);
+      }
       else await sendSmtp({ host: env('SMTP_HOST') || 'smtp.gmail.com', port: Number(env('SMTP_PORT') || 465), user: env('SMTP_USER'), pass: env('SMTP_PASS') }, mail);
     } catch (e) {
       ok = false;

@@ -104,8 +104,8 @@ export function reminderMail(r: Row, hash: string): Mail {
   };
 }
 
-export async function run(d: Deps): Promise<{ sent: number; failed: number; unknown: number }> {
-  const out = { sent: 0, failed: 0, unknown: 0 };
+export async function run(d: Deps): Promise<{ sent: number; failed: number; unknown: number; unrecorded: number }> {
+  const out = { sent: 0, failed: 0, unknown: 0, unrecorded: 0 };
   for (const r of await d.take()) {
     let result: Send = 'failed';
     try {
@@ -116,7 +116,7 @@ export async function run(d: Deps): Promise<{ sent: number; failed: number; unkn
     }
     out[result]++;
     // Belirsiz gönderim işaretlenmez: veritabanı 50 dakika sonra aynı anahtarla yeniden verir
-    if (result !== 'unknown') await d.done(r.notice_id, result === 'sent').catch(() => {});
+    if (result !== 'unknown') await d.done(r.notice_id, result === 'sent').catch(() => { out.unrecorded++; });
   }
   return out;
 }
@@ -139,7 +139,7 @@ export async function handle(req: Request, secret: string, flag: string, deps: (
     if (!d) return Response.json({ skipped: 'ayar eksik' });
     const out = await run(d);
     console.log(JSON.stringify({ signup_reminder: out }));
-    return Response.json(out, { status: out.failed || out.unknown ? 502 : 200 });
+    return Response.json(out, { status: out.failed || out.unknown || out.unrecorded ? 502 : 200 });
   } catch (e) {
     console.error('signup-reminder:', (e as Error)?.name ?? 'Error');
     return Response.json({ error: 'queue' }, { status: 500 });

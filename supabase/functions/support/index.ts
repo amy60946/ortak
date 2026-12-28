@@ -466,14 +466,14 @@ export type Attachment = { filename: string; content: string };   // content: ba
 
 export function ackMail(x: { ref: string; subject: string; body?: string | null; messageId: string; to: string }, env: (k: string) => string): Mail {
   const text = x.body && x.body.trim() ? x.body : ackBody(x.ref);
-  const mid = messageIdHeader(x.messageId);
+  const mid = x.messageId.endsWith('@no-message-id.invalid>') ? null : messageIdHeader(x.messageId);   // Worker'ın verdiği yedek kimlik başlığa girmez
   return {
     from: fromAddress(env), to: x.to, replyTo: SUPPORT_ADDRESS, subject: replySubject(x.subject, x.ref), text, html: textToHtml(text),
     headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All', ...(mid ? { 'In-Reply-To': mid, References: mid } : {}) },
   };
 }
 
-export type ReplyData = { message_id: string; to: string; subject: string; ref: string; body: string; name: string | null };
+export type ReplyData = { message_id: string; to: string; subject: string; ref: string; body: string; name: string | null; already?: boolean };
 
 // Panelden yanıt: alıcı (ad varsa "Ad" <adres>), konu (SQL'den), gövde + numara satırı; Reply-To destek@; In-Reply-To yok
 export function replyMail(d: ReplyData, env: (k: string) => string): Mail {
@@ -558,7 +558,7 @@ export type InboundResult = {
   ok: boolean; error?: string; duplicate?: boolean; ref?: string; request_id?: string; new?: boolean; reopened?: boolean;
   ack?: boolean; ack_message_id?: string | null; ack_body?: string | null; notify?: boolean;
 };
-export type ReplyInput = { request_id: string; body: string; close: boolean };
+export type ReplyInput = { request_id: string; body: string; close: boolean; op?: string | null };   // op: yeniden denemede aynı kalan işlem kimliği
 export type Deps = {
   create: (x: Input, source: string | null) => Promise<{ ref?: string; error?: string } | null>;
   notify?: (ref: string, x: Input) => Promise<void>;
@@ -604,7 +604,8 @@ export async function handleInbound(req: Request, env: (k: string) => string, de
     if (r.error === 'dropped') return res({ ok: false, error: 'dropped' }, 200);
     return r.error === 'invalid' ? res({ ok: false, error: 'invalid' }, 400) : res({ ok: false, error: 'server' }, 503);
   }
-  if (r.duplicate || !r.ref) return res({ ok: true, ref: r.ref ?? null }, 200);
+  // Yinelenen teslim: ilk seferde gönderilemeden kalan "talebiniz alındı" varsa aynı kimlikle tamamlanır, ekip uyarısı gitmez
+  if (!r.ref || (r.duplicate && !r.ack)) return res({ ok: true, ref: r.ref ?? null }, 200);
   const jobs: Promise<unknown>[] = [];
   if (r.ack && r.ack_message_id) {
     if (isOwnDomain(x.from) || x.auto) {
@@ -625,7 +626,8 @@ export function cleanReply(b: any): ReplyInput | null {
   if (!b || typeof b !== 'object' || typeof b.request_id !== 'string' || !UUID.test(b.request_id) || typeof b.body !== 'string') return null;
   const body = txt(b.body, BODY_MAX + 1).trim();
   if (!body || body.length > BODY_MAX) return null;
-  return { request_id: b.request_id.toLowerCase(), body, close: b.close === true };
+  if (b.op !== undefined && b.op !== null && (typeof b.op !== 'string' || !UUID.test(b.op))) return null;
+  return { request_id: b.request_id.toLowerCase(), body, close: b.close === true, ...(b.op ? { op: b.op.toLowerCase() } : {}) };
 }
 
 export async function handleReply(req: Request, env: (k: string) => string, deps: Deps, withCopy = false): Promise<Response> {
@@ -652,7 +654,10 @@ export async function handleReply(req: Request, env: (k: string) => string, deps
     let c: { data?: unknown; error?: { code?: string } | null };
     try { c = await deps.copy(jwt, apikey, x.request_id); } catch { return res({ ok: false, error: 'copy_failed' }, 503, cors); }
     if (c.error) return refused(c.error);
-    files = copyFiles(c.data);
+    // İşlem kimliği onay kararınındır: aynı kopya iki kez istenirse tek ileti olur
+    const { _op, ...copy } = (c.data && typeof c.data === 'object' && !Array.isArray(c.data) ? c.data : {}) as Record<string, unknown>;
+    x.op = typeof _op === 'string' && UUID.test(_op) ? _op : null;
+    files = Object.keys(copy).length ? copyFiles(copy) : null;
     if (!files) return res({ ok: false, error: 'copy_failed' }, 422, cors);
   }
   let r: { data?: ReplyData | null; error?: { code?: string } | null };
@@ -663,6 +668,7 @@ export async function handleReply(req: Request, env: (k: string) => string, deps
   if (!d || typeof d.message_id !== 'string' || typeof d.to !== 'string' || !EMAIL.test(d.to)) {
     return res({ ok: false, error: 'invalid' }, 400, cors);
   }
+  if (d.already) return res({ ok: true, status: x.close ? 'closed' : 'answered' }, 200, cors);   // önceki deneme gitmiş
   const ok = await sendAndRecord(deps, d.message_id, { ...replyMail(d, env), ...(files ? { attachments: files } : {}) });
   return ok ? res({ ok: true, status: x.close ? 'closed' : 'answered' }, 200, cors)
             : res({ ok: false, error: 'send_failed', status: 'in_progress' }, 502, cors);
@@ -686,6 +692,8 @@ async function sendResend(key: string, m: Mail, idem?: string) {
                            ...(m.replyTo ? { reply_to: m.replyTo } : {}), ...(m.headers ? { headers: m.headers } : {}), ...(m.attachments ? { attachments: m.attachments } : {}) }),
     signal: AbortSignal.timeout(m.attachments ? 30000 : 10000),
   });
+  // Aynı anahtarla farklı içerik: önceki deneme Resend'e ulaşmış demektir, ikinci e-posta gitmez
+  if (r.status === 409 && idem && (await r.json().catch(() => null))?.name === 'invalid_idempotent_request') return;
   if (!r.ok) throw new Error(`resend ${r.status}`);
 }
 
@@ -736,7 +744,7 @@ if (typeof Deno !== 'undefined') {
       const { createClient } = await import('jsr:@supabase/supabase-js@2');
       const db = createClient(env('SUPABASE_URL'), apikey, {
         global: { headers: { Authorization: `Bearer ${jwt}` } }, auth: { persistSession: false, autoRefreshToken: false } });
-      const { data, error } = await db.rpc('admin_support_reply', { p_id: x.request_id, p_body: x.body, p_close: x.close });
+      const { data, error } = await db.rpc('admin_support_reply', { p_id: x.request_id, p_body: x.body, p_close: x.close, ...(x.op ? { p_op: x.op } : {}) });
       if (error) console.error('admin_support_reply', error.code);
       return { data: data as ReplyData | null, error: error ? { code: error.code } : null };
     },

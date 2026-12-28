@@ -416,3 +416,46 @@ test('/support/export: kopya alınmadan yanıt yazılmaz; dosyalar okunur ve ka�
   await serve(new Request('https://x/support/reply', { method: 'POST', headers: { authorization: 'Bearer j' }, body: JSON.stringify({ request_id: '11111111-2222-4333-8444-555555555555', body: 'a', close: false }) }), ienv(), plain.deps);
   assert.equal(plain.log.mails[0].attachments, undefined); assert.equal(plain.log.copy.length, 0);
 });
+
+test('/support/reply: işlem kimliği SQL\'e gider; giden yanıt yeniden gönderilmez; bozuk kimlik reddedilir', async () => {
+  const { serve } = await import('./index.ts');
+  const op = 'AAAAAAAA-2222-4333-8444-555555555555';
+  const rq = (b: Record<string, unknown>) => new Request('https://x/support/reply', { method: 'POST', headers: { authorization: 'Bearer j' },
+    body: JSON.stringify({ request_id: '11111111-2222-4333-8444-555555555555', body: 'a', close: false, ...b }) });
+  const a = fakeDeps();
+  assert.equal((await serve(rq({ op }), ienv(), a.deps)).status, 200);
+  assert.equal(a.log.reply[0].x.op, op.toLowerCase());
+  assert.equal(a.log.mails[0].idem, 'support-o1');
+  const again = fakeDeps({ reply: async () => ({ data: { message_id: 'o1', to: 'veli@example.com', subject: 'x', ref: 'D-ABC234', body: 'a', name: null, already: true }, error: null }) });
+  const r = await serve(rq({ op }), ienv(), again.deps);
+  assert.deepEqual([r.status, await r.json(), again.log.mails.length, again.log.sent.length], [200, { ok: true, status: 'answered' }, 0, 0]);
+  const bad = fakeDeps();
+  assert.equal((await serve(rq({ op: 'x' }), ienv(), bad.deps)).status, 400);
+  assert.equal(bad.log.reply.length, 0);
+});
+
+test('/support/export: işlem kimliği onay kararından gelir, dosyaya yazılmaz', async () => {
+  const { serve } = await import('./index.ts');
+  const op = 'bbbbbbbb-2222-4333-8444-555555555555';
+  const f = fakeDeps({ copy: async () => ({ data: { _op: op, hesap: { eposta: 'veli@example.com' } }, error: null }) });
+  const r = await serve(new Request('https://x/support/export', { method: 'POST', headers: { authorization: 'Bearer j' },
+    body: JSON.stringify({ request_id: '11111111-2222-4333-8444-555555555555', body: 'Kopya ektedir.', close: false, op: 'cccccccc-2222-4333-8444-555555555555' }) }), ienv(), f.deps);
+  assert.equal(r.status, 200);
+  assert.equal(f.log.reply[0].x.op, op, 'istemcinin gönderdiği kimlik değil');
+  for (const a of f.log.mails[0].attachments) assert.ok(!new TextDecoder().decode(Uint8Array.from(atob(a.content), (c) => c.charCodeAt(0))).includes(op));
+  const empty = fakeDeps({ copy: async () => ({ data: { _op: op }, error: null }) });
+  assert.equal((await serve(new Request('https://x/support/export', { method: 'POST', headers: { authorization: 'Bearer j' },
+    body: JSON.stringify({ request_id: '11111111-2222-4333-8444-555555555555', body: 'a', close: false }) }), ienv(), empty.deps)).status, 422);
+});
+
+test('/support/inbound: yarıda kalmış "alındı" yanıtı yeniden teslimde aynı kimlikle gider, ekip uyarısı gitmez', async () => {
+  const { handleInbound } = await import('./index.ts');
+  const f = fakeDeps({ inbound: async () => ({ ok: true, duplicate: true, ref: 'D-ABC234', new: false, reopened: false, ack: true, ack_message_id: 'a1', ack_body: 'Alındı', notify: false }) });
+  const r = await handleInbound(inReq({ from: 'veli@example.com', subject: 'Yardım', text: 'a', messageId: '<m1@example.com>', auth: 'pass' }), ienv(), f.deps);
+  assert.equal(r.status, 200);
+  assert.deepEqual([f.log.mails.map((m) => m.idem), f.log.sent, f.log.notices.length], [['support-a1'], [['a1', true, null]], 0]);
+  assert.equal(f.log.mails[0].headers['In-Reply-To'], '<m1@example.com>');
+  const g = fakeDeps();   // Worker'ın yedek kimliği başlığa yazılmaz
+  await handleInbound(inReq({ from: 'veli@example.com', subject: 'Yardım', text: 'a', messageId: `<${'a'.repeat(64)}@no-message-id.invalid>`, auth: 'pass' }), ienv(), g.deps);
+  assert.equal(g.log.mails[0].headers['In-Reply-To'], undefined);
+});

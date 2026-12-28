@@ -230,7 +230,11 @@ select tst.check(jsonb_typeof(public.admin_approval_export(tst.req('D-KOPYA1')))
 select tst.sql($$update auth.users set email = 'yeni3@example.com' where id = tst.u(3) returning 1$$);
 select tst.fails_with($$select public.admin_approval_export(tst.req('D-KOPYA1'))$$, 'adresi değişmiş', 'adres değiştiyse kopya çıkmaz');
 select tst.sql($$update auth.users set email = 'veli3@example.com' where id = tst.u(3) returning 1$$);
-select public.admin_support_reply(tst.req('D-KOPYA1'), 'Kopya ektedir.', false);
+-- araya giren sıradan yanıt kopyanın yerine geçmez (Astra 6.3, 28 Aralık)
+select public.admin_support_reply(tst.req('D-KOPYA1'), 'Dosyanı hazırlıyoruz.', false);
+select tst.sent('D-KOPYA1', true, '1 minute');
+select tst.check(tst.item('D-KOPYA1') ->> 'state' = 'mail', 'sıradan yanıttan sonra kopya hâlâ bekliyor');
+select public.admin_support_reply(tst.req('D-KOPYA1'), 'Kopya ektedir.', false, (public.admin_approval_export(tst.req('D-KOPYA1')) ->> '_op')::uuid);
 select tst.sent('D-KOPYA1', true, '1 minute');
 select tst.fails_with($$select public.admin_approval_export(tst.req('D-KOPYA1'))$$, 'gönderilmiş', 'gönderildikten sonra yeniden çıkmaz');
 
