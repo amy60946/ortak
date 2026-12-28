@@ -1,7 +1,7 @@
 # Ortak ayarlar. Yedek git'in ve iCloud'un dışında, şifreli disk görüntüsünde durur; şifresi rastgeledir ve Mac'in Anahtar Zinciri'ndedir.
 set -euo pipefail; umask 077
-KOK="$HOME/MoyoYedek"; KASA="$KOK/leikki.sparsebundle"; BAG="$KOK/acik"; ARAC="$KOK/arac"; REF=uhelhxqgpcjemadhsifx
-PG="$ARAC/pgsql/bin"; CLI="$ARAC/cli/node_modules/.bin/supabase"; HIZMET=leikki-yedek
+ARAC="$HOME/MoyoYedek/arac"; KOK="${YEDEK_KOK:-$HOME/MoyoYedek}"; KASA="$KOK/leikki.sparsebundle"; BAG="$KOK/acik"; REF=uhelhxqgpcjemadhsifx
+PG="$ARAC/pgsql/bin"; CLI="$ARAC/cli/node_modules/.bin/supabase"; HIZMET="${YEDEK_HIZMET:-leikki-yedek}"
 export PATH="$PG:/usr/local/bin:$PATH" SUPABASE_TELEMETRY_DISABLED=1
 dur() { echo "DURDU: $*" >&2; exit 1; }
 sifre() { security find-generic-password -s "$HIZMET" -w 2>/dev/null; }

@@ -1,6 +1,6 @@
 # Elle yedek (Pro plana geçene kadar)
 
-Oguz'un kararı, 28 Aralık 2026: toplu yayından önce elle yedek alınır; Pro plana ilk gerçek kullanıcıdan önce geçilir. Yedek yayın günü, SQL'lerden hemen önce, koordinatör haber verince alınır. Betikler `tools/yedek/`. **28 Aralık'ta yazıldı, araçlar henüz kurulmadığı için çalıştırılıp denenmedi.**
+Oguz'un kararı, 28 Aralık 2026: toplu yayından önce elle yedek alınır; Pro plana ilk gerçek kullanıcıdan önce geçilir. Yedek yayın günü, SQL'lerden hemen önce, koordinatör haber verince alınır. Betikler `tools/yedek/`. Prova (uydurma veri, canlıya bağlanmaz, yaklaşık 10 saniye): `bash tools/yedek/prova.sh` → `PROVA GEÇTİ` (28 Aralık 2026: 159 tablo, 1548 satır, 297 bağ). Denenemeyen tek kısım canlıya bağlanma ve dosyaların canlıdan inmesi; ilk kez yayın günü çalışacak.
 
 ## Ne yedeklenir
 
@@ -15,18 +15,18 @@ Oguz'un kararı, 28 Aralık 2026: toplu yayından önce elle yedek alınır; Pro
 
 `~/MoyoYedek/leikki.sparsebundle`: git'in ve iCloud'un dışında, AES-256 ile şifreli disk görüntüsü. Şifresi rastgele üretilir ve yalnız bu Mac'in Anahtar Zinciri'nde durur (`leikki-yedek`). Tek kopyadır: Mac bozulursa yedek de gider. Pro plandaki ilk günlük yedek görülünce, en geç 30 gün sonra silinir (silinen ailenin kaydı yedekte daha uzun kalmasın).
 
-## 1. Hazırlık (yayından önce)
+## 1. Hazırlık (yapıldı, 28 Aralık 2026, Oguz'un onayıyla; EDB ve Supabase imzaları doğrulandı)
 
 1. PostgreSQL 17 araçları (EDB, yaklaşık 360 MB) indirilip `~/MoyoYedek/arac/pgsql` içine açılır; canlının sürümü 17'den yeniyse o sürüm alınır. Sisteme kurulum yapılmaz.
 2. `cd ~/MoyoYedek/arac/cli && npm i supabase@3.8.0`
-3. Betikler uydurma veriyle denenir.
+3. Betik değişirse prova yeniden çalıştırılır.
 
 ## 2. Yayın günü
 
 1. Panelden bakım açılır (yedek sırasında kayıt değişmesin).
 2. Oguz bir kez izin verir: `~/MoyoYedek/arac/cli/node_modules/.bin/supabase login`, açılan tarayıcı sayfasında onay. Veritabanı şifresi gerekmez, yazılmaz.
 3. `tools/yedek/al.sh` → son satır `YEDEK ALINDI`.
-4. `tools/yedek/dene.sh` → yedek, internete kapalı geçici bir yerel veritabanına döndürülür, satır sayıları ve 299 bağ denetlenir, kopya silinir. Son satır `GEÇTİ` olmadan SQL çalıştırılmaz.
+4. `tools/yedek/dene.sh` → yedek, internete kapalı geçici bir yerel veritabanına döndürülür, satır sayıları ve bütün bağlar denetlenir, kopya silinir. Son satır `GEÇTİ` olmadan SQL çalıştırılmaz.
 5. `supabase logout`: verilen izin Mac'ten kalkar.
 
 ## 3. SQL'den sonra bir şey bozulursa

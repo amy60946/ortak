@@ -5,11 +5,15 @@
 [ -x "$PG/pg_dump" ] && [ -x "$CLI" ] || dur 'araçlar kurulu değil (yerel/elle-yedek.md 1)'
 trap kasa_kapat EXIT; kasa_ac
 G="$BAG/$(date +%Y%m%d-%H%M)"; mkdir "$G"; mkdir "$G/dosyalar"; mkdir -p "$KOK/is"; cd "$KOK/is"
-"$CLI" link --project-ref "$REF" </dev/null >/dev/null 2>&1 || dur 'Supabase girişi yok ya da projeye bağlanılamadı'
-# CLI geçici bir veritabanı girişi açar; bilgisi yalnız bu sürecin belleğinde kalır, ekrana ve diske yazılmaz
-eval "$("$CLI" db dump --linked --dry-run 2>/dev/null </dev/null | grep -E '^export PG(HOST|PORT|USER|PASSWORD|DATABASE)=')"
-[ -n "${PGPASSWORD:-}" ] || dur 'geçici veritabanı girişi alınamadı'
-export PGSSLMODE=require PGOPTIONS='-c role=postgres -c default_transaction_read_only=on -c statement_timeout=0'
+if [ -n "${YEDEK_PROVA:-}" ]; then   # prova.sh: uydurma verili yerel sunucu; canlıya bağlanılmaz
+  export PGHOST="$YEDEK_PROVA" PGUSER=postgres PGDATABASE=postgres; SSL=disable
+else
+  SSL=require
+  # CLI geçici bir veritabanı girişi açar; bilgisi yalnız bu sürecin belleğinde kalır, ekrana ve diske yazılmaz
+  eval "$("$CLI" db dump --remote="$REF" --dry-run 2>/dev/null </dev/null | grep -E '^export PG(HOST|PORT|USER|PASSWORD|DATABASE)=')"
+  [ -n "${PGPASSWORD:-}" ] || dur 'Supabase girişi yok ya da geçici veritabanı girişi alınamadı'
+fi
+export PGSSLMODE=$SSL PGOPTIONS='-c role=postgres -c default_transaction_read_only=on -c statement_timeout=0'
 psql -XAtq -v ON_ERROR_STOP=1 -c 'show server_version' > "$G/surum.txt"
 psql -XAtq -v ON_ERROR_STOP=1 <<<"$SAY" > "$G/sayim-once.txt"
 pg_dump --role=postgres -Fc --quote-all-identifiers -n public -n auth -n storage -f "$G/veritabani.dump" 2> "$G/pg_dump.log" || dur "veritabanı yedeği alınamadı ($G/pg_dump.log)"
@@ -19,7 +23,8 @@ psql -XAtq -v ON_ERROR_STOP=1 -c "select extname||' '||extversion from pg_extens
 psql -XAtq -v ON_ERROR_STOP=1 -F $'\t' -c "select bucket_id, count(*), coalesce(sum((metadata->>'size')::bigint),0) from storage.objects group by 1 order by 1" > "$G/dosya-listesi.txt"
 psql -XAtq -v ON_ERROR_STOP=1 -c "select id from storage.buckets order by 1" | while read -r k; do
   grep -q "^$k"$'\t' "$G/dosya-listesi.txt" || continue
-  "$CLI" storage cp -r "ss:///$k/" "$G/dosyalar/$k" --linked --experimental </dev/null >/dev/null 2> "$G/dosya-$k.log" || dur "dosyalar indirilemedi: $k"
+  if [ -n "${YEDEK_PROVA:-}" ]; then cp -R "$YEDEK_PROVA_DOSYA/$k" "$G/dosyalar/$k"; continue; fi
+  "$CLI" storage cp -r "ss:///$k/" "$G/dosyalar/$k" --remote="$REF" --experimental </dev/null >/dev/null 2> "$G/dosya-$k.log" || dur "dosyalar indirilemedi: $k"
 done
 unset PGPASSWORD
 beklenen=$(awk -F'\t' '{a+=$2;b+=$3} END{printf "%d %d",a,b}' "$G/dosya-listesi.txt")
