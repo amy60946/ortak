@@ -1,23 +1,24 @@
 <!doctype html>
+<!-- KAYNAK: amy60946/ortak web/davet/index.html (uzman → aile davet sayfası, https://leikki.com.tr/d/<anahtar>). Değişiklik önce ortakta yapılır, sonra buraya kopyalanır. -->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ParentApp daveti</title>
+<title>Leikki daveti</title>
 <!--
   Uzmanın aile davet bağlantısının açılış sayfası (ortak/sozlesme/akislar.md 10).
   Adres: https://<alan adı>/d/<anahtar>  (ya da ?t=<anahtar>). Alan adının kökünde
-  /.well-known/apple-app-site-association (bu klasördeki örnek) yayınlanınca ParentApp yüklü telefonda bağlantı
+  /.well-known/apple-app-site-association (bu klasördeki örnek) yayınlanınca Leikki (ParentApp) yüklü telefonda bağlantı
   doğrudan uygulamayı açar; yüklü değilse bu sayfa görünür.
-  Ayarlar: SUPABASE_URL (herkese açık), STORE_URL (ParentApp App Store / TestFlight bağlantısı), APP_SCHEME.
+  Ayarlar: SUPABASE_URL (herkese açık), STORE_URL (Leikki App Store / TestFlight bağlantısı), APP_SCHEME.
 -->
 <style>
   :root { --navy: #0F1B3D; --bg: #F5F6F8; --muted: #5B6274; --gold: #E9B22B; --line: #E1E4EA; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--navy); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
   main { max-width: 440px; margin: 0 auto; padding: 32px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
-  .brand { font-size: 13px; font-weight: 700; color: #6B7286; letter-spacing: .5px; }
+  .brand { font-size: 13px; font-weight: 700; color: #5C6377; letter-spacing: .5px; }
   h1 { margin: 0; font-size: 26px; line-height: 32px; }
   .card { background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
   .who { font-size: 16px; font-weight: 700; }
@@ -34,17 +35,17 @@
 </head>
 <body>
 <main>
-  <div class="brand">ParentApp</div>
+  <div class="brand">Leikki</div>
   <section id="loading"><p class="muted">Davet yükleniyor…</p></section>
 
   <section id="open" hidden>
     <h1>Uzmanın seni davet ediyor</h1>
     <div class="card">
       <div class="who" id="who"></div>
-      <p class="muted">Çocuğunun ev rutinini ve uzmanın hazırladığı takip planını ParentApp'te birlikte izleyeceksiniz. Hangi çocuğunu paylaşacağına sen karar verirsin; istediğin an durdurabilirsin.</p>
+      <p class="muted">Çocuğunun ev rutinini ve uzmanın hazırladığı takip planını Leikki'de birlikte izleyeceksiniz. Hangi çocuğunu paylaşacağına sen karar verirsin; istediğin an durdurabilirsin.</p>
     </div>
     <div class="card">
-      <div class="step"><span class="num">1</span><p class="muted"><b>ParentApp'i yükle</b></p></div>
+      <div class="step"><span class="num">1</span><p class="muted"><b>Leikki'yi yükle</b></p></div>
       <a class="btn primary" id="store" href="#">App Store'dan yükle</a>
       <div class="step"><span class="num">2</span><p class="muted"><b>Yükledikten sonra buraya dönüp daveti aç.</b> Kayıt olurken uzmanın kendiliğinden tanımlanır.</p></div>
       <a class="btn secondary" id="openApp" href="#">Daveti uygulamada aç</a>
@@ -59,13 +60,13 @@
   <section id="closed" hidden>
     <h1 id="closedTitle">Bu davet artık geçerli değil</h1>
     <div class="card"><p class="muted" id="closedText">Uzmanından yeni bir davet bağlantısı iste. Davetler 3 gün geçerlidir.</p></div>
-    <a class="btn secondary" id="openApp2" href="#">ParentApp'i aç</a>
+    <a class="btn secondary" id="openApp2" href="#">Leikki'yi aç</a>
   </section>
 </main>
 <script>
   var SUPABASE_URL = 'https://uhelhxqgpcjemadhsifx.supabase.co';
-  var STORE_URL = '';            // ParentApp App Store bağlantısı (yayınlanınca); boşsa düğme gizlenir
-  var APP_SCHEME = 'parentapp';  // ParentApp app.json "scheme"
+  var STORE_URL = '';            // Leikki App Store bağlantısı (yayınlanınca); boşsa düğme gizlenir
+  var APP_SCHEME = 'parentapp';  // app.json "scheme" (görünen ad Leikki, şema aynı)
 
   function $(id) { return document.getElementById(id); }
   var m = location.pathname.match(/\/d\/([0-9a-fA-F]{32})/);
@@ -88,7 +89,7 @@
       } else {
         if (d.status === 'used') {
           $('closedTitle').textContent = 'Bu davet kullanıldı';
-          $('closedText').textContent = 'Davet bir ailede kullanıldı. Sen kabul ettiysen ParentApp’i açman yeterli; değilse uzmanından yeni davet iste.';
+          $('closedText').textContent = 'Davet bir ailede kullanıldı. Sen kabul ettiysen Leikki’yi açman yeterli; değilse uzmanından yeni davet iste.';
         }
         show('closed');
       }
