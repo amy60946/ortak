@@ -224,7 +224,7 @@ Deno.serve(async (req) => {
   // child_id sütunu da gider: telefondan dokununca uygulama listedeki gibi doğru çocuğu açar (invite_child_updated yalnız sütunda taşır)
   const data = child ? { kind: n.kind, notification_id: n.id } :
     { ...(n.child_id ? { child_id: n.child_id } : {}), ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
-  // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Moyo Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
+  // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Leikki Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
   // Uzmana giden davranış bildiriminde davranışın adı, şiddeti, çocuğun ve ebeveynin adı telefona gitmez: kilit ekranında görünür, Apple ve
   // Google üzerinden geçer (hukuk/00-olgular.md "Bildirim metinleri"; Apple 4.5.4). Uygulamadaki bildirim listesi ayrıntıyı göstermeye devam eder.
   const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } :

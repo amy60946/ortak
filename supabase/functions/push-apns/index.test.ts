@@ -76,7 +76,7 @@ const call = async (nid: unknown, secret = SECRET) => (await handler(new Request
   method: 'POST', headers: { 'x-push-secret': secret }, body: JSON.stringify({ notification_id: nid }) }))).json();
 const to = () => state.sent.map((s) => s.token);
 
-test('ebeveyn: yalnız kendi Moyo cihazlarına (iPhone ve Android) gider; başka kişiye ve başka uygulamaya gitmez', async () => {
+test('ebeveyn: yalnız kendi Leikki cihazlarına (iPhone ve Android) gider; başka kişiye ve başka uygulamaya gitmez', async () => {
   const n = world({}, [[HEX('a'), 'u1', 'parent'], ['android-1', 'u1', 'parent', 'android'], [HEX('b'), 'u2', 'parent'], [HEX('c'), 'u1', 'clinic'], ['ExponentPushToken[x]', 'u1', 'parent']]);
   assert.deepEqual(await call(n.id), { sent: 2 });
   assert.deepEqual(to(), [HEX('a'), 'android-1']);

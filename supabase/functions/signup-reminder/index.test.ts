@@ -15,28 +15,28 @@ function fake(rows: Row[], o: { link?: { email: string; hash: string } | null; s
   return { d, log };
 }
 
-test('Moyo: yalnız onay ister; tarih, silinme ve tanıtım yok; bir kez işaretlenir', async () => {
+test('Leikki: yalnız onay ister; tarih, silinme ve tanıtım yok; bir kez işaretlenir', async () => {
   const { d, log } = fake([row()]);
   assert.deepEqual(await run(d), { sent: 1, failed: 0, unknown: 0, unrecorded: 0 });
-  const m = log.mails[0], url = 'https://ebeveyn.moyoapp.com.tr/auth?token_hash=abc123&type=email';
-  assert.equal(m.subject, 'Moyo kaydını onayla');
-  for (const s of ['Moyo kaydını tamamlamak için e-posta adresini onayla.', url, 'Kaydı sen açmadıysan']) assert.ok(m.text.includes(s), s);
+  const m = log.mails[0], url = 'https://ebeveyn.leikki.com.tr/auth?token_hash=abc123&type=email';
+  assert.equal(m.subject, 'Leikki kaydını onayla');
+  for (const s of ['Leikki kaydını tamamlamak için e-posta adresini onayla.', url, 'Kaydı sen açmadıysan']) assert.ok(m.text.includes(s), s);
   assert.ok(!/silin|son gün|kayıt tarihi|20\d\d/i.test(m.text + m.html.replace(/<style>[\s\S]*?<\/style>/, '')));
-  assert.ok(m.html.includes(url.replace('&', '&amp;')) && m.html.includes('https://moyoapp.com.tr/img/apple-touch-icon.png') && !m.html.includes('Mercek'));
+  assert.ok(m.html.includes(url.replace('&', '&amp;')) && m.html.includes('https://leikki.com.tr/img/apple-touch-icon.png') && !m.html.includes('Mercek'));
   assert.ok(!/indirim|avantaj|fırsat|kampanya|keşfet|kaçırma|ücretsiz/i.test(m.text));
   assert.deepEqual([m.to, m.key], ['ayse@ornek.com', 'kayit-n1']);
-  assert.deepEqual(log.links, [['u1', 'https://ebeveyn.moyoapp.com.tr/auth']]);
+  assert.deepEqual(log.links, [['u1', 'https://ebeveyn.leikki.com.tr/auth']]);
   assert.deepEqual(log.done, [['n1', true]]);
 });
 
-test('Moyo Mercek: kendi adı, simgesi, adresi ve göndereni', async () => {
+test('Leikki Uzman: kendi adı, simgesi, adresi ve göndereni', async () => {
   const { d, log } = fake([row({ app: 'clinic' })]);
   await run(d);
   const m = log.mails[0];
-  assert.equal(m.subject, 'Moyo Mercek kaydını onayla');
-  assert.ok(m.text.includes('https://uzman.moyoapp.com.tr/auth?token_hash=abc123&type=email') && m.html.includes('https://mercek.moyoapp.com.tr/assets/icon.png'));
-  const q = mailRequest(m, { to: 'a@b.c', app: 'clinic', mailFrom: 'davet@moyoapp.com.tr', idem: 'kayit-n1', key: 'k' });
-  assert.equal(q.body.from, 'Moyo Mercek <noreply@moyoapp.com.tr>');
+  assert.equal(m.subject, 'Leikki Uzman kaydını onayla');
+  assert.ok(m.text.includes('https://uzman.leikki.com.tr/auth?token_hash=abc123&type=email') && m.html.includes('https://leikki.com.tr/uzman/assets/icon.png'));
+  const q = mailRequest(m, { to: 'a@b.c', app: 'clinic', mailFrom: 'davet@leikki.com.tr', idem: 'kayit-n1', key: 'k' });
+  assert.equal(q.body.from, 'Leikki Uzman <noreply@leikki.com.tr>');
   assert.equal(q.headers['Idempotency-Key'], 'kayit-n1');
 });
 

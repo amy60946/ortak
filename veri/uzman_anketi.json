@@ -67,7 +67,7 @@
     ]
   },
   "intent": {
-    "title": "Moyo Mercek'i neden denemek istiyorsun?",
+    "title": "Leikki Uzman'ı neden denemek istiyorsun?",
     "hint": "En önemli nedeni seç. İlk adımı buna göre öneririz.",
     "options": [
       { "key": "trial", "label": "Birkaç aileyle ücretsiz denemek istiyorum", "icon": "flask-outline" },
