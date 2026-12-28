@@ -6,7 +6,7 @@
 // şifre VERİLMEZ, böylece var olan hesabın şifresine dokunulmaz ve arada silinen hesap yeniden açılmaz (sunucu şifresiz kaydı reddeder).
 // Günlüğe adres ve kimlik yazılmaz, yalnız sayı.
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Leikki ve Leikki Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
@@ -16,8 +16,8 @@ export const MK_MOYO: MkBrand = {
   site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 export const MK_MERCEK: MkBrand = {
-  name: 'Leikki Mercek', icon: 'https://mercek.leikki.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.leikki.com.tr', siteName: 'mercek.leikki.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
 export const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
 export const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';

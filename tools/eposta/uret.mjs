@@ -60,9 +60,9 @@ const AUTH = {
       mkP(`<strong>Sen değiştirmediysen</strong> giriş ekranındaki “Şifremi unuttum” ile hemen yeni şifre belirle ve ${mkLink('https://leikki.com.tr/destek', 'bize yaz')}.`) },
 };
 for (const [name, t] of Object.entries(AUTH)) {
-  // "Leikki Mercek’e" / "Leikki’ye": ek marka adına göre
+  // "Leikki Uzman’a" / "Leikki’ye": ek marka adına göre
   const html = mkShell({ brand: BRAND, title: t.title, pre: t.pre, heading: t.title, body: t.body, foot: t.foot })
-    .replaceAll(`${NAME}’ya`, pick('Leikki Mercek’e', 'Leikki’ye'));
+    .replaceAll(`${NAME}’ya`, pick('Leikki Uzman’a', 'Leikki’ye'));
   writeFileSync(file(`supabase/templates/auth/${name}.html`), VARS + html);
 }
 

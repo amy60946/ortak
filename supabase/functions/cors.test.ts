@@ -25,8 +25,9 @@ const ok = () => new Response('{}', { headers: { 'Access-Control-Allow-Origin': 
 test('izin listesi türe göre', () => {
   const site = corsAllowList(['site'], env({}));
   for (const d of ['leikki.com.tr', 'moyoapp.com.tr'])   // ikincisi önceki alan adı
-    for (const h of ['', 'www.', 'ebeveyn.', 'mercek.', 'uzman.']) assert.ok(site.includes(`https://${h}${d}`), h + d);
-  assert.equal(site.length, 10);
+    for (const h of ['', 'www.', 'ebeveyn.', 'uzman.']) assert.ok(site.includes(`https://${h}${d}`), h + d);
+  assert.ok(site.includes('https://mercek.moyoapp.com.tr'));   // uzman tanıtımı artık leikki.com.tr/uzman; eski adres çalışıyor
+  assert.equal(site.length, 9);
   assert.ok(!site.includes('https://admin-panel.amy60946.workers.dev'));
   assert.deepEqual(corsAllowList(['uzman'], env({})), ['https://uzman.leikki.com.tr', 'https://uzman.moyoapp.com.tr']);
   const panel = corsAllowList(['panel'], env({ ADMIN_PANEL_URL: 'https://admin.leikki.com.tr/destek?x=1' }));
@@ -54,4 +55,19 @@ test('izinli kaynak yansıtılır, öteki kaynakta başlık yok, Origin yoksa do
   // Vary iki kez yazılmaz
   const e = await withCors(rq(null), new Response(null, { status: 204, headers: { Vary: 'Origin' } }), allow);
   assert.equal(e.headers.get('vary'), 'Origin');
+});
+
+test('ziyaret sayımı: leikki.com.tr/uzman uzman sitesi, öteki yollar ana site', () => {
+  const s = readFileSync(new URL('./site-beacon/index.ts', import.meta.url), 'utf8');
+  const harita = s.slice(s.indexOf('const SITES'), s.indexOf('};', s.indexOf('const SITES')) + 2).replace(': Record<string, string>', '');
+  const siteOf = new Function(`${harita}\n${s.slice(s.indexOf('// SITE-BAŞ'), s.indexOf('// SITE-SON'))}\nreturn siteOf;`)();
+  const L = 'https://leikki.com.tr', M = 'https://mercek.moyoapp.com.tr';
+  assert.deepEqual(siteOf(L, '/uzman'), { site: 'mercek', path: '/' });
+  assert.deepEqual(siteOf(L, '/uzman/'), { site: 'mercek', path: '/' });
+  assert.deepEqual(siteOf(L, '/uzman/fiyat'), { site: 'mercek', path: '/fiyat' });
+  assert.deepEqual(siteOf(L, '/uzmanlik'), { site: 'moyo', path: '/uzmanlik' });
+  assert.deepEqual(siteOf(L, '/blog/x'), { site: 'moyo', path: '/blog/x' });
+  assert.deepEqual(siteOf(M, '/fiyat'), { site: 'mercek', path: '/fiyat' });
+  assert.deepEqual(siteOf('https://moyoapp.com.tr', '/uzman'), { site: 'moyo', path: '/uzman' });
+  assert.equal(siteOf('https://evil.example', '/uzman').site, '');
 });

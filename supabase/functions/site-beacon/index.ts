@@ -1,4 +1,4 @@
-// site-beacon: tanıtım sitelerinin (leikki.com.tr, mercek.leikki.com.tr) çerezsiz, toplu ziyaret sayımı.
+// site-beacon: tanıtım sitelerinin (leikki.com.tr ve leikki.com.tr/uzman) çerezsiz, toplu ziyaret sayımı.
 // POST https://<proje>.supabase.co/functions/v1/site-beacon  (gövde text/plain JSON, navigator.sendBeacon)
 // {k: 'view'|'entry'|'cta', p: '/yol', n?: 'appstore', r?: 'instagram.com', us?, um?, uc?, d?: 'mobile'|'tablet'|'desktop'}
 // "Verify JWT" KAPALI yayınlanır (ziyaretçinin oturumu yok). Ziyaretçi kimliği, çerez, IP, tarayıcı izi YOK:
@@ -22,7 +22,7 @@ const headers = {
 // Alan adı 28 Aralık 2026'da leikki.com.tr oldu; önceki alan adı da çalıştığı sürece listede kalır.
 const UZMAN_ORIGINS = ['https://uzman.leikki.com.tr', 'https://uzman.moyoapp.com.tr'];
 const SITE_ORIGINS = ['leikki.com.tr', 'moyoapp.com.tr'].flatMap((d) =>
-  [`https://${d}`, `https://www.${d}`, `https://ebeveyn.${d}`, `https://mercek.${d}`, `https://uzman.${d}`]);
+  [`https://${d}`, `https://www.${d}`, `https://ebeveyn.${d}`, `https://uzman.${d}`]).concat('https://mercek.moyoapp.com.tr');
 const PANEL_ORIGINS = ['https://admin-panel.amy60946.workers.dev'];
 export function corsAllowList(kinds: string[], env: (k: string) => string): string[] {
   const out: string[] = [];
@@ -49,28 +49,37 @@ export async function withCors(req: Request, res: Response | Promise<Response>, 
 const SITES: Record<string, string> = {
   'https://leikki.com.tr': 'moyo',
   'https://www.leikki.com.tr': 'moyo',
-  'https://mercek.leikki.com.tr': 'mercek',
   'https://moyoapp.com.tr': 'moyo',
   'https://www.moyoapp.com.tr': 'moyo',
   'https://mercek.moyoapp.com.tr': 'mercek',
 };
+// Uzman tanıtımı 28 Aralık 2026'dan beri ana adresin altında (leikki.com.tr/uzman): 'mercek' diye, yolu öneksiz sayılır ki
+// önceki adresin (mercek.moyoapp.com.tr) sayılarıyla aynı satırlarda dursun. Testi cors.test.ts
+// SITE-BAŞ
+const siteOf = (origin = '', path = '') => {
+  const site = SITES[origin] ?? '';
+  const m = /^https:\/\/(www\.)?leikki\.com\.tr$/.test(origin) ? /^\/uzman(\/.*)?$/i.exec(path) : null;
+  return m ? { site: 'mercek', path: m[1] || '/' } : { site, path };
+};
+// SITE-SON
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|axios|node-fetch/i;
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
 
 const serveRaw = async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response(null, { headers });
   if (req.method !== 'POST') return new Response(null, { status: 405, headers });
-  const site = SITES[req.headers.get('origin') ?? ''];
+  const origin = req.headers.get('origin') ?? '';
   // sayılmayan istekte de 204: sayfa hiçbir zaman hata görmez
-  if (!site || BOT.test(req.headers.get('user-agent') ?? '')) return new Response(null, { status: 204, headers });
+  if (!SITES[origin] || BOT.test(req.headers.get('user-agent') ?? '')) return new Response(null, { status: 204, headers });
   const text = await req.text();
   if (text.length > 2048) return new Response(null, { status: 204, headers });
   let b: Record<string, unknown>;
   try { b = JSON.parse(text); } catch { return new Response(null, { status: 204, headers }); }
   if (!b || typeof b !== 'object') return new Response(null, { status: 204, headers });
+  const { site, path } = siteOf(origin, str(b.p, 200));
   const { error } = await db.rpc('site_track', {
     p_site: site,
-    p_path: str(b.p, 200),
+    p_path: path,
     p_kind: str(b.k, 10),
     p_name: str(b.n, 40),
     p_ref_host: str(b.r, 80),

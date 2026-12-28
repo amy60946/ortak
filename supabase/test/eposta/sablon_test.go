@@ -68,9 +68,9 @@ func TestSablonlar(t *testing.T) {
 				veri["RedirectTo"] = d.donus
 			}
 			h := uret(t, ad, veri)
-			isim, simge, oteki := "Leikki", "https://leikki.com.tr/img/apple-touch-icon.png", "https://mercek.leikki.com.tr/assets/icon.png"
+			isim, simge, oteki := "Leikki", "https://leikki.com.tr/img/apple-touch-icon.png", "https://leikki.com.tr/uzman/assets/icon.png"
 			if d.mercekMi {
-				isim, simge, oteki = "Leikki Mercek", oteki, simge
+				isim, simge, oteki = "Leikki Uzman", oteki, simge
 			}
 			yer := ad + "/" + d.ad
 			if !strings.Contains(h, ">"+isim+"</td>") || !strings.Contains(h, `src="`+simge+`"`) || strings.Contains(h, oteki) {

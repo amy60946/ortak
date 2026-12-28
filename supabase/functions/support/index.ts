@@ -56,7 +56,7 @@ export const MIN_FILL_MS = 3000;
 // Alan adı 28 Aralık 2026'da leikki.com.tr oldu; önceki alan adı da çalıştığı sürece listede kalır.
 const UZMAN_ORIGINS = ['https://uzman.leikki.com.tr', 'https://uzman.moyoapp.com.tr'];
 const SITE_ORIGINS = ['leikki.com.tr', 'moyoapp.com.tr'].flatMap((d) =>
-  [`https://${d}`, `https://www.${d}`, `https://ebeveyn.${d}`, `https://mercek.${d}`, `https://uzman.${d}`]);
+  [`https://${d}`, `https://www.${d}`, `https://ebeveyn.${d}`, `https://uzman.${d}`]).concat('https://mercek.moyoapp.com.tr');
 const PANEL_ORIGINS = ['https://admin-panel.amy60946.workers.dev'];
 export function corsAllowList(kinds: string[], env: (k: string) => string): string[] {
   const out: string[] = [];
@@ -193,7 +193,7 @@ export function supportPage(publicUrl: string): string | null {
   return base ? `${base}/destek` : null;
 }
 
-export const APP_LABELS: Record<string, string> = { parent: 'Leikki', child: 'Leikki Oyun', clinic: 'Leikki Mercek', other: 'Diğer' };
+export const APP_LABELS: Record<string, string> = { parent: 'Leikki', child: 'Leikki Oyun', clinic: 'Leikki Uzman', other: 'Diğer' };
 export const TOPIC_LABELS: Record<string, string> = {
   account: 'Hesap ve giriş', subscription: 'Abonelik ve ödeme', bug: 'Hata', privacy: 'Kişisel veriler (KVKK)',
   clinic: 'Klinik ve ekip', other: 'Diğer',
@@ -376,7 +376,7 @@ export function textToHtml(text: string): string {
 }
 
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Leikki ve Leikki Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
@@ -386,8 +386,8 @@ export const MK_MOYO: MkBrand = {
   site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 export const MK_MERCEK: MkBrand = {
-  name: 'Leikki Mercek', icon: 'https://mercek.leikki.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.leikki.com.tr', siteName: 'mercek.leikki.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
 export const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
 export const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';

@@ -1,11 +1,11 @@
-// Leikki Mercek üyelik e-postaları (24 Aralık 2026; sozlesme/akislar.md 35): RevenueCat olayından konu + metin + HTML çıkarır.
+// Leikki Uzman üyelik e-postaları (24 Aralık 2026; sozlesme/akislar.md 35): RevenueCat olayından konu + metin + HTML çıkarır.
 // Ağ ve veritabanı yok, testli: node --experimental-strip-types --test supabase/functions/billing-webhook/mail.test.ts
 // Makbuz ve fatura DEĞİLDİR: ödemeyi App Store / Google Play alır, makbuzu onlar gönderir; metin bunu söyler. Tutar yalnız olayda
 // mağazadan gelen gerçek tutar varsa yazılır (fiyat tablomuzdan tahmin edilmez). Yenilemede e-posta gitmez (mağaza makbuzu yeter).
 // Leikki (ebeveyn) ücretsizdir, onun ürünlerine e-posta yoktur.
 
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Leikki ve Leikki Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
@@ -15,8 +15,8 @@ export const MK_MOYO: MkBrand = {
   site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 export const MK_MERCEK: MkBrand = {
-  name: 'Leikki Mercek', icon: 'https://mercek.leikki.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.leikki.com.tr', siteName: 'mercek.leikki.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
 export const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
 export const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';
@@ -83,7 +83,7 @@ export type MembershipMail = { kind: MembershipKind; productId: string; subject:
 const PLAN_RE = /^com\.clinicapp\.uzman\.(solo|clinic)\.(monthly|yearly)(?::.*)?$/;
 function planOf(product: unknown) {
   const m = typeof product === 'string' ? PLAN_RE.exec(product) : null;
-  return m ? { name: `Leikki Mercek ${m[1] === 'solo' ? 'Pro' : 'Klinik'}`, period: m[2] === 'yearly' ? 'Yıllık' : 'Aylık', per: m[2] === 'yearly' ? 'yıl' : 'ay' } : null;
+  return m ? { name: `Leikki Uzman ${m[1] === 'solo' ? 'Pro' : 'Klinik'}`, period: m[2] === 'yearly' ? 'Yıllık' : 'Aylık', per: m[2] === 'yearly' ? 'yıl' : 'ay' } : null;
 }
 // of: "App Store'un", at: "App Store'da", from: "App Store'dan"
 const STORES: Record<string, { name: string; at: string; url: string; cancel: string }> = {
@@ -175,7 +175,7 @@ export function membershipMail(e: any, nowMs: number): MembershipMail | null {
       subject = 'Üyeliğin sona erdi';
       lead = `${plan.name} üyeliğin bitti. ${free}`;
       rows = [...base, ...(end ? [['Bittiği gün', end] as [string, string]] : [])];
-      notes = ['Yeniden üye olmak istersen: Leikki Mercek › Hesap › Üyelik.'];
+      notes = ['Yeniden üye olmak istersen: Leikki Uzman › Hesap › Üyelik.'];
       break;
     case 'refunded':
       subject = 'Üyeliğin iade edildi';
@@ -185,7 +185,7 @@ export function membershipMail(e: any, nowMs: number): MembershipMail | null {
       break;
   }
   return { kind, productId: e.product_id, ...compose({ subject, lead, rows, notes, button, url: store.url,
-    foot: 'Bu e-posta Leikki Mercek üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.' }) };
+    foot: 'Bu e-posta Leikki Uzman üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.' }) };
 }
 
 function compose(o: { subject: string; lead: string; rows: [string, string][]; notes: string[]; button: string; url: string; foot: string }) {
@@ -196,7 +196,7 @@ function compose(o: { subject: string; lead: string; rows: [string, string][]; n
     foot: o.foot,
   });
   const text = ['Merhaba,', o.lead, o.rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `${o.button}: ${o.url}`, ...o.notes, support,
-    `Leikki Mercek · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
+    `Leikki Uzman · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
   return { subject: o.subject, text, html };
 }
 
@@ -220,7 +220,7 @@ export function renewalMail(r: Renewal): { subject: string; text: string; html: 
       `Ödemeyi ${store.name} alır, makbuzunu da ${store.name} gönderir. Bu e-posta makbuz ya da fatura değildir.`,
     ],
     button: 'Üyeliği yönet', url: store.url,
-    foot: 'Bu e-posta yıllık Leikki Mercek üyeliğinin yaklaşan yenilemesi için bir kez gönderildi; tanıtım değildir.',
+    foot: 'Bu e-posta yıllık Leikki Uzman üyeliğinin yaklaşan yenilemesi için bir kez gönderildi; tanıtım değildir.',
   });
 }
 
@@ -240,6 +240,6 @@ export function mailRequest(m: { subject: string; text: string; html: string }, 
   return {
     url: 'https://api.resend.com/emails',
     headers: { Authorization: `Bearer ${o.key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `uyelik-${o.eventId}`.slice(0, 256) },
-    body: { from: `Leikki Mercek <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@leikki.com.tr', subject: m.subject, text: m.text, html: m.html },
+    body: { from: `Leikki Uzman <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@leikki.com.tr', subject: m.subject, text: m.text, html: m.html },
   };
 }

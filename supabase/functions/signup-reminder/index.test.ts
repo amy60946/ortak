@@ -29,14 +29,14 @@ test('Leikki: yalnız onay ister; tarih, silinme ve tanıtım yok; bir kez işar
   assert.deepEqual(log.done, [['n1', true]]);
 });
 
-test('Leikki Mercek: kendi adı, simgesi, adresi ve göndereni', async () => {
+test('Leikki Uzman: kendi adı, simgesi, adresi ve göndereni', async () => {
   const { d, log } = fake([row({ app: 'clinic' })]);
   await run(d);
   const m = log.mails[0];
-  assert.equal(m.subject, 'Leikki Mercek kaydını onayla');
-  assert.ok(m.text.includes('https://uzman.leikki.com.tr/auth?token_hash=abc123&type=email') && m.html.includes('https://mercek.leikki.com.tr/assets/icon.png'));
+  assert.equal(m.subject, 'Leikki Uzman kaydını onayla');
+  assert.ok(m.text.includes('https://uzman.leikki.com.tr/auth?token_hash=abc123&type=email') && m.html.includes('https://leikki.com.tr/uzman/assets/icon.png'));
   const q = mailRequest(m, { to: 'a@b.c', app: 'clinic', mailFrom: 'davet@leikki.com.tr', idem: 'kayit-n1', key: 'k' });
-  assert.equal(q.body.from, 'Leikki Mercek <noreply@leikki.com.tr>');
+  assert.equal(q.body.from, 'Leikki Uzman <noreply@leikki.com.tr>');
   assert.equal(q.headers['Idempotency-Key'], 'kayit-n1');
 });
 
