@@ -540,3 +540,16 @@ test('eski taslak ilk denemede silinemezse yinelenen gönderimde silinir', async
   const again = await s.gh({ action: 'submit', paket: { ...iki, surum: 2 } });
   assert.deepEqual([again.status, again.body.existing, s.z.posts.has(v1.body.id)], [200, true, false]);
 });
+
+test('onaydan sonra "olmadı" durumundaki gönderi ve önceki düzeltme notu başarı sayılmaz', async () => {
+  const s = await setup();
+  const r = await s.gh({ action: 'submit', paket: { ...good(), platformlar: ['instagram', 'tiktok'], metin: { instagram: 'IG', tiktok: 'TT' } } });
+  const ap = { action: 'approve', id: r.body.id, reason: 'Kurallara uygun', scheduledFor: '2026-10-30T20:00:00+03:00', platforms: ['instagram', 'tiktok'], captions: { instagram: 'IG', tiktok: 'TT' }, yapay_zeka: true };
+  const real = s.deps.zernio;
+  assert.equal((await s.admin({ action: 'request_changes', id: r.body.id, reason: 'ilk not' })).status, 200);
+  s.deps.zernio = async (m, p, b, h) => (m === 'PUT' ? { status: 502, data: {} } : real(m, p, b, h));
+  s.deps.now = () => new Date(NOW.getTime() + 60000);
+  assert.equal((await s.admin({ action: 'request_changes', id: r.body.id, reason: 'ikinci not' })).status, 502);
+  s.deps.zernio = async (m, p, b, h) => { const x = await real(m, p, b, h); if (m === 'PUT') { s.z.posts.get(r.body.id).status = 'failed'; return { status: 502, data: {} }; } return x; };
+  assert.equal((await s.admin(ap)).status, 502);
+});

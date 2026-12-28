@@ -44,15 +44,30 @@ test('öteki ebeveynin boş ya da bitmiş kaydı süren aboneliği kapatmaz', as
   }
 });
 
-test('ailede süren abonelik kalmadıysa kapanır; elle verilen premium ve hiç aboneliği olmayan aile değişmez', async () => {
+test('ailede süren abonelik kalmadıysa kapanır; hiç aboneliği olmayan aile değişmez', async () => {
   const f = fake(family({ source: 'store', plan: 'premium' }));
   await run(f, { [A]: body({}), [B]: body({}) });
   assert.deepEqual([f.calls[0].a.p_plan, f.calls[0].a.p_status], ['free', 'expired']);
-  for (const cur of [{ source: 'manual', plan: 'premium' }, undefined]) {
-    const g = fake(family(cur));
-    await run(g, { [A]: body({}), [B]: body({}) });
-    assert.equal(g.calls.length, 0);
-  }
+  const g = fake(family());
+  await run(g, { [A]: body({}), [B]: body({}) });
+  assert.equal(g.calls.length, 0);
+  // Elle verilen premium sürerken mağaza kaydı yine kapanır; elle verileni sunucu ayrı saklar (set_family_subscription)
+  const h = fake(family({ source: 'manual', plan: 'premium' }));
+  await run(h, { [A]: body({}), [B]: body({}) });
+  assert.deepEqual(h.calls.map((c) => [c.a.p_plan, c.a.p_source]), [['free', 'store']]);
+});
+
+test('iki ebeveynin aboneliği birlikte: kısa olan uzunu kısaltmaz; öteki okunamazsa ödeyen beklemez, olay yeniden denenir', async () => {
+  const yil = body({ 'parentapp.premium.yearly': { expires_date: '2027-12-01T00:00:00Z', store_transaction_id: 'yil' } });
+  const ay = body({ [AY]: { expires_date: '2027-01-28T00:00:00Z', store_transaction_id: 'ay' } });
+  const f = fake(family({ source: 'store', plan: 'premium' }));
+  assert.equal(await run(f, { [A]: yil, [B]: ay }, [B], 'INITIAL_PURCHASE'), true);
+  assert.deepEqual(f.calls.map((c) => c.a.p_transaction_id), ['yil']);
+  await quiet(async () => {
+    const g = fake(family());
+    assert.equal(await run(g, { [B]: ay }, [B], 'INITIAL_PURCHASE'), false);
+    assert.deepEqual(g.calls.map((c) => c.a.p_transaction_id), ['ay']);
+  });
 });
 
 test('devir: yeni hesabın ailesi alır, eskisi bırakır', async () => {
@@ -76,6 +91,10 @@ test('bitmiş üyelik aynı ürünle başka klinik için alındı: yeni kliniğe
   const f = fake(clinics([sub({ status: 'expired', period_end: '2026-11-10T00:00:00Z' })]));
   assert.equal(await run(f, { [A]: body(live, K2) }), true);
   assert.deepEqual([f.calls[0].fn, f.calls[0].a.p_clinic_id, f.calls[0].a.p_status], ['billing_apply', K2, 'active']);
+  // Hedef klinikte elle verilen hak sürse de satın alınan üyelik o kliniğe yazılır
+  const g = fake(clinics([sub({ status: 'expired', period_end: '2026-11-10T00:00:00Z' }), { ...sub({ source: 'manual', external_id: 'elle', clinic_id: K2 }), id: 3 }]));
+  assert.equal(await run(g, { [A]: body(live, K2) }), true);
+  assert.equal(g.calls[0].a.p_clinic_id, K2);
 });
 
 test('süren üyelik, kendi üyeliği olan hedef ve sahibi olunmayan klinik: eski klinikte kalır', async () => {

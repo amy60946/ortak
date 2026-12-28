@@ -615,13 +615,16 @@ async function panel(body: Any, d: Deps): Promise<Out> {
     let upd;
     try { upd = approveBody(post, approval, d.now()); } catch (e) { throw new Fail(400, (e as Error).message); }
     const r = await audited(d, 'approve', id, reason, { scheduledFor: approval.scheduledFor, platforms: approval.platforms, yapay_zeka: approval.yapay_zeka },
-      () => change(d, id, upd, (p) => p.status !== 'draft'));
+      () => change(d, id, upd, (p) => !['draft', 'failed', 'cancelled'].includes(p.status) && p.metadata?.onay === upd.metadata.onay));
     const notify = post.metadata?.kaynak === 'marketing' ? await tell(d, 'onay', post, { scheduledFor: approval.scheduledFor, platforms: approval.platforms }) : null;
     return ok({ post: summarize(r.post), warnings: r.warnings, notify });
   }
   if (body.action === 'request_changes') {
     if (post.status !== 'draft') throw new Fail(409, 'Yalnız taslak için düzeltme istenir');
-    const r = await audited(d, 'request_changes', id, reason, null, () => change(d, id, changesBody(post, reason, d.now()), (p) => p.metadata?.durum === 'duzeltme'));
+    const upd = changesBody(post, reason, d.now());
+    // Bu isteğin notu ve zamanı işlenmiş olmalı: gönderide önceki bir düzeltme isteği de durabilir
+    const r = await audited(d, 'request_changes', id, reason, null,
+      () => change(d, id, upd, (p) => p.metadata?.durum === 'duzeltme' && p.metadata?.duzeltme === upd.metadata.duzeltme));
     const notify = post.metadata?.kaynak === 'marketing' ? await tell(d, 'duzeltme', post, { note: reason }) : null;
     return ok({ post: summarize(r.post), notify });
   }

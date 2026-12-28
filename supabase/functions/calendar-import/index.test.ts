@@ -82,3 +82,21 @@ test('hata nedeni uzmana Türkçe yazılır', () => {
   assert.equal(reason(new Error('http_404')), 'adres 404 yanıtı verdi');
   assert.equal(reason(new TypeError('fetch failed')), 'bağlantı kurulamadı');
 });
+
+test('birden çok takvimli yanıtın sonu kesilmişse okunmaz', () => {
+  const bir = 'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:1\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+  assert.equal(checkIcs(bir + bir), bir + bir);
+  assert.throws(() => checkIcs(bir + 'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:2\r\n'), /truncated/);
+  assert.throws(() => checkIcs(bir + 'BEGIN:VEVENT\r\nUID:2\r\n'), /truncated/);
+});
+
+test('aynı anda iki etkinlik: uzun emojili kimlikler karışmaz; tekrar eden etkinlik sınırı doldurmaz', () => {
+  const ev = (uid: string, at: string) => `BEGIN:VEVENT\r\nUID:${uid}\r\nDTSTART:${at}\r\nDTEND:${at}\r\nSUMMARY:x\r\nEND:VEVENT\r\n`;
+  const wrap = (x: string) => `BEGIN:VCALENDAR\r\n${x}END:VCALENDAR\r\n`;
+  const a = new Date('2026-12-01T00:00:00Z'), b = new Date('2027-01-31T00:00:00Z');
+  const e = '🌱'.repeat(150);
+  assert.equal(expand(wrap(ev(e + 'A', '20261210T100000Z') + ev(e + 'B', '20261210T100000Z')), a, b).length, 2);
+  const cok = Array.from({ length: 1000 }, (_, i) => ev(`k${i}`, '20261210T100000Z')).join('');
+  assert.equal(expand(wrap(cok + ev('k5', '20261210T100000Z')), a, b).length, 1000);
+  assert.throws(() => expand(wrap(cok + ev('yeni', '20261210T100000Z')), a, b), /too_many_events/);
+});

@@ -140,12 +140,15 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
   // tekil değişiklikler (RECURRENCE-ID) ana serinin o örneğinin yerine geçer
   const overrides = new Map<string, Raw>();
   for (const r of raws) if (r.recurrenceId !== undefined) overrides.set(`${r.uid}|${r.recurrenceId}`, r);
-  const out: Occ[] = [];
+  // Aynı kimlik ve saatle iki kez gelen etkinlik tektir (sonraki geçerli); yoksa kayıt bütünüyle reddedilir. Kimlik veritabanındaki
+  // gibi 300 karakterde kesilir (emoji tek karakter), sınır da tekrarlar düşüldükten sonra sayılır
+  const out = new Map<string, Occ>();
   let full = false;
   const push = (r: Raw, start: number) => {
     if (r.cancelled || start + r.dur <= fromMs || start >= toMs_) return;
-    if (out.length >= limit) { full = true; return; }
-    out.push({ uid: r.uid, start: new Date(start).toISOString(), end: new Date(start + r.dur).toISOString(), summary: r.summary });
+    const at = new Date(start).toISOString(), key = `${[...r.uid].slice(0, 300).join('')}|${at}`;
+    if (out.size >= limit && !out.has(key)) { full = true; return; }
+    out.set(key, { uid: r.uid, start: at, end: new Date(start + r.dur).toISOString(), summary: r.summary });
   };
   // Eski ya da çok sayıda seri işlevi oyalamasın: her seri doğrudan istenen döneme atlanarak açılır, toplam adım da sınırlıdır
   let steps = 0;
@@ -229,9 +232,7 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
   // yarım liste kaydedilirse listede olmayan etkinlikler silinir: hata verilir, önceki aktarım durur
   if (steps > MAX_STEPS) throw new Error('too_many_repeats');
   if (full) throw new Error('too_many_events');
-  // Aynı kimlik ve saatle iki kez gelen etkinlik tektir (sonraki geçerli); yoksa kayıt bütünüyle reddedilir
-  const tek = new Map(out.map((o) => [`${o.uid.slice(0, 300)}|${o.start}`, o]));
-  return [...tek.values()].sort((a, b) => a.start.localeCompare(b.start));
+  return [...out.values()].sort((a, b) => a.start.localeCompare(b.start));
 }
 
 // İzinli takvim adresleri (veritabanındaki calendar_url_allowed ile aynı)
@@ -286,7 +287,9 @@ async function readLimited(res: Response): Promise<string> {
 // Yarım gelen takvim okunmaz: eksik etkinlikler silinmiş sanılmasın
 export function checkIcs(text: string): string {
   if (!/^\s*\uFEFF?BEGIN:VCALENDAR/im.test(text)) throw new Error('not_ical');
-  if (!/^END:VCALENDAR\s*$/im.test(text)) throw new Error('truncated');
+  // Her takvim ve etkinlik kapanmış olmalı: birden çok takvim taşıyan yanıtın sonu kesilmiş olabilir
+  const n = (x: string) => (text.match(new RegExp(`^\\s*\\uFEFF?${x}\\s*$`, 'gim')) ?? []).length;
+  if (!n('END:VCALENDAR') || n('BEGIN:VCALENDAR') !== n('END:VCALENDAR') || n('BEGIN:VEVENT') !== n('END:VEVENT')) throw new Error('truncated');
   return text;
 }
 // Uygulama bu metni "Okunamadı (…)" içinde gösterir

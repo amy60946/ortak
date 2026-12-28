@@ -52,6 +52,8 @@ select tst.check((public.spend_coins('islem-0002', tst.v('i2'), 1) ->> 'ok')::bo
 select tst.as_mfa('a1');
 select tst.check(public.deduct_sun_stones(tst.u('b1'), 3, 'neden', tst.u('7001')) ->> 'balance' = '17', 'taş düşer');
 select tst.check(public.deduct_sun_stones(tst.u('b1'), 3, 'neden', tst.u('7001')) ->> 'balance' = '17', 'yinelenen istek ikinci kez düşmez');
+select tst.fails($$select public.deduct_sun_stones(tst.u('b1'), 5, 'neden', tst.u('7001'))$$, 'başka bir düşmede', 'aynı kimlikle başka miktar kabul edilmez');
+select tst.fails($$select public.deduct_sun_stones(tst.u('b1'), 3, 'başka', tst.u('7001'))$$, 'başka bir düşmede', 'aynı kimlikle başka not kabul edilmez');
 select tst.check(public.deduct_sun_stones(tst.u('b1'), 3, 'neden') ->> 'balance' = '14' and public.deduct_sun_stones(p_child_id => tst.u('b1'), p_amount => 4, p_note => null) ->> 'balance' = '10', 'kimliksiz çağrı (yayındaki sürüm) çalışır');
 select tst.check(tst.n($$public.notifications where kind = 'stones_deducted' and user_id = tst.u('a1')$$) = 0 or tst.n($$public.sun_stone_ledger where reason = 'penalty'$$) = 3, 'üç kayıt');
 select tst.as_mfa('a2');

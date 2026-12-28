@@ -210,8 +210,18 @@ const { createClient } = await import('jsr:@supabase/supabase-js@2');
     const sub = (await iyzico('GET', `/v2/subscription/subscriptions/${encodeURIComponent(ref)}`)).data ?? {};
     const plan = (await plans()).find((p) => p.iyzico_plan_ref && p.iyzico_plan_ref === sub.pricingPlanReferenceCode);
     if (!plan) throw new Error('Bilinmeyen iyzico paketi');
-    const { data: cur } = await db.from('billing_subscriptions').select('period_end, clinic_id')
+    // Okunamayan kayıt "yok" sayılmaz: iptalde süre yeniden başlardı
+    const { data: cur, error: curError } = await db.from('billing_subscriptions').select('period_end, clinic_id')
       .eq('source', 'iyzico').eq('external_id', ref).maybeSingle();
+    if (curError) throw new Error('üyelik okunamadı');
+    // Aynı ödeme siparişi yeniden gelirse süre bir daha uzamaz
+    const order = String((payload as { order?: unknown } | null)?.order ?? '');
+    if (renewed && order) {
+      const { data: seen, error } = await db.from('billing_events').select('id').eq('source', 'iyzico').eq('external_id', ref)
+        .eq('payload->>event', 'subscription.order.success').eq('payload->>order', order).limit(1);
+      if (error) throw new Error('ödeme kaydı okunamadı');
+      if (seen?.length) renewed = false;
+    }
     const periodEnd = paidUntil(cur?.period_end, new Date(), plan.period, renewed);
     const s = String(sub.subscriptionStatus ?? '').toUpperCase();
     const status = s === 'ACTIVE' ? 'active' : s === 'CANCELED' ? 'canceled' : s === 'PENDING' ? 'pending' : 'expired';

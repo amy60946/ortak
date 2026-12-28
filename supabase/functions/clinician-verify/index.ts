@@ -133,7 +133,8 @@ async function drainTrash(db: any) {
   if ((await db.storage.from('verify').remove(rows.map((r) => r.path))).error) {   // silinemeyen belge ötekileri bekletmez
     gone = [];
     let miss = 0;   // art arda 10 hata: depo çalışmıyordur, gerisi sonraya kalır
-    for (const r of rows) {
+    // Sıra her seferinde karışır: hep aynı on bozuk belgede takılıp arkadakine hiç gelmemesin
+    for (const [, r] of rows.map((v) => [Math.random(), v] as const).sort((a, b) => a[0] - b[0])) {
       if (miss >= 10) break;
       if ((await db.storage.from('verify').remove([r.path])).error) miss++; else { miss = 0; gone.push(r); }
     }

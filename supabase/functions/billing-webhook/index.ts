@@ -51,7 +51,7 @@ async function notePrice(e: any): Promise<void> {
     p_external_id: `${e.app_user_id}:${n.productId}`, p_amount: n.amount, p_currency: n.currency, p_next_product: n.nextProduct,
     p_at: Number.isFinite(e.event_timestamp_ms) ? new Date(e.event_timestamp_ms).toISOString() : null,
   });
-  if (error) console.error('tutar kaydı', error.code);
+  if (error) throw new Error(error.code ?? 'tutar kaydı');
 }
 
 // Üyelik e-postası (sozlesme/akislar.md 35): kayıt başarıyla yazıldıktan sonra, yalnız kliniğe gerçekten bağlı abonelik için.
@@ -102,7 +102,11 @@ Deno.serve(async (req) => {
 
   const ok = await reconcile(users, e, { db, read: (u) => readSubscriber(u, key), allowSandbox, now: Date.now });
   if (ok) {
-    await notePrice(e).catch(() => console.error('tutar kaydı'));
+    // Yazılamayan tutar ya da plan değişikliği yıllık yenileme bilgisini yanıltır: 500 döner, RevenueCat yeniden dener (yazım tekrarlanabilir)
+    try { await notePrice(e); } catch (x) {
+      console.error('tutar kaydı', (x as Error)?.message);
+      return Response.json({ error: 'kaydedilemedi' }, { status: 500 });
+    }
     await sendMembershipMail(e);
   }
   return ok ? Response.json({ ok: true }) : Response.json({ error: 'kaydedilemedi' }, { status: 500 });

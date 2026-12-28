@@ -84,18 +84,24 @@ declare
   fid uuid := public.my_family_id();
   bal integer;
   n text := nullif(left(trim(coalesce(p_note, '')), 200), '');
+  old public.sun_stone_ledger%rowtype;
 begin
   if fid is null or public.child_family(p_child_id) is distinct from fid then
     raise exception 'Çocuk bulunamadı' using errcode = '42501';
   end if;
   if p_amount is null or p_amount not between 1 and 100 then raise exception 'Düşülecek taş 1–100 arası olmalı'; end if;
-  perform public.require_full_access(fid, 'Güneş Taşı düşme');
   if p_request_id is not null then
     perform 1 from public.children where id = p_child_id for update;
-    if exists (select 1 from public.sun_stone_ledger where child_id = p_child_id and reason = 'penalty' and ref = p_request_id::text) then
-      return json_build_object('balance', public.stone_balance(p_child_id));   -- yinelenen istek
+    select * into old from public.sun_stone_ledger where child_id = p_child_id and reason = 'penalty' and ref = p_request_id::text;
+    if found then
+      -- Yinelenen istek: işlem zaten yapılmış, premium bu arada bitmiş olsa da aynı yanıt. Aynı kimlikle başka bir düşme kabul edilmez
+      if old.amount <> -p_amount or old.note is distinct from n or old.created_by is distinct from auth.uid() then
+        raise exception 'Bu işlem kimliği başka bir düşmede kullanıldı' using errcode = 'P0001', hint = 'tx_mismatch';
+      end if;
+      return json_build_object('balance', public.stone_balance(p_child_id));
     end if;
   end if;
+  perform public.require_full_access(fid, 'Güneş Taşı düşme');
   bal := public.stone_spend(p_child_id, fid, p_amount, 'penalty', coalesce(p_request_id, gen_random_uuid())::text, n);
   perform public.notify_child(p_child_id, 'stones_deducted', p_amount || ' Güneş Taşı düşüldü',
                               coalesce(n, ''), jsonb_build_object('amount', p_amount));
@@ -124,6 +130,51 @@ language sql stable security definer set search_path = '' as $function$
 $function$;
 revoke execute on function public.storage_trash_left(text) from public, anon, authenticated;
 grant execute on function public.storage_trash_left(text) to service_role;
+
+-- Önceki: migrations/20261105090000_workspaces.sql; yalnız kilit sırası değişti
+create or replace function public.clinic_member_request(p_code text)
+returns json language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  cid uuid := public.my_clinic_id();
+  c public.clinics%rowtype;
+  target public.clinicians%rowtype;
+  rq public.clinic_member_requests%rowtype;
+  t json;
+  k text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
+begin
+  if uid is null then raise exception 'Giriş gerekli' using errcode = '42501'; end if;
+  if cid is null or not public.clinic_is_owner() then raise exception 'only_owner' using errcode = '42501'; end if;
+  -- Deneme sayacının kilidi kurum kilidinden önce: aynı ağdan katılan uzmanla (clinic_join_team) karşılıklı beklemez
+  t := public.code_throttled();
+  if t is not null then return t; end if;
+  select * into c from public.clinics where id = cid for update;
+  if c.personal_of is not null then return json_build_object('error', 'personal_workspace'); end if;
+  select m.* into target from public.clinician_codes x join public.clinicians m on m.id = x.clinician_id where x.code = k;
+  if not found then return public.code_rejected('not_found'); end if;
+  if target.id = uid then return json_build_object('error', 'self'); end if;
+  if public.clinic_member_role(cid, target.id) is not null then
+    return json_build_object('error', 'already_member', 'name', target.name);
+  end if;
+  update public.clinic_member_requests set status = 'cancelled', decided_at = now()
+   where clinic_id = cid and clinician_id = target.id and status = 'pending' and expires_at <= now();
+  select * into rq from public.clinic_member_requests where clinic_id = cid and clinician_id = target.id and status = 'pending';
+  if found then
+    return json_build_object('status', 'pending', 'id', rq.id, 'name', target.name, 'title', target.title, 'expires_at', rq.expires_at);
+  end if;
+  if (select count(*) from public.clinic_members where clinic_id = cid and status = 'active')
+     + (select count(*) from public.clinic_member_requests where clinic_id = cid and status = 'pending' and expires_at > now())
+     >= c.seat_limit then
+    return json_build_object('error', 'seat_full');
+  end if;
+  insert into public.clinic_member_requests (clinic_id, clinician_id, requested_by)
+  values (cid, target.id, uid) returning * into rq;
+  perform public.notify(target.id, 'clinic', 'team_request', left(c.name, 80) || ' seni ekibine eklemek istiyor',
+    coalesce((select name from public.clinicians where id = uid), ''), jsonb_build_object('request_id', rq.id));
+  return json_build_object('status', 'sent', 'id', rq.id, 'name', target.name, 'title', target.title, 'expires_at', rq.expires_at);
+end $$;
+revoke execute on function public.clinic_member_request(text) from public, anon;
+grant execute on function public.clinic_member_request(text) to authenticated;
 
 select public.finite_time_guard_attach();
 notify pgrst, 'reload schema';

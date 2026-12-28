@@ -31,14 +31,14 @@ async function clinicTarget(userId: string, attr: string | null, d: Deps): Promi
   return me?.clinic_id && me.role === 'owner' ? me.clinic_id : null;
 }
 
-// Bitmiş üyelik aynı ürünle yeniden alındı: abone niteliği başka bir kliniği gösteriyorsa ve o kliniğin kendi üyeliği yoksa yeni
-// klinik; yoksa null (eski klinikte kalır). Apple aynı ürünün yeniden alınışını da "yenileme" sayar, olay türünden ayrılamaz.
+// Bitmiş üyelik aynı ürünle yeniden alındı: abone niteliği başka bir kliniği gösteriyorsa ve o kliniğin kendi satın alınmış üyeliği
+// yoksa (elle verilen hak sayılmaz, bitince klinik ödediği üyelikle kalır) yeni klinik; yoksa null (eski klinikte kalır). Apple aynı ürünün yeniden alınışını da "yenileme" sayar, olay türünden ayrılamaz.
 async function movedClinic(userId: string, row: Any, body: Any, d: Deps): Promise<string | null> {
   const attr = clinicAttribute(body);
   if (!attr || attr === row.clinic_id) return null;
   const target = await clinicTarget(userId, attr, d);
   if (!target) return null;
-  const live = await rows(d.db.from('billing_subscriptions').select('id').eq('clinic_id', target)
+  const live = await rows(d.db.from('billing_subscriptions').select('id').eq('clinic_id', target).neq('source', 'manual')
     .in('status', ['active', 'canceled']).gt('period_end', new Date(d.now()).toISOString()).limit(1));
   return live?.length ? null : target;
 }
@@ -81,31 +81,40 @@ export async function applyClinic(userId: string, body: Any, e: Any, d: Deps): P
   }
 }
 
-// Kullanıcının ailesine yazar. Ailede başka bir ebeveynin aboneliği sürüyorsa bu kullanıcının boş ya da bitmiş kaydı onu kapatmaz.
+// Kullanıcının ailesine yazar: ailedeki ebeveynlerin mağaza abonelikleri birlikte okunur, geç biteni yazılır. Böylece ikinci ebeveynin
+// kısa aboneliği birincinin uzun aboneliğini kısaltmaz, birinin bitmiş kaydı ötekini kapatmaz. Elle verilen premium'a dokunmaz:
+// sunucu ikisini ayrı saklar ve süreni seçer (set_family_subscription).
 export async function applyFamily(userId: string, body: Any, d: Deps): Promise<void> {
   const own = fromSubscriber(body, d.now(), d.allowSandbox);
   const profile = await rows(d.db.from('profiles').select('family_id').eq('id', userId).maybeSingle());
   if (!profile?.family_id) return;
-  let sub: Sub | null = own;
-  let asOf = snapshotMs(body, d.now());
-  if (!entitled(own)) {
-    const cur = await rows(d.db.from('family_subscriptions').select('source, plan').eq('family_id', profile.family_id).maybeSingle());
-    // Yalnız mağaza kaynaklı premium kapanır; elle verilen istisna korunur
-    if (cur ? cur.source !== 'store' || (!own && cur.plan !== 'premium') : !own) return;
-    const others = (await rows(d.db.from('profiles').select('id').eq('family_id', profile.family_id).neq('id', userId))) ?? [];
-    for (const o of others) {
-      const b = await snapshot(o.id, d);
-      const s = fromSubscriber(b, d.now(), d.allowSandbox);
-      if (entitled(s) && (!entitled(sub) || (Date.parse(s!.periodEnd ?? '') || Infinity) > (Date.parse(sub!.periodEnd ?? '') || Infinity))) sub = s;
-      asOf = Math.min(asOf, snapshotMs(b, d.now()));
-    }
-  }
-  sub ??= { plan: 'free', status: 'expired', billing: 'monthly', periodEnd: null, autoRenew: false, productId: null, transactionId: null };
-  await rows(d.db.rpc('set_family_subscription', {
+  const write = (sub: Sub, asOf: number) => rows(d.db.rpc('set_family_subscription', {
     p_family: profile.family_id, p_plan: sub.plan, p_billing: sub.billing, p_status: sub.status,
     p_period_end: sub.periodEnd, p_auto_renew: sub.autoRenew, p_product_id: sub.productId,
     p_transaction_id: sub.transactionId, p_source: 'store', p_as_of: new Date(asOf).toISOString(),
   }));
+  let sub: Sub | null = own;
+  let asOf = snapshotMs(body, d.now());
+  if (!own) {
+    // Hiç aboneliği olmayan kullanıcı: ailede de kayıt yoksa yazılacak bir şey yok
+    const cur = await rows(d.db.from('family_subscriptions').select('source, plan').eq('family_id', profile.family_id).maybeSingle());
+    if (!cur || (cur.source === 'store' && cur.plan !== 'premium')) return;
+  }
+  const ends = (x: Sub | null) => Date.parse(x?.periodEnd ?? '') || Infinity;
+  try {
+    const others = (await rows(d.db.from('profiles').select('id').eq('family_id', profile.family_id).neq('id', userId))) ?? [];
+    for (const o of others) {
+      const b = await snapshot(o.id, d);
+      const s = fromSubscriber(b, d.now(), d.allowSandbox);
+      if (entitled(s) && (!entitled(sub) || ends(s) > ends(sub))) sub = s;
+      asOf = Math.min(asOf, snapshotMs(b, d.now()));
+    }
+  } catch (x) {
+    // Öteki ebeveyn okunamadı: ödeyen kullanıcı beklemesin, kendi aboneliği yazılır; 500 döner, yeniden denemede birlikte hesaplanır
+    if (entitled(own)) await write(own!, asOf);
+    throw x;
+  }
+  await write(sub ?? { plan: 'free', status: 'expired', billing: 'monthly', periodEnd: null, autoRenew: false, productId: null, transactionId: null }, asOf);
 }
 
 // Olayın etkilediği kullanıcılar için ikisi de. false = en az biri yazılamadı (500; RevenueCat yeniden dener).
