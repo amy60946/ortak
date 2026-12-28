@@ -254,6 +254,26 @@ begin
 end $$;
 revoke execute on function public.clinician_mfa_review_set(text, text, integer, text), public.clinician_mfa_review_off(text) from public, anon, authenticated;
 
+-- Hesap silme geri alınamaz: doğrulaması olan uzman kendi hesabını ikinci adımı geçmeden silemez (yalnız şifreyi ele geçiren silemesin).
+-- Bayraktan bağımsız; doğrulaması olmayan, ebeveyn, panel ve SQL Editor etkilenmez. Silme işlevine dokunmaz, reddedince bütün işlem geri alınır.
+create or replace function public.clinician_mfa_delete_guard()
+returns trigger language plpgsql security definer set search_path = '' as $$
+declare v boolean := false;
+begin
+  if auth.uid() = old.id and coalesce(auth.jwt() ->> 'aal', '') <> 'aal2'
+     and to_regclass('auth.mfa_factors') is not null and exists (select 1 from public.clinicians c where c.id = old.id) then
+    execute 'select exists (select 1 from auth.mfa_factors where user_id = $1 and status::text = ''verified'')' into v using old.id;
+    if v then raise exception 'Hesabı silmek için doğrulama kodunu gir' using errcode = '42501', hint = 'mfa_required'; end if;
+  end if;
+  return old;
+end $$;
+revoke execute on function public.clinician_mfa_delete_guard() from public, anon, authenticated;
+drop trigger if exists clinician_mfa_delete_guard on auth.users;
+create trigger clinician_mfa_delete_guard before delete on auth.users for each row execute function public.clinician_mfa_delete_guard();
+-- Uzmanın tek üyesi olduğu klinik önce silinir ve uzman satırını da götürür; o yolda denetim burada yapılır.
+drop trigger if exists clinician_mfa_delete_guard on public.clinicians;
+create trigger clinician_mfa_delete_guard before delete on public.clinicians for each row execute function public.clinician_mfa_delete_guard();
+
 select public.finite_time_guard_attach();
 notify pgrst, 'reload schema';
 

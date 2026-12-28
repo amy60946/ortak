@@ -205,5 +205,20 @@ select tst.check(public.clinician_mfa_review_off('ece@test.local'), 'inceleme iz
 
 -- 11) çocuk cihazı ve silme: uzman hesabı silinince kodlar da gider
 insert into public.clinician_mfa_recovery (clinician_id, code_hash) values ('00000000-0000-0000-0000-0000000000d1', 'x');
+-- doğrulaması olan uzman ikinci adımsız silemez; klinik ve kayıtlar yerinde kalır
+insert into auth.mfa_factors (user_id) select '00000000-0000-0000-0000-0000000000d1' where not exists (select 1 from auth.mfa_factors where user_id = '00000000-0000-0000-0000-0000000000d1');
+select tst.as_user('00000000-0000-0000-0000-0000000000d1');
+select tst.aal('aal1');
+select tst.fails($$select public.account_delete_of('00000000-0000-0000-0000-0000000000d1')$$, 'ikinci adımsız hesap silinmez');
+select tst.fails($$delete from auth.users where id = '00000000-0000-0000-0000-0000000000d1'$$, 'kliniği başkasıyla paylaşan uzmanın yolu da kapalı');
+select tst.check(exists (select 1 from auth.users where id = '00000000-0000-0000-0000-0000000000d1')
+  and exists (select 1 from public.clinicians where id = '00000000-0000-0000-0000-0000000000d1') and (select count(*) from public.clinic_links) > 0, 'reddedilince hiçbir şey silinmez');
+update auth.mfa_factors set status = 'unverified' where user_id = '00000000-0000-0000-0000-0000000000d1';
+begin;
+select public.account_delete_of('00000000-0000-0000-0000-0000000000d1');
+select tst.check(not exists (select 1 from auth.users where id = '00000000-0000-0000-0000-0000000000d1'), 'yarım kurulum silmeyi engellemez');
+rollback;
+update auth.mfa_factors set status = 'verified' where user_id = '00000000-0000-0000-0000-0000000000d1';
+select tst.aal('aal2');
 select public.account_delete_of('00000000-0000-0000-0000-0000000000d1');
 select tst.check((select count(*) from public.clinician_mfa_recovery) = 0, 'hesap silinince kurtarma kodları silinir');

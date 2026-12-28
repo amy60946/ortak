@@ -29,7 +29,9 @@ Uzman her zamanki gibi girer (şifre, Google ya da Apple), sonra telefonundaki d
    - Kurulum bitince `clinician_mfa_recovery_create()`; kodlar "Kaydettim" denmeden kapanmaz. Kodlar kayda, hata bildirimine ya da ölçüme yazılmaz.
 4. Doğrulama başarılıysa oturum yenilenir ve panel açılır. Supabase o hesabın ikinci adımı geçmemiş öteki oturumlarını kapatır.
 5. **Şifre ve e-posta değişikliği:** doğrulaması olan hesapta Supabase ikinci adımsız değişikliği `insufficient_aal` ile reddeder. "Şifremi unuttum" bağlantısıyla gelen uzman **önce kodu**, sonra yeni şifreyi girer (`recovery`, `passwordChange` ekranlarından önce kod ekranı).
-6. **Yeniden giriş yapılan yerler** (Hesap › Şifre değiştir, hesap silme): şifre yeniden sorulunca oturum birinci adıma düşer. Kod aynı pencerede ikinci alan olarak istenir; yoksa pencere kapanınca veri boş görünür.
+6. **Şifre yeniden sorulan yerler:**
+   - **Hesap › Şifre değiştir:** mevcut şifre ayrı, saklanmayan bir oturumla denetlenir; ana oturum birinci adıma düşmez. Sunucu `insufficient_aal` dönerse kod aynı formda istenir. Koşul: Supabase'de "Secure password change" kapalı kalır (`akislar.md` 31); açılırsa 24 saatten eski oturumda şifre değişmez.
+   - **Hesap silme:** silme yakın tarihli giriş aradığı için oturum yenilenir ve birinci adıma düşer. Doğrulaması olan uzmandan kod **aynı pencerede, silmeden önce** istenir (`verifyCode`, sonra `delete_account`). Sunucu ikinci adımsız silmeyi reddeder (42501, ipucu `mfa_required`): silme geri alınamaz, yalnız şifreyi ele geçiren biri yapamamalı. Vazgeçilirse kapı, pencere kapanınca kodu ister.
 7. Hesap › Güvenlik: durum, ikinci bir doğrulama uygulaması ekleme (telefon değişimine en kolay hazırlık), kurtarma kodlarını yenileme. Son doğrulama kaldırılamaz (bayrak açıkken).
 
 ### Ekran metni (taslak)
@@ -54,14 +56,15 @@ Uzman her zamanki gibi girer (şifre, Google ya da Apple), sonra telefonundaki d
 | Web | 5 dakika hareketsizlik (seçiliyse 2) | 6 haneli kod |
 
 - Kilit, `mfa.challengeAndVerify` ile açılır; şifre istenmez, böylece oturum birinci adıma düşmez ve Google / Apple ile girenler de açabilir.
-- Doğrulaması henüz olmayan uzman (bayrak kapalıyken): telefonda cihaz kilidi, web'de çıkış yapıp yeniden giriş.
+- Doğrulaması henüz olmayan uzman (bayrak kapalıyken): telefonda cihaz kilidi; web'de, paylaşılan cihazda ve cihaz kilidi olmayan telefonda şifresi (ayrı oturumla denetlenir, yazılmakta olan not kaybolmaz). Şifresi de yoksa (yalnız Google / Apple) çıkış yapıp yeniden girer.
+- **Ne zaman başlar:** kilit bayrağa bağlı değildir. Yeni sürüm yüklüyse, `clinician_mfa_state()` sunucuda bulunduğu anda (yani SQL uygulanınca) herkeste çalışır; SQL'den önce uygulama bugünkü gibidir.
 - Süre, uygulamaya dönüldüğünde saatten hesaplanır; arka planda sayaca güvenilmez. Uygulama yeniden açılınca kilit sürer.
 - Kilitliyken alttaki ekran **görünmez, dokunulmaz ve ekran okuyucuya kapalıdır**, ama kapatılmaz: yazılmakta olan not kaybolmaz.
 - Uygulama arka plana geçerken (`inactive`) sade bir kapak gösterilir; uygulama geçiş ekranında çocuk adı görünmez. Android'de aynı koruma.
 - Seans sırasında: video ya da ses oynarken ve kayıt alınırken hareketsizlik sayılmaz.
 - İnternet yokken cihaz kilidiyle açılır; kod gerekiyorsa "İnternet bağlantısı gerekli" yazılır.
 - Kilitliyken 12 saat geçerse bu cihazda oturum kapanır.
-- Cihaz kilidi yeni bir yerel paket ister (`expo-local-authentication`): yeni TestFlight ve Android derlemesi gerekir.
+- Yeni yerel paketler: `expo-local-authentication` (cihaz kilidi), `react-native-screens` (iPhone'da kilit açık pencerelerin üstünde dursun). Yeni TestFlight ve Android derlemesi gerekir.
 
 ## 3. Uzman erişim kaydı
 
@@ -71,7 +74,7 @@ Hangi uzman, hangi çocuğun kaydını, ne zaman açtı, değiştirdi ya da dı�
 |---|---|
 | Ekleme, değiştirme, silme (not, hedef, olay, seans, rapor, öneri, modül, eğitim …) | Sunucu tetikleyicisi; uygulama bir şey yapmaz |
 | Dosya açma | Uygulama danışan ekranı açılırken, veri yüklenmeden **önce** `clinic_child_open(link_id, platform)` çağırır. Dönen saat geçince ya da seans hazırlığı gibi başka bir yerden ayrıntı okunacaksa yeniden çağırır |
-| PDF, CSV, yazdırma, paylaşma | Uygulama işlem başlarken `clinic_access_export(link_id, 'pdf' / 'csv' / 'print' / 'share', platform)` çağırır |
+| PDF, CSV, yazdırma, paylaşma | Uygulama işlem başlarken `clinic_access_export(link_id, 'pdf' / 'csv' / 'print' / 'share', platform)` çağırır. Bugün uygulamada PDF ve CSV düğmesi yoktur; bildirilenler yazdırma (`print`) ve ilerleme notunu kopyalamadır (`share`; tarayıcı kopyalamaya yalnız dokunma anında izin verdiği için yanıtı beklenmez) |
 
 - `platform`: `iphone`, `ipad`, `android`, `web`.
 - Bayrak `clinic_access_required` açılınca `clinic_notes`, `abc_events`, `behavior_incidents`, `behavior_none_days`, `completions`, `completion_events` ve önceki uzman kayıtları, dosya açma çağrısı olmadan **boş döner**. İzin 12 saat geçerlidir. İşlev yoksa (SQL henüz uygulanmadı) uygulama bugünkü gibi okur.
@@ -118,4 +121,5 @@ Bu hesap ikinci adımsız girer ama yalnız o ailenin uydurma kayıtlarını gö
 
 - **Takvim aboneliği** (`calendar-feed`): Google / Apple Takvim ikinci adımı geçemez; gizli adresle çalışır, çocuk adı taşımaz (isteğe bağlı baş harf). Adresin okunması ikinci adım ister.
 - **Üyelik ödemesi ve mesleki belge** Edge Function'ları: çocuk verisi vermez.
-- **Kendi verisini indirme, hesap silme, yasal onay:** ikinci adımdan önce de çalışabilir; hesap silme ayrıca yeni giriş ister.
+- **Kendi verisini indirme ve yasal onay:** ikinci adımdan önce de çalışır; indirilen dosyada çocuk kaydı yoktur.
+- **Doğrulaması olmayan uzmanın hesap silmesi:** ikinci adım kurdurulmaz, yalnız yeni giriş istenir.
