@@ -1264,13 +1264,13 @@ Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme
 
 | E-posta | Marka | Gönderen | Ne zaman |
 |---|---|---|---|
-| Onay, davet, giriş bağlantısı, şifre yenileme, e-posta değişikliği, doğrulama kodu, şifren değişti | Moyo ya da Moyo Mercek | Supabase Auth (`templates/auth/`) | Hesap işlemi |
-| Uzman daveti | Moyo | `invite-email` | Uzman aileyi davet edince. Altında ebeveyn aydınlatma metni bağlantısı her zaman var (Uzman Sözleşmesi 7.3); ayara bağlı değil |
-| Destek "alındı" ve ekip yanıtı | Moyo Destek | `support` | destek@ yazışması |
-| Üyelik: başladı, plan değişti, iptal edildi, iptal geri alındı, ödeme alınamadı, bitti, iade edildi | Moyo Mercek | `billing-webhook` (`mail.ts`) | RevenueCat olayı; secret `MEMBERSHIP_EMAILS` (`1` gerçek alımlar, `test` deneme alımları da, yoksa **kapalı**) |
-| Yıllık üyelik yenileme bilgisi (canlıda, 26 Aralık 2026) | Moyo Mercek | `renewal-notice` | Yenilemeden 30 gün önce, dönem başına bir kez; secret `RENEWAL_EMAILS` (`1` gerçek üyelikler, `test` deneme alımları da, yoksa **kapalı**) |
-| Kayıt onayı hatırlatması (öneri, 26 Aralık 2026) | Moyo ya da Moyo Mercek | `signup-reminder` | Onaylanmamış şifreli kayda ertesi gün, onay gelmezse bir gün sonra bir kez daha; secret `SIGNUP_REMINDERS` (`1`; yoksa **kapalı**) |
-| Tanıtım | Moyo | yok, yalnız kalıp (`templates/tanitim/kalip.html`) | Gönderilmez; koşullar §34 |
+| Onay, davet, giriş bağlantısı, şifre yenileme, e-posta değişikliği, doğrulama kodu, şifren değişti | Leikki ya da Leikki Uzman | Supabase Auth (`templates/auth/`) | Hesap işlemi |
+| Uzman daveti | Leikki | `invite-email` | Uzman aileyi davet edince. Altında ebeveyn aydınlatma metni bağlantısı her zaman var (Uzman Sözleşmesi 7.3); ayara bağlı değil |
+| Destek "alındı" ve ekip yanıtı | Leikki Destek | `support` | destek@ yazışması |
+| Üyelik: başladı, plan değişti, iptal edildi, iptal geri alındı, ödeme alınamadı, bitti, iade edildi | Leikki Uzman | `billing-webhook` (`mail.ts`) | RevenueCat olayı; secret `MEMBERSHIP_EMAILS` (`1` gerçek alımlar, `test` deneme alımları da, yoksa **kapalı**) |
+| Yıllık üyelik yenileme bilgisi (canlıda, 26 Aralık 2026) | Leikki Uzman | `renewal-notice` | Yenilemeden 30 gün önce, dönem başına bir kez; secret `RENEWAL_EMAILS` (`1` gerçek üyelikler, `test` deneme alımları da, yoksa **kapalı**) |
+| Kayıt onayı hatırlatması (öneri, 26 Aralık 2026) | Leikki ya da Leikki Uzman | `signup-reminder` | Onaylanmamış şifreli kayda ertesi gün, onay gelmezse bir gün sonra bir kez daha; secret `SIGNUP_REMINDERS` (`1`; yoksa **kapalı**) |
+| Tanıtım | Leikki | yok, yalnız kalıp (`templates/tanitim/kalip.html`) | Gönderilmez; koşullar §34 |
 
 1. **Marka seçimi (Auth).** Dönüş adresi `uzman.moyoapp.com.tr/auth` ise Moyo Mercek, `ebeveyn.moyoapp.com.tr/auth` ise Moyo; dönüş adresi bunlardan biri değilse hesabın türü (`account = clinician` → Moyo Mercek). Supabase'te gönderen adı projede tektir: "Moyo".
 2. **Bağlantı (§30 satır 2, 6).** Bu iki adreste `token_hash` bağlantısı; başka her dönüşte (yönetim paneli, eski derlemeler) `{{ .ConfirmationURL }}` kalır.
