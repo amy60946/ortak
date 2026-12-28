@@ -114,6 +114,10 @@ begin
                    from public.clinic_members m where m.clinician_id = '00000000-0000-0000-0000-0000000000d7'), '[]'::jsonb));
   perform tst.check((r ->> 'hesap')::int = 1 and (r ->> 'kalan')::int = 0, 'kliniği de silinmiş uzman yeniden silinir');
 end $$;
+-- belgedeki elle adım (yerel/yedekten-donme.md): yalnız hesap gider, çocuğun kaydı aileyle durur
+delete from auth.users where id = '00000000-0000-0000-0000-0000000000a7';
+select tst.check(not exists (select 1 from public.profiles where id = '00000000-0000-0000-0000-0000000000a7')
+  and exists (select 1 from public.children where id = '00000000-0000-0000-0000-00000000c007'), 'elle bakılan hesap silinince çocuğun kaydı durur');
 
 -- istemciye kapalı; 30 gün sonra silinir
 set role authenticated;
