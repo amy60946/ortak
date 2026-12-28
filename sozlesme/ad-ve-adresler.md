@@ -11,7 +11,7 @@
 | Moyo Oyun | Leikki Oyun | değişmez (Oyun'da, Oyun'un) |
 
 Pofi Adası, Okti ve öteki içerik adları aynı kalır. Her cümle yeni ada göre okunur; ünlü uyumu değişir (Moyo'da → Leikki'de).
-Logo ve simge görselleri şimdilik aynı kalır, yeniden çizilmez. Görselin yanındaki yazı ve erişilebilirlik adı Leikki olur.
+İşaret ve uygulama simgeleri aynı kalır. "moyo" yazısı aynı yuvarlak harflerle "leikki" olur (kullanıcı kararı 28 Aralık 2026); tek kaynak clinic-app `tools/logo/kaynak/leikki-yazi.svg`. Görselin erişilebilirlik adı Leikki olur.
 
 ## 2. Adresler
 
