@@ -1,7 +1,7 @@
 // Dış takvim okuyucusu: saat dilimi adları (Outlook / Windows), tanınmayan dilim, aylık "n'inci gün" tekrarı.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { expand, normalizeTz } from './index.ts';
+import { checkIcs, expand, normalizeTz, reason } from './index.ts';
 
 const cal = (...lines: string[]) => ['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'UID:a', 'SUMMARY:Seans', ...lines, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 const from = Date.UTC(2026, 11, 1), to = Date.UTC(2027, 1, 28);
@@ -57,4 +57,28 @@ test('adım sınırı aşılınca yarım liste dönmez, hata verir', () => {
 });
 test('aynı güne düşen iki sıra tek etkinliktir', () => {
   assert.deepEqual(at(':20260223T100000Z', 'FREQ=MONTHLY;BYDAY=4MO,-1MO;COUNT=2'), ['2026-02-23T10:00', '2026-03-23T10:00']);
+});
+
+test('günlük tekrar + gün seçimi: aralık birden büyükken yalnız seçili günler, COUNT doğru sayılır', () => {
+  assert.deepEqual(expand(cal('DTSTART:20261228T090000Z', 'RRULE:FREQ=DAILY;INTERVAL=2;BYDAY=MO;COUNT=2'), Date.UTC(2026, 11, 1), Date.UTC(2027, 1, 28)).map((x) => x.start.slice(0, 10)),
+    ['2026-12-28', '2027-01-11']);
+  // sayısız seri uzak dönemden de aynı günleri bulur
+  assert.deepEqual(expand(cal('DTSTART:20240101T090000Z', 'RRULE:FREQ=DAILY;INTERVAL=2;BYDAY=MO'), Date.UTC(2026, 11, 14), Date.UTC(2027, 0, 12)).map((x) => x.start.slice(0, 10)),
+    ['2026-12-14', '2026-12-28', '2027-01-11']);
+});
+test('1.000 sınırı aşılırsa yarım liste dönmez; tam 1.000 kabul', () => {
+  const ics = (k: number) => `BEGIN:VCALENDAR\r\n${Array.from({ length: k }, (_, i) => `BEGIN:VEVENT\r\nUID:e${i}\r\nDTSTART:20261210T090000Z\r\nEND:VEVENT\r\n`).join('')}END:VCALENDAR`;
+  assert.equal(expand(ics(1000), from, to).length, 1000);
+  assert.throws(() => expand(ics(1001), from, to), /too_many_events/);
+  assert.equal(expand(ics(3).replace(/UID:e\d/g, 'UID:ayni'), from, to).length, 1, 'aynı kimlik ve saat tek etkinlik');
+});
+test('boş, yarım ya da takvim olmayan yanıt reddedilir; geçerli boş takvim kabul', () => {
+  for (const t of ['', '<html>', 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\n', 'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:END:VCALENDAR değil\r\n']) assert.throws(() => checkIcs(t), /not_ical|truncated/, t);
+  const bos = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n';
+  assert.equal(checkIcs(bos), bos); assert.equal(checkIcs('\uFEFF' + bos), '\uFEFF' + bos);
+});
+test('hata nedeni uzmana Türkçe yazılır', () => {
+  assert.equal(reason(new Error('truncated')), 'takvim eksik geldi');
+  assert.equal(reason(new Error('http_404')), 'adres 404 yanıtı verdi');
+  assert.equal(reason(new TypeError('fetch failed')), 'bağlantı kurulamadı');
 });

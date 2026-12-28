@@ -51,3 +51,10 @@ test('silme hatası 502, kuyruk okunamazsa 500', async () => {
   assert.equal((await handle(req(), SECRET, async () => ({ ...fake([]), take: async () => { throw new Error('take'); } }))).status, 500);
   assert.equal((await handle(req(), SECRET, async () => fake(many(1)))).status, 200);
 });
+
+test('aynı gruptaki tek bozuk dosya ötekileri kuyrukta tutmaz', async () => {
+  const d = fake(many(100));
+  const remove = d.remove; d.remove = async (b, p) => { if (p.includes('f/7')) throw new Error('x'); return remove(b, p); };
+  assert.deepEqual(await purge(d), { removed: 99, failed: 1 });
+  assert.deepEqual(d.rows.map((r) => r.path), ['f/7']);
+});

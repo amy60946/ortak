@@ -53,6 +53,19 @@ export function preRoute(env: (k: string) => string, req: Request, route: string
 
 declare const Deno: { env: { get(k: string): string | undefined }; serve(h: (r: Request) => Response | Promise<Response>): void } | undefined;
 
+export function addPeriod(from: Date, period: 'monthly' | 'yearly'): Date {
+  const d = new Date(from);
+  if (period === 'yearly') d.setUTCFullYear(d.getUTCFullYear() + 1); else d.setUTCMonth(d.getUTCMonth() + 1);
+  d.setUTCDate(d.getUTCDate() + 1);  // yenileme günü ödeme gecikmesine bir gün pay
+  return d;
+}
+// Ödenen dönemin sonu. Kayıtlı sonuna 5 günden fazla varsa o dönemin ödemesi zaten işlenmiştir: geç gelen tekrar bildirim süreyi uzatmaz.
+export function paidUntil(current: string | null | undefined, now: Date, period: 'monthly' | 'yearly', renewed: boolean): string {
+  const cur = current ? new Date(current).getTime() : 0;
+  if (cur && (!renewed || cur - now.getTime() > 5 * 864e5)) return current!;
+  return new Date(Math.max(addPeriod(now, period).getTime(), cur)).toISOString();
+}
+
 if (typeof Deno !== 'undefined') {
 const { createClient } = await import('jsr:@supabase/supabase-js@2');
 
@@ -192,13 +205,6 @@ const { createClient } = await import('jsr:@supabase/supabase-js@2');
     return out;
   }
 
-  const addPeriod = (from: Date, period: 'monthly' | 'yearly') => {
-    const d = new Date(from);
-    if (period === 'yearly') d.setUTCFullYear(d.getUTCFullYear() + 1); else d.setUTCMonth(d.getUTCMonth() + 1);
-    d.setUTCDate(d.getUTCDate() + 1);  // yenileme günü ödeme gecikmesine bir gün pay
-    return d;
-  };
-
   // Aboneliğin durumunu iyzico'dan okuyup yazar. renewed: yeni bir dönem ödendi
   async function iyzicoSync(ref: string, clinicId: string | null, renewed: boolean, payload: unknown) {
     const sub = (await iyzico('GET', `/v2/subscription/subscriptions/${encodeURIComponent(ref)}`)).data ?? {};
@@ -206,11 +212,7 @@ const { createClient } = await import('jsr:@supabase/supabase-js@2');
     if (!plan) throw new Error('Bilinmeyen iyzico paketi');
     const { data: cur } = await db.from('billing_subscriptions').select('period_end, clinic_id')
       .eq('source', 'iyzico').eq('external_id', ref).maybeSingle();
-    // Ödenen dönem bugünden başlar; aynı ödeme için gelen tekrar bildirimler süreyi uzatmaz (en geç olan korunur)
-    const paidUntil = addPeriod(new Date(), plan.period);
-    const periodEnd = renewed || !cur?.period_end
-      ? new Date(Math.max(paidUntil.getTime(), cur?.period_end ? new Date(cur.period_end).getTime() : 0)).toISOString()
-      : cur.period_end;
+    const periodEnd = paidUntil(cur?.period_end, new Date(), plan.period, renewed);
     const s = String(sub.subscriptionStatus ?? '').toUpperCase();
     const status = s === 'ACTIVE' ? 'active' : s === 'CANCELED' ? 'canceled' : s === 'PENDING' ? 'pending' : 'expired';
     return apply('iyzico', ref, clinicId ?? cur?.clinic_id ?? null, plan.id, status, status === 'expired' ? new Date().toISOString() : periodEnd,

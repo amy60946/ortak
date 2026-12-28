@@ -141,15 +141,16 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
   const overrides = new Map<string, Raw>();
   for (const r of raws) if (r.recurrenceId !== undefined) overrides.set(`${r.uid}|${r.recurrenceId}`, r);
   const out: Occ[] = [];
+  let full = false;
   const push = (r: Raw, start: number) => {
-    if (out.length >= limit || r.cancelled) return;
-    if (start + r.dur <= fromMs || start >= toMs_) return;
+    if (r.cancelled || start + r.dur <= fromMs || start >= toMs_) return;
+    if (out.length >= limit) { full = true; return; }
     out.push({ uid: r.uid, start: new Date(start).toISOString(), end: new Date(start + r.dur).toISOString(), summary: r.summary });
   };
   // Eski ya da çok sayıda seri işlevi oyalamasın: her seri doğrudan istenen döneme atlanarak açılır, toplam adım da sınırlıdır
   let steps = 0;
   for (const r of raws) {
-    if (out.length >= limit || steps > MAX_STEPS) break;
+    if (full || steps > MAX_STEPS) break;
     if (r.recurrenceId !== undefined) { push(r, r.start); continue; }
     if (!r.rrule) { push(r, r.start); continue; }
     let freq = (r.rrule.FREQ || '').toUpperCase();
@@ -165,16 +166,20 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
     const wait = fromMs - r.dur - r.start;   // dönemin başına kalan süre; öncesindeki örnekler yalnız sayılır
     let n = 0;
     const emit = (t: number) => {
-      if (t > until || n >= count || out.length >= limit || ++steps > MAX_STEPS) return false;
+      if (t > until || n >= count || full || ++steps > MAX_STEPS) return false;
       n++;
       if (!r.exdates.has(t)) { const ov = overrides.get(`${r.uid}|${t}`); if (!ov) push(r, t); }
       return true;
     };
     const hardStop = toMs_ + 24 * 3600e3;
     if (freq === 'DAILY') {
-      let i = Math.max(0, Math.floor(wait / (interval * DAY)) - 1);
+      // "İki günde bir, yalnız pazartesi" (INTERVAL=2;BYDAY=MO): gün uymayan adım atlanır ve sayılmaz; sayılı seride baştan sayılır
+      let i = byday.length && count !== Infinity ? 0 : Math.max(0, Math.floor(wait / (interval * DAY)) - 1);
       n = i;
-      for (let t = addDaysLocal(r.start, interval * i, r.tz); t < hardStop; t = addDaysLocal(r.start, interval * ++i, r.tz)) if (!emit(t)) break;
+      for (let t = addDaysLocal(r.start, interval * i, r.tz); t < hardStop; t = addDaysLocal(r.start, interval * ++i, r.tz)) {
+        if (byday.length && !byday.includes(weekdayLocal(t, r.tz))) { if (t > until || ++steps > MAX_STEPS) break; continue; }
+        if (!emit(t)) break;
+      }
     } else if (freq === 'WEEKLY') {
       const days = byday.length ? byday : [weekdayLocal(r.start, r.tz)];
       const startDow = weekdayLocal(r.start, r.tz);
@@ -223,7 +228,10 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
   }
   // yarım liste kaydedilirse listede olmayan etkinlikler silinir: hata verilir, önceki aktarım durur
   if (steps > MAX_STEPS) throw new Error('too_many_repeats');
-  return out.sort((a, b) => a.start.localeCompare(b.start));
+  if (full) throw new Error('too_many_events');
+  // Aynı kimlik ve saatle iki kez gelen etkinlik tektir (sonraki geçerli); yoksa kayıt bütünüyle reddedilir
+  const tek = new Map(out.map((o) => [`${o.uid.slice(0, 300)}|${o.start}`, o]));
+  return [...tek.values()].sort((a, b) => a.start.localeCompare(b.start));
 }
 
 // İzinli takvim adresleri (veritabanındaki calendar_url_allowed ile aynı)
@@ -259,7 +267,7 @@ async function fetchIcs(url: string): Promise<string> {
 }
 async function readLimited(res: Response): Promise<string> {
   const reader = res.body?.getReader();
-  if (!reader) return '';
+  if (!reader) throw new Error('not_ical');   // 204 ya da gövdesiz yanıt: boş takvim sayılırsa kayıtlı etkinlikler silinirdi
   const chunks: Uint8Array[] = [];
   let size = 0;
   for (;;) {
@@ -273,8 +281,23 @@ async function readLimited(res: Response): Promise<string> {
   let o = 0;
   for (const c of chunks) { all.set(c, o); o += c.length; }
   const text = new TextDecoder().decode(all);
-  if (!/BEGIN:VCALENDAR/i.test(text)) throw new Error('not_ical');
+  return checkIcs(text);
+}
+// Yarım gelen takvim okunmaz: eksik etkinlikler silinmiş sanılmasın
+export function checkIcs(text: string): string {
+  if (!/^\s*\uFEFF?BEGIN:VCALENDAR/im.test(text)) throw new Error('not_ical');
+  if (!/^END:VCALENDAR\s*$/im.test(text)) throw new Error('truncated');
   return text;
+}
+// Uygulama bu metni "Okunamadı (…)" içinde gösterir
+const REASONS: Record<string, string> = {
+  not_ical: 'takvim dosyası gelmedi', truncated: 'takvim eksik geldi', too_large: 'takvim çok büyük', too_many_repeats: 'çok fazla tekrar var',
+  too_many_events: 'dönemde 1.000’den fazla etkinlik var', url_not_allowed: 'adres desteklenmiyor', redirect_not_allowed: 'adres desteklenmiyor', store: 'kaydedilemedi, yeniden denenecek',
+};
+export function reason(e: unknown): string {
+  const m = String((e as Error)?.message ?? '');
+  const http = /^http_?\s?(\d{3})$/.exec(m);
+  return REASONS[m] ?? (http ? `adres ${http[1]} yanıtı verdi` : 'bağlantı kurulamadı');
 }
 
 // Deno'da yayın; Node testleri (ics_test.ts) yalnız okuyucuyu kullanır
@@ -327,16 +350,18 @@ const serveRaw = async (req: Request): Promise<Response> => {
     try {
       if (!allowedUrl(s.url)) throw new Error('url_not_allowed');
       const occ = expand(await fetchIcs(s.url), from, to);
-      const { data: n } = await db.rpc('calendar_import_store', {
+      const { data: n, error: bad } = await db.rpc('calendar_import_store', {
         p_source: s.id, p_events: occ, p_from: new Date(from).toISOString(), p_to: new Date(to).toISOString(), p_error: null,
       });
+      if (bad) { console.error('calendar_import_store', bad.code); throw new Error('store'); }
       events += (n as number) ?? 0;
     } catch (e) {
       failed++;
-      await db.rpc('calendar_import_store', {
+      const { error: bad } = await db.rpc('calendar_import_store', {
         p_source: s.id, p_events: [], p_from: new Date(from).toISOString(), p_to: new Date(to).toISOString(),
-        p_error: String((e as Error)?.message ?? 'error').slice(0, 60),
+        p_error: reason(e),
       });
+      if (bad) console.error('calendar_import_store (hata kaydı)', bad.code);
     }
   }
   return Response.json({ sources: (sources ?? []).length, events, failed }, { headers });

@@ -34,4 +34,7 @@ yaris 'uzmanın yanıtı geri çekmeyle ezilmez' 01 "select public.clinic_sessio
   "select status from public.clinic_session_requests where id = tst.u(42)" kept
 yaris 'paylaşım biterken randevu alınmaz' 03 "select public.revoke_clinic_link(tst.u(23))" 03 "select public.family_book_slot(tst.u(23), (select v::timestamptz from tst.kv where k = 'slot2'))" \
   "select count(*) from public.clinic_sessions where link_id = tst.u(23) and starts_at = (select v::timestamptz from tst.kv where k = 'slot2')" 0
+q -c "insert into public.code_attempts (user_id) select tst.u(2) from generate_series(1, 9)" >/dev/null
+yaris 'hatalı kod sınırı aynı anda gelen isteklerle aşılmaz' 02 "select public.join_family('ZZZZZ1')" 02 "select public.join_family('ZZZZZ2')" \
+  "select count(*) from public.code_attempts where user_id = tst.u(2)" 10
 echo "TAMAM: eş zamanlı istek denemeleri geçti"

@@ -38,7 +38,16 @@ export async function purge(deps: Deps): Promise<{ removed: number; failed: numb
         await deps.done(mine.map((r) => r.id));
         removed += mine.length;
       } catch {
-        failed += mine.length;
+        // Toplu silme olmadıysa tek tek: silinemeyen bir dosya ötekileri kuyrukta tutmaz
+        let miss = 0;   // art arda 10 hata: depo çalışmıyordur, gerisi 15 dakika sonraya kalır
+        for (const r of mine) {
+          if (mine.length === 1 || miss >= 10) { failed++; continue; }
+          try {
+            await deps.remove(bucket, [r.path]);
+            await deps.done([r.id]);
+            removed++; miss = 0;
+          } catch { failed++; miss++; }
+        }
       }
     }
     if (rows.length < BATCH) break;

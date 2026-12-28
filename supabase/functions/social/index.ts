@@ -472,6 +472,29 @@ async function z(d: Deps, method: string, path: string, body?: unknown, headers?
   }
   return r.data ?? {};
 }
+// Değişikliğin gerçekten işlendiği gönderinin kendisinden doğrulanır; yanıt kaybolduysa gönderi yeniden okunur
+async function change(d: Deps, id: string, body: unknown, done: (p: Any) => boolean): Promise<{ post: Any; warnings: Any[] }> {
+  let r: Any = null, bad: unknown = null;
+  try { r = await z(d, 'PUT', `/v1/posts/${id}`, body); } catch (e) { if (e instanceof Fail && e.status !== 502) throw e; bad = e; }
+  const post = r?.post?.status && done(r.post) ? r.post : await getPost(d, id);
+  if (!done(post)) throw bad ?? new Fail(502, 'Paylaşım servisi değişikliği işlemedi; listeyi yenileyip yeniden dene');
+  return { post, warnings: r?.warnings ?? [] };
+}
+// Denetim kaydı işlemden önce yazılır: kayıt yazılamazsa dışarıda hiçbir şey değişmez. İşlem olmazsa ikinci kayıt bunu söyler.
+async function audited<T>(d: Deps, action: string, id: string, reason: string, after: Record<string, unknown> | null, run: () => Promise<T>): Promise<T> {
+  await d.checkAdmin(action, id, reason, after, false);
+  try { return await run(); } catch (e) {
+    await d.checkAdmin(action, id, reason, { ...(after ?? {}), sonuc: 'olmadı' }, false).catch(() => {});
+    throw e;
+  }
+}
+// Aynı paketin eski, onaylanmamış sürümleri kaldırılır (onay kuyruğunda tek sürüm kalsın); silmeden önce hâlâ taslak mı bakılır
+async function clearOlder(d: Deps, mine: Any[], surum: number) {
+  for (const old of mine) {
+    if (old.status !== 'draft' || !(Number(old.metadata.surum) < surum)) continue;
+    if ((await getPost(d, old._id)).status === 'draft') await z(d, 'DELETE', `/v1/posts/${old._id}`);
+  }
+}
 const posts = async (d: Deps) => ((await z(d, 'GET', '/v1/posts?limit=50&sortBy=created-desc')).posts ?? []) as Any[];
 const accounts = async (d: Deps) => ((await z(d, 'GET', '/v1/accounts')).accounts ?? []) as Any[];
 // Plan ve bu dönemin gönderi hakkı (servis vermezse null; panel ve Marketing durumu gösterir)
@@ -552,6 +575,7 @@ async function marketing(body: Any, d: Deps, source: string): Promise<Out> {
     const same = mine.find((p) => Number(p.metadata.surum) === paket.surum);
     if (same) {
       if (same.status !== 'draft') throw new Fail(409, `Bu paket sürümü zaten ${same.status}; düzeltme için "surum"u artır`);
+      await clearOlder(d, mine, paket.surum);   // ilk denemede kaldırılamamış olabilir
       return ok({ id: same._id, warnings: same.metadata.uyarilar ?? [], existing: true });
     }
     if (mine.some((p) => p.status !== 'draft' && Number(p.metadata.surum) > paket.surum)) throw new Fail(409, 'Daha yeni bir sürüm zaten onaylanmış');
@@ -561,8 +585,7 @@ async function marketing(body: Any, d: Deps, source: string): Promise<Out> {
     const created = await z(d, 'POST', '/v1/posts', draft, { 'Idempotency-Key': await idempotencyKey(paket.id, paket.surum) });
     const id = created.post?._id;
     if (!id) throw new Fail(502, 'Taslak açılamadı');
-    // Aynı paketin eski, onaylanmamış sürümleri kaldırılır (onay kuyruğunda tek sürüm kalsın)
-    for (const old of mine) if (old.status === 'draft' && Number(old.metadata.surum) < paket.surum) await z(d, 'DELETE', `/v1/posts/${old._id}`);
+    await clearOlder(d, mine, paket.surum);
     return ok({ id, warnings: [...(created.post?.metadata?.uyarilar ?? []), ...(created.warnings ?? [])] });
   }
   if (body.action === 'status') {
@@ -591,22 +614,20 @@ async function panel(body: Any, d: Deps): Promise<Out> {
     if (!approval) throw new Fail(400, errors.join(' · '), { errors });
     let upd;
     try { upd = approveBody(post, approval, d.now()); } catch (e) { throw new Fail(400, (e as Error).message); }
-    const r = await z(d, 'PUT', `/v1/posts/${id}`, upd);
-    await d.checkAdmin('approve', id, reason, { scheduledFor: approval.scheduledFor, platforms: approval.platforms, yapay_zeka: approval.yapay_zeka }, false);
+    const r = await audited(d, 'approve', id, reason, { scheduledFor: approval.scheduledFor, platforms: approval.platforms, yapay_zeka: approval.yapay_zeka },
+      () => change(d, id, upd, (p) => p.status !== 'draft'));
     const notify = post.metadata?.kaynak === 'marketing' ? await tell(d, 'onay', post, { scheduledFor: approval.scheduledFor, platforms: approval.platforms }) : null;
-    return ok({ post: summarize(r.post ?? { ...post, ...upd, status: 'scheduled' }), warnings: r.warnings ?? [], notify });
+    return ok({ post: summarize(r.post), warnings: r.warnings, notify });
   }
   if (body.action === 'request_changes') {
     if (post.status !== 'draft') throw new Fail(409, 'Yalnız taslak için düzeltme istenir');
-    const r = await z(d, 'PUT', `/v1/posts/${id}`, changesBody(post, reason, d.now()));
-    await d.checkAdmin('request_changes', id, reason, null, false);
+    const r = await audited(d, 'request_changes', id, reason, null, () => change(d, id, changesBody(post, reason, d.now()), (p) => p.metadata?.durum === 'duzeltme'));
     const notify = post.metadata?.kaynak === 'marketing' ? await tell(d, 'duzeltme', post, { note: reason }) : null;
-    return ok({ post: summarize(r.post ?? { ...post, metadata: { ...post.metadata, durum: 'duzeltme', duzeltme_notu: reason } }), notify });
+    return ok({ post: summarize(r.post), notify });
   }
   // delete
   if (post.status === 'published' || post.status === 'partial') throw new Fail(409, 'Yayındaki gönderi buradan silinmez; platformun kendisinden kaldır');
-  await z(d, 'DELETE', `/v1/posts/${id}`);
-  await d.checkAdmin('delete', id, reason, { status: post.status, paket: post.metadata?.paket ?? null }, false);
+  await audited(d, 'delete', id, reason, { status: post.status, paket: post.metadata?.paket ?? null }, () => z(d, 'DELETE', `/v1/posts/${id}`));
   const notify = post.metadata?.kaynak === 'marketing' ? await tell(d, 'silindi', post, { note: reason }) : null;
   return ok({ deleted: id, notify });
 }
@@ -667,9 +688,10 @@ export function notifyGithub(token: string, repo: string) {
     if (!n) throw new Error(`marketing deposunda açık geri bildirim PR'ı yok (${FEEDBACK_BRANCH})`);
     const c = await fetch(`https://api.github.com/repos/${repo}/issues/${n}/comments`, { method: 'POST', headers: h, body: JSON.stringify({ body: text }) });
     if (!c.ok) throw new Error(`Yorum yazılamadı (GitHub ${c.status})`);
-    await fetch(`https://api.github.com/repos/${repo}/actions/workflows/paylasim.yml/dispatches`, {
+    const w = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/paylasim.yml/dispatches`, {
       method: 'POST', headers: h, body: JSON.stringify({ ref: 'main' }),
     }).catch(() => null);
+    if (!w?.ok) throw new Error(`Yorum yazıldı, durum dosyası tazelenemedi (GitHub ${w?.status ?? 'yanıt yok'})`);
   };
 }
 
@@ -723,9 +745,8 @@ if (typeof Deno !== 'undefined') {
           body: payload === undefined ? undefined : JSON.stringify(payload),
         });
         const text = await r.text();
-        let data;
-        try { data = text ? JSON.parse(text) : {}; } catch { data = { error: text.slice(0, 300) }; }
-        return { status: r.status, data };
+        try { return { status: r.status, data: text ? JSON.parse(text) : {} }; }
+        catch { return { status: r.ok ? 502 : r.status, data: { error: 'okunamayan yanıt' } }; }   // hata sayfası başarı sayılmaz
       },
       checkAdmin: async (action, ref = null, reason = null, after = null, dry = true) => {
         const { data, error } = await me.rpc('admin_social_check', { p_action: action, p_ref: ref, p_reason: reason, p_after: after, p_dry: dry });

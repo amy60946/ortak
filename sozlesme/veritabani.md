@@ -336,7 +336,7 @@ SQL: `supabase/migrations/20261022100000_codes_15min.sql`, `20261022110000_subsc
 | `child_messages(p_limit default 100)` | O | Sohbet (eskiden yeniye) + `from_name` + `from_avatar` (ebeveyn satırında gönderenin `profiles.avatar`'ı; `migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026) |
 | `sun_stones_spendable(p_child_id)` | P (aile), O (yalnız kendisi) | Harcanabilir bakiye (`child_me.sun_stones_spendable` da). `child_me.sun_stones` = kazanılan (ada), değişmedi |
 | `give_reward(p_child_id, p_reward_id, p_quantity default 1)` | P | `{request_id, balance}` |
-| `deduct_sun_stones(p_child_id, p_amount, p_note)` | P | `{balance}` |
+| `deduct_sun_stones(p_child_id, p_amount, p_note, p_request_id?)` | P | `{balance}`; `p_request_id` (uuid, öneri `20261228190000`) aynı isteğin tekrarını ikinci kez düşmez |
 | `request_reward(p_reward_id, p_quantity default 1)` | O | `{request_id, status}` (öneri §12: + `first`; ilk talepte ebeveyn bildirimi `data.first = true`) |
 | `cancel_reward_request(p_request_id)` | O | Bekleyen isteği geri çeker |
 | `decide_reward_request(p_request_id, p_approve, p_note)` | P | `{status, balance}` |
@@ -670,7 +670,7 @@ Seans uzmanın kendi kaydıdır. Tablolara **yalnız okuma** politikası var; ya
 | `clinic_session_create(p jsonb) → {ids, conflicts}` | uzman | tek ya da `repeat` weekly/biweekly + `count` (≤ 52). `visible_to_family` ise aileye **tek** `session_scheduled`. Çakışmalar (oda / uzman) uyarı olarak döner, engellemez |
 | `clinic_session_update(id, p jsonb, scope 'one'\|'following') → {updated, conflicts}` | uzman | saat kayması serideki sonraki planlılara aynı ölçüde; saat değişince aile yanıtı sıfırlanır, aileye tek `session_changed` |
 | `clinic_session_set_status(id, status, reason?, waive?) → status` | uzman | `cancelled` iptal süresinin (`cancel_hours`) içindeyse `late_cancel` olur (`waive` ile iptal kalır); `done`/`no_show` başlamadan (30 dk öncesine kadar) yazılmaz; gelecekteki planlı iptal/ertelemede aileye `session_cancelled` |
-| `clinic_session_delete(id, scope)` | uzman | kaydı olan seans silinmez (`session_has_record`) |
+| `clinic_session_delete(id, scope)` | uzman | kaydı olan seans silinmez (`session_has_record`); öneri `20261228170000`: saati geçmiş planlı seansın notu da kayıttır |
 | `clinic_session_record_save(session, p jsonb)` | uzman | kaydı yazar (upsert) |
 | `clinic_busy(from, to)` | uzman | klinikteki dolu saatler (uzman, oda), danışan bilgisi olmadan; ≤ 62 gün |
 | `clinic_session_settings()`, `clinic_session_settings_save(p)` | uzman / sahip | ayar |
@@ -943,7 +943,7 @@ Akış: `destek@moyoapp.com.tr` → Cloudflare Email Routing ("Send to a Worker"
 | `support_canned_replies` | Hazır yanıtlar: `title` (1–80), `body` (1–5000), `position`, `updated_at`; tablo boşken beş tohum (Şifre sıfırlama, Aboneliği iptal etme, Uygulama hatası, Uzman hesabı, KVKK başvurusu alındı). RLS açık, politika yok. |
 | `support_inbound_drops` | Sınır nedeniyle alınmayan gelen e-posta sayacı (saat, sayı; kişisel veri yok; 8 gün). RLS açık, politika yok. |
 | `support_inbound_email(from, from_name, subject, body, message_id, refs, attachments, auto, auth)` | Yalnız service_role. Eşleşme: konudaki `[D-XXXXXX]` ve talebin e-postası gönderenle aynı; yoksa References / In-Reply-To'daki Message-ID aynı gönderenin gelen iletisi; yoksa yeni talep (`app`/`topic` `other`, ad ≤ 80). Başkasının numarası yeni talep açar. Eski konuşma: `answered`/`closed` → `new` (yeniden açılır), `spam` kalır. Sınır (e-postayla gelen iletiler, 24 saat): aynı adresten 20'den sonra istenmeyen talebe (gövde 2000; aynı günün istenmeyen talebine eklenir), 100'den ya da sistemde 2000'den sonra `{"ok":false,"error":"dropped"}`. `ack` (otomatik yanıt): yeni talep, otomatik ileti değil, gönderen `moyoapp.com.tr` (alt alan adları dahil) değil, `auth` `fail` değil, o adrese 24 saatte 3'ten az. Dönüş `{ok, ref, request_id, new, reopened, ack, ack_message_id, ack_body, notify}` ya da `{ok, duplicate, ref}`. Danışma kilitleri: Message-ID → gönderen → sistem. |
-| `support_message_sent(ileti, ok, hata)` | Yalnız service_role. Bekleyen giden iletiye bir kez; gönderilemeyen insan yanıtında talep `in_progress`. |
+| `support_message_sent(ileti, ok, hata)` | Yalnız service_role. Bekleyen giden iletiye bir kez; öneri `20261228180000`: sonradan gelen "gönderildi" bilgisi "gönderilemedi"nin yerine geçer, tersi olmaz; gönderilemeyen insan yanıtında talep `in_progress`. |
 | `admin_support_requests(durum, limit)` | `open` · `answered` · `closed` · `spam` · `all` · `kvkk` (konu `privacy`, kapanmamış, istenmeyen değil; `kvkk_due_at` sırası). Öteki sekmeler `last_message_at` en yeni önce. Alanlara `message_count` eklendi; kaynak özetleri dönmez. |
 | `admin_support_thread(id)` | `{request, messages[{id, created_at, direction, auto, author_name, from_email, body, attachments, auth, send_status, send_error}], previous[{id, ref, created_at, status, subject}] (aynı e-posta, en çok 10), account{kind: parent / clinician / both / null, user_id}}` |
 | `admin_support_reply(id, gövde, kapat=false)` | Giden ileti (`pending`), durum `answered` / `closed`, denetim `support.reply`; dönüş `{message_id, to, subject, ref, body, name}`, konu `Re: <konu ya da Destek talebiniz> [D-XXXXXX]` (numara bir kez). Boş gövde ve `spam` talep reddedilir. |
@@ -1270,3 +1270,48 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 | `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
 | `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
 | `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |
+
+## 57. Derin inceleme düzeltmeleri (öneri, 28 Aralık 2026; uygulanmadı)
+
+Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge Function'lar ilgili SQL'den **sonra** yayınlanır.
+
+**`20261228150000_billing_safe.sql`** (test `test_billing_safe.sql`; işlev `billing-webhook`)
+
+| Ne | Kural |
+|---|---|
+| `billing_apply(..., p_as_of)` | Okunduğu anla yazılır: geç yazılan eski okuma yeni durumu (iade, bitiş) geri çevirmez. |
+| `billing_price_note(..., p_at)` | Tutar ve bekleyen plan değişikliği olay zamanına göre; yeniden gelen eski ödeme yenisini silmez. |
+| `set_family_subscription` | Elle verilen premium, daha erken bitecek mağaza aboneliğiyle ezilmez. |
+| Klinik üyeliği | Bitmiş üyelik aynı ürünle başka klinikte yeniden alınırsa yeni kliniğe geçer; süren üyelik klinik değiştirmez. |
+
+**`20261228160000_access_end.sql`** (test `test_access_end.sql`; işlev `push-apns`)
+
+| Ne | Kural |
+|---|---|
+| Erişim bitince | Paylaşım durdu, uzman ekipten çıktı, sorumlu değişti, ebeveyn başka aileye geçti ya da cihaz ayrıldı: o kişiye gitmiş, o çocuğu ya da aileyi anlatan bildirimler silinir, bekleyen telefon bildirimi gitmez. "Paylaşım durduruldu" haberi kalır. |
+| Uzmanı kalmamış randevu | Haber o danışanı görebilenlere, yoksa klinik sahibine gider. |
+| Ekipten çıkan uzman | Eski ekip isteği kapanır. |
+| Rutin onayı | Kaydın kimliği, çocuğu ve günü doğrudan yazmayla değişmez; "kim onayladı" yazan kişidir. |
+
+**`20261228170000_appointments_safe.sql`** (test `test_appointments_safe.sql`): `akislar.md` randevu ve bekleme listesi bölümleri. "Kabul et" farklı bir saatle gelirse yanıt `status: 'rescheduled'` olur; paylaşımı bitmiş danışanın iptal randevusunu yeniden açma `link_not_visible` verir.
+
+**`20261228180000_admin_support_safe.sql`** (test `test_admin_support_safe.sql`; işlevler `support`, `invite-email`, `renewal-notice`, `signup-reminder`)
+
+| Ne | Kural |
+|---|---|
+| `support_messages.op_id`, `admin_support_reply(..., p_op)` | Aynı işlem kimliği tek ileti: yarım kalan gönderim aynı satırı tamamlar, gönderilmişse `already: true`. |
+| `admin_approval_export` | Veri kopyası onay başına tek ileti (`_op` = karar kimliği). |
+| `approval_mailed(uuid)` | [iç] Kararın e-postası gitti mi. |
+| `clinic_invite_email_take` | `attempt` de döner; işlev sağlayıcıya deneme başına tek anahtar verir. |
+| `admin_kvkk_request_update` | Sonuçlanmış karar tersine çevrilmez. |
+| Boş gönderilen not | `null` eski notu korur, boş metin siler (`admin_support_update`, `admin_breach_save`). |
+
+**`20261228190000_limits_and_trash.sql`** (test `test_limits_and_trash.sql`, `es_zamanli.sh`; işlevler `verify-doc`, `clinician-verify`, `media-purge`)
+
+| Ne | Kural |
+|---|---|
+| `code_throttled()` | Hesap ve ağ adresi başına sıraya girer: aynı anda gelen istekler sınırı aşamaz. |
+| `spend_coins` | Aynı `p_tx` başka ürün ya da adetle gelirse `tx_mismatch`; coin düşmez. |
+| `deduct_sun_stones(..., p_request_id)` | Yinelenen istek bir kez düşer; kimliksiz çağrı eskisi gibi. |
+| `storage_trash_take` | Alınan satır 15 dakika sahiplenilir (`claimed_at`); silinemeyen belge ötekileri bekletmez. |
+| `storage_trash_left(kova)` | [S] Silinmeyi bekleyen satır sayısı (sahiplenilenler dahil). |
