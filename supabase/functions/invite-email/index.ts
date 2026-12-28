@@ -13,7 +13,7 @@
 // Gönderim yolu (Supabase → Edge Functions → Secrets; anahtar sohbete ya da depoya yazılmaz):
 //   Canlı: RESEND_API_KEY + MAIL_FROM (alan adındaki adres, ör. davet@alanadi.com)
 //   Test:  SMTP_USER + SMTP_PASS (Gmail adresi + Google "uygulama şifresi"; SMTP_HOST varsayılan smtp.gmail.com, SMTP_PORT 465)
-//   İsteğe bağlı: INVITE_BASE_URL (ör. https://alanadi.com/d/), PARENTAPP_STORE_URL, BRAND_NAME (varsayılan Moyo)
+//   İsteğe bağlı: INVITE_BASE_URL (ör. https://alanadi.com/d/), PARENTAPP_STORE_URL, BRAND_NAME (varsayılan Leikki)
 // İçerik: uzmanın unvanı + adı, kod, yükleme adımları, son geçerlilik. Çocuğun adı ve uzmanın notu e-postaya girmez; konu satırında
 // unvan yok (sağlık çağrışımı bildirim ekranında görünmesin). Yanıtlar uzmanın e-postasına gider (Reply-To).
 // Kod adımı ParentApp'in iki akışında da doğru (27 Ekim): yeni ilk kurulumda kod kayıttan önce sorulur ("Bir uzmandan davet kodu
@@ -24,7 +24,7 @@ export type InviteMail = { code: string; token: string | null; expires_at: strin
 export type MailEnv = { brand: string; baseUrl: string; storeUrl: string };
 
 // Davet alan ebeveynin aydınlatma metni. Uzman sözleşmesi 7.3 bu bağlantıyı söz verir; ayara bağlı değildir, her davette çıkar.
-export const INVITE_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/aydinlatma-ebeveyn';
+export const INVITE_PRIVACY_URL = 'https://leikki.com.tr/yasal/aydinlatma-ebeveyn';
 export type Built = { subject: string; text: string; html: string; fromName: string };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -71,21 +71,21 @@ export const nameSafe = (s: string) => headerSafe(String(s ?? '')
 export const realText = (s: string) => (/[\p{L}\p{N}]/u.test(s) ? s : '');
 
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Moyo ve Moyo Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
 export type MkBrand = { name: string; icon: string; tint: string; accent: string; site: string; siteName: string };
 export const MK_MOYO: MkBrand = {
-  name: 'Moyo', icon: 'https://moyoapp.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
-  site: 'https://moyoapp.com.tr', siteName: 'moyoapp.com.tr',
+  name: 'Leikki', icon: 'https://leikki.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
+  site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 export const MK_MERCEK: MkBrand = {
-  name: 'Moyo Mercek', icon: 'https://mercek.moyoapp.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.moyoapp.com.tr', siteName: 'mercek.moyoapp.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
-export const MK_SUPPORT_URL = 'https://moyoapp.com.tr/destek';
-export const MK_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/gizlilik';
+export const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
+export const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';
 const MK_FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
 export const mkEsc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 // Parçalar: metin HTML olarak verilir (dışarıdan gelen değer önce mkEsc'ten geçer)
@@ -148,7 +148,7 @@ export function untilText(iso: string) {
 }
 
 export function buildInviteEmail(m: InviteMail, e: MailEnv): Built {
-  const brand = e.brand || 'Moyo'; // görünen ad (kullanıcı kararı 9 Kasım 2026; eskisi ParentApp). Supabase secret BRAND_NAME varsa o kullanılır
+  const brand = e.brand || 'Leikki'; // görünen ad (kullanıcı kararı 9 Kasım 2026; eskisi ParentApp). Supabase secret BRAND_NAME varsa o kullanılır
   // ad temizlikten sonra boşsa (ya da yalnız noktalama) "Uzmanınız"; o durumda unvan da yazılmaz ("Uzm. Uzmanınız" olmasın)
   const person = realText(nameSafe(m.clinician));
   const name = person || 'Uzmanınız';
@@ -229,13 +229,15 @@ export async function sendSmtp(o: { host: string; port: number; user: string; pa
 // CORS (ISO/IEC 27001 Ek A 8.26, 11 Aralık 2026): tarayıcıda yanıtı yalnız kendi adreslerimiz okuyabilir. Origin göndermeyen
 // çağrılar (iOS uygulamaları, sunucular, GitHub, zamanlanmış işler) etkilenmez; yetki yine işlevin içinde denetlenir.
 // Ek adres gerekirse secret CORS_EXTRA_ORIGINS (virgülle ayrılmış https:// kökleri). Yönetim paneli: ADMIN_PANEL_URL'nin kökü.
-const SITE_ORIGINS = ['https://moyoapp.com.tr', 'https://www.moyoapp.com.tr', 'https://ebeveyn.moyoapp.com.tr',
-  'https://mercek.moyoapp.com.tr', 'https://uzman.moyoapp.com.tr'];
+// Alan adı 28 Aralık 2026'da leikki.com.tr oldu; önceki alan adı da çalıştığı sürece listede kalır.
+const UZMAN_ORIGINS = ['https://uzman.leikki.com.tr', 'https://uzman.moyoapp.com.tr'];
+const SITE_ORIGINS = ['leikki.com.tr', 'moyoapp.com.tr'].flatMap((d) =>
+  [`https://${d}`, `https://www.${d}`, `https://ebeveyn.${d}`, `https://uzman.${d}`]).concat('https://mercek.moyoapp.com.tr');
 const PANEL_ORIGINS = ['https://admin-panel.amy60946.workers.dev'];
 export function corsAllowList(kinds: string[], env: (k: string) => string): string[] {
   const out: string[] = [];
   if (kinds.includes('site')) out.push(...SITE_ORIGINS);
-  if (kinds.includes('uzman')) out.push('https://uzman.moyoapp.com.tr');
+  if (kinds.includes('uzman')) out.push(...UZMAN_ORIGINS);
   const extra = (env('CORS_EXTRA_ORIGINS') ?? '').split(',');
   if (kinds.includes('panel')) { out.push(...PANEL_ORIGINS); extra.push(env('ADMIN_PANEL_URL') ?? ''); }
   for (const s of extra) {
