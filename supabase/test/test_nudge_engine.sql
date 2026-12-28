@@ -78,11 +78,11 @@ select tst.check(public.nudge_clinic_trial_day('2026-11-24 15:00+03') = '2026-11
 
 -- ---------------------------------------------------------------- metinler
 select tst.check((select count(*) from public.nudge_rules) = 14
-             and (select count(*) from public.nudge_rules where product = 'parent') = 8, '14 kural (Leikki 8, Leikki Mercek 6)');
+             and (select count(*) from public.nudge_rules where product = 'parent') = 8, '14 kural (Leikki 8, Leikki Uzman 6)');
 select tst.check(not exists (select 1 from public.nudge_rules
                               where title ~ '[{}<>$%]' or body ~ '[{}<>$%]' or body ~* '(indirim|kampanya|ücretsiz ay|fırsat|TL\M)'),
                  'kural metinlerinde yer tutucu, ad alanı, indirim / kampanya yok');
-select tst.check(not exists (select 1 from public.nudge_rules where (product = 'parent' and title <> 'Leikki') or (product = 'clinic' and title <> 'Leikki Mercek')),
+select tst.check(not exists (select 1 from public.nudge_rules where (product = 'parent' and title <> 'Leikki') or (product = 'clinic' and title <> 'Leikki Uzman')),
                  'başlık ürün adı');
 select tst.check(not exists (select 1 from public.nudge_rules where body ~* 'görev'), 'aile ve uzman metninde "rutin" / "adım" (görev yok)');
 
@@ -241,7 +241,7 @@ select tst.check(public.nudge_try(tst.u('a4'), tst.rule('parent_trial_ending'), 
 select tst.check(public.nudge_try(tst.u('a7'), tst.rule('parent_trial_ending'), 't1', '{}', tst.at(0, '12:00')) = 'sent',
                  'deneme hatırlatması uygulama açılan günde de gider');
 
--- ---------------------------------------------------------------- Leikki Mercek: hafta içi 08:30–19:00, tercih
+-- ---------------------------------------------------------------- Leikki Uzman: hafta içi 08:30–19:00, tercih
 select tst.check(public.nudge_try(tst.u('d6'), tst.rule('clinic_training_draft'), 'm1', '{}', tst.at(3, '12:00')) = 'skipped_quiet'
              and public.nudge_try(tst.u('d6'), tst.rule('clinic_training_draft'), 'm1', '{}', tst.at(0, '08:29')) = 'skipped_quiet'
              and public.nudge_try(tst.u('d6'), tst.rule('clinic_training_draft'), 'm1', '{}', tst.at(0, '19:01')) = 'skipped_quiet',
@@ -311,7 +311,7 @@ select tst.check((select bool_and(s -> 'feature_flag' = 'null'::jsonb and (s ->>
 select tst.check((select s -> 'lift_pct' from jsonb_array_elements(tst.r('st')) s where s ->> 'rule' = 'parent_inactive_7d') = 'null'::jsonb,
                  'karşılaştırma grubu yoksa fark null');
 select tst.check((select (s ->> 'sent')::int from jsonb_array_elements(public.admin_nudge_stats('clinic', current_date, current_date + 30)::jsonb) s
-                   where s ->> 'rule' = 'clinic_invite_none_1') = 1, 'Leikki Mercek istatistiği');
+                   where s ->> 'rule' = 'clinic_invite_none_1') = 1, 'Leikki Uzman istatistiği');
 select tst.check(jsonb_array_length(public.admin_nudge_rules()::jsonb) = 14, 'izleyici kural listesini görür');
 select tst.fails($$select public.admin_nudge_rule_set('parent_child_none', false, 'deneme')$$, 'izleyici kuralı kapatamaz');
 select tst.as_mfa(tst.u('f2'));

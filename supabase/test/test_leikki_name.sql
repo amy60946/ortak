@@ -20,3 +20,10 @@ select tst.check(not exists (select 1 from pg_proc p where p.pronamespace = 'pub
 select tst.check(public.support_own_domain('destek@leikki.com.tr') and public.support_own_domain('noreply@mail.leikki.com.tr')
   and public.support_own_domain('destek@moyoapp.com.tr') and not public.support_own_domain('a@leikki.com.tr.example.com')
   and not public.support_own_domain('a@xleikki.com.tr'), 'yeni ve eski alan adı bizim sayılır');
+select tst.check(not exists (select 1 from pg_proc where pronamespace = 'public'::regnamespace and prosrc ~ 'Mercek')
+  and not exists (select 1 from public.nudge_rules where title ~ 'Mercek' or body ~ 'Mercek')
+  and not exists (select 1 from public.support_canned_replies where title ~ 'Mercek' or body ~ 'Mercek')
+  and not exists (select 1 from public.insight_rules where note ~ 'Mercek')
+  and not exists (select 1 from public.feature_flags where description ~ 'Mercek'), 'uzman uygulamasının eski adı hiçbir metinde yok');
+select tst.check((select prosrc from pg_proc where proname = 'admin_verification_decide' and pronamespace = 'public'::regnamespace) ~ 'Leikki Uzman''''da'
+  and not exists (select 1 from pg_proc where pronamespace = 'public'::regnamespace and prosrc ~ 'Uzman''''(te|ten|in|i|e|teki)\M|Leikki Leikki|Uzman uzman'), 'ekler ve ad yan yana doğru');

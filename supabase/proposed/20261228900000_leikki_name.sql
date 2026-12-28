@@ -1,6 +1,7 @@
 -- Ürün adı Leikki oldu (Oguz, 28 Aralık 2026): bildirim, hatırlatma, hazır yanıt ve panel metinlerinde görünen ad ve adres.
--- Moyo → Leikki · Moyo Mercek → Leikki Mercek · Moyo Oyun → Leikki Oyun · moyoapp.com.tr → leikki.com.tr; ekler ünlü uyumuna göre (Moyo'da → Leikki'de).
--- İç adlar değişmez: site anahtarı 'moyo', moyo.* oturum ayarları, x-moyo-* başlıkları, tablo, işlev ve bayrak adları.
+-- Moyo → Leikki · Moyo Mercek → Leikki Uzman · Moyo Oyun → Leikki Oyun · moyoapp.com.tr → leikki.com.tr; ekler ünlü uyumuna göre
+-- (Moyo'da → Leikki'de, Mercek'te → Uzman'da).
+-- İç adlar değişmez: site anahtarları 'moyo' ve 'mercek', moyo.* oturum ayarları, x-moyo-* başlıkları, tablo, işlev ve bayrak adları.
 -- Geçmiş kayıtlara (gönderilmiş bildirim, destek yazışması, günlük) dokunulmaz. legal_documents yasal metin paketinde değişir.
 -- En son çalıştırılır. Tekrar çalıştırılabilir: sonradan eski adla gelen bir işlev olursa yeniden çalıştırmak yeter.
 
@@ -8,7 +9,13 @@ create or replace function pg_temp.yeni_ad(s text) returns text language plpgsql
 declare
   e text[];
 begin
-  if s is null or s !~ 'Moyo|moyoapp\.com\.tr' then return s; end if;
+  if s is null or s !~ 'Moyo|Mercek|moyoapp\.com\.tr' then return s; end if;
+  s := regexp_replace(s, '\m(Moyo |Leikki )?Mercek\M', 'Leikki Mercek', 'g');   -- yalın "Mercek" de tam adıyla
+  foreach e slice 1 in array array[
+    ['te','da'], ['ten','dan'], ['in','ın'], ['i','ı'], ['e','a'], ['teki','daki'], ['tekiler','dakiler'], ['le','la'], ['ti','dı']] loop
+    s := regexp_replace(s, '\mMercek(''''|''|’)' || e[1] || '\M', 'Uzman\1' || e[2], 'g');
+  end loop;
+  s := regexp_replace(s, '\mMercek\M', 'Uzman', 'g');
   foreach e slice 1 in array array[
     ['ya','ye'], ['da','de'], ['dan','den'], ['nun','nin'], ['yu','yi'], ['daki','deki'], ['dakiler','dekiler'], ['yla','yle'], ['ydu','ydi']] loop
     s := regexp_replace(s, '\mMoyo(''''|''|’)' || e[1] || '\M', 'Leikki\1' || e[2], 'g');
@@ -26,7 +33,7 @@ begin
   for f in
     select p.oid, pg_get_functiondef(p.oid) as def
     from pg_proc p
-    where p.pronamespace = 'public'::regnamespace and p.prokind = 'f' and p.prosrc ~ 'Moyo|moyoapp\.com\.tr'
+    where p.pronamespace = 'public'::regnamespace and p.prokind = 'f' and p.prosrc ~ 'Moyo|Mercek|moyoapp\.com\.tr'
       and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
     order by p.proname
   loop
@@ -43,10 +50,10 @@ returns boolean language sql immutable set search_path = '' as $$
 $$;
 
 update public.nudge_rules set title = pg_temp.yeni_ad(title), body = pg_temp.yeni_ad(body)
-  where title ~ 'Moyo|moyoapp' or body ~ 'Moyo|moyoapp';
+  where title ~ 'Moyo|Mercek|moyoapp' or body ~ 'Moyo|Mercek|moyoapp';
 update public.support_canned_replies set title = pg_temp.yeni_ad(title), body = pg_temp.yeni_ad(body)
-  where title ~ 'Moyo|moyoapp' or body ~ 'Moyo|moyoapp';
-update public.insight_rules set note = pg_temp.yeni_ad(note) where note ~ 'Moyo|moyoapp';
-update public.feature_flags set description = left(pg_temp.yeni_ad(description), 200) where description ~ 'Moyo|moyoapp';
+  where title ~ 'Moyo|Mercek|moyoapp' or body ~ 'Moyo|Mercek|moyoapp';
+update public.insight_rules set note = pg_temp.yeni_ad(note) where note ~ 'Moyo|Mercek|moyoapp';
+update public.feature_flags set description = left(pg_temp.yeni_ad(description), 200) where description ~ 'Moyo|Mercek|moyoapp';
 
 notify pgrst, 'reload schema';
