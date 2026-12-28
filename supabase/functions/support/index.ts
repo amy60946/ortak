@@ -473,7 +473,7 @@ export function ackMail(x: { ref: string; subject: string; body?: string | null;
   };
 }
 
-export type ReplyData = { message_id: string; to: string; subject: string; ref: string; body: string; name: string | null; already?: boolean };
+export type ReplyData = { message_id: string; to: string; subject: string; ref: string; body: string; name: string | null; already?: boolean; status?: string };
 
 // Panelden yanıt: alıcı (ad varsa "Ad" <adres>), konu (SQL'den), gövde + numara satırı; Reply-To destek@; In-Reply-To yok
 export function replyMail(d: ReplyData, env: (k: string) => string): Mail {
@@ -668,7 +668,7 @@ export async function handleReply(req: Request, env: (k: string) => string, deps
   if (!d || typeof d.message_id !== 'string' || typeof d.to !== 'string' || !EMAIL.test(d.to)) {
     return res({ ok: false, error: 'invalid' }, 400, cors);
   }
-  if (d.already) return res({ ok: true, status: x.close ? 'closed' : 'answered' }, 200, cors);   // önceki deneme gitmiş
+  if (d.already) return res({ ok: true, status: d.status ?? (x.close ? 'closed' : 'answered') }, 200, cors);   // önceki deneme gitmiş; talebin gerçek durumu
   const ok = await sendAndRecord(deps, d.message_id, { ...replyMail(d, env), ...(files ? { attachments: files } : {}) });
   return ok ? res({ ok: true, status: x.close ? 'closed' : 'answered' }, 200, cors)
             : res({ ok: false, error: 'send_failed', status: 'in_progress' }, 502, cors);

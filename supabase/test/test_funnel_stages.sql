@@ -134,6 +134,7 @@ create temp table k as select public.admin_funnel_stages('child', (now() at time
 select tst.check((select array[tst.n(x, 'signup'), tst.n(x, 'game_linked'), tst.n(x, 'first_done'), tst.n(x, 'first_approved'), tst.n(x, 'routine_w4'), tst.n(x, 'routine_w8')] = array[60, 45, 30, 25, 20, 10] from k), 'çocuk hunisi 5''e yuvarlanmış geldi: ' || (select string_agg(coalesce(s ->> 'n', '-'), ',') from k, jsonb_array_elements(x -> 'steps') s where s ->> 'main' = 'true'));
 select tst.check((select not exists (select 1 from jsonb_array_elements(x -> 'steps') s where s ? 'did' or s ? 'stuck' or (s ->> 'n')::integer between 1 and 9 or (s ->> 'n')::integer % 5 <> 0 or (s ->> 'of_joined')::numeric % 1 <> 0) from k), 'çocukta kesin sayı, takılan sayısı ve 10''dan küçük sayı yok');
 select tst.check((select not (tst.s(x, 'first_open') ? 'pass') and not (tst.s(x, 'first_approved') ? 'pass') and tst.s(x, 'game_linked') ->> 'pass' = '75' from k), 'geçemeyenler 10''dan azsa oran da gizli');
+select tst.check((select not (tst.s(x, 'first_open') ? 'passed') and not (tst.s(x, 'first_approved') ? 'passed') and round(100.0 * (tst.s(x, 'game_linked') ->> 'passed')::int / (tst.s(x, 'game_linked') ->> 'can')::int) = 75 from k), 'geçen sayısı oranla aynı koşulda görünür');
 select tst.check((select x::text not like '%store_%' from k), 'çocuk hunisinde mağaza adımı yok');
 select tst.check((public.admin_funnel_stages('child', current_date - 2, current_date) ->> 'small')::boolean, 'küçük grupta hiç sayı yok');
 reset role;

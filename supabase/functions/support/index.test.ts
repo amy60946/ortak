@@ -429,6 +429,9 @@ test('/support/reply: işlem kimliği SQL\'e gider; giden yanıt yeniden gönder
   const again = fakeDeps({ reply: async () => ({ data: { message_id: 'o1', to: 'veli@example.com', subject: 'x', ref: 'D-ABC234', body: 'a', name: null, already: true }, error: null }) });
   const r = await serve(rq({ op }), ienv(), again.deps);
   assert.deepEqual([r.status, await r.json(), again.log.mails.length, again.log.sent.length], [200, { ok: true, status: 'answered' }, 0, 0]);
+  // Önceki deneme gitmişse kapanma sunucunun söylediği gibi bildirilir (istenen değil, gerçek durum)
+  const open = fakeDeps({ reply: async () => ({ data: { message_id: 'o1', to: 'veli@example.com', subject: 'x', ref: 'D-ABC234', body: 'a', name: null, already: true, status: 'in_progress' }, error: null }) });
+  assert.equal((await (await serve(rq({ op, close: true }), ienv(), open.deps)).json()).status, 'in_progress');
   const bad = fakeDeps();
   assert.equal((await serve(rq({ op: 'x' }), ienv(), bad.deps)).status, 400);
   assert.equal(bad.log.reply.length, 0);

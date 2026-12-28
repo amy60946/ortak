@@ -60,6 +60,12 @@ select public.support_message_sent(tst.v('m1')::uuid, true, null);
 set role authenticated;
 select tst.check((public.admin_support_reply(tst.u('501'), 'Merhaba', false, tst.u('9001')) ->> 'already')::boolean, 'giden yanıt yeniden istenmez');
 select tst.check(tst.s($$select send_status from public.support_messages where id = tst.v('m1')::uuid$$) = 'sent', 'giden kayıt değişmez');
+select tst.check(public.admin_support_reply(tst.u('501'), 'Merhaba', true, tst.u('9001')) ->> 'status' = 'closed', 'gitmiş yanıt "Gönder ve kapat" ile yinelenince talep kapanır');
+select tst.check(tst.s($$select status from public.support_requests where id = tst.u('501')$$) = 'closed', 'talep gerçekten kapandı');
+reset role;
+update public.support_requests set status = 'in_progress' where id = tst.u('501');   -- kişi yeniden yazdı
+set role authenticated;
+select tst.check(public.admin_support_reply(tst.u('501'), 'Merhaba', true, tst.u('9001')) ->> 'status' = 'in_progress', 'kişi yeniden yazdıysa eski yanıtın yinelenmesi talebi kapatmaz');
 select tst.check(public.admin_support_reply(tst.u('501'), 'Merhaba') ->> 'message_id' <> tst.v('m1'), 'kimliksiz çağrı (eski işlev) yeni ileti açar');
 reset role;
 -- eşzamanlı iki denemede önce hata, sonra başarı yazılırsa ileti gitmiş sayılır

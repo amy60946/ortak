@@ -1315,3 +1315,14 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | `deduct_sun_stones(..., p_request_id)` | Yinelenen istek bir kez düşer; kimliksiz çağrı eskisi gibi. |
 | `storage_trash_take` | Alınan satır 15 dakika sahiplenilir (`claimed_at`); silinemeyen belge ötekileri bekletmez. |
 | `storage_trash_left(kova)` | [S] Silinmeyi bekleyen satır sayısı (sahiplenilenler dahil). |
+
+**Sunucu içi işler** (`proposed/20261228192000_internal_safe.sql`, test `test_internal_safe.sql`):
+
+| Ne | Kural |
+|---|---|
+| `invite_claimed` bildirimi | `family_id` taşır: aile hesabını silince uzmandaki bildirim (ve adı) da silinir. |
+| `retention_run` | Aynı anda bir kez çalışır. Kabul edilmiş ama kullanılmamış davet, kabulden 30 gün sonra bitmiş sayılır; ad ve e-posta saklama süresi sonunda boşalır. |
+| Uzmanın hesap silmesi | `clinic_routines`, `clinic_plan_templates`, `clinic_behavior_phases`, `clinic_report_targets`, `clinic_target_behaviors`: `created_by` boşalır, denetim silmeyi durdurmaz. `created_by`'ı yabancı anahtarla boşalan her yeni tabloda koruma tetikleyicisi bunu geçirmelidir. |
+| Bekleme listesi, hedef davranış bildirimi | Aynı anda gelen iki işlem birbirini görür. |
+| `admin_support_reply` | Gitmiş yanıt yinelenince `status` gerçek durumu döner; kapatma isteği yalnız talep `answered` ise yerine gelir. |
+| `admin_funnel_stages` | Adımda `passed` (geçen sayısı), `pass` ile aynı gizlilik koşulunda. |
