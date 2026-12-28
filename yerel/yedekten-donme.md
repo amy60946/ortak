@@ -51,6 +51,10 @@ Gerçek ailelerin verisi içerdiği için yalnız Oguz'un Mac'inde, disk şifrel
 8. **Aç:** yeni bir `PUSH_SECRET` hem Vault'a (`push_secret`) hem Edge Functions'a yazılır; `select cron.alter_job(jobid, active := true) from cron.job where jobname in (<5. adımdaki adlar>);`; bakım kapatılır.
 9. **Bildir:** kaybolan kayıtlar için `hukuk/43` (veri ihlali prosedürü) aynı gün açılır ve bildirim gerekip gerekmediği orada değerlendirilir.
 
-## Oguz'dan öğrenilecekler
+## Bugünkü durum (28 Aralık 2026, Oguz'un ekran görüntüsü)
 
-Supabase › Database › Backups sayfasından: plan (ücretsiz planda günlük yedek yoktur, Pro'da 7 gün), son başarılı yedeğin tarihi, zamana dönük geri yükleme (PITR) açık mı.
+**Yedek alınmıyor.** Proje ücretsiz planda; Supabase bu planda yedek tutmaz. Pro plana geçilene kadar yukarıdaki "Canlı bozulursa" adımları işlemez: silinen kayıt geri getirilemez.
+
+- **Pro plan** (28 Aralık 2026'da ayda 25 $; ilk proje dahil): günlük yedek, 7 gün saklanır. En çok 24 saatlik kayıp demektir. `CANLIYA_ALMA.md` 1.1'e göre mağazaya çıkmadan önce zaten şarttı.
+- **Zamana dönük geri yükleme (PITR)** ayrıca ayda yaklaşık 100 $: lansman için gerekmez, kullanıcı sayısı artınca yeniden bakılır.
+- Canlıda çalıştırılacak sıradaki SQL'ler, ilk günlük yedek göründükten sonra çalıştırılmalı.
