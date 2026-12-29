@@ -213,7 +213,7 @@ Hizmeti sunmak için bizim adımıza ve talimatımızla çalışan hizmet sağla
 
 Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Listesi** ([Hizmet Sağlayıcılar (Alt İşleyenler) Listesi](/yasal/alt-isleyenler)). Yeni bir sağlayıcı eklemeden önce listeyi güncelleriz. Tanıtım sitelerindeki ölçüm ve reklam araçları 5A. bölümdedir.
 
-**Yurt dışı:** Bu sağlayıcıların bazı sunucuları Türkiye dışındadır. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanırız.
+**Yurt dışı:** Bu sağlayıcıların bazı sunucuları Türkiye dışındadır. Yurt dışında yerleşik hizmet sağlayıcılara yapılan aktarımlarda, uygun olduğu ölçüde, KVKK'nın 9. maddesinin 4. fıkrasının (c) bendi uyarınca standart sözleşme gibi uygun güvence mekanizmalarına dayanılır. Hizmet sağlayıcılarımız, bulundukları ülkeler ve veri işleme sözleşmelerinin bağlantıları Hizmet Sağlayıcılar listesindedir.
 
 **Apple ve Google:** App Store'dan ya da (Android sürümünde) Google Play'den satın aldığınızda satıcı Apple ya da Google'dır; ödeme bilgileriniz onların kendi gizlilik politikasına tabidir. **Google ya da Apple ile giriş (isteğe bağlı):** düğmeye dokununca o şirketin kendi giriş ekranı açılır. Girişte Google ve Apple, sizin onlardaki hesabınız bakımından bağımsız veri sorumlusudur; bu yüzden yukarıdaki tabloda değil burada yazılıdır. Orada verdiğiniz bilgiler ve hangi uygulamaya girdiğiniz bilgisi o şirketin gizlilik politikasına tabidir. Giriş sırasında onlara çocuğunuza, ailenize ya da danışanlara ait bilgi göndermeyiz. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
 
@@ -446,7 +446,7 @@ Leikki Ebeveyn'de bugün satın alma yoktur. Daha önce bir abonelik satın alı
 
 **Google ya da Apple ile giriş (siz seçerseniz).** Düğmeye dokununca o şirketin kendi giriş ekranı açılır. Girişte Google ve Apple, sizin onlardaki hesabınız bakımından bağımsız veri sorumlusudur; orada verdiğiniz bilgiler ve hangi uygulamaya girdiğiniz bilgisi onların gizlilik koşullarına tabidir. Bize ad, e-posta ve hesap kimliği gelir; Google profil fotoğrafınızın adresini de gönderir, onu kullanmayız. Giriş sırasında onlara çocuğunuza ya da ailenize ait bilgi göndermeyiz.
 
-**5.6. Yurt dışına aktarım.** Yukarıdaki sağlayıcıların sunucuları Türkiye dışında olabilir. Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanırız. Davranış kayıtları ve olaylar, not alanları ve uzmanla paylaşılan kayıtlar da bu sunucularda saklanır. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
+**5.6. Yurt dışına aktarım.** Yukarıdaki sağlayıcıların sunucuları Türkiye dışında olabilir. Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Yurt dışında yerleşik hizmet sağlayıcılara yapılan aktarımlarda, uygun olduğu ölçüde, KVKK'nın 9. maddesinin 4. fıkrasının (c) bendi uyarınca standart sözleşme gibi uygun güvence mekanizmalarına dayanılır. Hizmet sağlayıcılarımız, bulundukları ülkeler ve veri işleme sözleşmelerinin bağlantıları Hizmet Sağlayıcılar listesindedir. Davranış kayıtları ve olaylar, not alanları ve uzmanla paylaşılan kayıtlar da bu sunucularda saklanır. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
 
 **5.7. Yetkili kurumlar.** Mahkeme, savcılık ya da yetkili bir kamu kurumunun usulüne uygun talebi olursa veriler, talebin kapsamıyla sınırlı olarak aktarılabilir. Kanun yasaklamıyorsa sizi bilgilendiririz.
 
@@ -794,7 +794,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 
 5.1. Hizmet sağlayıcılarımızın sunucuları yurt dışında bulunabilir (madde 4.5'teki "Konum" sütunu). Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Veritabanımızın bulunduğu bölge: Frankfurt, Almanya; AB bölgesi.
 
-5.2. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanırız. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
+5.2. Yurt dışında yerleşik hizmet sağlayıcılara yapılan aktarımlarda, uygun olduğu ölçüde, KVKK'nın 9. maddesinin 4. fıkrasının (c) bendi uyarınca standart sözleşme gibi uygun güvence mekanizmalarına dayanılır. Hizmet sağlayıcılarımız, bulundukları ülkeler ve veri işleme sözleşmelerinin bağlantıları Hizmet Sağlayıcılar listesindedir. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
 
 ## 6. Kimliğiniz ve unvanınız
 
@@ -1081,7 +1081,7 @@ Hizmeti sunmak için aşağıdaki işlemleri yaparız. Bunlar bu sözleşmenin u
 
 16.1. **Hizmet sağlayıcılar.** Verileriniz, hizmet için gereken ölçüde, bizim adımıza ve talimatımızla çalışan sağlayıcılarda işlenir: veritabanı ve barındırma (Supabase), e-posta gönderimi (Resend), bildirim (Apple; Android sürümünde Google), abonelik doğrulama (Apple, RevenueCat), web sürümü ve yönetim paneli barındırma (Cloudflare). Sağlayıcılar veriyi kendi amaçlarıyla kullanmaz. Bu sağlayıcılar verinizi bu koşullarda ve Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür; bunu her biriyle yaptığımız sözleşme (veri işleme ve gizlilik şartları) güvence altına alır.
 
-16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanırız.
+16.2. **Yurt dışı.** Bu sağlayıcıların sunucuları yurt dışında olabilir. Yurt dışında yerleşik hizmet sağlayıcılara yapılan aktarımlarda, uygun olduğu ölçüde, KVKK'nın 9. maddesinin 4. fıkrasının (c) bendi uyarınca standart sözleşme gibi uygun güvence mekanizmalarına dayanılır. Hizmet sağlayıcılarımız, bulundukları ülkeler ve veri işleme sözleşmelerinin bağlantıları Hizmet Sağlayıcılar listesindedir.
 
 16.3. **Yetkili ekip erişimi.** Ekibimizin yetkili üyeleri yalnız destek, destek önerileri, güvenlik ve kötüye kullanım incelemesi, abonelik sorunları ve kanuni yükümlülükler için; iki adımlı girişle, gerekçe yazarak ve her erişim değiştirilemez kayda geçerek hesap bilgilerinize ve kullanım kayıtlarınıza erişebilir. Destek talebinizde ailenizin son 90 günlük rutin, ödül ve davranış kayıtlarına talep numarası ve gerekçeyle, yalnız ailenize kayıtlı bir ebeveynin kayıtlı e-posta adresinden yazdığı talep üzerine bakılabilir; her açılış silinemez kayda geçer. Rutin zorlaştığında size uygulama içinde öneri sunabilmek için ekibimiz çocuğun rutin gidişine (tamamlama oranı, "Yapamam" yanıtları, onay bekleyen adımlar; son 12 hafta) adı gösterilmeden, yalnız yaş grubuyla bakabilir; bunu **Aile › Hesap**'tan kapatabilirsiniz (Ebeveyn Aydınlatma Metni 15-b). Mesaj içerikleri, fotoğraflar ve ses kayıtları ekip ekranlarında gösterilmez; uzman kayıtları yalnız uzmanın izniyle açılır ve sizin isteğinizle değiştirilmez.
 
@@ -1480,7 +1480,7 @@ values ('sozlesme-uzman', 'v6', 'Leikki Uzman Hizmet Sözleşmesi', '{clinic}', 
 13.4. **Uzmanın Platforma verdiği yetkiler.** Uzman, sözleşmenin ifası kapsamında Platforma şu yetkileri verir:
    - a) girdiği kayıtların ebeveynin izniyle Leikki Ebeveyn'de gösterilmesi; ebeveyn izin verirse adı gizlenerek sonraki uzmana salt okunur açılması (madde 9);
    - b) karşılama anketindeki yanıtlarının kimliksiz toplamlar hâlinde ürün geliştirmede kullanılması;
-   - c) verilerinin, hizmetin sunulması için gereken ölçüde, Platformun adına ve talimatıyla çalışan hizmet sağlayıcılara (Ek-2) aktarılması ve bu sağlayıcıların sunucuları yurt dışındaysa sağlayıcıların veri işleme sözleşmelerindeki güvencelere dayanılarak aktarılması (Kurul'un yeterlilik kararı ya da imzalanmış standart sözleşme bulunduğunda ona dayanılır ve standart sözleşme 5 iş günü içinde Kurul'a bildirilir);
+   - c) verilerinin, hizmetin sunulması için gereken ölçüde, Platformun adına ve talimatıyla çalışan hizmet sağlayıcılara (Ek-2) aktarılması ve bu sağlayıcıların sunucuları yurt dışındaysa uygun olduğu ölçüde, KVKK'nın 9. maddesinin 4. fıkrasının (c) bendi uyarınca standart sözleşme gibi uygun güvence mekanizmalarına dayanılarak aktarılması;
    - ç) Platformun yetkili ekip üyelerinin yalnız destek, güvenlik ve kötüye kullanım incelemesi, üyelik ve ödeme sorunları ile kanuni yükümlülükler için, iki adımlı girişle, gerekçe yazarak ve her erişimi değiştirilemez denetim kaydına geçirerek hesap bilgilerine ve kullanım kayıtlarına erişmesi; ayrıca Uzmanın bu sözleşmeyle verdiği talimatla, Uzmanın ya da ailenin destek talebini çözmek, hizmetin düzgün çalışması için bildirilen ya da sistemin bulduğu bir hatayı gidermek, güvenlik ya da kötüye kullanım incelemesi ve kanuni yükümlülük için, en yetkili rolün gerekçe yazarak aileye gönderilmiş raporların ailenin kayıtlarından üretilen kısmına bakması ve her açılışın silinemez kayda geçmesi (Veri İşleme Eki 6.1-f; rapor değiştirilmez; Uzmanın notları, seans kayıtları ve rapora yazdığı not ekip ekranlarında gösterilmez, Platform bunları açmaz ve düzeltmez);
    - d) kişisel içerik barındırmayan kullanım kayıtlarının hizmetin işleyişini ölçmek, hataları bulmak ve ürünü geliştirmek için işlenmesi;
    - e) yetkili mercilerin usulüne uygun talebi hâlinde verilerin talep kapsamıyla sınırlı olarak aktarılması (kanunen yasak değilse uzman bilgilendirilir);
@@ -2109,7 +2109,7 @@ values ('alt-isleyenler', 'v6', 'Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 
 ## Kısaca
 
-Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'ı çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve yurt dışı aktarımı hangi güvenceyle yaptığımızı gösterir. Uygulamalarda reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Tanıtım sitelerimizde Google Analytics yalnız çerez onayıyla çalışır (9. satır); reklam pikseli kullanılmaz. Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
+Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'ı çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve onlarla hangi sözleşmeye dayandığımızı gösterir. Yurt dışında yerleşik sağlayıcılara yapılan aktarımlarda, uygun olduğu ölçüde, KVKK'nın 9. maddesinin 4. fıkrasının (c) bendi uyarınca standart sözleşme gibi uygun güvence mekanizmalarına dayanılır. Uygulamalarda reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Tanıtım sitelerimizde Google Analytics yalnız çerez onayıyla çalışır (9. satır); reklam pikseli kullanılmaz. Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
 
 **Aktarımın amacı:** Verinin bu sağlayıcılara ve yurt dışına aktarılmasının amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Sağlayıcılar veriyi kendi amaçları için kullanamaz. Her sağlayıcı verinizi Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür (5. bölüm).
 
@@ -2145,7 +2145,7 @@ Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'ı çalıştırmak için bizim adım
 | Veri | Bu uygulamalarda işlenen verilerin tamamı: ebeveyn, çocuk ve uzman hesap ve profil verisi; rutinler ve adımlar, mesajlar, oyun kaydı; davranış kayıtları ve davranış olayları, tanışma yanıtları ve uzman notları gibi kullanıcıların kendi girdiği takip kayıtları; kullanım ve güvenlik kayıtları |
 | İlgili kişiler | Ebeveynler, çocuklar, uzmanlar, ekip üyeleri |
 | Konum | Frankfurt, Almanya; AB bölgesi |
-| Aktarım güvencesi | Supabase veri işleme sözleşmesi (DPA): https://supabase.com/legal/dpa |
+| Sözleşme | Supabase veri işleme sözleşmesi (DPA): https://supabase.com/legal/dpa |
 | Sağlayıcının alt işleyenleri | Bulut altyapısı ve destek hizmetleri; güncel liste Supabase'in kendi sitesinde yayımlanır |
 
 ### 3.2 Apple
@@ -2157,7 +2157,7 @@ Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'ı çalıştırmak için bizim adım
 | Veri | Bize gelen: işlem kimliği, ürün, dönem sonu, yenileme durumu (kart bilgisi bize gelmez). Apple'a giden: cihazın bildirim anahtarı ve bildirim başlığı ile metni (ör. "Elif adımı tamamladı" — çocuğun adı geçebilir). Apple ile girişte bize gelen: ad, e-posta (kişi isterse Apple'ın gizli iletme adresi), Apple'ın verdiği hesap kimliği; hesap silinirken giriş izni Apple'da kaldırılmaya çalışılır, kaldırılamazsa silme yine yapılır |
 | İlgili kişiler | Ebeveynler, uzmanlar (satış); ebeveynler, çocuklar, uzmanlar (bildirim) |
 | Konum | ABD / AB |
-| Aktarım güvencesi | Bildirim için Apple Developer Program Lisans Sözleşmesi: https://developer.apple.com/support/terms/apple-developer-program-license-agreement/ . Satış ve Apple ile giriş için: Apple'ın kendi koşulları (bağımsız veri sorumlusu) |
+| Sözleşme | Bildirim için Apple Developer Program Lisans Sözleşmesi: https://developer.apple.com/support/terms/apple-developer-program-license-agreement/ . Satış ve Apple ile giriş için: Apple'ın kendi koşulları (bağımsız veri sorumlusu) |
 
 ### 3.3 Expo (kaldırıldı)
 
@@ -2172,7 +2172,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Uygulama kullanıcı kimliği (Supabase'in verdiği rastgele kimlik; ad ve e-posta gönderilmez), satın alma kayıtları (ürün, işlem kimliği, tarih, durum, mağaza ülkesi) ve kütüphanenin doğrulama için gönderdiği teknik bilgiler (uygulama sürümü, işletim sistemi gibi) |
 | İlgili kişiler | Klinik sahibi uzmanlar; Leikki Ebeveyn'i iPhone ya da iPad'de kullanan ebeveynler |
 | Konum | ABD |
-| Aktarım güvencesi | RevenueCat veri işleme sözleşmesi (DPA): https://www.revenuecat.com/dpa |
+| Sözleşme | RevenueCat veri işleme sözleşmesi (DPA): https://www.revenuecat.com/dpa |
 
 ### 3.5 Resend
 
@@ -2183,7 +2183,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Alıcının e-posta adresi ve e-posta içeriği. Davet e-postasında uzmanın adı, unvanı, klinik adı ve davet kodu bulunur; çocuğun adı ve sağlık bilgisi yazılmaz, konu satırında unvan yer almaz |
 | İlgili kişiler | Ebeveynler, uzmanlar |
 | Konum | ABD / AB |
-| Aktarım güvencesi | Resend veri işleme sözleşmesi (DPA): https://resend.com/legal/dpa |
+| Sözleşme | Resend veri işleme sözleşmesi (DPA): https://resend.com/legal/dpa |
 | Durum | Kullanımda; reklam ya da kampanya e-postası için kullanılmaz |
 
 ### 3.6 Cloudflare
@@ -2195,7 +2195,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Ekip üyesinin oturum bilgisi; panelde görüntülenen kullanıcı verisi Cloudflare ağından şifreli bağlantıyla geçer; ağ düzeyinde ziyaretçi IP adresleri; destek@ adresine yazanların e-posta adresi, adı, e-postanın konusu ve içeriği (yalnız iletim sırasında). Sitelere erişimde Cloudflare güvenlik ve trafik amacıyla IP adresi ve tarayıcı bilgisini işler; bu bilgi kişisel veri sayılır. Cloudflare bu bilgiyi güvenlik ve hizmetin işleyişi için gereken süre kadar, kendi veri işleme şartlarına göre tutar; biz bu kayıtları ayrıca saklamaz ya da indirmeyiz. Ziyaret sayımı tek tek kişiyi tanımaz. |
 | İlgili kişiler | Ekip üyeleri; panelde kaydı görüntülenen ebeveyn, çocuk ve uzmanlar; sayfaları ve Leikki Uzman web uygulamasını açan ziyaretçiler |
 | Konum | Küresel ağ |
-| Aktarım güvencesi | Cloudflare müşteri veri işleme sözleşmesi (DPA): https://www.cloudflare.com/cloudflare-customer-dpa/ |
+| Sözleşme | Cloudflare müşteri veri işleme sözleşmesi (DPA): https://www.cloudflare.com/cloudflare-customer-dpa/ |
 
 ### 3.7 Google (Gmail SMTP) — yalnız test dönemi
 
@@ -2216,7 +2216,7 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Veri | Google ile girişte bize gelen: ad, e-posta, Google'ın verdiği hesap kimliği ve profil fotoğrafı adresi (kullanılmaz); rehber, takvim ya da Drive izni istenmez; girişte çocuk, aile ya da danışan bilgisi Google'a gitmez. Google'a giden (bildirim): cihazın bildirim anahtarı, bildirim başlığı ve metni (sağlık bilgisi ve davranış ayrıntısı konmaz). Bize gelen (satış): ürün, dönem, yenileme durumu (kart bilgisi bize gelmez). Firebase Analytics kullanılmaz. Leikki Oyun'da veli bildirimi açmadıkça çocuğa bildirim gitmez; çocuğa giden bildirim metni geneldir, ad taşımaz |
 | İlgili kişiler | Ebeveynler, uzmanlar; Leikki Oyun'u kullanan çocuklar (cihazın bildirim anahtarı); bildirim metninde adı geçen çocuklar (bildirim); klinik sahibi uzmanlar (satış) |
 | Konum | Küresel |
-| Aktarım güvencesi | Bildirim için Firebase veri işleme ve güvenlik şartları: https://firebase.google.com/terms/data-processing-terms . Satış ve Google ile giriş için: Google'ın kendi koşulları (bağımsız veri sorumlusu) |
+| Sözleşme | Bildirim için Firebase veri işleme ve güvenlik şartları: https://firebase.google.com/terms/data-processing-terms . Satış ve Google ile giriş için: Google'ın kendi koşulları (bağımsız veri sorumlusu) |
 | Durum | Android sürümleri henüz yayında değil; yayına girince kullanılır. Google ile giriş açılınca bütün sürümlerde kullanılır |
 
 ### 3.9 Google (Google Analytics), yalnız tanıtım siteleri
