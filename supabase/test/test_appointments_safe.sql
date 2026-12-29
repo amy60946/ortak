@@ -120,6 +120,26 @@ select tst.as_user(tst.id('a1'));
 set role authenticated;
 select tst.fails($$select public.family_offer_respond(tst.u('o1'), true)$$, 'başlamış öneri', 'offer_expired');
 
+-- 7. Bekleme kaydını açan uzman ekipten ayrıldıysa öneri, öneriyi yapan uzmanın adına açılır (bağımsız okuma, 29 Aralık 2026)
+begin;
+reset role;
+insert into auth.users (id, is_anonymous, raw_user_meta_data) values (tst.id('d2'), false, '{"account":"clinician","clinic_name":"Sarı","name":"Dr. Eski"}');
+insert into public.clinic_members (clinic_id, clinician_id, role, status, left_at) values (tst.k(), tst.id('d2'), 'member', 'left', now());
+select tst.as_user(tst.id('d1'));
+set role authenticated;
+update tst.kv set v = public.clinic_waitlist_save(tst.id('11')) where k = 'w';
+reset role;
+update public.clinic_waitlist set clinician_id = tst.id('d2') where id = tst.u('w');
+set role authenticated;
+update tst.kv set v = public.clinic_waitlist_offer(tst.u('w'), now() + interval '6 days') where k = 'o1';
+select tst.check((tst.s(tst.u('o1'))).clinician_id = tst.id('d1'), 'ayrılmış uzmana randevu yazılmaz');
+reset role;
+update public.clinic_members set status = 'active', left_at = null where clinician_id = tst.id('d2') and clinic_id = tst.k();
+set role authenticated;
+update tst.kv set v = public.clinic_waitlist_offer(tst.u('w'), now() + interval '7 days') where k = 'o1';
+select tst.check((tst.s(tst.u('o1'))).clinician_id = tst.id('d2'), 'ekipteki uzmanın bekleme kaydı onda kalır');
+rollback;
+
 -- 5. Seri düzenleme
 select tst.as_user(tst.id('d1'));
 insert into tst.kv select 'seri', public.clinic_session_create(jsonb_build_object('link_id', tst.id('11'), 'starts_at', tst.tr(20, '10:00'), 'repeat', 'weekly', 'count', 3, 'room_id', tst.id('f1'), 'visible_to_family', true)) ->> 'ids';
