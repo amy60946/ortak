@@ -13,15 +13,18 @@ else
   eval "$("$CLI" db dump --remote="$REF" --dry-run 2>/dev/null </dev/null | grep -E '^export PG(HOST|PORT|USER|PASSWORD|DATABASE)=')"
   [ -n "${PGPASSWORD:-}" ] || dur 'Supabase girişi yok ya da geçici veritabanı girişi alınamadı'
 fi
-export PGSSLMODE=$SSL PGOPTIONS='-c role=postgres -c default_transaction_read_only=on -c statement_timeout=0'
-psql -XAtq -v ON_ERROR_STOP=1 -c 'show server_version' > "$G/surum.txt"
-psql -XAtq -v ON_ERROR_STOP=1 <<<"$SAY" > "$G/sayim-once.txt"
+export PGSSLMODE=$SSL
+# Supabase'in bağlantı havuzu PGOPTIONS'ı yok sayar (29 Aralık 2026'da canlıda görüldü): rol ve salt okuma bağlandıktan sonra ayarlanır.
+# pg_dump rolü --role ile alır, kendi işlemi zaten salt okurdur.
+oku() { psql -XAtq -v ON_ERROR_STOP=1 -c 'set role postgres' -c 'set default_transaction_read_only=on' -c 'set statement_timeout=0' "$@"; }
+oku -c 'show server_version' > "$G/surum.txt"
+oku -f - <<<"$SAY" > "$G/sayim-once.txt"
 pg_dump --role=postgres -Fc --quote-all-identifiers -n public -n auth -n storage -f "$G/veritabani.dump" 2> "$G/pg_dump.log" || dur "veritabanı yedeği alınamadı ($G/pg_dump.log)"
-psql -XAtq -v ON_ERROR_STOP=1 <<<"$SAY" > "$G/sayim.txt"
-psql -XAtq -v ON_ERROR_STOP=1 -c "select json_agg(j) from (select jobname, schedule, command, active from cron.job) j" > "$G/zamanli-isler.json"
-psql -XAtq -v ON_ERROR_STOP=1 -c "select extname||' '||extversion from pg_extension order by 1" > "$G/eklentiler.txt"
-psql -XAtq -v ON_ERROR_STOP=1 -F $'\t' -c "select bucket_id, count(*), coalesce(sum((metadata->>'size')::bigint),0) from storage.objects group by 1 order by 1" > "$G/dosya-listesi.txt"
-psql -XAtq -v ON_ERROR_STOP=1 -c "select id from storage.buckets order by 1" | while read -r k; do
+oku -f - <<<"$SAY" > "$G/sayim.txt"
+oku -c "select json_agg(j) from (select jobname, schedule, command, active from cron.job) j" > "$G/zamanli-isler.json"
+oku -c "select extname||' '||extversion from pg_extension order by 1" > "$G/eklentiler.txt"
+oku -F $'\t' -c "select bucket_id, count(*), coalesce(sum((metadata->>'size')::bigint),0) from storage.objects group by 1 order by 1" > "$G/dosya-listesi.txt"
+oku -c "select id from storage.buckets order by 1" | while read -r k; do
   grep -q "^$k"$'\t' "$G/dosya-listesi.txt" || continue
   if [ -n "${YEDEK_PROVA:-}" ]; then cp -R "$YEDEK_PROVA_DOSYA/$k" "$G/dosyalar/$k"; continue; fi
   "$CLI" storage cp -r "ss:///$k/" "$G/dosyalar/$k" --remote="$REF" --experimental </dev/null >/dev/null 2> "$G/dosya-$k.log" || dur "dosyalar indirilemedi: $k"
