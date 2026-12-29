@@ -72,6 +72,7 @@
       <a id="rozet-ios" aria-label="App Store'da Leikki Oyun"><img src="/c/img/rozet-appstore.png" alt="Download on the App Store" width="133" height="44"></a>
       <span id="rozet-android"><img src="/c/img/rozet-googleplay-yakinda.png" alt="Google Play'de yakında" height="44"></span>
     </div>
+    <p class="note" id="magaza-notu" hidden></p>
     <p class="note">Sonra Leikki Ebeveyn'deki giriş kodunu oyunun giriş ekranına yazın.</p>
   </section>
 </main>
@@ -89,6 +90,7 @@
     var iosUrl = MAGAZA.appStore || MAGAZA.testFlight;
     var rIos = document.getElementById('rozet-ios');
     if (MAGAZA.appStore) rIos.href = MAGAZA.appStore; else rIos.className = 'rozet-kapali';
+    if (!MAGAZA.appStore) { var y = document.getElementById('magaza-notu'); y.textContent = MAGAZA.googlePlay ? "App Store'da yakında." : "App Store ve Google Play'de yakında."; y.hidden = false; }
     if (MAGAZA.googlePlay) {
       document.getElementById('rozet-android').innerHTML = '<a href="' + MAGAZA.googlePlay + '" class="play">Google Play\'den indir</a>';
     }
@@ -101,7 +103,7 @@
       location.replace(url);
     } else {
       document.getElementById('yakinda').hidden = false;
-      if (android) {
+      if (android && MAGAZA.appStore) {
         document.getElementById('yakinda-baslik').textContent = 'Android sürümü yakında';
         document.getElementById('yakinda-metin').textContent = 'Leikki Oyun şimdilik iPhone ve iPad için. Android sürümü yayına girince bu bağlantı doğrudan Google Play\'i açar.';
       }
