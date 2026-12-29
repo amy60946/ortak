@@ -136,7 +136,7 @@ Gönderici `durum` her çalıştığında `paylasim/olcum/<paket>.jsonl`'a satı
 
 Gönderi grupları (`group`): `onay` (taslak), `duzeltme` (düzeltme istenmiş taslak), `planli`, `yayinda`, `sorun` (başarısız / kısmen başarısız).
 
-Yetki: `admin_social_check(action, ref, reason, after, dry)` (`migrations/20261028300000_admin_social.sql`, uygulandı 28 Ekim 2026): `view` her admin; `approve`, `request_changes`, `delete` yalnız owner + iki adımlı doğrulama; değişiklik servis işlemi başarılı olunca `admin_audit`'e (`system`, `social:<id>`) yazılır. Bu veritabanında içerik ya da hesap bilgisi tutulmaz.
+Yetki: `admin_social_check(action, ref, reason, after, dry)` (`migrations/20261028300000_admin_social.sql`, uygulandı 28 Ekim 2026): `view` her admin; `approve`, `request_changes`, `delete` yalnız owner + iki adımlı doğrulama; değişiklik servis çağrısından **önce** `admin_audit`'e (`system`, `social:<id>`) yazılır, kayıt yazılamazsa işlem yapılmaz; servis işlemi olmazsa ikinci kayıt `sonuc: 'olmadı'` düşer (28 Aralık 2026, `social` işlevi; yayınlanmadı). Panel başarıyı gönderinin kendisini yeniden okuyarak söyler. Bu veritabanında içerik ya da hesap bilgisi tutulmaz.
 
 ## Kurulum (kullanıcı)
 

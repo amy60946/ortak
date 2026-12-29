@@ -279,8 +279,8 @@ export function willRenew(body: any, product: string, nowMs: number, sandbox: bo
   return { store: String(s.store ?? '').toUpperCase(), expiresMs };
 }
 
-export async function run(d: Deps, nowMs: number, sandbox: boolean): Promise<{ sent: number; skipped: number; failed: number }> {
-  const out = { sent: 0, skipped: 0, failed: 0 };
+export async function run(d: Deps, nowMs: number, sandbox: boolean): Promise<{ sent: number; skipped: number; failed: number; unrecorded: number }> {
+  const out = { sent: 0, skipped: 0, failed: 0, unrecorded: 0 };
   for (const r of await d.take()) {
     let result: Send | 'skipped' = 'failed';
     try {
@@ -296,8 +296,11 @@ export async function run(d: Deps, nowMs: number, sandbox: boolean): Promise<{ s
     }
     if (result === 'sent') out.sent++; else if (result === 'skipped') out.skipped++; else out.failed++;
     // Kesin gitmediyse kayıt bırakılır. Sonucu belirsiz gönderim ve onun yeniden denemesi bırakılmaz: ikinci e-posta gitmesin.
-    if (result === 'sent') await d.done(r.notice_id, true);
-    else if (result !== 'unknown' && !r.retry) await d.done(r.notice_id, false);
+    // Bir kaydın yazılamaması ötekileri durdurmaz; yazılamayan kayıt sonra aynı anahtarla yeniden gelir (ikinci e-posta gitmez).
+    try {
+      if (result === 'sent') await d.done(r.notice_id, true);
+      else if (result !== 'unknown' && !r.retry) await d.done(r.notice_id, false);
+    } catch { out.unrecorded++; }
   }
   return out;
 }
@@ -320,7 +323,7 @@ export async function handle(req: Request, secret: string, flag: string, deps: (
     if (!d) return Response.json({ skipped: 'ayar eksik' });
     const out = await run(d, nowMs, flag === 'test');
     console.log(JSON.stringify({ renewal_notice: out }));
-    return Response.json(out, { status: out.failed ? 502 : 200 });
+    return Response.json(out, { status: out.failed || out.unrecorded ? 502 : 200 });
   } catch (e) {
     console.error('renewal-notice:', (e as Error)?.name ?? 'Error');
     return Response.json({ error: 'queue' }, { status: 500 });

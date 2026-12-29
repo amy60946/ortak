@@ -129,8 +129,17 @@ async function drainTrash(db: any) {
   const { data } = await db.rpc('storage_trash_take', { p_bucket: 'verify', p_limit: 50 });
   const rows = (data ?? []) as { id: number; path: string }[];
   if (!rows.length) return;
-  const { error } = await db.storage.from('verify').remove(rows.map((r) => r.path));
-  if (!error) await db.rpc('storage_trash_done', { p_ids: rows.map((r) => r.id) });
+  let gone = rows;
+  if ((await db.storage.from('verify').remove(rows.map((r) => r.path))).error) {   // silinemeyen belge ötekileri bekletmez
+    gone = [];
+    let miss = 0;   // art arda 10 hata: depo çalışmıyordur, gerisi sonraya kalır
+    // Sıra her seferinde karışır: hep aynı on bozuk belgede takılıp arkadakine hiç gelmemesin
+    for (const [, r] of rows.map((v) => [Math.random(), v] as const).sort((a, b) => a[0] - b[0])) {
+      if (miss >= 10) break;
+      if ((await db.storage.from('verify').remove([r.path])).error) miss++; else { miss = 0; gone.push(r); }
+    }
+  }
+  if (gone.length) await db.rpc('storage_trash_done', { p_ids: gone.map((r) => r.id) });
 }
 
 // CORS-BAŞ (aynı blok sekiz işlevde; supabase/functions/cors.test.ts karşılaştırır, birini değiştirirsen hepsini değiştir)
@@ -177,7 +186,8 @@ if (typeof Deno !== 'undefined') {
     const { id } = await req.json().catch(() => ({ id: null }));
     if (typeof id !== 'string') return reply({ error: 'id' }, 400);
     await drainTrash(db);
-    const { data: v } = await db.rpc('clinician_verification_for_check', { p_id: id, p_user: who.user.id });
+    const { data: v, error: readError } = await db.rpc('clinician_verification_for_check', { p_id: id, p_user: who.user.id });
+    if (readError) { console.error('clinician_verification_for_check', readError.code); return reply({ error: 'db' }, 503); }   // 'skipped' yalnız gerçekten atlanan başvurudur
     // her başvuru bir kez, yalnız gönderildikten sonra (alanlar yoksa: SQL düzeltmesi henüz uygulanmadı, eski davranış)
     if (!v || v.status !== 'pending' || v.submitted === false || v.checked === true) return reply({ status: 'skipped' });
 

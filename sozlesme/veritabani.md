@@ -336,7 +336,7 @@ SQL: `supabase/migrations/20261022100000_codes_15min.sql`, `20261022110000_subsc
 | `child_messages(p_limit default 100)` | O | Sohbet (eskiden yeniye) + `from_name` + `from_avatar` (ebeveyn satırında gönderenin `profiles.avatar`'ı; `migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026) |
 | `sun_stones_spendable(p_child_id)` | P (aile), O (yalnız kendisi) | Harcanabilir bakiye (`child_me.sun_stones_spendable` da). `child_me.sun_stones` = kazanılan (ada), değişmedi |
 | `give_reward(p_child_id, p_reward_id, p_quantity default 1)` | P | `{request_id, balance}` |
-| `deduct_sun_stones(p_child_id, p_amount, p_note)` | P | `{balance}` |
+| `deduct_sun_stones(p_child_id, p_amount, p_note, p_request_id?)` | P | `{balance}`; `p_request_id` (uuid, öneri `20261228191000`) aynı isteğin tekrarını ikinci kez düşmez |
 | `request_reward(p_reward_id, p_quantity default 1)` | O | `{request_id, status}` (öneri §12: + `first`; ilk talepte ebeveyn bildirimi `data.first = true`) |
 | `cancel_reward_request(p_request_id)` | O | Bekleyen isteği geri çeker |
 | `decide_reward_request(p_request_id, p_approve, p_note)` | P | `{status, balance}` |
@@ -441,7 +441,7 @@ Akışlar: `akislar.md` 10–13. Durum adları: `durumlar.md` P15.
 | `claim_clinic_invite(token|kod)` | P | Daveti aileye bağlar (çocuk paylaşılmaz); `{code, clinic_id, clinic, clinician, title, child_name, child_age_group, has_plan}` (uzmanın notu `label` dönmez) |
 | `family_pending_invites()` | P | Bağlı, henüz paylaşılmamış davetler (30 gün): `code, clinic, clinician, title, child_name, child_age_group, claimed_at, has_plan` |
 | `clinic_invite_preview(token|kod)` | P | Kod ya da anahtar; bağlanmış davet 30 gün |
-| `redeem_clinic_invite_children(token|kod, çocuklar, paylaş_geçmiş=false, geçmiş_sürümü=null, plan_çocuğu=null, paylaşım_sürümü=null)` | P | Paylaşım + taslak planın taşınması (yalnız `plan_çocuğu`na, yoksa hepsine) ve aileye gönderilmesi (+ isteğe bağlı geçmiş aktarımı). Çocukların hepsi zaten paylaşılıyorsa hata (davet harcanmaz). Davet akışında `family_accept_invite` tercih edilir |
+| `redeem_clinic_invite_children(token|kod, çocuklar, paylaş_geçmiş=false, geçmiş_sürümü=null, plan_çocuğu=null, paylaşım_sürümü=null)` | P | Paylaşım + taslak planın taşınması (yalnız `plan_çocuğu`na, yoksa hepsine) ve aileye gönderilmesi (+ isteğe bağlı geçmiş aktarımı). Çocukların hepsi zaten paylaşılıyorsa hata (davet harcanmaz). Davet akışında `family_accept_invite` tercih edilir Öneri (`20261228100000`): `p_plan_child` verilip o çocuğa yeni paylaşım açılmıyorsa davet harcanmaz, hint `plan_child` döner (plan kardeşe uygulanmaz) |
 | `family_accept_invite(token|kod, çocuk jsonb?, çocuklar uuid[]?, paylaş_geçmiş, onay_sürümü, geçmiş_sürümü)` | P | Uzmanın önerdiği çocuğu ebeveynin düzelttiği haliyle oluşturur (`{name, age_group, birthday?, gender?, avatar?, allow_duplicate?}`; yaş grubu → `age_band`: doğum günü varsa boş (otomatik), yoksa önerilen grup K/A/B/C; 26 Ekim denetimi) ve/veya var olan çocukları ekler, paylaşır; `clinic_links.consent_version`. Aynı ad: `{"error":"duplicate_child", child_id, name, message}` (HTTP 200). Düzeltildiyse uzmana `invite_child_updated`. `{link_ids, child_ids, clinic_id}` |
 | `clinician_verification_start(meslek, bacb?)` / `clinician_verification_submit(id)` / `clinician_verification_me()` | K | Belge başvurusu: `{id, upload_path}` → Storage `verify` → gönder; durum `{verified_label, verified_at, last: {status, reason, note, …}}` |
 | `clinician_verification_autocheck(id, auto, barkod, kesin)` / `clinician_verification_for_check(id, kullanıcı)` | yalnız service_role (Edge Function `clinician-verify`) | Ön kontrol sonucu (başvuru başına bir kez); başka uzmanda onaylı/askıdaki barkod → `duplicate`, bekleyendeki → uyarı; hekim/diğer/BCBA kendiliğinden reddedilmez |
@@ -521,8 +521,9 @@ Edge Function `invite-info` (Verify JWT kapalı): `GET ?t=<token>` → `{status,
 
 | Fonksiyon | Kim | Ne |
 |---|---|---|
-| `parent_task_done(görev, gün, yapıldı=true)` → yeni bakiye | P | Kendi atamasını işaretler / geri alır; gün bugün − 7 … + 1 (hint `date_range`), görev o gün olmalı (`not_on_date`), atanmış olmalı (`not_assigned`) |
+| `parent_task_done(görev, gün, yapıldı=true)` → yeni bakiye | P | Kendi atamasını işaretler / geri alır; gün bugün − 7 … + 1 (hint `date_range`), görev o gün olmalı (`not_on_date`), atanmış olmalı (`not_assigned`) Öneri (`20261228100000`): geri alma adımın bugünkü gününe ve atamasına bakmaz |
 | `send_gift(çocuk, eşya, not)` → `{ok, balance, gift_id, error}` | P | `error`: `unknown_item` / `not_enough_stones`; başarıda taş düşer, çocuğa `gift` bildirimi |
+| Öneri (28 Aralık 2026, `proposed/20261228140000_send_gift_once.sql`): `send_gift(…, p_expected_stones?, p_gift_id?)` | P | Gösterilen fiyat değiştiyse `price_changed` + `price`, taş düşmez; aynı `p_gift_id` ile yinelenen istek ilk hediyeyi döndürür. Eski üç alanlı çağrı aynen çalışır; yeni Moyo, öneri uygulanana kadar üç alanlı çağrıya döner |
 | `child_gifts_pending()` → (id, item_id, from_name, note, created_at, from_avatar) | O | Kapatılmamış hediyeler, eskiden yeniye; `from_avatar` gönderenin bugünkü avatarı (`migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026; hesabı silinmişse null) |
 | `claim_child_gift(id)` → boolean | O | İlk çağrı true (kapatır), sonrakiler false |
 
@@ -669,7 +670,7 @@ Seans uzmanın kendi kaydıdır. Tablolara **yalnız okuma** politikası var; ya
 | `clinic_session_create(p jsonb) → {ids, conflicts}` | uzman | tek ya da `repeat` weekly/biweekly + `count` (≤ 52). `visible_to_family` ise aileye **tek** `session_scheduled`. Çakışmalar (oda / uzman) uyarı olarak döner, engellemez |
 | `clinic_session_update(id, p jsonb, scope 'one'\|'following') → {updated, conflicts}` | uzman | saat kayması serideki sonraki planlılara aynı ölçüde; saat değişince aile yanıtı sıfırlanır, aileye tek `session_changed` |
 | `clinic_session_set_status(id, status, reason?, waive?) → status` | uzman | `cancelled` iptal süresinin (`cancel_hours`) içindeyse `late_cancel` olur (`waive` ile iptal kalır); `done`/`no_show` başlamadan (30 dk öncesine kadar) yazılmaz; gelecekteki planlı iptal/ertelemede aileye `session_cancelled` |
-| `clinic_session_delete(id, scope)` | uzman | kaydı olan seans silinmez (`session_has_record`) |
+| `clinic_session_delete(id, scope)` | uzman | kaydı olan seans silinmez (`session_has_record`); öneri `20261228171000`: saati geçmiş planlı seansın notu da kayıttır |
 | `clinic_session_record_save(session, p jsonb)` | uzman | kaydı yazar (upsert) |
 | `clinic_busy(from, to)` | uzman | klinikteki dolu saatler (uzman, oda), danışan bilgisi olmadan; ≤ 62 gün |
 | `clinic_session_settings()`, `clinic_session_settings_save(p)` | uzman / sahip | ayar |
@@ -677,7 +678,7 @@ Seans uzmanın kendi kaydıdır. Tablolara **yalnız okuma** politikası var; ya
 | `clinic_package_save(id?, link, title, total, starts?, ends?, note?, closed?)` | uzman | paket |
 | `clinic_waitlist_save(link, note?, remove?)`, `clinic_waitlist_offer(waitlist, starts_at, duration, room?, hours)` | uzman | bekleme listesi; teklif `status='offered'`, aileye `session_offer` |
 | `clinic_calendar_feed(action 'get'\|'rotate'\|'set'\|'delete', initials?)` | uzman | abonelik belirteci; adres `…/functions/v1/calendar-feed?t=<belirteç>` |
-| `clinic_calendar_source_save(url, label?, remove?)`, `clinic_external_event_mark(event, link?, kind, mode, ignore?)` | uzman | dış takvim; eşitleme Edge Function `calendar-import` (POST, oturumla) |
+| `clinic_calendar_source_save(url, label?, remove?)`, `clinic_external_event_mark(event, link?, kind, mode, ignore?)` | uzman | dış takvim; eşitleme Edge Function `calendar-import` (POST, oturumla). Tekrar kuralları: günlük (gün seçimiyle, ör. hafta içi), haftalık, aylık, yıllık; `BYSETPOS` (ayın ikinci salısı gibi) desteklenmez. Tekrar, istenen pencereye atlanarak hesaplanır (en çok 50 bin adım) |
 | `family_sessions(from?, to?) → json[]` | ebeveyn | etkin paylaşımın görünür randevuları (−60 … +180 gün; süresi geçmiş teklif yok): id, link_id, child_id, child, clinician, clinic, starts_at, duration_min, kind, kind_label, mode, room, location, status, family_response, family_note, booked_by, offer_expires_at, series, reminders; `fee` (seans ücreti, TL ya da null; `migrations/20261123200000_session_fee_family.sql`, uygulandı 24 Kasım 2026, 40.1) |
 | `family_session_respond(id, 'ok'\|'unavailable', note?)` | ebeveyn | gelecekteki planlı seans; "uygun değil" uzmana `session_family_response` |
 | `family_offer_respond(id, accept) → 'planned'\|'cancelled'` | ebeveyn | boşalan saat teklifi; uzmana `session_offer_answered` |
@@ -769,7 +770,7 @@ Kısa dersler (3–5 dk) ebeveynin kendisi için; uzman kütüphaneden önerebil
 | `family_trainings()` | P | Taslak dışı eğitimlerim (etkin paylaşımlar): modüller, görevler, son 120 günün kayıtları, yapılacaklar; `mine` = bana ya da herkese atanmış |
 | `family_kept_trainings()` (uygulandı 22 Kasım 2026, `migrations/20261120200000`) | P | Paylaşımı silinmiş (uzmanın hesabı ya da kliniği kapanmış) eğitimlerim, salt okunur: `family_trainings` biçimi + `detached_at`, `link_id` boş, kayıtların hepsi; uzman ve klinik adı yok |
 | `family_training_module_complete(modül, yanıtlar?, doğru?, toplam?)` | P | Modülü bir kez tamamlar (etkin eğitim, atanan ebeveyn); açık uçlu yanıt ≤ 1000 |
-| `family_training_log(görev, gün?, sayı?, başarılı?, deneme?, dakika?, düşünce?)` | P | Ölçüme göre zorunlu alan; gün bugün ya da önceki 14 gün (Türkiye) |
+| `family_training_log(görev, gün?, sayı?, başarılı?, deneme?, dakika?, düşünce?)` | P | Ölçüme göre zorunlu alan; gün bugün ya da önceki 14 gün (Türkiye) Öneri (`20261228100000`): birebir aynı kayıt 2 dakika içinde yeniden gelirse ilk kaydın kimliği döner |
 | `family_training_todo_set(yapılacak, tamam, puan?, düşünce?)` | P | Tamamla (puan 1–5, düşünce ≤ 140) ya da geri al |
 | `clinic_training_remind(eğitim)` | K | Etkin eğitimde atanan ebeveyne `training_reminder`; eğitim başına 12 saatte bir (true/false) |
 
@@ -942,7 +943,7 @@ Akış: `destek@moyoapp.com.tr` → Cloudflare Email Routing ("Send to a Worker"
 | `support_canned_replies` | Hazır yanıtlar: `title` (1–80), `body` (1–5000), `position`, `updated_at`; tablo boşken beş tohum (Şifre sıfırlama, Aboneliği iptal etme, Uygulama hatası, Uzman hesabı, KVKK başvurusu alındı). RLS açık, politika yok. |
 | `support_inbound_drops` | Sınır nedeniyle alınmayan gelen e-posta sayacı (saat, sayı; kişisel veri yok; 8 gün). RLS açık, politika yok. |
 | `support_inbound_email(from, from_name, subject, body, message_id, refs, attachments, auto, auth)` | Yalnız service_role. Eşleşme: konudaki `[D-XXXXXX]` ve talebin e-postası gönderenle aynı; yoksa References / In-Reply-To'daki Message-ID aynı gönderenin gelen iletisi; yoksa yeni talep (`app`/`topic` `other`, ad ≤ 80). Başkasının numarası yeni talep açar. Eski konuşma: `answered`/`closed` → `new` (yeniden açılır), `spam` kalır. Sınır (e-postayla gelen iletiler, 24 saat): aynı adresten 20'den sonra istenmeyen talebe (gövde 2000; aynı günün istenmeyen talebine eklenir), 100'den ya da sistemde 2000'den sonra `{"ok":false,"error":"dropped"}`. `ack` (otomatik yanıt): yeni talep, otomatik ileti değil, gönderen `moyoapp.com.tr` (alt alan adları dahil) değil, `auth` `fail` değil, o adrese 24 saatte 3'ten az. Dönüş `{ok, ref, request_id, new, reopened, ack, ack_message_id, ack_body, notify}` ya da `{ok, duplicate, ref}`. Danışma kilitleri: Message-ID → gönderen → sistem. |
-| `support_message_sent(ileti, ok, hata)` | Yalnız service_role. Bekleyen giden iletiye bir kez; gönderilemeyen insan yanıtında talep `in_progress`. |
+| `support_message_sent(ileti, ok, hata)` | Yalnız service_role. Bekleyen giden iletiye bir kez; öneri `20261228181000`: sonradan gelen "gönderildi" bilgisi "gönderilemedi"nin yerine geçer, tersi olmaz; gönderilemeyen insan yanıtında talep `in_progress`. |
 | `admin_support_requests(durum, limit)` | `open` · `answered` · `closed` · `spam` · `all` · `kvkk` (konu `privacy`, kapanmamış, istenmeyen değil; `kvkk_due_at` sırası). Öteki sekmeler `last_message_at` en yeni önce. Alanlara `message_count` eklendi; kaynak özetleri dönmez. |
 | `admin_support_thread(id)` | `{request, messages[{id, created_at, direction, auto, author_name, from_email, body, attachments, auth, send_status, send_error}], previous[{id, ref, created_at, status, subject}] (aynı e-posta, en çok 10), account{kind: parent / clinician / both / null, user_id}}` |
 | `admin_support_reply(id, gövde, kapat=false)` | Giden ileti (`pending`), durum `answered` / `closed`, denetim `support.reply`; dönüş `{message_id, to, subject, ref, body, name}`, konu `Re: <konu ya da Destek talebiniz> [D-XXXXXX]` (numara bir kez). Boş gövde ve `spam` talep reddedilir. |
@@ -1160,7 +1161,7 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 | İşlev | Kim | Ne |
 |---|---|---|
 | `family_target_behaviors()` | aile (`authenticated`) | önceki alanlara ek her davranışta `antecedent_options`, `consequence_options` |
-| `family_incident_report(p_link, p_behavior, p_occurred_at, p_count, p_duration_min, p_antecedent, p_consequence, p_strategy, p_response, p_other_behavior, p_antecedent_choice, p_consequence_choice)` | aile | son iki parametre yeni ve isteğe bağlı (varsayılan boş). Eski 10 parametreli imza kaldırılır; eski çağrılar (adlı ya da sıralı) aynen çalışır. Seçim listede yoksa, liste boşsa ya da "Diğer bildirilen olay"da seçim gelirse `antecedent_choice_invalid` / `consequence_choice_invalid`. ABC türünde öncül ve sonucun her biri için "Diğer" dışında bir seçim **ya da** serbest metin yeter (`abc_required`). Seçim yapıldıysa serbest metin, davranışın türü ne olursa olsun yazılır |
+| `family_incident_report(p_link, p_behavior, p_occurred_at, p_count, p_duration_min, p_antecedent, p_consequence, p_strategy, p_response, p_other_behavior, p_antecedent_choice, p_consequence_choice)` | aile | son iki parametre yeni ve isteğe bağlı (varsayılan boş). Eski 10 parametreli imza kaldırılır; eski çağrılar (adlı ya da sıralı) aynen çalışır. Seçim listede yoksa, liste boşsa ya da "Diğer bildirilen olay"da seçim gelirse `antecedent_choice_invalid` / `consequence_choice_invalid`. ABC türünde öncül ve sonucun her biri için "Diğer" dışında bir seçim **ya da** serbest metin yeter (`abc_required`). Seçim yapıldıysa serbest metin, davranışın türü ne olursa olsun yazılır Öneri (`20261228100000`): aynı kişinin birebir aynı kaydı 10 dakika içinde yeniden gelirse ikinci satır açılmaz, ilk kaydın kimliği döner |
 | `family_behavior_none(p_link, p_behavior, p_day default bugün, p_on default true) → boolean` | aile | `p_on` true: işaretler (zaten varsa değişmez), true döner; false: kaldırır, false döner. Gün bugün ya da son 7 gün, davranışın başlangıcından önce değil (`date_out_of_range`); o gün o davranış için olay varsa `incident_exists`; arşivli ya da ebeveyn kaydı kapalı davranış `behavior_not_found`; etkin olmayan / başka ailenin paylaşımı `link_not_found` |
 | iç yardımcılar `behavior_options_norm`, `behavior_choice_of`, tetikleyiciler `clinic_behavior_phases_guard`, `clinic_target_behaviors_options`, `behavior_incidents_clear_none` | yalnız sunucu | `authenticated`'a da kapalı |
 
@@ -1196,14 +1197,16 @@ Not: `clinic_invite_email_take` tanımı veritabanından okunup yalnız erişim 
 ### 52.1 Değişen ve yeni işlevler
 | İşlev | Yeni | Davranış |
 |---|---|---|
-| `review_completion` | `p_expected text` | Ekranda görülen durum (`pending` / `approved` / `rejected`, kayıt yoksa `none`). Farklıysa hiçbir şey yazılmaz, hint `review_conflict`; uygulama listeyi yeniler |
-| `give_reward` | `p_expected_cost int` | Ekranda görülen **toplam** fiyat. Değiştiyse hint `price_changed`, `detail` = bugünkü toplam |
+| `review_completion` | `p_expected text` | Ekranda görülen durum (`pending` / `approved` / `rejected`, kayıt yoksa `none`). Farklıysa hiçbir şey yazılmaz, hint `review_conflict`; uygulama listeyi yeniler Öneri (`20261228100000`): kayıt yokken çocuğa atanmamış ya da o gün olmayan adıma karar verilemez (hint `not_on_date`); onaylı adımın `p_stones` değeri değişirse yalnız fark deftere yazılır, `p_stones` gönderilmezse önceki korunur |
+| `give_reward` | `p_expected_cost int` | Ekranda görülen **toplam** fiyat. Değiştiyse hint `price_changed`, `detail` = bugünkü toplam Öneri (`20261228100000`): isteğe bağlı `p_request_id uuid`; aynı kimlik yeniden gelirse ikinci ödül yazılmaz, ilk sonuç döner |
 | `mark_messages_read` | `p_until timestamptz` | Yalnız ekranda gösterilen en yeni iletiye kadar okundu sayılır |
 | `family_tasks_save(p_items jsonb)` → integer | yeni | En çok 50 görev ve atamaları tek işlemde: `[{id, task?, children?, parents?}]`. Gönderilmeyen bölüme dokunulmaz; gönderilen atama listesi eskisinin yerine geçer; hata olursa hiçbiri yazılmaz. Çağıranın yetkisiyle çalışır (RLS aynen) |
+| `family_suggestions_accept(p_accept jsonb, p_decline uuid[])` → integer | öneri (`20261227260000`) | Uzman önerisine karar ve rutini ekleme tek işlemde, en çok 50: `[{suggestion_id, id, task, children?, parents?}]`. Yarım kayıt olmaz; aynı istek yeniden gelirse 0 döner; başka karar verilmişse hata, ipucu `already_decided`. Değişiklik önerisinde hedef rutin güncellenir, "artık yapılmasın" bugün bitirir. Kabul edilen rutin önerinin yapıldığı çocuğa atanmış olmalı; kaldırma önerisi kabul edilip rutin silinince öneri kaydı uzmanda durur, hedefi boşalır. |
+| `family_links_revoke(p_link_ids uuid[])` → integer | öneri (`20261227260000`) | Aile seçtiği paylaşımları birlikte bitirir (en çok 50). Listede ailenin olmayan bir paylaşım varsa hiçbiri değişmez. |
 | `parent_stone_balance()` → integer | yeni | Ebeveynin taş bakiyesi sunucuda toplanır (istemci defteri sayfalayıp toplamaz) |
 | `clinic_session_record_patch(p_session, p jsonb)` → timestamptz | yeni | Yalnız gönderilen alanlar yazılır (`attendees`, `observation`, `worked`, `next_step`, `agenda`, `homework`); boşaltmak için `""` / `[]`. Boş istek ya da tanınmayan alan hata. `clinic_session_record_save` **değişmedi** (gönderilmeyeni boşaltır); ayırt etmek için ad bilerek yeni |
 | `game_save_read()` → `{data, updated_at}` (yedek yoksa null) | yeni | Oyun yedeği ve sunucudaki kayıt zamanı |
-| `game_save_sync(p_data jsonb, p_seen timestamptz)` → `{ok, updated_at, data?}` | yeni | `p_seen` = en son okunan ya da yazılan `updated_at` (metin olarak aynen geri gönderilir). Aynıysa yazar; arada başka cihaz yazdıysa ya da `p_seen` boşken yedek varsa yazmaz, `ok:false` + güncel `data` döner. `game_save_put` / `game_save_get` değişmedi |
+| `game_save_sync(p_data jsonb, p_seen timestamptz)` → `{ok, updated_at, data?}` | yeni | `p_seen` = en son okunan ya da yazılan `updated_at` (metin olarak aynen geri gönderilir). Aynıysa yazar; arada başka cihaz yazdıysa ya da `p_seen` boşken yedek varsa yazmaz, `ok:false` + güncel `data` döner. `game_save_put` / `game_save_get` değişmedi Öneri (`20261228100000`): bir kez bu yolla yazılan yedeği `game_save_put` artık ezmez (`game_saves.synced`) |
 | `admin_*` | | `admin.md` "Eşzamanlı işlem" |
 
 ### 52.2 Silinen kaydın dosyası
@@ -1267,3 +1270,101 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 | `routine_left_run(p_now)` | yarım kalan rutinlerin akşam özeti `routine_left`; `pg_cron` `routine-left` 10 dakikada bir, 21.30–22.40 dışında hiçbir şey yapmaz | [S] |
 | `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
 | `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |
+
+## 61. Derin inceleme düzeltmeleri (öneri, 28 Aralık 2026; uygulanmadı)
+
+Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge Function'lar ilgili SQL'den **sonra** yayınlanır.
+
+**`20261228151000_billing_safe.sql`** (test `test_billing_safe.sql`; işlev `billing-webhook`)
+
+| Ne | Kural |
+|---|---|
+| `billing_apply(..., p_as_of)` | Okunduğu anla yazılır: geç yazılan eski okuma yeni durumu (iade, bitiş) geri çevirmez. |
+| `billing_price_note(..., p_at)` | Tutar ve bekleyen plan değişikliği olay zamanına göre; yeniden gelen eski ödeme yenisini silmez. |
+| `family_entitlements` (yeni tablo, yalnız sunucu) | Ailenin premium hakkı kaynağına göre ayrı satırdır: `store`, `web`, `manual`. `family_subscriptions` bunlardan türetilir: süren hak, birden çoksa geç biten; hiçbiri sürmüyorsa son yazılan. Uygulamalar eskisi gibi `family_subscriptions` okur. |
+| `set_family_subscription` | Kendi kaynağının satırını yazar; elle verilen premium ile mağaza aboneliği birbirini ezmez. Zamanı olmayan yazma, son 10 dakikada zamanlı yazılmış kaydı değiştirmez. `admin_revoke_premium` yalnız elle verileni kaldırır. |
+| İki ebeveynin aboneliği | `billing-webhook` iki ebeveyni birlikte okur; ötekinin kaydı okunamazsa olay yeniden denenir. |
+| Klinik ödemesi | İlk alımda ve klinik değişiminde kilit sırası sabittir; aynı sipariş süreyi ikinci kez uzatmaz. |
+| Klinik üyeliği | Bitmiş üyelik aynı ürünle başka klinikte yeniden alınırsa yeni kliniğe geçer; süren üyelik klinik değiştirmez. |
+
+**`20261228161000_access_end.sql`** (test `test_access_end.sql`; işlev `push-apns`)
+
+| Ne | Kural |
+|---|---|
+| Erişim bitince | Paylaşım durdu, uzman ekipten çıktı, sorumlu değişti, ebeveyn başka aileye geçti ya da cihaz ayrıldı: o kişiye gitmiş, o çocuğu ya da aileyi anlatan bildirimler silinir, bekleyen telefon bildirimi gitmez. "Paylaşım durduruldu" haberi kalır. |
+| Uzmanı kalmamış ya da sorumlusu değişmiş randevu | Haber o danışanı bugün görebilenlere, yoksa klinik sahibine gider. |
+| Toplu bildirim (`abc_event`, `clinic_shared`) | `clinic_id` taşır; paylaşım bitince o da silinir. |
+| Telefon bildirimi | Her denemeden (yeniden deneme dahil) hemen önce cihazın sahibi, bildirimin durduğu ve hatırlatma izni yeniden okunur; okunamazsa gönderilmez. |
+| Ekipten çıkan uzman | Eski ekip isteği kapanır. |
+| Kapanan randevu önerisi | Aynı bekleme kaydının başka saati alındıysa yeniden açılmaz (`session_closed`). |
+| Rutin onayı | Kaydın kimliği, çocuğu ve günü doğrudan yazmayla değişmez; "kim onayladı" yazan kişidir. |
+
+**`20261228171000_appointments_safe.sql`** (test `test_appointments_safe.sql`): `akislar.md` randevu ve bekleme listesi bölümleri. "Kabul et" farklı bir saatle gelirse yanıt `status: 'rescheduled'` olur; paylaşımı bitmiş danışanın iptal randevusunu yeniden açma `link_not_visible` verir.
+
+**`20261228181000_admin_support_safe.sql`** (test `test_admin_support_safe.sql`; işlevler `support`, `invite-email`, `renewal-notice`, `signup-reminder`)
+
+| Ne | Kural |
+|---|---|
+| `support_messages.op_id`, `admin_support_reply(..., p_op)` | Aynı işlem kimliği tek ileti: yarım kalan gönderim aynı satırı tamamlar, gönderilmişse `already: true`. |
+| `admin_approval_export` | Veri kopyası onay başına tek ileti (`_op` = karar kimliği). |
+| `approval_mailed(uuid)` | [iç] Kararın e-postası gitti mi: kararın kimliğini ya da (eski kayıtta) birebir metnini taşıyan ileti. Araya giren sıradan yanıt sayılmaz. |
+| `clinic_invite_email_take` | `attempt` de döner; işlev sağlayıcıya deneme başına tek anahtar verir. |
+| `admin_kvkk_request_update` | Sonuçlanmış karar tersine çevrilmez. |
+| Boş gönderilen not | `null` eski notu korur, boş metin siler (`admin_support_update`, `admin_breach_save`). |
+
+**`20261228191000_limits_and_trash.sql`** (test `test_limits_and_trash.sql`, `es_zamanli.sh`; işlevler `verify-doc`, `clinician-verify`, `media-purge`)
+
+| Ne | Kural |
+|---|---|
+| `code_throttled()` | Hesap ve ağ adresi başına sıraya girer: aynı anda gelen istekler sınırı aşamaz. |
+| `spend_coins` | Aynı `p_tx` başka ürün ya da adetle gelirse `tx_mismatch`; coin düşmez. |
+| `deduct_sun_stones(..., p_request_id)` | Yinelenen istek bir kez düşer; aynı kimlik başka miktar, not ya da kişiyle gelirse `tx_mismatch`. Kimliksiz çağrı eskisi gibi. |
+| `storage_trash_take` | Alınan satır 15 dakika sahiplenilir (`claimed_at`); silinemeyen belge ötekileri bekletmez. |
+| `storage_trash_left(kova)` | [S] Silinmeyi bekleyen satır sayısı (sahiplenilenler dahil). |
+
+**Sunucu içi işler** (`proposed/20261228192000_internal_safe.sql`, test `test_internal_safe.sql`):
+
+| Ne | Kural |
+|---|---|
+| `invite_claimed` bildirimi | `family_id` taşır: aile hesabını silince uzmandaki bildirim (ve adı) da silinir. |
+| `retention_run` | Aynı anda bir kez çalışır. Kabul edilmiş ama kullanılmamış davet, kabulden 30 gün sonra bitmiş sayılır; ad ve e-posta saklama süresi sonunda boşalır. |
+| Uzmanın hesap silmesi | `clinic_routines`, `clinic_plan_templates`, `clinic_behavior_phases`, `clinic_report_targets`, `clinic_target_behaviors`: `created_by` boşalır, denetim silmeyi durdurmaz. `created_by`'ı yabancı anahtarla boşalan her yeni tabloda koruma tetikleyicisi bunu geçirmelidir. |
+| Bekleme listesi, hedef davranış bildirimi | Aynı anda gelen iki işlem birbirini görür. |
+| `admin_support_reply` | Gitmiş yanıt yinelenince `status` gerçek durumu döner; kapatma isteği yalnız talep `answered` ise ve kişi o iletiden sonra yazmadıysa yerine gelir. Veri kopyası taşıyan ileti konuşmadan yeniden gönderilmez, onay kartından gönderilir. |
+| `admin_funnel_stages` | Adımda `passed` (geçen sayısı); çocuk hunisinde yalnız oran (`pass`). |
+
+## 57. İki adımlı doğrulama (isteğe bağlı) ve uzman erişim kaydı (öneri 28 Aralık 2026, uygulanmadı; testler `test_account_mfa.sql`, `test_clinic_access_log.sql`)
+
+Davranış, ekran sırası ve açma adımları `uzman-guvenligi.md`. Burada yalnız veritabanı tarafı.
+
+- **`proposed/20261228150000_account_mfa.sql`**: doğrulanmış TOTP kaydı olan hesabın aal1 oturumunda `my_clinic_id()`, `clinic_link_visible(link)`, `my_family_id()`, `my_any_family_id()` (ebeveyn dalı) kapalıdır (`account_mfa_ok()`; bayrak `account_mfa`, kapalı). `clinic_calendar_feeds` ve `notifications` için kısıtlayıcı okuma kuralı; `profiles` güncelleme, `app_events` `kvkk.data_export` ve `auth.users` silme tetikleyicileri (`mfa_required`). Tablo `account_mfa_recovery` istemciye kapalı.
+- **`proposed/20261228160000_clinic_access_log.sql`**: `clinic_access_log` (yalnız ekleme; değiştirme ve silme tetikleyiciyle engelli), `clinic_open_grants`. On bir klinik tablosunda `erisim_kaydi_insert / update / delete` tetikleyicileri. `clinic_notes`, `abc_events`, `behavior_incidents`, `behavior_none_days`, `completions`, `completion_events` için kısıtlayıcı "uzman: önce dosya açılır" kuralı ve `clinic_inherited_records` denetimi (bayrak `clinic_access_required`, kapalı).
+- **Yeni ebeveyn işlevi yazarken:** aile verisi `my_family_id()` ile okunur; `profiles`'tan `auth.uid()` ile doğrudan aile kimliği alan işlev ikinci adımı atlar, `account_mfa_require()` çağırır.
+- **Yeni klinik işlevi yazarken:** çocuk verisi veren her işlev `clinician_access()`, `clinic_link_visible()` ya da `my_clinic_id()` üzerinden geçer; doğrudan `clinician_id = auth.uid()` ile çocuk verisi okunmaz (ikinci adımı atlar). Yeni ayrıntı tablosuna "uzman: önce dosya açılır" kuralı ve değişiklik tetikleyicisi eklenir.
+
+## 58. Silinenler listesi ve yedekten dönme (öneri 28 Aralık 2026, uygulanmadı; test `test_deleted_ledger.sql`)
+
+`proposed/20261228170000_deleted_ledger.sql`: hesap (`auth.users`), çocuk, aile ve klinik silinince rastgele kimlik numarası `deleted_ledger`'a yazılır (en çok 30 gün; `hukuk/42` "İmha kaydı" sözü). `deleted_ledger_export()` ve `deleted_replay(liste)` yalnız SQL Editor'den. Dışa alınan her satır özgün silme saatini taşır (`{kind, id, at}`); yeniden silerken `deleted_replay` bu saati `leikki.kept_deleted_at` ayarıyla tetikleyicilere verir, böylece bu listenin ve uzmanın 30 gün salt okunur kayıtlarının (`akislar.md` 37) süresi dönüş gününden değil ilk silmeden sayılır. Türü, kimliği ya da saati eksik satır varsa hiçbir şey silinmez. Aile ve klinik satırı yeniden silinmez, yalnız kanıttır: yedekte tek ebeveyn (tek uzman) görünen hesabın ailesi (kliniği) listede yoksa hesap silinmez, `bakilacak` içinde döner. Sonuç `{hesap, cocuk, kalan, bakilacak}`. Silme, liste yazılamasa da sürer; iz `retention_runs` içinde `29b_deleted_ledger_hata` olarak kalır. Adımlar ve prova `yerel/yedekten-donme.md`, araç `tools/yedek-denemesi/`.
+
+## 59. Aileden ayrılma (öneri 28 Aralık 2026, uygulanmadı; test `test_family_leave.sql`)
+
+`proposed/20261228180000_family_leave.sql`: `family_leave()` → `{family_id}`; giriş yapmış ebeveyn. Ret ipuçları `last_parent`, `mfa_required`. Kural ve ekran `aileden-ayrilma.md`. Aynı dosya `join_family` işlevine kişisel kayıtların taşınmasını, `intake_answers_guard` koruyucusuna kişinin kendi yanıtının yeni ailesine geçebilmesini, `account_delete_of(uuid)` işlevine `families` satır kilidi ekler; bu işlevi yeniden tanımlayan her öneri kilit satırını korur (test denetler).
+
+## 60. Uzman kayıtları 30 gün salt okunur (ÖNERİ, 28 Aralık 2026; `proposed/20261228190000_clinic_kept_records.sql`; test `test_clinic_kept.sql`; akış `akislar.md` 37)
+
+| Tablo | Ne | Ebeveyn | Uzman |
+|---|---|---|---|
+| `clinic_kept_records` | aile ya da çocuk silinince uzmanın kendi kayıtlarının 30 günlük kopyası: `clinic_id`, `link_id` (tek), `reason`, `child_label`, `link_label`, `viewers`, `deleted_at`, `keep_until` (en çok 30 gün), `notes`, `goals`, `sessions` (jsonb), bildirim zamanları | — | yalnız işlevle okur |
+| `clinic_kept_notices` | e-posta kuyruğu: kopya, alıcı, aşama (`first`, `last`), `notice_id`, sahiplenme ve gönderim zamanı; adres ve içerik yok | — | — |
+
+RLS açık, istemciye politika yok.
+
+| İşlev / tetikleyici | Ne | Çağıran |
+|---|---|---|
+| `clinic_links_keep` (`before delete on clinic_links`), `children_keep_clinic` (`before delete on children`) | klinik duruyor ve aile ya da çocuk silinmişse kopyayı `clinic_kept_take` ile alır; hata silmeyi durdurmaz | [S] |
+| `clinic_kept_list()`, `clinic_kept_record(p_id, p_platform)`, `clinic_kept_export(p_id, p_kind, p_platform)` | Leikki Uzman ekranı (biçim `akislar.md` 37.4); açma ve dışa aktarma erişim kaydına (`clinic_access_log` varsa) | [C] |
+| `clinic_kept_visible`, `clinic_kept_log`, `clinic_kept_take`, `clinic_kept_recipients` | iç yardımcılar | [S] |
+| `clinic_kept_run()` | `pg_cron` `clinic-kept-run` 15 dakikada bir: `records_kept` bildirimleri ve e-posta kuyruğu, `clinic_kept_notice_kick` | [S] |
+| `clinic_kept_prune()` | `pg_cron` `clinic-kept-prune` 15 dakikada bir: süresi dolanı siler; bildirimden ayrı işlem | [S] |
+| `clinic_kept_notice_take(p_limit)`, `clinic_kept_notice_done(p_notice, p_sent)` | `kept-notice` işlevi (service_role) | [S] |
+

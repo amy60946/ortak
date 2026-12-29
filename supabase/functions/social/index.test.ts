@@ -498,3 +498,58 @@ test('taslakta saat: servisin yazdığı oluşturulma anı değil, paketin öner
   assert.equal(summarize({ ...d, metadata: {} }).scheduledFor, null);
   assert.equal(summarize({ ...d, status: 'scheduled' }).scheduledFor, '2026-10-30T14:20:00.000Z');
 });
+
+test('denetim kaydı işlemden önce: kayıt yazılamazsa Zernio çağrılmaz, işlem olmazsa ikinci kayıt', async () => {
+  const s = await setup();
+  const r = await s.gh({ action: 'submit', paket: { ...good(), platformlar: ['instagram', 'tiktok'], metin: { instagram: 'IG', tiktok: 'TT' } } });
+  const ap = { action: 'approve', id: r.body.id, reason: 'Kurallara uygun', scheduledFor: '2026-10-30T20:00:00+03:00', platforms: ['instagram', 'tiktok'], captions: { instagram: 'IG', tiktok: 'TT' }, yapay_zeka: true };
+  const check = s.deps.checkAdmin;
+  s.deps.checkAdmin = async (a, ref, reason, after, dry) => { if (dry === false) throw new Error('veritabanı yok'); return check(a, ref, reason, after, dry); };
+  const n = s.z.calls.filter((c) => c.startsWith('PUT')).length;
+  assert.ok((await s.admin(ap)).status >= 400);
+  assert.equal(s.z.calls.filter((c) => c.startsWith('PUT')).length, n);
+  assert.equal(s.z.posts.get(r.body.id).status, 'draft');
+  s.deps.checkAdmin = check;
+  const real = s.deps.zernio;
+  s.deps.zernio = async (m, p, b, h) => (m === 'PUT' ? { status: 502, data: { error: 'okunamayan yanıt' } } : real(m, p, b, h));
+  assert.equal((await s.admin(ap)).status, 502);
+  assert.deepEqual(s.logs.map((l) => [l.action, l.after?.sonuc ?? null]), [['approve', null], ['approve', 'olmadı']]);
+  // yanıt kaybolduysa ama gönderi planlandıysa başarı sayılır
+  s.deps.zernio = async (m, p, b, h) => { const x = await real(m, p, b, h); return m === 'PUT' ? { status: 502, data: {} } : x; };
+  const ok = await s.admin(ap);
+  assert.deepEqual([ok.status, ok.body.post.group], [200, 'planli']);
+});
+
+test('200 dönen ama taslağı değiştirmeyen onay başarı sayılmaz', async () => {
+  const s = await setup();
+  const r = await s.gh({ action: 'submit', paket: { ...good(), platformlar: ['instagram', 'tiktok'], metin: { instagram: 'IG', tiktok: 'TT' } } });
+  const real = s.deps.zernio;
+  s.deps.zernio = async (m, p, b, h) => (m === 'PUT' ? { status: 200, data: {} } : real(m, p, b, h));
+  const x = await s.admin({ action: 'approve', id: r.body.id, reason: 'Kurallara uygun', scheduledFor: '2026-10-30T20:00:00+03:00', platforms: ['instagram', 'tiktok'], captions: { instagram: 'IG', tiktok: 'TT' }, yapay_zeka: true });
+  assert.equal(x.status, 502);
+});
+
+test('eski taslak ilk denemede silinemezse yinelenen gönderimde silinir', async () => {
+  const s = await setup();
+  const iki = { ...good(), platformlar: ['instagram', 'tiktok'], metin: { instagram: 'IG', tiktok: 'TT' } };
+  const v1 = await s.gh({ action: 'submit', paket: iki });
+  const real = s.deps.zernio;
+  s.deps.zernio = async (m, p, b, h) => (m === 'DELETE' ? { status: 503, data: { error: 'meşgul' } } : real(m, p, b, h));
+  assert.equal((await s.gh({ action: 'submit', paket: { ...iki, surum: 2 } })).status, 502);
+  s.deps.zernio = real;
+  const again = await s.gh({ action: 'submit', paket: { ...iki, surum: 2 } });
+  assert.deepEqual([again.status, again.body.existing, s.z.posts.has(v1.body.id)], [200, true, false]);
+});
+
+test('onaydan sonra "olmadı" durumundaki gönderi ve önceki düzeltme notu başarı sayılmaz', async () => {
+  const s = await setup();
+  const r = await s.gh({ action: 'submit', paket: { ...good(), platformlar: ['instagram', 'tiktok'], metin: { instagram: 'IG', tiktok: 'TT' } } });
+  const ap = { action: 'approve', id: r.body.id, reason: 'Kurallara uygun', scheduledFor: '2026-10-30T20:00:00+03:00', platforms: ['instagram', 'tiktok'], captions: { instagram: 'IG', tiktok: 'TT' }, yapay_zeka: true };
+  const real = s.deps.zernio;
+  assert.equal((await s.admin({ action: 'request_changes', id: r.body.id, reason: 'ilk not' })).status, 200);
+  s.deps.zernio = async (m, p, b, h) => (m === 'PUT' ? { status: 502, data: {} } : real(m, p, b, h));
+  s.deps.now = () => new Date(NOW.getTime() + 60000);
+  assert.equal((await s.admin({ action: 'request_changes', id: r.body.id, reason: 'ikinci not' })).status, 502);
+  s.deps.zernio = async (m, p, b, h) => { const x = await real(m, p, b, h); if (m === 'PUT') { s.z.posts.get(r.body.id).status = 'failed'; return { status: 502, data: {} }; } return x; };
+  assert.equal((await s.admin(ap)).status, 502);
+});

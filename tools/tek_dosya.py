@@ -29,7 +29,12 @@ for line in index:
     m = LOCAL.match(line)
     if m:
         body += [f'// ---- {m[1]} (birleşik) ----']
-        body += [re.sub(r'^export ', '', l) for l in (src / m[1]).read_text().splitlines()]
+        for l in (src / m[1]).read_text().splitlines():
+            n = LOCAL.match(l)   # eklenen dosyanın kendi yerel import'u: o dosya da index.ts'te varsa satır düşer
+            if n and n[1] not in parts:
+                sys.exit(f'{m[1]} → {n[1]} index.ts içinde de import edilmeli')
+            if not n:
+                body.append(re.sub(r'^export ', '', l))
         body += ['// ---- index.ts devamı ----']
     else:
         body.append(line)

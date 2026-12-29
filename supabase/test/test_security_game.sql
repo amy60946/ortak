@@ -49,7 +49,7 @@ select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 insert into public.children (id, family_id, name, avatar) values
   ('00000000-0000-0000-0000-00000000c0de', public.my_family_id(), 'Deniz', 'kedi');
 insert into public.tasks (id, family_id, title, start_date, recurring, repeat_kind, requires_review) values
-  ('00000000-0000-0000-0000-000000007a51', public.my_family_id(), 'Oda topla', current_date - 30, true, 'daily', false);
+  ('00000000-0000-0000-0000-000000007a51', public.my_family_id(), 'Oda topla', public.tr_today() - 30, true, 'daily', false);
 insert into public.task_assignments (task_id, child_id, family_id, difficulty, coins) values
   ('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.my_family_id(), 'hard', 50);
 create temp table codes as select * from public.create_invite_code('child', '00000000-0000-0000-0000-00000000c0de');
@@ -62,28 +62,28 @@ select public.redeem_child_code((select code from codes));
 
 -- Saldırı: geçmiş 20 güne doğrudan "approved" yazmak
 select tst.fails($$insert into public.completions (family_id, task_id, child_id, date, status)
-  select (select id from fam), '00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date - g, 'approved'
+  select (select id from fam), '00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today() - g, 'approved'
   from generate_series(2, 21) g$$, 'çocuk geçmiş günlere doğrudan onaylı tamamlama yazamaz');
 select tst.fails($$insert into public.completions (family_id, task_id, child_id, date, status, reviewed_by, parent_note)
-  values ((select id from fam), '00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date, 'pending',
+  values ((select id from fam), '00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today(), 'pending',
           '00000000-0000-0000-0000-0000000000a1', 'aferin')$$, 'çocuk ebeveyn notu/onaylayan uyduramaz');
 select tst.check(tst.bal('00000000-0000-0000-0000-00000000c0de') = 0 and tst.stones('00000000-0000-0000-0000-00000000c0de') = 0, 'saldırıdan coin/taş çıkmaz');
 select tst.fails($$select public.child_may_complete('00000000-0000-0000-0000-000000007a51', 'approved')$$, 'iç yardımcı çağrılamaz');
 
 -- Olağan yol: RPC
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date, 'pending') = 'approved', 'RPC: incelemesiz görev onaylanır');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today(), 'pending') = 'approved', 'RPC: incelemesiz görev onaylanır');
 select tst.check(tst.bal('00000000-0000-0000-0000-00000000c0de') = 50 and tst.stones('00000000-0000-0000-0000-00000000c0de') = 3, 'RPC: coin + taş bir kez');
-select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 5, 'pending')$$, 'RPC: eski gün reddedilir');
+select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 5, 'pending')$$, 'RPC: eski gün reddedilir');
 select tst.no_effect($$delete from public.completions$$, 'çocuk tamamlamayı doğrudan silemez');
 select tst.no_effect($$update public.completions set status = 'approved'$$, 'çocuk tamamlamayı doğrudan değiştiremez');
-select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date, 'assigned')$$, 'RPC: onaylanmış günü çocuk geri alamaz');
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 1, 'declined') = 'declined', 'RPC: dün için "yapamam"');
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 1, 'assigned') = 'assigned', 'RPC: "yapamam" geri alınır');
+select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today(), 'assigned')$$, 'RPC: onaylanmış günü çocuk geri alamaz');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'declined') = 'declined', 'RPC: dün için "yapamam"');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'assigned') = 'assigned', 'RPC: "yapamam" geri alınır');
 
 -- Ebeveyn doğrudan yazımı değişmedi
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 insert into public.completions (family_id, task_id, child_id, date, status)
-  values (public.my_family_id(), '00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date - 3, 'approved');
+  values (public.my_family_id(), '00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today() - 3, 'approved');
 select tst.check(tst.bal('00000000-0000-0000-0000-00000000c0de') = 100, 'ebeveyn doğrudan onay yazabilir');
 select tst.check(tst.stones('00000000-0000-0000-0000-00000000c0de') = 6, 'ebeveyn onayı Güneş Taşı verir (zor = 3)');
 

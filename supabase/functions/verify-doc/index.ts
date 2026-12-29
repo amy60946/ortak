@@ -15,22 +15,34 @@ const LINK_SECONDS = 120;
 // deno-lint-ignore no-explicit-any
 // Kuyruğu boşaltır. `remaining`: bu çağrıdan sonra hâlâ silinmeyi bekleyen belge var mı (panel "silindi" demeden önce bakar).
 // Kuyruk okunamazsa ya da işaretlenemezse hata verir; boş kuyruk sayılmaz.
+// Alınan satır veritabanında 15 dakika sahiplenilir. Toplu silme olmazsa belgeler tek tek denenir: silinemeyen bir belge ötekileri bekletmez.
 export async function drainTrash(db: any): Promise<{ removed: number; remaining: boolean }> {
   let removed = 0;
   for (let round = 0; round < 20; round++) {
     const { data, error: takeError } = await db.rpc('storage_trash_take', { p_bucket: 'verify', p_limit: 50 });
     if (takeError) throw new Error('Silme kuyruğu okunamadı');
     const rows = (data ?? []) as { id: number; path: string }[];
-    if (!rows.length) return { removed, remaining: false };
-    const { error } = await db.storage.from('verify').remove(rows.map((r) => r.path));
-    if (error) throw new Error(error.message);
-    const { error: doneError } = await db.rpc('storage_trash_done', { p_ids: rows.map((r) => r.id) });
-    if (doneError) throw new Error('Silme kuyruğu güncellenemedi');
-    removed += rows.length;
+    if (!rows.length) break;
+    let gone = rows;
+    if ((await db.storage.from('verify').remove(rows.map((r) => r.path))).error) {
+      gone = [];
+      let miss = 0;   // art arda 10 hata: depo çalışmıyordur, gerisi sonraya kalır
+      // Sıra her seferinde karışır: hep aynı on bozuk belgede takılıp arkadakine hiç gelmemesin
+      for (const [, r] of rows.map((v) => [Math.random(), v] as const).sort((a, b) => a[0] - b[0])) {
+        if (miss >= 10) break;
+        if ((await db.storage.from('verify').remove([r.path])).error) miss++; else { miss = 0; gone.push(r); }
+      }
+    }
+    if (gone.length) {
+      const { error: doneError } = await db.rpc('storage_trash_done', { p_ids: gone.map((r) => r.id) });
+      if (doneError) throw new Error('Silme kuyruğu güncellenemedi');
+    }
+    removed += gone.length;
+    if (!gone.length) break;
   }
-  const { data, error } = await db.rpc('storage_trash_take', { p_bucket: 'verify', p_limit: 1 });
+  const { data, error } = await db.rpc('storage_trash_left', { p_bucket: 'verify' });   // sahiplenilmiş ama silinememiş satırlar da sayılır
   if (error) throw new Error('Silme kuyruğu okunamadı');
-  return { removed, remaining: (data ?? []).length > 0 };
+  return { removed, remaining: Number(data ?? 0) > 0 };
 }
 
 // CORS-BAŞ (aynı blok sekiz işlevde; supabase/functions/cors.test.ts karşılaştırır, birini değiştirirsen hepsini değiştir)

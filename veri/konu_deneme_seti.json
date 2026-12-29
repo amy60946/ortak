@@ -2,7 +2,7 @@
  "rows": [
 {"kind": "routine", "part": "library", "text": "Akşam yemeğinden sonra toplamaya yardım et", "icon": "🍽️", "topic": "chores"},
 {"kind": "routine", "part": "library", "text": "Akşam yemeğini hazırlamaya yardım et", "icon": "🍲", "topic": "chores"},
-{"kind": "routine", "part": "library", "text": "Anne ya da babana bugün neye yardım edebileceğini sor", "icon": "🙋", "topic": "chores"},
+{"kind": "routine", "part": "library", "text": "Annene ya da babana bugün neye yardım edebileceğini sor", "icon": "🙋", "topic": "chores"},
 {"kind": "routine", "part": "library", "text": "Annen ya da baban isteyince yardım et", "icon": "🙋", "topic": "chores"},
 {"kind": "routine", "part": "library", "text": "Annen ya da babanla bahçedeki yaprakları topla", "icon": "🍁", "topic": "chores"},
 {"kind": "routine", "part": "library", "text": "Araba yıkamaya yardım et", "icon": "🚗", "topic": "chores"},
