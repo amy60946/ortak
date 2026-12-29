@@ -172,6 +172,16 @@ do $$ declare k text; begin
 end $$;
 select tst.check(tst.cnt('public.clinic_calendar_feeds') = 0, 'tek adım: takvim aboneliği belirteci okunmaz');
 select tst.check(tst.cnt('public.notifications') = 0, 'tek adım: bildirimler okunmaz');
+do $$ declare n bigint; begin
+  delete from public.notifications; get diagnostics n = row_count;
+  perform tst.check(n = 0, 'tek adım: bildirimler silinemez');
+  update public.notifications set read_at = now(); get diagnostics n = row_count;
+  perform tst.check(n = 0, 'tek adım: bildirimler okundu yapılamaz');
+end $$;
+select tst.check(public.mark_notifications_read() = 0, 'tek adım: "hepsini okundu yap" da işlemez');
+select tst.check(tst.hint('select public.clinician_personal_code(true)') = 'mfa_required', 'tek adım: kişisel kod yenilenemez');
+select tst.check(tst.hint('select public.clinic_workspace_create(''Yeni'')') = 'mfa_required', 'tek adım: çalışma alanı açılamaz');
+select tst.check(tst.hint('select public.clinician_personal_workspace()') = 'mfa_required', 'tek adım: kişisel çalışma alanı açılamaz');
 
 -- 4) tek adımlı ebeveyn oturumu: çocuk ve aile kaydı yok, yazamaz, başka aileye geçemez, veri indiremez
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
