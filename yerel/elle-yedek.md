@@ -1,6 +1,6 @@
 # Elle yedek (Pro plana geçene kadar)
 
-Oguz'un kararı, 28 Aralık 2026: toplu yayından önce elle yedek alınır; Pro plana ilk gerçek kullanıcıdan önce geçilir. Yedek yayın günü, SQL'lerden hemen önce, koordinatör haber verince alınır. Betikler `tools/yedek/`. Prova (uydurma veri, canlıya bağlanmaz, yaklaşık 10 saniye): `bash tools/yedek/prova.sh` → `PROVA GEÇTİ` (28 Aralık 2026: 159 tablo, 1548 satır, 297 bağ). Denenemeyen tek kısım canlıya bağlanma ve dosyaların canlıdan inmesi; ilk kez yayın günü çalışacak.
+Oguz'un kararı, 28 Aralık 2026: toplu yayından önce elle yedek alınır; Pro plana ilk gerçek kullanıcıdan önce geçilir. Yedek yayın günü, SQL'lerden hemen önce, koordinatör haber verince alınır. Betikler `tools/yedek/`. Prova (uydurma veri, canlıya bağlanmaz, yaklaşık 10 saniye): `bash tools/yedek/prova.sh` → `PROVA GEÇTİ` (28 Aralık 2026: 159 tablo, 1548 satır, 297 bağ). Canlıda ilk kez 29 Aralık 2026'da çalıştı: yedek alındı, geri dönme denemesi `GEÇTİ`. Canlıda yüklü dosya olmadığı için dosyaların inmesi henüz gerçek veriyle denenmedi. Bağlantı havuzu `PGOPTIONS`'ı yok saydığından rol ve salt okuma bağlandıktan sonra ayarlanır (`al.sh`, `oku`).
 
 ## Ne yedeklenir
 
