@@ -128,7 +128,12 @@ Ek bir şey gerekmez: inceleme hesapları iki adımlı doğrulamayı açmaz, şi
 3. `account_mfa` yalnız ekibin deneme uzmanına ve deneme ebeveynine açılır (`admin_set_user_flag`); dört platformda açma, girişte kod, kurtarma, kapatma denenir. `clinic_access_required` aynı deneme uzmanında denenir.
 4. Panelden `app.parent` ve `app.clinic` `min_version` bu yeni sürüme çekilir. **Bu adım atlanmaz:** eski sürüm kod ekranını bilmez; doğrulamayı açan kişi eski sürümlü öteki cihazında boş aile ya da klinik görür. Eski sürüm dosya açmayı da bildirmez. Uygulama mağazada **yayına alındıktan sonra** ise sıra tersidir: yeni sürüm mağazada herkesçe indirilebilir olmadan `min_version` yükseltilmez, yoksa kullanıcı indiremeyeceği bir güncelleme ekranında kalır.
 5. `account_mfa` herkese açılır (ayar görünür olur, kimse zorlanmaz).
-6. `clinic_access_required` herkese açılır: bundan sonra kayıtsız okuma kalmaz.
+6. `clinic_access_required` herkese açılır: bundan sonra kayıtsız okuma kalmaz. **Önce kapsam genişletilir** (29 Aralık 2026, bağımsız okuma; bugünkü `leikki-1` paketinde yok, ayrı SQL önerisi olarak yazılır). Bugün bunlar dosya açılmadan da okunabiliyor:
+   - tanışma yanıtları: `clinic_child_profile(p_child)` dosya açılmadıysa boş döner;
+   - hedefler ve puanları: `clinic_goals`, `goal_ratings` (kliniğin danışana bağlı olmayan hedef şablonları dışarıda kalır).
+   - Uygulama: clinic-app `claude/mercek-guvenlik` (ad31d0b) hedefleri yalnız danışan ekranındaki sekmelerde (Notlar, Rapor, Davranışlar) okur; dosya açma çağrısı bu ekranda önce yapılır; tanışma yanıtlarını bu dal okumuyor. SQL yazılırken yayındaki sürümde yeniden bakılır: danışan ekranı dışında okuyan yer varsa önce `openFile` eklenir, o sürüm yayılmadan bayrak açılmaz.
+   - Test: bayrak açıkken dosya açılmadan ikisi de boş, açılınca eskisi gibi; bayrak kapalıyken değişen yok.
+   - Uzmanın önerileri (`clinic_task_suggestions`) ve ailenin rutinleri (`tasks`) bu kararda yok; dosya açılmadan okunabilir kalır. Bayrak açılmadan önce ya kapsama alınır ya da 3. bölümün "Sınırlar" satırına istisna olarak yazılır.
 7. İki uygulama mağaza incelemesine ancak bundan sonra ve Oguz'un açık onayıyla gider. Mağaza taslağına bağlı derleme 2. adımdaki ya da daha yeni bir sürümdür; eskisi `min_version` yüzünden "güncelle" ekranında kalır.
 
 **Geri alma:** bayrak kapatılır; SQL geri alınmaz. `account_mfa` kapatılırsa doğrulaması olanlar da yalnız şifreyle girer; Güvenlik satırı onlarda görünmeye devam eder (kapatabilsinler diye), yeni kurulum yapılamaz. Şifre ya da e-posta değiştirirken Supabase onlardan yine kod ister. Bayrak herkese açıkken kişiye özel "kapalı" kaydı kapıyı açmaz.
