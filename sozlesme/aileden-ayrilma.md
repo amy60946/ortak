@@ -1,6 +1,6 @@
 # Aileden ayrılma (Leikki)
 
-> 28 Aralık 2026, kullanıcı kararı: "App içinde kullanıcı kendi yapabilsin/çıkabilsin", "Ebeveyn uygulama içinden kendisini ayırabilmesi yeterli." Sunucu tarafı öneri olarak hazır, **uygulanmadı**: `supabase/proposed/20261228180000_family_leave.sql`, test `test_family_leave.sql`. Ekranı Leikki (Ebeveyn) penceresi yapar. SQL ayrıca kullanıcı onayı ister.
+> 28 Aralık 2026, kullanıcı kararı: "App içinde kullanıcı kendi yapabilsin/çıkabilsin", "Ebeveyn uygulama içinden kendisini ayırabilmesi yeterli." Sunucu tarafı canlıda (**uygulandı 29 Aralık 2026**): `supabase/migrations/20261228180000_family_leave.sql`, test `test_family_leave.sql`. Ekranı Leikki (Ebeveyn) penceresi yapar. SQL ayrıca kullanıcı onayı ister.
 
 Ebeveyn, ailesinden **yalnız kendisi** ayrılır. Öteki ebeveyni çıkarma düğmesi, destek ekibi yolu ve panel işlemi **yoktur** (karar). Hesap silmeden farkı: hesap, e-posta ve şifre aynen kalır.
 

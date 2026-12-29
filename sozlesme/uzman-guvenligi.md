@@ -1,7 +1,7 @@
 # Hesap güvenliği: iki adımlı doğrulama, otomatik kilit, uzman erişim kaydı
 
-> 28 Aralık 2026, kullanıcı kararları: "Basla" (paket 2); "İki adımlı doğrulama entegre edilebilir, leikki mercek ve leikki için ancak hesap ayarlarında aktif edilme süreci olsun"; erişim kaydı: "aç". Sunucu tarafı öneri olarak hazır, **uygulanmadı**. Yayın ve SQL ayrıca kullanıcı onayı ister.
-> SQL: `supabase/proposed/20261228150000_account_mfa.sql`, `supabase/proposed/20261228160000_clinic_access_log.sql`. Testler: `test_account_mfa.sql`, `test_clinic_access_log.sql`.
+> 28 Aralık 2026, kullanıcı kararları: "Basla" (paket 2); "İki adımlı doğrulama entegre edilebilir, leikki mercek ve leikki için ancak hesap ayarlarında aktif edilme süreci olsun"; erişim kaydı: "aç". Sunucu tarafı canlıda (**uygulandı 29 Aralık 2026**). İki bayrak da kapalı; açılması ayrıca kullanıcı onayı ister.
+> SQL: `supabase/migrations/20261228150000_account_mfa.sql`, `supabase/migrations/20261228160000_clinic_access_log.sql`. Testler: `test_account_mfa.sql`, `test_clinic_access_log.sql`.
 
 | Bölüm | Leikki (ebeveyn) | Leikki Uzman (uzman) | Leikki Oyun |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Kullanıcı kararı 28 Aralık 2026: **açılacak**. Hangi uzman, hangi çocuğu
 | PDF, CSV, yazdırma, paylaşma | Uygulama işlem başlarken `clinic_access_export(link_id, 'pdf' / 'csv' / 'print' / 'share', platform)` çağırır. Bugün uygulamada PDF ve CSV düğmesi yoktur; bildirilenler yazdırma (`print`) ve ilerleme notunu kopyalamadır (`share`; tarayıcı kopyalamaya yalnız dokunma anında izin verdiği için yanıtı beklenmez) |
 
 - `platform`: `iphone`, `ipad`, `android`, `web`.
-- Bayrak `clinic_access_required` açılınca `clinic_notes`, `abc_events`, `behavior_incidents`, `behavior_none_days`, `completions`, `completion_events` ve önceki uzman kayıtları, dosya açma çağrısı olmadan **boş döner**. İzin 12 saat geçerlidir. İşlev yoksa (SQL henüz uygulanmadı) uygulama bugünkü gibi okur.
+- Bayrak `clinic_access_required` açılınca `clinic_notes`, `abc_events`, `behavior_incidents`, `behavior_none_days`, `completions`, `completion_events` ve önceki uzman kayıtları, dosya açma çağrısı olmadan **boş döner**. İzin 12 saat geçerlidir. İşlev yoksa (eski sunucu) uygulama bugünkü gibi okur.
 - **Sınırlar:** danışan listesi, özet kartları ve takvim "açma" sayılmaz; seans kayıtları (`clinic_session_records`) takvimde toplu okunduğu için bu kuralın dışındadır (değişiklikleri yazılır). Dışa aktarma cihazda olur, kaydı uygulamanın bildirimine dayanır. Örnek aile kayda girmez.
 - **Panel:** `admin_clinic_access(p_reason, p_child, p_clinician, p_days)`; yalnız owner, gerekçeyle. Bakmanın kendisi de denetim kaydına yazılır (`clinic_access.view`).
 - **Süre:** 5 yıl (`hukuk/42` satır 22'deki denetim kaydıyla aynı; `app_config` `retention.clinic_access_days`). Her gece 03.53'te temizlenir. Çocuk ya da uzman silinince satır kimlik numarasıyla kalır.

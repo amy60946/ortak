@@ -2,6 +2,8 @@
 
 > 28 Ekim 2026, kullanıcı kararı: içerikler Marketing penceresinde standart paketle hazırlanır, **her paylaşım panelde owner onayıyla** yayımlanır; paylaşım servisi **Zernio** (ücretsiz plan, 2 hesap: Instagram + TikTok; YouTube Shorts sonra ücretli 3. hesap). X şimdilik yok (her gönderi ücretli, kitle zayıf); Facebook ayrı kanal değil (Instagram'ın "Facebook'ta da paylaş" ayarı denenecek). Kurallar: `hukuk/45-pazarlama-kurallari.md` §8.
 
+> 29 Aralık 2026, kullanıcı kararı ("Ekle"): **TikTok, Buffer'ın ücretsiz planından** çıkar; Instagram ve YouTube Zernio'da kalır. Panelde tek onay. Ayrıntı: "TikTok (Buffer)". Mac kapalıyken de çıkar: sıra Buffer'da ve Zernio'da durur.
+
 ## Kim ne yapar
 
 | Kim | Ne |
@@ -120,7 +122,7 @@ Gönderici `durum` her çalıştığında `paylasim/olcum/<paket>.jsonl`'a satı
 
 ## `social` işlevi
 
-`POST https://uhelhxqgpcjemadhsifx.supabase.co/functions/v1/social` — "Verify JWT" **kapalı**. Secret: `ZERNIO_API_KEY` (Supabase → Edge Functions → Secrets). Kod ve testleri: `supabase/functions/social/index.ts`, `index.test.ts`.
+`POST https://uhelhxqgpcjemadhsifx.supabase.co/functions/v1/social` — "Verify JWT" **kapalı**. Secret: `BUFFER_API_KEY` (isteğe bağlı, TikTok) ve `ZERNIO_API_KEY` (Supabase → Edge Functions → Secrets). Kod ve testleri: `supabase/functions/social/index.ts`, `index.test.ts`.
 
 | Kim | `action` | Gövde | Döner |
 |---|---|---|---|
@@ -137,6 +139,18 @@ Gönderici `durum` her çalıştığında `paylasim/olcum/<paket>.jsonl`'a satı
 Gönderi grupları (`group`): `onay` (taslak), `duzeltme` (düzeltme istenmiş taslak), `planli`, `yayinda`, `sorun` (başarısız / kısmen başarısız).
 
 Yetki: `admin_social_check(action, ref, reason, after, dry)` (`migrations/20261028300000_admin_social.sql`, uygulandı 28 Ekim 2026): `view` her admin; `approve`, `request_changes`, `delete` yalnız owner + iki adımlı doğrulama; değişiklik servis çağrısından **önce** `admin_audit`'e (`system`, `social:<id>`) yazılır, kayıt yazılamazsa işlem yapılmaz; servis işlemi olmazsa ikinci kayıt `sonuc: 'olmadı'` düşer (28 Aralık 2026, `social` işlevi; yayınlanmadı). Panel başarıyı gönderinin kendisini yeniden okuyarak söyler. Bu veritabanında içerik ya da hesap bilgisi tutulmaz.
+
+## TikTok (Buffer)
+
+- `BUFFER_API_KEY` tanımlıysa yeni paketlerde TikTok Buffer'dan çıkar; tanımlı değilse her şey eskisi gibidir. Paket biçimi, Marketing iş akışı ve panel değişmez.
+- Kuyruk ve onay Zernio'daki taslaktır (`metadata.tiktok_servis`, `tiktok_metin`, onaydan sonra `tiktok_gonderi`). TikTok tek başına da seçilebilir: Zernio'daki kayıt o zaman taslak kalır (`tiktok_yalniz`, `tiktok_zamani`), oradan hiçbir şey çıkmaz; panelde planlı görünür. **Buffer'a onaydan önce hiçbir şey gitmez.**
+- Onayda sıra: hesap bağlı mı ve kuyruk açık mı → medya Buffer'a kopyalanır → aynı saate planlanır → Zernio planlanır. Biri olmazsa öteki geri alınır; yanıt kaybolursa gönderi Buffer'da aranır, ikinci kez açılmaz.
+- Panel ve `status`, TikTok'un gerçek durumunu, bağlantısını ve ölçümlerini Buffer'dan okur (ölçüm günde bir yenilenir). Buffer okunamazsa liste yine açılır, TikTok satırı nedeni yazar.
+- Planlı gönderi panelden silinince Buffer'daki de silinir. TikTok'ta yayındaysa silme durur.
+- Hesap satırları (29 Aralık 2026): panel her açılışta Zernio'dan Instagram ve YouTube hesabının anahtarını ve paylaşım iznini platforma sordurur; geçersizse satır "yeniden bağla" der.
+- Farklar: özel kapak görseli TikTok'a gitmez (Buffer yalnız videodan kare seçtirir); yorum, düet ve görünürlük ayarı Buffer'dan verilemez, hesabın kendi ayarı geçerlidir.
+- Ücretsiz plan sınırları (Buffer belgeleri, 29 Aralık 2026): 3 kanal, kanal başına aynı anda 10 planlı gönderi, 1 anahtar, 15 dakikada 150, günde 600, 30 günde kanal başına 1.000 istek. Panelin her açılışı 2–3 istektir.
+- Denendi: sorguların hepsi Buffer'ın yayımladığı şemaya göre geçerli; akış sahte servisle testli. **Gerçek hesapta denenmedi.**
 
 ## Kurulum (kullanıcı)
 
