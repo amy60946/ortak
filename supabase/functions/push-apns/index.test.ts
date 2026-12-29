@@ -76,7 +76,7 @@ const call = async (nid: unknown, secret = SECRET) => (await handler(new Request
   method: 'POST', headers: { 'x-push-secret': secret }, body: JSON.stringify({ notification_id: nid }) }))).json();
 const to = () => state.sent.map((s) => s.token);
 
-test('ebeveyn: yalnız kendi Moyo cihazlarına (iPhone ve Android) gider; başka kişiye ve başka uygulamaya gitmez', async () => {
+test('ebeveyn: yalnız kendi Leikki cihazlarına (iPhone ve Android) gider; başka kişiye ve başka uygulamaya gitmez', async () => {
   const n = world({}, [[HEX('a'), 'u1', 'parent'], ['android-1', 'u1', 'parent', 'android'], [HEX('b'), 'u2', 'parent'], [HEX('c'), 'u1', 'clinic'], ['ExponentPushToken[x]', 'u1', 'parent']]);
   assert.deepEqual(await call(n.id), { sent: 2 });
   assert.deepEqual(to(), [HEX('a'), 'android-1']);
@@ -91,6 +91,18 @@ test('uzman: Mercek kimliğiyle ve çocuğun kimliğiyle gider', async () => {
   await call(n.id);
   assert.equal(state.sent[0].topic, 'com.clinicapp.uzman');
   assert.deepEqual([state.sent[0].body.body.child_id, state.sent[0].body.child_id], ['c1', 'c1'], 'dokununca doğru danışan açılır');
+});
+test('uzman, davranış kaydı: iPhone ve Android bildiriminde davranış, şiddet ve ad yazmaz; dokununca doğru danışan açılır', async () => {
+  for (const [kind, title, body] of [['abc_event', 'Yeni davranış kaydı: Nazlı', 'Şiddet 4/5 · 🎤 sesli kayıt'],
+    ['behavior_incident', 'Yeni davranış olayı: Kardeşine vurma', 'Ayşe yeni bir davranış olayı bildirdi.']]) {
+    const n = world({ app: 'clinic', kind, title, body, child_id: 'c1', data: { incident_id: 'i1' } }, [[HEX('c'), 'u1', 'clinic'], ['android-2', 'u1', 'clinic', 'android']]);
+    assert.deepEqual(await call(n.id), { sent: 2 });
+    assert.deepEqual(state.sent[0].body.aps.alert, { title: 'Yeni davranış kaydı', body: 'Ayrıntısı uygulamada.' });
+    assert.deepEqual(state.sent[1].body.notification, state.sent[0].body.aps.alert);
+    assert.doesNotMatch(JSON.stringify(state.sent), /Nazlı|Kardeşine|Ayşe|Şiddet/);
+    assert.equal(state.sent[0].body.child_id, 'c1');
+    assert.equal(n.title, title, 'uygulamadaki listenin metni değişmez');
+  }
 });
 test('aynı bildirim ikinci kez, 10 dakikadan eski ya da yalnız uygulama içi olan gönderilmez', async () => {
   let n = world({}, [[HEX('a'), 'u1', 'parent']]);

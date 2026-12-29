@@ -148,6 +148,9 @@ async function send(host: string, token: string, topic: string, payload: unknown
   return { ok: r.ok, status: r.status, reason };
 }
 
+// Metni telefona genel giden uzman bildirimleri
+const BEHAVIOR = new Set(['abc_event', 'behavior_incident']);
+
 // Sabit sürede karşılaştırma
 function same(a: string, b: string): boolean {
   const x = new TextEncoder().encode(a);
@@ -203,8 +206,11 @@ Deno.serve(async (req) => {
   // child_id sütunu da gider: telefondan dokununca uygulama listedeki gibi doğru çocuğu açar (invite_child_updated yalnız sütunda taşır)
   const data = child ? { kind: n.kind, notification_id: n.id } :
     { ...(n.child_id ? { child_id: n.child_id } : {}), ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
-  // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Moyo Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
-  const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } : { title: n.title, body: n.body };
+  // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Leikki Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
+  // Uzmana giden davranış bildiriminde davranışın adı, şiddeti, çocuğun ve ebeveynin adı telefona gitmez: kilit ekranında görünür, Apple ve
+  // Google üzerinden geçer (hukuk/00-olgular.md "Bildirim metinleri"; Apple 4.5.4). Uygulamadaki bildirim listesi ayrıntıyı göstermeye devam eder.
+  const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } :
+    n.app === 'clinic' && BEHAVIOR.has(n.kind) ? { title: 'Yeni davranış kaydı', body: 'Ayrıntısı uygulamada.' } : { title: n.title, body: n.body };
   // expo-notifications veriyi "body" alanından okur; Unity için üst düzeyde de var
   // Hatırlatmada rozet alanı gönderilmez: satır okunmuş yazılır, sayı eklemez; okunmamış haberin rozetini de silmez (badge: 0 silerdi)
   const aps = reminder ? { alert, sound: 'default' } : { alert, sound: 'default', badge: child ? 1 : (count ?? 0) };
