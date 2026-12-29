@@ -114,7 +114,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 
 5.1. Hizmet sağlayıcılarımızın sunucuları yurt dışında bulunabilir (madde 4.5'teki "Konum" sütunu). Aktarımın amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Veritabanımızın bulunduğu bölge: Frankfurt, Almanya; AB bölgesi.
 
-5.2. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanır, standart sözleşmeyi imzadan sonra 5 iş günü içinde Kurul'a bildiririz. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
+5.2. Aktarımda her sağlayıcının veri işleme sözleşmesindeki güvencelere dayanırız; sözleşmelerin bağlantıları Hizmet Sağlayıcılar listesindedir. Aktarılan ülke için Kurul'un yeterlilik kararı ya da sağlayıcıyla imzalanmış Kurul standart sözleşmesi bulunduğunda ona dayanırız. Google ya da Apple ile girmeyi seçtiğinizde giriş, sizin o şirketteki hesabınızla ve o şirketin koşullarıyla yapılır; bu adımda verinizi biz aktarmayız, o şirket bize yalnız giriş bilgilerini (ad, e-posta, hesap kimliği; Google ayrıca profil fotoğrafı adresini, onu kullanmayız) iletir.
 
 ## 6. Kimliğiniz ve unvanınız
 
