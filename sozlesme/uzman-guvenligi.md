@@ -18,7 +18,7 @@ Kullanıcı Hesap › Güvenlik'ten **kendisi açar**. Açan kişi yeni girişte
 **Kural sunucudadır** ve kişinin kendi doğrulamasına bağlıdır: doğrulanmış kaydı olan hesabın ikinci adımı geçmemiş oturumunda
 - uzman için `my_clinic_id()` boş döner, `clinic_link_visible()` kapalıdır: danışan, not, davet, takvim, mesaj, ses dosyası okunamaz, yazılamaz; uzman bilgisi değişmez, başka kliniğin ekibine katılınamaz;
 - ebeveyn için `my_family_id()` ve `my_any_family_id()` boş döner: çocuk, rutin, davranış kaydı, uzman paylaşımı, fotoğraf okunamaz, yazılamaz; başka aileye katılma, aileden ayrılma ve profil değişikliği de kapalıdır;
-- ikisinde de bildirimler okunmaz, veri indirilemez, hesap silinemez.
+- ikisinde de bildirimler okunmaz, silinmez, okundu yapılmaz, veri indirilemez, hesap silinemez.
 
 Doğrulaması olmayan hesap, aynı ailedeki öteki ebeveyn ve çocuğun cihazı etkilenmez. Uygulamadaki ekran yalnız yol gösterir.
 

@@ -169,9 +169,9 @@ end $$;
 revoke execute on function public.child_recommendation_profile(uuid) from public, anon;
 grant execute on function public.child_recommendation_profile(uuid) to authenticated;
 
--- Bildirim metni çocuğun adını taşıyabilir (Leikki ve Leikki Uzman)
+-- Bildirim metni çocuğun adını taşıyabilir (Leikki ve Leikki Uzman). Okuma gibi silme ve okundu yapma da kapalı ("for all")
 drop policy if exists "bildirim: ikinci adım" on public.notifications;
-create policy "bildirim: ikinci adım" on public.notifications as restrictive for select to authenticated
+create policy "bildirim: ikinci adım" on public.notifications as restrictive for all to authenticated
   using ((select public.account_mfa_ok()));
 
 -- Kendi profilini değiştirme, başka aileye (join_family) ve başka kliniğe (clinic_join_team) katılma kişinin kendi satırından geçer
