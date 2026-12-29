@@ -162,6 +162,10 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `code_attempts` | K13 | |
 | `traffic_log` | K13 | yer sağlayıcı trafik kaydı (5651 md. 5/3): Moyo ve Moyo Oyun açılışı ile aile mesajı için IP, zaman, işlem türü; içerik yok; 1 yıl; hukuki sebep md. 5/2-ç (öneri `migrations/20261222110000_traffic_log.sql`) |
 | `admin_audit` | K13 | |
+| `clinic_access_log` | K13 | uzmanın çocuk kaydını açması, değiştirmesi, dışa aktarması: uzman, klinik, bağ ve çocuk kimlik numarası, saat, işlem, bölüm, cihaz türü; ad ve metin yok; 5 yıl (öneri 28 Aralık 2026, `20261228160000`, uygulanmadı) |
+| `clinic_open_grants` | K13 | açılan danışan dosyasının 12 saatlik okuma izni; 7 gün sonra silinir (aynı öneri) |
+| `account_mfa_recovery` | K13 | iki adımlı doğrulamayı açan uzman ya da ebeveynin kurtarma kodlarının özeti (kodun kendisi saklanmaz); doğrulama kapatılınca ya da hesapla birlikte silinir (öneri 28 Aralık 2026, `20261228150000`, uygulanmadı) |
+| `deleted_ledger` | K13 | silinen hesabın, çocuğun, ailenin ve kliniğin rastgele kimlik numarası ve saati; yedekten dönülürse yeniden silmek için; 30 gün (öneri 28 Aralık 2026, `20261228170000`, uygulanmadı) |
 | `user_flags` | K13 | |
 | `legal_acceptances` | K14 | rastgele kimlik, e-posta/ad yok |
 | `marketing_consents` | K14 | tanıtım e-postası izni defteri: açma / kapatma, zaman, o anki e-posta adresi, gösterilen metnin sürümü, yer, platform; hesapla birlikte silinir; uygulandı 23 Aralık 2026, `migrations/20261223140000`, bayrak `marketing_consent` kapalı |

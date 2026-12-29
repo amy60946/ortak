@@ -295,6 +295,7 @@ ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{stat
 | Posta | çocuk → ebeveynler / ebeveyn → çocuk | `message` | parent / child |
 | Çocuğun cihazı koda bağlandı | Oyun → ebeveynler | `device_linked` | parent |
 | İkinci ebeveyn aileye katıldı | ParentApp → diğer ebeveynler | `parent_joined` | parent |
+| Ebeveyn aileden ayrıldı (öneri 28 Aralık 2026, uygulanmadı; `aileden-ayrilma.md`) | ParentApp → kalan ebeveynler | `parent_left` | parent |
 | Aile çocuk(lar)ı uzmanla paylaştı (aynı anda paylaşılanlar **tek** bildirimde, adlarıyla) | ParentApp → sorumlu uzman (yoksa kliniğin uzmanları) | `clinic_shared` | clinic |
 | Paylaşım durduruldu | aile durdurduysa → uzman; uzman durdurduysa → ebeveynler | `clinic_revoked` | clinic / parent |
 | Uzman görev önerdi | ClinicApp → ebeveynler | `clinic_suggestion` | parent |
@@ -394,6 +395,8 @@ ClinicApp olayları (7 Aralık 2026; kullanıcının 03&06-12 listesi, önizleme
 ClinicApp olayları (7 Aralık 2026; yeni görünüm: çekmece, yan panel, açılış, görünüm ayarı, takvim görünümleri; çalışma dalında): `drawer.open`, `drawer.go` (`to`: clients / calendar / library / settings / client / sample / invites / invite / help / search; yan panelde de aynı olay), `drawer.quick` (`open`; "Hızlı erişim" daraltıldı / açıldı), `panel.toggle` (`open`; web yan paneli), `launch.open` (`to`: client / clients / sample; uygulama açılışında gidilen yer), `invite.drawer` (çekmecedeki "+"; `invite.header` Danışanlar başlığındaki düğme, 1 Aralık), `starter.invite`, `starter.tour` (danışanı olmayan hesapta örnek aile kartı), `settings.appearance` (`mode`: system / light / dark), `settings.accounts` (Hesap'ta hesap seçici), `calendar.view` (`view`: list / day / multi / month / week; `wide`). `tabbar.switch` artık gönderilmez (alt ana menü kalktı). Hiçbirinde ad, e-posta ya da danışan kimliği yok.
 
 ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu indirme bağlantısı paylaşım menüsüyle), `device.download_here` ("Bu cihaza indir"), `device.code_qr` (giriş kodunun QR'ı açıldı), `device.more` (bağlı çocukta "Başka bir cihaza da kur"), `settings.password` (şifre değişti), `settings.feedback` (Aile › Hesap › Geri bildirim gönder; destek sayfası açıldı, 15 Aralık 2026).
+
+ClinicApp olayları (28 Aralık 2026; hesap güvenliği, `uzman-guvenligi.md`; kod, şifre ve kişisel veri yazılmaz): `mfa.setup` (kurulum bitti), `mfa.code` (girişte kod geçti), `mfa.recover` (kurtarma koduyla kapatıldı), `mfa.add` / `mfa.remove` (doğrulama uygulaması eklendi / kaldırıldı; `mfa.*` olayları ParentApp'te de aynı adla), `lock.on` / `lock.off` (kilitlendi / açıldı), `lock.shared` (`on`: "Bu cihazı başkaları da kullanıyor").
 
 ### 9.1 Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
 

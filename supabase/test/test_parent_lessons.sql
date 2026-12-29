@@ -111,6 +111,7 @@ select tst.check((public.family_lessons() ->> 'week_stones')::int = least(3, ext
   'bu haftanın taşı = min(3, haftanın geçen günü)');
 -- geri al: hafta yeniden hesaplanır
 select public.parent_lesson_practice('ovgu', public.tr_today(), false);
+select pg_sleep(0.003);
 select tst.check(tst.weeks_ok(auth.uid()), 'geri alınca hafta yeniden hesaplandı');
 select public.parent_lesson_practice('ovgu', public.tr_today(), true);
 select tst.check(tst.weeks_ok(auth.uid()), 'yeniden işaret');

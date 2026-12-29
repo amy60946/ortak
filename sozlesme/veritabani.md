@@ -1332,3 +1332,20 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | Bekleme listesi, hedef davranış bildirimi | Aynı anda gelen iki işlem birbirini görür. |
 | `admin_support_reply` | Gitmiş yanıt yinelenince `status` gerçek durumu döner; kapatma isteği yalnız talep `answered` ise ve kişi o iletiden sonra yazmadıysa yerine gelir. Veri kopyası taşıyan ileti konuşmadan yeniden gönderilmez, onay kartından gönderilir. |
 | `admin_funnel_stages` | Adımda `passed` (geçen sayısı); çocuk hunisinde yalnız oran (`pass`). |
+
+## 57. İki adımlı doğrulama (isteğe bağlı) ve uzman erişim kaydı (öneri 28 Aralık 2026, uygulanmadı; testler `test_account_mfa.sql`, `test_clinic_access_log.sql`)
+
+Davranış, ekran sırası ve açma adımları `uzman-guvenligi.md`. Burada yalnız veritabanı tarafı.
+
+- **`proposed/20261228150000_account_mfa.sql`**: doğrulanmış TOTP kaydı olan hesabın aal1 oturumunda `my_clinic_id()`, `clinic_link_visible(link)`, `my_family_id()`, `my_any_family_id()` (ebeveyn dalı) kapalıdır (`account_mfa_ok()`; bayrak `account_mfa`, kapalı). `clinic_calendar_feeds` ve `notifications` için kısıtlayıcı okuma kuralı; `profiles` güncelleme, `app_events` `kvkk.data_export` ve `auth.users` silme tetikleyicileri (`mfa_required`). Tablo `account_mfa_recovery` istemciye kapalı.
+- **`proposed/20261228160000_clinic_access_log.sql`**: `clinic_access_log` (yalnız ekleme; değiştirme ve silme tetikleyiciyle engelli), `clinic_open_grants`. On bir klinik tablosunda `erisim_kaydi_insert / update / delete` tetikleyicileri. `clinic_notes`, `abc_events`, `behavior_incidents`, `behavior_none_days`, `completions`, `completion_events` için kısıtlayıcı "uzman: önce dosya açılır" kuralı ve `clinic_inherited_records` denetimi (bayrak `clinic_access_required`, kapalı).
+- **Yeni ebeveyn işlevi yazarken:** aile verisi `my_family_id()` ile okunur; `profiles`'tan `auth.uid()` ile doğrudan aile kimliği alan işlev ikinci adımı atlar, `account_mfa_require()` çağırır.
+- **Yeni klinik işlevi yazarken:** çocuk verisi veren her işlev `clinician_access()`, `clinic_link_visible()` ya da `my_clinic_id()` üzerinden geçer; doğrudan `clinician_id = auth.uid()` ile çocuk verisi okunmaz (ikinci adımı atlar). Yeni ayrıntı tablosuna "uzman: önce dosya açılır" kuralı ve değişiklik tetikleyicisi eklenir.
+
+## 58. Silinenler listesi ve yedekten dönme (öneri 28 Aralık 2026, uygulanmadı; test `test_deleted_ledger.sql`)
+
+`proposed/20261228170000_deleted_ledger.sql`: hesap (`auth.users`), çocuk, aile ve klinik silinince rastgele kimlik numarası `deleted_ledger`'a yazılır (en çok 30 gün; `hukuk/42` "İmha kaydı" sözü). `deleted_ledger_export()` ve `deleted_replay(liste)` yalnız SQL Editor'den. Dışa alınan her satır özgün silme saatini taşır (`{kind, id, at}`); yeniden silerken `deleted_replay` bu saati `leikki.kept_deleted_at` ayarıyla tetikleyicilere verir, böylece bu listenin ve uzmanın 30 gün salt okunur kayıtlarının (`akislar.md` 37) süresi dönüş gününden değil ilk silmeden sayılır. Türü, kimliği ya da saati eksik satır varsa hiçbir şey silinmez. Aile ve klinik satırı yeniden silinmez, yalnız kanıttır: yedekte tek ebeveyn (tek uzman) görünen hesabın ailesi (kliniği) listede yoksa hesap silinmez, `bakilacak` içinde döner. Sonuç `{hesap, cocuk, kalan, bakilacak}`. Silme, liste yazılamasa da sürer; iz `retention_runs` içinde `29b_deleted_ledger_hata` olarak kalır. Adımlar ve prova `yerel/yedekten-donme.md`, araç `tools/yedek-denemesi/`.
+
+## 59. Aileden ayrılma (öneri 28 Aralık 2026, uygulanmadı; test `test_family_leave.sql`)
+
+`proposed/20261228180000_family_leave.sql`: `family_leave()` → `{family_id}`; giriş yapmış ebeveyn. Ret ipuçları `last_parent`, `mfa_required`. Kural ve ekran `aileden-ayrilma.md`. Aynı dosya `join_family` işlevine kişisel kayıtların taşınmasını, `intake_answers_guard` koruyucusuna kişinin kendi yanıtının yeni ailesine geçebilmesini, `account_delete_of(uuid)` işlevine `families` satır kilidi ekler; bu işlevi yeniden tanımlayan her öneri kilit satırını korur (test denetler).
