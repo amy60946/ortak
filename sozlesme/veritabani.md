@@ -1271,7 +1271,7 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 | `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
 | `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |
 
-## 57. Derin inceleme düzeltmeleri (öneri, 28 Aralık 2026; uygulanmadı)
+## 61. Derin inceleme düzeltmeleri (öneri, 28 Aralık 2026; uygulanmadı)
 
 Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge Function'lar ilgili SQL'den **sonra** yayınlanır.
 
@@ -1350,7 +1350,7 @@ Davranış, ekran sırası ve açma adımları `uzman-guvenligi.md`. Burada yaln
 
 `proposed/20261228180000_family_leave.sql`: `family_leave()` → `{family_id}`; giriş yapmış ebeveyn. Ret ipuçları `last_parent`, `mfa_required`. Kural ve ekran `aileden-ayrilma.md`. Aynı dosya `join_family` işlevine kişisel kayıtların taşınmasını, `intake_answers_guard` koruyucusuna kişinin kendi yanıtının yeni ailesine geçebilmesini, `account_delete_of(uuid)` işlevine `families` satır kilidi ekler; bu işlevi yeniden tanımlayan her öneri kilit satırını korur (test denetler).
 
-## 57. Uzman kayıtları 30 gün salt okunur (ÖNERİ, 28 Aralık 2026; `proposed/20261228190000_clinic_kept_records.sql`; test `test_clinic_kept.sql`; akış `akislar.md` 37)
+## 60. Uzman kayıtları 30 gün salt okunur (ÖNERİ, 28 Aralık 2026; `proposed/20261228190000_clinic_kept_records.sql`; test `test_clinic_kept.sql`; akış `akislar.md` 37)
 
 | Tablo | Ne | Ebeveyn | Uzman |
 |---|---|---|---|
