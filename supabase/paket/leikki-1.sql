@@ -2805,9 +2805,9 @@ end $$;
 revoke execute on function public.child_recommendation_profile(uuid) from public, anon;
 grant execute on function public.child_recommendation_profile(uuid) to authenticated;
 
--- Bildirim metni çocuğun adını taşıyabilir (Leikki ve Leikki Uzman)
+-- Bildirim metni çocuğun adını taşıyabilir (Leikki ve Leikki Uzman). Okuma gibi silme ve okundu yapma da kapalı ("for all")
 drop policy if exists "bildirim: ikinci adım" on public.notifications;
-create policy "bildirim: ikinci adım" on public.notifications as restrictive for select to authenticated
+create policy "bildirim: ikinci adım" on public.notifications as restrictive for all to authenticated
   using ((select public.account_mfa_ok()));
 
 -- Kendi profilini değiştirme, başka aileye (join_family) ve başka kliniğe (clinic_join_team) katılma kişinin kendi satırından geçer
@@ -2822,6 +2822,34 @@ drop trigger if exists account_mfa_profile_guard on public.profiles;
 create trigger account_mfa_profile_guard before update on public.profiles for each row execute function public.account_mfa_profile_guard();
 drop trigger if exists account_mfa_profile_guard on public.clinicians;
 create trigger account_mfa_profile_guard before update on public.clinicians for each row execute function public.account_mfa_profile_guard();
+
+-- Ekip üyeliği, ekip isteği ve uzmanın kişisel kodu: kişi bunları kendi hesabıyla (auth.uid()) yazar, klinik kapısından geçmez.
+-- Koruma tabloda durur; sonradan eklenen işlevi de kapsar. Sunucu işi (auth.uid() boş) ve kayıt etkilenmez.
+create or replace function public.account_mfa_row_guard()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is not null then perform public.account_mfa_require(); end if;
+  return new;
+end $$;
+revoke execute on function public.account_mfa_row_guard() from public, anon, authenticated;
+do $$ declare t text; begin
+  foreach t in array array['clinic_members', 'clinic_member_requests', 'clinician_codes'] loop
+    execute format('drop trigger if exists account_mfa_row_guard on public.%I', t);
+    execute format('create trigger account_mfa_row_guard before insert or update on public.%I for each row execute function public.account_mfa_row_guard()', t);
+  end loop;
+end $$;
+
+-- "Hepsini okundu yap" satır kuralını atlar (security definer): ikinci adım koşulu gövdede, hata yerine 0 döner
+create or replace function public.mark_notifications_read(p_ids bigint[] default null)
+returns integer language sql security definer set search_path = '' as $$
+  with u as (
+    update public.notifications set read_at = now()
+     where user_id = auth.uid() and read_at is null and (p_ids is null or id = any (p_ids)) and public.account_mfa_ok()
+    returning 1)
+  select count(*)::integer from u
+$$;
+revoke execute on function public.mark_notifications_read(bigint[]) from public, anon;
+grant execute on function public.mark_notifications_read(bigint[]) to authenticated;
 
 -- Veri indirme (ebeveynde çocuk kayıtlarını içerir): günlük sayaç satırı yazılırken denetlenir, işlevin gövdesi değişmez
 create or replace function public.account_mfa_export_guard()
