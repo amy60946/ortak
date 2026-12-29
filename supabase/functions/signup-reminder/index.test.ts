@@ -84,5 +84,5 @@ test('yetki ve açma anahtarı: kapalıyken veritabanından kayıt alınmaz', as
 
 test('gönderildi kaydı yazılamazsa yanıt başarısız sayılır (sağlık denetimi görsün)', async () => {
   const c = fake([row()], { doneFails: true });
-  assert.equal((await handle(new Request('https://x', { method: 'POST', headers: { 'x-push-secret': 'gizli-anahtar-0123456789' } }), 'gizli-anahtar-0123456789', '1', async () => c.d)).status, 502);
+  assert.equal((await handle(new Request('https://x', { method: 'POST', headers: { 'x-push-secret': 'deneme-deneme-deneme-deneme' } }), 'deneme-deneme-deneme-deneme', '1', async () => c.d)).status, 502);
 });

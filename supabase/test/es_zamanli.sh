@@ -17,7 +17,7 @@ yaris() {
 }
 slot="(select v::timestamptz from tst.kv where k = 'slot')"
 yaris 'aynı saat iki aileye verilmez' 02 "select public.family_book_slot(tst.u(22), $slot)" 03 "select public.family_book_slot(tst.u(23), $slot)" \
-  "select count(*) from public.clinic_sessions where status = 'planned'" 1
+  "select count(*) from public.clinic_sessions where status = 'planned' and starts_at = $slot" 1
 yaris 'Güneş Taşı bir kez harcanır' 02 "select public.give_reward(tst.u(12), tst.u(30))" 02 "select public.give_reward(tst.u(12), tst.u(30))" \
   "select public.stone_balance(tst.u(12))" 3
 yaris 'teklifin ikinci yanıtı birincisini ezmez' 02 "select public.family_offer_respond(tst.u(40), true)" 02 "select public.family_offer_respond(tst.u(40), false)" \

@@ -103,5 +103,5 @@ test('bir kaydın yazılamaması ötekileri durdurmaz; yanıt başarısız sayı
   const done = d.done; d.done = async (id, s) => { if (id === 'n1') throw new Error('db'); return done(id, s); };
   assert.deepEqual(await run(d, NOW, false), { sent: 2, skipped: 0, failed: 0, unrecorded: 1 });
   assert.deepEqual([log.mails.map((m) => m.id), log.done], [['yenileme-n1', 'yenileme-n2'], [['n2', true]]]);
-  assert.equal((await handle(new Request('https://x', { method: 'POST', headers: { 'x-push-secret': 'gizli-anahtar-0123456789' } }), 'gizli-anahtar-0123456789', '1', async () => d, NOW)).status, 502);
+  assert.equal((await handle(new Request('https://x', { method: 'POST', headers: { 'x-push-secret': 'deneme-deneme-deneme-deneme' } }), 'deneme-deneme-deneme-deneme', '1', async () => d, NOW)).status, 502);
 });
