@@ -1368,3 +1368,6 @@ RLS açık, istemciye politika yok.
 | `clinic_kept_prune()` | `pg_cron` `clinic-kept-prune` 15 dakikada bir: süresi dolanı siler; bildirimden ayrı işlem | [S] |
 | `clinic_kept_notice_take(p_limit)`, `clinic_kept_notice_done(p_notice, p_sent)` | `kept-notice` işlevi (service_role) | [S] |
 
+## 61. Paylaşım kaydı (öneri: `proposed/20261229200000_social_posts.sql`; test `test_social_posts.sql`; akış `paylasim.md` "Buffer")
+
+`social_posts` (`id`, `rev`, `status` draft / planning / scheduled, `post` jsonb, `created_at`) ve herkese açık okunan `social-media` kovası. Yalnız `social` Edge Function'ı sunucu anahtarıyla kullanır; uygulamalar ve panel doğrudan erişemez. Aile, çocuk ya da uzman verisi içermez.
