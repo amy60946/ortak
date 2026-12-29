@@ -31,7 +31,7 @@ Claude'da bütün pencereler **Island Game** projesinin altında açılır (GitH
 | `sozlesme/rapor.md` | Moyo Mercek raporları: Davranış trendi (R1) ve Seans öncesi hazırlık (R2): veri, hesap, kural cümleleri, PDF, aile sürümü, aşamalar. |
 | `sozlesme/uzman-guvenligi.md` | Hesap güvenliği: isteğe bağlı iki adımlı doğrulama (Leikki ve Leikki Uzman), Leikki Uzman'da otomatik kilit ve uzman erişim kaydı, kurtarma, açma sırası. |
 | `sozlesme/aileden-ayrilma.md` | Ebeveynin aileden kendisinin ayrılması: kural, `family_leave()`, ekran ve metinler. |
-| `sozlesme/paylasim.md` | Sosyal medya paylaşımı: Marketing paketi → panelde owner onayı → paylaşım servisi (Zernio). |
+| `sozlesme/paylasim.md` | Sosyal medya paylaşımı: Marketing paketi → panelde owner onayı → paylaşım servisi (Buffer; öteki hesaplar Zernio). |
 | `DURUM.md` | Ortak karar ve değişiklik günlüğü (en yeni üstte). |
 | `yerel/` | Pencereleri kullanıcının bilgisayarında kurma: adımlar, kurulum betikleri (`kur.sh`, `kur.ps1`), pencere `CLAUDE.md` şablonları, yerel kurallar. Yedekten geri dönme: `yerel/yedekten-donme.md` (prova aracı `tools/yedek-denemesi/`). |
 
