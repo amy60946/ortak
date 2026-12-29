@@ -1,4 +1,4 @@
--- Uzman erişim kaydı (proposed/20261228160000_clinic_access_log.sql)
+-- Uzman erişim kaydı (migrations/20261228160000_clinic_access_log.sql)
 \set ON_ERROR_STOP on
 
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

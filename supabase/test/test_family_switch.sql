@@ -1,5 +1,5 @@
 -- Aileden ayrılan ya da davet koduyla başka aileye geçen ebeveyn: geride kalan aile kapanır, veri dökümünde eski ailenin kaydı olmaz
--- (proposed/20261228180000_family_leave.sql; bağımsız okuma bulguları, 29 Aralık 2026).
+-- (migrations/20261228180000_family_leave.sql; bağımsız okuma bulguları, 29 Aralık 2026).
 \set ON_ERROR_STOP on
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;

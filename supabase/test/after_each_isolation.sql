@@ -50,7 +50,7 @@ begin
   raise notice 'yalıtım: % dolu tablo denetlendi', denetlenen;
 end $$;
 
--- Hızlı liste ile satır satır kural aynı kişiyi görür (proposed/20261227230000_rls_speed.sql): her uzman × her kliniği, her çocuk cihazı
+-- Hızlı liste ile satır satır kural aynı kişiyi görür (migrations/20261227230000_rls_speed.sql): her uzman × her kliniği, her çocuk cihazı
 do $$
 declare k record; hata text := ''; say integer := 0;
 begin
