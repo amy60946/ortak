@@ -553,3 +553,143 @@ test('onaydan sonra "olmadı" durumundaki gönderi ve önceki düzeltme notu ba�
   s.deps.zernio = async (m, p, b, h) => { const x = await real(m, p, b, h); if (m === 'PUT') { s.z.posts.get(r.body.id).status = 'failed'; return { status: 502, data: {} }; } return x; };
   assert.equal((await s.admin(ap)).status, 502);
 });
+
+// --- TikTok Buffer'dan (29 Aralık 2026): sahte Buffer, gerçek akış ---
+function fakeBuffer() {
+  const s = { posts: new Map<string, any>(), calls: [] as string[], uploads: [] as string[], channel: { id: 'ch1', name: 'leikki', service: 'tiktok', isDisconnected: false, isLocked: false, isQueuePaused: false } as any,
+              fail: null as null | string, lost: false, status: 'ready', polls: ['ready'], limit: false, naps: 0 };
+  let n = 0;
+  const data = (d: unknown) => ({ status: 200, data: { data: d } });
+  const buffer: Deps['buffer'] = {
+    sleep: async () => { s.naps++; },
+    upload: async (url) => { s.uploads.push(url); return { status: 200, data: { id: `as${s.uploads.length}`, status: s.status } }; },
+    gql: async (q, v: any) => {
+      const op = /organizations/.test(q) ? 'account' : /channels\(/.test(q) ? 'channels' : /createPost/.test(q) ? 'create' : /deletePost/.test(q) ? 'delete' : /assets\(input/.test(q) ? 'assets' : 'posts';
+      s.calls.push(op);
+      if (s.fail === op) return { status: 429, data: {} };
+      if (op === 'account') return data({ account: { organizations: [{ id: 'org1' }] } });
+      if (op === 'channels') return data({ channels: s.channel ? [{ id: 'x', service: 'threads' }, s.channel] : [] });
+      if (op === 'assets') return data({ assets: { edges: [{ node: { id: v.i.ids[0], status: s.polls.shift() ?? 'processing' } }] } });
+      if (op === 'delete') { s.posts.delete(v.i.id); return data({ deletePost: { id: v.i.id } }); }
+      if (op === 'create') {
+        if (s.limit) return data({ createPost: { __typename: 'LimitReachedError', message: 'limit' } });
+        const p = { id: `b${++n}`, status: 'scheduled', ...v.i };
+        s.posts.set(p.id, p);
+        if (s.lost) throw new Error('ağ');
+        return data({ createPost: { post: p } });
+      }
+      const f = v.i.filter;
+      return data({ posts: { edges: [...s.posts.values()].filter((p) => (!f.status || f.status.includes(p.status)) && (!f.dueAt || p.dueAt === f.dueAt.start)).map((node) => ({ node })) } });
+    },
+  };
+  return { ...s, s, buffer };
+}
+async function withB() {
+  const x = await setup();
+  const f = fakeBuffer();
+  x.deps.buffer = f.buffer;
+  x.z.accounts.splice(1, 1);                       // TikTok artık Zernio'da değil
+  x.z.accounts.find((a) => a.platform === 'youtube')!.needsReconnection = false;
+  const sub = await x.gh({ action: 'submit', paket: good() });
+  const ap = (over = {}) => x.admin({ action: 'approve', id: sub.body.id, reason: 'Kurallara uygun', scheduledFor: '2026-10-30T20:00:00+03:00', platforms: ['instagram', 'tiktok', 'youtube'],
+    captions: { instagram: 'IG', tiktok: 'TT', youtube: 'YT' }, yapay_zeka: true, ...over });
+  const view = async () => (await x.admin({ action: 'overview' })).body;
+  return { ...x, f: f.s, sub, ap, view, post: () => x.z.posts.get(sub.body.id) };
+}
+
+test('Buffer: taslakta TikTok görünür ama Buffer\'a onaydan önce hiçbir şey gitmez', async () => {
+  const x = await withB();
+  assert.equal(x.sub.status, 200);
+  assert.deepEqual(x.post().platforms.map((p: any) => p.platform), ['instagram', 'youtube']);
+  assert.ok(!x.f.calls.includes('create') && x.f.uploads.length === 0);
+  const o = await x.view();
+  assert.equal(o.posts[0].group, 'onay');
+  assert.equal(o.posts[0].platforms.find((p: any) => p.platform === 'tiktok').caption, 'TikTok metni');
+  assert.deepEqual(o.accounts.filter((a: any) => a.platform === 'tiktok'), [{ platform: 'tiktok', username: 'leikki', ok: true, reconnect: false }]);
+});
+
+test('Buffer: onayda ikisi aynı saate planlanır, etiketler doğru', async () => {
+  const x = await withB();
+  const r = await x.ap();
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const [b] = [...x.f.posts.values()];
+  assert.equal(b.dueAt, '2026-10-30T17:00:00.000Z');
+  assert.equal(Date.parse(x.post().scheduledFor), Date.parse(b.dueAt));
+  assert.equal(b.text, 'TT'); assert.equal(b.schedulingType, 'automatic'); assert.equal(b.mode, 'customScheduled');
+  assert.deepEqual(b.metadata.tiktok, { isAiGenerated: true, isBrandOrganic: false });
+  assert.deepEqual(b.assets, [{ video: { id: 'as1' } }]);
+  assert.equal(x.post().metadata.tiktok_gonderi, b.id);
+});
+
+test('Buffer: owner TikTok\'u çıkarırsa Buffer\'a gidilmez; yalnız TikTok seçilemez', async () => {
+  const x = await withB();
+  const only = await x.ap({ platforms: ['tiktok'] });
+  assert.equal(only.status, 400); assert.match(only.body.error, /tek başına/);
+  assert.equal((await x.ap({ platforms: ['instagram'] })).status, 200);
+  assert.equal(x.f.posts.size, 0);
+  assert.ok(!('tiktok_servis' in x.post().metadata));
+  assert.ok(!(await x.view()).posts[0].platforms.some((p: any) => p.platform === 'tiktok'));
+});
+
+test('Buffer: biri planlanamazsa öteki de çıkmaz', async () => {
+  const a = await withB(); a.f.limit = true;       // Buffer reddetti
+  assert.equal((await a.ap()).status, 400);
+  assert.equal(a.post().status, 'draft');
+  const b = await withB();                          // Zernio reddetti
+  const old = b.deps.zernio;
+  b.deps.zernio = async (m, p, body, h) => (m === 'PUT' ? { status: 400, data: { error: 'olmaz' } } : old(m, p, body, h));
+  assert.equal((await b.ap()).status, 400);
+  assert.equal(b.f.posts.size, 0);
+  assert.equal(b.post().status, 'draft');
+});
+
+test('Buffer: yanıt kaybolursa ya da onay yinelenirse çift gönderi olmaz', async () => {
+  const x = await withB(); x.f.lost = true;
+  assert.equal((await x.ap()).status, 200);
+  assert.equal(x.f.posts.size, 1);
+  const y = await withB();                          // önceki denemeden kalmış aynı gönderi
+  y.f.posts.set('eski', { id: 'eski', status: 'scheduled', text: 'TT', dueAt: '2026-10-30T17:00:00.000Z' });
+  assert.equal((await y.ap()).status, 200);
+  assert.deepEqual([...y.f.posts.keys()], ['b1']);
+});
+
+test('Buffer: dosya işlenirken beklenir, bitmezse ya da bozuksa onay olmaz', async () => {
+  const x = await withB(); x.f.status = 'processing'; x.f.polls = ['processing', 'ready'];
+  assert.equal((await x.ap()).status, 200); assert.equal(x.f.naps, 2);
+  for (const polls of [['failed'], ['processing', 'processing', 'processing']]) {
+    const y = await withB(); y.f.status = 'processing'; y.f.polls = polls;
+    assert.equal((await y.ap()).status, 502); assert.equal(y.f.posts.size, 0); assert.equal(y.post().status, 'draft');
+  }
+});
+
+test('Buffer: bağlantısı kopuk, kuyruğu duran ya da olmayan hesap onayı durdurur', async () => {
+  for (const [c, re] of [[{ isDisconnected: true }, /kopmuş/], [{ isQueuePaused: true }, /duraklatılmış/], [null, /bağlı TikTok/]] as const) {
+    const x = await withB(); x.f.channel = c && { ...x.f.channel, ...c };
+    const r = await x.ap();
+    assert.equal(r.status, 400); assert.match(r.body.error, re); assert.equal(x.post().status, 'draft');
+  }
+});
+
+test('Buffer: yayın sonucu, hata ve ölçüm panelde görünür; Buffer okunamazsa liste yine açılır', async () => {
+  const x = await withB(); await x.ap();
+  const b = [...x.f.posts.values()][0];
+  const tt = async () => { const p = (await x.view()).posts[0]; return { g: p.group, t: p.platforms.find((q: any) => q.platform === 'tiktok'), s: p.statsByPlatform }; };
+  assert.equal((await tt()).t.status, 'scheduled');
+  Object.assign(b, { status: 'sent', externalLink: 'https://tiktok.com/1', metricsUpdatedAt: 'x', metrics: [{ type: 'views', value: 7 }, { type: 'averageTimeWatched', value: 3.5 }] });
+  let r = await tt();
+  assert.equal(r.t.status, 'published'); assert.equal(r.t.url, 'https://tiktok.com/1');
+  const m = r.s.find((q: any) => q.platform === 'tiktok'); assert.equal(m.views, 7); assert.equal(m.avgWatchMs, 3500);
+  Object.assign(b, { status: 'error', error: { message: 'red' } });
+  r = await tt(); assert.equal(r.g, 'sorun'); assert.equal(r.t.error, 'red');
+  x.f.fail = 'posts'; r = await tt(); assert.equal(r.t.status, null); assert.match(r.t.error, /sınırı/);
+  x.f.fail = null; x.f.posts.clear(); r = await tt(); assert.equal(r.g, 'sorun'); assert.match(r.t.error, /bulunamadı/);
+});
+
+test('Buffer: planlı gönderi silinince TikTok da silinir; TikTok\'ta yayındaysa durur', async () => {
+  const x = await withB(); await x.ap();
+  assert.equal((await x.admin({ action: 'delete', id: x.sub.body.id, reason: 'Vazgeçildi' })).status, 200);
+  assert.equal(x.f.posts.size, 0); assert.equal(x.post(), undefined);
+  const y = await withB(); await y.ap(); [...y.f.posts.values()][0].status = 'sent';
+  assert.equal((await y.admin({ action: 'delete', id: y.sub.body.id, reason: 'Vazgeçildi' })).status, 409);
+  assert.ok(y.post());
+});
