@@ -1,4 +1,4 @@
--- Paylaşım kaydı (proposed/20261229200000_social_posts.sql): yalnız sunucu anahtarı; sürüm denetimi
+-- Paylaşım kaydı (migrations/20261229200000_social_posts.sql): yalnız sunucu anahtarı; sürüm denetimi
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$
