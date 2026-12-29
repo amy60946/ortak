@@ -1,4 +1,4 @@
--- Ebeveyn aileden kendisi ayrılır (proposed/20261228180000_family_leave.sql)
+-- Ebeveyn aileden kendisi ayrılır (migrations/20261228180000_family_leave.sql)
 \set ON_ERROR_STOP on
 
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

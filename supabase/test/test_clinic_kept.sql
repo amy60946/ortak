@@ -1,4 +1,4 @@
--- Aile ya da çocuk silinince uzman kayıtları 30 gün salt okunur (proposed/20261228190000_clinic_kept_records.sql)
+-- Aile ya da çocuk silinince uzman kayıtları 30 gün salt okunur (migrations/20261228190000_clinic_kept_records.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

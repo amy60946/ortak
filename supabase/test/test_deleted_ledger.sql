@@ -1,4 +1,4 @@
--- Silinenler listesi (proposed/20261228170000_deleted_ledger.sql)
+-- Silinenler listesi (migrations/20261228170000_deleted_ledger.sql)
 \set ON_ERROR_STOP on
 
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
