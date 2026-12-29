@@ -214,6 +214,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `game_levels` | — | |
 | `game_level_bands` | — | |
 | `one_time_jobs` | — | |
+| `social_posts` | — | Yayımlanmak üzere hazırlanan pazarlama gönderilerinin taslak ve plan kaydı; aile, çocuk ya da uzman verisi yok. |
 | `site_daily` | — | Tanıtım sitelerinin toplu günlük sayımı (sayfa, giriş kaynağı, kampanya, cihaz türü); ziyaretçi kimliği, IP ve çerez yok. |
 
 ## Avukata notlar
