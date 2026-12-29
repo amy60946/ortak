@@ -105,7 +105,8 @@ begin
   select * into w from public.clinic_waitlist where id = p_waitlist and status in ('waiting', 'offered') for update;
   if w.id is null or not public.clinic_link_mine(w.link_id) then raise exception 'waitlist_not_found' using errcode = 'P0002'; end if;
   if p_starts_at <= now() then raise exception 'offer_in_past' using errcode = '22023'; end if;
-  v_clin := coalesce(w.clinician_id, auth.uid());
+  v_clin := coalesce((select m.clinician_id from public.clinic_members m   -- kaydı açan uzman ekipten ayrıldıysa öneriyi yapan uzman
+                       where m.clinic_id = w.clinic_id and m.clinician_id = w.clinician_id and m.status = 'active'), auth.uid());
   perform public.session_check_refs(w.link_id, null, p_room, null);
   insert into public.clinic_sessions (clinic_id, clinician_id, link_id, starts_at, duration_min, room_id, status, visible_to_family,
                                       waitlist_id, offer_expires_at, created_by)

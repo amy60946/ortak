@@ -14,6 +14,8 @@ Ebeveyn, ailesinden **yalnız kendisi** ayrılır. Öteki ebeveyni çıkarma dü
 | Ayrılanın erişimi | O an biter: çocuk, kayıt, dosya, bildirim, uzman paylaşımı görünmez; eski ailenin bildirimleri silinir, o ailenin destek erişimi kapanır |
 | Açık davet kodları | Eski ailenin kullanılmamış bütün ebeveyn ve çocuk cihazı kodları kapanır (geri dönüş yolu kalmasın). Kalan ebeveyn yenisini üretir |
 | Geri dönme | Kalan ebeveynin yeni ebeveyn koduyla; boş ailesi silinir. Dersleri, taşları ve kendi tanışma yanıtları onunla gelir (`join_family` da taşır; davetle ilk kez katılan ebeveynde de) |
+| Kodla başka aileye geçme | Eski ailede öteki ebeveyn kalıyorsa ayrılmayla aynı: açık kodlar kapanır, atamalar ve eğitim bağı kalkar, kuruculuk geçer, kalan ebeveyne `parent_left` gider (`family_left_behind`). Kimse kalmıyorsa boş aile silinir |
+| Veri dökümü | Ayrılan ya da geçen ebeveynin dosyasında (`data_export_of`) eski ailenin kaydı olmaz; geri dönerse kendi yazdıkları yeniden görünür |
 | Uzman paylaşımı | Sürer; kalan ebeveyn yönetir ve istediği an durdurur |
 | Çocuğun cihazı (Leikki Oyun) | Bağlı kalır, oyun ve ilerleme değişmez. Ayrılanın telefonunda çocuk girişi varsa kalan ebeveyn çocuğun cihaz bağlantısını kaldırır (bugünkü `unlink_child_device`) |
 | Kendi dersleri, taşları ve kendi hakkındaki tanışma yanıtları | Ayrılanla gider. Uzmanın ona verdiği eğitim ailede kalır, kişi bağı kalkar |
