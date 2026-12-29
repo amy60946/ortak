@@ -1292,7 +1292,7 @@ Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberl
 
 ## 36. Tanışmadaki dokuz sorunun izni (24 Aralık 2026, Oguz "C ile ilerleyelim"; SQL uygulandı 25 Aralık 2026, bayrak kapalı; yalnız Moyo Ebeveyn; `migrations/20261224200000_intake_consent.sql`, `veritabani.md` 17, metin `hukuk/30` bölüm 3)
 
-1. **Yer:** çocuk soruları, `child_routine`'den sonra ve `child_therapists`'ten hemen önce. Ebeveyn × çocuk başına bir kez; geçerli izin varsa ekran gelmez. Kayıt ekranına kutu eklenmez.
+1. **Yer:** çocuk soruları, `child_routine`'den sonra, sıklık sorularından hemen önce (`child_therapists` 28 Aralık 2026'da kalktı). Ebeveyn × çocuk başına bir kez; geçerli izin varsa ekran gelmez. Kayıt ekranına kutu eklenmez.
 2. **Ekran:** başlık "[Ad] için kişisel öneriler", amaç cümlesi, rıza cümlesi; "açık rıza" altı çizili, dokununca ayrıntı penceresi. **Atla** ve **Onayla** aynı büyüklükte, yan yana; altta "Reddetmen uygulamayı kullanmanı engellemez." Metin `hukuk/30` bölüm 3 ile aynıdır; değişirse `tanisma-yanitlari-vN` artar.
 3. **Onayla:** `intake_consent_set(çocuk, true, sürüm, platform)`; kayıt kesinleşince dokuz soru sorulur. Hata olursa ekran kalır, hata görünür.
 4. **Atla:** dokuz soru sorulmaz, `child_goals`'a geçilir. Hiçbir özellik kapanmaz, kayıt yazılmaz.
