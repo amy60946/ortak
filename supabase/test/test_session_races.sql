@@ -1,4 +1,4 @@
--- Aynı anda gelen iki istek (proposed/20261227220000_session_races.sql): bu dosya kilitlerin alındığını denetler ve
+-- Aynı anda gelen iki istek (migrations/20261227220000_session_races.sql): bu dosya kilitlerin alındığını denetler ve
 -- es_zamanli.sh'in iki ayrı bağlantıyla kullanacağı veriyi bırakır (boş saat, tek ödüllük Güneş Taşı, bekleyen teklif).
 \set ON_ERROR_STOP on
 create schema if not exists tst;

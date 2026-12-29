@@ -1,4 +1,4 @@
--- Hesapta isteğe bağlı iki adımlı doğrulama: uzman ve ebeveyn (proposed/20261228150000_account_mfa.sql)
+-- Hesapta isteğe bağlı iki adımlı doğrulama: uzman ve ebeveyn (migrations/20261228150000_account_mfa.sql)
 \set ON_ERROR_STOP on
 
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

@@ -1,4 +1,4 @@
--- Davetle katılma uçtan uca, yalnız uygulamanın çağırdığı işlevlerle (proposed/20261228180000_family_leave.sql, join_family):
+-- Davetle katılma uçtan uca, yalnız uygulamanın çağırdığı işlevlerle (migrations/20261228180000_family_leave.sql, join_family):
 -- kendi ailesi varken ders yapmış, tanışma yanıtlamış ebeveyn eşinin ailesine katılır, ayrılır, yeniden katılır.
 \set ON_ERROR_STOP on
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$

@@ -523,7 +523,7 @@ Edge Function `invite-info` (Verify JWT kapalı): `GET ?t=<token>` → `{status,
 |---|---|---|
 | `parent_task_done(görev, gün, yapıldı=true)` → yeni bakiye | P | Kendi atamasını işaretler / geri alır; gün bugün − 7 … + 1 (hint `date_range`), görev o gün olmalı (`not_on_date`), atanmış olmalı (`not_assigned`) Öneri (`20261228100000`): geri alma adımın bugünkü gününe ve atamasına bakmaz |
 | `send_gift(çocuk, eşya, not)` → `{ok, balance, gift_id, error}` | P | `error`: `unknown_item` / `not_enough_stones`; başarıda taş düşer, çocuğa `gift` bildirimi |
-| Öneri (28 Aralık 2026, `proposed/20261228140000_send_gift_once.sql`): `send_gift(…, p_expected_stones?, p_gift_id?)` | P | Gösterilen fiyat değiştiyse `price_changed` + `price`, taş düşmez; aynı `p_gift_id` ile yinelenen istek ilk hediyeyi döndürür. Eski üç alanlı çağrı aynen çalışır; yeni Moyo, öneri uygulanana kadar üç alanlı çağrıya döner |
+| 28 Aralık 2026 (`migrations/20261228140000_send_gift_once.sql`): `send_gift(…, p_expected_stones?, p_gift_id?)` | P | Gösterilen fiyat değiştiyse `price_changed` + `price`, taş düşmez; aynı `p_gift_id` ile yinelenen istek ilk hediyeyi döndürür. Eski üç alanlı çağrı aynen çalışır; yeni Moyo, öneri uygulanana kadar üç alanlı çağrıya döner |
 | `child_gifts_pending()` → (id, item_id, from_name, note, created_at, from_avatar) | O | Kapatılmamış hediyeler, eskiden yeniye; `from_avatar` gönderenin bugünkü avatarı (`migrations/20261027220000_parent_avatar_game.sql`, uygulandı 3 Kasım 2026; hesabı silinmişse null) |
 | `claim_child_gift(id)` → boolean | O | İlk çağrı true (kapatır), sonrakiler false |
 
@@ -1271,7 +1271,7 @@ Yeni tablo ve sütun yok. `parent_notification_prefs.step_done` varsayılanı `t
 | `completions_day_notify` (tetikleyici adı; önceki `completions_notify_day`, işlev aynı) | gün özeti adım haberinden önce yazılır; aynı işaretin adım ve rutin bildirimi telefona gitmez | [S] |
 | `notifications_push_pref`, `notifications_push_pref_game`, `notifications_push_throttle`, `notifications_auto_read`, `nudge_candidates`, `completions_notify`, `parent_notification_prefs_of` | yeni türleri ve kuralı tanır; öteki davranışları aynı | [S] |
 
-## 61. Derin inceleme düzeltmeleri (öneri, 28 Aralık 2026; uygulanmadı)
+## 61. Derin inceleme düzeltmeleri (28 Aralık 2026; uygulandı 29 Aralık 2026)
 
 Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge Function'lar ilgili SQL'den **sonra** yayınlanır.
 
@@ -1322,7 +1322,7 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | `storage_trash_take` | Alınan satır 15 dakika sahiplenilir (`claimed_at`); silinemeyen belge ötekileri bekletmez. |
 | `storage_trash_left(kova)` | [S] Silinmeyi bekleyen satır sayısı (sahiplenilenler dahil). |
 
-**Sunucu içi işler** (`proposed/20261228192000_internal_safe.sql`, test `test_internal_safe.sql`):
+**Sunucu içi işler** (`migrations/20261228192000_internal_safe.sql`, test `test_internal_safe.sql`):
 
 | Ne | Kural |
 |---|---|
@@ -1333,24 +1333,24 @@ Sırayla çalıştırılır; hepsi yayındaki uygulamalarla da çalışır. Edge
 | `admin_support_reply` | Gitmiş yanıt yinelenince `status` gerçek durumu döner; kapatma isteği yalnız talep `answered` ise ve kişi o iletiden sonra yazmadıysa yerine gelir. Veri kopyası taşıyan ileti konuşmadan yeniden gönderilmez, onay kartından gönderilir. |
 | `admin_funnel_stages` | Adımda `passed` (geçen sayısı); çocuk hunisinde yalnız oran (`pass`). |
 
-## 57. İki adımlı doğrulama (isteğe bağlı) ve uzman erişim kaydı (öneri 28 Aralık 2026, uygulanmadı; testler `test_account_mfa.sql`, `test_clinic_access_log.sql`)
+## 57. İki adımlı doğrulama (isteğe bağlı) ve uzman erişim kaydı (28 Aralık 2026, uygulandı 29 Aralık 2026; testler `test_account_mfa.sql`, `test_clinic_access_log.sql`)
 
 Davranış, ekran sırası ve açma adımları `uzman-guvenligi.md`. Burada yalnız veritabanı tarafı.
 
-- **`proposed/20261228150000_account_mfa.sql`**: doğrulanmış TOTP kaydı olan hesabın aal1 oturumunda `my_clinic_id()`, `clinic_link_visible(link)`, `my_family_id()`, `my_any_family_id()` (ebeveyn dalı) kapalıdır (`account_mfa_ok()`; bayrak `account_mfa`, kapalı). `clinic_calendar_feeds` ve `notifications` için kısıtlayıcı okuma kuralı; `profiles` güncelleme, `app_events` `kvkk.data_export` ve `auth.users` silme tetikleyicileri (`mfa_required`). Tablo `account_mfa_recovery` istemciye kapalı.
-- **`proposed/20261228160000_clinic_access_log.sql`**: `clinic_access_log` (yalnız ekleme; değiştirme ve silme tetikleyiciyle engelli), `clinic_open_grants`. On bir klinik tablosunda `erisim_kaydi_insert / update / delete` tetikleyicileri. `clinic_notes`, `abc_events`, `behavior_incidents`, `behavior_none_days`, `completions`, `completion_events` için kısıtlayıcı "uzman: önce dosya açılır" kuralı ve `clinic_inherited_records` denetimi (bayrak `clinic_access_required`, kapalı).
+- **`migrations/20261228150000_account_mfa.sql`**: doğrulanmış TOTP kaydı olan hesabın aal1 oturumunda `my_clinic_id()`, `clinic_link_visible(link)`, `my_family_id()`, `my_any_family_id()` (ebeveyn dalı) kapalıdır (`account_mfa_ok()`; bayrak `account_mfa`, kapalı). `clinic_calendar_feeds` ve `notifications` için kısıtlayıcı okuma kuralı; `profiles` güncelleme, `app_events` `kvkk.data_export` ve `auth.users` silme tetikleyicileri (`mfa_required`). Tablo `account_mfa_recovery` istemciye kapalı.
+- **`migrations/20261228160000_clinic_access_log.sql`**: `clinic_access_log` (yalnız ekleme; değiştirme ve silme tetikleyiciyle engelli), `clinic_open_grants`. On bir klinik tablosunda `erisim_kaydi_insert / update / delete` tetikleyicileri. `clinic_notes`, `abc_events`, `behavior_incidents`, `behavior_none_days`, `completions`, `completion_events` için kısıtlayıcı "uzman: önce dosya açılır" kuralı ve `clinic_inherited_records` denetimi (bayrak `clinic_access_required`, kapalı).
 - **Yeni ebeveyn işlevi yazarken:** aile verisi `my_family_id()` ile okunur; `profiles`'tan `auth.uid()` ile doğrudan aile kimliği alan işlev ikinci adımı atlar, `account_mfa_require()` çağırır.
 - **Yeni klinik işlevi yazarken:** çocuk verisi veren her işlev `clinician_access()`, `clinic_link_visible()` ya da `my_clinic_id()` üzerinden geçer; doğrudan `clinician_id = auth.uid()` ile çocuk verisi okunmaz (ikinci adımı atlar). Yeni ayrıntı tablosuna "uzman: önce dosya açılır" kuralı ve değişiklik tetikleyicisi eklenir.
 
-## 58. Silinenler listesi ve yedekten dönme (öneri 28 Aralık 2026, uygulanmadı; test `test_deleted_ledger.sql`)
+## 58. Silinenler listesi ve yedekten dönme (28 Aralık 2026, uygulandı 29 Aralık 2026; test `test_deleted_ledger.sql`)
 
-`proposed/20261228170000_deleted_ledger.sql`: hesap (`auth.users`), çocuk, aile ve klinik silinince rastgele kimlik numarası `deleted_ledger`'a yazılır (en çok 30 gün; `hukuk/42` "İmha kaydı" sözü). `deleted_ledger_export()` ve `deleted_replay(liste)` yalnız SQL Editor'den. Dışa alınan her satır özgün silme saatini taşır (`{kind, id, at}`); yeniden silerken `deleted_replay` bu saati `leikki.kept_deleted_at` ayarıyla tetikleyicilere verir, böylece bu listenin ve uzmanın 30 gün salt okunur kayıtlarının (`akislar.md` 37) süresi dönüş gününden değil ilk silmeden sayılır. Türü, kimliği ya da saati eksik satır varsa hiçbir şey silinmez. Aile ve klinik satırı yeniden silinmez, yalnız kanıttır: yedekte tek ebeveyn (tek uzman) görünen hesabın ailesi (kliniği) listede yoksa hesap silinmez, `bakilacak` içinde döner. Sonuç `{hesap, cocuk, kalan, bakilacak}`. Silme, liste yazılamasa da sürer; iz `retention_runs` içinde `29b_deleted_ledger_hata` olarak kalır. Adımlar ve prova `yerel/yedekten-donme.md`, araç `tools/yedek-denemesi/`.
+`migrations/20261228170000_deleted_ledger.sql`: hesap (`auth.users`), çocuk, aile ve klinik silinince rastgele kimlik numarası `deleted_ledger`'a yazılır (en çok 30 gün; `hukuk/42` "İmha kaydı" sözü). `deleted_ledger_export()` ve `deleted_replay(liste)` yalnız SQL Editor'den. Dışa alınan her satır özgün silme saatini taşır (`{kind, id, at}`); yeniden silerken `deleted_replay` bu saati `leikki.kept_deleted_at` ayarıyla tetikleyicilere verir, böylece bu listenin ve uzmanın 30 gün salt okunur kayıtlarının (`akislar.md` 37) süresi dönüş gününden değil ilk silmeden sayılır. Türü, kimliği ya da saati eksik satır varsa hiçbir şey silinmez. Aile ve klinik satırı yeniden silinmez, yalnız kanıttır: yedekte tek ebeveyn (tek uzman) görünen hesabın ailesi (kliniği) listede yoksa hesap silinmez, `bakilacak` içinde döner. Sonuç `{hesap, cocuk, kalan, bakilacak}`. Silme, liste yazılamasa da sürer; iz `retention_runs` içinde `29b_deleted_ledger_hata` olarak kalır. Adımlar ve prova `yerel/yedekten-donme.md`, araç `tools/yedek-denemesi/`.
 
-## 59. Aileden ayrılma (öneri 28 Aralık 2026, uygulanmadı; test `test_family_leave.sql`)
+## 59. Aileden ayrılma (28 Aralık 2026, uygulandı 29 Aralık 2026; test `test_family_leave.sql`)
 
-`proposed/20261228180000_family_leave.sql`: `family_leave()` → `{family_id}`; giriş yapmış ebeveyn. Ret ipuçları `last_parent`, `mfa_required`. Kural ve ekran `aileden-ayrilma.md`. Aynı dosya `join_family` işlevine kişisel kayıtların taşınmasını, `intake_answers_guard` koruyucusuna kişinin kendi yanıtının yeni ailesine geçebilmesini, `account_delete_of(uuid)` işlevine `families` satır kilidi ekler; bu işlevi yeniden tanımlayan her öneri kilit satırını korur (test denetler).
+`migrations/20261228180000_family_leave.sql`: `family_leave()` → `{family_id}`; giriş yapmış ebeveyn. Ret ipuçları `last_parent`, `mfa_required`. Kural ve ekran `aileden-ayrilma.md`. Aynı dosya `join_family` işlevine kişisel kayıtların taşınmasını, `intake_answers_guard` koruyucusuna kişinin kendi yanıtının yeni ailesine geçebilmesini, `account_delete_of(uuid)` işlevine `families` satır kilidi ekler; bu işlevi yeniden tanımlayan her öneri kilit satırını korur (test denetler).
 
-## 60. Uzman kayıtları 30 gün salt okunur (ÖNERİ, 28 Aralık 2026; `proposed/20261228190000_clinic_kept_records.sql`; test `test_clinic_kept.sql`; akış `akislar.md` 37)
+## 60. Uzman kayıtları 30 gün salt okunur (uygulandı 29 Aralık 2026; `migrations/20261228190000_clinic_kept_records.sql`; test `test_clinic_kept.sql`; akış `akislar.md` 37)
 
 | Tablo | Ne | Ebeveyn | Uzman |
 |---|---|---|---|

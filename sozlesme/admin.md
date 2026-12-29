@@ -151,7 +151,7 @@ Benchmark: gruplama [Sentry](https://docs.sentry.io/concepts/data-management/eve
 **Açma sırası:** (1) SQL çalışır. (2) Moyo ve Moyo Mercek'in gönderen sürümü yayımlanır. (3) Gizlilik metninin hata kaydı maddesi yayımlanır; yayın SQL'i `app_config.app_errors.legal_ready` = true yazar. (4) Panel → Ayarlar → Bayraklar → `app_errors` açılır. (3) olmadan sunucu bayrağı reddeder (hint `legal_pending`), kişiye özel istisna da açılamaz.
 **Saklama:** en çok 90 gün (`app_errors_prune()`, her gece; 89 günü dolan silinir). Uzatmak metin değişikliği ister.
 
-### Hesap güvenliği (öneri `proposed/20261228150000_account_mfa.sql`, `proposed/20261228160000_clinic_access_log.sql`, 28 Aralık 2026; uygulanmadı; ayrıntı `uzman-guvenligi.md`)
+### Hesap güvenliği (`migrations/20261228150000_account_mfa.sql`, `migrations/20261228160000_clinic_access_log.sql`, 28 Aralık 2026; uygulandı 29 Aralık 2026; ayrıntı `uzman-guvenligi.md`)
 
 | RPC | Rol | Ne |
 |---|---|---|
@@ -403,13 +403,13 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 - Çocuk: yalnız toplam, 5'in katına yuvarlı, 10'dan küçük sayı ve fark yok, kişi listesi yok. `admin_funnel_stage_people` yalnız Moyo ve Mercek içindir, ad göstermez.
 - Eski `admin_funnel` ve `admin_kpi_funnel` durur; panel yeni işlev kurulana kadar onları gösterir.
 
-## Derin inceleme düzeltmeleri (öneri, 27 Aralık 2026; henüz uygulanmadı)
+## Derin inceleme düzeltmeleri (27 Aralık 2026; uygulandı 29 Aralık 2026)
 | Dosya | Ne değişir | Test |
 |---|---|---|
-| `proposed/20261227210000_panel_analysis_fixes.sql` | Analiz ve müşteri listesi düzeltmeleri; "aktif çocuk" son N günü tam sayar (bir gün fazla değil); Müşteriler listesi büyük tabloda yaklaşık 4 kat hızlı, sonuç aynı | `test_kpi_crosscheck.sql` (sayılar kaynak kayıttan bağımsız yoldan yeniden hesaplanır) |
-| `proposed/20261227220000_session_races.sql` | Aynı randevu saatini iki aile alamaz; seans yanıtı, iptali ve istek yanıtı seansın son hâli kilitlenerek işlenir | `test_session_races.sql`, `es_zamanli.sh` (iki gerçek bağlantı, yalnız GitHub'da) |
-| `proposed/20261227230000_rls_speed.sql` | Erişim kuralları (RLS) büyük tablolarda satır satır değil, sorgu başında bir kez hesaplanan listeyle çalışır; kim neyi görür değişmez | `after_each_isolation.sql` her testten sonra eski ve yeni yolu bütün uzman ve çocuk cihazları için karşılaştırır |
-| `proposed/20261227240000_analysis_speed.sql` | Analiz satırlarında hafta, ay ve haftanın günü gün başına bir kez hesaplanır; rutin oranında yapılan günler rutin başına bir kez toplanır (eskiden her gün için bütün geçmiş taranıyordu, geçmiş uzadıkça yavaşlardı) | `test_kpi_crosscheck.sql` |
+| `migrations/20261227210000_panel_analysis_fixes.sql` | Analiz ve müşteri listesi düzeltmeleri; "aktif çocuk" son N günü tam sayar (bir gün fazla değil); Müşteriler listesi büyük tabloda yaklaşık 4 kat hızlı, sonuç aynı | `test_kpi_crosscheck.sql` (sayılar kaynak kayıttan bağımsız yoldan yeniden hesaplanır) |
+| `migrations/20261227220000_session_races.sql` | Aynı randevu saatini iki aile alamaz; seans yanıtı, iptali ve istek yanıtı seansın son hâli kilitlenerek işlenir | `test_session_races.sql`, `es_zamanli.sh` (iki gerçek bağlantı, yalnız GitHub'da) |
+| `migrations/20261227230000_rls_speed.sql` | Erişim kuralları (RLS) büyük tablolarda satır satır değil, sorgu başında bir kez hesaplanan listeyle çalışır; kim neyi görür değişmez | `after_each_isolation.sql` her testten sonra eski ve yeni yolu bütün uzman ve çocuk cihazları için karşılaştırır |
+| `migrations/20261227240000_analysis_speed.sql` | Analiz satırlarında hafta, ay ve haftanın günü gün başına bir kez hesaplanır; rutin oranında yapılan günler rutin başına bir kez toplanır (eskiden her gün için bütün geçmiş taranıyordu, geçmiş uzadıkça yavaşlardı) | `test_kpi_crosscheck.sql` |
 
 **Yeni tablo ya da kural yazarken:** RLS ifadesinde satırın sütunu alan bir işlev (`clinic_sees_child(child_id)`) kullanma; `child_id = any ((select public.clinic_child_ids())::uuid[])`, `family_id = (select public.my_family_id())`, `child_id = (select public.my_child_id())` biçimini kullan. Yoksa her satır için işlev çalışır ve tablo büyüdükçe okuma saniyelere çıkar.
 
@@ -417,9 +417,9 @@ Uzman gerektiren işlevlerde (mesajlaşma, takip planı, eğitim, seans) taban y
 
 ## Onay kuyruğu (uygulandı: `migrations/20261226210000_approval_queue.sql`, 26 Aralık 2026; test `test_approval_queue.sql`)
 
-> **Öneri, uygulanmadı:** `proposed/20261227200000_approval_queue_fixes.sql` (27 Aralık 2026 hata turu; işlev imzaları ve panel aynı kalır). (1) Girişle doğrulanmış sayılan yalnız uygulama içi (`channel = 'app'`) başvurudur; elle kaydedilen e-posta, yazılı ve KEP başvurularında kimlik sorulur. (2) Reddedilen, yanıtsız kimlik sorusu listeye geri gelmez. (3) İhlalde 72 saat, olay kaydında da ilk iletiden işler. (4) Yanıtlanmış ama kimlik sorusu bekleyen talebin türü değişince talep yeniden işlemde olur.
+> **Uygulandı (29 Aralık 2026):** `migrations/20261227200000_approval_queue_fixes.sql` (27 Aralık 2026 hata turu; işlev imzaları ve panel aynı kalır). (1) Girişle doğrulanmış sayılan yalnız uygulama içi (`channel = 'app'`) başvurudur; elle kaydedilen e-posta, yazılı ve KEP başvurularında kimlik sorulur. (2) Reddedilen, yanıtsız kimlik sorusu listeye geri gelmez. (3) İhlalde 72 saat, olay kaydında da ilk iletiden işler. (4) Yanıtlanmış ama kimlik sorusu bekleyen talebin türü değişince talep yeniden işlemde olur.
 
-> **Öneri, uygulanmadı:** `proposed/20261227210000_panel_analysis_fixes.sql` (27 Aralık 2026 hata turu; imzalar aynı kalır, panel ile birbirini beklemez).
+> **Uygulandı (29 Aralık 2026):** `migrations/20261227210000_panel_analysis_fixes.sql` (27 Aralık 2026 hata turu; imzalar aynı kalır, panel ile birbirini beklemez).
 > - **Müşteriler:** boş değer her sıralamada sonda; "Aktif gün 30g" en çok 30; ebeveyn, takma adı varken gerçek adıyla da bulunur; klinik satırında `ends_at` (süreli erişimde `trial_ends_at`, yoksa `period_end`) döner ve sıralanır.
 > - **Huni:** `admin_funnel_stage_people` yalnız Destek ve Sahip'e açık (`admin_funnel_people` ile aynı); mağaza sayısı girerken "bugün" Türkiye günü.
 > - **Öneriler:** kapananlar kapanış sırasıyla; `trend_down` yalnız `week_break` aynı bozulmayı gerçekten yazacaksa susar; `trend_good` ölçüm istemez, "Bitti" ile kapanır; `nudge_weak` kapalı hatırlatmaya bakmaz; `version_drop`'ta yeni sürüm, sürüm numarasına göre.
