@@ -1,4 +1,4 @@
--- "Hangi uzmanla çalışıyor" sorusu kalktı (proposed/20261228200000_intake_therapists_removed.sql)
+-- "Hangi uzmanla çalışıyor" sorusu kalktı (migrations/20261228200000_intake_therapists_removed.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$

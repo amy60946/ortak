@@ -1,5 +1,5 @@
 // kept-notice: aile ya da çocuk silinince uzmanın kendi kayıtları 30 gün salt okunur kalır; uzmana e-postayla haber
-// (hemen ve bitime 3 gün kala). sozlesme/akislar.md 37; proposed/20261228190000_clinic_kept_records.sql.
+// (hemen ve bitime 3 gün kala). sozlesme/akislar.md 37; migrations/20261228190000_clinic_kept_records.sql.
 // Veritabanı çağırır (pg_cron → clinic_kept_run → clinic_kept_notice_kick, yalnız gönderilecek kayıt varken); istemci çağırmaz.
 // "Verify JWT" KAPALI yayınlanır (renewal-notice gibi). Yetki: x-push-secret başlığı = secret PUSH_SECRET (yeni anahtar gerekmez).
 // Secret: KEPT_NOTICES = 1; yoksa hiçbir şey gitmez ve kayıt alınmaz. RESEND_API_KEY ve MAIL_FROM zaten tanımlı.

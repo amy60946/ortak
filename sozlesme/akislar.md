@@ -295,7 +295,7 @@ ClinicApp olay adları (`track_events`, bölüm 9'a ek): `screen.membership{stat
 | Posta | çocuk → ebeveynler / ebeveyn → çocuk | `message` | parent / child |
 | Çocuğun cihazı koda bağlandı | Oyun → ebeveynler | `device_linked` | parent |
 | İkinci ebeveyn aileye katıldı | ParentApp → diğer ebeveynler | `parent_joined` | parent |
-| Ebeveyn aileden ayrıldı (öneri 28 Aralık 2026, uygulanmadı; `aileden-ayrilma.md`) | ParentApp → kalan ebeveynler | `parent_left` | parent |
+| Ebeveyn aileden ayrıldı (28 Aralık 2026, uygulandı 29 Aralık 2026; `aileden-ayrilma.md`) | ParentApp → kalan ebeveynler | `parent_left` | parent |
 | Aile çocuk(lar)ı uzmanla paylaştı (aynı anda paylaşılanlar **tek** bildirimde, adlarıyla) | ParentApp → sorumlu uzman (yoksa kliniğin uzmanları) | `clinic_shared` | clinic |
 | Paylaşım durduruldu | aile durdurduysa → uzman; uzman durdurduysa → ebeveynler | `clinic_revoked` | clinic / parent |
 | Uzman görev önerdi | ClinicApp → ebeveynler | `clinic_suggestion` | parent |
@@ -1302,7 +1302,7 @@ Kıyas kaynakları: Postmark şifre sıfırlama, makbuz ve ödeme sorunu rehberl
 
 **Bayrak açma sırası:** SQL (`20261224190000`, `20261224200000`; uygulandı 25 Aralık 2026) → yeni Moyo sürümü → tek oturumda: yasal metnin yayımlanması, bayrak. Eski yanıtların silinmesi adım değildir (madde 7).
 
-## 37. Aile ya da çocuk silinince uzman kayıtları 30 gün salt okunur (ÖNERİ, 28 Aralık 2026; Oguz, yasal son rapor Karar 5 "Ok"; SQL `proposed/20261228190000_clinic_kept_records.sql`, test `test_clinic_kept.sql`; e-posta `functions/kept-notice`)
+## 37. Aile ya da çocuk silinince uzman kayıtları 30 gün salt okunur (uygulandı 29 Aralık 2026; Oguz, yasal son rapor Karar 5 "Ok"; SQL `migrations/20261228190000_clinic_kept_records.sql`, test `test_clinic_kept.sql`; e-posta `functions/kept-notice`)
 
 20 Kasım B.8'in ("aile silinince uzman kayıtları da hemen silinir") yerine geçer. Metinler: hukuk 01 §13, 10 §7, 12, 22 Kısaca ve 6.4-b, 23 13.2-c, 42 satır 9, 50 (PR 485; bu akış canlıda olmadan yayımlanmaz).
 
