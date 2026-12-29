@@ -140,7 +140,7 @@ Leikki'deki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına
 Leikki'yi tanıtan internet sitelerimiz (`leikki.com.tr` ve `mercek.leikki.com.tr`) yetişkinlere yöneliktir. Ayrıntı: **Tanıtım Siteleri Çerez Politikası** (`cerez-tanitim`).
 
 - **Çerezsiz sayım:** Kaç kişinin hangi sayfayı açtığını, çerez kullanmadan ve IP adresinizi kaydetmeden toplu olarak sayarız: açılan sayfa, sizi gönderen sitenin adı, kampanya etiketi, dokunulan düğmenin türü ve cihaz türü (telefon, tablet, bilgisayar). Tarayıcınız izlenmek istemediğinizi bildiriyorsa (Do Not Track ya da Global Privacy Control) sayım yapılmaz. Sayım kişiyi tanıtmaz, kendi sunucumuzda tutulur.
-- **Ölçüm aracı:** Google Analytics yalnız tanıtım sitelerinde ve yalnız çerez bandında onay verirseniz yüklenir; onay vermezseniz hiç yüklenmez. Hangi verinin kime ve hangi ülkeye gittiği ve dayanağı Tanıtım Siteleri Çerez Politikası'ndadır. Meta pikseli yüklenmez. Bu araçlar Leikki uygulamalarında ve çocuğa ait verilerde kullanılmaz.
+- **Ölçüm aracı:** Google Analytics yalnız tanıtım sitelerinde ve yalnız çerez bandında onay verirseniz yüklenir; onay vermezseniz hiç yüklenmez. Hangi verinin kime ve hangi ülkeye gittiği ve dayanağı Tanıtım Siteleri Çerez Politikası'ndadır. Reklam çerezi ya da pikseli kullanılmaz. Bu araç Leikki uygulamalarında ve çocuğa ait verilerde kullanılmaz.
 - **Önizleme kilidi:** Yayına hazırlanan sayfalar ekibimize kilitlidir. Kilit, giriş yapanı tanımak için zorunlu bir güvenlik çerezi kullanır.
 
 ## 6. Hangi amaçla ve hangi hukuki sebeple?
@@ -2109,7 +2109,7 @@ values ('alt-isleyenler', 'v6', 'Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 
 ## Kısaca
 
-Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'ı çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve yurt dışı aktarımı hangi güvenceyle yaptığımızı gösterir. Uygulamalarda reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Tanıtım sitelerimizde Google Analytics yalnız çerez onayıyla çalışır (9. satır); Meta pikseli yüklenmez (10. satır). Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
+Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'ı çalıştırmak için bizim adımıza ve talimatımızla çalışan birkaç hizmet sağlayıcı kullanırız. Bu sayfa hepsini, ne için kullandığımızı, hangi veriye eriştiklerini, nerede olduklarını ve yurt dışı aktarımı hangi güvenceyle yaptığımızı gösterir. Uygulamalarda reklam ağı, veri satın alan ya da analiz/izleme yapan bir sağlayıcı **yoktur**. Tanıtım sitelerimizde Google Analytics yalnız çerez onayıyla çalışır (9. satır); reklam pikseli kullanılmaz. Yapay zekâ hizmetine veri gönderilmez. Yeni bir sağlayıcı eklemeden önce bu listeyi güncelleriz.
 
 **Aktarımın amacı:** Verinin bu sağlayıcılara ve yurt dışına aktarılmasının amacı yalnız hizmeti çalıştırmaktır (veritabanı, depolama, e-posta, ödeme, bildirim). Sağlayıcılar veriyi kendi amaçları için kullanamaz. Her sağlayıcı verinizi Gizlilik Politikası'nda anlattığımız korumayla aynı ya da ona eşdeğer bir düzeyde korumakla yükümlüdür (5. bölüm).
 
@@ -2133,7 +2133,6 @@ Leikki Ebeveyn, Leikki Oyun ve Leikki Uzman'ı çalıştırmak için bizim adım
 | 7 | Google (Gmail SMTP) | Alt işleyen | Yalnız test dönemi e-postaları | Leikki Uzman (davet) | ABD | **Yalnız test; canlıdan önce kaldırılır** |
 | 8 | Google (Firebase Cloud Messaging, Google Play, Google ile giriş) | Bildirimde alt işleyen; Google Play satışında ve Google ile girişte bağımsız veri sorumlusu | Google ile giriş (isteğe bağlı; Leikki Ebeveyn ve Leikki Uzman, bütün sürümler); Android sürümünde anlık bildirim; Leikki Uzman üyeliğinin Google Play'de satışı (Google Play Faturalandırma) | Leikki Ebeveyn, Leikki Uzman, Leikki Oyun (Android sürümü) | Küresel | Bildirim ve satış: Android sürümü yayına girince; Google ile giriş: açılınca |
 | 9 | Google (Google Analytics) | Alt işleyen | Tanıtım sitelerinde ziyaret ölçümü; yalnız çerez onayıyla | leikki.com.tr, mercek.leikki.com.tr | ABD / İrlanda | Kullanımda (yalnız onayla) |
-| 10 | Meta Platforms (Meta pikseli) | Alt işleyen | Tanıtım sitelerinde reklam ölçümü; yalnız çerez onayıyla | leikki.com.tr, mercek.leikki.com.tr (ana sayfalar) | ABD / İrlanda | **Şu an yüklenmez** |
 
 ## 3. Ayrıntılar
 
@@ -2231,18 +2230,6 @@ Yedek bildirim yolu 14 Aralık 2026'da kaldırıldı. Anlık bildirimler yalnız
 | Konum | ABD / İrlanda |
 | Aktarım güvencesi | Kurul'un yeterlilik kararı yok; Google, Kurul'un standart sözleşmesini Analytics için şu an sunmuyor. Aktarım, ziyaretçinin çerez bandında risklerden haberdar olarak verdiği açık rızaya dayanır (KVKK md. 9/6-a); onay yoksa Google Analytics yüklenmez. Google sözleşmeyi sunarsa imzalanıp Kurul'a bildirilir ve bu satır güncellenir |
 | Durum | Kullanımda, yalnız çerez onayıyla; reklam kişiselleştirmesi ve Google sinyalleri kapalı; ayrıntı Tanıtım Siteleri Çerez Politikası (`cerez-tanitim`) |
-
-### 3.10 Meta Platforms (Meta pikseli), yalnız tanıtım siteleri
-
-| | |
-|---|---|
-| Rol | Alt işleyen |
-| Amaç | Tanıtım sitelerinde reklam kampanyalarının sonucunu ölçmek |
-| Veri | Çevrim içi tanımlayıcı (`_fbp` çerezi), açılan sayfa, cihaz ve tarayıcı bilgisi; yalnız ziyaretçi çerez bandında onay verirse ve yalnız ana sayfalarda (yazılar, Hakkımızda ve Güvenlik sayfalarında çalışmaz). Leikki uygulamalarının verisi ve çocuğa ait veri gönderilmez |
-| İlgili kişiler | Tanıtım sitelerini ziyaret eden ve onay veren yetişkinler |
-| Konum | ABD / İrlanda |
-| Aktarım güvencesi | Yüklenmeye başlamadan önce bu satıra yazılır |
-| Durum | **Şu an yüklenmez.** Kullanılmaya başlanırsa yalnız çerez onayıyla çalışır; ayrıntı Tanıtım Siteleri Çerez Politikası (`cerez-tanitim`) |
 
 ## 4. Alt işleyen olmayan alıcılar
 

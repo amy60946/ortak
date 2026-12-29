@@ -561,3 +561,5 @@ Kaynaklar: https://business.safety.google/adsprocessorterms/ , https://business.
 - **Hata kaydı açılacak:** gizlilik maddesi zaten bu pakette (yayın SQL'i `app_config.app_errors.legal_ready` açar); ek iş yok.
 - **Karar 4 düzeltmesi:** Leikki'de yol Aile › Hesap › İki adımlı doğrulama (parent-app `claude/iki-adimli`), Leikki Uzman'da Hesap › Güvenlik.
 - **Açık:** Karar 1 (yurt dışı aktarım) ve 12a (Google Analytics) için "standart, kolay uygulama" araştırması sürüyor.
+
+**29 Aralık 2026, Meta pikseli kaldırıldı (Oguz: "Çerezler içeriğinde Pazarlama özelindeki içerikler aktif olmadığı için kaldırabilirsin, reklam vereceğimiz zaman ekleme yaparız"):** `47` (Kısaca, 2.2, çerez tablosu, 3.3), `41` (satır 10 ve 3.10), `01` 5A, `46` K16 ve `00`'dan Meta pikseli ve pazarlama çerezi çıktı. Sitedeki banttan kaldırma uzman penceresinde. Reklam verilmeden önce: metinler yeniden eklenir, yurt dışı aktarım dayanağı yazılır, bant "Pazarlama" iznini ayrı sorar.
