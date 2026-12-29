@@ -621,10 +621,8 @@ test('Buffer: onayda ikisi aynı saate planlanır, etiketler doğru', async () =
   assert.equal(x.post().metadata.tiktok_gonderi, b.id);
 });
 
-test('Buffer: owner TikTok\'u çıkarırsa Buffer\'a gidilmez; yalnız TikTok seçilemez', async () => {
+test('Buffer: owner TikTok\'u çıkarırsa Buffer\'a gidilmez', async () => {
   const x = await withB();
-  const only = await x.ap({ platforms: ['tiktok'] });
-  assert.equal(only.status, 400); assert.match(only.body.error, /tek başına/);
   assert.equal((await x.ap({ platforms: ['instagram'] })).status, 200);
   assert.equal(x.f.posts.size, 0);
   assert.ok(!('tiktok_servis' in x.post().metadata));
@@ -692,4 +690,56 @@ test('Buffer: planlı gönderi silinince TikTok da silinir; TikTok\'ta yayınday
   const y = await withB(); await y.ap(); [...y.f.posts.values()][0].status = 'sent';
   assert.equal((await y.admin({ action: 'delete', id: y.sub.body.id, reason: 'Vazgeçildi' })).status, 409);
   assert.ok(y.post());
+});
+
+test('Buffer: yalnız TikTok seçilince öteki platformlara hiçbir şey gitmez', async () => {
+  const x = await withB();
+  assert.equal((await x.ap({ platforms: ['tiktok'] })).status, 200);
+  assert.equal(x.post().status, 'draft');            // Zernio'dan çıkmaz
+  assert.equal(x.post().scheduledFor, undefined);
+  assert.equal(x.f.posts.size, 1);
+  const see = async () => (await x.view()).posts[0];
+  let p = await see();
+  assert.equal(p.group, 'planli'); assert.equal(p.scheduledFor, '2026-10-30T20:00:00+03:00');
+  assert.deepEqual(p.platforms.map((t: any) => [t.platform, t.status]), [['tiktok', 'scheduled']]);
+  assert.equal((await x.ap({ platforms: ['tiktok'] })).status, 409);                 // ikinci onay yok
+  assert.equal((await x.ap()).status, 409);
+  assert.equal((await x.gh({ action: 'submit', paket: { ...good(), surum: 2 } })).status, 200);
+  assert.ok(x.post());                               // yeni sürüm planlıyı silmez
+  [...x.f.posts.values()][0].status = 'sent';
+  assert.equal((await x.view()).posts.find((q: any) => q.id === p.id).group, 'yayinda');
+  assert.equal((await x.gh({ action: 'status' })).body.posts.find((q: any) => q.id === p.id).group, 'yayinda');
+  const d = await x.admin({ action: 'delete', id: p.id, reason: 'Vazgeçildi' });
+  assert.equal(d.status, 409);
+});
+
+test('Buffer: yalnız TikTok paketi; planlıyken silinir, Zernio yazmazsa Buffer da geri alınır', async () => {
+  const x = await withB();
+  const sub = await x.gh({ action: 'submit', paket: { ...good(), id: 'tek-tiktok', platformlar: ['tiktok'], metin: { tiktok: 'TT' }, youtube_baslik: undefined } });
+  assert.equal(sub.status, 200, JSON.stringify(sub.body));
+  const ap = (platforms: string[]) => x.admin({ action: 'approve', id: sub.body.id, reason: 'Kurallara uygun', scheduledFor: '2026-10-30T20:00:00+03:00', platforms, captions: { tiktok: 'TT', instagram: 'IG' }, yapay_zeka: true });
+  const row = (await x.view()).posts.find((q: any) => q.id === sub.body.id);
+  assert.equal(row.group, 'onay'); assert.deepEqual(row.platforms.map((t: any) => t.platform), ['tiktok']);
+  assert.equal((await ap(['tiktok', 'instagram'])).status, 400);
+  const old = x.deps.zernio;
+  x.deps.zernio = async (m, p, b, h) => (m === 'PUT' ? { status: 400, data: { error: 'olmaz' } } : old(m, p, b, h));
+  assert.equal((await ap(['tiktok'])).status, 400); assert.equal(x.f.posts.size, 0);
+  x.deps.zernio = old;
+  assert.equal((await ap(['tiktok'])).status, 200); assert.equal(x.f.posts.size, 1);
+  assert.equal((await x.admin({ action: 'delete', id: sub.body.id, reason: 'Vazgeçildi' })).status, 200);
+  assert.equal(x.f.posts.size, 0); assert.ok(!x.z.posts.has(sub.body.id));
+});
+
+test('hesaplar: panel açılınca platforma sorulan sonuç gösterilir; sorulamazsa kayıtlı bilgi kalır', async () => {
+  const x = await setup();
+  const old = x.deps.zernio;
+  const h = (reply: any) => { x.deps.zernio = async (m, p, b, e) => (p === '/v1/accounts/acc_ig/health' ? reply : old(m, p, b, e)); };
+  const ig = async () => (await x.admin({ action: 'overview' })).body.accounts.find((a: any) => a.platform === 'instagram');
+  assert.deepEqual(await ig(), { platform: 'instagram', username: 'pofi', ok: true, reconnect: false });
+  h({ status: 200, data: { status: 'healthy', username: 'yeni', tokenStatus: { valid: true }, permissions: { canPost: true } } });
+  assert.deepEqual(await ig(), { platform: 'instagram', username: 'yeni', ok: true, reconnect: false });
+  h({ status: 200, data: { status: 'error', username: 'pofi', tokenStatus: { valid: false } } });
+  assert.deepEqual(await ig(), { platform: 'instagram', username: 'pofi', ok: false, reconnect: true });
+  h({ status: 200, data: { status: 'warning', username: 'pofi', tokenStatus: { valid: true }, permissions: { canPost: true } } });
+  assert.equal((await ig()).ok, true);
 });

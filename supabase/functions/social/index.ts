@@ -215,16 +215,18 @@ export function mediaOf(p: Pick<Paket, 'tur' | 'video' | 'gorseller' | 'kapak'>)
 // buffer: TikTok Zernio'ya yazılmaz; metni taslağın metadata'sında durur, onayda Buffer'a planlanır
 export function draftBody(p: Paket, accounts: Accounts, source: string, now = new Date(), buffer = false) {
   const viaBuffer = buffer && p.platformlar.includes('tiktok');
-  const own = viaBuffer ? p.platformlar.filter((x) => x !== 'tiktok') : p.platformlar;
-  if (!own.length) throw new Error(TIKTOK_YALNIZ);
+  const rest = viaBuffer ? p.platformlar.filter((x) => x !== 'tiktok') : p.platformlar;
+  // Yalnız TikTok: Zernio platformsuz taslak tutmadığı için taslak Instagram hesabıyla açılır, ama hiçbir zaman planlanmaz
+  const only = !rest.length;
+  const own: Platform[] = only ? ['instagram'] : rest;
   const missing = own.filter((x) => !accounts[x]);
   if (missing.length) throw new Error(`Paylaşım servisinde bağlı hesap yok: ${missing.join(', ')}`);
   const s: Settings = { yapay_zeka: p.yapay_zeka, ticari: p.ticari, youtube_baslik: p.youtube_baslik, kapak: p.kapak, tur: p.tur };
   return {
     title: p.baslik,
-    ...(p.tur === 'hikaye' ? {} : { content: p.metin[own[0]] }),
+    ...(p.tur === 'hikaye' ? {} : { content: p.metin[only ? 'tiktok' : own[0]] }),
     mediaItems: mediaOf(p),
-    platforms: own.map((x) => entry(x, accounts[x]!, p.metin[x], s, false)),
+    platforms: own.map((x) => entry(x, accounts[x]!, p.metin[only ? 'tiktok' : x], s, false)),
     isDraft: true,
     // Taslağa saat verilmez: servis saati geçmiş taslağı listeden düşürüyor (29 Ekim denemesi, sürüm 2). Öneri metadata'da;
     // gerçek saat onayda verilir.
@@ -234,7 +236,7 @@ export function draftBody(p: Paket, accounts: Accounts, source: string, now = ne
       yapay_zeka: p.yapay_zeka, ticari: p.ticari,
       youtube_baslik: p.youtube_baslik ?? null, kapak: p.kapak ?? null, kaynaklar: p.kaynaklar, not: p.not ?? null,
       uyarilar: warnings(p), gonderen: source, gonderim: now.toISOString(),
-      ...(viaBuffer ? { tiktok_servis: 'buffer', tiktok_metin: p.metin.tiktok } : {}),
+      ...(viaBuffer ? { tiktok_servis: 'buffer', tiktok_metin: p.metin.tiktok, ...(only ? { tiktok_yalniz: true } : {}) } : {}),
     },
   };
 }
@@ -270,10 +272,15 @@ export function ownMeta(post: Any): Record<string, Any> {
 
 // bufferId: TikTok'un Buffer'daki planlı gönderisi. Verilmezse TikTok bu onayda yok demektir; taslaktaki izi silinir
 export function approveBody(post: Any, full: Approval, now = new Date(), bufferId?: string) {
-  const { tiktok_servis: servis, tiktok_metin: _m, tiktok_gonderi: _g, ...meta } = ownMeta(post);
+  const { tiktok_servis: servis, tiktok_metin: _m, tiktok_gonderi: _g, tiktok_yalniz: _y, tiktok_zamani: _z, ...meta } = ownMeta(post);
   const viaBuffer = servis === 'buffer' && full.platforms.includes('tiktok');
   const a = viaBuffer ? { ...full, platforms: full.platforms.filter((x) => x !== 'tiktok') } : full;
-  if (!a.platforms.length) throw new Error(TIKTOK_YALNIZ);
+  if (post?.metadata?.tiktok_yalniz === true && a.platforms.length) throw new Error('Bu paket yalnız TikTok için');
+  // Yalnız TikTok: Zernio'daki kayıt taslak kalır (oradan hiçbir şey çıkmaz), planı metadata taşır; bkz. okunan()
+  if (!a.platforms.length) {
+    return { metadata: { ...meta, durum: 'onaylandi', yapay_zeka: a.yapay_zeka, onay: now.toISOString(), tiktok_servis: 'buffer', tiktok_metin: a.captions.tiktok,
+                         tiktok_gonderi: bufferId ?? null, tiktok_yalniz: true, tiktok_zamani: a.scheduledFor } };
+  }
   const tur: Tur = TURLER.includes(meta.tur) ? meta.tur : 'video';
   const s: Settings = { yapay_zeka: a.yapay_zeka, ticari: meta.ticari === true, youtube_baslik: meta.youtube_baslik ?? undefined,
                         kapak: meta.kapak ?? undefined, tur };
@@ -338,7 +345,7 @@ export function summarize(post: Any) {
     note: meta.not ?? null,
     warnings: Array.isArray(meta.uyarilar) ? meta.uyarilar : [],
     changesNote: meta.duzeltme_notu ?? null,
-    platforms: (post?.platforms ?? []).map((t: Any) => ({
+    platforms: (meta.tiktok_yalniz === true ? [] : post?.platforms ?? []).map((t: Any) => ({
       platform: t.platform,
       status: t.status ?? null,
       caption: t.platformSpecificData?.description ?? t.customContent ?? post?.content ?? '',
@@ -489,7 +496,8 @@ async function z(d: Deps, method: string, path: string, body?: unknown, headers?
 async function change(d: Deps, id: string, body: unknown, done: (p: Any) => boolean): Promise<{ post: Any; warnings: Any[] }> {
   let r: Any = null, bad: unknown = null;
   try { r = await z(d, 'PUT', `/v1/posts/${id}`, body); } catch (e) { if (e instanceof Fail && e.status !== 502) throw e; bad = e; }
-  const post = r?.post?.status && done(r.post) ? r.post : await getPost(d, id);
+  const put = okunan(r?.post);
+  const post = put?.status && done(put) ? put : await getPost(d, id);
   if (!done(post)) throw bad ?? new Fail(502, 'Paylaşım servisi değişikliği işlemedi; listeyi yenileyip yeniden dene');
   return { post, warnings: r?.warnings ?? [] };
 }
@@ -508,7 +516,25 @@ async function clearOlder(d: Deps, mine: Any[], surum: number) {
     if ((await getPost(d, old._id)).status === 'draft') await z(d, 'DELETE', `/v1/posts/${old._id}`);
   }
 }
-const posts = async (d: Deps) => ((await z(d, 'GET', '/v1/posts?limit=50&sortBy=created-desc')).posts ?? []) as Any[];
+// Hesap listesi kayıtlı bilgidir (ad değişince eski ad kalabilir). Panel açılınca servis hesabı platforma sorar; sormazsa kayıtlı bilgi gösterilir
+async function saglik(d: Deps, list: Any[]) {
+  return Promise.all(list.map(async (a) => {
+    const [row] = accountRows([a]);
+    if (!row || (d.buffer && row.platform === 'tiktok')) return row;
+    try {
+      const r = await d.zernio('GET', `/v1/accounts/${a._id}/health`);
+      if (r.status >= 400 || !r.data?.status) return row;
+      const bad = r.data.tokenStatus?.valid === false || r.data.permissions?.canPost === false;
+      return { ...row, username: r.data.username || row.username, ok: row.ok && !bad && r.data.status !== 'error', reconnect: row.reconnect || bad };
+    } catch { return row; }
+  })).then((x) => x.filter(Boolean));
+}
+// Yalnız TikTok'a onaylanan gönderi Zernio'da taslak durur; her yerde planlı sayılır (yeniden onaylanamaz, yeni sürüm gelince silinmez)
+export function okunan(p: Any): Any {
+  const m = p?.metadata;
+  return p?.status === 'draft' && m?.tiktok_yalniz === true && m?.tiktok_gonderi ? { ...p, status: 'scheduled', scheduledFor: m.tiktok_zamani } : p;
+}
+const posts = async (d: Deps) => (((await z(d, 'GET', '/v1/posts?limit=50&sortBy=created-desc')).posts ?? []) as Any[]).map(okunan);
 const accounts = async (d: Deps) => ((await z(d, 'GET', '/v1/accounts')).accounts ?? []) as Any[];
 // Plan ve bu dönemin gönderi hakkı (servis vermezse null; panel ve Marketing durumu gösterir)
 export function usageOf(u: Any) {
@@ -537,7 +563,7 @@ async function usage(d: Deps) {
 async function getPost(d: Deps, id: string) {
   const post = (await z(d, 'GET', `/v1/posts/${id}`)).post;
   if (!post) throw new Fail(404, 'Gönderi bulunamadı');
-  return post;
+  return okunan(post);
 }
 
 // Yayımlanmış olanların ölçümleri (servisin analizi; en çok 20 gönderi): toplam + platform başına, ölçüm zamanıyla
@@ -573,7 +599,6 @@ async function withAnalytics(d: Deps, list: ReturnType<typeof summarize>[]) {
 // Zernio'nun ücretsiz planı iki hesapta doluyor; TikTok Buffer'ın ücretsiz planından çıkar. Onay ve kuyruk yine Zernio'daki taslakta:
 // Buffer'a hiçbir şey onaydan önce gitmez. BUFFER_API_KEY yoksa her şey eskisi gibi (TikTok da Zernio'dan).
 // Ücretsiz plan: kanal başına 10 bekleyen gönderi, ayda 1.000 istek; bu yüzden liste tek istekte okunur.
-const TIKTOK_YALNIZ = 'TikTok tek başına paylaşılamıyor; yanında en az bir platform daha seç';
 export type BufferApi = {
   gql: (query: string, variables?: Record<string, unknown>) => Promise<{ status: number; data: Any }>;
   upload: (url: string, filename: string, organizationId: string) => Promise<{ status: number; data: Any }>;
@@ -690,6 +715,7 @@ export function mergeBuffer(list: ReturnType<typeof summarize>[], raw: Any[], fo
     row.url = x.externalLink ?? null; row.publishedAt = x.sentAt ?? null;
     row.error = row.status === 'failed' ? (x.error?.message ?? 'TikTok paylaşımı yapılamadı') : null;
     if (row.status === 'failed') p.group = 'sorun';
+    else if (src.metadata.tiktok_yalniz === true && row.status === 'published') p.group = 'yayinda';
     if (row.status !== 'published' || !x.metricsUpdatedAt) continue;
     // Buffer ağın vermediği ölçüyü de 0 yazar; izlenme "impressions" ya da "views" adıyla gelir. Günde bir yenilenir
     const v = (...t: string[]) => { for (const n of t) { const m = (x.metrics ?? []).find((q: Any) => q.type === n); if (m) return m.value as number; } return null; };
@@ -758,7 +784,7 @@ async function panel(body: Any, d: Deps): Promise<Out> {
     const role = await d.checkAdmin('view');
     const [acc, raw, use, { k, problem }] = await Promise.all([accounts(d), posts(d), usage(d), kanalYaDaSorun(d)]);
     const list = await withBuffer(d, raw, await withAnalytics(d, raw.map(summarize)), k, problem);
-    const rows = accountRows(acc);
+    const rows = await saglik(d, acc);
     if (d.buffer) {
       const own = rows.filter((x) => x.platform !== 'tiktok');
       return ok({ role, accounts: [...own, { platform: 'tiktok', username: k?.name ?? problem ?? 'Buffer\'da TikTok bağlı değil', ok: !!k?.ok && !k.paused, reconnect: !!k && !k.ok }], posts: list, usage: use });
