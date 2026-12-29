@@ -67,6 +67,12 @@ test('iki ebeveynin aboneliği birlikte: kısa olan uzunu kısaltmaz; öteki oku
     const g = fake(family());
     assert.equal(await run(g, { [B]: ay }, [B], 'INITIAL_PURCHASE'), false);
     assert.deepEqual(g.calls.map((c) => c.a.p_transaction_id), ['ay']);
+    const h = fake(family({ source: 'store', plan: 'premium', status: 'active', period_end: '2027-12-01T00:00:00Z' }));
+    assert.equal(await run(h, { [B]: ay }, [B], 'RENEWAL'), false);
+    assert.deepEqual(h.calls, [], 'okunamayan ebeveynin yıllık hakkı kısalmaz');
+    const k = fake(family({ source: 'store', plan: 'premium', status: 'active', period_end: '2026-12-01T00:00:00Z' }));
+    assert.equal(await run(k, { [B]: ay }, [B], 'RENEWAL'), false);
+    assert.deepEqual(k.calls.map((c) => c.a.p_transaction_id), ['ay'], 'bitmiş hak engellemez');
   });
 });
 

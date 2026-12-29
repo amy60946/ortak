@@ -70,9 +70,13 @@ values ('DENEMEAB', tst.fam('a2'), '00000000-0000-0000-0000-0000000000a2', now()
 create function tst.odul() returns bigint language sql as $$ select count(*) from public.referral_rewards where pass_code = 'DENEMEAB' $$;
 select public.set_family_subscription(tst.fam('a1'), 'premium', 'monthly', 'active', now() + interval '14 days', true, 'parentapp.premium.monthly', null, 'store', now());
 select tst.check(tst.odul() = 0 and (select store_transaction_id from public.family_subscriptions where family_id = tst.fam('a1')) = 't2', 'deneme ödül doğurmaz, son bilinen kimlik satırda kalır');
+-- Davet eden mağazada ödüyor, ayrıca elle verilmiş daha uzun hakkı var: ödülü yine kod olur, süren hakkın içinde erimez
+select public.set_family_subscription(tst.fam('a2'), 'premium', 'monthly', 'active', now() + interval '20 days', true, 'parentapp.premium.monthly', 'a2t', 'store', now());
+select public.set_family_subscription(tst.fam('a2'), 'premium', null, 'active', now() + interval '300 days 1 hour', false, null, null, 'manual');
 select public.set_family_subscription(tst.fam('a1'), 'premium', 'monthly', 'active', now() + interval '44 days', true, 'parentapp.premium.monthly', 't9', 'store', now());
 select public.set_family_subscription(tst.fam('a1'), 'premium', 'monthly', 'active', now() + interval '44 days', true, 'parentapp.premium.monthly', 't9', 'store', now());
 select tst.check(tst.odul() = 1, 'ilk ödeme ödülü bir kez doğurur');
+select tst.check(tst.fs('a2') = 'premium active manual 300' and (select status from public.referral_rewards where pass_code = 'DENEMEAB') = 'code_pending', 'ödeyen davet edene kod ödülü');
 
 -- 3. Klinik: eski okuma yazılmaz; süren üyelik klinik değiştirmez; bitmiş üyelik aynı ürünle yeni kliniğe geçer, iki klinik de yeniden hesaplanır
 select public.billing_apply('revenuecat', 'u:solo', tst.cl('d1'), 'solo_monthly', 'active', now() + interval '20 days', true, 'PRODUCTION', '{}', now() - interval '10 minutes');

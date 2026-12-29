@@ -210,11 +210,7 @@ const { createClient } = await import('jsr:@supabase/supabase-js@2');
     const sub = (await iyzico('GET', `/v2/subscription/subscriptions/${encodeURIComponent(ref)}`)).data ?? {};
     const plan = (await plans()).find((p) => p.iyzico_plan_ref && p.iyzico_plan_ref === sub.pricingPlanReferenceCode);
     if (!plan) throw new Error('Bilinmeyen iyzico paketi');
-    // Okunamayan kayıt "yok" sayılmaz: iptalde süre yeniden başlardı
-    const { data: cur, error: curError } = await db.from('billing_subscriptions').select('period_end, clinic_id')
-      .eq('source', 'iyzico').eq('external_id', ref).maybeSingle();
-    if (curError) throw new Error('üyelik okunamadı');
-    // Aynı ödeme siparişi yeniden gelirse süre bir daha uzamaz
+    // Aynı ödeme siparişi yeniden gelirse süre bir daha uzamaz. Önce sipariş, sonra süre okunur: iki bildirim aynı anda gelirse ikincisi eski süreyi geri yazmaz
     const order = String((payload as { order?: unknown } | null)?.order ?? '');
     if (renewed && order) {
       const { data: seen, error } = await db.from('billing_events').select('id').eq('source', 'iyzico').eq('external_id', ref)
@@ -222,6 +218,10 @@ const { createClient } = await import('jsr:@supabase/supabase-js@2');
       if (error) throw new Error('ödeme kaydı okunamadı');
       if (seen?.length) renewed = false;
     }
+    // Okunamayan kayıt "yok" sayılmaz: iptalde süre yeniden başlardı
+    const { data: cur, error: curError } = await db.from('billing_subscriptions').select('period_end, clinic_id')
+      .eq('source', 'iyzico').eq('external_id', ref).maybeSingle();
+    if (curError) throw new Error('üyelik okunamadı');
     const periodEnd = paidUntil(cur?.period_end, new Date(), plan.period, renewed);
     const s = String(sub.subscriptionStatus ?? '').toUpperCase();
     const status = s === 'ACTIVE' ? 'active' : s === 'CANCELED' ? 'canceled' : s === 'PENDING' ? 'pending' : 'expired';
@@ -325,7 +325,8 @@ const { createClient } = await import('jsr:@supabase/supabase-js@2');
         }
         const ref = String(ev.subscriptionReferenceCode ?? '');
         if (!ref) return json({ ok: true });
-        const { data: known } = await db.from('billing_subscriptions').select('id').eq('source', 'iyzico').eq('external_id', ref).maybeSingle();
+        const { data: known, error: knownError } = await db.from('billing_subscriptions').select('id').eq('source', 'iyzico').eq('external_id', ref).maybeSingle();
+        if (knownError) return json({ error: 'üyelik okunamadı' }, 500);  // iyzico yeniden dener; ödeme sessizce kaybolmaz
         if (!known) return json({ ok: true });  // bizim başlatmadığımız abonelik
         await iyzicoSync(ref, null, ev.iyziEventType === 'subscription.order.success', { event: ev.iyziEventType, order: ev.orderReferenceCode });
         return json({ ok: true });

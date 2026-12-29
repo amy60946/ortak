@@ -110,8 +110,13 @@ export async function applyFamily(userId: string, body: Any, d: Deps): Promise<v
       asOf = Math.min(asOf, snapshotMs(b, d.now()));
     }
   } catch (x) {
-    // Öteki ebeveyn okunamadı: ödeyen kullanıcı beklemesin, kendi aboneliği yazılır; 500 döner, yeniden denemede birlikte hesaplanır
-    if (entitled(own)) await write(own!, asOf);
+    // Öteki ebeveyn okunamadı: ödeyen kullanıcı beklemesin, kendi aboneliği yazılır; 500 döner, yeniden denemede birlikte hesaplanır.
+    // Ailenin süren hakkı daha uzunsa dokunulmaz: okunamayan ebeveynin yıllık aboneliğini aylık olan kısaltmasın
+    if (entitled(own)) {
+      const cur = await rows(d.db.from('family_subscriptions').select('plan, status, period_end').eq('family_id', profile.family_id).maybeSingle());
+      const until = cur?.plan === 'premium' && ['active', 'grace', 'canceled'].includes(cur.status) ? Date.parse(cur.period_end ?? '') || Infinity : 0;
+      if (until <= d.now() || until < ends(own)) await write(own!, asOf);
+    }
     throw x;
   }
   await write(sub ?? { plan: 'free', status: 'expired', billing: 'monthly', periodEnd: null, autoRenew: false, productId: null, transactionId: null }, asOf);

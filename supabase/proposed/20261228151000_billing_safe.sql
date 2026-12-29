@@ -133,7 +133,8 @@ begin
   select * into f from public.families where id = g.family_id for update;
   if not found then return new; end if;
   select count(*) into n from public.referral_rewards where family_id = g.family_id and created_at > now() - interval '365 days' and status <> 'capped';
-  paying := exists (select 1 from public.family_subscriptions s where s.family_id = g.family_id and s.plan = 'premium'
+  -- Mağaza satırından: uzun süreli elle verilen hak, ödeyen aileyi "abone değil" göstermesin (ödülü boşa giderdi)
+  paying := exists (select 1 from public.family_entitlements s where s.family_id = g.family_id and s.plan = 'premium'
                       and s.status in ('active', 'grace') and s.source = 'store' and (s.period_end is null or s.period_end > now()));
   if n >= 12 then
     st := 'capped';
