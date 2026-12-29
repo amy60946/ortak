@@ -40,11 +40,11 @@ set role authenticated;
 -- ---------------------------------------------------------------- ebeveyn kurulumu
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 insert into public.children (id, family_id, name, avatar, birthday)
-  values ('00000000-0000-0000-0000-00000000c0de', public.my_family_id(), 'Nazlı', 'flamingo', current_date - interval '11 years');
+  values ('00000000-0000-0000-0000-00000000c0de', public.my_family_id(), 'Nazlı', 'flamingo', public.tr_today() - interval '11 years');
 insert into public.tasks (id, family_id, title, start_date, recurring, repeat_kind, requires_review)
-  values ('00000000-0000-0000-0000-000000007a51', public.my_family_id(), 'Odanı topla', current_date - 3, true, 'daily', true),
-         ('00000000-0000-0000-0000-000000007a52', public.my_family_id(), 'Dişlerini fırçala', current_date, false, 'daily', false),
-         ('00000000-0000-0000-0000-000000007a53', public.my_family_id(), 'Pazartesi kitap', current_date - 14, true, 'weekly', true);
+  values ('00000000-0000-0000-0000-000000007a51', public.my_family_id(), 'Odanı topla', public.tr_today() - 3, true, 'daily', true),
+         ('00000000-0000-0000-0000-000000007a52', public.my_family_id(), 'Dişlerini fırçala', public.tr_today(), false, 'daily', false),
+         ('00000000-0000-0000-0000-000000007a53', public.my_family_id(), 'Pazartesi kitap', public.tr_today() - 14, true, 'weekly', true);
 update public.tasks set repeat_days = '{1}' where id = '00000000-0000-0000-0000-000000007a53';
 insert into public.task_assignments (task_id, child_id, family_id, difficulty, coins) values
   ('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.my_family_id(), 'medium', 10),
@@ -67,36 +67,36 @@ select tst.check((public.redeem_child_code((select code from codes)) ->> 'age_ba
 select tst.check((public.child_me() ->> 'balance')::int = 0, 'başlangıç bakiyesi 0');
 
 -- görev listesi: bugünden önceki 3 gün + bugün (günlük) + tek seferlik bugün + haftalık pazartesiler
-select tst.check((select count(*) from public.child_tasks(current_date - 1, current_date)
+select tst.check((select count(*) from public.child_tasks(public.tr_today() - 1, public.tr_today())
                       where task_id = '00000000-0000-0000-0000-000000007a51') = 2, 'günlük görev her gün açılır');
-select tst.check((select count(*) from public.child_tasks(current_date - 1, current_date + 1)
+select tst.check((select count(*) from public.child_tasks(public.tr_today() - 1, public.tr_today() + 1)
                       where task_id = '00000000-0000-0000-0000-000000007a52') = 1, 'tek seferlik görev yalnız başlangıç günü');
-select tst.check((select count(*) from public.child_tasks(current_date - 13, current_date)
+select tst.check((select count(*) from public.child_tasks(public.tr_today() - 13, public.tr_today())
                       where task_id = '00000000-0000-0000-0000-000000007a53') = 2, 'haftalık görev yalnız pazartesi (14 günde 2)');
-select tst.check((select bool_and(extract(isodow from date) = 1) from public.child_tasks(current_date - 13, current_date)
+select tst.check((select bool_and(extract(isodow from date) = 1) from public.child_tasks(public.tr_today() - 13, public.tr_today())
                       where task_id = '00000000-0000-0000-0000-000000007a53'), 'haftalık görevin günleri pazartesi');
-select tst.fails($$select * from public.child_tasks(current_date - 40, current_date)$$, '31 günden uzun aralık reddedilir');
+select tst.fails($$select * from public.child_tasks(public.tr_today() - 40, public.tr_today())$$, '31 günden uzun aralık reddedilir');
 
 -- yaptım → bekliyor; coin yok
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date, 'pending') = 'pending', 'yaptım → pending');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today(), 'pending') = 'pending', 'yaptım → pending');
 select tst.check((public.child_me() ->> 'balance')::int = 0, 'onaysız coin yok');
 -- incelemesiz görev: yaptım = onay → +5
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a52', current_date, 'pending') = 'approved', 'incelemesiz görev doğrudan onaylanır');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a52', public.tr_today(), 'pending') = 'approved', 'incelemesiz görev doğrudan onaylanır');
 select tst.check((public.child_me() ->> 'balance')::int = 5, 'incelemesiz görev coin verir');
 -- geri al / yapamam
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 1, 'declined') = 'declined', 'yapamam');
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 1, 'assigned') = 'assigned', 'geri al');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'declined') = 'declined', 'yapamam');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'assigned') = 'assigned', 'geri al');
 -- "Yapamam" nedeni (klinik önerisi: child_set_decline_reason)
-select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 1, 'declined');
-select public.child_set_decline_reason('00000000-0000-0000-0000-000000007a51', current_date - 1, 'hard');
-select tst.check((select decline_reason from public.completions where task_id = '00000000-0000-0000-0000-000000007a51' and date = current_date - 1) = 'hard', 'yapamam nedeni yazılır');
-select tst.fails($$select public.child_set_decline_reason('00000000-0000-0000-0000-000000007a51', current_date - 1, 'tembellik')$$, 'tanımsız neden reddedilir');
-select tst.fails($$select public.child_set_decline_reason('00000000-0000-0000-0000-000000007a51', current_date, 'hard')$$, 'neden yalnız yapamam kaydına yazılır');
-select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 1, 'pending');
-select tst.check((select decline_reason is null from public.completions where task_id = '00000000-0000-0000-0000-000000007a51' and date = current_date - 1), 'yaptım denince neden silinir');
-select tst.check((select child_done_at is not null from public.completions where task_id = '00000000-0000-0000-0000-000000007a52' and date = current_date), 'çocuğun incelemesiz onayı "Yaptım" anı sayılır');
-select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date + 5, 'pending')$$, 'gelecek gün işaretlenemez');
-select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date, 'approved')$$, 'çocuk kendini onaylayamaz');
+select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'declined');
+select public.child_set_decline_reason('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'hard');
+select tst.check((select decline_reason from public.completions where task_id = '00000000-0000-0000-0000-000000007a51' and date = public.tr_today() - 1) = 'hard', 'yapamam nedeni yazılır');
+select tst.fails($$select public.child_set_decline_reason('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'tembellik')$$, 'tanımsız neden reddedilir');
+select tst.fails($$select public.child_set_decline_reason('00000000-0000-0000-0000-000000007a51', public.tr_today(), 'hard')$$, 'neden yalnız yapamam kaydına yazılır');
+select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'pending');
+select tst.check((select decline_reason is null from public.completions where task_id = '00000000-0000-0000-0000-000000007a51' and date = public.tr_today() - 1), 'yaptım denince neden silinir');
+select tst.check((select child_done_at is not null from public.completions where task_id = '00000000-0000-0000-0000-000000007a52' and date = public.tr_today()), 'çocuğun incelemesiz onayı "Yaptım" anı sayılır');
+select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() + 5, 'pending')$$, 'gelecek gün işaretlenemez');
+select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today(), 'approved')$$, 'çocuk kendini onaylayamaz');
 -- çocuk defteri doğrudan yazamaz
 select tst.fails($$insert into public.coin_ledger (family_id, child_id, amount, reason, ref) values (public.my_any_family_id(), public.my_child_id(), 999, 'adjust', 'hile')$$, 'çocuk coin ekleyemez');
 update public.children set age_band = 'A' where user_id = auth.uid();   -- RLS: çocuk kendi kaydını güncelleyemez → 0 satır
@@ -106,26 +106,26 @@ select tst.check((select count(*) from public.completions where status = 'approv
 
 -- ---------------------------------------------------------------- yabancı ebeveyn
 select tst.as_user('00000000-0000-0000-0000-0000000000e1');
-select tst.fails($$select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date, 'approved')$$, 'başka aile onaylayamaz');
+select tst.fails($$select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today(), 'approved')$$, 'başka aile onaylayamaz');
 select tst.fails($$select public.child_balance('00000000-0000-0000-0000-00000000c0de')$$, 'başka aile bakiyeyi göremez');
 select tst.check((select count(*) from public.coin_ledger) = 0, 'başka aile defteri göremez');
 
 -- ---------------------------------------------------------------- ebeveyn onayı / reddi
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date, 'approved', 'Aferin!');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today(), 'approved', 'Aferin!');
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = 15, 'onay +10 (toplam 15)');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date, 'approved', 'Aferin!');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today(), 'approved', 'Aferin!');
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = 15, 'aynı onay iki kez coin vermez');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date - 2, 'rejected', 'Yatak dağınık kalmış');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today() - 2, 'rejected', 'Yatak dağınık kalmış');
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = 15, 'ret coin vermez');
 select public.set_child_age_band('00000000-0000-0000-0000-00000000c0de', 'A');
 
 -- ---------------------------------------------------------------- çocuk: sonuç ve harcama
 select tst.as_user('00000000-0000-0000-0000-0000000000c1');
 select tst.check((public.child_me() ->> 'age_band') = 'A', 'ebeveynin seçtiği bant geçerli');
-select tst.check((select status from public.child_tasks(current_date - 2, current_date - 2) where task_id = '00000000-0000-0000-0000-000000007a51') = 'rejected', 'ret çocuğa görünür');
-select tst.check((select parent_note from public.child_tasks(current_date - 2, current_date - 2) where task_id = '00000000-0000-0000-0000-000000007a51') = 'Yatak dağınık kalmış', 'ret notu');
-select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date, 'assigned')$$, 'onaylanan görev geri alınamaz');
+select tst.check((select status from public.child_tasks(public.tr_today() - 2, public.tr_today() - 2) where task_id = '00000000-0000-0000-0000-000000007a51') = 'rejected', 'ret çocuğa görünür');
+select tst.check((select parent_note from public.child_tasks(public.tr_today() - 2, public.tr_today() - 2) where task_id = '00000000-0000-0000-0000-000000007a51') = 'Yatak dağınık kalmış', 'ret notu');
+select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today(), 'assigned')$$, 'onaylanan görev geri alınamaz');
 
 select tst.check((public.spend_coins('tx-0000000001', 'glasses_round', 1) ->> 'balance')::int = 0, 'gözlük 15 coin → bakiye 0');
 select tst.check((public.spend_coins('tx-0000000001', 'glasses_round', 1) ->> 'ok')::boolean, 'aynı işlem tekrar: düşmez, ok');
@@ -140,7 +140,7 @@ select tst.check((public.game_save_get() ->> 'PetId') = 'pet_03', 'kayıt yedeğ
 
 -- ---------------------------------------------------------------- onay geri alınırsa coin düşer
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date, 'pending');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today(), 'pending');
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = -10, 'onay geri alınınca coin geri düşer (harcandıysa eksi görünür)');
 
 -- ---------------------------------------------------------------- bağlantı kaldırma (kod iptali)

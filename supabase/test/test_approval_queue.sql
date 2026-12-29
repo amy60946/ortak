@@ -1,4 +1,4 @@
--- Onay kuyruğu (supabase/migrations/20261226210000_approval_queue.sql). run.sh çalıştırır.
+-- Onay kuyruğu (supabase/migrations/20261226210000_approval_queue.sql, proposed/20261227200000_approval_queue_fixes.sql). run.sh çalıştırır.
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
@@ -106,6 +106,7 @@ declare j jsonb; begin
   return case when (j ->> 'denied')::boolean then 'hayır' when (j ->> 'unclear')::boolean then 'belirsiz' else 'evet' end;
 end $$;
 create or replace function tst.kq(n integer) returns jsonb language sql security definer as $$ select public.approval_state_kvkk(tst.u(n)) $$;
+create or replace function tst.rk(n integer) returns text language sql security definer as $$ select ref from public.support_requests where kvkk_request_id = tst.u(n) $$;
 create or replace function tst.br() returns jsonb language sql security definer as $$ select x from jsonb_array_elements(public.admin_approvals() -> 'items') x where x ->> 'source' = 'breach' limit 1 $$;
 grant execute on all functions in schema tst to anon, authenticated, service_role;
 
@@ -229,7 +230,11 @@ select tst.check(jsonb_typeof(public.admin_approval_export(tst.req('D-KOPYA1')))
 select tst.sql($$update auth.users set email = 'yeni3@example.com' where id = tst.u(3) returning 1$$);
 select tst.fails_with($$select public.admin_approval_export(tst.req('D-KOPYA1'))$$, 'adresi değişmiş', 'adres değiştiyse kopya çıkmaz');
 select tst.sql($$update auth.users set email = 'veli3@example.com' where id = tst.u(3) returning 1$$);
-select public.admin_support_reply(tst.req('D-KOPYA1'), 'Kopya ektedir.', false);
+-- araya giren sıradan yanıt kopyanın yerine geçmez (Astra 6.3, 28 Aralık)
+select public.admin_support_reply(tst.req('D-KOPYA1'), 'Dosyanı hazırlıyoruz.', false);
+select tst.sent('D-KOPYA1', true, '1 minute');
+select tst.check(tst.item('D-KOPYA1') ->> 'state' = 'mail', 'sıradan yanıttan sonra kopya hâlâ bekliyor');
+select public.admin_support_reply(tst.req('D-KOPYA1'), 'Kopya ektedir.', false, (public.admin_approval_export(tst.req('D-KOPYA1')) ->> '_op')::uuid);
 select tst.sent('D-KOPYA1', true, '1 minute');
 select tst.fails_with($$select public.admin_approval_export(tst.req('D-KOPYA1'))$$, 'gönderilmiş', 'gönderildikten sonra yeniden çıkmaz');
 
@@ -301,6 +306,55 @@ select tst.check(not exists (select 1 from jsonb_array_elements(public.admin_app
 select public.admin_approval_apply('kvkk', tst.u(702), 'correct', 'ask', '{}', 'bu talebi siz mi gönderdiniz?', (tst.kq(702) ->> 'seen_at')::timestamptz);
 select tst.check(tst.sql('select status from public.kvkk_requests where id = tst.u(702)') = 'in_progress', 'soru sorulunca başvuru açık kalır');
 select tst.fails_with($$select public.admin_approval_apply('kvkk', tst.u(702), 'correct', 'ask', '{}', 'bu talebi siz mi gönderdiniz?', (tst.kq(702) ->> 'seen_at')::timestamptz)$$, 'konuşması açık', 'ikinci konuşma açılmaz');
+
+-- ------------------------------------------------ düzeltmeler (27 Aralık 2026, 20261227200000_approval_queue_fixes.sql)
+-- 1. elle yazılan KVKK başvurusu (e-posta, yazılı, KEP): soru gitti diye doğrulanmış sayılmaz
+select tst.sql($$insert into public.kvkk_requests (id, user_id, email, app, channel, kind, detail, received_at) values
+  (tst.u(711), tst.u(1), 'veli1@example.com', 'parent', 'email', 'access', 'Verilerimin kopyasını istiyorum', now() - interval '26 days') returning 1$$);
+select tst.check(tst.kq(711) ->> 'state' = 'ask', 'e-postayla gelen başvuru kimlik sorusu ister');
+select public.admin_approval_apply('kvkk', tst.u(711), 'access', 'ask', '{}', 'bu talebi siz mi gönderdiniz?', (tst.kq(711) ->> 'seen_at')::timestamptz);
+select tst.check(tst.st(tst.rk(711)) = 'mail', 'sorunun e-postası beklenir');
+select public.admin_support_reply(tst.req(tst.rk(711)), 'bu talebi siz mi gönderdiniz?', false);
+select tst.sent(tst.rk(711), true, '2 hours');
+select tst.check(tst.item(tst.rk(711)) ->> 'state' = 'asked' and tst.item(tst.rk(711)) ->> 'channel' = 'email', 'yanıt beklenir, listede kalır, kanalı doğru');
+select tst.fails_with($$select public.admin_approval_apply('support', tst.req(tst.rk(711)), 'access', 'approve', '{}', 'Kopya ektedir.', tst.seen(tst.rk(711)))$$, 'kimlik sorusuna', 'yanıt gelmeden kopya gitmez');
+select tst.mail_in('veli1@example.com', '[' || tst.rk(711) || ']', 'evet', 'fail', '90 minutes');
+select tst.check(tst.st(tst.rk(711)) <> 'ready', 'doğrulanamayan gönderenin yanıtı yetmez');
+select tst.mail_in('veli1@example.com', '[' || tst.rk(711) || ']', 'evet', 'pass', '1 hour');
+select tst.check(tst.st(tst.rk(711)) = 'ready', 'kayıtlı adresten yanıt gelince hazır');
+
+-- 2. yanıtsız kaldığı için reddedilen talep listeye dönmez
+select tst.mail_new('D-RET001', 'veli2@example.com', 'Kopya', 'Verilerimin bir kopyasını istiyorum', 'pass', '26 days');
+select public.admin_approval_apply('support', tst.req('D-RET001'), 'access', 'ask', '{}', 'bu talebi siz mi gönderdiniz?', tst.seen('D-RET001'));
+select public.admin_support_reply(tst.req('D-RET001'), 'bu talebi siz mi gönderdiniz?', false);
+select tst.sent('D-RET001', true, '20 days');
+select tst.check(tst.item('D-RET001') ->> 'state' = 'asked', 'son 7 günde yanıtsız soru listede');
+select public.admin_approval_apply('support', tst.req('D-RET001'), 'access', 'reject', '{}', 'Yerine getiremiyoruz.', tst.seen('D-RET001'));
+select public.admin_support_reply(tst.req('D-RET001'), 'Yerine getiremiyoruz.', false);
+select tst.sent('D-RET001', true, '1 hour');
+select tst.check(tst.item('D-RET001') is null, 'reddedilen talep listeden çıkar');
+select tst.fails_with($$select public.admin_approval_apply('support', tst.req('D-RET001'), 'access', 'reject', '{}', 'Yerine getiremiyoruz.', tst.seen('D-RET001'))$$, 'kapanmış', 'ikinci kez reddedilmez');
+select tst.mail_in('veli2@example.com', '[D-RET001]', 'Verilerimin kopyasını yeniden istiyorum', 'pass', '10 minutes');
+select tst.check(tst.item('D-RET001') ->> 'state' = 'ask', 'yeni yazılan talep yeniden listeye gelir');
+
+-- 3. eski konuşmada sonradan gelen ihlal bildirimi: olay kaydının süresi karttakiyle aynı
+select tst.mail_new('D-IHLAL9', 'veli2@example.com', 'Giriş', 'Uygulamaya giriş yapamıyorum', 'pass', '10 days');
+select public.admin_support_reply(tst.req('D-IHLAL9'), 'Uygulamayı güncelleyin.', false);
+select tst.sent('D-IHLAL9', true, '9 days');
+select tst.mail_in('veli2@example.com', '[D-IHLAL9]', 'Başka bir ailenin çocuğunun kayıtlarını görüyorum', 'pass', '5 hours');
+select tst.check(tst.item('D-IHLAL9') ->> 'kind' = 'breach' and (tst.item('D-IHLAL9') ->> 'due_at')::timestamptz between now() + interval '66 hours' and now() + interval '68 hours', 'kartta 72 saat bildirimden sayılır');
+select public.admin_approval_apply('support', tst.req('D-IHLAL9'), 'breach', 'approve', '{"what": "Başka ailenin kaydı görünmüş"}', 'İnceliyoruz.', tst.seen('D-IHLAL9'));
+select tst.check(tst.sql($$select (due_at between now() + interval '66 hours' and now() + interval '68 hours' and learned_at between now() - interval '6 hours' and now() - interval '4 hours')::text from public.breach_log where request_id = tst.req('D-IHLAL9')$$) = 'true', 'olay kaydının süresi bildirimden başlar');
+select tst.sql($$delete from public.breach_log where request_id = tst.req('D-IHLAL9') returning 1$$);
+
+-- 4. kimlik sorusu beklerken türü değişen talep onaylanabilir kalır
+select tst.mail_new('D-TUR001', 'veli2@example.com', 'Silme', 'Hesabımın silinmesini istiyorum', 'pass', '26 days');
+select public.admin_approval_apply('support', tst.req('D-TUR001'), 'delete', 'ask', '{}', 'bu talebi siz mi gönderdiniz?', tst.seen('D-TUR001'));
+select public.admin_support_reply(tst.req('D-TUR001'), 'bu talebi siz mi gönderdiniz?', false);
+select tst.sent('D-TUR001', true, '20 days');
+select public.admin_approval_kind_set('support', tst.req('D-TUR001'), 'info');
+select tst.check(tst.item('D-TUR001') ->> 'state' = 'ready', 'türü değişen talep listede kalır');
+select tst.check(public.admin_approval_apply('support', tst.req('D-TUR001'), 'info', 'approve', '{}', 'Bilgi: …', tst.seen('D-TUR001')) ? 'decision_id', 'türü değişen talep onaylanır');
 
 -- ------------------------------------------------ silme
 select tst.mail_new('D-SILME1', 'veli3@example.com', 'Hesap', 'Hesabımın ve çocuğumun kayıtlarının silinmesini istiyorum.', 'pass', '25 days');

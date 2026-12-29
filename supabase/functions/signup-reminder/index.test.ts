@@ -17,7 +17,7 @@ function fake(rows: Row[], o: { link?: { email: string; hash: string } | null; s
 
 test('Leikki: yalnız onay ister; tarih, silinme ve tanıtım yok; bir kez işaretlenir', async () => {
   const { d, log } = fake([row()]);
-  assert.deepEqual(await run(d), { sent: 1, failed: 0, unknown: 0 });
+  assert.deepEqual(await run(d), { sent: 1, failed: 0, unknown: 0, unrecorded: 0 });
   const m = log.mails[0], url = 'https://ebeveyn.leikki.com.tr/auth?token_hash=abc123&type=email';
   assert.equal(m.subject, 'Leikki kaydını onayla');
   for (const s of ['Leikki kaydını tamamlamak için e-posta adresini onayla.', url, 'Kaydı sen açmadıysan']) assert.ok(m.text.includes(s), s);
@@ -47,13 +47,13 @@ test('bağlantı HTML içine kaçışlı girer', () => {
 
 test('bağlantı alınamazsa e-posta gitmez, ertesi güne kalır; belirsiz gönderim işaretlenmez; biri takılınca ötekiler sürer', async () => {
   const a = fake([row()], { link: null });
-  assert.deepEqual(await run(a.d), { sent: 0, failed: 1, unknown: 0 });
+  assert.deepEqual(await run(a.d), { sent: 0, failed: 1, unknown: 0, unrecorded: 0 });
   assert.deepEqual([a.log.mails.length, a.log.done], [0, [['n1', false]]]);
   const b = fake([row()], { send: 'unknown' });
-  assert.deepEqual(await run(b.d), { sent: 0, failed: 0, unknown: 1 });
+  assert.deepEqual(await run(b.d), { sent: 0, failed: 0, unknown: 1, unrecorded: 0 });
   assert.deepEqual(b.log.done, []);
   const c = fake([row(), row({ user_id: 'u2', notice_id: 'n2' })], { doneFails: true });
-  assert.deepEqual(await run(c.d), { sent: 2, failed: 0, unknown: 0 });
+  assert.deepEqual(await run(c.d), { sent: 2, failed: 0, unknown: 0, unrecorded: 2 });
 });
 
 test('Resend yanıtı: önceki deneme gittiyse 409 gitti sayılır', async () => {
@@ -78,6 +78,11 @@ test('yetki ve açma anahtarı: kapalıyken veritabanından kayıt alınmaz', as
   assert.deepEqual(await (await handle(req({ 'x-push-secret': 'yanlis' }), secret, '1', deps)).json(), { skipped: true });
   for (const flag of ['', '0', 'test']) assert.deepEqual(await (await handle(req({ 'x-push-secret': secret }), secret, flag, deps)).json(), { skipped: 'kapalı' });
   assert.equal(asked, 0);
-  assert.deepEqual(await (await handle(req({ 'x-push-secret': secret }), secret, '1', deps)).json(), { sent: 1, failed: 0, unknown: 0 });
+  assert.deepEqual(await (await handle(req({ 'x-push-secret': secret }), secret, '1', deps)).json(), { sent: 1, failed: 0, unknown: 0, unrecorded: 0 });
   assert.equal((await handle(req({ 'x-push-secret': secret }), secret, '1', async () => null)).status, 200);
+});
+
+test('gönderildi kaydı yazılamazsa yanıt başarısız sayılır (sağlık denetimi görsün)', async () => {
+  const c = fake([row()], { doneFails: true });
+  assert.equal((await handle(new Request('https://x', { method: 'POST', headers: { 'x-push-secret': 'deneme-deneme-deneme-deneme' } }), 'deneme-deneme-deneme-deneme', '1', async () => c.d)).status, 502);
 });

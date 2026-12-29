@@ -134,6 +134,7 @@ create temp table k as select public.admin_funnel_stages('child', (now() at time
 select tst.check((select array[tst.n(x, 'signup'), tst.n(x, 'game_linked'), tst.n(x, 'first_done'), tst.n(x, 'first_approved'), tst.n(x, 'routine_w4'), tst.n(x, 'routine_w8')] = array[60, 45, 30, 25, 20, 10] from k), 'çocuk hunisi 5''e yuvarlanmış geldi: ' || (select string_agg(coalesce(s ->> 'n', '-'), ',') from k, jsonb_array_elements(x -> 'steps') s where s ->> 'main' = 'true'));
 select tst.check((select not exists (select 1 from jsonb_array_elements(x -> 'steps') s where s ? 'did' or s ? 'stuck' or (s ->> 'n')::integer between 1 and 9 or (s ->> 'n')::integer % 5 <> 0 or (s ->> 'of_joined')::numeric % 1 <> 0) from k), 'çocukta kesin sayı, takılan sayısı ve 10''dan küçük sayı yok');
 select tst.check((select not (tst.s(x, 'first_open') ? 'pass') and not (tst.s(x, 'first_approved') ? 'pass') and tst.s(x, 'game_linked') ->> 'pass' = '75' from k), 'geçemeyenler 10''dan azsa oran da gizli');
+select tst.check((select not (tst.s(x, 'first_open') ? 'passed') and not (tst.s(x, 'first_approved') ? 'passed') and not (tst.s(x, 'game_linked') ? 'passed') and (tst.s(x, 'game_linked') ->> 'pass')::int = 75 from k), 'çocukta yalnız oran: geçen sayısı yazılmaz');
 select tst.check((select x::text not like '%store_%' from k), 'çocuk hunisinde mağaza adımı yok');
 select tst.check((public.admin_funnel_stages('child', current_date - 2, current_date) ->> 'small')::boolean, 'küçük grupta hiç sayı yok');
 reset role;
@@ -141,3 +142,11 @@ select tst.check(not has_function_privilege('authenticated', 'public.funnel_stag
 -- 4. Ücretlendirme açılınca Moyo'da ödeme adımları gelir
 update public.app_config set value = value || '{"enforce": true}' where key = 'billing';
 select tst.check((select count(*) = 3 from public.funnel_stage_defs('parent') d where d.stage = 'Ödeme'), 'ücretlendirme açılınca üç ödeme adımı');
+
+-- 27 Aralık 2026 hata turu: kişi listesi yalnız Destek ve Sahip'e (20261227210000_panel_analysis_fixes.sql)
+reset role; insert into auth.users (id, is_anonymous, email, raw_user_meta_data) values (tst.u(903), false, 'izleyici@example.com', '{"nickname":"İzleyici"}');
+insert into public.admin_users (user_id, role) values (tst.u(903), 'viewer');
+select set_config('request.jwt.claim.sub', tst.u(903)::text, false), set_config('request.jwt.claims', '{"aal":"aal2"}', false);
+select tst.fails($$select public.admin_funnel_stage_people('clinic', 'signup', current_date - 30, current_date)$$, 'izleyici kişi listesini göremez');
+select set_config('request.jwt.claim.sub', tst.u(901)::text, false);
+select tst.check(jsonb_typeof(public.admin_funnel_stage_people('clinic', 'signup', current_date - 30, current_date)) = 'array', 'destek görür');

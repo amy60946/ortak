@@ -196,8 +196,8 @@ select public.notify('00000000-0000-0000-0000-0000000000d2', 'clinic', 'test_sco
 select tst.check((select data ->> 'clinic_id' from public.notifications where kind = 'test_scope') = tst.v('mavi'),
                  'paylaşımlı bildirime alan yazılır');
 select public.notify_clinic(tst.v('mavi')::uuid, null, 'test_all', 't', '');
-select tst.check((select count(*) from public.notifications where kind = 'test_all' and data ->> 'clinic_id' = tst.v('mavi')) = 2,
-                 'kliniğe bildirim etkin üyelere, alanla');
+select tst.check((select count(*) from public.notifications where kind = 'test_all' and data ->> 'clinic_id' = tst.v('mavi')) = 1,
+                 'kişisi belli olmayan klinik bildirimi yalnız sahibine, alanla');
 
 -- ---------------------------------------------------------------- ayrılma, çıkarma
 set role authenticated;

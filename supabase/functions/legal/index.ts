@@ -89,8 +89,9 @@ if (typeof Deno !== 'undefined') {
     const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
 
     if (!doc) {
-      const { data } = await db.from('legal_documents').select('key, version, title, status, apps, published_at')
+      const { data, error } = await db.from('legal_documents').select('key, version, title, status, apps, published_at')
         .in('status', ['published', 'draft']).order('title');
+      if (error) return new Response('error', { status: 500, headers: BASE_HEADERS });   // boş liste "metin yok" sanılmasın
       // her anahtarın güncel sürümü (yayındaki; yoksa en yeni taslak)
       const cur = new Map<string, any>();
       for (const d of data ?? []) {
