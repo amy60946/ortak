@@ -1349,3 +1349,22 @@ Davranış, ekran sırası ve açma adımları `uzman-guvenligi.md`. Burada yaln
 ## 59. Aileden ayrılma (öneri 28 Aralık 2026, uygulanmadı; test `test_family_leave.sql`)
 
 `proposed/20261228180000_family_leave.sql`: `family_leave()` → `{family_id}`; giriş yapmış ebeveyn. Ret ipuçları `last_parent`, `mfa_required`. Kural ve ekran `aileden-ayrilma.md`. Aynı dosya `join_family` işlevine kişisel kayıtların taşınmasını, `intake_answers_guard` koruyucusuna kişinin kendi yanıtının yeni ailesine geçebilmesini, `account_delete_of(uuid)` işlevine `families` satır kilidi ekler; bu işlevi yeniden tanımlayan her öneri kilit satırını korur (test denetler).
+
+## 57. Uzman kayıtları 30 gün salt okunur (ÖNERİ, 28 Aralık 2026; `proposed/20261228190000_clinic_kept_records.sql`; test `test_clinic_kept.sql`; akış `akislar.md` 37)
+
+| Tablo | Ne | Ebeveyn | Uzman |
+|---|---|---|---|
+| `clinic_kept_records` | aile ya da çocuk silinince uzmanın kendi kayıtlarının 30 günlük kopyası: `clinic_id`, `link_id` (tek), `reason`, `child_label`, `link_label`, `viewers`, `deleted_at`, `keep_until` (en çok 30 gün), `notes`, `goals`, `sessions` (jsonb), bildirim zamanları | — | yalnız işlevle okur |
+| `clinic_kept_notices` | e-posta kuyruğu: kopya, alıcı, aşama (`first`, `last`), `notice_id`, sahiplenme ve gönderim zamanı; adres ve içerik yok | — | — |
+
+RLS açık, istemciye politika yok.
+
+| İşlev / tetikleyici | Ne | Çağıran |
+|---|---|---|
+| `clinic_links_keep` (`before delete on clinic_links`), `children_keep_clinic` (`before delete on children`) | klinik duruyor ve aile ya da çocuk silinmişse kopyayı `clinic_kept_take` ile alır; hata silmeyi durdurmaz | [S] |
+| `clinic_kept_list()`, `clinic_kept_record(p_id, p_platform)`, `clinic_kept_export(p_id, p_kind, p_platform)` | Leikki Uzman ekranı (biçim `akislar.md` 37.4); açma ve dışa aktarma erişim kaydına (`clinic_access_log` varsa) | [C] |
+| `clinic_kept_visible`, `clinic_kept_log`, `clinic_kept_take`, `clinic_kept_recipients` | iç yardımcılar | [S] |
+| `clinic_kept_run()` | `pg_cron` `clinic-kept-run` 15 dakikada bir: `records_kept` bildirimleri ve e-posta kuyruğu, `clinic_kept_notice_kick` | [S] |
+| `clinic_kept_prune()` | `pg_cron` `clinic-kept-prune` 15 dakikada bir: süresi dolanı siler; bildirimden ayrı işlem | [S] |
+| `clinic_kept_notice_take(p_limit)`, `clinic_kept_notice_done(p_notice, p_sent)` | `kept-notice` işlevi (service_role) | [S] |
+
