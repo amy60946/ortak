@@ -556,7 +556,7 @@ test('onaydan sonra "olmadı" durumundaki gönderi ve önceki düzeltme notu ba�
 
 // --- TikTok Buffer'dan (29 Aralık 2026): sahte Buffer, gerçek akış ---
 function fakeBuffer() {
-  const s = { posts: new Map<string, any>(), calls: [] as string[], uploads: [] as string[], channel: { id: 'ch1', name: 'leikki', service: 'tiktok', isDisconnected: false, isLocked: false, isQueuePaused: false } as any,
+  const s = { posts: new Map<string, any>(), calls: [] as string[], uploads: [] as string[], channel: { id: 'ch1', name: 'deneme', service: 'tiktok', isDisconnected: false, isLocked: false, isQueuePaused: false } as any,
               fail: null as null | string, lost: false, status: 'ready', polls: ['ready'], limit: false, naps: 0 };
   let n = 0;
   const data = (d: unknown) => ({ status: 200, data: { data: d } });
@@ -605,7 +605,7 @@ test('Buffer: taslakta TikTok görünür ama Buffer\'a onaydan önce hiçbir şe
   const o = await x.view();
   assert.equal(o.posts[0].group, 'onay');
   assert.equal(o.posts[0].platforms.find((p: any) => p.platform === 'tiktok').caption, 'TikTok metni');
-  assert.deepEqual(o.accounts.filter((a: any) => a.platform === 'tiktok'), [{ platform: 'tiktok', username: 'leikki', ok: true, reconnect: false }]);
+  assert.deepEqual(o.accounts.filter((a: any) => a.platform === 'tiktok'), [{ platform: 'tiktok', username: 'deneme', ok: true, reconnect: false }]);
 });
 
 test('Buffer: onayda ikisi aynı saate planlanır, etiketler doğru', async () => {
