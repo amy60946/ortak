@@ -135,6 +135,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `clinician_verifications` | K9 | dosya `verify` kovasında, karar anında silinir; özellik kullanılmıyor (kullanıcı 20 Kasım 2026), tablo durur |
 | `clinician_surveys` | K10 | |
 | `family_subscriptions` | K11 | |
+| `family_entitlements` | K11 | aynı bilgi kaynağına göre ayrı (mağaza, web, elle); yalnız sunucu okur, aile silinince silinir |
 | `billing_subscriptions` | K11 | |
 | `billing_events` | K11 | |
 | `renewal_notices` | K11 | yıllık üyelik yenileme bilgisinin gönderim kaydı: abonelik, dönem sonu, gönderim zamanı; adres ve içerik yok; abonelikle silinir (`migrations/20261225180000_renewal_notice.sql`) |
