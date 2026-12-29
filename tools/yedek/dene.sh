@@ -4,7 +4,7 @@ BETIK=$(cd "$(dirname "$0")" && pwd); . "$BETIK/ortam.sh"
 trap 'pg_ctl -D "$BAG/deneme" -m immediate stop >/dev/null 2>&1; rm -rf "$BAG/deneme"; kasa_kapat' EXIT; kasa_ac
 G=$(ls -d "$BAG"/20* | tail -1); D="$BAG/deneme"; rm -rf "$D"
 (cd "$G"; shasum -s -a 256 -c ozet.sha256) || dur 'yedek dosyası bozulmuş'
-initdb -D "$D" -U postgres -A trust --locale=C -E UTF8 >/dev/null
+initdb -D "$D" -U postgres -A trust --locale=en_US.UTF-8 -E UTF8 >/dev/null
 SOK=$(mktemp -d /tmp/ly.XXXX); pg_ctl -D "$D" -w -l "$D/gunluk" -o "-c listen_addresses='' -k $SOK" start >/dev/null
 export PGHOST="$SOK" PGUSER=postgres PGDATABASE=postgres; unset PGPASSWORD PGOPTIONS
 # Yedeğin adını andığı bütün roller, şifresiz ve girişsiz

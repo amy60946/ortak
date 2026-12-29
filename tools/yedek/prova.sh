@@ -4,7 +4,7 @@ B=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d /private/tmp/lp.XXXX)
 export YEDEK_KOK="$T/kok" YEDEK_HIZMET="leikki-yedek-prova-$$" YEDEK_PROVA="$T" YEDEK_PROVA_DOSYA="$T/dosya"
 . "$B/ortam.sh"
 trap 'pg_ctl -D "$T/v" -m immediate stop >/dev/null 2>&1; kasa_kapat; security delete-generic-password -s "$YEDEK_HIZMET" >/dev/null 2>&1; mount | grep -q " on $BAG " || rm -rf "$T"' EXIT
-initdb -D "$T/v" -U postgres -A trust --locale=C -E UTF8 >/dev/null; pg_ctl -D "$T/v" -w -l "$T/g" -o "-c listen_addresses='' -k $T" start >/dev/null
+initdb -D "$T/v" -U postgres -A trust --locale=en_US.UTF-8 -E UTF8 >/dev/null; pg_ctl -D "$T/v" -w -l "$T/g" -o "-c listen_addresses='' -k $T" start >/dev/null
 q() { PGHOST="$T" psql -XAtq -U postgres -d postgres -v ON_ERROR_STOP=1 "$@"; }
 q -f "$B/../../supabase/test/supabase_stub.sql" >/dev/null 2>"$T/e" || { cat "$T/e"; exit 1; }
 for f in "$B"/../../supabase/migrations/*.sql "$B"/../../supabase/proposed/*.sql; do q -f "$f" >/dev/null 2>"$T/e" || { echo "$f"; grep ERROR "$T/e" | head -3; exit 1; }; done
