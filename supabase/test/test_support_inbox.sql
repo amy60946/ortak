@@ -152,7 +152,7 @@ select tst.check(tst.v('dup') @> '{"ok":true,"duplicate":true}' and tst.v('dup')
 -- otomatik ileti, bizim alan adımız, doğrulanmamış gönderen: yanıt yok
 set role service_role;
 select tst.put('auto', tst.mail('mailer-daemon@example.net', 'Tatildeyim', 'Ofis dışındayım', null, '', true, 'pass'));
-select tst.put('own', tst.mail('ekip@moyoapp.com.tr', 'Deneme', 'İç deneme iletisi'));
+select tst.put('own', tst.mail('ekip@leikki.com.tr', 'Deneme', 'İç deneme iletisi'));
 select tst.put('own2', tst.mail('a@posta.MOYOAPP.com.tr', 'Deneme', 'Alt alan adı'));
 select tst.put('own3', tst.mail('ekip@leikki.com.tr', 'Deneme', 'Yeni alan adı'));
 select tst.put('fail', tst.mail('sahte@example.org', 'Hesabım', 'Şifremi unuttum', null, '', false, 'fail'));
@@ -205,7 +205,7 @@ select tst.check((select array_agg(e ->> 'direction' order by n) = '{in,out}'
                          and bool_and(e ?& array['id', 'created_at', 'direction', 'auto', 'author_name', 'from_email', 'body', 'attachments',
                                                  'auth', 'send_status', 'send_error'])
                     from jsonb_array_elements(tst.v('th') -> 'messages') with ordinality t(e, n)), 'iletiler eskiden yeniye, sözleşmedeki alanlarla');
-select tst.check(tst.v('th') -> 'messages' -> 0 ->> 'author_name' = 'Ayşe Örnek' and tst.v('th') -> 'messages' -> 1 ->> 'author_name' = 'Moyo Destek'
+select tst.check(tst.v('th') -> 'messages' -> 0 ->> 'author_name' = 'Ayşe Örnek' and tst.v('th') -> 'messages' -> 1 ->> 'author_name' = 'Leikki Destek'
                  and (tst.v('th') -> 'messages' -> 1 ->> 'auto')::boolean and tst.v('th') -> 'messages' -> 0 ->> 'auth' = 'pass'
                  and tst.v('th') -> 'messages' -> 0 -> 'attachments' -> 0 ->> 'name' = 'kimlik-on-yuz.jpg', 'gönderen adı, otomatik yanıt, doğrulama ve ek adı');
 select tst.check(jsonb_array_length(tst.v('th') -> 'previous') = 1 and tst.v('th') -> 'previous' -> 0 ->> 'ref' = tst.v('f1') ->> 'ref'
@@ -216,10 +216,10 @@ select tst.check(public.admin_support_thread(tst.rid(tst.v('f2') ->> 'ref')) -> 
 select tst.check(public.admin_support_thread(tst.id('fail')) -> 'account' = '{"kind":null,"user_id":null}'::jsonb, 'hesap yoksa boş');
 select tst.fails($$select public.admin_support_thread(gen_random_uuid())$$, 'olmayan talep');
 -- yanıt
-select tst.put('r1', public.admin_support_reply(tst.id('e1'), E'Merhaba,\n\nApp Store › Abonelikler.\n\nMoyo Destek', false));
+select tst.put('r1', public.admin_support_reply(tst.id('e1'), E'Merhaba,\n\nApp Store › Abonelikler.\n\nLeikki Destek', false));
 select tst.check(tst.v('r1') ->> 'to' = 'veli@example.com' and tst.v('r1') ->> 'name' = 'Ayşe Örnek' and tst.v('r1') ->> 'ref' = tst.v('e1') ->> 'ref'
                  and tst.v('r1') ->> 'subject' = 'Re: Aboneliği iptal etmek istiyorum [' || (tst.v('e1') ->> 'ref') || ']'
-                 and tst.v('r1') ->> 'body' like 'Merhaba,%Moyo Destek' and (tst.v('r1') ->> 'message_id') is not null,
+                 and tst.v('r1') ->> 'body' like 'Merhaba,%Leikki Destek' and (tst.v('r1') ->> 'message_id') is not null,
                  'yanıt: alıcı, ad, konu "Re: … [D-…]", gövde, ileti kimliği');
 select tst.fails($$select public.admin_support_reply(tst.id('e1'), E'  \n ', false)$$, 'boş yanıt reddedilir');
 select tst.fails($$select public.admin_support_reply(tst.id('e1'), repeat('x', 20001), false)$$, '20 000 karakterden uzun yanıt reddedilir');
@@ -438,7 +438,7 @@ select tst.check((select array_agg(e ->> 'title' order by n) from jsonb_array_el
                    = '{"Şifre sıfırlama","Aboneliği iptal etme","Uygulama hatası","Uzman hesabı","KVKK başvurusu alındı"}'
                  and (select bool_and(e ->> 'body' like 'Merhaba,%Leikki Destek' and e ?& array['id', 'title', 'body', 'position', 'updated_at'])
                         from jsonb_array_elements(tst.v('cn')) e), 'beş hazır yanıt tohumlandı, sırayla');
-select tst.put('cid', to_jsonb(public.admin_support_canned_save(null, 'Ekip daveti', E'Merhaba,\n\nAyarlar › Ekip.\n\nMoyo Destek', null, 'yeni hazır yanıt')));
+select tst.put('cid', to_jsonb(public.admin_support_canned_save(null, 'Ekip daveti', E'Merhaba,\n\nAyarlar › Ekip.\n\nLeikki Destek', null, 'yeni hazır yanıt')));
 select tst.check((select e ->> 'title' = 'Ekip daveti' and (e ->> 'position')::int = 6 from jsonb_array_elements(public.admin_support_canned()) e
                    where e ->> 'id' = tst.v('cid') #>> '{}'), 'yeni hazır yanıt sona eklenir');
 select tst.check(public.admin_support_canned_save((tst.v('cid') #>> '{}')::uuid, 'Ekip daveti (uzman)', 'Merhaba, yeni metin', 0, 'metin güncellendi')

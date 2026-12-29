@@ -1,3 +1,4 @@
+-- UYGULANDI: 28 Aralık 2026 (Oguz, SQL Editor; sonuç: Leikki Destek, true, 0)
 -- Destek e-postaları Leikki adıyla (Oguz, 28 Aralık 2026): otomatik "alındı" yanıtının ve hazır yanıtların imzası "Leikki Destek".
 -- support işlevi destek@leikki.com.tr'den gönderiyor (28 Aralık'ta yayınlandı); otomatik yanıt vermeme denetimi yeni alan adını da bilir.
 -- Gönderilmiş yazışmalara dokunulmaz. Tekrar çalıştırılabilir. Öteki adlar (bildirim, panel) ayrı öneride, geçiş gününde.

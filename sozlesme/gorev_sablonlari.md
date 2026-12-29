@@ -36,7 +36,7 @@
 |---|---|---|---|---|
 | `gs_home_001` | 🍽️ Akşam yemeğinden sonra toplamaya yardım et | KABC | Orta | — |
 | `gs_home_002` | 🍲 Akşam yemeğini hazırlamaya yardım et | KABC | Kolay | — |
-| `gs_home_003` | 🙋 Anne ya da babana bugün neye yardım edebileceğini sor | KABC | Kolay | — |
+| `gs_home_003` | 🙋 Annene ya da babana bugün neye yardım edebileceğini sor | KABC | Kolay | — |
 | `gs_home_004` | 🙋 Annen ya da baban isteyince yardım et | KABC | Orta | — |
 | `gs_home_005` | 🍁 Annen ya da babanla bahçedeki yaprakları topla | KA | Kolay | — |
 | `gs_home_006` | 🚗 Araba yıkamaya yardım et | KAB | Kolay | — |

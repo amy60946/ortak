@@ -1,7 +1,7 @@
 // Çalıştır: node --experimental-strip-types --test supabase/functions/invite-email/email.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildInviteEmail, INVITE_PRIVACY_URL, headerSafe } from './index.ts';
+import { buildInviteEmail, INVITE_PRIVACY_URL, headerSafe, sendResend } from './index.ts';
 
 const inv = { code: 'ABC123', token: 'f'.repeat(32), expires_at: '2026-10-29T15:30:00Z', to: 'aile@ornek.com',
               clinician: 'Ece Kaya', title: 'Klinik Psikolog', clinic: 'Mavi Çocuk Merkezi' };
@@ -186,4 +186,21 @@ test('marka: simge (sabit PNG) ve ad üstte; izleme adresi yok', () => {
   const b = buildInviteEmail(inv, env);
   assert.ok(b.html.includes('src="https://leikki.com.tr/img/apple-touch-icon.png"') && b.html.includes('>Leikki</td>'));
   assert.equal((b.html.match(/<img /g) ?? []).length, 1);
+});
+
+test('Resend: aynı deneme aynı anahtarla gider; anahtar kullanılmışsa gitmiş sayılır; öteki hatalar hata', async () => {
+  const m = { fromName: 'Ece', to: 'aile@ornek.com', subject: 's', text: 't', html: 'h' };
+  const real = globalThis.fetch; const keys: (string | null)[] = [];
+  let answer = () => new Response('{}', { status: 200 });
+  globalThis.fetch = (async (_u: string, o: RequestInit) => { keys.push(new Headers(o.headers).get('Idempotency-Key')); return answer(); }) as typeof fetch;
+  try {
+    await sendResend('k', 'a@b.co', m, 'davet-ABC123-1'); await sendResend('k', 'a@b.co', m);
+    assert.deepEqual(keys, ['davet-ABC123-1', null]);
+    answer = () => Response.json({ name: 'invalid_idempotent_request' }, { status: 409 });
+    await sendResend('k', 'a@b.co', m, 'davet-ABC123-1');
+    answer = () => Response.json({ name: 'concurrent_idempotent_requests' }, { status: 409 });
+    await assert.rejects(sendResend('k', 'a@b.co', m, 'davet-ABC123-1'), /resend 409/);
+    answer = () => new Response('', { status: 422 });
+    await assert.rejects(sendResend('k', 'a@b.co', m, 'davet-ABC123-1'), /resend 422/);
+  } finally { globalThis.fetch = real; }
 });

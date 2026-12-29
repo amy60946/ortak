@@ -76,7 +76,7 @@ select tst.check(exists (select 1 from tst.push_calls where url like '%/function
 -- görev atanır → çocuğa; düzenleme (upsert) yeni bildirim üretmez
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 insert into public.tasks (id, family_id, title, emoji, start_date, recurring, repeat_kind, requires_review)
-  values ('00000000-0000-0000-0000-000000007a51', public.my_family_id(), 'Odanı topla', '🧹', current_date - 1, true, 'daily', true);
+  values ('00000000-0000-0000-0000-000000007a51', public.my_family_id(), 'Odanı topla', '🧹', public.tr_today() - 1, true, 'daily', true);
 insert into public.task_assignments (task_id, child_id, family_id, difficulty, coins)
   values ('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c001', public.my_family_id(), 'medium', 10);
 insert into public.task_assignments (task_id, child_id, family_id, difficulty, coins)
@@ -86,8 +86,8 @@ select tst.check(tst.n('00000000-0000-0000-0000-0000000000c1', 'task_assigned') 
 
 -- çocuk "Yaptım" → ebeveynlere; "Yapamam" → ebeveynlere
 select tst.as_user('00000000-0000-0000-0000-0000000000c1');
-select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date, 'pending');
-select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 1, 'declined');
+select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today(), 'pending');
+select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'declined');
 select tst.check((select count(*) from public.notifications) = 1, 'çocuk yalnız kendi bildirimini görür (RLS)');
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'task_done') = 1 and tst.n('00000000-0000-0000-0000-0000000000a2', 'task_done') = 1, 'Yaptım → iki ebeveyne');
@@ -96,9 +96,9 @@ select tst.check((select title from public.notifications where kind = 'task_done
 select tst.check((select count(*) from public.notifications) = (select count(*) from public.notifications where user_id = auth.uid()), 'ebeveyn yalnız kendi bildirimlerini görür');
 
 -- ebeveyn onayı/reddi → çocuğa; onaylayan ebeveyn kendine almaz
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c001', current_date, 'approved');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c001', current_date - 1, 'rejected', 'Yarın birlikte yapalım');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c001', current_date - 1, 'rejected', 'Yarın birlikte yapalım');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c001', public.tr_today(), 'approved');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c001', public.tr_today() - 1, 'rejected', 'Yarın birlikte yapalım');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c001', public.tr_today() - 1, 'rejected', 'Yarın birlikte yapalım');
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000c1', 'task_approved') = 1, 'onay çocuğa');
 select tst.check(tst.n('00000000-0000-0000-0000-0000000000c1', 'task_rejected') = 1, 'ret çocuğa (aynı durum tekrarı yeni bildirim üretmez)');
 select tst.check((select body from public.notifications where kind = 'task_approved') is null, 'ebeveyn çocuğun bildirimini göremez');
@@ -164,7 +164,7 @@ select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'clinic_revoked')
 -- paylaşım bitince zor an uzmana gitmez
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 insert into public.abc_events (family_id, child_id, behavior, created_by) values (public.my_family_id(), '00000000-0000-0000-0000-00000000c002', 'Kızdı', auth.uid());
-select tst.check(tst.n('00000000-0000-0000-0000-0000000000d1', 'abc_event') = 1, 'rıza bitince uzmana bildirim yok');
+select tst.check(tst.n('00000000-0000-0000-0000-0000000000d1', 'abc_event') = 0, 'rıza bitince uzmana bildirim yok, eskisi de silinir');
 
 -- okundu / silme / yazma yasağı
 select tst.check(public.mark_notifications_read() >= 1, 'hepsini okundu yap');

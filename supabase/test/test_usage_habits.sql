@@ -172,3 +172,27 @@ set role authenticated;
 select tst.check(tst.item(x, 'home') @> '{"state": "ok", "reach": 100, "prev": null}' and tst.item(x, 'onboarding') @> '{"state": "ok", "reach": 80, "people": 10}', 'yeni sürümle açılır, önceki dönemle kıyaslanmaz: ' || tst.item(x, 'home')::text)
   from public.admin_usage('clinic', 4, true) x;
 reset role;
+
+-- 27 Aralık 2026 hata turu (20261227210000_panel_analysis_fixes.sql)
+-- önceki dönemde eklenen paket bu dönemin payına girmez; haftada bir kez açılan ekran "kullandığı haftada" en az 1; onaylayan, giren ailelerin payıdır
+insert into public.app_events (user_id, app, event, props, occurred_at, created_at) select tst.u(n), 'parent', 'routine.add', '{"id": "evening", "n": 2}', tst.at((select max(day) - 35 from g), 20), now() - interval '35 days' from generate_series(1, 30) n;
+delete from public.app_events where event = 'screen.me' and app = 'parent';
+insert into public.app_events (user_id, app, event, session_id, occurred_at, created_at) select tst.u(n), 'parent', 'screen.me', md5('tek' || n)::uuid, tst.at((select max(day) - 20 from g), 19), now() - interval '20 days' from generate_series(1, 20) n;
+create temp table me9 as select u.key from public.usage_items() u where u.app = 'parent' and 'screen.me' ~ ('^(' || u.pattern || ')$') limit 1; grant select on me9 to authenticated;
+delete from public.usage_cache; select tst.as_mfa(tst.u(902));
+set role authenticated;
+create temp table r9 as select public.admin_usage('parent', 4, true) as x;
+select tst.check((select not exists (select 1 from jsonb_array_elements(x -> 'routines' -> 'packs') p where p ->> 'label' = 'Sakin bir akşam') from r9), 'önceki dönemin paketi sayılmaz: ' || (select x -> 'routines' ->> 'packs' from r9));
+select tst.check((select tst.item(x, (select key from me9)) @> '{"per_week": 1.0, "days_week": 1.0}' from r9), 'kullandığı haftada ortalama 1 kez: ' || (select tst.item(x, (select key from me9)) from r9)::text);
+select tst.check((select bool_and(coalesce((s ->> 'approving')::numeric, 0) <= 100) from r9, jsonb_array_elements(x -> 'routines' -> 'series') s), 'onaylayan payı 100''ü geçmez');
+reset role;
+
+-- 11. Rutin ekleyen pay yalnız o hafta Moyo'ya giren aileler içinden: başka hafta giren ailenin (kurulum, uzmanın eklediği rutin) kaydı payı büyütmez
+delete from public.activity_days where app = 'parent' and day between (select min(day) from g) and (select min(day) + 6 from g) and user_id not in (select tst.u(n) from generate_series(1, 20) n);
+delete from public.app_events where app = 'parent' and (occurred_at at time zone 'Europe/Istanbul')::date between (select min(day) from g) and (select min(day) + 6 from g) and user_id not in (select tst.u(n) from generate_series(1, 20) n);
+insert into public.tasks (family_id, title, emoji, skill, start_date, recurring, repeat_kind, created_at)
+  select tst.fam(n), 'Yeni rutin', '⭐', 'self_care', (select min(day) from g), true, 'daily', tst.at((select min(day) + 1 from g), 12) from generate_series(11, 30) n;
+set role authenticated;
+create temp table r11 as select s from jsonb_array_elements(public.admin_usage('parent', 4, true) -> 'routines' -> 'series') s;
+select tst.check((select (s ->> 'adding')::integer = 50 from r11 where s ->> 'week' = (select min(day)::text from g)), '20 giren aileden 10''u ekledi, girmeyen 10 aile sayılmaz: ' || (select jsonb_agg(s ->> 'adding')::text from r11));
+reset role;

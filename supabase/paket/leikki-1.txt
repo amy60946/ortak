@@ -1,0 +1,23 @@
+# Leikki sunucu yayını, 1. adım (29 Aralık 2026): sıra değişmez
+20261227200000_approval_queue_fixes.sql
+20261227210000_panel_analysis_fixes.sql
+20261227220000_session_races.sql
+20261227230000_rls_speed.sql
+20261227240000_analysis_speed.sql
+20261227250000_template_wording.sql
+20261227260000_family_one_step.sql
+20261228100000_family_actions_safe.sql
+20261228140000_send_gift_once.sql
+20261228150000_account_mfa.sql
+20261228151000_billing_safe.sql
+20261228160000_clinic_access_log.sql
+20261228161000_access_end.sql
+20261228170000_deleted_ledger.sql
+20261228171000_appointments_safe.sql
+20261228180000_family_leave.sql
+20261228181000_admin_support_safe.sql
+20261228190000_clinic_kept_records.sql
+20261228191000_limits_and_trash.sql
+20261228192000_internal_safe.sql
+20261228200000_intake_therapists_removed.sql
+20261228900000_leikki_name.sql

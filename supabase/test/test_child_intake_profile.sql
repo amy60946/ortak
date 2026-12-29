@@ -75,7 +75,7 @@ create or replace function pg_temp.p() returns jsonb language sql as $$ select v
 select tst.check(pg_temp.p() ->> 'schema' = 'cocuk-profili-v1' and pg_temp.p() ->> 'routine' = 'struggle', 'profil: düzen');
 select tst.check(pg_temp.p() -> 'frequency' -> 'waiting' = '{"value":"most_days","level":2}', 'sıklık: değer + düzey');
 select tst.check(pg_temp.p() -> 'often' = '["waiting"]', 'sık görülenler: yalnız çoğu gün ve üstü, yalnız bu çocuk');
-select tst.check((pg_temp.p() ->> 'answered')::int = 5 and pg_temp.p() -> 'interests' = '["books","sports"]', 'yanıt sayısı ve ilgi alanları');
+select tst.check((pg_temp.p() ->> 'answered')::int = 4 and pg_temp.p() -> 'interests' = '["books","sports"]', 'yanıt sayısı ve ilgi alanları');
 select tst.check(pg_temp.p() -> 'family' ->> 'main_goal' = 'structure' and (pg_temp.p() -> 'family' -> 'relates' ->> 'reminding')::boolean
   and (pg_temp.p() -> 'family' -> 'frequency' -> 'reminder' ->> 'level')::int = 3, 'aile yanıtları');
 select tst.check(position('google' in pg_temp.p()::text) = 0 and position('heard_from' in pg_temp.p()::text) = 0, 'bizi nereden duydun profile girmez');
