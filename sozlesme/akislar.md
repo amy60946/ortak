@@ -61,7 +61,7 @@ Yeni sunucu işi yok: QR yalnız 1. adımdaki **aynı** kodu taşır (aynı sür
 | Oyun [O] — uygulama içi | Giriş ekranında "QR okut" (yalnız iOS uygulamasında; tarayıcı/bilgisayar sürümünde düğme yok, kod yazılır). Kamera yalnız bu ekranda, yalnız okumak için açılır; görüntü kaydedilmez, gönderilmez; üçüncü taraf kütüphane yok (iOS'un kendi okuyucusu). Kamera bu cihazda **ilk kez** istenmeden önce oyunun ebeveyn kapısı sorusu çıkar (geçilince bir daha sorulmaz). Okunan kod kutuya yazılır ve giriş başlar. |
 | Oyun [O] — telefonun kamerası | Oyun `pofiadasi://` şemasını tanır: sistem kamerasıyla okutulunca oyun açılır, kod kutuya **yazılır ama giriş kendiliğinden başlamaz** — çocuk "Adaya gir"e basar (başka bir sitenin bağlantısı cihazı habersizce başka hesaba bağlayamasın). Oturum açıksa bağlantı yok sayılır. |
 | Geçersiz QR | Şema/biçim tutmazsa "Bu QR Pofi Adası'nın değil" uyarısı; kod denemesi sayılmaz (`LoginThrottle` yalnız sunucuya giden denemede artar). |
-| Kurulum kartındaki iki kare (26 Aralık 2026) | Moyo'nun kartında oyunu **indirme** karesi (`https://moyoapp.com.tr/oyun/indir`, 1. adım) giriş kodu taşımaz. Oyun onu okuyunca bunu söyler; iPhone ve iPad'de okuyucu kapanmaz, giriş kodunun karesini bekler. |
+| Kurulum kartındaki iki kare (26 Aralık 2026) | Moyo'nun kartında oyunu **indirme** karesi (`https://leikki.com.tr/oyun/indir`; eski sürümde `https://moyoapp.com.tr/oyun/indir`; 1. adım) giriş kodu taşımaz. Oyun onu okuyunca bunu söyler; iPhone ve iPad'de okuyucu kapanmaz, giriş kodunun karesini bekler. |
 
 **İlk görev önerisi (karar 26 Ekim 2026, kullanıcı; ParentApp'te yapılacak):** ebeveyn "Giriş kodu üret"e bastığında çocuğun hiç
 görevi yoksa kod üretilmeden önce **yumuşak** bir adım çıkar: "Çocuğunuz adada ilk olarak panoya bakacak. Şimdi ilk görevi
@@ -1201,13 +1201,13 @@ Benchmark: OWASP Authentication Cheat Sheet (şifre değiştirmede mevcut şifre
 2. **Oyunu aç, kodu giriş ekranındaki kutuya yaz:** kod büyük harflerle ve kopyalama düğmesiyle; yanında oyunun kod giriş ekranının küçük görseli.
 3. **Bağlandı:** çocuk bağlanınca kart kendiliğinden "Bağlandı" olur (bugünkü bağlanma denetimi).
 
-Tek akıllı indirme bağlantısı **`https://moyoapp.com.tr/oyun/indir`** (`moyo-site`; karar 23 Aralık 2026; canlıya alınana kadar bugünkü `/oyun` geçerli): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
+Tek akıllı indirme bağlantısı **`https://leikki.com.tr/oyun/indir`** (`moyo-site`; karar 23 Aralık 2026, adres 29 Aralık 2026; eski `https://moyoapp.com.tr/oyun/indir` aynı sayfayı açmayı sürdürür, basılı ve paylaşılmış kareler kopmaz): iOS ve iPadOS → App Store sayfası (mağaza yayınından önce TestFlight genel bağlantısı), Android → Google Play (yoksa "Android sürümü yakında" sayfası), bilgisayar → QR ve iki mağaza rozeti. Mağaza adresleri sitede tek yerde durur; QR ve "Bağlantıyı gönder" hep bu adresi verir. Metin ebeveyne seslenir, çocuğa doğrudan çağrı yoktur (`hukuk/45`).
 
 **Oyun adresleri (Oguz kararı 23 Aralık 2026).**
 
 | Adres | Ne | Kaynak |
 |---|---|---|
-| `/oyun` | Moyo Oyun tanıtım sayfası (yayınlanana dek bugünkü indirme sayfası, `web/oyun/index.html`) | parent-app `site/` (metin Marketing) |
+| `/oyun` | Leikki Oyun tanıtım sayfası | parent-app `site/` (metin Marketing) |
 | `/oyun/indir` | Akıllı indirme bağlantısı; uygulamadaki QR, "Bağlantıyı gönder" ve sayfadaki QR | ortak `web/oyun/indir/index.html` → parent-app `site/oyun/indir/index.html` (eşit kopya) |
 
 Geçiş sırası: (1) `/oyun/indir` canlıya alınır, `/oyun` bugünkü indirme sayfası olarak kalır; (2) Moyo Ebeveyn'deki bağlantı `/oyun/indir` olur, yalnız 1 canlıda açıldıktan sonra; (3) tanıtım sayfası Oguz'un ayrı yayın onayıyla `/oyun`'a konur. Eski uygulama sürümleri ve daha önce paylaşılan QR'lar `/oyun`'u açmayı sürdürür; bu yüzden tanıtım sayfasının üst bölümünde `/oyun/indir`'e giden belirgin bir "Moyo Oyun'u indir" düğmesi bulunur.
