@@ -135,10 +135,13 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `clinician_verifications` | K9 | dosya `verify` kovasında, karar anında silinir; özellik kullanılmıyor (kullanıcı 20 Kasım 2026), tablo durur |
 | `clinician_surveys` | K10 | |
 | `family_subscriptions` | K11 | |
+| `family_entitlements` | K11 | aynı bilgi kaynağına göre ayrı (mağaza, web, elle); yalnız sunucu okur, aile silinince silinir |
 | `billing_subscriptions` | K11 | |
 | `billing_events` | K11 | |
 | `renewal_notices` | K11 | yıllık üyelik yenileme bilgisinin gönderim kaydı: abonelik, dönem sonu, gönderim zamanı; adres ve içerik yok; abonelikle silinir (`migrations/20261225180000_renewal_notice.sql`) |
 | `signup_reminders` | K1 | onaylanmamış kayıt hatırlatmasının gönderim kaydı: kişi kimliği, son gün, kaçıncı e-posta, gönderim zamanı; adres ve içerik yok; hesap onaylanınca ya da silinince silinir (öneri `20261226120000`) |
+| `clinic_kept_records` | K7 | aile ya da çocuk silinince uzmanın kendi kayıtlarının (notlar, hedefler, değerlendirmeler, seans kayıtları) 30 günlük salt okunur kopyası; çocuğun uzmanın gördüğü adı ve uzmanın etiketi; aileye ait veri yok; 30 günde ya da klinik silinince silinir (öneri `20261228190000`) |
+| `clinic_kept_notices` | K7 | yukarıdaki kopyanın uzmana e-posta kaydı: alıcı kimliği, aşama, gönderim zamanı; adres ve içerik yok; kopyayla silinir (öneri `20261228190000`) |
 | `signup_cleanup_daily` | — | günlük sayı (uygulama, hatırlatılan, silinen kayıt); kişisel veri yok (öneri `20261226120000`) |
 | `billing_checkouts` | K11 | |
 | `trial_history` | K11 | boş tablo: deneme geçmişi (e-posta özeti) 8 Aralık 2026 kararıyla tutulmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`) |
@@ -162,6 +165,10 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `code_attempts` | K13 | |
 | `traffic_log` | K13 | yer sağlayıcı trafik kaydı (5651 md. 5/3): Moyo ve Moyo Oyun açılışı ile aile mesajı için IP, zaman, işlem türü; içerik yok; 1 yıl; hukuki sebep md. 5/2-ç (öneri `migrations/20261222110000_traffic_log.sql`) |
 | `admin_audit` | K13 | |
+| `clinic_access_log` | K13 | uzmanın çocuk kaydını açması, değiştirmesi, dışa aktarması: uzman, klinik, bağ ve çocuk kimlik numarası, saat, işlem, bölüm, cihaz türü; ad ve metin yok; 5 yıl (öneri 28 Aralık 2026, `20261228160000`, uygulanmadı) |
+| `clinic_open_grants` | K13 | açılan danışan dosyasının 12 saatlik okuma izni; 7 gün sonra silinir (aynı öneri) |
+| `account_mfa_recovery` | K13 | iki adımlı doğrulamayı açan uzman ya da ebeveynin kurtarma kodlarının özeti (kodun kendisi saklanmaz); doğrulama kapatılınca ya da hesapla birlikte silinir (öneri 28 Aralık 2026, `20261228150000`, uygulanmadı) |
+| `deleted_ledger` | K13 | silinen hesabın, çocuğun, ailenin ve kliniğin rastgele kimlik numarası ve saati; yedekten dönülürse yeniden silmek için; 30 gün (öneri 28 Aralık 2026, `20261228170000`, uygulanmadı) |
 | `user_flags` | K13 | |
 | `legal_acceptances` | K14 | rastgele kimlik, e-posta/ad yok |
 | `marketing_consents` | K14 | tanıtım e-postası izni defteri: açma / kapatma, zaman, o anki e-posta adresi, gösterilen metnin sürümü, yer, platform; hesapla birlikte silinir; uygulandı 23 Aralık 2026, `migrations/20261223140000`, bayrak `marketing_consent` kapalı |
@@ -207,6 +214,7 @@ Denetim: `tools/veri_envanteri_kontrol.py` göçlerdeki ve önerilerdeki her `cr
 | `game_levels` | — | |
 | `game_level_bands` | — | |
 | `one_time_jobs` | — | |
+| `social_posts` | — | Yayımlanmak üzere hazırlanan pazarlama gönderilerinin taslak ve plan kaydı; aile, çocuk ya da uzman verisi yok. |
 | `site_daily` | — | Tanıtım sitelerinin toplu günlük sayımı (sayfa, giriş kaynağı, kampanya, cihaz türü); ziyaretçi kimliği, IP ve çerez yok. |
 
 ## Avukata notlar

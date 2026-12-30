@@ -108,6 +108,7 @@ function weekdayLocal(ms: number, tz: string): number {
 type Raw = { uid: string; summary: string; start: number; dur: number; tz: string; rrule?: Record<string, string>; exdates: Set<number>;
              recurrenceId?: number; cancelled: boolean };
 
+const DAY = 24 * 3600e3, MAX_STEPS = 50000;
 export function expand(text: string, fromMs: number, toMs_: number, fallbackTz = 'Europe/Istanbul', limit = 1000): Occ[] {
   const lines = unfold(text);
   const raws: Raw[] = [];
@@ -139,36 +140,56 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
   // tekil değişiklikler (RECURRENCE-ID) ana serinin o örneğinin yerine geçer
   const overrides = new Map<string, Raw>();
   for (const r of raws) if (r.recurrenceId !== undefined) overrides.set(`${r.uid}|${r.recurrenceId}`, r);
-  const out: Occ[] = [];
+  // Aynı kimlik ve saatle iki kez gelen etkinlik tektir (sonraki geçerli); yoksa kayıt bütünüyle reddedilir. Kimlik veritabanındaki
+  // gibi 300 karakterde kesilir (emoji tek karakter), sınır da tekrarlar düşüldükten sonra sayılır
+  const out = new Map<string, Occ>();
+  let full = false;
   const push = (r: Raw, start: number) => {
-    if (out.length >= limit || r.cancelled) return;
-    if (start + r.dur <= fromMs || start >= toMs_) return;
-    out.push({ uid: r.uid, start: new Date(start).toISOString(), end: new Date(start + r.dur).toISOString(), summary: r.summary });
+    if (r.cancelled || start + r.dur <= fromMs || start >= toMs_) return;
+    const at = new Date(start).toISOString(), key = `${[...r.uid].slice(0, 300).join('')}|${at}`;
+    if (out.size >= limit && !out.has(key)) { full = true; return; }
+    out.set(key, { uid: r.uid, start: at, end: new Date(start + r.dur).toISOString(), summary: r.summary });
   };
+  // Eski ya da çok sayıda seri işlevi oyalamasın: her seri doğrudan istenen döneme atlanarak açılır, toplam adım da sınırlıdır
+  let steps = 0;
   for (const r of raws) {
+    if (full || steps > MAX_STEPS) break;
     if (r.recurrenceId !== undefined) { push(r, r.start); continue; }
     if (!r.rrule) { push(r, r.start); continue; }
-    const freq = (r.rrule.FREQ || '').toUpperCase();
-    const interval = Math.max(1, parseInt(r.rrule.INTERVAL || '1', 10) || 1);
+    let freq = (r.rrule.FREQ || '').toUpperCase();
+    let interval = Math.min(10000, Math.max(1, parseInt(r.rrule.INTERVAL || '1', 10) || 1));
     const count = r.rrule.COUNT ? parseInt(r.rrule.COUNT, 10) : Infinity;
     const untilP = r.rrule.UNTIL ? toMs({ name: 'UNTIL', params: {}, value: r.rrule.UNTIL.length === 8 ? r.rrule.UNTIL + 'T235959Z' : r.rrule.UNTIL }, r.tz) : null;
     const until = untilP ?? Infinity;
-    const byday = (r.rrule.BYDAY || '').split(',').map((x) => DAYS[x.replace(/^[+-]?\d+/, '').toUpperCase()]).filter((x) => x !== undefined);
+    const byday = (r.rrule.BYDAY || '').split(',').map((x) => DAYS[x.replace(/^[+-]?\d+/, '').toUpperCase()]).filter((x, i, a) => x !== undefined && a.indexOf(x) === i);
+    if (freq === 'DAILY' && byday.length && interval === 1) freq = 'WEEKLY';   // "hafta içi her gün" (FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR)
+    const months = (r.rrule.BYMONTH || '').split(',').map(Number).filter((m) => m >= 1 && m <= 12);
+    const years = freq === 'YEARLY' && months.length ? interval : 0;   // "her yıl ocak ve temmuzda": aylar tek tek gezilir, yalnız seçilenler sayılır
+    if (freq === 'YEARLY') { freq = 'MONTHLY'; interval = years ? 1 : interval * 12; }
+    const wait = fromMs - r.dur - r.start;   // dönemin başına kalan süre; öncesindeki örnekler yalnız sayılır
     let n = 0;
     const emit = (t: number) => {
-      if (t > until || n >= count) return false;
+      if (t > until || n >= count || full || ++steps > MAX_STEPS) return false;
       n++;
       if (!r.exdates.has(t)) { const ov = overrides.get(`${r.uid}|${t}`); if (!ov) push(r, t); }
       return true;
     };
     const hardStop = toMs_ + 24 * 3600e3;
     if (freq === 'DAILY') {
-      for (let t = r.start, i = 0; t < hardStop && i < 3000; t = addDaysLocal(r.start, interval * ++i, r.tz)) if (!emit(t)) break;
+      // "İki günde bir, yalnız pazartesi" (INTERVAL=2;BYDAY=MO): gün uymayan adım atlanır ve sayılmaz; sayılı seride baştan sayılır
+      let i = byday.length && count !== Infinity ? 0 : Math.max(0, Math.floor(wait / (interval * DAY)) - 1);
+      n = i;
+      for (let t = addDaysLocal(r.start, interval * i, r.tz); t < hardStop; t = addDaysLocal(r.start, interval * ++i, r.tz)) {
+        if (byday.length && !byday.includes(weekdayLocal(t, r.tz))) { if (t > until || ++steps > MAX_STEPS) break; continue; }
+        if (!emit(t)) break;
+      }
     } else if (freq === 'WEEKLY') {
       const days = byday.length ? byday : [weekdayLocal(r.start, r.tz)];
       const startDow = weekdayLocal(r.start, r.tz);
       let stop = false;
-      for (let w = 0; !stop && w < 600; w += interval) {
+      const skip = Math.max(0, Math.floor(wait / (7 * interval * DAY)) - 1);
+      if (skip) n = skip * days.length - days.filter((d) => (d + 6) % 7 < (startDow + 6) % 7).length;   // ilk haftada başlangıçtan önceki günler sayılmaz
+      for (let w = skip * interval; !stop; w += interval) {
         const weekStart = addDaysLocal(r.start, w * 7 - ((startDow + 6) % 7), r.tz);   // o haftanın pazartesisi, aynı saat
         if (weekStart > hardStop) break;
         for (const d of [...days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7))) {
@@ -183,15 +204,19 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
       const nth = (r.rrule.BYDAY || '').split(',').map((x) => /^([+-]?\d+)([A-Z]{2})$/i.exec(x.trim()))
         .filter((m) => m !== null && DAYS[m[2].toUpperCase()] !== undefined).map((m) => ({ k: parseInt(m![1], 10), dow: DAYS[m![2].toUpperCase()] }));
       let stop = false;
-      for (let i = 0; !stop && i < 240; i += interval) {
+      // Sayılı seride (COUNT) baştan sayılır; ötekiler döneme atlar
+      const first = count === Infinity ? Math.max(0, Math.floor(wait / (31 * interval * DAY)) - 1) * interval : 0;
+      for (let i = first; !stop; i += interval) {
         const base = new Date(Date.UTC(p.y, p.mo - 1 + i, 1));
+        if (!(base.getTime() <= hardStop + DAY) || ++steps > MAX_STEPS) break;
+        if (months.length && (!months.includes(base.getUTCMonth() + 1) || (years && (base.getUTCFullYear() - p.y) % years))) continue;
         const dim = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
         const firstDow = base.getUTCDay();
         const days = nth.length
           ? [...new Set(nth.map(({ k, dow }) => {
-            const first = 1 + ((dow - firstDow + 7) % 7);
-            const last = first + 7 * Math.floor((dim - first) / 7);
-            return k > 0 ? first + 7 * (k - 1) : last + 7 * (k + 1);
+            const head = 1 + ((dow - firstDow + 7) % 7);
+            const last = head + 7 * Math.floor((dim - head) / 7);
+            return k > 0 ? head + 7 * (k - 1) : last + 7 * (k + 1);
           }))].filter((d) => d >= 1 && d <= dim).sort((a, b) => a - b)   // 4MO ve -1MO aynı gün olabilir
           : p.d <= dim ? [p.d] : [];
         for (const d of days) {
@@ -204,7 +229,10 @@ export function expand(text: string, fromMs: number, toMs_: number, fallbackTz =
       push(r, r.start);   // desteklenmeyen tekrar: yalnız ilk örnek
     }
   }
-  return out.sort((a, b) => a.start.localeCompare(b.start));
+  // yarım liste kaydedilirse listede olmayan etkinlikler silinir: hata verilir, önceki aktarım durur
+  if (steps > MAX_STEPS) throw new Error('too_many_repeats');
+  if (full) throw new Error('too_many_events');
+  return [...out.values()].sort((a, b) => a.start.localeCompare(b.start));
 }
 
 // İzinli takvim adresleri (veritabanındaki calendar_url_allowed ile aynı)
@@ -240,7 +268,7 @@ async function fetchIcs(url: string): Promise<string> {
 }
 async function readLimited(res: Response): Promise<string> {
   const reader = res.body?.getReader();
-  if (!reader) return '';
+  if (!reader) throw new Error('not_ical');   // 204 ya da gövdesiz yanıt: boş takvim sayılırsa kayıtlı etkinlikler silinirdi
   const chunks: Uint8Array[] = [];
   let size = 0;
   for (;;) {
@@ -254,8 +282,25 @@ async function readLimited(res: Response): Promise<string> {
   let o = 0;
   for (const c of chunks) { all.set(c, o); o += c.length; }
   const text = new TextDecoder().decode(all);
-  if (!/BEGIN:VCALENDAR/i.test(text)) throw new Error('not_ical');
+  return checkIcs(text);
+}
+// Yarım gelen takvim okunmaz: eksik etkinlikler silinmiş sanılmasın
+export function checkIcs(text: string): string {
+  if (!/^\s*\uFEFF?BEGIN:VCALENDAR/im.test(text)) throw new Error('not_ical');
+  // Her takvim ve etkinlik kapanmış olmalı: birden çok takvim taşıyan yanıtın sonu kesilmiş olabilir
+  const n = (x: string) => (text.match(new RegExp(`^\\s*\\uFEFF?${x}\\s*$`, 'gim')) ?? []).length;
+  if (!n('END:VCALENDAR') || n('BEGIN:VCALENDAR') !== n('END:VCALENDAR') || n('BEGIN:VEVENT') !== n('END:VEVENT')) throw new Error('truncated');
   return text;
+}
+// Uygulama bu metni "Okunamadı (…)" içinde gösterir
+const REASONS: Record<string, string> = {
+  not_ical: 'takvim dosyası gelmedi', truncated: 'takvim eksik geldi', too_large: 'takvim çok büyük', too_many_repeats: 'çok fazla tekrar var',
+  too_many_events: 'dönemde 1.000’den fazla etkinlik var', url_not_allowed: 'adres desteklenmiyor', redirect_not_allowed: 'adres desteklenmiyor', store: 'kaydedilemedi, yeniden denenecek',
+};
+export function reason(e: unknown): string {
+  const m = String((e as Error)?.message ?? '');
+  const http = /^http_?\s?(\d{3})$/.exec(m);
+  return REASONS[m] ?? (http ? `adres ${http[1]} yanıtı verdi` : 'bağlantı kurulamadı');
 }
 
 // Deno'da yayın; Node testleri (ics_test.ts) yalnız okuyucuyu kullanır
@@ -310,16 +355,18 @@ const serveRaw = async (req: Request): Promise<Response> => {
     try {
       if (!allowedUrl(s.url)) throw new Error('url_not_allowed');
       const occ = expand(await fetchIcs(s.url), from, to);
-      const { data: n } = await db.rpc('calendar_import_store', {
+      const { data: n, error: bad } = await db.rpc('calendar_import_store', {
         p_source: s.id, p_events: occ, p_from: new Date(from).toISOString(), p_to: new Date(to).toISOString(), p_error: null,
       });
+      if (bad) { console.error('calendar_import_store', bad.code); throw new Error('store'); }
       events += (n as number) ?? 0;
     } catch (e) {
       failed++;
-      await db.rpc('calendar_import_store', {
+      const { error: bad } = await db.rpc('calendar_import_store', {
         p_source: s.id, p_events: [], p_from: new Date(from).toISOString(), p_to: new Date(to).toISOString(),
-        p_error: String((e as Error)?.message ?? 'error').slice(0, 60),
+        p_error: reason(e),
       });
+      if (bad) console.error('calendar_import_store (hata kaydı)', bad.code);
     }
   }
   return Response.json({ sources: (sources ?? []).length, events, failed }, { headers });

@@ -46,7 +46,7 @@ set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
 insert into public.children (id, family_id, name, avatar) values ('00000000-0000-0000-0000-00000000c0de', public.my_family_id(), 'Deneme', 'kedi');
 insert into public.tasks (id, family_id, title, start_date, recurring, repeat_kind, requires_review)
-  values ('00000000-0000-0000-0000-000000007a51', public.my_family_id(), 'Odanı topla', current_date - 5, true, 'daily', true);
+  values ('00000000-0000-0000-0000-000000007a51', public.my_family_id(), 'Odanı topla', public.tr_today() - 5, true, 'daily', true);
 select tst.fails($$insert into public.task_assignments (task_id, child_id, family_id, difficulty, coins)
   values ('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.my_family_id(), 'easy', 51)$$, 'ödül 50 coin''i geçemez');
 insert into public.task_assignments (task_id, child_id, family_id, difficulty, coins)
@@ -70,22 +70,22 @@ select tst.as_user('00000000-0000-0000-0000-0000000000c2');
 select tst.check(tst.redeem((select code from codes)) = 'ok/', 'başka oturum doğru kodla girer');
 
 -- ---------------------------------------------------------------- geçmiş gün
-select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 2, 'pending')$$, 'iki gün önce işaretlenemez');
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date - 1, 'pending') = 'pending', 'dün işaretlenebilir');
-select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', current_date, 'pending') = 'pending', 'bugün işaretlenebilir');
+select tst.fails($$select public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 2, 'pending')$$, 'iki gün önce işaretlenemez');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today() - 1, 'pending') = 'pending', 'dün işaretlenebilir');
+select tst.check(public.child_set_status('00000000-0000-0000-0000-000000007a51', public.tr_today(), 'pending') = 'pending', 'bugün işaretlenebilir');
 
 -- ---------------------------------------------------------------- onay geri alma: verilen tutar düşer
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date, 'approved');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today(), 'approved');
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = 10, 'onay +10');
 update public.task_assignments set coins = 30 where child_id = '00000000-0000-0000-0000-00000000c0de';
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date, 'rejected', 'yarım kalmış');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today(), 'rejected', 'yarım kalmış');
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = 0, 'geri alma onaydaki 10''u düşer (yeni ödül 30 değil)');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date, 'approved');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today(), 'approved');
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = 30, 'yeniden onay o anki ödülü verir (30)');
-delete from public.completions where child_id = '00000000-0000-0000-0000-00000000c0de' and date = current_date;
+delete from public.completions where child_id = '00000000-0000-0000-0000-00000000c0de' and date = public.tr_today();
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = 0, 'kayıt silinince 30 düşer');
-select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', current_date - 1, 'approved');
+select public.review_completion('00000000-0000-0000-0000-000000007a51', '00000000-0000-0000-0000-00000000c0de', public.tr_today() - 1, 'approved');
 select tst.check(public.child_balance('00000000-0000-0000-0000-00000000c0de') = 30, 'dünkü görev onayı +30');
 
 -- ---------------------------------------------------------------- seviye kilidi

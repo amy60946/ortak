@@ -78,8 +78,8 @@ update public.app_config set value = value || '{"enforce": true}' where key = 'b
 set role authenticated;
 select tst.check(not (public.family_access() ->> 'full')::boolean, 'anahtar açık: ücretsiz plan');
 select tst.check(tst.err($$insert into public.children (family_id, name, avatar) values (public.my_family_id(), 'Ali', 'kedi')$$) like 'Ücretsiz planda en çok 1 çocuk%', 'ücretsiz planda yeni çocuk eklenmez');
-insert into public.tasks (id, family_id, title, start_date, recurring) select gen_random_uuid(), public.my_family_id(), 'G' || x, current_date, true from generate_series(1, 3) x;
-select tst.check(tst.err($$insert into public.tasks (family_id, title, start_date) values (public.my_family_id(), 'Dördüncü', current_date)$$) like 'Ücretsiz planda en çok 3 etkin adım%', '4. adım eklenmez');
+insert into public.tasks (id, family_id, title, start_date, recurring) select gen_random_uuid(), public.my_family_id(), 'G' || x, public.tr_today(), true from generate_series(1, 3) x;
+select tst.check(tst.err($$insert into public.tasks (family_id, title, start_date) values (public.my_family_id(), 'Dördüncü', public.tr_today())$$) like 'Ücretsiz planda en çok 3 etkin adım%', '4. adım eklenmez');
 select tst.check(tst.err($$insert into public.abc_events (family_id, child_id, behavior, intensity) values (public.my_family_id(), '00000000-0000-0000-0000-00000000c001', 'x', 2)$$) = 'Bu özellik Premium üyelikte: davranış kaydı', 'davranış kaydı kapalı');
 select tst.check(tst.err($$insert into public.messages (family_id, child_id, sender, sender_id, kind, body) values (public.my_family_id(), '00000000-0000-0000-0000-00000000c001', 'parent', auth.uid(), 'text', 'Merhaba')$$) like 'Bu özellik Premium%', 'ebeveyn mesajı kapalı');
 -- çocuk yine yazabilir, ebeveyn yine onaylayabilir
@@ -89,9 +89,9 @@ insert into public.task_assignments (task_id, child_id, family_id, difficulty, c
 select tst.as_user('00000000-0000-0000-0000-0000000000c1');
 select public.redeem_child_code(tst.v('code'));
 select public.child_send_message('sticker', 'heart');
-select public.child_set_status((select id from public.tasks where title = 'G1'), current_date, 'pending');
+select public.child_set_status((select id from public.tasks where title = 'G1'), public.tr_today(), 'pending');
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select public.review_completion((select id from public.tasks where title = 'G1'), '00000000-0000-0000-0000-00000000c001', current_date, 'approved');
+select public.review_completion((select id from public.tasks where title = 'G1'), '00000000-0000-0000-0000-00000000c001', public.tr_today(), 'approved');
 select tst.check((select status from public.completions limit 1) = 'approved', 'ücretsiz planda onay çalışır');
 select tst.check((select count(*) from public.messages where sender = 'child') = 1, 'ücretsiz planda çocuk mesajı gelir');
 
@@ -101,7 +101,7 @@ select public.set_family_subscription(tst.v('fid')::uuid, 'premium', 'yearly', '
 set role authenticated;
 select tst.check(public.family_access() ->> 'state' = 'premium' and public.family_access() ->> 'plan' = 'yearly', 'yıllık premium');
 select tst.check((public.family_access() ->> 'full')::boolean, 'premium tam erişim');
-insert into public.tasks (family_id, title, start_date) values (public.my_family_id(), 'Dördüncü', current_date);
+insert into public.tasks (family_id, title, start_date) values (public.my_family_id(), 'Dördüncü', public.tr_today());
 select tst.check(public.family_premium(), 'family_premium premium der');
 reset role;
 select public.set_family_subscription(tst.v('fid')::uuid, 'premium', 'monthly', 'canceled', now() + interval '3 days', false, 'parentapp.premium.monthly', null);

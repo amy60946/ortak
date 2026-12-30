@@ -146,14 +146,14 @@ select tst.check(tst.state('sicrayan') = 'spike', 'önceki haftanın üç katın
 select tst.check(tst.state('siniralti') = 'known', 'üç katın altında: known');
 select tst.check(tst.state('get_x') = 'known' and tst.state('get_y') = 'new', 'sunucu çağrısı 5 kez görülmeden uyarı vermez');
 select tst.as_user('00000000-0000-0000-0000-0000000000d2', 'aal2');
-select tst.check((public.admin_health() -> 'checks') @> '[{"key": "app_errors", "level": "warn", "detail": "2 yeni hata, 1 hata arttı. Son görülen: Moyo 1.0.0 (280)"}]', 'sağlık satırı uyarır');
+select tst.check((public.admin_health() -> 'checks') @> '[{"key": "app_errors", "level": "warn", "detail": "2 yeni hata, 1 hata arttı. Son görülen: Leikki 1.0.0 (280)"}]', 'sağlık satırı uyarır');
 select tst.check(public.admin_health() -> 'checks' -> 0 ->> 'key' = 'app_errors' and jsonb_array_length(public.admin_health() -> 'checks') = jsonb_array_length(public.ops_health() -> 'checks') + 1, 'satır en üstte, öteki denetimler yerinde');
 select tst.check(public.admin_health() ->> 'status' in ('warn', 'fail') and not (public.ops_health()::text like '%app_errors%'), 'panel durumu sarı; saatlik dış alarm etkilenmez');
 select tst.fails($$select public.admin_app_error_mark((select fp from public.app_errors where place = 'yeni'), true, 'bakıldı')$$, 'destek rolü işaretleyemez');
 select tst.as_user('00000000-0000-0000-0000-0000000000d1', 'aal2');
 select tst.fails($$select public.admin_app_error_mark((select fp from public.app_errors where place = 'yeni'), true, '')$$, 'gerekçesiz işaret olmaz');
 select tst.fails($$select public.admin_app_error_mark('0000000000', true, 'bakıldı')$$, 'olmayan hata işaretlenemez');
-select public.admin_app_error_mark((select fp from public.app_errors where place = 'yeni'), true, 'Moyo penceresine iletildi');
+select public.admin_app_error_mark((select fp from public.app_errors where place = 'yeni'), true, 'Leikki penceresine iletildi');
 select public.admin_app_error_mark((select fp from public.app_errors where place = 'sicrayan' limit 1), true, 'sunucu kesintisi');
 select tst.check(tst.state('yeni') = 'seen' and tst.state('sicrayan') = 'seen', 'bakılan hata uyarıdan çıkar');
 select tst.put('yeni', 0, 3);

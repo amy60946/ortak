@@ -97,6 +97,7 @@ select tst.fails($$select public.admin_analysis_read('yok')$$, 'bilinmeyen göst
 -- 3. Gece motoru: iyiye giden yazılır; geride kalan grup artık yok
 select tst.check(public.insight_run('test') -> 'errors' = '[]'::jsonb, 'kurallar hatasız çalışır');
 select tst.check((select count(*) = 1 from public.insights where rule_key = 'trend_good' and ref = 'routine_rate' and strength = 'strong'), 'iyi giden gösterge yazılır');
+select tst.check((select measure is null from public.insights where rule_key = 'trend_good' and ref = 'routine_rate'), 'iyi gidiş "Bitti" ile kapanır, ölçüm istemez');
 select tst.check(not exists (select 1 from public.insights where rule_key in ('group_gap', 'trend_down', 'week_break') and ref like 'routine_rate%'), 'olmayan sorun için öneri yok');
 select tst.check((select brief is not null and ms is not null and brief::text !~ '"p":|Gizli' from public.insight_runs order by id desc limit 1), 'haftanın özeti ve süre kaydedilir');
 
@@ -146,3 +147,20 @@ insert into ax select tst.u(n), 1, 'A', case when n <= 30 then 'morning' else 'n
 insert into ax select tst.u(n), 1, 'B', case when n <= 130 then 'morning' else 'noon' end from generate_series(101, 150) n;  -- B: 30 sabah, 20 öğle
 select tst.check((select string_agg(val || '/' || val2, ' ' order by val, val2) from public.analysis_pairs_unsafe(array['age_band|part'], 10)) = 'A/morning B/noon', 'kalanı 4 aile olan iki kutu yazılmaz, ötekiler yazılır');
 select tst.check(public.insight_group('part', 'night') = 'gece rutinleri', 'gece ham kodla yazılmaz');
+
+-- düşüş ile "geçen hafta bozuldu" kuralının en az kişi sınırı farklıysa öneri iki kuralın arasında kaybolmaz
+begin;
+create or replace function public.analysis_scan() returns void language plpgsql security definer set search_path = '' as $$ begin null; end $$;
+create temp table scan_read (metric text primary key, j jsonb) on commit drop;
+insert into scan_read values ('routine_rate', '{"state": "ok", "p": 0.0001, "size": "clear", "tone": "bad", "unit": "pct", "name": "Rutin tamamlama", "who": "family", "reach": 40, "people": 40, "diff": -25,
+  "now": 50, "before": 75, "text": "Düştü.", "context": [], "week": {"out": true, "week": "2026-12-14", "value": 40, "low": 60, "high": 85}}');
+create function tst.oneri(p_en_az integer) returns text language plpgsql as $$
+begin
+  delete from public.insights where rule_key in ('trend_down', 'week_break');
+  update public.insight_rules set enabled = true, min_n = case key when 'week_break' then p_en_az else 10 end where key in ('trend_down', 'week_break');
+  perform public.insight_engine_run(u.key, u.min_n) from public.insight_rules u where u.key in ('trend_down', 'week_break');
+  return (select string_agg(rule_key, ',' order by rule_key) from public.insights where rule_key in ('trend_down', 'week_break'));
+end $$;
+select tst.check(tst.oneri(10) = 'week_break', 'bir haftalık bozulma tek öneri olur');
+select tst.check(tst.oneri(500) = 'trend_down', 'haftalık kural sessizse düşüş önerisi yazılır');
+rollback;

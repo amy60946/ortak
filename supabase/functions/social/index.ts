@@ -1,7 +1,7 @@
-// social: pazarlama paylaşımı köprüsü — Marketing iş akışı ↔ paylaşım servisi (Zernio) ↔ yönetim paneli "Paylaşım" ekranı.
+// social: pazarlama paylaşımı köprüsü — Marketing iş akışı ↔ paylaşım servisi (Buffer, Zernio) ↔ yönetim paneli "Paylaşım" ekranı.
 // Akış ve kurallar: sozlesme/paylasim.md, hukuk/45-pazarlama-kurallari.md §8.
 // Hesap şifresi hiçbir yerde yok: sosyal hesaplar Zernio'ya platformun kendi izin ekranıyla bağlanır; servisin anahtarı yalnız burada.
-// Secret (Supabase → Edge Functions → Secrets): ZERNIO_API_KEY. İsteğe bağlı: MARKETING_GITHUB_TOKEN (panel olayını Marketing'e
+// Secret (Supabase → Edge Functions → Secrets): ZERNIO_API_KEY. İsteğe bağlı: BUFFER_API_KEY (Instagram, TikTok, YouTube Buffer'dan çıkar), MARKETING_GITHUB_TOKEN (panel olayını Marketing'e
 // hemen iletir), SOCIAL_REPO (varsayılan amy60946/marketing).
 // "Verify JWT" KAPALI yayınlanır: Marketing GitHub'ın imzaladığı kimlikle gelir (verifyGithub); panel isteğinde yetkiyi
 // yöneticinin kendi oturumuyla SQL denetler (admin_social_check, migrations/…_admin_social.sql).
@@ -212,6 +212,12 @@ export function mediaOf(p: Pick<Paket, 'tur' | 'video' | 'gorseller' | 'kapak'>)
   return [{ type: 'video', url: p.video, ...(p.kapak ? { thumbnail: p.kapak } : {}) }];
 }
 
+const paketMeta = (p: Paket, source: string, now: Date) => ({
+  kaynak: 'marketing', paket: p.id, surum: p.surum, tur: p.tur, durum: 'onay_bekliyor', onerilen_zaman: p.onerilen_zaman ?? null,
+  yapay_zeka: p.yapay_zeka, ticari: p.ticari,
+  youtube_baslik: p.youtube_baslik ?? null, kapak: p.kapak ?? null, kaynaklar: p.kaynaklar, not: p.not ?? null,
+  uyarilar: warnings(p), gonderen: source, gonderim: now.toISOString(),
+});
 export function draftBody(p: Paket, accounts: Accounts, source: string, now = new Date()) {
   const missing = p.platformlar.filter((x) => !accounts[x]);
   if (missing.length) throw new Error(`Paylaşım servisinde bağlı hesap yok: ${missing.join(', ')}`);
@@ -225,12 +231,17 @@ export function draftBody(p: Paket, accounts: Accounts, source: string, now = ne
     // Taslağa saat verilmez: servis saati geçmiş taslağı listeden düşürüyor (29 Ekim denemesi, sürüm 2). Öneri metadata'da;
     // gerçek saat onayda verilir.
     timezone: TZ,
-    metadata: {
-      kaynak: 'marketing', paket: p.id, surum: p.surum, tur: p.tur, durum: 'onay_bekliyor', onerilen_zaman: p.onerilen_zaman ?? null,
-      yapay_zeka: p.yapay_zeka, ticari: p.ticari,
-      youtube_baslik: p.youtube_baslik ?? null, kapak: p.kapak ?? null, kaynaklar: p.kaynaklar, not: p.not ?? null,
-      uyarilar: warnings(p), gonderen: source, gonderim: now.toISOString(),
-    },
+    metadata: paketMeta(p, source, now),
+  };
+}
+// Buffer'dan çıkacak paketin taslağı kendi tablomuzda durur (social_posts); biçimi servisteki gönderiyle aynı, panel ayırt etmez
+export function kendiTaslak(p: Paket, source: string, now = new Date()) {
+  const meta = paketMeta(p, source, now);
+  if (p.kapak) meta.uyarilar.push('Özel kapak kullanılmaz: Buffer kapağı videodan alır');
+  return {
+    title: p.baslik, mediaItems: mediaOf(p),
+    platforms: p.platformlar.map((x) => ({ platform: x, customContent: p.metin[x] ?? '', status: 'draft' })),
+    metadata: { ...meta, servis: 'buffer' },
   };
 }
 
@@ -294,7 +305,7 @@ export type Group = 'onay' | 'duzeltme' | 'planli' | 'yayinda' | 'sorun';
 export function groupOf(post: Any): Group {
   const st = post?.status;
   if (st === 'draft') return post?.metadata?.durum === 'duzeltme' ? 'duzeltme' : 'onay';
-  if (st === 'scheduled' || st === 'pending_approval' || st === 'publishing') return 'planli';
+  if (st === 'scheduled' || st === 'pending_approval' || st === 'publishing' || st === 'planning') return 'planli';
   if (st === 'published') return 'yayinda';
   if (st === 'partial') return (post.platforms ?? []).some((t: Any) => t.status === 'failed') ? 'sorun' : 'yayinda';
   return 'sorun';   // failed, cancelled
@@ -436,6 +447,9 @@ export type Deps = {
   githubKeys: () => Promise<Jwk[]>;
   repo: string;
   now: () => Date;
+  buffer?: BufferApi;     // BUFFER_API_KEY tanımlıysa Instagram, TikTok ve YouTube buradan çıkar
+  kayit?: Kayitlar;       // Buffer paketlerinin taslak ve plan kaydı (social_posts)
+  dosya?: Dosyalar;       // Buffer paketlerinin medyası (social-media kovası); servis, gönderiye bağlanmayan dosyayı saklamıyor
   // MARKETING_GITHUB_TOKEN tanımlı değilse yok; panel "otomatik bildirim kapalı" der
   notify?: (kind: FeedbackKind, text: string) => Promise<void>;
 };
@@ -472,7 +486,51 @@ async function z(d: Deps, method: string, path: string, body?: unknown, headers?
   }
   return r.data ?? {};
 }
-const posts = async (d: Deps) => ((await z(d, 'GET', '/v1/posts?limit=50&sortBy=created-desc')).posts ?? []) as Any[];
+// Değişikliğin gerçekten işlendiği gönderinin kendisinden doğrulanır; yanıt kaybolduysa gönderi yeniden okunur
+async function change(d: Deps, id: string, body: unknown, done: (p: Any) => boolean): Promise<{ post: Any; warnings: Any[] }> {
+  let r: Any = null, bad: unknown = null;
+  try { r = await z(d, 'PUT', `/v1/posts/${id}`, body); } catch (e) { if (e instanceof Fail && e.status !== 502) throw e; bad = e; }
+  const put = r?.post;
+  const post = put?.status && done(put) ? put : await getPost(d, id);
+  if (!done(post)) throw bad ?? new Fail(502, 'Paylaşım servisi değişikliği işlemedi; listeyi yenileyip yeniden dene');
+  return { post, warnings: r?.warnings ?? [] };
+}
+// Denetim kaydı işlemden önce yazılır: kayıt yazılamazsa dışarıda hiçbir şey değişmez. İşlem olmazsa ikinci kayıt bunu söyler.
+async function audited<T>(d: Deps, action: string, id: string, reason: string, after: Record<string, unknown> | null, run: () => Promise<T>): Promise<T> {
+  await d.checkAdmin(action, id, reason, after, false);
+  try { return await run(); } catch (e) {
+    await d.checkAdmin(action, id, reason, { ...(after ?? {}), sonuc: 'olmadı' }, false).catch(() => {});
+    throw e;
+  }
+}
+// Aynı paketin eski, onaylanmamış sürümleri kaldırılır (onay kuyruğunda tek sürüm kalsın); silmeden önce hâlâ taslak mı bakılır
+async function clearOlder(d: Deps, mine: Any[], surum: number) {
+  for (const old of mine) {
+    if (old.status !== 'draft' || !(Number(old.metadata.surum) < surum)) continue;
+    const now = await getPost(d, old._id);
+    if (now.status !== 'draft') continue;
+    if (kendi(now)) { if (!acikIdler(now).length) await kayitSil(d, now); }   // yarım kalmış onayı olan kayıt owner'a kalır
+    else await z(d, 'DELETE', `/v1/posts/${old._id}`);
+  }
+}
+// Hesap listesi kayıtlı bilgidir (ad değişince eski ad kalabilir). Panel açılınca servis hesabı platforma sorar; sormazsa kayıtlı bilgi gösterilir
+async function saglik(d: Deps, list: Any[]) {
+  return Promise.all(list.map(async (a) => {
+    const [row] = accountRows([a]);
+    if (!row || (d.buffer && row.platform === 'tiktok')) return row;
+    try {
+      const r = await d.zernio('GET', `/v1/accounts/${a._id}/health`);
+      if (r.status >= 400 || !r.data?.status) return row;
+      const bad = r.data.tokenStatus?.valid === false || r.data.permissions?.canPost === false;
+      return { ...row, username: r.data.username || row.username, ok: row.ok && !bad && r.data.status !== 'error', reconnect: row.reconnect || bad };
+    } catch { return row; }
+  })).then((x) => x.filter(Boolean));
+}
+const posts = async (d: Deps) => {
+  const [servis, bizim] = await Promise.all([z(d, 'GET', '/v1/posts?limit=50&sortBy=created-desc'), d.kayit ? d.kayit.list() : []]);
+  return [...((servis.posts ?? []) as Any[]), ...bizim.slice(0, 50).map((p) => guncel(p, d.now()))]
+    .sort((x, y) => (Date.parse(y.createdAt) || 0) - (Date.parse(x.createdAt) || 0));
+};
 const accounts = async (d: Deps) => ((await z(d, 'GET', '/v1/accounts')).accounts ?? []) as Any[];
 // Plan ve bu dönemin gönderi hakkı (servis vermezse null; panel ve Marketing durumu gösterir)
 export function usageOf(u: Any) {
@@ -499,6 +557,11 @@ async function usage(d: Deps) {
   }
 }
 async function getPost(d: Deps, id: string) {
+  if (d.kayit && UUID.test(id)) {
+    const own = await d.kayit.get(id);
+    if (!own) throw new Fail(404, 'Gönderi bulunamadı');
+    return guncel(own, d.now());
+  }
   const post = (await z(d, 'GET', `/v1/posts/${id}`)).post;
   if (!post) throw new Fail(404, 'Gönderi bulunamadı');
   return post;
@@ -533,6 +596,283 @@ async function withAnalytics(d: Deps, list: ReturnType<typeof summarize>[]) {
   return list;
 }
 
+// --- Buffer (Instagram, TikTok, YouTube; 29 Aralık 2026) ------------------------------------------
+// Kullanıcı kararı: üç hesap tek yerde, Buffer'ın ücretsiz planında. Taslak ve plan kaydı kendi tablomuzda (social_posts); Buffer'a hiçbir
+// şey onaydan önce gitmez. BUFFER_API_KEY yoksa her şey Zernio'dan. Ücretsiz plan: 3 kanal, kanal başına 10 bekleyen gönderi, ayda 1.000 istek.
+export type BufferApi = {
+  gql: (query: string, variables?: Record<string, unknown>) => Promise<{ status: number; data: Any }>;
+  upload: (url: string, filename: string, organizationId: string) => Promise<{ status: number; data: Any }>;
+  sleep: (ms: number) => Promise<void>;
+};
+// Kayıt: { _id, _rev, status: draft | planning | scheduled, title, mediaItems, platforms, scheduledFor, createdAt, metadata }.
+// Yazma ve silme yalnız okunan sürüm (_rev) hâlâ geçerliyse olur; değilse null / false döner (aynı anda iki onay tek plan açar)
+export type Kayitlar = {
+  list: () => Promise<Any[]>;
+  get: (id: string) => Promise<Any | null>;
+  add: (id: string, post: Any) => Promise<Any>;   // aynı kimlik varsa var olan döner
+  put: (post: Any, next: Any) => Promise<Any | null>;
+  del: (post: Any) => Promise<boolean>;
+};
+export type Dosyalar = {
+  yer: (ad: string, contentType: string) => Promise<{ uploadUrl: string; publicUrl: string }>;
+  list: () => Promise<{ ad: string; at: string }[]>;
+  url: (ad: string) => string;
+  del: (adlar: string[]) => Promise<void>;
+};
+const B_PLATFORMS: Platform[] = ['instagram', 'tiktok', 'youtube'];
+const AD: Partial<Record<Platform, string>> = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+type Kanal = { org: string; id: string; name: string; ok: boolean; paused: boolean; kisisel: boolean };
+type Kanallar = Partial<Record<Platform, Kanal>>;
+const kendi = (post: Any) => post?.metadata?.servis === 'buffer';
+// İşlev planlarken yarıda kaldıysa (en uzun çalışma 150 saniye) kayıt yeniden onay bekler; açılmış Buffer gönderileri `gonderiler`de yazılı
+const guncel = (p: Any, now: Date) => (p.status === 'planning' && now.getTime() - (Date.parse(p.metadata?.deneme) || 0) > 180_000 ? { ...p, status: 'draft' } : p);
+async function yaz(d: Deps, post: Any, next: Any): Promise<Any> {
+  const x = await d.kayit!.put(post, next);
+  if (!x) throw new Fail(409, 'Gönderi bu sırada değişti; listeyi yenile');
+  return x;
+}
+// Kovadaki gereksiz dosyalar: iki günden eski olup hiçbir kayıtta geçmeyen ya da yalnız iki günden önce yayımlanmış gönderide geçen.
+// Buffer dosyayı onayda kendine kopyalar; yayımlanan gönderinin videosu platformdaki bağlantıdan izlenir. Olmazsa sonraki çağrıda
+const KAYIT_SINIRI = 200;
+export async function dosyaTemizle(d: Deps) {
+  if (!d.dosya || !d.kayit) return;
+  try {
+    const rows = await d.kayit.list();
+    if (rows.length >= KAYIT_SINIRI) return;   // hepsi görülemiyorsa hiçbiri silinmez
+    const esik = d.now().getTime() - 2 * 86_400_000;
+    const bitti = (p: Any) => p.status === 'scheduled' && p.platforms.every((t: Any) => { const x = p.metadata.sonuc?.[t.platform]; return x?.status === 'published' && Date.parse(x.publishedAt) < esik; });
+    const lazim = new Set(rows.filter((p) => !bitti(p)).flatMap((p) => [...(p.mediaItems ?? []).map((m: Any) => m.url), p.metadata.kapak]));
+    const sil = (await d.dosya.list()).filter((f) => Date.parse(f.at) < esik && !lazim.has(d.dosya!.url(f.ad))).map((f) => f.ad);
+    if (sil.length) await d.dosya.del(sil);
+  } catch { /* isteğe bağlı */ }
+}
+async function kayitSil(d: Deps, post: Any) {
+  if (!(await d.kayit!.del(post))) throw new Fail(409, 'Gönderi bu sırada değişti; listeyi yenile');
+}
+
+async function b(d: Deps, query: string, variables?: Record<string, unknown>): Promise<Any> {
+  if (!d.buffer) throw new Fail(503, 'Buffer bağlı değil (BUFFER_API_KEY eksik)');
+  let r;
+  try { r = await d.buffer.gql(query, variables); } catch { throw new Fail(502, 'Buffer yanıt vermedi'); }
+  const err = r.data?.errors?.[0];
+  if (r.status === 401 || err?.extensions?.code === 'UNAUTHORIZED') throw new Fail(502, 'Buffer anahtarı kabul etmedi; anahtarı yenile');
+  if (r.status === 429) throw new Fail(502, 'Buffer\'ın istek sınırı doldu; biraz sonra yeniden dene');
+  if (r.status >= 400 || err || !r.data?.data) throw new Fail(502, `Buffer: ${err?.message ?? `hata ${r.status}`}`);
+  return r.data.data;
+}
+async function kanallar(d: Deps): Promise<Kanallar> {
+  const orgs = ((await b(d, 'query { account { organizations { id } } }')).account?.organizations ?? []) as Any[];
+  const out: Kanallar = {};
+  for (const o of orgs) {
+    const list = ((await b(d, 'query($o: OrganizationId!) { channels(input: { organizationId: $o }) { id name service type isDisconnected isLocked isQueuePaused } }', { o: o.id })).channels ?? []) as Any[];
+    for (const c of list) {
+      const x = c.service as Platform;
+      if (!B_PLATFORMS.includes(x) || out[x]?.ok) continue;
+      const kisisel = x === 'instagram' && c.type === 'profile';   // kişisel hesapta Buffer yalnız hatırlatma gönderir
+      const k = { org: o.id, id: c.id, name: c.name ?? '', ok: !c.isDisconnected && !c.isLocked && !kisisel, paused: c.isQueuePaused === true, kisisel };
+      if (k.ok || !out[x]) out[x] = k;
+    }
+  }
+  return out;
+}
+function acik(ks: Kanallar, x: Platform): Kanal {
+  const k = ks[x];
+  if (!k) throw new Fail(400, `Buffer'da bağlı ${AD[x]} hesabı yok`);
+  if (k.kisisel) throw new Fail(400, 'Buffer\'daki Instagram hesabı kişisel türde; profesyonel hesaba geçir');
+  if (!k.ok) throw new Fail(400, `Buffer'daki ${AD[x]} hesabının bağlantısı kopmuş; Buffer'dan yeniden bağla`);
+  if (k.paused) throw new Fail(400, `Buffer'da ${AD[x]} kuyruğu duraklatılmış; Buffer'dan aç`);
+  return k;
+}
+const POSTS = `query($i: PostsInput!, $n: Int) { posts(first: $n, input: $i) { edges { node {
+  id status text dueAt sentAt externalLink error { message } metrics { type value } metricsUpdatedAt } } } }`;
+async function bufferPosts(d: Deps, ks: Kanal[], filter: Record<string, unknown> = {}, first = 100): Promise<Any[]> {
+  const out: Any[] = [];
+  for (const org of new Set(ks.map((k) => k.org))) {
+    const i = { organizationId: org, filter: { channelIds: ks.filter((k) => k.org === org).map((k) => k.id), ...filter }, sort: [{ field: 'dueAt', direction: 'desc' }] };
+    out.push(...((await b(d, POSTS, { i, n: first })).posts?.edges ?? []).map((e: Any) => e.node));
+  }
+  return out;
+}
+async function bufferDelete(d: Deps, id: string) {
+  const r = (await b(d, 'mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename ... on DeletePostSuccess { id } ... on MutationError { message } } }', { i: { id } })).deletePost;
+  if (r?.id !== id) throw new Fail(502, `Gönderi Buffer'dan silinemedi: ${r?.message ?? 'yanıt yok'}`);
+}
+// Medya Buffer'a kopyalanır (Buffer yalnız kendi sunucusundaki dosyayı paylaşır)
+async function bufferAsset(d: Deps, k: Kanal, url: string): Promise<string> {
+  const ext = /\.(mp4|mov|jpe?g|png)(?:\?|$)/i.exec(url)?.[1]?.toLowerCase();
+  if (!ext) throw new Fail(400, 'Dosyanın türü tanınmadı');
+  let r;
+  try { r = await d.buffer!.upload(url, `medya.${ext}`, k.org); } catch { throw new Fail(502, 'Dosya Buffer\'a yüklenemedi'); }
+  if (r.status >= 400 || !r.data?.id) throw new Fail(502, `Dosya Buffer'a yüklenemedi: ${r.data?.error ?? r.status}`);
+  let status = r.data.status;
+  for (const wait of [5000, 10000, 20000]) {
+    if (status !== 'processing') break;
+    await d.buffer!.sleep(wait);
+    const q = await b(d, 'query($i: AssetsInput!) { assets(input: $i) { edges { node { id status } } } }', { i: { organizationId: k.org, ids: [r.data.id] } });
+    status = q.assets?.edges?.[0]?.node?.status ?? 'failed';
+  }
+  if (status !== 'ready') throw new Fail(502, status === 'processing' ? 'Dosya Buffer\'da hâlâ işleniyor; birkaç dakika sonra yeniden onayla' : 'Buffer dosyayı okuyamadı');
+  return r.data.id;
+}
+async function bufferMedya(d: Deps, k: Kanal, post: Any): Promise<string[]> {
+  const files = ((post.mediaItems ?? []) as Any[]).map((m) => String(m.url ?? ''));
+  if (!files.length) throw new Fail(400, 'Paylaşılacak dosya yok');
+  return Promise.all(files.map((u) => bufferAsset(d, k, u)));
+}
+export function bufferInput(post: Any, a: Approval, x: Platform, channelId: string, assets: string[]) {
+  const meta = post?.metadata ?? {};
+  const items = (post?.mediaItems ?? []) as Any[];
+  const text = a.captions[x] ?? '';
+  const foto = meta.tur === 'kaydirmali';
+  const isAiGenerated = a.yapay_zeka;
+  return {
+    channelId, ...(text ? { text } : {}), schedulingType: 'automatic', mode: 'customScheduled', dueAt: new Date(a.scheduledFor).toISOString(),
+    assets: assets.map((id, i) => (foto || items[i]?.type === 'image' ? { image: { id } } : { video: { id } })),
+    metadata: x === 'instagram' ? { instagram: { type: meta.tur === 'hikaye' ? 'story' : foto ? 'post' : 'reel', shouldShareToFeed: meta.tur !== 'hikaye', isAiGenerated } }
+      // Ebeveyne yönelik içerik: çocuklara yönelik değil (COPPA); kategori 27 = Eğitim
+      : x === 'youtube' ? { youtube: { type: 'short', title: meta.youtube_baslik, categoryId: '27', madeForKids: false, privacy: 'public', isAiGenerated } }
+      : { tiktok: { isAiGenerated, isBrandOrganic: meta.ticari === true, ...(foto ? { title: tiktokPhotoTitle(text) } : {}) } },
+  };
+}
+// Onaylanan gönderiyi planlar, Buffer'daki kimliğini döndürür. Aynı saat ve metinle yarım kalmış bir deneme varsa önce silinir (çift paylaşım
+// olmasın). Hikâyenin metni yok, bu yolla tanınamaz: yanıt kaybolursa owner Buffer'a bakar
+async function bufferSchedule(d: Deps, k: Kanal, x: Platform, post: Any, a: Approval, assets: string[]): Promise<string> {
+  const due = Date.parse(a.scheduledFor);
+  const at = new Date(due).toISOString();
+  const text = a.captions[x] ?? '';
+  const same = async () => (text ? await bufferPosts(d, [k], { status: ['scheduled'], dueAt: { start: at, end: at } }) : [])
+    .filter((q) => q.status === 'scheduled' && Date.parse(q.dueAt) === due && q.text === text);
+  for (const old of await same()) await bufferDelete(d, old.id);
+  let made: Any = null;
+  try {
+    made = (await b(d, `mutation($i: CreatePostInput!) { createPost(input: $i) { __typename
+      ... on PostActionSuccess { post { id status dueAt } } ... on MutationError { message } } }`, { i: bufferInput(post, a, x, k.id, assets) })).createPost;
+  } catch (e) {
+    const [lost] = await same().catch(() => []);   // yanıt kayboldu ama gönderi açılmış olabilir
+    if (lost) return lost.id;
+    if (!text) throw new Fail(502, `${AD[x]} hikâyesi için Buffer yanıt vermedi; yeniden onaylamadan önce Buffer'da açılmış mı bak`);
+    throw e;
+  }
+  if (!made?.post?.id) throw new Fail(400, `Buffer (${AD[x]}): ${made?.message ?? 'gönderi açılamadı'}`);
+  if (made.post.status !== 'scheduled' || Date.parse(made.post.dueAt) !== due) {
+    await bufferDelete(d, made.post.id);
+    throw new Fail(502, `Buffer ${AD[x]} gönderisini istenen saate planlamadı`);
+  }
+  return made.post.id;
+}
+const yayinda = (q: Any) => q?.status === 'sent' || q?.status === 'sending';
+// Kendi kaydımızdaki paketin onayı: kayıt tutulur → medya bir kez kopyalanır → her platform aynı saate planlanır → kayıt planlı olur.
+// Biri olmazsa hepsi geri alınır. Açılan her gönderinin kimliği hemen kayda yazılır; işlev yarıda kesilirse sonraki onay önce onları temizler
+async function kendiOnay(d: Deps, post: Any, a: Approval): Promise<Any> {
+  const { deneme: _d, sonuc: _s, gonderiler: eski = {}, ...meta } = post.metadata as Record<string, Any>;
+  const yok = a.platforms.filter((x) => !post.platforms.some((t: Any) => t.platform === x));
+  if (yok.length) throw new Fail(400, `Pakette bu platform yok: ${yok.join(', ')}`);
+  if (a.platforms.includes('youtube') && !meta.youtube_baslik) throw new Fail(400, 'YouTube başlığı yok');
+  const ks = await kanallar(d);
+  const hedef = a.platforms.map((x) => [x, acik(ks, x)] as const);
+  const now = d.now().toISOString();
+  let gonderiler: Record<string, string> = { ...eski };
+  let cur = await yaz(d, post, { status: 'planning', metadata: { ...meta, deneme: now, gonderiler } });
+  const kaydet = async (next: Any = {}) => { cur = await yaz(d, cur, { status: 'planning', ...next, metadata: { ...meta, deneme: now, gonderiler, ...next.metadata } }); };
+  const yeni: string[] = [];
+  try {
+    await bufferTemizle(d, post, ks);   // yarıda kesilmiş önceki deneme
+    gonderiler = {};
+    const medya: Record<string, string[]> = {};
+    for (const [x, k] of hedef) {
+      medya[k.org] ??= await bufferMedya(d, k, post);
+      gonderiler = { ...gonderiler, [x]: await bufferSchedule(d, k, x, post, a, medya[k.org]) };
+      yeni.push(x);
+      await kaydet();
+    }
+    await kaydet({ status: 'scheduled', scheduledFor: a.scheduledFor, platforms: a.platforms.map((x) => ({ platform: x, customContent: a.captions[x] ?? '', status: 'scheduled' })),
+                   metadata: { durum: 'onaylandi', yapay_zeka: a.yapay_zeka, onay: now, deneme: null } });
+    return cur;
+  } catch (e) {
+    for (const x of yeni) await bufferDelete(d, gonderiler[x]).then(() => { delete gonderiler[x]; }, () => {});
+    // Kayıt yazılamazsa üç dakika sonra yine onay bekler; açık kalan kimlikler onda yazılı
+    await d.kayit!.put(cur, { status: 'draft', metadata: { ...meta, gonderiler } }).catch(() => null);
+    const kaldi = yeni.filter((x) => gonderiler[x]);
+    if (kaldi.length) throw new Fail(502, `Onay tamamlanmadı ve Buffer'da gönderi kaldı (${kaldi.map((x) => AD[x as Platform]).join(', ')}); Buffer'dan elle sil`);
+    throw e;
+  }
+}
+// Kaydın Buffer'daki bekleyen gönderileri silinir. Biri yayına çıktıysa ya da hesap bağlı olmadığı için görülemiyorsa hiçbirine dokunulmaz
+const acikIdler = (post: Any) => Object.entries((post.metadata?.gonderiler ?? {}) as Record<string, string>) as [Platform, string][];
+async function bufferTemizle(d: Deps, post: Any, ks?: Kanallar) {
+  const ids = acikIdler(post);
+  if (!ids.length) return;
+  ks ??= await kanallar(d);
+  const kopuk = ids.filter(([x]) => !ks[x]);
+  if (kopuk.length) throw new Fail(502, `Buffer'da ${kopuk.map(([x]) => AD[x]).join(', ')} hesabı bağlı değil; planlı gönderi silinemedi`);
+  const list = await bufferPosts(d, Object.values(ks));
+  const acikta = ids.map(([x, id]) => [x, list.find((q) => q.id === id)] as const);
+  const canli = acikta.filter(([x, q]) => (q ? yayinda(q) : post.metadata.sonuc?.[x]?.status === 'published'));
+  if (canli.length) throw new Fail(409, `${canli.map(([x]) => AD[x]).join(', ')} yayında; önce platformun kendisinden kaldır`);
+  for (const [, q] of acikta) if (q) await bufferDelete(d, q.id);
+}
+
+const B_STATUS: Record<string, string> = { scheduled: 'scheduled', sending: 'publishing', sent: 'published', error: 'failed' };
+// Buffer'daki gönderinin panel satırı ve ölçümü. Buffer ağın vermediği ölçüyü de 0 yazar; izlenme "views" ya da "impressions" adıyla gelir. Günde bir yenilenir
+function bufferSatir(q: Any, x: Platform) {
+  const status = B_STATUS[q.status] ?? 'failed';
+  const v = (...t: string[]) => { for (const n of t) { const m = (q.metrics ?? []).find((y: Any) => y.type === n); if (m) return m.value as number; } return null; };
+  const avg = v('averageTimeWatched');
+  return {
+    status, url: q.externalLink ?? null, publishedAt: q.sentAt ?? null, error: status === 'failed' ? (q.error?.message ?? `${AD[x]} paylaşımı yapılamadı`) : null,
+    olcum: status !== 'published' || !q.metricsUpdatedAt ? null : {
+      ...metrics({ views: v('views', 'impressions'), reach: v('reach'), likes: v('reactions'), comments: v('comments'), shares: v('shares', 'reposts'), saves: v('saves') }),
+      avgWatchMs: avg === null ? null : avg * 1000 } as Any,
+    olculdu: status === 'published' ? q.metricsUpdatedAt ?? null : null,
+  };
+}
+// Kendi kaydımızın özeti: gerçek durum Buffer'dan; son görülen sonuç kayda yazılır (Buffer listesi son 100 gönderiyi verir, ölçümü 30 gün yeniler)
+export function kendiOzet(post: Any, found: Any[] | null, problem: string | null) {
+  const p = summarize(post) as Any;
+  if (post.status !== 'scheduled') return { p, sonuc: null };
+  const eski = (post.metadata.sonuc ?? {}) as Record<string, Any>;
+  const sonuc: Record<string, Any> = {};
+  for (const row of p.platforms) {
+    const q = found?.find((y) => y.id === post.metadata.gonderiler?.[row.platform]);
+    if (q) sonuc[row.platform] = bufferSatir(q, row.platform);
+    else if (eski[row.platform]?.status === 'published') sonuc[row.platform] = eski[row.platform];
+    const son = sonuc[row.platform] ?? (found ? { status: 'failed', error: `${AD[row.platform as Platform]} gönderisi Buffer'da bulunamadı` } : { status: null, error: problem ?? 'Buffer okunamadı' });
+    Object.assign(row, { status: son.status, url: son.url ?? null, publishedAt: son.publishedAt ?? null, error: son.error ?? null });
+  }
+  const st = p.platforms.map((t: Any) => t.status);
+  p.group = st.includes('failed') ? 'sorun' : st.length && st.every((x: Any) => x === 'published') ? 'yayinda' : 'planli';
+  const olculen = Object.entries(sonuc).filter(([, x]) => x.olcum);
+  if (olculen.length) {
+    p.statsByPlatform = olculen.map(([platform, x]) => ({ platform, sync: null, url: x.url, ...x.olcum }));
+    const top = (k: string) => { const n = olculen.map(([, x]) => x.olcum[k]).filter((x) => typeof x === 'number'); return n.length ? n.reduce((t, x) => t + x, 0) : null; };
+    p.stats = metrics(Object.fromEntries(['views', 'reach', 'likes', 'comments', 'shares', 'saves'].map((k) => [k, top(k)])));
+    p.measuredAt = olculen.map(([, x]) => x.olculdu).sort().at(-1);
+  }
+  return { p, sonuc: found && JSON.stringify(sonuc) !== JSON.stringify(eski) ? sonuc : null };
+}
+type Hat = { ks: Kanallar | null; problem: string | null };
+async function hat(d: Deps): Promise<Hat> {
+  if (!d.buffer) return { ks: null, problem: 'Buffer bağlı değil (BUFFER_API_KEY eksik)' };
+  try { return { ks: await kanallar(d), problem: null }; } catch (e) { return { ks: null, problem: (e as Error).message }; }
+}
+async function ozetler(d: Deps, raw: Any[], h?: Hat) {
+  let found: Any[] | null = null, problem: string | null = null;
+  if (raw.some((p) => kendi(p) && p.status === 'scheduled')) {
+    const { ks, problem: e } = h ?? await hat(d);
+    problem = e ?? (ks && !Object.keys(ks).length ? 'Buffer\'da bağlı hesap yok' : null);
+    if (ks && !problem) try { found = await bufferPosts(d, Object.values(ks)); } catch (x) { problem = (x as Error).message; }
+  }
+  const servis = await withAnalytics(d, raw.filter((p) => !kendi(p)).map(summarize));
+  const bizim = await Promise.all(raw.filter(kendi).map(async (post) => {
+    const { p, sonuc } = kendiOzet(post, found, problem);
+    if (sonuc) await d.kayit!.put(post, { metadata: { ...post.metadata, sonuc } }).catch(() => null);   // yazılamazsa sonraki açılışta
+    return p;
+  }));
+  const sira = new Map(raw.map((p, i) => [String(p._id), i]));
+  return [...servis, ...bizim].sort((x, y) => sira.get(x.id)! - sira.get(y.id)!);
+}
+
 async function marketing(body: Any, d: Deps, source: string): Promise<Out> {
   if (body.action === 'upload') {
     const filename = String(body.filename ?? '').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 120);
@@ -540,6 +880,11 @@ async function marketing(body: Any, d: Deps, source: string): Promise<Out> {
     if (!filename) throw new Fail(400, 'filename gerekli');
     if (!MEDIA.includes(body.contentType)) throw new Fail(400, `contentType: ${MEDIA.join(', ')}`);
     if (!Number.isFinite(size) || size <= 0 || size > 1_000_000_000) throw new Fail(400, 'size: 1 bayt – 1 GB');
+    if (d.dosya) {
+      if (size > 50_000_000) throw new Fail(400, 'Dosya en çok 50 MB olabilir');
+      const uzanti = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'image/jpeg': 'jpg', 'image/png': 'png' }[body.contentType as string];
+      return ok(await d.dosya.yer(`${crypto.randomUUID()}.${uzanti}`, body.contentType));
+    }
     const r = await z(d, 'POST', '/v1/media/presign', { filename, contentType: body.contentType, size });
     if (!r.uploadUrl || !r.publicUrl) throw new Fail(502, 'Yükleme bağlantısı alınamadı');
     return ok({ uploadUrl: r.uploadUrl, publicUrl: r.publicUrl });
@@ -552,22 +897,31 @@ async function marketing(body: Any, d: Deps, source: string): Promise<Out> {
     const same = mine.find((p) => Number(p.metadata.surum) === paket.surum);
     if (same) {
       if (same.status !== 'draft') throw new Fail(409, `Bu paket sürümü zaten ${same.status}; düzeltme için "surum"u artır`);
+      await clearOlder(d, mine, paket.surum);   // ilk denemede kaldırılamamış olabilir
       return ok({ id: same._id, warnings: same.metadata.uyarilar ?? [], existing: true });
     }
     if (mine.some((p) => p.status !== 'draft' && Number(p.metadata.surum) > paket.surum)) throw new Fail(409, 'Daha yeni bir sürüm zaten onaylanmış');
+    if (d.buffer && d.kayit && paket.platformlar.every((x) => B_PLATFORMS.includes(x))) {
+      const ks = await kanallar(d);
+      for (const x of paket.platformlar) acik(ks, x);
+      const own = await d.kayit.add(await idempotencyKey(paket.id, paket.surum), kendiTaslak(paket, source, d.now()));
+      await clearOlder(d, mine, paket.surum);
+      return ok({ id: own._id, warnings: own.metadata.uyarilar ?? [] });
+    }
     let draft;
     const acc = pickAccounts(await accounts(d));
     try { draft = draftBody(paket, acc, source, d.now()); } catch (e) { throw new Fail(400, (e as Error).message); }
     const created = await z(d, 'POST', '/v1/posts', draft, { 'Idempotency-Key': await idempotencyKey(paket.id, paket.surum) });
     const id = created.post?._id;
     if (!id) throw new Fail(502, 'Taslak açılamadı');
-    // Aynı paketin eski, onaylanmamış sürümleri kaldırılır (onay kuyruğunda tek sürüm kalsın)
-    for (const old of mine) if (old.status === 'draft' && Number(old.metadata.surum) < paket.surum) await z(d, 'DELETE', `/v1/posts/${old._id}`);
+    await clearOlder(d, mine, paket.surum);
     return ok({ id, warnings: [...(created.post?.metadata?.uyarilar ?? []), ...(created.warnings ?? [])] });
   }
   if (body.action === 'status') {
-    const list = (await posts(d)).filter((p) => p?.metadata?.kaynak === 'marketing').map(summarize);
-    return ok({ posts: await withAnalytics(d, list), usage: await usage(d) });
+    const raw = (await posts(d)).filter((p) => p?.metadata?.kaynak === 'marketing');
+    const list = await ozetler(d, raw);
+    await dosyaTemizle(d);
+    return ok({ posts: list, usage: await usage(d) });
   }
   throw new Fail(400, 'action');
 }
@@ -575,8 +929,14 @@ async function marketing(body: Any, d: Deps, source: string): Promise<Out> {
 async function panel(body: Any, d: Deps): Promise<Out> {
   if (body.action === 'overview') {
     const role = await d.checkAdmin('view');
-    const [acc, list, use] = await Promise.all([accounts(d), posts(d), usage(d)]);
-    return ok({ role, accounts: accountRows(acc), posts: await withAnalytics(d, list.map(summarize)), usage: use });
+    const [acc, raw, use, h] = await Promise.all([accounts(d), posts(d), usage(d), hat(d)]);
+    const list = await ozetler(d, raw, h);
+    const rows = await saglik(d, d.buffer ? acc.filter((x) => !B_PLATFORMS.includes(x.platform)) : acc);
+    const bizim = !d.buffer ? [] : B_PLATFORMS.map((platform) => {
+      const k = h.ks?.[platform];
+      return { platform, username: k?.name ?? h.problem ?? 'Buffer\'da bağlı değil', ok: !!k?.ok && !k.paused, reconnect: !!k && !k.ok };
+    });
+    return ok({ role, accounts: [...bizim, ...rows], posts: list, usage: use });
   }
   if (!['approve', 'request_changes', 'delete'].includes(body.action)) throw new Fail(400, 'action');
   const id = String(body.id ?? '');
@@ -589,24 +949,38 @@ async function panel(body: Any, d: Deps): Promise<Out> {
     if (post.status !== 'draft') throw new Fail(409, 'Yalnız onay bekleyen taslak onaylanır');
     const { approval, errors } = parseApproval(body, d.now(), TURLER.includes(post.metadata?.tur) ? post.metadata.tur : 'video');
     if (!approval) throw new Fail(400, errors.join(' · '), { errors });
-    let upd;
+    if (kendi(post)) {
+      const son = await audited(d, 'approve', id, reason, { scheduledFor: approval.scheduledFor, platforms: approval.platforms, yapay_zeka: approval.yapay_zeka },
+        () => kendiOnay(d, post, approval));
+      return ok({ post: summarize(son), warnings: [], notify: await tell(d, 'onay', post, { scheduledFor: approval.scheduledFor, platforms: approval.platforms }) });
+    }
+    let upd: ReturnType<typeof approveBody>;
     try { upd = approveBody(post, approval, d.now()); } catch (e) { throw new Fail(400, (e as Error).message); }
-    const r = await z(d, 'PUT', `/v1/posts/${id}`, upd);
-    await d.checkAdmin('approve', id, reason, { scheduledFor: approval.scheduledFor, platforms: approval.platforms, yapay_zeka: approval.yapay_zeka }, false);
+    const r = await audited(d, 'approve', id, reason, { scheduledFor: approval.scheduledFor, platforms: approval.platforms, yapay_zeka: approval.yapay_zeka },
+      () => change(d, id, upd, (p) => !['draft', 'failed', 'cancelled'].includes(p.status) && p.metadata?.onay === upd.metadata.onay));
     const notify = post.metadata?.kaynak === 'marketing' ? await tell(d, 'onay', post, { scheduledFor: approval.scheduledFor, platforms: approval.platforms }) : null;
-    return ok({ post: summarize(r.post ?? { ...post, ...upd, status: 'scheduled' }), warnings: r.warnings ?? [], notify });
+    return ok({ post: summarize(r.post), warnings: r.warnings, notify });
   }
   if (body.action === 'request_changes') {
     if (post.status !== 'draft') throw new Fail(409, 'Yalnız taslak için düzeltme istenir');
-    const r = await z(d, 'PUT', `/v1/posts/${id}`, changesBody(post, reason, d.now()));
-    await d.checkAdmin('request_changes', id, reason, null, false);
+    const upd = changesBody(post, reason, d.now());
+    // Bu isteğin notu ve zamanı işlenmiş olmalı: gönderide önceki bir düzeltme isteği de durabilir
+    const r = await audited(d, 'request_changes', id, reason, null,
+      async () => {
+        if (!kendi(post)) return change(d, id, upd, (p) => p.metadata?.durum === 'duzeltme' && p.metadata?.duzeltme === upd.metadata.duzeltme);
+        await bufferTemizle(d, post);
+        return { post: await yaz(d, post, { status: 'draft', metadata: { ...upd.metadata, gonderiler: {} } }) };
+      });
     const notify = post.metadata?.kaynak === 'marketing' ? await tell(d, 'duzeltme', post, { note: reason }) : null;
-    return ok({ post: summarize(r.post ?? { ...post, metadata: { ...post.metadata, durum: 'duzeltme', duzeltme_notu: reason } }), notify });
+    return ok({ post: summarize(r.post), notify });
   }
   // delete
+  if (post.status === 'planning') throw new Fail(409, 'Gönderi şu an planlanıyor; birkaç dakika sonra dene');
   if (post.status === 'published' || post.status === 'partial') throw new Fail(409, 'Yayındaki gönderi buradan silinmez; platformun kendisinden kaldır');
-  await z(d, 'DELETE', `/v1/posts/${id}`);
-  await d.checkAdmin('delete', id, reason, { status: post.status, paket: post.metadata?.paket ?? null }, false);
+  await audited(d, 'delete', id, reason, { status: post.status, paket: post.metadata?.paket ?? null }, async () => {
+    if (kendi(post)) { await bufferTemizle(d, post); return kayitSil(d, post); }
+    return z(d, 'DELETE', `/v1/posts/${id}`);
+  });
   const notify = post.metadata?.kaynak === 'marketing' ? await tell(d, 'silindi', post, { note: reason }) : null;
   return ok({ deleted: id, notify });
 }
@@ -667,9 +1041,10 @@ export function notifyGithub(token: string, repo: string) {
     if (!n) throw new Error(`marketing deposunda açık geri bildirim PR'ı yok (${FEEDBACK_BRANCH})`);
     const c = await fetch(`https://api.github.com/repos/${repo}/issues/${n}/comments`, { method: 'POST', headers: h, body: JSON.stringify({ body: text }) });
     if (!c.ok) throw new Error(`Yorum yazılamadı (GitHub ${c.status})`);
-    await fetch(`https://api.github.com/repos/${repo}/actions/workflows/paylasim.yml/dispatches`, {
+    const w = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/paylasim.yml/dispatches`, {
       method: 'POST', headers: h, body: JSON.stringify({ ref: 'main' }),
     }).catch(() => null);
+    if (!w?.ok) throw new Error(`Yorum yazıldı, durum dosyası tazelenemedi (GitHub ${w?.status ?? 'yanıt yok'})`);
   };
 }
 
@@ -704,6 +1079,51 @@ export async function withCors(req: Request, res: Response | Promise<Response>, 
 }
 // CORS-SON
 
+export function bufferApi(key: string): BufferApi {
+  const send = async (url: string, payload: unknown, extra: Record<string, string>, ms: number) => {
+    const r = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...extra },
+                                 body: JSON.stringify(payload), signal: AbortSignal.timeout(ms) });
+    const text = await r.text();
+    try { return { status: r.status, data: text ? JSON.parse(text) : {} }; }
+    catch { return { status: r.ok ? 502 : r.status, data: { error: 'okunamayan yanıt' } }; }
+  };
+  return {
+    gql: (query, variables) => send('https://api.buffer.com', { query, variables: variables ?? {} }, {}, 20_000),
+    upload: (url, filename, organizationId) => send('https://uploads.buffer.com/uploads/url', { url, metadata: { filename, organizationId } }, { Prefer: 'wait=40' }, 50_000),
+    sleep: (ms) => new Promise((ok) => setTimeout(ok, ms)),
+  };
+}
+
+// social_posts yalnız sunucu anahtarıyla okunur ve yazılır (satır düzeyi güvenlik açık, kural yok)
+export function kayitlar(db: Any): Kayitlar {
+  const T = 'social_posts', K = 'id, rev, status, post, created_at';
+  const ac = (r: Any) => r && { ...r.post, _id: r.id, _rev: r.rev, status: r.status, createdAt: r.created_at };
+  const al = async (q: Any) => { const { data, error } = await q; if (error) throw new Fail(502, `Paylaşım kaydı okunamadı ya da yazılamadı: ${error.message}`); return data; };
+  const get = async (id: string) => ac(await al(db.from(T).select(K).eq('id', id).maybeSingle()));
+  return {
+    get,
+    list: async () => ((await al(db.from(T).select(K).order('created_at', { ascending: false }).limit(KAYIT_SINIRI))) ?? []).map(ac),
+    add: async (id, post) => { await al(db.from(T).upsert({ id, post }, { onConflict: 'id', ignoreDuplicates: true })); return get(id); },
+    put: async (old, next) => {
+      const { _id, _rev, status, createdAt: _c, ...post } = { ...old, ...next };
+      return ac(await al(db.from(T).update({ status, post, rev: _rev + 1 }).eq('id', _id).eq('rev', _rev).select(K).maybeSingle()));
+    },
+    del: async (old) => ((await al(db.from(T).delete().eq('id', old._id).eq('rev', old._rev).select('id'))) ?? []).length === 1,
+  };
+}
+// Kova herkese açık okunur (Buffer dosyayı bağlantıdan alır), adlar tahmin edilemez; yükleme yalnız tek kullanımlık bağlantıyla
+export function dosyalar(db: Any): Dosyalar {
+  const k = () => db.storage.from('social-media');
+  const al = (r: Any) => { if (r.error) throw new Fail(502, `Dosya alanı: ${r.error.message}`); return r.data; };
+  const url = (ad: string) => k().getPublicUrl(ad).data.publicUrl as string;
+  return {
+    url,
+    yer: async (ad) => ({ uploadUrl: al(await k().createSignedUploadUrl(ad)).signedUrl, publicUrl: url(ad) }),
+    list: async () => (al(await k().list('', { limit: 1000, sortBy: { column: 'created_at', order: 'asc' } })) as Any[]).filter((f) => f.id && f.created_at).map((f) => ({ ad: f.name, at: f.created_at })),
+    del: async (adlar) => { al(await k().remove(adlar)); },
+  };
+}
+
 if (typeof Deno !== 'undefined') {
   const serveRaw = async (req: Request): Promise<Response> => {
     if (req.method === 'OPTIONS') return new Response(null, { headers });
@@ -717,6 +1137,7 @@ if (typeof Deno !== 'undefined') {
     const me = createClient(env('SUPABASE_URL'), env('SUPABASE_ANON_KEY'), {
       auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: auth } },
     });
+    const sunucu = env('BUFFER_API_KEY') ? createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } }) : undefined;
     const deps: Deps = {
       zernio: async (method, path, payload, extra) => {
         const r = await fetch(`https://zernio.com/api${path}`, {
@@ -725,10 +1146,12 @@ if (typeof Deno !== 'undefined') {
           body: payload === undefined ? undefined : JSON.stringify(payload),
         });
         const text = await r.text();
-        let data;
-        try { data = text ? JSON.parse(text) : {}; } catch { data = { error: text.slice(0, 300) }; }
-        return { status: r.status, data };
+        try { return { status: r.status, data: text ? JSON.parse(text) : {} }; }
+        catch { return { status: r.ok ? 502 : r.status, data: { error: 'okunamayan yanıt' } }; }   // hata sayfası başarı sayılmaz
       },
+      buffer: env('BUFFER_API_KEY') ? bufferApi(env('BUFFER_API_KEY')) : undefined,
+      kayit: sunucu && kayitlar(sunucu),
+      dosya: sunucu && dosyalar(sunucu),
       checkAdmin: async (action, ref = null, reason = null, after = null, dry = true) => {
         const { data, error } = await me.rpc('admin_social_check', { p_action: action, p_ref: ref, p_reason: reason, p_after: after, p_dry: dry });
         if (error) throw new Error(error.message);

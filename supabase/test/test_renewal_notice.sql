@@ -1,4 +1,4 @@
--- Yıllık üyelik yenileme bilgisi: kim girer, bir kez gider, belirsiz gönderim aynı kimlikle denenir (migrations/20261225180000_renewal_notice.sql)
+-- Yıllık üyelik yenileme bilgisi: kim girer, bir kez gider, belirsiz gönderim aynı kimlikle denenir (migrations/20261225180000_renewal_notice.sql, 20261228192000_internal_safe.sql)
 \set ON_ERROR_STOP on
 create schema if not exists tst;
 create or replace function tst.check(cond boolean, msg text) returns void language plpgsql as $$
@@ -47,8 +47,10 @@ create temp table t2 as select * from public.renewal_notice_take();
 select tst.check((select count(*) from t2) = 1 and exists (select 1 from t2 join t1 using (notice_id) where t2.product_id = 'klinik' and t2.retry),
   'giden yeniden alınmaz; sonucu belirsiz olan aynı kimlikle denenir');
 update public.renewal_notices set claimed_at = now() - interval '21 hours', tried_at = now() - interval '2 hours';
-select tst.check((select count(*) from public.renewal_notice_take()) = 0, '20 saatten sonra bir daha denenmez');
-select public.renewal_notice_done(notice_id, false) from t1;
+create temp table t3b as select * from public.renewal_notice_take();
+select tst.check((select count(*) from t3b) = 1 and (select product_id = 'klinik' and not retry and notice_id in (select notice_id from t1) from t3b), 'yarıda kalan gönderim 20 saat sonra aynı kimlikle yeniden alınır (ikinci e-posta çıkmaz); giden alınmaz');
+select tst.check((select count(*) from public.renewal_notice_take()) = 0, 'hemen ardından bir daha alınmaz');
+select public.renewal_notice_done(notice_id, false) from t3b;
 select tst.check((select count(*) from public.renewal_notices) = 1, 'kesin gitmeyen bırakılır, gitmiş kayıt silinmez');
 select tst.check(tst.due() = 'klinik', 'bırakılan yeniden sıraya girer');
 
@@ -66,7 +68,7 @@ select tst.check((select paid_amount is null and paid_currency is null and next_
 
 -- Yetki
 select tst.check(not has_table_privilege(r, 'public.renewal_notices', 'select') and not has_function_privilege(r, 'public.renewal_notice_take(integer, boolean)', 'execute')
-  and not has_function_privilege(r, 'public.renewal_notice_done(uuid, boolean)', 'execute') and not has_function_privilege(r, 'public.billing_price_note(text, numeric, text, text)', 'execute')
+  and not has_function_privilege(r, 'public.renewal_notice_done(uuid, boolean)', 'execute') and not has_function_privilege(r, 'public.billing_price_note(text, numeric, text, text, timestamptz)', 'execute')
   and not has_function_privilege(r, 'public.renewal_notice_kick()', 'execute') and not has_function_privilege(r, 'public.renewal_notice_due(boolean)', 'execute'), r || ' erişemez')
   from unnest(array['anon', 'authenticated']) r;
 select tst.check((select relrowsecurity from pg_class where oid = 'public.renewal_notices'::regclass), 'satır düzeyi güvenlik açık');
