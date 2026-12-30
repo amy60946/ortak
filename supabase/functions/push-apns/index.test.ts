@@ -96,7 +96,7 @@ test('uzman, davranış kaydı: birden çok çocukta ya da ad okunamazsa adsız 
   for (const child_id of [null, 'yok']) {
     const n = world({ app: 'clinic', kind: 'abc_event', title: 'Yeni davranış kaydı: Nazlı, Efe', body: 'Şiddet 4/5', child_id }, [[HEX('c'), 'u1', 'clinic']]);
     await call(n.id);
-    assert.deepEqual(state.sent[0].body.aps.alert, { title: 'Yeni davranış kaydı', body: 'Görmek için dokun.' });
+    assert.deepEqual(state.sent[0].body.aps.alert, { body: 'Yeni davranış kaydı' });
   }
 });
 test('uzman, davranış kaydı: iPhone ve Android bildiriminde yalnız konu ve çocuğun adı yazar; dokununca doğru danışan açılır', async () => {
@@ -105,7 +105,7 @@ test('uzman, davranış kaydı: iPhone ve Android bildiriminde yalnız konu ve �
     ['behavior_incident', 'Yeni davranış olayı: Kardeşine vurma', 'Ayşe yeni bir davranış olayı bildirdi.']]) {
     const n = world({ app: 'clinic', kind, title, body, child_id: 'c1', data: { incident_id: 'i1' } }, [[HEX('c'), 'u1', 'clinic'], ['android-2', 'u1', 'clinic', 'android']]);
     assert.deepEqual(await call(n.id), { sent: 2 });
-    assert.deepEqual(state.sent[0].body.aps.alert, { title: 'Yeni davranış kaydı: Nazlı', body: 'Görmek için dokun.' });
+    assert.deepEqual(state.sent[0].body.aps.alert, { body: 'Yeni davranış kaydı: Nazlı' });
     assert.deepEqual(state.sent[1].body.notification, state.sent[0].body.aps.alert);
     assert.doesNotMatch(JSON.stringify(state.sent), /Kardeşine|Ayşe|Şiddet|sesli/);
     assert.equal(state.sent[0].body.child_id, 'c1');

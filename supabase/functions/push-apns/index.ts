@@ -227,12 +227,13 @@ Deno.serve(async (req) => {
   // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Leikki Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
   // Uzmana giden davranış bildirimi yalnız konuyu ve çocuğun adını söyler (öteki uzman bildirimleri gibi). Davranışın adı, şiddeti ve
   // ebeveynin adı telefona gitmez: kilit ekranında görünür, Apple ve Google üzerinden geçer (hukuk/00-olgular.md "Bildirim metinleri";
-  // Apple 4.5.4). Uygulamadaki bildirim listesi ayrıntıyı göstermeye devam eder. Ad okunamazsa ya da birden çok çocuksa adsız gider.
+  // Apple 4.5.4). Uygulamadaki bildirim listesi ayrıntıyı göstermeye devam eder. Ad okunamazsa ya da birden çok çocuksa adsız gider. Tek satır:
+  // başlık yok, telefon üstte uygulamanın adını gösterir.
   const behavior = n.app === 'clinic' && BEHAVIOR.has(n.kind);
   const kid = behavior && n.child_id
     ? (await look(() => db.from('children').select('name').eq('id', n.child_id).maybeSingle())).data as { name?: string } | null : null;
   const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } :
-    behavior ? { title: 'Yeni davranış kaydı' + (kid?.name ? `: ${kid.name.slice(0, 60)}` : ''), body: 'Görmek için dokun.' } : { title: n.title, body: n.body };
+    behavior ? { body: 'Yeni davranış kaydı' + (kid?.name ? `: ${kid.name.slice(0, 60)}` : '') } : { title: n.title, body: n.body };
   // expo-notifications veriyi "body" alanından okur; Unity için üst düzeyde de var
   // Hatırlatmada rozet alanı gönderilmez: satır okunmuş yazılır, sayı eklemez; okunmamış haberin rozetini de silmez (badge: 0 silerdi)
   const aps = reminder ? { alert, sound: 'default' } : { alert, sound: 'default', badge: child ? 1 : (count ?? 0) };
