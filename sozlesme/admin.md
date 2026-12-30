@@ -155,7 +155,7 @@ Benchmark: gruplama [Sentry](https://docs.sentry.io/concepts/data-management/eve
 
 | RPC | Rol | Ne |
 |---|---|---|
-| `admin_account_mfa_reset(user, reason)` | owner, support | Telefonunu ve kurtarma kodlarını kaybeden uzmanın ya da ebeveynin iki adımlı doğrulamasını ve oturumlarını siler. Panel, kimlik denetiminin iki kanıtı (`uzman-guvenligi.md` 4) işaretlenmeden uygulamaz ve hangi kanıtın alındığını gerekçeye ekler. Doğrulaması olmayan hesapta ve yöneticide reddeder. Denetim: `account.mfa_reset` |
+| `admin_account_mfa_reset(user, reason)` | owner, support | Telefonunu kaybeden uzmanın ya da ebeveynin iki adımlı doğrulamasını ve oturumlarını siler. Panel, kimlik denetiminin iki kanıtı (`uzman-guvenligi.md` 4) işaretlenmeden uygulamaz ve hangi kanıtın alındığını gerekçeye ekler. Doğrulaması olmayan hesapta ve yöneticide reddeder. Denetim: `account.mfa_reset` |
 | `admin_clinic_access(reason, child, clinician, days 1..1830)` | owner | Uzman erişim kaydı: `at, clinician_id, clinician, clinic, child_id, action, area, n, platform`; en çok 1000 satır, en yeni üstte. Çocuk ya da uzman zorunlu. Bakış da denetim kaydına yazılır: `clinic_access.view` |
 
 Bayraklar (Panel › Özellikler): `account_mfa` (iki uygulamada isteğe bağlı ayarı gösterir), `clinic_access_required`. İkisi de kapalı gelir; açma sırası `uzman-guvenligi.md` 6 (önce `app.parent` ve `app.clinic` `min_version`).

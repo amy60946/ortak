@@ -33,6 +33,8 @@ Doğrulaması olmayan hesap, aynı ailedeki öteki ebeveyn ve çocuğun cihazı 
 
 `available`: ayar gösterilsin mi (bayrak). `enabled`: kişinin doğrulanmış kaydı var mı. `ok`: kayıtlara geçilebilir mi; doğrulaması olmayanda hep `true`. İkinci adım isteyen ret: HTTP 403, `42501`, ipucu `mfa_required`. Yönetici hesabında kurtarma kodu yoktur (ipucu `admin_account`).
 
+**Kurtarma kodu kullanılmıyor (Oguz, 30 Aralık 2026):** uygulamalar `account_mfa_recovery_create` ve `account_mfa_recover` çağırmaz; kurulumda kod gösterilmez, girişte sorulmaz. Telefonunu kaybeden desteğe yazar (4. bölüm). İşlevler ve tablo sunucuda durur, boş kalır; ayrı bir SQL ile kaldırılabilir.
+
 ### Uygulamadaki sıra
 
 1. Oturum açılınca, aile ya da klinik verisi okunmadan **önce** `account_mfa_state()` sorulur. `ok:false` iken başka çağrı yapılmaz: boş dönen aile ya da klinik "yok" sanılıp kurulum ekranı ya da yeni klinik açtırılmamalıdır.
@@ -48,8 +50,8 @@ Doğrulaması olmayan hesap, aynı ailedeki öteki ebeveyn ve çocuğun cihazı 
 
 Satır yalnız `available` ya da `enabled` doğruysa görünür.
 
-- **Kapalıyken:** kısa açıklama ve "Aç". Önce yarım kalmış (doğrulanmamış) TOTP kayıtları `mfa.unenroll` ile silinir, sonra `mfa.enroll({factorType:'totp', issuer:'Leikki'` ya da `'Leikki Uzman'})`. Aynı telefonda kuran için `totp.uri` "Doğrulama uygulamasında aç" düğmesiyle açılır; kare kod ikinci cihaz içindir; `totp.secret` kopyalanabilir. İlk kod doğrulanınca `account_mfa_recovery_create()`; kodlar "Kaydettim" denmeden kapanmaz. Kodlar kayda, hata bildirimine ya da ölçüme yazılmaz.
-- **Açıkken:** durum, ikinci bir doğrulama uygulaması ekleme (telefon değişimine en kolay hazırlık), kurtarma kodlarını yenileme (kalan sayı `recovery_left`), "Kapat". Kapatma onay ister ve `mfa.unenroll` ile yapılır (oturum ikinci adımı geçmiş olmalı); hemen ardından `account_mfa_state()` çağrılır, sunucu kalan kurtarma kodlarını siler.
+- **Kapalıyken:** kısa açıklama ve "Aç". Önce yarım kalmış (doğrulanmamış) TOTP kayıtları `mfa.unenroll` ile silinir, sonra `mfa.enroll({factorType:'totp', issuer:'Leikki'` ya da `'Leikki Uzman'})`. Aynı telefonda kuran için `totp.uri` "Doğrulama uygulamasında aç" düğmesiyle açılır; kare kod ikinci cihaz içindir; `totp.secret` kopyalanabilir. İlk kod doğrulanınca özellik açılmış olur.
+- **Açıkken:** durum, ikinci bir doğrulama uygulaması ekleme (telefon değişimine en kolay hazırlık), telefonunu kaybederse yazacağı destek adresi, "Kapat". Kapatma onay ister ve `mfa.unenroll` ile yapılır (oturum ikinci adımı geçmiş olmalı); hemen ardından `account_mfa_state()` çağrılır, sunucu kalan kurtarma kodlarını siler.
 
 ### Ekran metni (taslak)
 
@@ -58,31 +60,28 @@ Satır yalnız `available` ya da `enabled` doğruysa görünür.
 | Ayar satırı | İki adımlı doğrulama | aynı |
 | Açıklama | Açarsan yeni bir cihazda girerken şifrenden sonra telefonundaki doğrulama uygulamasından 6 haneli bir kod isteriz. Şifren başkasının eline geçse bile çocuğunun kayıtları kapalı kalır. | … Şifren başkasının eline geçse bile danışanlarının kayıtları kapalı kalır. |
 | Uygulaması yoksa | Telefonunda doğrulama uygulaması yoksa: iPhone'da Parolalar uygulaması bu işi yapar. Android'de Google Authenticator yükleyebilirsin. | aynı |
-| Kurtarma kodları | Telefonunu kaybedersen bu kodlardan biriyle girersin. Her kod bir kez çalışır. Telefonundan ayrı, güvenli bir yerde sakla. | aynı |
 | Kod ekranı | Doğrulama uygulamandaki 6 haneli kodu yaz | aynı |
 | Yanlış kod | Kod doğru değil. Uygulamadaki en yeni kodu yaz. Olmuyorsa telefonunun saatinin otomatik ayarlı olduğunu kontrol et. | aynı |
-| Kurtarma bağlantısı | Doğrulama uygulamama erişemiyorum | aynı |
-| Kurtarma ekranı | Kurtarma kodlarından birini yaz. İki adımlı doğrulama kapanır ve bütün cihazlardan çıkış yapılır. Şifrenle yeniden girersin; istersen ayarlardan yeniden açarsın. | aynı |
-| Kodu da yoksa | Kurtarma kodun yoksa destek@leikki.com.tr adresine kayıtlı e-postandan yaz. Kimliğini doğruladıktan sonra yardımcı oluruz. | aynı |
+| Kod ekranındaki bağlantı | Doğrulama uygulamama erişemiyorum | aynı |
+| Erişemiyorum ekranı | Uygulamana erişemiyor musun? destek@leikki.com.tr adresine kayıtlı e-postandan yaz. Kimliğini doğruladıktan sonra yardımcı oluruz. Başka bir cihazına da doğrulama uygulaması eklediysen oradaki kodla girebilirsin. (düğme: E-posta yaz) | aynı |
+| Açıkken, "Telefonunu kaybedersen" | Başka bir cihazına da doğrulama uygulaması eklersen oradaki kodla girersin. Eklemediysen destek@leikki.com.tr adresine kayıtlı e-postandan yaz. | aynı |
 | Kapatma onayı | İki adımlı doğrulama kapansın mı? Yeni girişlerde yalnız şifren sorulur. | aynı |
 
 ## 2. Otomatik kilit (yalnız Leikki Uzman, yalnız uygulama)
 
 | Durum | Kilit süresi | Nasıl açılır |
 |---|---|---|
-| Kişisel telefon, iPad, Android | arka planda ya da dokunmadan 5 dakika | yüz, parmak izi ya da cihaz şifresi; olmazsa 6 haneli kod |
-| "Bu cihazı başkaları da kullanıyor" seçili cihaz | 2 dakika | **yalnız 6 haneli kod** (cihazda başkasının parmak izi kayıtlı olabilir) |
-| Web | 5 dakika hareketsizlik (seçiliyse 2) | 6 haneli kod |
+| Telefon ve tablet (açık gelir) | arka planda ya da dokunmadan 5 dakika | yalnız cihazın kendi kilidi: Face ID, Touch ID, parmak izi, olmazsa cihazın şifresi |
+| Web (kapalı gelir) | açılırsa 5 dakika hareketsizlik | doğrulama kodu; yoksa hesabın şifresi; o da yoksa (yalnız Google / Apple) yeniden giriş |
 
-- Kilit, `mfa.challengeAndVerify` ile açılır; şifre istenmez, böylece oturum birinci adıma düşmez ve Google / Apple ile girenler de açabilir.
-- İki adımlı doğrulamayı açmamış uzman: telefonda cihaz kilidi; web'de, paylaşılan cihazda ve cihaz kilidi olmayan telefonda şifresi (ayrı oturumla denetlenir, yazılmakta olan not kaybolmaz). Şifresi de yoksa (yalnız Google / Apple) çıkış yapıp yeniden girer.
+- **Karar (Oguz, 30 Aralık 2026):** kilidi açıp kapatmak kullanıcınındır (Hesap › Güvenlik › Otomatik kilit; seçim cihazda durur). Telefonda ve tablette hesabın şifresi ya da kod sorulmaz, ağ gerekmez. "Bu cihazı başkaları da kullanıyor" ayarı, 2 dakikalık süre ve 12 saat sonra oturumun kapanması kalktı.
+- Telefonda ayarı açarken de kapatırken de cihazın kilidi sorulur: Face ID izni o anda istenir, açık telefonu eline alan başkası kilidi kapatamaz. Cihazda ekran kilidi kurulu değilse ayar açılmaz ve kilit devreye girmez.
 - **Ne zaman başlar:** kilit bayrağa bağlı değildir. Yeni sürüm yüklüyse, `account_mfa_state()` sunucuda bulunduğu anda (yani SQL uygulanınca) herkeste çalışır; SQL'den önce uygulama bugünkü gibidir.
 - Süre, uygulamaya dönüldüğünde saatten hesaplanır; arka planda sayaca güvenilmez. Uygulama yeniden açılınca kilit sürer.
 - Kilitliyken alttaki ekran **görünmez, dokunulmaz ve ekran okuyucuya kapalıdır**, ama kapatılmaz: yazılmakta olan not kaybolmaz.
 - Uygulama arka plana geçerken (`inactive`) sade bir kapak gösterilir; uygulama geçiş ekranında çocuk adı görünmez. Android'de aynı koruma.
 - Seans sırasında: video ya da ses oynarken ve kayıt alınırken hareketsizlik sayılmaz.
-- İnternet yokken cihaz kilidiyle açılır; kod gerekiyorsa "İnternet bağlantısı gerekli" yazılır.
-- Kilitliyken 12 saat geçerse bu cihazda oturum kapanır.
+- Web'de kilit doğrulama kodu ya da şifreyle açılırken internet gerekir; yoksa "İnternet bağlantısı gerekli" yazılır.
 - Yeni yerel paketler: `expo-local-authentication` (cihaz kilidi), `react-native-screens` (iPhone'da kilit açık pencerelerin üstünde dursun). Yeni TestFlight ve Android derlemesi gerekir.
 
 ## 3. Uzman erişim kaydı
@@ -103,7 +102,7 @@ Kullanıcı kararı 28 Aralık 2026: **açılacak**. Hangi uzman, hangi çocuğu
 
 ## 4. Kurtarma: ekip ne yapar?
 
-Sıra: (1) ikinci doğrulama uygulaması, (2) kurtarma kodu, (3) destek. Destek yalnız ilk ikisi yoksa.
+Sıra: (1) ikinci doğrulama uygulaması, (2) destek.
 
 1. İstek, hesabın **kayıtlı e-postasından** gelmiş olmalı. Başka adresten gelen istek işleme alınmaz.
 2. Ekip o e-postaya kendisi yeni bir ileti yazar ve yanıt bekler (gelen iletinin "yanıtla"sı kullanılmaz).
