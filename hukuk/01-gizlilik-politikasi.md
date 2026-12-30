@@ -241,8 +241,8 @@ Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 - Veritabanında her kullanıcı yalnız kendi ailesini ya da kliniğini görebilir (satır düzeyi güvenlik). Çocuğun cihazı yalnız kendi profilini görür.
 - Mesaj fotoğrafları, çocuk profil fotoğrafları ve ses kayıtları özel depolama alanlarında durur; yalnız kısa süreli, imzalı bağlantıyla açılır.
 - Ekip paneli iki adımlı doğrulama, rol, gerekçe ve silinemez kayıtla korunur.
-- Moyo Ebeveyn ve Moyo Mercek'te iki adımlı doğrulamayı hesap ayarlarındaki Güvenlik bölümünden kendiniz açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden sonra telefonunuzdaki doğrulama uygulamasının kodu istenir. Kurtarma kodlarınızın yalnız geri çevrilemez özetini tutarız.
-- Moyo Mercek kullanılmadığında birkaç dakika sonra kilitlenir ve kilitliyken ekranı görünmez; cihaz kilidi, doğrulama kodu ya da şifreyle açılır. Yüz ve parmak izi bilgisi cihazda kalır, bize gelmez.
+- Moyo Ebeveyn ve Moyo Mercek'te iki adımlı doğrulamayı hesap ayarlarındaki Güvenlik bölümünden kendiniz açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden sonra telefonunuzdaki doğrulama uygulamasının kodu istenir. Kurtarma kodu yoktur; doğrulama uygulamanıza erişemezseniz destek@moyoapp.com.tr adresine yazın.
+- Moyo Mercek'te ekran kilidi telefonda ve tablette açık, web'de kapalı gelir; Hesap › Güvenlik'ten açıp kapatabilirsiniz. Kilit, uygulama bir süre kullanılmadığında devreye girer ve kilitliyken ekran görünmez. Telefonda ve tablette cihazın kendi kilidiyle (yüz, parmak izi ya da cihaz şifresi), web'de doğrulama kodu ya da şifreyle açılır. Yüz ve parmak izi bilgisi cihazda kalır, bize gelmez.
 - Uzmanın çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi silinemez bir erişim kaydına yazılır (4. bölüm).
 - Bir veri ihlali olursa yasal süreler içinde Kişisel Verileri Koruma Kurulu'na ve etkilenen kişilere bildiririz.
 
@@ -261,7 +261,7 @@ Hiçbir sistem kusursuz değildir. Şifrenizi kimseyle paylaşmayın; çocuğunu
 | Giriş kodu deneme kayıtları | 15 dakika ile 1 gün arası |
 | Ekip işlemleri kaydı | 5 yıl; silinen kullanıcının e-postası bu kayda yazılmaz |
 | Uzman erişim kaydı (içerik yok) | 5 yıl; uzman ya da çocuk silinse de süre dolana kadar kimlik numarasıyla kalır |
-| İki adımlı doğrulama kaydı ve kurtarma kodlarının özeti | Doğrulama kapatılana ya da hesap silinene kadar |
+| İki adımlı doğrulama kaydı | Doğrulama kapatılana ya da hesap silinene kadar |
 | Abonelik ve ödeme kayıtları | 10 yıl (vergi ve ticaret mevzuatının istediği süre) |
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
 | Çocuğa hatırlatma kayıtları | Kısa süre; kendiliğinden silinir |

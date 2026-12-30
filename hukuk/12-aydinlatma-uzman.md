@@ -52,7 +52,7 @@
 | Kimlik | Ad soyad, unvan; Google ya da Apple ile girerseniz sağlayıcının verdiği hesap kimliği (Google profil fotoğrafının adresini de gönderir, kullanmayız) | Kayıt ve profil ekranı; siz seçerseniz Google ya da Apple (Apple yalnız iPhone ve iPad'de) |
 | İletişim | E-posta adresi (Apple ile girişte isterseniz Apple'ın verdiği gizli iletme adresi) | Kayıt ekranı; siz seçerseniz Google ya da Apple |
 | Mesleki bilgi | Klinik adı, çalışma biçimi (bireysel / klinik), çalıştığınız klinikler ve her birindeki rolünüz (sahip / üye), kliniğe katılma tarihi, sizi ekibe ekleyen uzmanın adı, kişisel kodunuz ve ekibe katılma istekleri, size atanan ya da sorumlusu olduğunuz aileler | Kayıt, ekip istekleri, klinik sahibinin atamaları |
-| Hesap güvenliği | Şifre (yalnız kimlik doğrulama sağlayıcısında, geri çevrilemez biçimde özetlenmiş; biz göremeyiz), oturum bilgileri, kod deneme kayıtları (IP adresi dahil). İki adımlı doğrulamayı açarsanız doğrulama uygulamanızın kaydı (kimlik doğrulama sağlayıcısında) ve kurtarma kodlarınızın yalnız geri çevrilemez özeti. Otomatik kilidi yüz ya da parmak iziyle açarsanız bu bilgi cihazınızda kalır, bize gelmez | Giriş, kod ve Hesap › Güvenlik ekranları |
+| Hesap güvenliği | Şifre (yalnız kimlik doğrulama sağlayıcısında, geri çevrilemez biçimde özetlenmiş; biz göremeyiz), oturum bilgileri, kod deneme kayıtları (IP adresi dahil). İki adımlı doğrulamayı açarsanız doğrulama uygulamanızın kaydı (kimlik doğrulama sağlayıcısında). Ekran kilidini telefonda ya da tablette yüz ya da parmak iziyle açarsanız bu bilgi cihazınızda kalır, bize gelmez | Giriş, kod ve Hesap › Güvenlik ekranları |
 | Erişim kaydı | Bir çocuğun dosyasını açtığınız, rapor ya da ilerleme notunu yazdırdığınız, PDF olarak kaydettiğiniz ya da kopyaladığınız ve uzman kayıtlarında ekleme, değiştirme ya da silme yaptığınız an; hangi çocuk ve klinik, hangi işlem, cihaz türü. Ad, not ya da davranış metni yazılmaz | Moyo Mercek, otomatik |
 | Karşılama anketi | Mesleğiniz, ailelerle çalışırken zorlandığınız alanlar, işinize yarayacak özellikler, Moyo Mercek'e geliş nedeniniz (yalnız klinik sahibine sorulur); anketi ya da bir adımını geçtiyseniz bu bilgi | İlk girişte bir kez gösterilen anket ekranı; her adım "Geç" ile atlanabilir |
 | Üyelik | Plan (ücretsiz plan, Pro ya da Klinik), klinikteki aile sayısı ve kilitli aileler, dönem (aylık / yıllık), dönem sonu, otomatik yenileme durumu, mağaza işlem kimliği, ödeme olayları; RevenueCat'te hesabınıza bağlı rastgele kullanıcı kimliği. **Kart bilginiz bizde değil, Apple'dadır.** | Moyo Mercek üyelik ekranı, Apple, RevenueCat |
@@ -74,7 +74,7 @@
 | Üyeliği yürütmek, ödemeyi doğrulamak, ödeme kayıtlarını tutmak | Üyelik verileri | Sözleşmenin ifası (md. 5/2-c); kanuni yükümlülük (md. 5/2-ç; vergi ve ticaret mevzuatı) |
 | Hizmet bildirimleri göndermek (ör. davetin açılması ya da kabulü, ekibe katılma isteği, size aile atanması) | Kimlik, bildirim | Sözleşmenin ifası (md. 5/2-c) |
 | Takviminizi ve seanslarınızı göstermek, çakışmaları denetlemek | Mesleki bilgi | Sözleşmenin ifası (md. 5/2-c) |
-| Güvenlik ve kötüye kullanımın önlenmesi (kod deneme sınırı, e-posta gönderim sınırı, hesabın askıya alınması, denetim kaydı, isteğe bağlı iki adımlı doğrulama, otomatik kilit, çocuk kayıtlarına erişimin kaydı) | Hesap güvenliği, kullanım, denetim ve erişim kayıtları | Meşru menfaat (md. 5/2-f); veri güvenliği yükümlülüğü (md. 5/2-ç, md. 12) |
+| Güvenlik ve kötüye kullanımın önlenmesi (kod deneme sınırı, e-posta gönderim sınırı, hesabın askıya alınması, denetim kaydı, isteğe bağlı iki adımlı doğrulama, ekran kilidi, çocuk kayıtlarına erişimin kaydı) | Hesap güvenliği, kullanım, denetim ve erişim kayıtları | Meşru menfaat (md. 5/2-f); veri güvenliği yükümlülüğü (md. 5/2-ç, md. 12) |
 | Destek taleplerinizi yanıtlamak | Kimlik, iletişim, destek yazışmaları, ilgili hesap bilgileri | Sözleşmenin ifası (md. 5/2-c); meşru menfaat (md. 5/2-f) |
 | Size uygun ilk adımı önermek; hizmetin işleyişini ölçmek, hataları bulmak, ürünü geliştirmek (kimliksiz toplamlarla) | Kullanım kayıtları, sizinle ilişkilendirilmeyen hata kayıtları, üyelik kayıtları (yalnız sayı), karşılama anketi yanıtları | Meşru menfaat (md. 5/2-f). Anket ilk girişte bir kez sorulur ve her adımı atlanabilir; yanıtlar yönetim ekranında yalnız toplam sayı olarak görünür |
 | Hukuki uyuşmazlıklarda hakların korunması; yetkili mercilerin usulüne uygun taleplerinin karşılanması | İlgili veriler, taleple sınırlı | Bir hakkın tesisi, kullanılması veya korunması (md. 5/2-e); kanuni yükümlülük (md. 5/2-ç) |
@@ -132,7 +132,7 @@ Bu sağlayıcılar verilerinizi yalnız bu hizmetler için işler, kendi amaçla
 | Bildirim kayıtları | 12 ay; isterseniz daha önce silersiniz |
 | Denetim kaydı | 5 yıl; silinen kullanıcının e-postası kayda yazılmaz |
 | Erişim kaydı | 5 yıl; hesabınız ya da çocuk silinse de süre dolana kadar kimlik numarasıyla kalır |
-| İki adımlı doğrulama kaydı ve kurtarma kodlarının özeti | Doğrulamayı kapatana ya da hesabınızı silene kadar; kodları yenileyince eskileri silinir |
+| İki adımlı doğrulama kaydı | Doğrulamayı kapatana ya da hesabınızı silene kadar |
 | Üyelik ve ödeme olayları | 10 yıl (vergi ve ticaret mevzuatındaki süre) |
 | KVKK başvuruları | Başvuru kapandıktan sonra 3 yıl |
 | Destek talepleri | Talep kapandıktan sonra 2 yıl |

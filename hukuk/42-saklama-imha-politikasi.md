@@ -75,7 +75,7 @@ Temel ilke: Veri, işlendiği amaç için gereken süre kadar saklanır (KVKK md
 | 15 | Abonelik ve ödeme olayları | ödeme olay tabloları | 10 yıl (vergi ve ticaret mevzuatı) | Hesap silinince kişiyi tanıtan alanlar çıkarılır (takma ad); süre dolunca silme | ❌ takma adlaştırma yok | ❌ |
 | 16 | (Kullanılmıyor, 8 Aralık 2026) Deneme geçmişi (e-posta SHA-256 özeti) | `trial_history` | Kayıt tutulmaz: sunucu özeti yazmaz, eski satırlar silinir (`migrations/20261208100000_trial_history_stop.sql`). İmha işinin 16. adımı durur, boş tabloda iş yapmaz | — | — | ✅ |
 | 17 | Giriş kodu deneme kayıtları (IP dahil) | `code_attempts` | 15 dakika – 1 gün | Silme | Gece imha işi (ayrıca giriş kodu işlevi) | ⚙️ |
-| 17b | İki adımlı doğrulama kurtarma kodlarının özeti (SHA-256; kodun kendisi tutulmaz) ve kullanıldığı an; doğrulama uygulaması kaydı kimlik doğrulama hizmetinde (`auth.mfa_factors`) | `account_mfa_recovery` | Doğrulama kapatılınca, kodlar yenilenince (eskiler) ya da hesap silinince | Silme | İşlevlerle ve hesap silme zinciriyle (`account_mfa_recover`, `admin_account_mfa_reset`) | ❌ öneri SQL'i hazır, uygulanınca ⚙️ |
+| 17b | (kaldırıldı 30 Aralık 2026: kurtarma kodu yok, Oguz) | — | — | — | — | — |
 | 18 | Bildirim anahtarları | `push_tokens` | Çıkışta, anahtar geçersiz olunca ya da hesap silinince | Silme | Otomatik | ✅ |
 | 19 | Uygulama içi bildirimler | `notifications` | 12 ay; kullanıcı istediği an siler | Silme | Gece imha işi | ⚙️ |
 | 19a | Otomatik hatırlatma kaydı (hangi hatırlatmanın gönderildiği ya da atlandığı, açılıp açılmadığı) | `nudge_log` | 12 ay | Silme | Gece işi `nudge_log_prune` (imha işi canlıya alınınca siler; öneri `20261120231000_nudge_kvkk.sql`) | ⚙️ |

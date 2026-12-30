@@ -59,7 +59,7 @@
 | Kategori | Veriler |
 |---|---|
 | **Kimlik ve iletişim** | Adınız, takma adınız, seçtiğiniz simge, e-posta adresiniz. Google ya da Apple ile girerseniz (isteğe bağlı; Apple yalnız iPhone ve iPad'de): o hesaptaki adınız, e-posta adresiniz (Apple'da isterseniz Apple'ın verdiği gizli iletme adresi) ve sağlayıcının o hesap için verdiği kimlik. Google profil fotoğrafının adresini de gönderir; kullanmayız. Şifreniz bize gelmez. |
-| **Hesap güvenliği** | Şifreniz (yalnız kimlik doğrulama hizmetinde, geri çevrilemez biçimde özetlenmiş olarak; biz göremeyiz), oturum bilgisi, kod giriş denemeleri (IP adresi dahil). İki adımlı doğrulamayı açarsanız doğrulama uygulamanızın kaydı (kimlik doğrulama hizmetinde) ve kurtarma kodlarınızın yalnız geri çevrilemez özeti |
+| **Hesap güvenliği** | Şifreniz (yalnız kimlik doğrulama hizmetinde, geri çevrilemez biçimde özetlenmiş olarak; biz göremeyiz), oturum bilgisi, kod giriş denemeleri (IP adresi dahil). İki adımlı doğrulamayı açarsanız doğrulama uygulamanızın kaydı (kimlik doğrulama hizmetinde) |
 | **Aile ve çocuk profili** | Aile adı; çocuğun adı ya da takma adı, simgesi ya da isteğe bağlı profil fotoğrafı (yalnız aile ve çocuğun cihazı görür), yaş grubu; isteğe bağlı cinsiyet ve doğum günü |
 | **Rutin ve ödül kayıtları** | Rutinler ve adımlar, tekrarlar, hatırlatmalar; çocuğun "Yaptım" ve "Yapamam" işaretleri; onay ya da ret kararınız ve isteğe bağlı notunuz; İnci (oyun içi puan) hareketleri; Güneş Taşı hareketleri (taş düşürürken yazdığınız neden dahil); ödülleriniz ve çocuğun ödül istekleri; kendi adımlarınız, Güneş Taşlarınız ve çocuğunuza oyunda gönderdiğiniz hediyeler |
 | **Mesajlar** | Siz ve çocuğunuz arasındaki yazılar, fotoğraflar, sesli mesajlar, çıkartmalar; okundu bilgisi |
@@ -184,7 +184,7 @@ Hukuki sebepler 4. maddededir.
 | Kod deneme kayıtları (IP dahil) | 15 dakika ile 1 gün arası |
 | Denetim kaydı | 5 yıl; silinen kullanıcının e-postası yazılmaz |
 | Uzman erişim kaydı (uzmanın çocuğunuzun dosyasını açması, dışa aktarması, değiştirmesi; içerik yok) | 5 yıl; çocuk ya da hesap silinse de süre dolana kadar kimlik numarasıyla kalır |
-| İki adımlı doğrulama kaydı ve kurtarma kodlarının özeti | Doğrulamayı kapatana ya da hesabınızı silene kadar |
+| İki adımlı doğrulama kaydı | Doğrulamayı kapatana ya da hesabınızı silene kadar |
 | Abonelik ve ödeme olayları | 10 yıl (vergi ve ticaret mevzuatı) |
 | Bildirimler | 12 ay; isterseniz daha önce silersiniz |
 | Çocuğa hatırlatma kayıtları | Kısa süre; kendiliğinden silinir |

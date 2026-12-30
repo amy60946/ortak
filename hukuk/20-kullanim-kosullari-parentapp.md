@@ -77,7 +77,7 @@
 
 4.5. Çocuğun giriş kodu ve ikinci ebeveyn davet kodu 15 dakika geçerlidir ve bir kez kullanılır. Uzmanın aile daveti 3 gün geçerlidir. Kötüye kullanımı önlemek için hatalı kod denemeleri sınırlanır.
 
-4.6. İki adımlı doğrulamayı **Aile › Hesap › İki adımlı doğrulama**'dan açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden (ya da Google veya Apple girişinden) sonra telefonunuzdaki doğrulama uygulamasının 6 haneli kodu istenir. Size verilen kurtarma kodlarını telefonunuzdan ayrı, güvenli bir yerde saklayın. Doğrulama uygulamanıza ve kurtarma kodlarınıza erişemezseniz doğrulamayı ancak hesabınıza kayıtlı e-posta adresinden yazdığınızda ve ek kimlik doğrulamasından sonra kapatırız; bu birkaç gün sürebilir.
+4.6. İki adımlı doğrulamayı **Aile › Hesap › İki adımlı doğrulama**'dan açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden (ya da Google veya Apple girişinden) sonra telefonunuzdaki doğrulama uygulamasının 6 haneli kodu istenir. Kurtarma kodu yoktur. Doğrulama uygulamanıza erişemezseniz destek@moyoapp.com.tr adresine yazın; doğrulamayı ancak hesabınıza kayıtlı e-posta adresinden yazdığınızda ve ek kimlik doğrulamasından sonra kapatırız; bu birkaç gün sürebilir.
 
 ### 5. Veli beyanı ve çocuk hesabından sorumluluk
 
