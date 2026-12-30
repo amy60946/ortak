@@ -1,5 +1,5 @@
 -- =====================================================================
--- "Aileye katıldı" bildirimindeki ad (ÖNERİ, 30 Aralık 2026). Tekrar çalıştırılabilir. Tablo değişmez.
+-- "Aileye katıldı" bildirimindeki ad (UYGULANDI 30 Aralık 2026). Tekrar çalıştırılabilir. Tablo değişmez.
 --   Yeni hesabın takma adı 'Ben' ile başlar; kodla katılma takma ad sorulmadan önce olduğu için öteki ebeveyne "Ben aileye katıldı" gidiyordu.
 --   Artık: takma ad ('Ben' değilse), yoksa kayıttaki ad, o da yoksa "Bir ebeveyn".
 --   Önceki tanım: migrations/20261019130000_notifications.sql. Test: test_parent_joined_name.sql.

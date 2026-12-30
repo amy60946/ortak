@@ -1,4 +1,4 @@
--- "Aileye katıldı" bildiriminde ad: takma ad 'Ben' iken kayıttaki ad yazılır (proposed/20261230100000_parent_joined_name.sql)
+-- "Aileye katıldı" bildiriminde ad: takma ad 'Ben' iken kayıttaki ad yazılır (migrations/20261230100000_parent_joined_name.sql)
 \set ON_ERROR_STOP on
 create or replace function tst.as_user(u uuid) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', coalesce(u::text, ''), false); end $$;
