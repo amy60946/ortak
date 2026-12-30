@@ -7,10 +7,10 @@ import { registerHooks } from 'node:module';
 type Row = Record<string, any>;
 const SECRET = 's'.repeat(24);
 const HEX = (c: string) => c.repeat(64);
-const state = { notifications: [] as Row[], push_tokens: [] as Row[], claim: true as boolean, open: { data: true, error: null } as Row, claims: 0, sent: [] as Row[], reply: (_: Row): [number, string] => [200, ''] };
+const state = { notifications: [] as Row[], push_tokens: [] as Row[], children: [] as Row[], claim: true as boolean, open: { data: true, error: null } as Row, claims: 0, sent: [] as Row[], reply: (_: Row): [number, string] => [200, ''] };
 
 // supabase-js yerine: yalnız işlevin kullandığı zincir
-function from(table: 'notifications' | 'push_tokens') {
+function from(table: 'notifications' | 'push_tokens' | 'children') {
   const f: ((r: Row) => boolean)[] = [];
   let op = 'select', patch: Row = {}, head = false;
   const run = () => {
@@ -92,14 +92,22 @@ test('uzman: Mercek kimliğiyle ve çocuğun kimliğiyle gider', async () => {
   assert.equal(state.sent[0].topic, 'com.clinicapp.uzman');
   assert.deepEqual([state.sent[0].body.body.child_id, state.sent[0].body.child_id], ['c1', 'c1'], 'dokununca doğru danışan açılır');
 });
-test('uzman, davranış kaydı: iPhone ve Android bildiriminde davranış, şiddet ve ad yazmaz; dokununca doğru danışan açılır', async () => {
+test('uzman, davranış kaydı: birden çok çocukta ya da ad okunamazsa adsız gider', async () => {
+  for (const child_id of [null, 'yok']) {
+    const n = world({ app: 'clinic', kind: 'abc_event', title: 'Yeni davranış kaydı: Nazlı, Efe', body: 'Şiddet 4/5', child_id }, [[HEX('c'), 'u1', 'clinic']]);
+    await call(n.id);
+    assert.deepEqual(state.sent[0].body.aps.alert, { body: 'Yeni davranış kaydı' });
+  }
+});
+test('uzman, davranış kaydı: iPhone ve Android bildiriminde yalnız konu ve çocuğun adı yazar; dokununca doğru danışan açılır', async () => {
+  state.children = [{ id: 'c1', name: 'Nazlı' }];
   for (const [kind, title, body] of [['abc_event', 'Yeni davranış kaydı: Nazlı', 'Şiddet 4/5 · 🎤 sesli kayıt'],
     ['behavior_incident', 'Yeni davranış olayı: Kardeşine vurma', 'Ayşe yeni bir davranış olayı bildirdi.']]) {
     const n = world({ app: 'clinic', kind, title, body, child_id: 'c1', data: { incident_id: 'i1' } }, [[HEX('c'), 'u1', 'clinic'], ['android-2', 'u1', 'clinic', 'android']]);
     assert.deepEqual(await call(n.id), { sent: 2 });
-    assert.deepEqual(state.sent[0].body.aps.alert, { title: 'Yeni davranış kaydı', body: 'Ayrıntısı uygulamada.' });
+    assert.deepEqual(state.sent[0].body.aps.alert, { body: 'Yeni davranış kaydı: Nazlı' });
     assert.deepEqual(state.sent[1].body.notification, state.sent[0].body.aps.alert);
-    assert.doesNotMatch(JSON.stringify(state.sent), /Nazlı|Kardeşine|Ayşe|Şiddet/);
+    assert.doesNotMatch(JSON.stringify(state.sent), /Kardeşine|Ayşe|Şiddet|sesli/);
     assert.equal(state.sent[0].body.child_id, 'c1');
     assert.equal(n.title, title, 'uygulamadaki listenin metni değişmez');
   }
