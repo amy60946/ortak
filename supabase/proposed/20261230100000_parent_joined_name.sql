@@ -9,7 +9,7 @@ language plpgsql security definer set search_path = '' as $$
 begin
   if new.family_id is not null and new.family_id is distinct from old.family_id then
     perform public.notify_parents(new.family_id, 'parent_joined',
-      coalesce(nullif(nullif(btrim(new.nickname), ''), 'Ben'), nullif(btrim(new.name), ''), 'Bir ebeveyn') || ' aileye katıldı',
+      coalesce(nullif(nullif(regexp_replace(new.nickname, '^\s+|\s+$', 'g'), ''), 'Ben'), nullif(regexp_replace(new.name, '^\s+|\s+$', 'g'), ''), 'Bir ebeveyn') || ' aileye katıldı',
       '', jsonb_build_object('profile_id', new.id));
   end if;
   return null;

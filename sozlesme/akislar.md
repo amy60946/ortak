@@ -29,7 +29,7 @@ Son güncelleme: 2026-10-24 (3.1a hoş geldin coini, P11 ilk ödül talebi)
 | # | Uygulama | Adım | Veritabanı |
 |---|---|---|---|
 | 1 | [P] (ebeveyn 1) | Aile › + › Ebeveyn › "Davet kodu üret". | `create_invite_code('parent')` → 6 karakter, **24 saat** |
-| 2 | [P] (ebeveyn 2) | Karşılama › Başla › "Davet kodun var mı?" › Evet bölümüne kodu yazar, sonra kayıt olur ya da girer (e-posta, Google, Apple); kod cihazda bekler, oturum açılınca kendiliğinden kullanılır (30 Aralık 2026). Ya da Aile › Hesap › "Kod gir". Tek kural: önce uzman daveti `claim_clinic_invite`, değilse `join_family`. Katılan tanışma sorusu ve çocuk adımı görmez: yalnız "Seni nasıl görsün" (aile ve çocuklar aynı ekranda), sonra uygulama. Kod kullanılamazsa neden ve kod kutusu aynı ekranda; "Kodsuz devam et" kendi ailesini kurar. Ailesinde çocuk ve başka ebeveyn olan kişiye önce sorulur; çocuğu olan tek ebeveyni sunucu almaz. | `join_family(code)` |
+| 2 | [P] (ebeveyn 2) | Karşılama › Başla › "Davet kodun var mı?" › Evet bölümüne kodu yazar, sonra kayıt olur ya da girer (e-posta, Google, Apple); kod cihazda bekler, oturum açılınca kendiliğinden kullanılır (30 Aralık 2026). Kendiliğinden kullanma yalnız kodu yazan kişinin süren girişinde: giriş bırakıldıysa ya da kod bağlantıyla geldiyse sonraki girişte kod ve hesap gösterilip sorulur. Ya da Aile › Hesap › "Kod gir". Tek kural: önce uzman daveti `claim_clinic_invite`, değilse `join_family`. Katılan tanışma sorusu ve çocuk adımı görmez: yalnız "Seni nasıl görsün" (aile ve çocuklar aynı ekranda), sonra uygulama. Kod kullanılamazsa neden ve kod kutusu aynı ekranda; "Kodsuz devam et" kendi ailesini kurar. Ailesinde çocuk ve başka ebeveyn olan kişiye önce sorulur; çocuğu olan tek ebeveyni sunucu almaz. | `join_family(code)` |
 | 3 | [S] | Profil yeni aileye taşınır, kod tüketilir. Ebeveyn 2'nin eski ailesinde başka ebeveyn yoksa eski aile **ve tüm verisi silinir** (uygulama önce uyarır). | `profiles.family_id`, `invite_codes.used_at` |
 
 ---
@@ -396,7 +396,7 @@ ClinicApp olayları (7 Aralık 2026; yeni görünüm: çekmece, yan panel, açı
 
 ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu indirme bağlantısı paylaşım menüsüyle), `device.download_here` ("Bu cihaza indir"), `device.code_qr` (giriş kodunun QR'ı açıldı), `device.more` (bağlı çocukta "Başka bir cihaza da kur"), `settings.password` (şifre değişti), `settings.feedback` (Aile › Hesap › Geri bildirim gönder; destek sayfası açıldı, 15 Aralık 2026).
 
-ClinicApp olayları (28 Aralık 2026; hesap güvenliği, `uzman-guvenligi.md`; kod, şifre ve kişisel veri yazılmaz): `mfa.setup` (kurulum bitti), `mfa.code` (girişte kod geçti), `mfa.recover` (kurtarma koduyla kapatıldı), `mfa.add` / `mfa.remove` (doğrulama uygulaması eklendi / kaldırıldı; `mfa.*` olayları ParentApp'te de aynı adla), `lock.on` / `lock.off` (kilitlendi / açıldı), `lock.shared` (`on`: "Bu cihazı başkaları da kullanıyor").
+ClinicApp olayları (28 Aralık 2026; hesap güvenliği, `uzman-guvenligi.md`; kod, şifre ve kişisel veri yazılmaz): `mfa.setup` (kurulum bitti), `mfa.code` (girişte kod geçti), `mfa.lost` ("Doğrulama uygulamama erişemiyorum" › E-posta yaz), `mfa.add` / `mfa.remove` (doğrulama uygulaması eklendi / kaldırıldı; `mfa.*` olayları ParentApp'te de aynı adla), `lock.on` / `lock.off` (kilitlendi / açıldı), `lock.setting` (`on`: otomatik kilidi açtı / kapattı; 30 Aralık 2026'da `mfa.recover` ve `lock.shared` kalktı).
 
 ### 9.1 Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
 
