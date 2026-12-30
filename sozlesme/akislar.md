@@ -396,7 +396,7 @@ ClinicApp olayları (7 Aralık 2026; yeni görünüm: çekmece, yan panel, açı
 
 ParentApp olayları (14 Aralık 2026; §30–32): `device.link_share` (oyunu indirme bağlantısı paylaşım menüsüyle), `device.download_here` ("Bu cihaza indir"), `device.code_qr` (giriş kodunun QR'ı açıldı), `device.more` (bağlı çocukta "Başka bir cihaza da kur"), `settings.password` (şifre değişti), `settings.feedback` (Aile › Hesap › Geri bildirim gönder; destek sayfası açıldı, 15 Aralık 2026).
 
-ClinicApp olayları (28 Aralık 2026; hesap güvenliği, `uzman-guvenligi.md`; kod, şifre ve kişisel veri yazılmaz): `mfa.setup` (kurulum bitti), `mfa.code` (girişte kod geçti), `mfa.recover` (kurtarma koduyla kapatıldı), `mfa.add` / `mfa.remove` (doğrulama uygulaması eklendi / kaldırıldı; `mfa.*` olayları ParentApp'te de aynı adla), `lock.on` / `lock.off` (kilitlendi / açıldı), `lock.shared` (`on`: "Bu cihazı başkaları da kullanıyor").
+ClinicApp olayları (28 Aralık 2026; hesap güvenliği, `uzman-guvenligi.md`; kod, şifre ve kişisel veri yazılmaz): `mfa.setup` (kurulum bitti), `mfa.code` (girişte kod geçti), `mfa.lost` ("Doğrulama uygulamama erişemiyorum" › E-posta yaz), `mfa.add` / `mfa.remove` (doğrulama uygulaması eklendi / kaldırıldı; `mfa.*` olayları ParentApp'te de aynı adla), `lock.on` / `lock.off` (kilitlendi / açıldı), `lock.setting` (`on`: otomatik kilidi açtı / kapattı; 30 Aralık 2026'da `mfa.recover` ve `lock.shared` kalktı).
 
 ### 9.1 Uygulama hata kaydı (`migrations/20261225160000_app_errors.sql`, uygulandı 25 Aralık 2026; **kapalı gelir**; test `test_app_errors.sql`)
 
