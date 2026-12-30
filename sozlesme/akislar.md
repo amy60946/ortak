@@ -29,7 +29,7 @@ Son güncelleme: 2026-10-24 (3.1a hoş geldin coini, P11 ilk ödül talebi)
 | # | Uygulama | Adım | Veritabanı |
 |---|---|---|---|
 | 1 | [P] (ebeveyn 1) | Aile › + › Ebeveyn › "Davet kodu üret". | `create_invite_code('parent')` → 6 karakter, **24 saat** |
-| 2 | [P] (ebeveyn 2) | Kayıttan hemen sonra açılan "Kodun var mı?" ekranına ya da Aile › Hesap › "Kod gir" bölümüne kodu yazar (tek kutu: önce uzman daveti `claim_clinic_invite`, değilse `join_family`; 26 Ekim 2026). | `join_family(code)` |
+| 2 | [P] (ebeveyn 2) | Karşılama › Başla › "Davet kodun var mı?" › Evet bölümüne kodu yazar, sonra kayıt olur ya da girer (e-posta, Google, Apple); kod cihazda bekler, oturum açılınca kendiliğinden kullanılır (30 Aralık 2026). Ya da Aile › Hesap › "Kod gir". Tek kural: önce uzman daveti `claim_clinic_invite`, değilse `join_family`. Katılan tanışma sorusu ve çocuk adımı görmez: yalnız "Seni nasıl görsün" (aile ve çocuklar aynı ekranda), sonra uygulama. Kod kullanılamazsa neden ve kod kutusu aynı ekranda; "Kodsuz devam et" kendi ailesini kurar. Ailesinde çocuk ve başka ebeveyn olan kişiye önce sorulur; çocuğu olan tek ebeveyni sunucu almaz. | `join_family(code)` |
 | 3 | [S] | Profil yeni aileye taşınır, kod tüketilir. Ebeveyn 2'nin eski ailesinde başka ebeveyn yoksa eski aile **ve tüm verisi silinir** (uygulama önce uyarır). | `profiles.family_id`, `invite_codes.used_at` |
 
 ---
@@ -648,7 +648,7 @@ Eski sürüm ParentApp bayrağı bilmez; ClinicApp kapalıyken plan gönderemedi
 
 | Kim | Kimi / neyi | Nasıl | Geçerlilik | Durum |
 |---|---|---|---|---|
-| Ebeveyn | İkinci ebeveyn | ParentApp Aile › + › Ebeveyn › davet kodu; diğeri "Kodun var mı?" ekranı ya da Aile › Hesap › "Kod gir" | 6 karakter, 15 dk | uygulandı |
+| Ebeveyn | İkinci ebeveyn | ParentApp Aile › + › Ebeveyn › davet kodu; diğeri kayıttan ya da girişten önce "Davet kodun var mı?" ekranı ya da Aile › Hesap › "Kod gir" | 6 karakter, 15 dk | uygulandı |
 | Ebeveyn | Çocuğun cihazı | Aile › çocuk › "Giriş kodu üret"; GameApp'te yazılır | çocuk başına, 15 dk, tek kullanım | uygulandı |
 | Uzman | Aile | ClinicApp "Aileyi davet et" → **sistem e-postası** (kod + adımlar) + bağlantı (alan adı gelince). Kullanıcı kararı 28 Ekim 2026: süreç sistem üzerinden — davet metnini kopyalama / e-posta uygulamasında açma yok; kod yalnız e-posta gönderilemezse yedek olarak görünür. Davet penceresindeki taslak takip planı **gizli** (sunucu `invite_code` taslağını destekler; DURUM HATIRLATMA) | **3 gün** (bağlanınca 30 gün içinde çocuk paylaşımı) | e-posta: uygulandı `20261027000000` (bölüm 10) |
 | Ebeveyn | Uzman → çocuk | Kayıtta bağlantı/e-posta ile ya da sonradan kod/bağlantıyla uzman tanımlanır; uzmanın önerdiği çocuğu kontrol edip düzeltir, uyarıyı okuyup "Onayla ve paylaş" (çocuk o an oluşur); istemezse reddeder | — | uygulandı (bölüm 10) |
@@ -680,7 +680,7 @@ Kullanıcı kararları (27 Ekim 2026): önce kayıt, sonra sorular; akış kısa
 | 7a | Çocuk soruları | Çocuğu ekleyen ebeveyn yanıtlar (düzen, uzmanlar, geçen hafta 8 sıklık sorusu, hedefler, ilgi alanları, motive edenler). Bayrak `intake_sensitive_consent` açıkken uzman ve sıklık sorularından önce izin ekranı gelir (bölüm 36). 14 Kasım 2026'dan önce tanı ve ilaç soruları da vardı (isteğe bağlı, rıza satırı); kalktı, sunucu bu iki soruya yanıt yazmaz. | `intake_answers` (`child_id`) |
 | 8a | Çocukların | Adlar (düzenlenebilir), "Sonra başka çocuk da ekleyebilirsin", Devam · Başka çocuk ekle (6a'ya döner). | `children.name` |
 | 9 | Hazırlanıyor | ~1,5 sn "Her çocuk için odak alanlarını belirliyoruz". | — |
-| 6b | Kodla katıl | Tek kutu (`CodeEntry`: önce uzman daveti, değilse `join_family`); uzman koduysa 6a'nın davet ekranına geçer. Aileye katılan 7a–8a'yı görmez. | `join_family` |
+| 6b | Kodla katıl | Tek kutu (`CodeEntry`: önce uzman daveti, değilse `join_family`); uzman koduysa 6a'nın davet ekranına geçer. Aileye katılan tanışma sorularının ve çocuk adımlarının hiçbirini görmez (30 Aralık 2026); bu düğme ilk bilgi ekranında da var. | `join_family` |
 | 10 | Seni nasıl görsün? | Takma ad + ebeveyn avatarı (oyunda çocuğun gördüğü). | `profiles.nickname/avatar` |
 | 11 | Tanıdık mı? ×3 | Üç cümle + sade çizim, Evet/Hayır; sağ üstte "Geç". | `intake_answers` (`relate_*`) |
 | 12 | Bitti | `parent_setup_complete()`; uygulamaya girilir. Sonra (planlandı): ekranın altında tek seferlik tanıtım teklifi. | `profiles.setup_completed_at` |
