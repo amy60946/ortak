@@ -151,7 +151,7 @@ Moyo'daki kayıtlar, kullanıcıların uygulamayı kullanma alışkanlığına i
 
 ## 5A. Tanıtım sitelerimiz
 
-Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `mercek.moyoapp.com.tr`) yetişkinlere yöneliktir. Ayrıntı: **Tanıtım Siteleri Çerez Politikası** (`cerez-tanitim`).
+Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr` ve `moyoapp.com.tr/uzman`) yetişkinlere yöneliktir. Ayrıntı: **Tanıtım Siteleri Çerez Politikası** (`cerez-tanitim`).
 
 - **Çerezsiz sayım:** Kaç kişinin hangi sayfayı açtığını, çerez kullanmadan ve IP adresinizi kaydetmeden toplu olarak sayarız: açılan sayfa, sizi gönderen sitenin adı, kampanya etiketi, dokunulan düğmenin türü ve cihaz türü (telefon, tablet, bilgisayar). Tarayıcınız izlenmek istemediğinizi bildiriyorsa (Do Not Track ya da Global Privacy Control) sayım yapılmaz. Sayım kişiyi tanıtmaz, kendi sunucumuzda tutulur.
 - **Ölçüm aracı:** Google Analytics yalnız tanıtım sitelerinde ve yalnız çerez bandında onay verirseniz yüklenir; onay vermezseniz hiç yüklenmez. Hangi verinin kime ve hangi ülkeye gittiği ve dayanağı Tanıtım Siteleri Çerez Politikası'ndadır. Reklam çerezi ya da pikseli kullanılmaz. Bu araç Moyo uygulamalarında ve çocuğa ait verilerde kullanılmaz.
@@ -241,7 +241,7 @@ Güncel ve ayrıntılı liste: **Hizmet Sağlayıcılar (Alt İşleyenler) Liste
 - Veritabanında her kullanıcı yalnız kendi ailesini ya da kliniğini görebilir (satır düzeyi güvenlik). Çocuğun cihazı yalnız kendi profilini görür.
 - Mesaj fotoğrafları, çocuk profil fotoğrafları ve ses kayıtları özel depolama alanlarında durur; yalnız kısa süreli, imzalı bağlantıyla açılır.
 - Ekip paneli iki adımlı doğrulama, rol, gerekçe ve silinemez kayıtla korunur.
-- Moyo Ebeveyn ve Moyo Mercek'te iki adımlı doğrulamayı hesap ayarlarındaki Güvenlik bölümünden kendiniz açabilirsiniz; isteğe bağlıdır. Açarsanız yeni girişte şifrenizden sonra telefonunuzdaki doğrulama uygulamasının kodu istenir. Kurtarma kodu yoktur; doğrulama uygulamanıza erişemezseniz destek@moyoapp.com.tr adresine yazın.
+- İki adımlı doğrulama isteğe bağlıdır. Moyo Ebeveyn'de **Aile › Hesap › İki adımlı doğrulama** yolunu izleyerek açabilirsiniz. Moyo Mercek'te **Hesap › Güvenlik** bölümünden açabilirsiniz. Açarsanız yeni girişte şifrenizden sonra telefonunuzdaki doğrulama uygulamasının kodu istenir. Kurtarma kodu yoktur; doğrulama uygulamanıza erişemezseniz destek@moyoapp.com.tr adresine yazın.
 - Moyo Mercek'te ekran kilidi telefonda ve tablette açık, web'de kapalı gelir; Hesap › Güvenlik'ten açıp kapatabilirsiniz. Kilit, uygulama bir süre kullanılmadığında devreye girer ve kilitliyken ekran görünmez. Telefonda ve tablette cihazın kendi kilidiyle (yüz, parmak izi ya da cihaz şifresi), web'de doğrulama kodu ya da şifreyle açılır. Yüz ve parmak izi bilgisi cihazda kalır, bize gelmez.
 - Uzmanın çocuk kayıtlarını açması, dışa aktarması ve değiştirmesi silinemez bir erişim kaydına yazılır (4. bölüm).
 - Bir veri ihlali olursa yasal süreler içinde Kişisel Verileri Koruma Kurulu'na ve etkilenen kişilere bildiririz.

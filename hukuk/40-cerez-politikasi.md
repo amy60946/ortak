@@ -26,7 +26,7 @@
 
 1.1. Bu politika, İşleten ("biz"; Moyo'yu işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Moyo Mercek'in ve Moyo Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
-1.2. Moyo Mercek'in ve Moyo Ebeveyn'in telefon ve tablet uygulamaları tarayıcı çerezi kullanmaz; uygulama içindeki veri saklama Uzman Aydınlatma Metni'nde (`aydinlatma-uzman`) ve Moyo Ebeveyn Aydınlatma Metni'nde (`aydinlatma-ebeveyn`) anlatılmıştır. Aile davet bağlantısının açılış sayfası (ebeveynlere yönelik) bu politikanın kapsamında değildir; bugünkü hâliyle çerez ya da tarayıcı depolaması kullanmaz. Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr`, `mercek.moyoapp.com.tr`) **Tanıtım Siteleri Çerez Politikası**'ndadır (`cerez-tanitim`).
+1.2. Moyo Mercek'in ve Moyo Ebeveyn'in telefon ve tablet uygulamaları tarayıcı çerezi kullanmaz; uygulama içindeki veri saklama Uzman Aydınlatma Metni'nde (`aydinlatma-uzman`) ve Moyo Ebeveyn Aydınlatma Metni'nde (`aydinlatma-ebeveyn`) anlatılmıştır. Aile davet bağlantısının açılış sayfası (ebeveynlere yönelik) bu politikanın kapsamında değildir; bugünkü hâliyle çerez ya da tarayıcı depolaması kullanmaz. Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr`, `moyoapp.com.tr/uzman`) **Tanıtım Siteleri Çerez Politikası**'ndadır (`cerez-tanitim`).
 
 ## 2. Çerez ve yerel depolama nedir
 
@@ -108,7 +108,7 @@ KVKK md. 11'deki haklarınızı ve başvuru yollarını Uzman Aydınlatma Metni'
 
 9.2. İleride zorunlu olmayan bir çerez ya da depolama (ör. analiz) eklemeye karar verirsek: önce bu politikayı güncelleriz, web sürümüne kabul ve reddin eşit kolaylıkta sunulduğu bir onay ekranı ekleriz ve **açık rızanızı almadan** o depolamayı kullanmayız. Onayınızı istediğiniz an geri alabilirsiniz.
 
-9.3. **Tanıtım siteleri.** Moyo'yu tanıttığımız internet sitelerinde (`moyoapp.com.tr`, `mercek.moyoapp.com.tr`) kullanılan çerezler, çerezsiz sayım ve ileride yalnız onayınızla yüklenebilecek ölçüm ve reklam araçları **Tanıtım Siteleri Çerez Politikası**'nda (`cerez-tanitim`) anlatılır. Uygulamaların içinde ve web sürümlerinde (Moyo Oyun, Moyo Ebeveyn, Moyo Mercek) reklam ya da izleme aracı kullanılmaz.
+9.3. **Tanıtım siteleri.** Moyo'yu tanıttığımız internet sitelerinde (`moyoapp.com.tr`, `moyoapp.com.tr/uzman`) kullanılan çerezler, çerezsiz sayım ve ileride yalnız onayınızla yüklenebilecek ölçüm ve reklam araçları **Tanıtım Siteleri Çerez Politikası**'nda (`cerez-tanitim`) anlatılır. Uygulamaların içinde ve web sürümlerinde (Moyo Oyun, Moyo Ebeveyn, Moyo Mercek) reklam ya da izleme aracı kullanılmaz.
 
 ---
 

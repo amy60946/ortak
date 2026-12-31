@@ -63,11 +63,11 @@ Açık rıza cümlesi (ekranda açık duran tek rıza metni):
 
 > *[Çocuğun adı, tamlayan ekiyle] takibi için Takip Bilgileri'ni [uzman adı] ve kliniğiyle paylaşmaya **açık rıza** veriyorum.*
 
-Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". Cümledeki altı çizili "açık rıza" sözcüğü 1.1'deki ayrıntıyı açar; "Takip Bilgileri" düz yazıdır, tanımı aynı ayrıntıdadır (Oguz kararı 24 Aralık 2026).
+Örnek: "Nazlı'nın takibi için Takip Bilgileri'ni Uzm. Psk. Ayşe Yılmaz ve kliniğiyle paylaşmaya açık rıza veriyorum." Birden çok çocukta "Nazlı ve Efe'nin takibi için…"; uzman adı yoksa "[klinik adı] ile". Cümledeki altı çizili "açık rıza" sözcüğü 1.1'deki ayrıntıyı açar; "Takip Bilgileri" düz yazıdır, tanımı aynı ayrıntıdadır.
 
 Bu cümle konuyu (çocuğun takibi için paylaşım), kapsamı (tanımlı ve kapalı Takip Bilgileri) ve alıcıyı (adı yazılı uzman ve kliniği) kendi içinde söyler (KVKK md. 3/1-a); kapsamın tamamı onaydan önce bir dokunuşta açıktır.
 
-Bilgi satırı (rıza cümlesinden ayrı, daha küçük yazıyla; onay kutusuna ve düğmeye bağlı değildir; Oguz isteği 26 Aralık 2026):
+Bilgi satırı (rıza cümlesinden ayrı, daha küçük yazıyla; onay kutusuna ve düğmeye bağlı değildir):
 
 > Moyo ekibi destek, hata giderme, güvenlik ve kanuni yükümlülük için uzmanının sana gönderdiği raporları açabilir; her açılış kayda geçer.
 
@@ -96,7 +96,7 @@ Satırdaki amaçlar tam listedir; "gibi", "vb." ya da "gerekli durumlarda" yazı
 <!-- iç -->
 ### 1.6 Kayıt ve sürüm
 
-`clinic_links.consent_version`, `consent_by`, `consent_at`. 24 Aralık 2026'dan sonra verilen onaylar `uzman-paylasim-v2` adıyla kaydedilir (Moyo davet ekranı; önceki onaylar v1 adıyla kalır). v2'de ekranda yalnız 1.2'deki tek cümle, veli onay kutusu, "Onayla ve paylaş" düğmesi, ret cümlesi ve "Bu davet bana ait değil" bağlantısı açık durur; altı çizili "açık rıza" sözcüğü 1.1'deki ayrıntıyı açar (Oguz kararı 24 Aralık 2026: yalnız bu sözcük; ayrı "Ayrıntılı liste" satırı yok, kısa bilgi kutusu ve uyarı ayrıntıya taşındı). v2 henüz canlıda olmadığı için bu son biçim de v2 adıyla kaydedilir. 26 Aralık 2026: 1.2'ye Moyo ekibi bilgi satırı ve 1.1'e "Moyo ekibi" maddesi eklendi. 28 Aralık 2026: takip planı ve dersler koddan çıktığı için (Moyo Mercek'te clinic-app PR 196, Moyo Ebeveyn'de parent-app PR 164) 1.1'deki listeden çıktı (kapsam daraldı). Ekrandaki metin değiştiği için yeni adlar: takip planı ve dersler çıkmış metin `uzman-paylasim-v4` (parent-app PR 164); buna 1.1'deki "Moyo ekibi" maddesi eklenmiş bu metin `uzman-paylasim-v5` (parent-app PR 157). Bundan sonraki onaylar PR 164 yayımlanınca v4, PR 157 yayımlanınca v5 adıyla kaydedilir. v1 ve v2 onayları geçerli kalır, yeniden onay istenmez: rızanın konusu ve alıcısı değişmedi, kapsam daraldı, eklenen madde bilgidir. `uzman-paylasim-v3` adı ayrılmış, kullanılmıyor: sunucuda tanışma yanıtlarını uzmana açan koşul bu adı bekler (`clinic_child_profile`, `migrations/20261224190000_child_intake_profile.sql`); hiçbir uygulama bu adı yazmadığı için yanıtlar uzmana kapalı kalır. Tanışma yanıtları ileride uzmana açılacaksa önce yeni onay metni ve yeni ad (v6) gelir, sunucu koşulu o adla değişir. Uygulamadaki karşılığı parent-app `src/data/clinicTexts.ts` (`shareConsent`, `shareDetails`); 1.1, Ebeveyn Aydınlatma Metni 5.3 ve Uzman Hizmet Sözleşmesi 7.5 aynı listeyi söyler.
+`clinic_links.consent_version`, `consent_by`, `consent_at`. Önceki onaylar geçerlidir. Tanışma yanıtları uzmana açılmaz.
 
 <!-- /iç -->
 ---
@@ -118,7 +118,7 @@ Aşağıdaki özet Ebeveyn Aydınlatma Metni 5.3'tedir; uygulamada kutunun bilgi
 > - **Ne kadar:** sen izni geri alana kadar.
 > - **Haklar:** `destek@moyoapp.com.tr`. [Aydınlatma Metni'nin tamamı]
 
-### 2.2 Ekranda gösterilecek tam metin (`hukuk_notlari.md` B; ürün adı, iş nesnesi adı ve 28 Aralık 2026'da daralan kapsam güncellendi)
+### 2.2 Ekranda gösterilecek tam metin
 
 > Çocuğum **[çocuğun adı]** için daha önce çalıştığım uzman(lar)ın Moyo Uzman'a girdiği notların, hedeflerin, haftalık değerlendirmelerin ve rutin ve adım önerilerinin, takibin kesintisiz sürmesi amacıyla yeni uzmanım **[yeni uzmanın adı]** ile yalnız okunur olarak paylaşılmasına açık rıza veriyorum. Önceki uzmanın adı ve bilgileri yeni uzmana gösterilmez. Bu izni Uzmanım bölümünden istediğim an geri alabilirim; geri aldığımda erişim hemen sona erer.
 
@@ -139,26 +139,12 @@ Kutu boş bırakılırsa yeni uzmanla paylaşım yine olur (1. bölüm), ama ön
 <!-- iç -->
 ### 2.6 Kayıt
 
-`clinic_link_history.consent_version = 'uzman-gecis-v2'`, `granted_by`, `granted_at`. 28 Aralık 2026: takip planı koddan çıktığı için 2.2'deki rıza cümlesinden aile programı ve uygulama kayıtları çıktı; ekrandaki rıza cümlesi değiştiği için bundan sonraki onaylar `uzman-gecis-v2` adıyla kaydedilir. `uzman-gecis-v1` onayları geçerli kalır, yeniden onay istenmez: kapsam daraldı. (Önceki kural: B metninde yalnız ürün adı ve iş nesnesi adı değiştiğinde sürüm değişmez.) 2.1'deki kısa aydınlatma rıza metninin parçası değildir.
+`clinic_link_history.consent_version = 'uzman-gecis-v2'`, `granted_by`, `granted_at`. Önceki onaylar geçerlidir. 2.1’deki kısa aydınlatma rıza metninin parçası değildir.
 
 <!-- /iç -->
 ---
 
-## 3. Bu bölüm kaldırıldı
-
-Tanışmada çocuğun bir uzmanla çalışıp çalışmadığı ve davranışlarının sıklığı sorulmaz; bu yüzden bu bölümde bir onay yoktur.
-
----
-
-## 4. Bu bölüm kaldırıldı
-
-Çocuğun rutin gidişine destek önerileri için bakılması açık rızaya dayanmaz; meşru menfaate dayanır ve Moyo Ebeveyn'de **Aile › Hesap**'tan kapatılabilir (Ebeveyn Aydınlatma Metni 15-b). Başka bir dayanağı olan işleme için açık rıza istenmez.
-
----
-
-## 5. Bu bölüm kaldırıldı
-
-Davranış kayıtlarına ve olay bildirimlerine yazılanlar istatistik için okunmaz; bu yüzden ayrı bir izin de istenmez (Oguz kararı 26 Aralık 2026, şimdilik). Davranış kayıtlarının yalnız sayısı, saati ve şiddeti kimliksiz toplamlara girer (Ebeveyn Aydınlatma Metni 7-b). Yazılar ileride okunmak istenirse önce bu bölüm yeni bir anahtarla yazılır ve izin ayrıca istenir.
+Tanışmada uzman desteği ve davranış sıklığıyla ilgili sorular, rutinlere yönelik destek önerileri ve davranış kayıtlarının istatistik amacıyla okunması için şu an ayrı izin istenmiyor.
 
 ---
 

@@ -69,7 +69,7 @@
 | Maceralar | Sizin Moyo Ebeveyn'de verdiğiniz rutin ve adımlar (oyunda her adım bir macera olarak görünür); çocuğun "Yaptım" ve "Yapamam" işaretleri; sizin onayınız, retiniz ve notunuz; zor bir macerada çift yıldız teklifine verdiği yanıt ve haftalık hedefte aldığı taş |
 | Mesajlar | Çocuğun size yazdığı yazılar ve seçtiği hazır çıkartmalar; sizin ona gönderdiğiniz yazı, fotoğraf ve sesli mesajlar; okundu bilgisi |
 | Ödüller | Çocuğun Güneş Taşı bakiyesi ve sizden istediği ödüller; sizin oyunda gönderdiğiniz hediyeler |
-| Cihaz ve kullanım | Bildirim jetonu; oyunu açtığı günler, sürüm, platform, kullanılan ekran ve özelliklerin adları, açılış süresi gibi performans ölçümleri (serbest metin ve içerik yok); hatırlatmaların gönderilip gönderilmediği ya da neden atlandığı |
+| Cihaz ve kullanım | Yalnız iPhone ve iPad’de bildirim jetonu; oyunu açtığı günler, sürüm, platform, kullanılan ekran ve özelliklerin adları, açılış süresi gibi performans ölçümleri (serbest metin ve içerik yok); hatırlatmaların gönderilip gönderilmediği ya da neden atlandığı |
 | Trafik kaydı | Oyunun açıldığı ve mesaj gönderildiği zaman ile o andaki IP adresi (mesajın içeriği yazılmaz) |
 | Güvenlik | Kod giriş denemeleri (IP adresi dahil, kötüye kullanımı önlemek için kısa süre) |
 
@@ -83,7 +83,7 @@
 | Maceraları göstermek, "Yaptım"ı size iletmek, onaylanan macera için İnci ve Güneş Taşı yazmak | md. 5/2-c |
 | Oyun kaydını yedeklemek (cihaz değişince kaldığı yerden devam) | md. 5/2-c |
 | Aile içi mesajlaşma, ödül istekleri ve hediyeler | md. 5/2-c |
-| Bildirim göndermek (cihazda izin verilmişse ve siz Moyo Ebeveyn'den kapatmadıysanız; açık başlar): genel haber ve seçtiğiniz saatte adım hatırlatması | md. 5/2-c |
+| iPhone ve iPad'de bildirim göndermek (cihazda izin verilmişse ve siz Moyo Ebeveyn'den kapatmadıysanız; açık başlar): genel haber ve seçtiğiniz saatte adım hatırlatması | md. 5/2-c |
 | İnternette içerik barındıran hizmetler için kanunun istediği trafik kaydını tutmak (5651 sayılı Kanun md. 5) | md. 5/2-ç — kanuni yükümlülük |
 | Oyunun işleyişini ölçmek, hataları bulmak ve oyunu geliştirmek (kullanım ve açılış süresi kayıtları; kendi sunucumuzda, üçüncü tarafa gitmez) | md. 5/2-f — meşru menfaat |
 | Kod deneme sınırı ve kötüye kullanımı önleme | md. 5/2-ç (KVKK md. 12 güvenlik yükümlülüğü) ve md. 5/2-f |
@@ -111,7 +111,7 @@
 
 7.2. Kamera bir cihazda ilk kez istenmeden önce **ebeveyn kapısı** çıkar. Ebeveyn kapısı, bir yetişkinin çözeceği bir sorudur. Ayarlar, kamera izni, dış bağlantılar ve yasal bilgiler bu kapının arkasındadır. Lütfen soruyu çocuğunuza çözdürmeyin.
 
-7.3. **Bildirim.** Moyo Oyun ilk açılışta kısa bir açıklamayla telefonun bildirim iznini sorar; bu izni çocuğunuz da verebilir. İzin verilmese de oyun çalışır. Çocuğa anlık bildirim açık başlar; Moyo Ebeveyn'den istediğiniz an kapatabilirsiniz. Çocuğunuz telefonda izin verirse cihazın bildirim anahtarı kaydedilir; bildirimi kapattığınızda silinir. Bildirim açıkken iki tür bildirim gidebilir: ara sıra genel bir haber ve bir adım için saat seçtiyseniz o saatte kısa bir hatırlatma. Sıklık sınırlıdır; sınırı ve duraklatmayı Moyo Ebeveyn'den siz ayarlarsınız. Çocuk o adımı zaten yaptıysa hatırlatma gitmez. Çocuk bir adımı üst üste üç hatırlatmada yapmadıysa o adımın hatırlatması kendiliğinden gün aşırıya iner ve size haber verilir. Bildirim metni geneldir ("Adada yeni bir haber var!"); rutin ya da macera adı, mesaj, not ya da kişi adı yazmaz. Mesajın kendisi ve başı (en çok 120 karakter) yalnız oyunun içindeki haber ve posta kutusunda görünür. Android sürümünde çocuğa anlık bildirim gönderilmez.
+7.3. **Bildirim.** Moyo Oyun, iPhone ve iPad'de ilk açılışta kısa bir açıklamayla telefonun bildirim iznini sorar; bu izni çocuğunuz da verebilir. İzin verilmese de oyun çalışır. Çocuğa anlık bildirim açık başlar; Moyo Ebeveyn'den istediğiniz an kapatabilirsiniz. Çocuğunuz telefonda izin verirse cihazın bildirim anahtarı kaydedilir; bildirimi kapattığınızda silinir. Bildirim açıkken iki tür bildirim gidebilir: ara sıra genel bir haber ve bir adım için saat seçtiyseniz o saatte kısa bir hatırlatma. Sıklık sınırlıdır; sınırı ve duraklatmayı Moyo Ebeveyn'den siz ayarlarsınız. Çocuk o adımı zaten yaptıysa hatırlatma gitmez. Çocuk bir adımı üst üste üç hatırlatmada yapmadıysa o adımın hatırlatması kendiliğinden gün aşırıya iner ve size haber verilir. Bildirim metni geneldir ("Adada yeni bir haber var!"); rutin ya da macera adı, mesaj, not ya da kişi adı yazmaz. Mesajın kendisi ve başı (en çok 120 karakter) yalnız oyunun içindeki haber ve posta kutusunda görünür. Android sürümünde çocuğa anlık bildirim gönderilmez.
 
 ### 8. Reklam, satın alma ve izleme yok
 
@@ -134,7 +134,7 @@
 
 **Bağlantıyı kaldırmak:** Moyo Ebeveyn'de çocuğun "Cihaz bağlantısını kaldır" seçeneğiyle oyunun hesaba erişimi biter. Oyun "Bağlantın kapatıldı" der. Oyun bu cihazdaki kaydı ve oturumu siler; sunucudaki yedek, aile silinmedikçe kalır ve yeni kodla bağlanınca geri gelir.
 
-**Silmek:** Moyo Ebeveyn'de hesabınızı sildiğinizde, ailede başka ebeveyn yoksa çocuğun sunucudaki bütün verisi (profil, maceralar, mesajlar, İnci, oyun yedeği) de silinir. Tek bir çocuk profilinin ya da yalnız oyun yedeğinin silinmesini 10. maddedeki yollarla başvurarak isteyebilirsiniz; en geç 30 gün içinde sileriz. Uygulamayı açamıyorsanız silmeyi uygulamayı açmadan da isteyebilirsiniz: kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://moyoapp.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz.
+**Silmek:** Moyo Ebeveyn'de hesabınızı sildiğinizde, ailede başka ebeveyn yoksa çocuğun sunucudaki bütün verisi (profil, maceralar, mesajlar, İnci, oyun yedeği) de silinir. Uzman kayıtları 30 gün salt okunur olarak, uzman erişim kaydı ise 5 yıl saklanır (Gizlilik Politikası, 12. bölüm, “Ne kadar saklıyoruz?” tablosu). Tek bir çocuk profilinin ya da yalnız oyun yedeğinin silinmesini 10. maddedeki yollarla başvurarak isteyebilirsiniz; en geç 30 gün içinde sileriz. Uygulamayı açamıyorsanız silmeyi uygulamayı açmadan da isteyebilirsiniz: kayıtlı e-posta adresinizden `destek@moyoapp.com.tr` adresine yazın (konu: "KVKK başvurusu: hesap silme") ya da `https://moyoapp.com.tr/destek` sayfasındaki destek formunda "Kişisel veriler (KVKK)" konusunu seçin. Talebinizi, hesabınıza kayıtlı adrese gönderdiğimiz doğrulama iletisini onayladığınızda işleme alırız; en geç 30 gün içinde sonuçlandırır ve aynı adrese bildiririz.
 
 ### 10. Haklarınız ve başvuru
 
