@@ -163,8 +163,9 @@ select tst.as_user('00000000-0000-0000-0000-0000000000c1');
 select public.child_set_status('00000000-0000-0000-0000-000000007a01', public.tr_today(), 'pending');   -- bir daha denedi, günü de bitirdi
 reset role;
 select tst.check((select count(*) from public.notifications where kind = 'retry_done' and title = 'Nazlı bir daha denedi: Dişlerini fırçala'
-                    and body = 'Onayını bekliyor.' and push and (data ->> 'retry')::boolean) = 1, '5: ayrı bildirim, push açık (varsayılan)');
-select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'day_complete') = 0, '5: aynı anda gün bildirimi gitmez, yalnız bu');
+                    and body = 'Onayını bekliyor. Bugünün adımları da bitti.' and push and (data ->> 'retry')::boolean) = 1, '5: ayrı bildirim, push açık (varsayılan)');
+select tst.check((select count(*) from public.notifications where kind = 'day_complete' and push) = 0
+                 and (select count(*) from public.notifications where kind = 'day_complete') = 1, '5: aynı anda gün bildirimi telefona gitmez, yalnız bu (gün özeti listede)');
 select tst.check((select day_complete_on = public.tr_today() from public.children where id = '00000000-0000-0000-0000-00000000c001'),
   '5: gün yine tamamlandı sayılır');
 select tst.check((select count(*) from public.notifications where kind = 'task_done' and title like '%Dişlerini fırçala%') = 1,
@@ -180,7 +181,7 @@ select tst.check(tst.n('00000000-0000-0000-0000-0000000000a1', 'retry_done') = 1
 -- ayar
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000a1');
-select tst.check(public.parent_notification_prefs()::jsonb = '{"step_done": false, "day_complete": true, "tips": true, "retry_done": true}',
+select tst.check(public.parent_notification_prefs()::jsonb @> '{"step_done": true, "day_complete": true, "tips": true, "retry_done": true}',
   '5: yeni ayar varsayılan açık');
 select tst.check(public.parent_notification_prefs_set('retry_done', false)::jsonb ->> 'retry_done' = 'false', '5: ayar kapanır');
 select public.review_completion('00000000-0000-0000-0000-000000007a02', '00000000-0000-0000-0000-00000000c001', public.tr_today(), 'retry', null);

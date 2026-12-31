@@ -23,8 +23,10 @@ for t in "$here"/test_*.sql; do
   db="${prefix}_$(basename "$t" .sql)"
   psql -q -v ON_ERROR_STOP=1 -d postgres -c "drop database if exists $db" -c "create database $db template $sablon"
   run "$db" "$t"
+  run "$db" "$here/after_each_isolation.sql"   # yabancı hesap hiçbir tabloda başkasının satırını görmez
   n=$((n + 1))
   echo "geçti: $(basename "$t") ($((SECONDS - bas)) sn)"
 done
+bash "$here/es_zamanli.sh"   # iki ayrı bağlantıyla aynı anda gelen istekler
 python3 "$here/../../tools/veri_envanteri_kontrol.py"   # her tablo kişisel veri envanterinde (hukuk/46)
 echo "TAMAM: $n testin hepsi geçti (${SECONDS} sn)"

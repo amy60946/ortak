@@ -185,8 +185,6 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 | Moyo Ebeveyn, Moyo Mercek | Ayarlar › KVKK başvurusu (Moyo Mercek'te Hesap (eski sürümlerde Ayarlar) › "Yasal ve gizlilik" sayfasının içinde; Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › "KVKK başvurusu ve başvurularım") | `kvkk-basvuru` | `kvkk_request_create(app, kind, detail[, child])`, `my_kvkk_requests()` |
 
 **Üst metin:**
-Moyo Mercek'te bu üst metin ve alt bilgiler kalkar (Oguz kararı 24 Aralık 2026; 30 gün, ücretsizlik ve kimlik doğrulama Uzman Aydınlatma Metni'nde); Moyo Ebeveyn'de kalır.
-
 > Kişisel verilerinle ilgili taleplerini buradan iletebilirsin. En geç 30 gün içinde, ücretsiz yanıt veririz. Yanıt {e-posta} adresine gelir. <u>Başvuru usulü</u>
 
 **Alanlar:**
@@ -311,13 +309,12 @@ Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üye
 >
 > [ {seçilen_fiyat} ile {paket} al ]
 >
-> Kendiliğinden yenilenir; Apple hesabından istediğin zaman iptal edebilirsin.
+> Ödeme, satın almayı onayladığında Apple hesabından alınır. Üyelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir; yenileme ücreti dönemin son 24 saati içinde alınır. Üyeliğini iPhone/iPad Ayarlar › [adın] › Abonelikler'den ya da aşağıdaki "Aboneliği yönet" ile istediğin an iptal edebilirsin; iptal, ödenmiş dönemin sonunda geçerli olur. İade talepleri Apple'ın kurallarına göre Apple'a yapılır. Üyelik bitince ücretsiz plana dönersin: ilk bağlanan 3 aile açık kalır, öteki aileler kilitlenir; verilerin silinmez.
 >
-> <u>Kullanım Koşulları (EULA)</u> · <u>Uzman Hizmet Sözleşmesi</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
+> <u>Uzman Hizmet Sözleşmesi</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
 
 - Paketler "Pro" (1 Aralık 2026'ya kadar adı "Bireysel") ve "Klinik", her biri aylık ve yıllık; içerik listesi `billing_plans`'tan. Fiyatlar mağazanın yerel fiyatından okunur; ekranda sabit fiyat yazılmaz.
 - Paket adı, süre ve fiyat düğmeden önce ve en az düğme kadar görünür olmalı.
-- **Zorunlu olan en kısa hâl (24 Aralık 2026):** Apple İnceleme Kuralları 3.1.2 ve Schedule 2 3.8(b) paket adı, süre, fiyat, kendiliğinden yenilendiği bilgisi ve gizlilik ile kullanım koşulları (EULA) bağlantılarını ister. Ödemenin onayda alınması, 24 saat kuralı ve iade cümleleri zorunlu değildir; Apple kendi satın alma ekranında gösterir, satıcı Apple'dır. Sözleşme Ek-3 ve 10.5 ile aynı.
 - **Ekip üyesine:** fiyat gösterilmez. Metin: "Klinik üyeliğini klinik sahibi ({ad}) yönetir."
 - **Web:** satın alma yok. Metin: "Üyeliği iPhone ya da iPad'deki Moyo Mercek'ten alabilirsin. Üyelik hesabına bağlıdır; web'de de açılır."
 
@@ -400,7 +397,11 @@ Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üye
 
 ## 12. Uzman ekranları (`hukuk_notlari.md` E)
 
-Not alanının altında ayrı bir bilgi satırı **yoktur** (24 Aralık 2026; Moyo Mercek PR 169). Mevzuat bu satırı ekranda istemez; bilgi Uzman Hizmet Sözleşmesi 6.5, 9.2 ve 9.3 ile Uzman Aydınlatma Metni 4.3'te.
+| Uygulama | Ekran | Bağlı belge |
+|---|---|---|
+| Moyo Mercek | Danışan › Notlar, not alanının altı | `sozlesme-uzman` (A2–A3), `aydinlatma-uzman` |
+
+> Notlarını aile görmez. Ebeveyn izin verirse notların, adın gizlenerek çocuğun sonraki uzmanına okunur olarak açılabilir. Nota kimlik bilgisi yazma.
 
 *Öneri (avukat dosyası, kullanıcı kararı bekler):* not ve hedef alanlarında §15 satır 6 ("Çalışma notu. Tanı, ilaç ve kimlik bilgisi yazmayın; …"); 3 Kasım 2026 kararıyla çelişebilir.
 
@@ -416,9 +417,7 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 |---|---|---|
 | Moyo Mercek | Aileyi davet et › "Çocuğun adı" + yaş grubu alanının altı ve "i" | `sozlesme-uzman` (A9, A13) |
 
-**Moyo Mercek'te ekrandan kalktı (Oguz kararı 24 Aralık 2026); karşılığı Uzman Hizmet Sözleşmesi 7.1. Aşağıdaki eski metin yalnız kayıt içindir.**
-
-> ~~Yalnız daveti kabul eden ebeveyn görür. Sağlık bilgisi yazma.~~
+> Yalnız daveti kabul eden ebeveyn görür. Sağlık bilgisi yazma.
 
 "i" ayrıntısı:
 > Çocuğun adını ve yaş grubunu yazarsan yalnız daveti kabul eden ebeveyn görür; kontrol edip onaylar, düzeltirse sana bildirim gelir. Mesajda görünmez, davet bitince silinir.
@@ -427,9 +426,7 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 |---|---|---|
 | Moyo Mercek | Aileyi davet et › ebeveynin e-posta alanının altı | `sozlesme-uzman` (A13) |
 
-**Moyo Mercek'te ekrandan kalktı (Oguz kararı 24 Aralık 2026); karşılığı Uzman Hizmet Sözleşmesi 7.3 ve Kısaca "Davet".**
-
-> Eski: Bu adrese senin adına davet e-postası gider; çocuğun adı ve notun e-postada yer almaz. Aile yanıtlarsa yanıt senin e-posta adresine gelir. Daveti yalnız tanıdığın ve hizmet verdiğin aileye gönder.
+> Bu adrese senin adına davet e-postası gider; çocuğun adı ve notun e-postada yer almaz. Aile yanıtlarsa yanıt senin e-posta adresine gelir. Daveti yalnız tanıdığın ve hizmet verdiğin aileye gönder.
 
 | Uygulama | Ekran | Bağlı belge |
 |---|---|---|
@@ -480,7 +477,7 @@ iOS sistem penceresinde görünen amaç metinleri (`Info.plist`) ve sistem pence
 | Uygulama | İzin (`Info.plist` anahtarı) | Ne zaman sorulur | Metin |
 |---|---|---|---|
 | Moyo Oyun | Kamera (`NSCameraUsageDescription`) | Giriş ekranında "QR okut"a ilk basıldığında, ebeveyn kapısından sonra | Moyo Ebeveyn'de gösterilen QR kodu okumak için kamerayı kullanırız. Görüntü kaydedilmez, gönderilmez. |
-| Moyo Oyun | Bildirim (sistem; amaç metni yok) | İlk açılışta, ebeveyn kapısının arkasında (19 Aralık 2026) | Çocuğa: "Okti sana haber gönderebilir! İzin için bu ekranı ebeveynine göster." Ebeveyne ön açıklama oyundaki `push.text` ile aynı: izin tek başına bildirim başlatmaz; bildirim yalnız veli Moyo'da "Çocuğa bildirim"i açarsa gelir (ara sıra haber, saat seçildiyse kısa hatırlatma); sıklık sınırlı, Moyo'dan ayarlanır; metinde rutin, macera ya da kişi adı yok. Sayı yazılmaz (kural 19 Aralık 2026). [İzin ver] [İstemiyorum] |
+| Moyo Oyun | Bildirim (sistem; amaç metni yok) | İlk girişte, arkadaş seçiminden sonra ve ada açılmadan önce; izni çocuk verir, ebeveyn kapısı yok (Oguz kararı 26 Aralık 2026; game-app 59, ortak 515). "Şimdi değil" denirse ikinci ve son kez çocuk ilk "Yaptım" dediğinde (Oguz kararı 26 Aralık 2026). Çocuk isterse sonradan profil menüsü › "Haberler"den aynı soruyu kendisi açar (izin verilmemişken görünür; ebeveyn kapısı yok) | Çocuğa tek kısa soru: "Sana adadan haber gönderelim mi?" Aynı boyda iki düğme: yeşil [Evet, gönder] → cihazın kendi izni · [Şimdi değil] (açık zeminde koyu yazı). Moyo'da "Çocuğa bildirim" kapalıysa "Evet"ten sonra: "Tamam! Ailen de onaylayınca haber göndereceğiz." İzin tek başına bildirim başlatmaz: bildirim yalnız veli Moyo'da "Çocuğa bildirim"i açarsa gelir (varsayılan kapalı, yalnız ebeveyn açar); cihaz anahtarı ancak o zaman kaydedilir. Metinde rutin, macera ya da kişi adı yok. Apple Kids kategorisine geçilirse ebeveyn kapısı yeniden gerekir. |
 | Moyo Ebeveyn | Mikrofon (`NSMicrophoneUsageDescription`) | Sesli mesaj ya da davranış kaydındaki ses kaydına ilk basıldığında | Sesli mesaj ve davranış kaydındaki ses kaydı için mikrofonu yalnız sen kayda bastığında kullanırız. |
 | Moyo Ebeveyn | Fotoğraflar (`NSPhotoLibraryUsageDescription`) | Mesaja ilk fotoğraf eklenirken | Çocuğuna mesajla göndermek için seçtiğin fotoğrafa erişiriz. |
 | Moyo Ebeveyn | Kamera (`NSCameraUsageDescription`) — *yalnız mesajda fotoğraf çekme varsa* | Mesajda "Fotoğraf çek"e ilk basıldığında | Çocuğuna mesajla göndereceğin fotoğrafı çekmek için kamerayı kullanırız. |
@@ -499,9 +496,10 @@ Kural: Moyo Ebeveyn'de bildirimler günde bir taneyi geçmemeye çalışır. Ço
 | Moyo Ebeveyn | Aile › Ayarlar › Bildirimler | `kosullar-parentapp` (16.10), `aydinlatma-ebeveyn` (4 satır 14) |
 
 > **Bildirimler**
-> Moyo sana günde birden fazla bildirim göndermemeye çalışır.
+> Telefonuna hangi haberlerin geleceğini seç. Hepsi Bildirimler listesinde kalır.
 >
-> **Adım bildirimleri** [anahtar] — {çocuk_adı} oyunda bir adımı işaretleyince haber ver.
+> **Adım ve rutin bildirimleri** [anahtar] — Tek adım işaretlenince hemen, rutin bitince bir kez haber ver. Yarım kalan rutini akşam özetle.
+> _(26 Aralık 2026'dan sonraki sürümde bu anahtarın yerine iki seçim:)_ **Rutinler:** Her rutin bitince (varsayılan) · Günde tek bildirim · Kapalı. **Tek adımlar:** Hemen (varsayılan) · Günde tek bildirim · Kapalı.
 > **Günün özeti** [anahtar] — Bugünün bütün adımları tamamlanınca tek bildirim: "Bugünün adımları tamamlandı."
 >
 > **Kampanya ve yenilikler** [anahtar, kapalı başlar] — Tanıtım ve kampanya bildirimleri ile e-postaları. İstediğin an kapatabilirsin.

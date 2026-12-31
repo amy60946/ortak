@@ -91,6 +91,60 @@ def load_titles() -> None:
             TITLES[key] = next((l[2:].strip() for l in f.read_text(encoding='utf-8').splitlines() if l.startswith('# ')), key)
 
 
+# Ürün adları tek yerden: metinlerdeki ad değişirse yalnız bu tablonun sağ sütunu değişir (kaynak .md dosyaları aynı kalır).
+# Uzundan kısaya; yalnız büyük harfle başlayan tam sözcük eşleşir (ekler korunur: "Moyo'da"), adres ve bağlantılar etkilenmez.
+# Yeni ad (kullanıcı kararı 28 Aralık 2026): Leikki, Leikki Uzman, Leikki Oyun; ana adres leikki.com.tr.
+# Uzman uygulamasının adı "Leikki Mercek" değil "Leikki Uzman" (Oguz, 28 Aralık 2026). "Moyo Mercek Uzman Hizmet
+# Sözleşmesi" gibi yerlerde "Uzman" iki kez yazılmasın diye uzun kalıp önce gelir.
+URUN_ADLARI = [
+    ('Moyo Mercek Uzman', 'Leikki Uzman'),
+    ('Moyo Mercek', 'Leikki Uzman'),
+    ('Moyo Ebeveyn', 'Leikki Ebeveyn'),
+    ('Moyo Oyun', 'Leikki Oyun'),
+    ('Moyo', 'Leikki'),
+]
+# Yalın adın ünlü uyumu değişince kesme işaretinden sonraki ek de değişir ("Moyo'nun" → "Leikki'nin").
+# Ekli adlardan Oyun ve Ebeveyn'in ekleri aynı kalır; "Moyo Mercek" → "Leikki Uzman"da son ses ve ünlü değişir
+# ("Mercek'te" → "Uzman'da"). Tabloda olmayan bir ek çıkarsa üretim durur.
+EK_UYUMU = {
+    'yu': 'yi', 'nun': 'nin', 'daki': 'deki', 'ya': 'ye', 'da': 'de', 'dan': 'den',
+    'yla': 'yle', 'nu': 'ni', 'dur': 'dir', 'yken': 'yken', 'ydu': 'ydi',
+}
+UZMAN_EK = {
+    'te': 'da', 'ten': 'dan', 'teki': 'daki', 'tekiler': 'dakiler', 'e': 'a', 'i': 'ı', 'in': 'ın', 'ini': 'ını',
+    'ine': 'ına', 'inde': 'ında', 'inden': 'ından', 'le': 'la', 'tir': 'dır', 'li': 'lı',
+}
+_AD_RE = re.compile(r"(?<![\w/.@-])(" + '|'.join(re.escape(a) for a, _ in URUN_ADLARI) + r")(?![\w@-]|\.[a-z])(?:(['’])(\w+))?")
+_AD = dict(URUN_ADLARI)
+# Alan adı da tek yerden (e-posta ve sayfa adresleri; teknik anahtarlar, ör. `moyo.appearance.v1`, değişmez).
+ALAN_ADLARI = [
+    ('moyoapp.com.tr', 'leikki.com.tr'),
+]
+
+
+def _ad(m: 're.Match[str]') -> str:
+    eski, kesme, ek = m.group(1), m.group(2), m.group(3)
+    yeni = _AD[eski]
+    if not kesme:
+        return yeni
+    if eski in ('Moyo Mercek', 'Moyo Mercek Uzman'):
+        if ek not in UZMAN_EK:
+            raise SystemExit(f'ek uyumu tabloda yok: {eski}{kesme}{ek}')
+        ek = UZMAN_EK[ek]
+    elif ' ' not in eski and eski != yeni:
+        if ek not in EK_UYUMU:
+            raise SystemExit(f'ek uyumu tabloda yok: {eski}{kesme}{ek}')
+        ek = EK_UYUMU[ek]
+    return f'{yeni}{kesme}{ek}'
+
+
+def urun_adi(text: str) -> str:
+    text = _AD_RE.sub(_ad, text)
+    for eski, yeni in ALAN_ADLARI:
+        text = text.replace(eski, yeni)
+    return text
+
+
 def main() -> None:
     load_titles()
     if len(sys.argv) > 1:
@@ -109,6 +163,7 @@ def main() -> None:
             print(f'eksik: {name}', file=sys.stderr)
             continue
         title, ver, body = public_body(f.read_text(encoding='utf-8'))
+        title, body = urun_adi(title), urun_adi(body)
         tag = '$md$'
         assert tag not in body, name
         parts.append(

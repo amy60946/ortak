@@ -42,13 +42,15 @@ td,th{border:1px solid var(--ln);padding:6px 8px;vertical-align:top;text-align:l
 // CORS (ISO/IEC 27001 Ek A 8.26, 11 Aralık 2026): tarayıcıda yanıtı yalnız kendi adreslerimiz okuyabilir. Origin göndermeyen
 // çağrılar (iOS uygulamaları, sunucular, GitHub, zamanlanmış işler) etkilenmez; yetki yine işlevin içinde denetlenir.
 // Ek adres gerekirse secret CORS_EXTRA_ORIGINS (virgülle ayrılmış https:// kökleri). Yönetim paneli: ADMIN_PANEL_URL'nin kökü.
-const SITE_ORIGINS = ['https://moyoapp.com.tr', 'https://www.moyoapp.com.tr', 'https://ebeveyn.moyoapp.com.tr',
-  'https://mercek.moyoapp.com.tr', 'https://uzman.moyoapp.com.tr'];
+// Alan adı 28 Aralık 2026'da leikki.com.tr oldu; önceki alan adı da çalıştığı sürece listede kalır.
+const UZMAN_ORIGINS = ['https://uzman.leikki.com.tr', 'https://uzman.moyoapp.com.tr'];
+const SITE_ORIGINS = ['leikki.com.tr', 'moyoapp.com.tr'].flatMap((d) =>
+  [`https://${d}`, `https://www.${d}`, `https://ebeveyn.${d}`, `https://uzman.${d}`]).concat('https://mercek.moyoapp.com.tr');
 const PANEL_ORIGINS = ['https://admin-panel.amy60946.workers.dev'];
 export function corsAllowList(kinds: string[], env: (k: string) => string): string[] {
   const out: string[] = [];
   if (kinds.includes('site')) out.push(...SITE_ORIGINS);
-  if (kinds.includes('uzman')) out.push('https://uzman.moyoapp.com.tr');
+  if (kinds.includes('uzman')) out.push(...UZMAN_ORIGINS);
   const extra = (env('CORS_EXTRA_ORIGINS') ?? '').split(',');
   if (kinds.includes('panel')) { out.push(...PANEL_ORIGINS); extra.push(env('ADMIN_PANEL_URL') ?? ''); }
   for (const s of extra) {
@@ -87,8 +89,9 @@ if (typeof Deno !== 'undefined') {
     const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
 
     if (!doc) {
-      const { data } = await db.from('legal_documents').select('key, version, title, status, apps, published_at')
+      const { data, error } = await db.from('legal_documents').select('key, version, title, status, apps, published_at')
         .in('status', ['published', 'draft']).order('title');
+      if (error) return new Response('error', { status: 500, headers: BASE_HEADERS });   // boş liste "metin yok" sanılmasın
       // her anahtarın güncel sürümü (yayındaki; yoksa en yeni taslak)
       const cur = new Map<string, any>();
       for (const d of data ?? []) {

@@ -89,7 +89,7 @@ select tst.check(tst.n(tst.u('a1'), 'task_done') = 1 and tst.n(tst.u('a2'), 'tas
 select tst.check((tst.last(tst.u('a1'), 'task_done')).data ->> 'task_id' = tst.v('tR')
              and (tst.last(tst.u('a1'), 'task_done')).data ->> 'status' = 'pending'
              and (tst.last(tst.u('a1'), 'task_done')).child_id = tst.id('mira'), 'A1 bildirim verisi: adım, durum, çocuk');
-select tst.check(not (tst.last(tst.u('a1'), 'task_done')).push, 'A1 adım bildirimi varsayılanda yalnız uygulama içi (step_done kapalı)');
+select tst.check((tst.last(tst.u('a1'), 'task_done')).push = not ((tst.last(tst.u('a1'), 'task_done')).data ? 'routine_id'), 'A1 tek adım varsayılanda telefona gider, rutin adımı yalnız listede');
 set role authenticated;
 select tst.as_user(tst.u('a1'));
 select tst.check((select status from public.completions where task_id = tst.id('tR') and child_id = tst.id('mira') and date = tst.v('day')::date) = 'pending',

@@ -96,7 +96,7 @@ Son güncelleme: 2026-11-03 (görünen ad İnci, §0); 2026-10-24 (hoş geldin c
 |---|---|
 | İşlem kimliği `p_tx` | 8–64 karakter; oyun `Guid.NewGuid().ToString("N")` (32 karakter) üretir |
 | Tekrar gönderim | Aynı `p_tx` ikinci kez düşülmez (`ok=true`, güncel bakiye) |
-| Adet `p_quantity` | 1–20 (sunucu). Oyun dükkânı bugün hep **1** adet alır (`ShopScreen`) |
+| Adet `p_quantity` | 1–20 (sunucu). Oyun dükkânında yiyecek, temizlik ve tohumda adet seçilir, toplam tek harcamada ödenir (`ShopRules.MaxQuantity`: en çok 20 ve incinin yettiği kadar); öteki eşyalar **1** adet (26 Aralık 2026) |
 | Fiyat | `game_items.price × p_quantity` |
 | Bakiye yetmezse | `ok=false`, `error='not_enough_coins'`, düşülmez |
 | Bilinmeyen eşya / geçersiz adet | `ok=false`, `error='unknown_item'` |
@@ -263,6 +263,16 @@ ClinicApp önerileri aynı kuralı izler. Şablon kataloğu: `sozlesme/gorev_sab
 - **Hediye seviye kilidini aşar** (kullanıcı kararı 27 Ekim 2026, GameApp penceresi aracılığıyla; game-app 2bd61af): hediye edilen eşya hemen giyilir ya da yerleştirilir; hediye ev eşyası "Süsle" bölümünü Sv 4'ten önce açar. Dükkânda satın alma kilidi değişmez.
 - **Ders uygulaması (`migrations/20261105200000_parent_lessons.sql`, uygulandı 5 Kasım 2026; kullanıcı kararı; `akislar.md` 22):** Gelişim › Ben'de "Bugün uyguladım" **uygulanan güne** 1 taş; aynı gün birden çok ders ya da ikinci dokunuş ek taş getirmez; **haftada (Pzt–Paz, Türkiye saati) en çok 3**. Dersi açmak ve "Öğrendim" taş getirmez. Hesap her işaretten sonra hafta için yeniden yapılır: hafta taşı = min(3, o hafta uygulanan farklı gün) (`parent_stone_ledger` `lesson` / `lesson_undo`); geri alınan gün düşer, hak boşalırsa haftanın başka günü sayılır. Gün en çok 6 gün geriye işaretlenir, ileri tarih yok. Taş ebeveynin cüzdanına gider; çocuğa hediyeyi ebeveyn bugünkü dükkândan kendisi seçer. Gerekçe: haftada 3 taş ≈ ayda bir orta boy hediye; görev taşının yanında küçük kalır, "uygulamak" ödüllenir, "okumak" değil.
 
+## 5D. Arkadaşlar onaylanan maceralarla gelir (yalnız oyun; Oguz'un kararı 24 Aralık 2026)
+
+- İlk arkadaş beşi arasından serbest seçilir (Seki önde). Öteki dördü sabit sırayla (Seki, Okti, Çıt, Tını, Kömür; seçilen atlanır)
+  **toplam 3, 10, 20 ve 35 onaylı macerada** adaya gelir. Gelenler arasında geçiş her zaman serbest.
+- İnci ve Güneş Taşı harcanmaz; süre, şans ve satın alma yok. Gelen arkadaş geri gitmez (ebeveyn onayı geri alsa da).
+- Sayaç zorluktan bağımsız: her onaylı macera 1 sayılır. Hoş geldin görevi sayılmaz. Çocuk kaç macera kaldığını seçim ekranında ve
+  Maceralar sayfasında görür.
+- Yalnız oyun kaydında (`GameState.Friends`, `SkillState.Approved`); sunucu, Moyo Ebeveyn ve Moyo Mercek değişmez. Bu sürümden önce
+  onaylanmış maceralar sayılır; o anda başka arkadaşla oynayan çocuk onu kaybetmez.
+
 ## 6. Seviye tablosu (`levels.json`, yalnız oyun)
 
 En fazla seviye **15**. Büyüme evresi: Yavru Sv1, Genç **Sv5**, Yetişkin **Sv10**.
@@ -371,7 +381,7 @@ Adaya yerleştirme kazanılan toplamla sürer; ödül harcaması ve ceza adadaki
 
 ## 9. Abonelik fiyatları (gerçek para; kullanıcı kararı 20 Kasım 2026)
 
-Coin, XP ve Güneş Taşı paraya bağlı değildir; bu bölüm yalnız App Store aboneliklerinin fiyatıdır. Fiyatlar **KDV dahil**, Türkiye mağazası. Yıllık = aylığın 10 katı (12 ay kullanılır, 10 ay ödenir; **indirim %16,67**, tanıtımda "2 ay ücretsiz").
+Coin, XP ve Güneş Taşı paraya bağlı değildir; bu bölüm yalnız App Store aboneliklerinin fiyatıdır. Fiyatlar **KDV dahil**, Türkiye mağazası. Yıllık = aylığın 10 katı (12 ay kullanılır, 10 ay ödenir; fark %16,67). Tanıtımda **"12 ay, 10 ay fiyatına"** ve yanında yıllık toplam ile aylık karşılığı ("₺X/yıl · ayda ₺Y'ye gelir"); "ücretsiz", "bedava", "indirim" ya da "%17" denmez (Oguz, 28 Aralık 2026; `hukuk/45` 1.5).
 
 | Ürün | App Store ürün kimliği | Aylık | Yıllık | Yıllığın aylık karşılığı |
 |---|---|---|---|---|

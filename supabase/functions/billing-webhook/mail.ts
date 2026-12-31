@@ -1,25 +1,25 @@
-// Moyo Mercek üyelik e-postaları (24 Aralık 2026; sozlesme/akislar.md 35): RevenueCat olayından konu + metin + HTML çıkarır.
+// Leikki Uzman üyelik e-postaları (24 Aralık 2026; sozlesme/akislar.md 35): RevenueCat olayından konu + metin + HTML çıkarır.
 // Ağ ve veritabanı yok, testli: node --experimental-strip-types --test supabase/functions/billing-webhook/mail.test.ts
 // Makbuz ve fatura DEĞİLDİR: ödemeyi App Store / Google Play alır, makbuzu onlar gönderir; metin bunu söyler. Tutar yalnız olayda
 // mağazadan gelen gerçek tutar varsa yazılır (fiyat tablomuzdan tahmin edilmez). Yenilemede e-posta gitmez (mağaza makbuzu yeter).
-// Moyo (ebeveyn) ücretsizdir, onun ürünlerine e-posta yoktur.
+// Leikki (ebeveyn) ücretsizdir, onun ürünlerine e-posta yoktur.
 
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Moyo ve Moyo Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
 export type MkBrand = { name: string; icon: string; tint: string; accent: string; site: string; siteName: string };
 export const MK_MOYO: MkBrand = {
-  name: 'Moyo', icon: 'https://moyoapp.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
-  site: 'https://moyoapp.com.tr', siteName: 'moyoapp.com.tr',
+  name: 'Leikki', icon: 'https://leikki.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
+  site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 export const MK_MERCEK: MkBrand = {
-  name: 'Moyo Mercek', icon: 'https://mercek.moyoapp.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.moyoapp.com.tr', siteName: 'mercek.moyoapp.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
-export const MK_SUPPORT_URL = 'https://moyoapp.com.tr/destek';
-export const MK_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/gizlilik';
+export const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
+export const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';
 const MK_FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
 export const mkEsc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 // Parçalar: metin HTML olarak verilir (dışarıdan gelen değer önce mkEsc'ten geçer)
@@ -83,7 +83,7 @@ export type MembershipMail = { kind: MembershipKind; productId: string; subject:
 const PLAN_RE = /^com\.clinicapp\.uzman\.(solo|clinic)\.(monthly|yearly)(?::.*)?$/;
 function planOf(product: unknown) {
   const m = typeof product === 'string' ? PLAN_RE.exec(product) : null;
-  return m ? { name: `Moyo Mercek ${m[1] === 'solo' ? 'Pro' : 'Klinik'}`, period: m[2] === 'yearly' ? 'Yıllık' : 'Aylık', per: m[2] === 'yearly' ? 'yıl' : 'ay' } : null;
+  return m ? { name: `Leikki Uzman ${m[1] === 'solo' ? 'Pro' : 'Klinik'}`, period: m[2] === 'yearly' ? 'Yıllık' : 'Aylık', per: m[2] === 'yearly' ? 'yıl' : 'ay' } : null;
 }
 // of: "App Store'un", at: "App Store'da", from: "App Store'dan"
 const STORES: Record<string, { name: string; at: string; url: string; cancel: string }> = {
@@ -175,7 +175,7 @@ export function membershipMail(e: any, nowMs: number): MembershipMail | null {
       subject = 'Üyeliğin sona erdi';
       lead = `${plan.name} üyeliğin bitti. ${free}`;
       rows = [...base, ...(end ? [['Bittiği gün', end] as [string, string]] : [])];
-      notes = ['Yeniden üye olmak istersen: Moyo Mercek › Hesap › Üyelik.'];
+      notes = ['Yeniden üye olmak istersen: Leikki Uzman › Hesap › Üyelik.'];
       break;
     case 'refunded':
       subject = 'Üyeliğin iade edildi';
@@ -184,22 +184,62 @@ export function membershipMail(e: any, nowMs: number): MembershipMail | null {
       notes = [`İadenin hesabına geçişiyle ilgili bilgiyi ${store.name} verir.`];
       break;
   }
+  return { kind, productId: e.product_id, ...compose({ subject, lead, rows, notes, button, url: store.url,
+    foot: 'Bu e-posta Leikki Uzman üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.' }) };
+}
+
+function compose(o: { subject: string; lead: string; rows: [string, string][]; notes: string[]; button: string; url: string; foot: string }) {
   const support = 'Soruların için bu e-postayı yanıtlayabilirsin.';
   const html = mkShell({
-    brand: MK_MERCEK, title: mkEsc(subject), pre: mkEsc(rows.map(([k, v]) => `${k}: ${v}`).join(' · ')), heading: mkEsc(subject),
-    body: mkP('Merhaba,') + mkP(mkEsc(lead)) + mkRows(rows.map(([k, v]) => [mkEsc(k), mkEsc(v)])) + mkButton(store.url, mkEsc(button)) + notes.map((n) => mkNote(mkEsc(n))).join('') + mkNote(support),
-    foot: 'Bu e-posta Moyo Mercek üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.',
+    brand: MK_MERCEK, title: mkEsc(o.subject), pre: mkEsc(o.rows.map(([k, v]) => `${k}: ${v}`).join(' · ')), heading: mkEsc(o.subject),
+    body: mkP('Merhaba,') + mkP(mkEsc(o.lead)) + mkRows(o.rows.map(([k, v]) => [mkEsc(k), mkEsc(v)])) + mkButton(o.url, mkEsc(o.button)) + o.notes.map((n) => mkNote(mkEsc(n))).join('') + mkNote(support),
+    foot: o.foot,
   });
-  const text = ['Merhaba,', lead, rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `${button}: ${store.url}`, ...notes, support,
-    `Moyo Mercek · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
-  return { kind, productId: e.product_id, subject, text, html };
+  const text = ['Merhaba,', o.lead, o.rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `${o.button}: ${o.url}`, ...o.notes, support,
+    `Leikki Uzman · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
+  return { subject: o.subject, text, html };
+}
+
+// Yıllık yenileme bilgisi (Oguz, 25 Aralık 2026): renewal-notice Edge Function'ı yenilemeden 30 gün önce bir kez gönderir.
+// Tutar son ödemedir (billing_subscriptions.paid_amount); bilinmiyorsa ya da plan değişecekse yazılmaz. Yıllık olmayan üründe null.
+export type Renewal = { productId: string; store: string; expiresMs: number; amount: number | null; currency: string | null; planChanged: boolean };
+export function renewalMail(r: Renewal): { subject: string; text: string; html: string } | null {
+  const plan = planOf(r.productId), store = STORES[r.store], date = dateText(r.expiresMs);
+  if (!plan || plan.per !== 'yıl' || !store || !date) return null;
+  const price = r.planChanged ? '' : moneyText(r.amount, r.currency);
+  return compose({
+    subject: `Yıllık üyeliğin ${date} tarihinde yenilenecek`,
+    lead: `${plan.name} üyeliğin bu tarihte bir yıl daha uzar. Devam etmek istiyorsan bir şey yapman gerekmez.`,
+    rows: [[r.planChanged ? 'Şimdiki plan' : 'Plan', plan.name], ['Dönem', plan.period], ['Yenileme tarihi', date],
+      ...(price ? [['Tutar', `${price} / ${plan.per}`] as [string, string]] : []), ['Ödeme', store.name]],
+    notes: [
+      'Yenilenmesini istemiyorsan bu tarihten en az bir gün önce iptal et. İptal edersen üyeliğin yenileme tarihine kadar açık kalır.',
+      `İptal etmek ya da planını değiştirmek için: ${store.cancel}.`,
+      r.planChanged ? `Plan değişikliği yaptın. Yeni planın ve tutarı ${store.at}ki abonelikler sayfanda yazar.`
+        : price ? `Tutar son ödemene göre yazıldı. Fiyat değişirse ${store.name} sana ayrıca bildirir.` : `Yenileme tutarı ${store.at}ki abonelikler sayfanda yazar.`,
+      `Ödemeyi ${store.name} alır, makbuzunu da ${store.name} gönderir. Bu e-posta makbuz ya da fatura değildir.`,
+    ],
+    button: 'Üyeliği yönet', url: store.url,
+    foot: 'Bu e-posta yıllık Leikki Uzman üyeliğinin yaklaşan yenilemesi için bir kez gönderildi; tanıtım değildir.',
+  });
+}
+
+// Olaydan saklanacak ödeme bilgisi: ödeme olayında tutar (indirimli ilk dönem ve denemede boş, sonraki dönemin tutarı değildir),
+// plan değişikliğinde yeni ürün. null = saklanacak bir şey yok.
+export type PriceNote = { productId: string; amount: number | null; currency: string | null; nextProduct: string | null };
+export function priceNote(e: any): PriceNote | null {
+  if (!planOf(e?.product_id)) return null;
+  if (e.type === 'PRODUCT_CHANGE') return planOf(e.new_product_id) ? { productId: e.product_id, amount: null, currency: null, nextProduct: e.new_product_id } : null;
+  if (e.type !== 'INITIAL_PURCHASE' && e.type !== 'RENEWAL') return null;
+  const known = e.period_type === 'NORMAL' && moneyText(e.price_in_purchased_currency, e.currency) !== '';
+  return { productId: e.product_id, amount: known ? e.price_in_purchased_currency : null, currency: known ? e.currency : null, nextProduct: null };
 }
 
 // Resend isteği. Aynı olay yeniden gelirse (RevenueCat yeniden dener) aynı Idempotency-Key ikinci e-postayı önler (Resend: 24 saat).
-export function mailRequest(m: MembershipMail, o: { to: string; mailFrom: string; eventId: string; key: string }) {
+export function mailRequest(m: { subject: string; text: string; html: string }, o: { to: string; mailFrom: string; eventId: string; key: string }) {
   return {
     url: 'https://api.resend.com/emails',
     headers: { Authorization: `Bearer ${o.key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `uyelik-${o.eventId}`.slice(0, 256) },
-    body: { from: `Moyo Mercek <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@moyoapp.com.tr', subject: m.subject, text: m.text, html: m.html },
+    body: { from: `Leikki Uzman <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@leikki.com.tr', subject: m.subject, text: m.text, html: m.html },
   };
 }

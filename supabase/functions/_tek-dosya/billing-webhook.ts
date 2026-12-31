@@ -1,4 +1,4 @@
-// ÜRETİLDİ — elle düzenlenmez. Kaynak: supabase/functions/billing-webhook/index.ts + state.ts + mail.ts (tek dosyada birleşik).
+// ÜRETİLDİ — elle düzenlenmez. Kaynak: supabase/functions/billing-webhook/index.ts + state.ts + mail.ts + apply.ts (tek dosyada birleşik).
 // Neden: Supabase panelindeki editörde ikinci dosya eklemek hata verdi (11 Kasım 2026); bu dosya tek başına yapıştırılır.
 // Kaynak değişirse yeniden üretilir (python3 tools/tek_dosya.py billing-webhook); iki sürümün derlenmiş çıktısı aynı olmalıdır.
 // billing-webhook: RevenueCat abonelik olaylarını aile aboneliğine (family_subscriptions) ve klinik üyeliğine
@@ -8,9 +8,9 @@
 //   Authorization header = "Bearer <BILLING_WEBHOOK_SECRET>".
 //   ParentApp, RevenueCat'e oturumdaki kullanıcının kimliğiyle (Supabase auth user id) giriş yapar: app_user_id → ailesi.
 // Secret'lar (Supabase → Edge Functions → Secrets): BILLING_WEBHOOK_SECRET (≥ 24 karakter),
-//   REVENUECAT_API_KEY (RevenueCat gizli anahtarı, sk_…; önerilir: durum her olayda RevenueCat'ten yeniden okunur,
+//   REVENUECAT_API_KEY (RevenueCat gizli anahtarı, sk_…; zorunlu, yoksa 503: durum her olayda RevenueCat'ten yeniden okunur,
 //   böylece olay sırası karışsa da ve "geri yükle" başka hesaba geçse de (TRANSFER) doğru yazılır),
-//   MEMBERSHIP_EMAILS=1 Moyo Mercek üyelik e-postalarını açar ("test": deneme satın almaları da; yoksa kapalı; RESEND_API_KEY + MAIL_FROM ister),
+//   MEMBERSHIP_EMAILS=1 Leikki Uzman üyelik e-postalarını açar ("test": deneme satın almaları da; yoksa kapalı; RESEND_API_KEY + MAIL_FROM ister),
 //   BILLING_ALLOW_SANDBOX=1 yalnız denemede. "Verify JWT" kapalı (çağıran RevenueCat).
 // Ürün kimlikleri: parentapp.premium.monthly / parentapp.premium.yearly; ClinicApp com.clinicapp.uzman.{solo,clinic}.{monthly,yearly}
 //   (yalnız klinik sahibi; klinik yolu REVENUECAT_API_KEY ister; klinik = abone niteliği `clinic_id`, yoksa varsayılan alan).
@@ -38,49 +38,21 @@ type Sub = {
 const billingOf = (product: string): Sub['billing'] => (/year|annual|yillik/i.test(product) ? 'yearly' : 'monthly');
 const ms = (iso: string | null | undefined) => (iso ? Date.parse(iso) : NaN);
 
-// Webhook olayından (API anahtarı yoksa yedek yol). null = bu olay aboneliği değiştirmez.
-function fromEvent(e: any): Sub | null {
-  const product: string = e.new_product_id ?? e.product_id ?? '';
-  if (!product.startsWith(PRODUCT_PREFIX)) return null;
-  const sub: Sub = {
-    plan: 'premium', status: 'active', billing: billingOf(product),
-    periodEnd: e.expiration_at_ms ? new Date(e.expiration_at_ms).toISOString() : null,
-    autoRenew: true, productId: product,
-    transactionId: e.original_transaction_id ?? e.transaction_id ?? null,
-  };
-  switch (e.type) {
-    case 'INITIAL_PURCHASE': case 'RENEWAL': case 'PRODUCT_CHANGE': case 'UNCANCELLATION': case 'SUBSCRIPTION_EXTENDED':
-      return sub;
-    case 'CANCELLATION':
-      // Yenileme kapandı; dönem sonuna kadar premium. İade (CUSTOMER_SUPPORT) ise hemen biter.
-      if (e.cancel_reason === 'CUSTOMER_SUPPORT') return { ...sub, plan: 'free', status: 'refunded', autoRenew: false };
-      return { ...sub, status: 'canceled', autoRenew: false };
-    case 'BILLING_ISSUE':
-      return { ...sub, status: 'grace' };
-    case 'EXPIRATION':
-      return { ...sub, plan: 'free', status: 'expired', autoRenew: false };
-    default:
-      return null;
-  }
-}
-
 // RevenueCat REST v1 `GET /subscribers/{id}` yanıtındaki tek aboneliğin güncel durumu.
 function stateOf(product: string, s: any, nowMs: number): Sub {
-  const base = { billing: billingOf(product), productId: product, transactionId: s.store_transaction_id ?? null };
+  // Ücretsiz denemede ödeme yoktur: işlem kimliği verilmez, davet ödülü ilk ödemeyi bekler (referral_on_paid)
+  const base = { billing: billingOf(product), productId: product, transactionId: s.period_type === 'trial' ? null : s.store_transaction_id ?? null };
   if (s.refunded_at) {
     return { ...base, plan: 'free', status: 'refunded', periodEnd: s.expires_date ?? null, autoRenew: false };
   }
   const exp = ms(s.expires_date);
   const grace = ms(s.grace_period_expires_date);
   const autoRenew = !s.unsubscribe_detected_at;
-  if (!Number.isFinite(exp) || exp > nowMs) {
-    // Süresi dolmamış (ya da süresiz). Yenileme kapalıysa dönem sonuna kadar premium.
-    const status = s.billing_issues_detected_at ? 'grace' : autoRenew ? 'active' : 'canceled';
-    return { ...base, plan: 'premium', status, periodEnd: s.expires_date ?? null, autoRenew };
-  }
-  if (grace > nowMs) {
-    // Ödeme sorunu: Apple ek süresi boyunca premium sürer.
-    return { ...base, plan: 'premium', status: 'grace', periodEnd: s.grace_period_expires_date, autoRenew };
+  // Erişim, dönem sonu ile Apple'ın ödeme sorunu ek süresinden geç olanına kadar sürer: ek süre dönem bitmeden bildirilir.
+  const end = grace > exp ? s.grace_period_expires_date : s.expires_date ?? null;
+  if (!Number.isFinite(exp) || ms(end) > nowMs) {
+    const status = s.billing_issues_detected_at || !(exp > nowMs || !Number.isFinite(exp)) ? 'grace' : autoRenew ? 'active' : 'canceled';
+    return { ...base, plan: 'premium', status, periodEnd: end, autoRenew };
   }
   return { ...base, plan: 'free', status: 'expired', periodEnd: s.expires_date ?? null, autoRenew: false };
 }
@@ -90,13 +62,21 @@ function subsWith(body: any, prefix: string, allowSandbox: boolean): [string, an
   return Object.entries(subs).filter(([p, s]) => p.startsWith(prefix) && (!s?.is_sandbox || allowSandbox));
 }
 
-// ParentApp: en geç biten aile aboneliği (olay sırası ve TRANSFER sorununu çözer). null = hiç abonelik yok.
+const entitled = (s: Sub | null | undefined): boolean => s?.plan === 'premium';
+
+// RevenueCat'in kaydı okuduğu an. Yazmada "daha yeni okuma yazılmış mı" denetimi buna göre yapılır (p_as_of).
+const snapshotMs = (body: any, fallbackMs: number): number =>
+  (Number.isFinite(body?.request_date_ms) ? body.request_date_ms : fallbackMs);
+
+// ParentApp: önce süren abonelikler, sonra en geç biteni (iade edilmiş yıllık, süren aylığın önüne geçmez). null = hiç abonelik yok.
 function fromSubscriber(body: any, nowMs: number, allowSandbox: boolean): Sub | null {
-  let best: [string, any] | null = null;
-  for (const e of subsWith(body, PRODUCT_PREFIX, allowSandbox)) {
-    if (!best || (ms(e[1].expires_date) || 0) > (ms(best[1].expires_date) || 0)) best = e;
+  const end = (s: Sub) => (s.periodEnd ? ms(s.periodEnd) || 0 : Infinity);
+  let best: Sub | null = null;
+  for (const [product, raw] of subsWith(body, PRODUCT_PREFIX, allowSandbox)) {
+    const s = stateOf(product, raw, nowMs);
+    if (!best || (entitled(s) !== entitled(best) ? entitled(s) : end(s) > end(best))) best = s;
   }
-  return best ? stateOf(best[0], best[1], nowMs) : null;
+  return best;
 }
 
 // ClinicApp (kullanıcı kararı 22 Ekim 2026: klinik sahibi birey olarak öder): uzmanın her klinik ürünü ayrı satır;
@@ -127,28 +107,28 @@ function affectedUsers(e: any): string[] {
 }
 // ---- index.ts devamı ----
 // ---- mail.ts (birleşik) ----
-// Moyo Mercek üyelik e-postaları (24 Aralık 2026; sozlesme/akislar.md 35): RevenueCat olayından konu + metin + HTML çıkarır.
+// Leikki Uzman üyelik e-postaları (24 Aralık 2026; sozlesme/akislar.md 35): RevenueCat olayından konu + metin + HTML çıkarır.
 // Ağ ve veritabanı yok, testli: node --experimental-strip-types --test supabase/functions/billing-webhook/mail.test.ts
 // Makbuz ve fatura DEĞİLDİR: ödemeyi App Store / Google Play alır, makbuzu onlar gönderir; metin bunu söyler. Tutar yalnız olayda
 // mağazadan gelen gerçek tutar varsa yazılır (fiyat tablomuzdan tahmin edilmez). Yenilemede e-posta gitmez (mağaza makbuzu yeter).
-// Moyo (ebeveyn) ücretsizdir, onun ürünlerine e-posta yoktur.
+// Leikki (ebeveyn) ücretsizdir, onun ürünlerine e-posta yoktur.
 
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Moyo ve Moyo Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
 type MkBrand = { name: string; icon: string; tint: string; accent: string; site: string; siteName: string };
 const MK_MOYO: MkBrand = {
-  name: 'Moyo', icon: 'https://moyoapp.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
-  site: 'https://moyoapp.com.tr', siteName: 'moyoapp.com.tr',
+  name: 'Leikki', icon: 'https://leikki.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
+  site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 const MK_MERCEK: MkBrand = {
-  name: 'Moyo Mercek', icon: 'https://mercek.moyoapp.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.moyoapp.com.tr', siteName: 'mercek.moyoapp.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
-const MK_SUPPORT_URL = 'https://moyoapp.com.tr/destek';
-const MK_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/gizlilik';
+const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
+const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';
 const MK_FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
 const mkEsc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 // Parçalar: metin HTML olarak verilir (dışarıdan gelen değer önce mkEsc'ten geçer)
@@ -212,7 +192,7 @@ type MembershipMail = { kind: MembershipKind; productId: string; subject: string
 const PLAN_RE = /^com\.clinicapp\.uzman\.(solo|clinic)\.(monthly|yearly)(?::.*)?$/;
 function planOf(product: unknown) {
   const m = typeof product === 'string' ? PLAN_RE.exec(product) : null;
-  return m ? { name: `Moyo Mercek ${m[1] === 'solo' ? 'Pro' : 'Klinik'}`, period: m[2] === 'yearly' ? 'Yıllık' : 'Aylık', per: m[2] === 'yearly' ? 'yıl' : 'ay' } : null;
+  return m ? { name: `Leikki Uzman ${m[1] === 'solo' ? 'Pro' : 'Klinik'}`, period: m[2] === 'yearly' ? 'Yıllık' : 'Aylık', per: m[2] === 'yearly' ? 'yıl' : 'ay' } : null;
 }
 // of: "App Store'un", at: "App Store'da", from: "App Store'dan"
 const STORES: Record<string, { name: string; at: string; url: string; cancel: string }> = {
@@ -304,7 +284,7 @@ function membershipMail(e: any, nowMs: number): MembershipMail | null {
       subject = 'Üyeliğin sona erdi';
       lead = `${plan.name} üyeliğin bitti. ${free}`;
       rows = [...base, ...(end ? [['Bittiği gün', end] as [string, string]] : [])];
-      notes = ['Yeniden üye olmak istersen: Moyo Mercek › Hesap › Üyelik.'];
+      notes = ['Yeniden üye olmak istersen: Leikki Uzman › Hesap › Üyelik.'];
       break;
     case 'refunded':
       subject = 'Üyeliğin iade edildi';
@@ -313,24 +293,202 @@ function membershipMail(e: any, nowMs: number): MembershipMail | null {
       notes = [`İadenin hesabına geçişiyle ilgili bilgiyi ${store.name} verir.`];
       break;
   }
+  return { kind, productId: e.product_id, ...compose({ subject, lead, rows, notes, button, url: store.url,
+    foot: 'Bu e-posta Leikki Uzman üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.' }) };
+}
+
+function compose(o: { subject: string; lead: string; rows: [string, string][]; notes: string[]; button: string; url: string; foot: string }) {
   const support = 'Soruların için bu e-postayı yanıtlayabilirsin.';
   const html = mkShell({
-    brand: MK_MERCEK, title: mkEsc(subject), pre: mkEsc(rows.map(([k, v]) => `${k}: ${v}`).join(' · ')), heading: mkEsc(subject),
-    body: mkP('Merhaba,') + mkP(mkEsc(lead)) + mkRows(rows.map(([k, v]) => [mkEsc(k), mkEsc(v)])) + mkButton(store.url, mkEsc(button)) + notes.map((n) => mkNote(mkEsc(n))).join('') + mkNote(support),
-    foot: 'Bu e-posta Moyo Mercek üyeliğindeki bir değişiklik nedeniyle gönderildi; tanıtım değildir.',
+    brand: MK_MERCEK, title: mkEsc(o.subject), pre: mkEsc(o.rows.map(([k, v]) => `${k}: ${v}`).join(' · ')), heading: mkEsc(o.subject),
+    body: mkP('Merhaba,') + mkP(mkEsc(o.lead)) + mkRows(o.rows.map(([k, v]) => [mkEsc(k), mkEsc(v)])) + mkButton(o.url, mkEsc(o.button)) + o.notes.map((n) => mkNote(mkEsc(n))).join('') + mkNote(support),
+    foot: o.foot,
   });
-  const text = ['Merhaba,', lead, rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `${button}: ${store.url}`, ...notes, support,
-    `Moyo Mercek · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
-  return { kind, productId: e.product_id, subject, text, html };
+  const text = ['Merhaba,', o.lead, o.rows.map(([k, v]) => `${k}: ${v}`).join('\n'), `${o.button}: ${o.url}`, ...o.notes, support,
+    `Leikki Uzman · ${MK_MERCEK.site}\nDestek: ${MK_SUPPORT_URL}\nGizlilik: ${MK_PRIVACY_URL}`].join('\n\n');
+  return { subject: o.subject, text, html };
+}
+
+// Yıllık yenileme bilgisi (Oguz, 25 Aralık 2026): renewal-notice Edge Function'ı yenilemeden 30 gün önce bir kez gönderir.
+// Tutar son ödemedir (billing_subscriptions.paid_amount); bilinmiyorsa ya da plan değişecekse yazılmaz. Yıllık olmayan üründe null.
+type Renewal = { productId: string; store: string; expiresMs: number; amount: number | null; currency: string | null; planChanged: boolean };
+function renewalMail(r: Renewal): { subject: string; text: string; html: string } | null {
+  const plan = planOf(r.productId), store = STORES[r.store], date = dateText(r.expiresMs);
+  if (!plan || plan.per !== 'yıl' || !store || !date) return null;
+  const price = r.planChanged ? '' : moneyText(r.amount, r.currency);
+  return compose({
+    subject: `Yıllık üyeliğin ${date} tarihinde yenilenecek`,
+    lead: `${plan.name} üyeliğin bu tarihte bir yıl daha uzar. Devam etmek istiyorsan bir şey yapman gerekmez.`,
+    rows: [[r.planChanged ? 'Şimdiki plan' : 'Plan', plan.name], ['Dönem', plan.period], ['Yenileme tarihi', date],
+      ...(price ? [['Tutar', `${price} / ${plan.per}`] as [string, string]] : []), ['Ödeme', store.name]],
+    notes: [
+      'Yenilenmesini istemiyorsan bu tarihten en az bir gün önce iptal et. İptal edersen üyeliğin yenileme tarihine kadar açık kalır.',
+      `İptal etmek ya da planını değiştirmek için: ${store.cancel}.`,
+      r.planChanged ? `Plan değişikliği yaptın. Yeni planın ve tutarı ${store.at}ki abonelikler sayfanda yazar.`
+        : price ? `Tutar son ödemene göre yazıldı. Fiyat değişirse ${store.name} sana ayrıca bildirir.` : `Yenileme tutarı ${store.at}ki abonelikler sayfanda yazar.`,
+      `Ödemeyi ${store.name} alır, makbuzunu da ${store.name} gönderir. Bu e-posta makbuz ya da fatura değildir.`,
+    ],
+    button: 'Üyeliği yönet', url: store.url,
+    foot: 'Bu e-posta yıllık Leikki Uzman üyeliğinin yaklaşan yenilemesi için bir kez gönderildi; tanıtım değildir.',
+  });
+}
+
+// Olaydan saklanacak ödeme bilgisi: ödeme olayında tutar (indirimli ilk dönem ve denemede boş, sonraki dönemin tutarı değildir),
+// plan değişikliğinde yeni ürün. null = saklanacak bir şey yok.
+type PriceNote = { productId: string; amount: number | null; currency: string | null; nextProduct: string | null };
+function priceNote(e: any): PriceNote | null {
+  if (!planOf(e?.product_id)) return null;
+  if (e.type === 'PRODUCT_CHANGE') return planOf(e.new_product_id) ? { productId: e.product_id, amount: null, currency: null, nextProduct: e.new_product_id } : null;
+  if (e.type !== 'INITIAL_PURCHASE' && e.type !== 'RENEWAL') return null;
+  const known = e.period_type === 'NORMAL' && moneyText(e.price_in_purchased_currency, e.currency) !== '';
+  return { productId: e.product_id, amount: known ? e.price_in_purchased_currency : null, currency: known ? e.currency : null, nextProduct: null };
 }
 
 // Resend isteği. Aynı olay yeniden gelirse (RevenueCat yeniden dener) aynı Idempotency-Key ikinci e-postayı önler (Resend: 24 saat).
-function mailRequest(m: MembershipMail, o: { to: string; mailFrom: string; eventId: string; key: string }) {
+function mailRequest(m: { subject: string; text: string; html: string }, o: { to: string; mailFrom: string; eventId: string; key: string }) {
   return {
     url: 'https://api.resend.com/emails',
     headers: { Authorization: `Bearer ${o.key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `uyelik-${o.eventId}`.slice(0, 256) },
-    body: { from: `Moyo Mercek <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@moyoapp.com.tr', subject: m.subject, text: m.text, html: m.html },
+    body: { from: `Leikki Uzman <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@leikki.com.tr', subject: m.subject, text: m.text, html: m.html },
   };
+}
+// ---- index.ts devamı ----
+// ---- apply.ts (birleşik) ----
+// billing-webhook'un yazma adımı: RevenueCat'in güncel kaydını aile aboneliğine ve klinik üyeliğine işler. Veritabanı ve ağ
+// dışarıdan verilir (testli: apply.test.ts). Okuma ya da yazma hatası istisna fırlatır; çağıran 500 döner, RevenueCat yeniden dener.
+
+// deno-lint-ignore no-explicit-any
+type Any = any;
+type Deps = { db: Any; read: (userId: string) => Promise<Any | undefined>; allowSandbox: boolean; now: () => number };
+
+// Hatayı "kayıt yok"tan ayırır: geçici veritabanı hatası ödemenin sessizce kaybolmasına yol açmasın
+async function rows(q: PromiseLike<{ data: Any; error: { message?: string } | null }>): Promise<Any> {
+  const { data, error } = await q;
+  if (error) throw new Error(error.message ?? 'veritabanı');
+  return data;
+}
+
+async function snapshot(userId: string, d: Deps): Promise<Any> {
+  const body = await d.read(userId);
+  if (body === undefined) throw new Error('revenuecat okunamadı');
+  return body;
+}
+
+// Yeni aboneliğin kliniği: abone niteliğindeki alan (uzman orada etkin sahipse); nitelik yoksa uzmanın varsayılan
+// kliniği (sahipse). Nitelik var ama uzman orada sahip değilse null: başka bir kliniğe yazılmaz, günlüğe düşer.
+async function clinicTarget(userId: string, attr: string | null, d: Deps): Promise<string | null> {
+  if (attr) {
+    const m = await rows(d.db.from('clinic_members').select('clinic_id')
+      .eq('clinic_id', attr).eq('clinician_id', userId).eq('role', 'owner').eq('status', 'active').maybeSingle());
+    return m ? attr : null;
+  }
+  const me = await rows(d.db.from('clinicians').select('clinic_id, role').eq('id', userId).maybeSingle());
+  return me?.clinic_id && me.role === 'owner' ? me.clinic_id : null;
+}
+
+// Bitmiş üyelik aynı ürünle yeniden alındı: abone niteliği başka bir kliniği gösteriyorsa ve o kliniğin kendi satın alınmış üyeliği
+// yoksa (elle verilen hak sayılmaz, bitince klinik ödediği üyelikle kalır) yeni klinik; yoksa null (eski klinikte kalır). Apple aynı ürünün yeniden alınışını da "yenileme" sayar, olay türünden ayrılamaz.
+async function movedClinic(userId: string, row: Any, body: Any, d: Deps): Promise<string | null> {
+  const attr = clinicAttribute(body);
+  if (!attr || attr === row.clinic_id) return null;
+  const target = await clinicTarget(userId, attr, d);
+  if (!target) return null;
+  const live = await rows(d.db.from('billing_subscriptions').select('id').eq('clinic_id', target).neq('source', 'manual')
+    .in('status', ['active', 'canceled']).gt('period_end', new Date(d.now()).toISOString()).limit(1));
+  return live?.length ? null : target;
+}
+
+// Klinik sahibinin klinik ürünlerini üyeliğe yazar.
+async function applyClinic(userId: string, body: Any, e: Any, d: Deps): Promise<void> {
+  const subs = clinicSubs(body, d.now(), d.allowSandbox);
+  const asOf = new Date(snapshotMs(body, d.now())).toISOString();
+  const known: Any[] = (await rows(d.db.from('billing_subscriptions').select('external_id, plan_id, status, clinic_id, period_end')
+    .eq('source', 'revenuecat').like('external_id', `${userId}:%`))) ?? [];
+  const write = async (x: Record<string, unknown>) => {
+    const { error } = await d.db.rpc('billing_apply', { p_source: 'revenuecat', p_payload: { type: e.type }, p_as_of: asOf, ...x });
+    if (error && error.code !== 'P0409') throw new Error(error.message);   // P0409: başka kliniğe bağlı, yeniden deneme anlamsız
+  };
+  // RevenueCat'te artık görünmeyen (ör. TRANSFER ile başka hesaba geçen) eski satırlar bugün biter.
+  for (const o of known) {
+    if ((o.status !== 'active' && o.status !== 'canceled') || subs.some((c) => `${userId}:${c.productId}` === o.external_id)) continue;
+    await write({ p_external_id: o.external_id, p_clinic_id: null, p_plan_id: o.plan_id, p_status: 'expired',
+      p_period_end: new Date(d.now()).toISOString(), p_auto_renew: false, p_environment: null });
+  }
+  let fresh: Promise<string | null> | null = null;
+  for (const c of subs) {
+    const ext = `${userId}:${c.productId}`;
+    const row = known.find((o) => o.external_id === ext);
+    // Süren abonelik kliniğinde kalır (klinik verilmez): sonradan başka alana geçmek yenilemeyi kaydırmaz.
+    let clinic: string | null = null;
+    if (!row) {
+      clinic = await (fresh ??= clinicTarget(userId, clinicAttribute(body), d));
+      if (!clinic) { console.error('klinik aboneliği sahibi olmayan hesapta', userId); continue; }
+    } else if ((c.status === 'active' || c.status === 'canceled')
+      && ((row.status !== 'active' && row.status !== 'canceled') || (row.period_end && Date.parse(row.period_end) <= d.now()))) {
+      clinic = await movedClinic(userId, row, body, d);
+    }
+    // Google Play (Android hazırlığı, 11 Aralık 2026): RevenueCat Play ürününü "abonelik:temel plan" diye adlandırır; Play
+    // abonelik kimlikleri Apple'dakilerle aynı seçildiği için ":"den önceki kısım aynı plana düşer (clinic-app docs/android/README.md)
+    const plan = await rows(d.db.from('billing_plans').select('id').eq('apple_product_id', c.productId.split(':')[0]).maybeSingle());
+    if (!plan) { console.error('bilinmeyen ürün', c.productId); continue; }
+    await write({ p_external_id: ext, p_clinic_id: clinic, p_plan_id: plan.id, p_status: c.status, p_period_end: c.periodEnd,
+      p_auto_renew: c.autoRenew, p_environment: e.environment ?? null });
+  }
+}
+
+// Kullanıcının ailesine yazar: ailedeki ebeveynlerin mağaza abonelikleri birlikte okunur, geç biteni yazılır. Böylece ikinci ebeveynin
+// kısa aboneliği birincinin uzun aboneliğini kısaltmaz, birinin bitmiş kaydı ötekini kapatmaz. Elle verilen premium'a dokunmaz:
+// sunucu ikisini ayrı saklar ve süreni seçer (set_family_subscription).
+async function applyFamily(userId: string, body: Any, d: Deps): Promise<void> {
+  const own = fromSubscriber(body, d.now(), d.allowSandbox);
+  const profile = await rows(d.db.from('profiles').select('family_id').eq('id', userId).maybeSingle());
+  if (!profile?.family_id) return;
+  const write = (sub: Sub, asOf: number) => rows(d.db.rpc('set_family_subscription', {
+    p_family: profile.family_id, p_plan: sub.plan, p_billing: sub.billing, p_status: sub.status,
+    p_period_end: sub.periodEnd, p_auto_renew: sub.autoRenew, p_product_id: sub.productId,
+    p_transaction_id: sub.transactionId, p_source: 'store', p_as_of: new Date(asOf).toISOString(),
+  }));
+  let sub: Sub | null = own;
+  let asOf = snapshotMs(body, d.now());
+  if (!own) {
+    // Hiç aboneliği olmayan kullanıcı: ailede de kayıt yoksa yazılacak bir şey yok
+    const cur = await rows(d.db.from('family_subscriptions').select('source, plan').eq('family_id', profile.family_id).maybeSingle());
+    if (!cur || (cur.source === 'store' && cur.plan !== 'premium')) return;
+  }
+  const ends = (x: Sub | null) => Date.parse(x?.periodEnd ?? '') || Infinity;
+  try {
+    const others = (await rows(d.db.from('profiles').select('id').eq('family_id', profile.family_id).neq('id', userId))) ?? [];
+    for (const o of others) {
+      const b = await snapshot(o.id, d);
+      const s = fromSubscriber(b, d.now(), d.allowSandbox);
+      if (entitled(s) && (!entitled(sub) || ends(s) > ends(sub))) sub = s;
+      asOf = Math.min(asOf, snapshotMs(b, d.now()));
+    }
+  } catch (x) {
+    // Öteki ebeveyn okunamadı: ödeyen kullanıcı beklemesin, kendi aboneliği yazılır; 500 döner, yeniden denemede birlikte hesaplanır.
+    // Ailenin süren hakkı daha uzunsa dokunulmaz: okunamayan ebeveynin yıllık aboneliğini aylık olan kısaltmasın
+    if (entitled(own)) {
+      const cur = await rows(d.db.from('family_subscriptions').select('plan, status, period_end').eq('family_id', profile.family_id).maybeSingle());
+      const until = cur?.plan === 'premium' && ['active', 'grace', 'canceled'].includes(cur.status) ? Date.parse(cur.period_end ?? '') || Infinity : 0;
+      if (until <= d.now() || until < ends(own)) await write(own!, asOf);
+    }
+    throw x;
+  }
+  await write(sub ?? { plan: 'free', status: 'expired', billing: 'monthly', periodEnd: null, autoRenew: false, productId: null, transactionId: null }, asOf);
+}
+
+// Olayın etkilediği kullanıcılar için ikisi de. false = en az biri yazılamadı (500; RevenueCat yeniden dener).
+async function reconcile(users: string[], e: Any, d: Deps): Promise<boolean> {
+  let ok = true;
+  for (const userId of users) {
+    try {
+      const body = await snapshot(userId, d);
+      for (const step of [() => applyClinic(userId, body, e, d), () => applyFamily(userId, body, d)]) {
+        try { await step(); } catch (x) { console.error((x as Error).message); ok = false; }
+      }
+    } catch (x) { console.error((x as Error).message); ok = false; }
+  }
+  return ok;
 }
 // ---- index.ts devamı ----
 
@@ -359,78 +517,15 @@ async function readSubscriber(userId: string, key: string): Promise<any | undefi
   return await r.json().catch(() => undefined);
 }
 
-// Yeni aboneliğin kliniği: abone niteliğindeki alan (uzman orada etkin sahipse); nitelik yoksa uzmanın varsayılan
-// kliniği (sahipse). Nitelik var ama uzman orada sahip değilse null: başka bir kliniğe yazılmaz, günlüğe düşer.
-async function clinicTarget(userId: string, attr: string | null): Promise<string | null> {
-  if (attr) {
-    const { data } = await db.from('clinic_members').select('clinic_id')
-      .eq('clinic_id', attr).eq('clinician_id', userId).eq('role', 'owner').eq('status', 'active').maybeSingle();
-    return data ? attr : null;
-  }
-  const { data: me } = await db.from('clinicians').select('clinic_id, role').eq('id', userId).maybeSingle();
-  return me?.clinic_id && me.role === 'owner' ? me.clinic_id : null;
-}
-
-// Klinik sahibinin klinik ürünlerini üyeliğe yazar. false = hata (500, RevenueCat yeniden dener).
-async function applyClinic(userId: string, body: any, allowSandbox: boolean, e: any): Promise<boolean> {
-  const subs = clinicSubs(body, Date.now(), allowSandbox);
-  const { data: rows } = await db.from('billing_subscriptions').select('external_id, plan_id, status')
-    .eq('source', 'revenuecat').like('external_id', `${userId}:%`);
-  // Bilinen abonelik kliniğinde kalır (billing_apply'a klinik verilmez): sonradan başka alana geçmek yenilemeyi kaydırmaz.
-  const known = new Set((rows ?? []).map((o) => o.external_id));
-  // RevenueCat'te artık görünmeyen (ör. TRANSFER ile başka hesaba geçen) eski satırlar bugün biter.
-  const gone = (rows ?? []).filter((o) => (o.status === 'active' || o.status === 'canceled')
-    && !subs.some((c) => `${userId}:${c.productId}` === o.external_id));
-  let ok = true;
-  for (const o of gone) {
-    const { error } = await db.rpc('billing_apply', {
-      p_source: 'revenuecat', p_external_id: o.external_id, p_clinic_id: null, p_plan_id: o.plan_id, p_status: 'expired',
-      p_period_end: new Date().toISOString(), p_auto_renew: false, p_environment: null, p_payload: { type: e.type },
-    });
-    if (error) { console.error(error.message); ok = false; }
-  }
-  if (!subs.length) return ok;
-  const fresh = subs.filter((c) => !known.has(`${userId}:${c.productId}`));
-  const target = fresh.length ? await clinicTarget(userId, clinicAttribute(body)) : null;
-  for (const c of subs) {
-    const ext = `${userId}:${c.productId}`;
-    if (!known.has(ext) && !target) {
-      console.error('klinik aboneliği sahibi olmayan hesapta', userId);
-      continue;
-    }
-    // Google Play (Android hazırlığı, 11 Aralık 2026): RevenueCat Play ürününü "abonelik:temel plan" diye adlandırır; Play
-    // abonelik kimlikleri Apple'dakilerle aynı seçildiği için ":"den önceki kısım aynı plana düşer (clinic-app docs/android/README.md)
-    const { data: plan } = await db.from('billing_plans').select('id').eq('apple_product_id', c.productId.split(':')[0]).maybeSingle();
-    if (!plan) { console.error('bilinmeyen ürün', c.productId); continue; }
-    const { error } = await db.rpc('billing_apply', {
-      p_source: 'revenuecat', p_external_id: ext, p_clinic_id: known.has(ext) ? null : target, p_plan_id: plan.id,
-      p_status: c.status, p_period_end: c.periodEnd, p_auto_renew: c.autoRenew,
-      p_environment: e.environment ?? null, p_payload: { type: e.type },
-    });
-    if (error && error.code !== 'P0409') { console.error(error.message); ok = false; }   // P0409: başka kliniğe bağlı, yeniden deneme anlamsız
-  }
-  return ok;
-}
-
-// Bir kullanıcının ailesine yazar. false = hata (500 dön, RevenueCat yeniden dener).
-async function apply(userId: string, sub: Sub | null): Promise<boolean> {
-  const { data: profile } = await db.from('profiles').select('family_id').eq('id', userId).maybeSingle();
-  if (!profile?.family_id) return true;
-  const { data: cur } = await db.from('family_subscriptions').select('source, plan')
-    .eq('family_id', profile.family_id).maybeSingle();
-  if (!sub) {
-    // Bu kullanıcıda hiç abonelik yok (ör. TRANSFER ile başka hesaba geçti): yalnız mağaza kaynaklı premium kapanır.
-    if (cur?.source !== 'store' || cur?.plan !== 'premium') return true;
-    sub = { plan: 'free', status: 'expired', billing: 'monthly', periodEnd: null, autoRenew: false, productId: null, transactionId: null };
-  }
-  if (sub.plan === 'free' && cur && cur.source !== 'store') return true;   // elle verilen istisna korunur
-  const { error } = await db.rpc('set_family_subscription', {
-    p_family: profile.family_id, p_plan: sub.plan, p_billing: sub.billing, p_status: sub.status,
-    p_period_end: sub.periodEnd, p_auto_renew: sub.autoRenew, p_product_id: sub.productId,
-    p_transaction_id: sub.transactionId, p_source: 'store',
+// Son ödenen tutar ve bekleyen plan değişikliği (yıllık yenileme bilgisi için, akislar.md 35.6). Hata ödeme kaydını bozmaz.
+async function notePrice(e: any): Promise<void> {
+  const n = priceNote(e);
+  if (!n || !UUID.test(String(e.app_user_id ?? ''))) return;
+  const { error } = await db.rpc('billing_price_note', {
+    p_external_id: `${e.app_user_id}:${n.productId}`, p_amount: n.amount, p_currency: n.currency, p_next_product: n.nextProduct,
+    p_at: Number.isFinite(e.event_timestamp_ms) ? new Date(e.event_timestamp_ms).toISOString() : null,
   });
-  if (error) console.error(error.message);
-  return !error;
+  if (error) throw new Error(error.code ?? 'tutar kaydı');
 }
 
 // Üyelik e-postası (sozlesme/akislar.md 35): kayıt başarıyla yazıldıktan sonra, yalnız kliniğe gerçekten bağlı abonelik için.
@@ -475,23 +570,18 @@ Deno.serve(async (req) => {
 
   const users = affectedUsers(e).filter((u) => UUID.test(u));
   if (!users.length) return Response.json({ skipped: 'anonim RevenueCat kullanıcısı' });
+  // Durum olaydan değil, RevenueCat'in güncel kaydından yazılır: olay sırası karışsa da, abonelik başka hesaba geçse de doğru kalır.
   const key = Deno.env.get('REVENUECAT_API_KEY') ?? '';
+  if (!key) { console.error('REVENUECAT_API_KEY tanımlı değil'); return Response.json({ error: 'yapılandırma eksik' }, { status: 503 }); }
 
-  let ok = true;
-  for (const userId of users) {
-    let sub: Sub | null | undefined;
-    if (key) {
-      const body = await readSubscriber(userId, key);
-      if (body === undefined) { ok = false; continue; }
-      sub = fromSubscriber(body, Date.now(), allowSandbox);
-      ok = (await applyClinic(userId, body, allowSandbox, e)) && ok;
-    } else {
-      if (e.type === 'TRANSFER') continue;   // anahtarsız yolda iki tarafın durumu bilinemez
-      sub = fromEvent(e);
-      if (!sub) continue;
+  const ok = await reconcile(users, e, { db, read: (u) => readSubscriber(u, key), allowSandbox, now: Date.now });
+  if (ok) {
+    // Yazılamayan tutar ya da plan değişikliği yıllık yenileme bilgisini yanıltır: 500 döner, RevenueCat yeniden dener (yazım tekrarlanabilir)
+    try { await notePrice(e); } catch (x) {
+      console.error('tutar kaydı', (x as Error)?.message);
+      return Response.json({ error: 'kaydedilemedi' }, { status: 500 });
     }
-    ok = (await apply(userId, sub)) && ok;
+    await sendMembershipMail(e);
   }
-  if (ok) await sendMembershipMail(e);
   return ok ? Response.json({ ok: true }) : Response.json({ error: 'kaydedilemedi' }, { status: 500 });
 });

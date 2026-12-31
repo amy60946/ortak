@@ -27,7 +27,7 @@ Hukuk arşivi hatırlatması: herhangi bir ürün gönderilmeden önce `sozlesme
 - (Siz) Mali müşavir + şahıs şirketi (vergi kaydı, e-Arşiv fatura için şart)
 - (Siz) App Store Connect: Paid Apps sözleşmesi, banka, vergi
 - ✓ Google Play: **iOS'tan sonra** ayrı aşama (22 Ekim)
-- (Siz) Supabase Pro plan (yedek, duraklatma yok)
+- (Siz) Supabase Pro plan (yedek, duraklatma yok) — **28 Aralık 2026: ücretsiz planda, hiç yedek alınmıyor.** Database › Backups › Upgrade; ertesi gün aynı sayfada ilk yedek görünmeli (`yerel/yedekten-donme.md`)
 
 ### 1.2 Alan adı ve web
 - ✓ (Siz) Alan adı — **alındı 6 Kasım 2026 (Natro):** asıl `moyoapp.com.tr`; yedek `moyomercek`, `moyoappmercek`, `moyoappklinik`, `moyooyun` (.com.tr). Yapı: `moyoapp.com.tr` ebeveyn tanıtım + `/destek` + `/yasal/*` + `/d/*` davet; `ebeveyn.` ebeveyn web giriş; `mercek.` Moyo Mercek (uzman ürünü) tanıtım; `uzman.` uzman girişi; panel ayrı adres. Önizleme dönemi: siteler gerçek adreste ama Cloudflare Access kilidi arkasında (yalnız kullanıcı), `/destek` ve `/yasal` açık.
@@ -54,6 +54,8 @@ Karar: Resend ücretsiz (22 Ekim). Ücretsiz plan 1 alan adı verir; ikimize `mo
 - ✓ (Siz, 24 Aralık 2026: açıldı, onay e-postası denendi) 9. Authentication › Providers › Email › **Confirm email açık** — iki uygulamayı birden etkiler; App Review deneme hesapları önceden onaylı olmalı
 - (Claude) Şifremi unuttum akışı (ParentApp, ClinicApp; `parentapp://`, `clinicapp://`) — ekranlar var, 8. adımda denenir
 - (Siz, `akislar.md` 35, öneri 24 Aralık 2026) Markalı e-postalar: 7 Auth şablonu yapıştırılır, `invite-email`, `support`, `billing-webhook` (tek dosya `_tek-dosya/billing-webhook.ts`) yeniden yayınlanır; üyelik e-postaları secret `MEMBERSHIP_EMAILS` ile açılır (önce `test`, denenince `1`)
+- ✅ (Oguz yaptı, 26 Aralık 2026; `akislar.md` 35.6) Yıllık üyelik yenileme bilgisi, sırasıyla: 1) SQL `20261225180000_renewal_notice.sql`; 2) `billing-webhook` yeniden yayınlanır (tek dosya, Verify JWT kapalı; `MEMBERSHIP_EMAILS` eklenmez); 3) yeni Edge Function `renewal-notice` (`_tek-dosya/renewal-notice.ts`, **Verify JWT kapalı**); 4) secret `RENEWAL_EMAILS` = `1`
+- (Siz, `akislar.md` 33 ve 35.7, öneri 26 Aralık 2026; **yeni gizlilik metni yayımlandıktan sonra**) Kayıt onayı hatırlatması, sırasıyla: 1) SQL `20261226120000_signup_reminder.sql`; 2) yeni Edge Function `signup-reminder` (`supabase/functions/signup-reminder/index.ts`, **Verify JWT kapalı**); 3) secret `SIGNUP_REMINDERS` = `1`. Secret eklenene kadar e-posta gitmez, kayıt silinmez
 - (Siz) Apple Developer › Sign in with Apple for Email Communication: `moyoapp.com.tr` ve `noreply@moyoapp.com.tr` kayıtlı mı (e-postasını gizleyen kişiye ulaşması için; `akislar.md` 33)
 - (Claude) Hesap silindi e-postası (sonra)
 
@@ -141,7 +143,7 @@ D. Uygulamalar ve deneme
 - ✓ RLS + sızma testleri, anon kapalı, hız sınırları
 - (Siz) **Sızdırılmış şifre koruması** (24 Kasım 2026; tarayıcının "bu şifre bir veri ihlalinde bulundu" uyarısı üzerine): Supabase › Authentication › Sign In / Providers › Email: **Prevent use of leaked passwords** açık (Pro plan ister), **Minimum password length** 8, **Password requirements** "Letters and digits". Üç uygulamayı ve yönetim panelini birden etkiler (tek proje). Var olan hesaplar etkilenmez; zayıf şifreli hesap girişte uygulamadan "şifreni yenile" önerisi alır (`akislar.md` 28)
 - (Siz + Claude) Staging Supabase projesi
-- (Siz) Günlük yedek + PITR + bir geri yükleme denemesi
+- (Siz) Günlük yedek (Pro planla gelir) + bir geri yükleme denemesi (uydurma veriyle prova 28 Aralık 2026'da geçti: `yerel/yedekten-donme.md`); PITR lansmandan sonra değerlendirilir
 - (Claude) İzleme ve alarm (sunucu, Edge Function, webhook) — **yazıldı**: `ops_health` + Edge Function `health` + panel Sistem sağlığı + saatlik GitHub yoklaması (`.github/workflows/saglik.yml`); kalan: (Siz) SQL + `health` yayını, isteğe bağlı Sentry Uptime
 - (Siz) `PUSH_SECRET`
 - (Claude) Push anahtarı taşıma riski kapatılsın

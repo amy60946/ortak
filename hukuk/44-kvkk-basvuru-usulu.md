@@ -7,11 +7,12 @@
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`); 8. bölümün tablosundan çıkarıldı, özgün metin `hukuk/ek-ebeveyn-egitimi.md` (sürüm v1 kaldı).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): 7. bölümde tek çocuk profilinin silinmesi başvuruyla, 30 günde (T41); 8. bölüm tablosundan takip planı (Moyo Mercek'ten koddan çıktı).
 
 ## Kısaca
 
 - Kişisel verilerinizle ilgili her talebi bize iletebilirsiniz: bilgi almak, kopyasını istemek, düzeltmek, silmek, itiraz etmek, kimlere aktarıldığını öğrenmek, zararın giderilmesini istemek.
-- **En kolay yol:** uygulamanın içinden **KVKK başvurusu**: Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik, Moyo Mercek (ailelere dönük ekranlarda Moyo Uzman) uygulamasında Hesap › Yasal ve gizlilik. Hesabınıza bağlıdır; kimliğinizi ayrıca kanıtlamanız gerekmez.
+- **En kolay yol:** uygulamanın içinden **KVKK başvurusu**: Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik, Moyo Mercek uygulamasında Hesap › Yasal ve gizlilik. Hesabınıza bağlıdır; kimliğinizi ayrıca kanıtlamanız gerekmez.
 - Diğer yollar: `destek@moyoapp.com.tr` (kayıtlı e-posta adresinizden; konu satırına "KVKK başvurusu" yazın), `https://moyoapp.com.tr/destek` sayfasındaki destek formu (konu: "Kişisel veriler (KVKK)"), [ADRES] adresine imzalı dilekçe, KEP. Bu yollar uygulamayı açmadan da çalışır; hesabınızın silinmesini de bu yollarla isteyebilirsiniz.
 - En geç **30 gün** içinde, **ücretsiz** yanıt veririz.
 - Çocuğunuz adına veli olarak başvurabilirsiniz.
@@ -91,13 +92,13 @@ Amacımız verinizi başkasına vermemektir.
 - Moyo Oyun'da çocuğun ayrı bir hesabı yoktur; profilini veli Moyo Ebeveyn'de oluşturur. Çocuğun verisiyle ilgili talepleri veli yapar.
 - **Ailede kayıtlı ebeveynseniz:** Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik › KVKK başvurusu › "Kimin için?" › çocuğunuzu seçin. Ebeveyn hesabınız ve çocuğu eklerken verdiğiniz veli beyanı yeterlidir.
 - **Ailede kayıtlı olmayan veli ya da vasi iseniz:** `destek@moyoapp.com.tr` (konu: "KVKK başvurusu"), yazılı ya da KEP yoluyla başvurun ve velayet ya da vesayetinizi gösteren belgeyi ekleyin.
-- Çocuğun cihazının oyunla bağlantısını başvuru gerekmeden hemen kapatabilirsiniz: Moyo Ebeveyn › Aile › çocuk › Cihaz bağlantısını kaldır. Çocuğun profilinin ve ona bağlı verilerin (rutinler ve adımlar, mesajlar, oyun kaydı) silinmesini bu sayfadaki yollarla isteyebilirsiniz; ailenin tamamı için hesabınızı silmeniz yeterlidir.
+- Çocuğun cihazının oyunla bağlantısını başvuru gerekmeden hemen kapatabilirsiniz: Moyo Ebeveyn › Aile › çocuk › Cihaz bağlantısını kaldır. Çocuğun profilinin ve ona bağlı verilerin (rutinler ve adımlar, mesajlar, oyun kaydı) silinmesini bu sayfadaki yollarla isteyebilirsiniz (tek çocuk profilinin silinmesi başvuruyla istenir; 30 gün içinde sonuçlandırılır); ailenin tamamı için hesabınızı silmeniz yeterlidir.
 
 ## 8. Uzmanla ilgili kayıtlar: kime başvurursunuz?
 
 | Kayıt | Kime |
 |---|---|
-| Uzmanın birlikte çalıştığı aile hakkında girdiği kayıtlar (notlar, hedefler, değerlendirmeler, takip planı, hedef davranışlar, seans kayıtları) | Bu kayıtların veri sorumlusu uzman ya da kliniğidir; biz onun adına saklayan veri işleyeniz. Başvurunuzu uzmanınıza ya da kliniğine yapın. Bize gelirse kliniğe iletir ve size bildiririz; kliniğe teknik olarak yardım ederiz. |
+| Uzmanın birlikte çalıştığı aile hakkında girdiği kayıtlar (notlar, hedefler, değerlendirmeler, hedef davranışlar, seans kayıtları) | Bu kayıtların veri sorumlusu uzman ya da kliniğidir; biz onun adına saklayan veri işleyeniz. Başvurunuzu uzmanınıza ya da kliniğine yapın. Bize gelirse kliniğe iletir ve size bildiririz; kliniğe teknik olarak yardım ederiz. |
 | Uzmanla paylaşımı durdurmak | Başvuru gerekmez: Moyo Ebeveyn › Uzmanım |
 | Uzmanın sizi davet ederken girdiği bilgiler (adınız, e-postanız, çocuğun adı ve yaş grubu) | Davet kaydı kullanılmazsa en geç 3 gün, bağlanıp onaylanmazsa en geç 30 gün içinde kendiliğinden silinir. Daha önce silinmesini isterseniz bize yazın |
 | Uzmanın kendi hesabı (uzmanlar için) | Bize |

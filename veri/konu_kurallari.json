@@ -1,0 +1,630 @@
+{
+ "_doc": "Konu sınıflamasının kural sürümleri. Yazı sadeleştirilir (küçük harf, Türkçe harfsiz, noktalama boşluk); konunun puanı uyan kalıpların en yükseği, eksi puanlar düşülür. Yayındaki sürüm değiştirilmez, yeni no eklenir. SQL: python3 tools/konu_sql.py",
+ "versions": [
+  {
+   "kind": "routine",
+   "no": 1,
+   "title": "İlk kurallar",
+   "note": "Adda ilk uyan kalıp; ad bir şey söylemiyorsa simge.",
+   "icon_alone": true,
+   "library": false,
+   "rules": [
+    {
+     "t": "screen",
+     "p": 990,
+     "re": "\\m(ekran|tablet|televizyon|konsol)|telefonu (birak|kapat)|\\moyun(u|dan)? (konsol|suresi)|sure bitince"
+    },
+    {
+     "t": "care",
+     "p": 980,
+     "re": "\\mdis(ler|ini|i|lerini)?\\M.*(fircala|ip)|\\mdis fir|\\meller(ini|i)? yika|\\melini yika|yuzunu yika|\\mdus\\M|\\mdus al|\\mbanyo (yap|al)|\\msac(ini|larini)|deodorant|\\mtirnak|tuvalete|krem"
+    },
+    {
+     "t": "move",
+     "p": 970,
+     "re": "sinav cek|mekik|\\mspor|\\mkos(u|uya|mak)?\\M|yerinde kos|\\mesne|burpee|ziplama|\\mip atla|bisiklet|yuzme|havuz|yuruyus|yuruyuse|\\mtop yakala|disarida oyna|acik hava|\\mfutbol|basketbol|\\mdans"
+    },
+    {
+     "t": "homework",
+     "p": 960,
+     "re": "\\modev|\\mders|\\msinav|\\myazili|carpim|matematik|alfabe|sayilari yaz|harf|calisma sayfa|yeni bir dil|ezberle"
+    },
+    {
+     "t": "reading",
+     "p": 950,
+     "re": "\\mkitap|\\mkitab|\\moku(ma|mak)?\\M"
+    },
+    {
+     "t": "school",
+     "p": 940,
+     "re": "\\mokul|\\mcanta"
+    },
+    {
+     "t": "pet",
+     "p": 930,
+     "re": "\\mkopeg|\\mkopek|\\mkedi|evcil|\\mmama|cicek|\\mbitki"
+    },
+    {
+     "t": "tidy",
+     "p": 920,
+     "re": "\\modan|oyuncak|yatag(ini|i)? (topla|duzelt|yap)|calisma masa|esyalarini|ortalig|dolabini|ayakkabilarini yerine|kiyafetlerini (sepet|yerine|topla)"
+    },
+    {
+     "t": "chores",
+     "p": 910,
+     "re": "bulasik|camasir|\\mcop|supur|\\msofra|masa(yi|sini)? (kur|sil|topla)|market|temizl|\\mtoz|\\mcam(lari|i)\\M|araba|bahce|garaj|ev is|geri donusum|perde|havlu|posta kutu|tamir|carsaf|tuvalet kagid|mutfak|yemeg?i?n?i? (hazirla|yap)|yardim et"
+    },
+    {
+     "t": "dressing",
+     "p": 900,
+     "re": "giyin|ayakkabi|kiyafet|kravat|\\malarm|\\muyan|\\msabah|hazir ol|pijama"
+    },
+    {
+     "t": "food",
+     "p": 890,
+     "re": "yemeg|yemek|kahvalti|\\msu ic|bardak su|sebze|meyve|atistir|vitamin|\\milac|\\mogun|sandvic|tabag"
+    },
+    {
+     "t": "sleep",
+     "p": 880,
+     "re": "\\myatma|\\muyku|\\muyu|yatag|\\myat\\M|butun gece"
+    },
+    {
+     "t": "calm",
+     "p": 870,
+     "re": "nefes|meditasyon|sakin|duygu|\\mhisse|minnet|gunluk|gunlug|endise|olumlu|uzul|kork|mutlu|guzel sey"
+    },
+    {
+     "t": "plan",
+     "p": 860,
+     "re": "\\mplan|\\mhedef|\\mliste|kumbara|harclig|biriktir|takvim"
+    },
+    {
+     "t": "social",
+     "p": 850,
+     "re": "arkadas|kardes|\\manne|\\mbaba|\\maile|tesekkur|\\mlutfen|nazik|iltifat|selam|paylas|buyuk(ler|un)|\\mozur|\\miyilik|gulumse"
+    },
+    {
+     "t": "create",
+     "p": 840,
+     "re": "resim|resm|\\mciz|\\mboya|muzik|enstruman|piyano|gitar|yapboz|satranc|\\moyun|\\moyna|\\mfilm|\\mkart|\\mhikaye|lego"
+    }
+   ],
+   "icons": {
+    "screen": "📵 📱 🎮 📺",
+    "care": "🪥 🦷 🧼 🫧 🧴 💇 🛁 🚿 🩹",
+    "move": "🏃 💪 🏊 🚲 🏋️ 🤸 🏅 🏀 ⚽ ⚾ 🥾 🚶 🙆 🕺 💃",
+    "homework": "✏️ ➗ ✖️ 🔢 🔤 🔠 ✍️ 📚 📋",
+    "reading": "📖 📕",
+    "school": "🎒 🏫 🍱",
+    "pet": "🐕 🐾 🪴 🐈 🐟",
+    "tidy": "🧸 🗂️ 🛏️ 🧹",
+    "chores": "🍽️ 🧽 🧺 🗑️ 🚗 🌳 🍂 🍁 🧻 🪟 ♻️ 🍴 🙌 🔨 🏠 🧰 🛍️ 🛒 🧃 🪶 📬 🌱 👕 🍲 🥘 🙋 🔧",
+    "dressing": "👟 ⏰ 👔 ☀️ ☑️ 👚 🌅 🚪 🩳",
+    "food": "🥪 🥣 🍎 💧 🥕 🥗 🥦 💊 😋 🍳 🥄 👩‍🍳",
+    "sleep": "🌙 🛌 😴 🦉",
+    "calm": "🌬️ 🧘 😊 🌈 📓 📔 ✨ ⏸️ 💭 🫂 🦁 🙏",
+    "plan": "🎯 📅 🗓️ 🐷 💰 💼 ✅ 📆",
+    "social": "💌 🤗 🤝 👫 💬 🌼 👂 💖 📞 ✉️ 💐 💝 🌸 👋 😄 🤲 💛 🎈 🕊️ 👶 🎁 🧒 ✋ 🤫 ⏳ 🔉",
+    "create": "🎨 🖍️ 🧩 ♟️ 🎲 🎹 🎸 🎶 🖼️ 🃏 🍿 🎬 ✈️ 👾 📜 ✒️"
+   }
+  },
+  {
+   "kind": "routine",
+   "no": 2,
+   "title": "Puanlı kurallar",
+   "note": "Her konu puan toplar; iki konu yakınsa ya da iz zayıfsa \"Bilinmiyor\". Kendi hazır rutinlerimiz elle etiketlendi. Simge tek başına konu vermez, yalnız eşitliği bozar.",
+   "icon_alone": false,
+   "library": true,
+   "rules": [
+    {
+     "t": "screen",
+     "p": 3,
+     "re": "\\m(ekran|tablet|televizyon|tv\\M|konsol|playstation|xbox|bilgisayar|youtube)|\\mtelefon(u|unu)?\\M.*(birak|kapat|teslim|yok)|telefonu birak"
+    },
+    {
+     "t": "care",
+     "p": 3,
+     "re": "\\mdis(ler|lerini|ini|i|leri)?\\M|\\mdisci|\\mel(ler)?(ini|lerini|i)? (\\S+ )?yika|\\mel yika|\\myuz(unu|u)? (\\S+ )?yika|\\mdus(a|unu)?\\M|\\mbanyo\\M|\\msac(ini|larini|lari|i)?\\M|deodorant|\\mtirnak|\\mtuvalet|\\mcis(ini)?\\M|\\mkrem|\\mburnunu|\\milac|\\mvitamin|\\mhijyen"
+    },
+    {
+     "t": "care",
+     "p": -9,
+     "re": "tuvalet kagid|banyo cop"
+    },
+    {
+     "t": "move",
+     "p": 3,
+     "re": "\\msinav cek|\\msinav \\d|\\d+ sinav\\M|mekik|\\mspor|\\mkos(u|uya|mak|usu)?\\M|\\mesne|burpee|\\mzipla|\\mip atla|bisiklet|\\myuzme|\\myuz\\M|havuz|\\myuruyus|\\myuru\\M|\\mtop (yakala|oyna|sur)|futbol|basketbol|voleybol|\\mtenis|\\mdans|jimnastik|\\mmerdiven|\\mpaten|kaykay|scooter|hareket et|\\mdisari(da|ya)? (oyna|cik)|\\macik hava|\\mantrenman|\\myoga"
+    },
+    {
+     "t": "move",
+     "p": 1,
+     "re": "\\megzersiz|\\mhareket|\\mpark(a|ta)\\M"
+    },
+    {
+     "t": "homework",
+     "p": 3,
+     "re": "\\modev|\\mders(ini|lerini|ler|e|i|ine)?\\M|\\msinav(a|ina|lara)\\M|\\myazili(ya|si|sina)?\\M|carpim|matematik|alfabe|\\mhece|\\mharf|\\mtest (coz|kitab)|\\mtest\\M|calisma (sayfa|kagid)|fasikul|\\mezber|\\msayilari|yeni bir dil|ingilizce|\\metut|konu tekrar"
+    },
+    {
+     "t": "homework",
+     "p": -9,
+     "re": "\\mimza|canta|ders program|\\madres"
+    },
+    {
+     "t": "reading",
+     "p": 3,
+     "re": "\\moku(ma|mak|maya|sun|yor|yalim|masi|yup)?\\M|\\mkitap\\M|hikaye kitab|\\mdergi|\\mroman"
+    },
+    {
+     "t": "reading",
+     "p": -9,
+     "re": "canta|\\mpaylas"
+    },
+    {
+     "t": "school",
+     "p": 3,
+     "re": "\\mcanta|\\mforma(ni|si|sini|lar)?\\M|kalem(lik|ler|lerini| kutu)|\\mmatara|\\mimza|\\mbeslenme|\\mokul (yemeg|canta|esya|malzeme|kiyafet)|\\mokula (hazir|git|gotur|giy)|\\mdefter(ler)?(ini|i)? (kapla|etiket|hazir)|\\myarinin? (kiyafet|esya|hazir)|\\mservis|ders program|\\mkarne"
+    },
+    {
+     "t": "school",
+     "p": 1,
+     "re": "\\mokul"
+    },
+    {
+     "t": "pet",
+     "p": 6,
+     "re": "\\mkope[gk]|\\mkedi|evcil|\\mmama(si|sini)?\\M|\\mcicek\\S* (\\S+ )?(sula|su )|\\mbitki\\S* (\\S+ )?(sula|su )|\\msaksi|hamster|\\mkus(u|un|a|lar|larin|lara|un)\\M|\\mbalig|akvaryum|\\mtavsan|kaplumbaga|\\msula\\M|veteriner"
+    },
+    {
+     "t": "tidy",
+     "p": 3,
+     "re": "\\moda\\S* (\\S+ ){0,3}(topla|toplm|top|duzen|duzelt|temiz|perde)|oyuncak(lar|larini|lari|ini|i)?\\M.*(topla|kutu|yerine|duzen|kaldir|yerles)|oyun hamur|\\myatag(ini|i) (topla|duzelt|duzenle|yap)|calisma masa|\\mmasa(ni|sini) (topla|duzen)|\\mesya\\S* (\\S+ )?(topla|yerine|kaldir|duzen)|\\mortalig|\\mdolab|\\mcekmece|ayakkabi\\S* (yerine|diz|dolab|kaldir)|\\mkiyafet\\S* (kaldir|yerine|topla|as\\M|katla)|\\mmont(unu|u)? as\\M|\\mlego\\S* topla"
+    },
+    {
+     "t": "chores",
+     "p": 3,
+     "re": "bulasik|camasir|\\mcop(u|ler|leri|unu|e)?\\M|\\msupur|\\msofra(yi|si|nin)? (kur|topla|hazir|kaldir)|\\mmasa(yi|sini)? (kur|sil|hazir)|\\mmarket|\\mpazar (poset|alis)|\\mposet|alisveris|\\mtoz(unu|u|larini)?\\M|\\mcam(lari|i|lar)\\M|\\maraba|\\mbahce|\\mgaraj|\\mev is|geri donusum|\\mhavlu|posta kutu|\\mtamir|\\mcarsaf|tuvalet kagid|\\mmutfa|yemek (yap|hazir)|yemeg(i|ini) (hazir|yap)|\\mlavabo|temizlig|\\mkatla|\\msepet|\\mbalkon|\\monar|\\mutu\\M|cay hazir|(yemeg|yemek|kahvalti)\\S* sonra topla|\\mtabaklari"
+    },
+    {
+     "t": "chores",
+     "p": 2,
+     "re": "(banyo(yu)?|tuvaleti|evi) temizle|anne\\S* (\\S+ ){0,3}yardim"
+    },
+    {
+     "t": "chores",
+     "p": 1,
+     "re": "\\mtemizle|yardim et|yardima"
+    },
+    {
+     "t": "dressing",
+     "p": 3,
+     "re": "\\mgiyin|\\mgiy(sin|me|mek)?\\M|ustunu (degis|cikar)|\\mcorap|\\mayakkabi\\S* bagla|\\mkravat|\\malarm|\\muyan|\\mkalk(ma|sin)?\\M|\\msabah (hazir|rutin|kontrol|kalk)|\\mhazir ol|\\mpijama(ni|sini)\\M|\\mfermuar|\\mdugme"
+    },
+    {
+     "t": "food",
+     "p": 3,
+     "re": "\\mkahvalti(ni|sini|yi)?\\M|\\msu(yu|yunu)? ic|bardak su|litre su|\\msebze|\\mmeyve|atistir|\\mogun|sandvic|\\mtabag\\S* bitir|\\myeme(k|gi|gini|gin)\\M (\\S+ ){0,3}(ye|bitir|yesin|bak|dene)\\M|\\mtadina|\\msekerli|abur cubur|\\msut\\M|\\mcorba|\\mye\\M|\\myesin\\M"
+    },
+    {
+     "t": "sleep",
+     "p": 3,
+     "re": "\\myatma (saat|vakt|zaman)|\\myatmak\\M|yatmaya hazir|\\muyku|\\muyu(sun|ma|mak)?\\M|\\myat\\M|\\myataginda (uyu|yat)|yataga (git|gir)|\\myatakta|butun gece"
+    },
+    {
+     "t": "sleep",
+     "p": 2,
+     "re": "\\myatak\\M"
+    },
+    {
+     "t": "calm",
+     "p": 3,
+     "re": "\\mnefes|meditasyon|\\msakin|\\mduygu|\\mhisse|\\mminnet|\\mgunlu[kg]\\S* (yaz|tut|defter)|\\mgunlugune|\\mendise|\\molumlu|\\muzul|\\mkork|guzel seyi|sinirlen|kadar say|\\mofke|\\mgurur|\\mrahatla"
+    },
+    {
+     "t": "calm",
+     "p": 2,
+     "re": "\\mmutlu"
+    },
+    {
+     "t": "plan",
+     "p": 3,
+     "re": "\\mplan(i|ini|la|lama|ini)?\\M|\\mhedef\\S* (yaz|belirle|koy)|\\mliste\\S* (yap|hazir|yaz)|kumbara|harcli[kg]|\\mbiriktir|\\mbutce|\\mtakvim|\\majanda|\\mpara (ayir|birik|say)|\\mtl\\M|tasarruf"
+    },
+    {
+     "t": "social",
+     "p": 3,
+     "re": "anneanne|babaanne|\\mdede|\\mteyze|\\mamca|\\mkuzen|\\mmisafir|\\msaril|tesekkur|\\mlutfen|\\mnazik|iltifat|\\mselam|merhaba|gunaydin|\\mpaylas|\\mozur|\\miyilik|gulumse|\\msirayla|\\msirani|\\mmektup|hatrini|hatir sor|\\mkomsu|mesaj at|\\msohbet"
+    },
+    {
+     "t": "social",
+     "p": 2,
+     "re": "arkadas|kardes|\\maile"
+    },
+    {
+     "t": "create",
+     "p": 3,
+     "re": "\\mresim|\\mresmi|\\mcizim|\\mboya|enstruman|piyano|\\mgitar|\\mkeman|\\mflut|\\mdavul|puzzle|yapboz|satranc|hikaye (uydur|yaz)|\\mkukla|\\msarki|\\mmuzik|\\mel isi|origami|\\mkagittan|serbest oyun|\\mfikra|\\mfotograf|\\mtebesir|\\msiir|kutudan|tasarla|\\mkodlama|\\mmaket|\\mdeney"
+    },
+    {
+     "t": "create",
+     "p": 2,
+     "re": "\\mciz\\M"
+    }
+   ],
+   "icons": {
+    "screen": "📵 📱 🎮 📺",
+    "care": "🪥 🦷 🧼 🫧 🧴 💇 🛁 🚿 🩹",
+    "move": "🏃 💪 🏊 🚲 🏋️ 🤸 🏅 🏀 ⚽ ⚾ 🥾 🚶 🙆 🕺 💃",
+    "homework": "✏️ ➗ ✖️ 🔢 🔤 🔠 ✍️ 📚 📋",
+    "reading": "📖 📕",
+    "school": "🎒 🏫 🍱",
+    "pet": "🐕 🐾 🪴 🐈 🐟",
+    "tidy": "🧸 🗂️ 🛏️ 🧹",
+    "chores": "🍽️ 🧽 🧺 🗑️ 🚗 🌳 🍂 🍁 🧻 🪟 ♻️ 🍴 🙌 🔨 🏠 🧰 🛍️ 🛒 🧃 🪶 📬 🌱 👕 🍲 🥘 🙋 🔧",
+    "dressing": "👟 ⏰ 👔 ☀️ ☑️ 👚 🌅 🚪 🩳",
+    "food": "🥪 🥣 🍎 💧 🥕 🥗 🥦 💊 😋 🍳 🥄 👩‍🍳",
+    "sleep": "🌙 🛌 😴 🦉",
+    "calm": "🌬️ 🧘 😊 🌈 📓 📔 ✨ ⏸️ 💭 🫂 🦁 🙏",
+    "plan": "🎯 📅 🗓️ 🐷 💰 💼 ✅ 📆",
+    "social": "💌 🤗 🤝 👫 💬 🌼 👂 💖 📞 ✉️ 💐 💝 🌸 👋 😄 🤲 💛 🎈 🕊️ 👶 🎁 🧒 ✋ 🤫 ⏳ 🔉",
+    "create": "🎨 🖍️ 🧩 ♟️ 🎲 🎹 🎸 🎶 🖼️ 🃏 🍿 🎬 ✈️ 👾 📜 ✒️"
+   }
+  },
+  {
+   "kind": "routine",
+   "no": 3,
+   "title": "Geniş sözcük listesi",
+   "note": "2. sürümden daha çok adın konusunu bulur ama daha çok yanılır; bu yüzden taslakta kalır.",
+   "icon_alone": false,
+   "library": true,
+   "rules": [
+    {
+     "t": "screen",
+     "p": 3,
+     "re": "\\m(ekran|tablet|televizyon|tv\\M|konsol|playstation|xbox|bilgisayar|youtube)|\\mtelefon(u|unu)?\\M.*(birak|kapat|teslim|yok)|telefonu birak"
+    },
+    {
+     "t": "care",
+     "p": 3,
+     "re": "\\mdis(ler|lerini|ini|i|leri)?\\M|\\mdisci|\\mel(ler)?(ini|lerini|i)? (\\S+ )?yika|\\mel yika|\\myuz(unu|u)? (\\S+ )?yika|\\mdus(a|unu)?\\M|\\mbanyo\\M|\\msac(ini|larini|lari|i)?\\M|deodorant|\\mtirnak|\\mtuvalet|\\mcis(ini)?\\M|\\mkrem|\\mburnunu|\\milac|\\mvitamin|\\mhijyen"
+    },
+    {
+     "t": "care",
+     "p": -9,
+     "re": "tuvalet kagid|banyo cop"
+    },
+    {
+     "t": "move",
+     "p": 3,
+     "re": "\\msinav cek|\\msinav \\d|\\d+ sinav\\M|mekik|\\mspor|\\mkos(u|uya|mak|usu)?\\M|\\mesne|burpee|\\mzipla|\\mip atla|bisiklet|\\myuzme|\\myuz\\M|havuz|\\myuruyus|\\myuru\\M|\\mtop (yakala|oyna|sur)|futbol|basketbol|voleybol|\\mtenis|\\mdans|jimnastik|\\mmerdiven|\\mpaten|kaykay|scooter|hareket et|\\mdisari(da|ya)? (oyna|cik)|\\macik hava|\\mantrenman|\\myoga"
+    },
+    {
+     "t": "move",
+     "p": 1,
+     "re": "\\megzersiz|\\mhareket|\\mpark(a|ta)\\M"
+    },
+    {
+     "t": "homework",
+     "p": 3,
+     "re": "\\modev|\\mders(ini|lerini|ler|e|i|ine)?\\M|\\msinav(a|ina|lara)\\M|\\myazili(ya|si|sina)?\\M|carpim|matematik|alfabe|\\mhece|\\mharf|\\mtest (coz|kitab)|\\mtest\\M|calisma (sayfa|kagid)|fasikul|\\mezber|\\msayilari|yeni bir dil|ingilizce|\\metut|konu tekrar"
+    },
+    {
+     "t": "homework",
+     "p": -9,
+     "re": "\\mimza|canta|ders program|\\madres"
+    },
+    {
+     "t": "reading",
+     "p": 3,
+     "re": "\\moku(ma|mak|maya|sun|yor|yalim|masi|yup)?\\M|\\mkitap\\M|hikaye kitab|\\mdergi|\\mroman"
+    },
+    {
+     "t": "reading",
+     "p": -9,
+     "re": "canta|\\mpaylas"
+    },
+    {
+     "t": "school",
+     "p": 3,
+     "re": "\\mcanta|\\mforma(ni|si|sini|lar)?\\M|kalem(lik|ler|lerini| kutu)|\\mmatara|\\mimza|\\mbeslenme|\\mokul (yemeg|canta|esya|malzeme|kiyafet)|\\mokula (hazir|git|gotur|giy)|\\mdefter(ler)?(ini|i)? (kapla|etiket|hazir)|\\myarinin? (kiyafet|esya|hazir)|\\mservis|ders program|\\mkarne"
+    },
+    {
+     "t": "school",
+     "p": 1,
+     "re": "\\mokul"
+    },
+    {
+     "t": "pet",
+     "p": 6,
+     "re": "\\mkope[gk]|\\mkedi|evcil|\\mmama(si|sini)?\\M|\\mcicek\\S* (\\S+ )?(sula|su )|\\mbitki\\S* (\\S+ )?(sula|su )|\\msaksi|hamster|\\mkus(u|un|a|lar|larin|lara|un)\\M|\\mbalig|akvaryum|\\mtavsan|kaplumbaga|\\msula\\M|veteriner"
+    },
+    {
+     "t": "tidy",
+     "p": 3,
+     "re": "\\moda\\S* (\\S+ ){0,3}(topla|toplm|top|duzen|duzelt|temiz|perde)|oyuncak(lar|larini|lari|ini|i)?\\M.*(topla|kutu|yerine|duzen|kaldir|yerles)|oyun hamur|\\myatag(ini|i) (topla|duzelt|duzenle|yap)|calisma masa|\\mmasa(ni|sini) (topla|duzen)|\\mesya\\S* (\\S+ )?(topla|yerine|kaldir|duzen)|\\mortalig|\\mdolab|\\mcekmece|ayakkabi\\S* (yerine|diz|dolab|kaldir)|\\mkiyafet\\S* (kaldir|yerine|topla|as\\M|katla)|\\mmont(unu|u)? as\\M|\\mlego\\S* topla"
+    },
+    {
+     "t": "chores",
+     "p": 3,
+     "re": "bulasik|camasir|\\mcop(u|ler|leri|unu|e)?\\M|\\msupur|\\msofra(yi|si|nin)? (kur|topla|hazir|kaldir)|\\mmasa(yi|sini)? (kur|sil|hazir)|\\mmarket|\\mpazar (poset|alis)|\\mposet|alisveris|\\mtoz(unu|u|larini)?\\M|\\mcam(lari|i|lar)\\M|\\maraba|\\mbahce|\\mgaraj|\\mev is|geri donusum|\\mhavlu|posta kutu|\\mtamir|\\mcarsaf|tuvalet kagid|\\mmutfa|yemek (yap|hazir)|yemeg(i|ini) (hazir|yap)|\\mlavabo|temizlig|\\mkatla|\\msepet|\\mbalkon|\\monar|\\mutu\\M|cay hazir|(yemeg|yemek|kahvalti)\\S* sonra topla|\\mtabaklari"
+    },
+    {
+     "t": "chores",
+     "p": 2,
+     "re": "(banyo(yu)?|tuvaleti|evi) temizle|anne\\S* (\\S+ ){0,3}yardim"
+    },
+    {
+     "t": "chores",
+     "p": 1,
+     "re": "\\mtemizle|yardim et|yardima"
+    },
+    {
+     "t": "dressing",
+     "p": 3,
+     "re": "\\mgiyin|\\mgiy(sin|me|mek)?\\M|ustunu (degis|cikar)|\\mcorap|\\mayakkabi\\S* bagla|\\mkravat|\\malarm|\\muyan|\\mkalk(ma|sin)?\\M|\\msabah (hazir|rutin|kontrol|kalk)|\\mhazir ol|\\mpijama(ni|sini)\\M|\\mfermuar|\\mdugme"
+    },
+    {
+     "t": "food",
+     "p": 3,
+     "re": "\\mkahvalti(ni|sini|yi)?\\M|\\msu(yu|yunu)? ic|bardak su|litre su|\\msebze|\\mmeyve|atistir|\\mogun|sandvic|\\mtabag\\S* bitir|\\myeme(k|gi|gini|gin)\\M (\\S+ ){0,3}(ye|bitir|yesin|bak|dene)\\M|\\mtadina|\\msekerli|abur cubur|\\msut\\M|\\mcorba|\\mye\\M|\\myesin\\M"
+    },
+    {
+     "t": "sleep",
+     "p": 3,
+     "re": "\\myatma (saat|vakt|zaman)|\\myatmak\\M|yatmaya hazir|\\muyku|\\muyu(sun|ma|mak)?\\M|\\myat\\M|\\myataginda (uyu|yat)|yataga (git|gir)|\\myatakta|butun gece"
+    },
+    {
+     "t": "sleep",
+     "p": 2,
+     "re": "\\myatak\\M"
+    },
+    {
+     "t": "calm",
+     "p": 3,
+     "re": "\\mnefes|meditasyon|\\msakin|\\mduygu|\\mhisse|\\mminnet|\\mgunlu[kg]\\S* (yaz|tut|defter)|\\mgunlugune|\\mendise|\\molumlu|\\muzul|\\mkork|guzel seyi|sinirlen|kadar say|\\mofke|\\mgurur|\\mrahatla"
+    },
+    {
+     "t": "calm",
+     "p": 2,
+     "re": "\\mmutlu"
+    },
+    {
+     "t": "plan",
+     "p": 3,
+     "re": "\\mplan(i|ini|la|lama|ini)?\\M|\\mhedef\\S* (yaz|belirle|koy)|\\mliste\\S* (yap|hazir|yaz)|kumbara|harcli[kg]|\\mbiriktir|\\mbutce|\\mtakvim|\\majanda|\\mpara (ayir|birik|say)|\\mtl\\M|tasarruf"
+    },
+    {
+     "t": "social",
+     "p": 3,
+     "re": "anneanne|babaanne|\\mdede|\\mteyze|\\mamca|\\mkuzen|\\mmisafir|\\msaril|tesekkur|\\mlutfen|\\mnazik|iltifat|\\mselam|merhaba|gunaydin|\\mpaylas|\\mozur|\\miyilik|gulumse|\\msirayla|\\msirani|\\mmektup|hatrini|hatir sor|\\mkomsu|mesaj at|\\msohbet"
+    },
+    {
+     "t": "social",
+     "p": 2,
+     "re": "arkadas|kardes|\\maile"
+    },
+    {
+     "t": "create",
+     "p": 3,
+     "re": "\\mresim|\\mresmi|\\mcizim|\\mboya|enstruman|piyano|\\mgitar|\\mkeman|\\mflut|\\mdavul|puzzle|yapboz|satranc|hikaye (uydur|yaz)|\\mkukla|\\msarki|\\mmuzik|\\mel isi|origami|\\mkagittan|serbest oyun|\\mfikra|\\mfotograf|\\mtebesir|\\msiir|kutudan|tasarla|\\mkodlama|\\mmaket|\\mdeney"
+    },
+    {
+     "t": "create",
+     "p": 2,
+     "re": "\\mciz\\M"
+    },
+    {
+     "t": "screen",
+     "p": 3,
+     "re": "\\mcizgi film|\\mdijital|\\minternet|\\mipad|\\mvideo (izle|sure)|\\mnetflix|\\mfilm (izle|sure)|\\mkumanda|\\mroblox|\\mminecraft|\\moyun(u)? (sure|saat)"
+    },
+    {
+     "t": "screen",
+     "p": 2,
+     "re": "\\mtelefon(suz|la|dan|una)?\\M"
+    },
+    {
+     "t": "care",
+     "p": 3,
+     "re": "\\mdis(ler)?ini\\M|\\myikan|\\msampuan|\\mtara(k|gi)\\M|\\magzini|\\mkulak|\\mterli|\\mlosyon|\\mpeceteyle|\\mduslan|\\msac tara"
+    },
+    {
+     "t": "move",
+     "p": 3,
+     "re": "\\mvolta|\\mkulac|\\mbasket|\\mmac(a|i)?\\M|\\mtop(a|la|unu)?\\M (vur|oyna|sek)|\\mkarate|\\mtekvando|\\mjudo|\\mbale|\\mtrambolin|\\mhulahop|\\msek sek|\\mtirman|\\mjog|\\msalincak|\\mbahcede oyna|\\msokakta oyna|\\mtemiz hava|\\madim at|\\d+ adim"
+    },
+    {
+     "t": "homework",
+     "p": 3,
+     "re": "\\mdersine|\\mcalisma kitab|\\mdeneme (sinav|coz)|\\msoru coz|\\msoru\\M|\\mparagraf|\\mkelime (calis|ezber)|\\mfen bil|\\msosyal bil|\\mhayat bilgisi|\\mokuma yazma|\\mtoplama cikarma|\\mproblem coz|\\mproje odev|\\mbolme islem|\\mkesir"
+    },
+    {
+     "t": "reading",
+     "p": 3,
+     "re": "\\mkitab(i|ini|indan) (\\S+ ){0,2}(oku\\M|okusun|bitir)|\\msayfa oku|\\mmasal|\\mcizgi roman|\\mgazete"
+    },
+    {
+     "t": "school",
+     "p": 3,
+     "re": "\\mokul(un)? icin|\\mokul esya|\\msuluk|\\mkalem(tiras|leri)|\\msilgi|\\mokul servis|\\mokuldan gelince|\\modevlerini cantaya|\\mveli|\\mkitaplarini (hazirla|yerlestir)|\\mhazirlik cantasi|\\mogretmen"
+    },
+    {
+     "t": "pet",
+     "p": 6,
+     "re": "\\mhayvan(i|a|ina|imiz|larin|lari)?\\M (\\S+ )?(besle|bak|sev|su|mama)|\\mpati|\\mkafes|\\mtasma|\\mfidan|\\mtohum|\\mbitki(ye|lere|lerin)? bak|\\mcicek(lere|lerin)? bak|\\mtavuk|\\markadasim kopek"
+    },
+    {
+     "t": "tidy",
+     "p": 3,
+     "re": "\\modasini|\\mdaginik|\\mkutusuna|\\myorgan|\\myastik|\\myatak topla|\\myatagi topla|\\mkitaplig|\\mraf(i|lari|a)|\\moyuncak topla|\\mtoparla|\\moyuncak (kutu|sepet)|\\mterlik\\S* yerine|\\mcantani yerine|\\mmasani"
+    },
+    {
+     "t": "chores",
+     "p": 3,
+     "re": "\\msofra(yi)?\\M|\\mtabak|\\mbardak(lari|larini)|\\mcatal|\\msilme|\\mmoplama|\\mpaspas|\\mcop kutu|\\mdusler|\\mgeri donustur|\\mkapinin onu|\\mfaras|\\melektrik supur|\\mevi (topla|duzen|temizle)|\\mekmek al|\\mbakkal|\\myemek hazirl|\\mkurabiye|\\mkek yap|\\msalata yap"
+    },
+    {
+     "t": "dressing",
+     "p": 3,
+     "re": "\\mkiyafetini giy|\\muzerini (degis|giy)|\\mayakkabi(lar)?(ini|i)? giy|\\mbagcik|\\mpantolon|\\mtisort|\\mhirka|\\msapka|\\meldiven|\\mbere\\M|\\muyandirma|\\mhazirlan|\\mevden cik"
+    },
+    {
+     "t": "food",
+     "p": 3,
+     "re": "\\mkahvaltini|\\mkahvalti (yap|et)|\\msofrada|\\mogle yeme|\\maksam yeme|\\mara ogun|\\mbeslen|\\msu ic|\\msu (tuket|bardag)|\\mayran|\\myogurt|\\msaglikli (ye|bes|atis)|\\mlokma|\\mcigne|\\myavas ye|\\mkasik|\\mtuzlu|\\mcikolata|\\mseker yeme"
+    },
+    {
+     "t": "sleep",
+     "p": 3,
+     "re": "\\muyku saati|\\myatis|\\muykuya|\\mgece lamba|\\mogle uyku|\\merken yat|\\muyanmadan|\\muyutma|\\mkendi yatag|\\mninni|\\myatma rutin|\\mdinlenme"
+    },
+    {
+     "t": "calm",
+     "p": 3,
+     "re": "\\msinir|\\mhislerini|\\mic(ini)? dok|\\mustesinden|\\msabir|\\msabirli|\\mteneffus|\\mkaygi|\\mfarkindalik|\\msukur|\\molumsuz|\\mkendine guven|\\mcesaret|\\mkendini (sakin|ifade|anlat)|\\mmola ver|\\mderin"
+    },
+    {
+     "t": "plan",
+     "p": 3,
+     "re": "\\mprogram(i|ini|a)? (yap|hazir|yaz)|\\myapilacak|\\mprograma uy|\\mtakip ciz|\\mbirikim|\\mharcama|\\mhesap (tut|yap)|\\mzaman yonet|\\myarini hazir|\\moncelik"
+    },
+    {
+     "t": "social",
+     "p": 3,
+     "re": "\\mhala(yi|ni|na|m)?\\M (ara|sor)|\\mbuyuk(anne|baba)|\\mzarif|\\mrica|\\mkibar|\\mailece|\\maile (zaman|oyun|saat|toplan)|\\moyun arkadas|\\myardimlas|\\mempati|\\mhediye|\\mziyaret|\\mtebrik|\\mgorgu|\\mbayram|\\mgoruntulu ara|\\msirasini bekle"
+    },
+    {
+     "t": "create",
+     "p": 3,
+     "re": "\\mresmini|\\mboyama|\\mfirca ile|\\mhamur|\\mcizgi ciz|\\mlego|\\mblok(lar)?\\M|\\mkeman|\\msaz\\M|\\mbaglama\\M|\\menstruman|\\mritim|\\mbeste|\\mtiyatro|\\mdrama|\\mel becer|\\msulu boya|\\mhayal|\\mkes yapistir|\\myapistir|\\mkolaj|\\mbulmaca|\\mzeka oyun|\\mkutu oyun|\\moyun kur|\\morgu|\\mmandala"
+    }
+   ],
+   "icons": {
+    "screen": "📵 📱 🎮 📺",
+    "care": "🪥 🦷 🧼 🫧 🧴 💇 🛁 🚿 🩹",
+    "move": "🏃 💪 🏊 🚲 🏋️ 🤸 🏅 🏀 ⚽ ⚾ 🥾 🚶 🙆 🕺 💃",
+    "homework": "✏️ ➗ ✖️ 🔢 🔤 🔠 ✍️ 📚 📋",
+    "reading": "📖 📕",
+    "school": "🎒 🏫 🍱",
+    "pet": "🐕 🐾 🪴 🐈 🐟",
+    "tidy": "🧸 🗂️ 🛏️ 🧹",
+    "chores": "🍽️ 🧽 🧺 🗑️ 🚗 🌳 🍂 🍁 🧻 🪟 ♻️ 🍴 🙌 🔨 🏠 🧰 🛍️ 🛒 🧃 🪶 📬 🌱 👕 🍲 🥘 🙋 🔧",
+    "dressing": "👟 ⏰ 👔 ☀️ ☑️ 👚 🌅 🚪 🩳",
+    "food": "🥪 🥣 🍎 💧 🥕 🥗 🥦 💊 😋 🍳 🥄 👩‍🍳",
+    "sleep": "🌙 🛌 😴 🦉",
+    "calm": "🌬️ 🧘 😊 🌈 📓 📔 ✨ ⏸️ 💭 🫂 🦁 🙏",
+    "plan": "🎯 📅 🗓️ 🐷 💰 💼 ✅ 📆",
+    "social": "💌 🤗 🤝 👫 💬 🌼 👂 💖 📞 ✉️ 💐 💝 🌸 👋 😄 🤲 💛 🎈 🕊️ 👶 🎁 🧒 ✋ 🤫 ⏳ 🔉",
+    "create": "🎨 🖍️ 🧩 ♟️ 🎲 🎹 🎸 🎶 🖼️ 🃏 🍿 🎬 ✈️ 👾 📜 ✒️"
+   }
+  },
+  {
+   "kind": "behavior",
+   "no": 1,
+   "title": "Puanlı kurallar",
+   "note": "Olay (ekran, uyku, ödev) duygudan önce gelir; iki olay yakınsa \"Bilinmiyor\".",
+   "icon_alone": false,
+   "library": true,
+   "rules": [
+    {
+     "t": "b_habit",
+     "p": 6,
+     "re": "\\mtirnak|\\mtirnag|\\mparma\\S* (\\S+ ){0,2}(em|agz)|\\msac\\S* (yol|kopar)|\\memzik"
+    },
+    {
+     "t": "b_harm",
+     "p": 3,
+     "re": "\\mvur|\\misir|firlat|\\mtekme|\\mitti|\\mitme|\\mitip|\\mcarp|\\mtukur|tirmala|\\msac(ini|imi) cek|zarar|\\mkir(di|ma|mis)\\M|\\mcimdik|parcala|\\myirt|\\mdov(du|us)"
+    },
+    {
+     "t": "b_harm",
+     "p": -9,
+     "re": "\\mvurma(di|dan|yinca)|\\misirma(di|dan)|\\mtabag\\S* it"
+    },
+    {
+     "t": "b_screen",
+     "p": 4,
+     "re": "\\mekran|tablet|telefon|televizyon|\\mtv\\M|youtube|\\mkonsol|playstation|bilgisayar|cizgi film|\\mvideo|bolum daha|\\moyunu (birak|kapat)"
+    },
+    {
+     "t": "b_sleep",
+     "p": 4,
+     "re": "\\myat(mak|ma|maya|madi|agindan|agina|aga|iyor|mi|ti)|\\muyku|\\muyu"
+    },
+    {
+     "t": "b_homework",
+     "p": 4,
+     "re": "\\modev|\\mders(i|e|ini|ine)?\\M|\\mtest(i|ini)?\\M|\\myazi yaz|matematik"
+    },
+    {
+     "t": "b_food",
+     "p": 4,
+     "re": "\\myeme(k|g|di|ye|mis|den|m)|\\myemiyor|yiyece|\\msebze|\\mlokma|\\mtabag|beslenme|kahvalti|\\mcorba|yedir"
+    },
+    {
+     "t": "b_food",
+     "p": 3,
+     "re": "\\msofra"
+    },
+    {
+     "t": "b_social",
+     "p": 3,
+     "re": "\\mpaylas|\\msira(ya|sini|yi|da)?\\M|\\mkavga|arkadas|\\makran|kendi dedigi|oyuncag\\S* (\\S+ )?al(di|ma)\\M"
+    },
+    {
+     "t": "b_social",
+     "p": 1,
+     "re": "kardes"
+    },
+    {
+     "t": "b_calm",
+     "p": 3,
+     "re": "yardim iste|icine at|soylemiyor|bilmiyorum|\\mduygu|\\mpes et|sakinles|\\mcekin|uzulmus|istegini soz"
+    },
+    {
+     "t": "b_care",
+     "p": 4,
+     "re": "\\mdis(ler|ini|lerini|i)?\\M|tuvalet|\\maltina|\\mcis|\\mbanyo|\\mdus\\M|\\mel(ler)?ini yika|\\myuzunu|\\msac\\S* (yika|tara)|fircala"
+    },
+    {
+     "t": "b_talk",
+     "p": 3,
+     "re": "\\mbagir|\\mkaba\\M|\\mkufur|ters cevap|\\maptal|\\msalak|terbiyesiz|hakaret|\\malay et|sevmiyorum|kotu soz"
+    },
+    {
+     "t": "b_talk",
+     "p": -9,
+     "re": "\\mbagirma(dan|di)"
+    },
+    {
+     "t": "b_upset",
+     "p": 2,
+     "re": "\\mofke|\\mnobet|\\magla|\\mkriz|\\mtepin|\\msinir|\\mkiz(di|iyor|gin|ma|inca)\\M|vedalas|\\myere at|\\mcigli|\\msusma"
+    },
+    {
+     "t": "b_upset",
+     "p": -9,
+     "re": "\\maglama(dan|di)"
+    },
+    {
+     "t": "b_ready",
+     "p": 4,
+     "re": "\\mhazirlan|\\mgiyin|\\mgiyme|\\mgec kal|evden cik|\\mservis"
+    },
+    {
+     "t": "b_ready",
+     "p": 2,
+     "re": "\\moyalan"
+    },
+    {
+     "t": "b_rule",
+     "p": 2,
+     "re": "yonerge|soylenen|soz dinle|\\mdinlem|\\minat|\\mitiraz|\\mdiren|karsi gel|\\mkural|\\myapmam|duymazdan|\\mgelmedi|dedikce|gitmek istemedi|\\mkacti\\M|elinden kac"
+    }
+   ],
+   "icons": {}
+  }
+ ]
+}

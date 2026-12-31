@@ -1,10 +1,10 @@
-# Supabase Auth e-posta şablonları (Moyo ve Moyo Mercek)
+# Supabase Auth e-posta şablonları (Leikki ve Leikki Uzman)
 
 **Elle düzenlenmez:** metin `tools/eposta/uret.mjs`, görünüm `supabase/functions/_marka/marka.ts`. Üretim:
 `node --experimental-strip-types tools/eposta/uret.mjs`. Kurallar `sozlesme/akislar.md` 35 (marka) ve 30 (bağlantı).
 
-Supabase projesi tek olduğu için şablon da tektir; simge, ad ve bağlantı dönüş adresine, o yoksa hesabın türüne göre Moyo ya da
-Moyo Mercek olur. Gönderen adı iki uygulamada da "Moyo" <noreply@moyoapp.com.tr> (Resend SMTP). Hitap "sen".
+Supabase projesi tek olduğu için şablon da tektir; simge, ad ve bağlantı dönüş adresine, o yoksa hesabın türüne göre Leikki ya da
+Leikki Uzman olur. Gönderen adı iki uygulamada da "Leikki" <noreply@leikki.com.tr> (Resend SMTP). Hitap "sen".
 
 Yapıştırma: Supabase → **Authentication → Emails → Templates** → şablonu seç → **Subject** kutusuna konu, **Message body**
 kutusuna dosyanın tamamı → **Save changes**.

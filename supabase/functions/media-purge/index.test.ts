@@ -34,6 +34,23 @@ test('silinemeyen 100 dosya sonrakini bekletmez', async () => {
   assert.deepEqual(d.gone, ['abc:s']);
 });
 
+test('kuyruktan düşürme yanıtı kaybolursa dosya ikinci kez silinmez', async () => {
+  const d = fake(many(2)); let n = 0; const done = d.done;
+  d.done = async (ids) => { if (!n++) { await done(ids); throw new Error('yanıt kayboldu'); } };
+  assert.deepEqual(await purge(d), { removed: 2, failed: 0 });
+  assert.equal(d.gone.length, 2);
+});
+
+test('hep silinemeyen on dosya arkadakini sonsuza dek bekletmez', async () => {
+  const q = many(11); let sildi = 0;
+  for (let tur = 0; tur < 200 && !sildi; tur++) {
+    const d = fake([...q]);
+    d.remove = async (_b, p) => { if (p.some((x) => x !== 'f/10')) throw new Error('x'); sildi++; };
+    await purge(d);
+  }
+  assert.equal(sildi, 1);
+});
+
 test('anahtarsız, yanlış anahtarlı ya da anahtarı ayarlanmamış çağrı hiçbir şey yapmaz', async () => {
   const never = async () => { throw new Error('çağrılmamalı'); };
   const post = (h: Record<string, string> = {}) => new Request('https://x.test/', { method: 'POST', headers: h });
@@ -50,4 +67,11 @@ test('silme hatası 502, kuyruk okunamazsa 500', async () => {
   assert.equal((await handle(req(), SECRET, async () => fake(many(1), ['mail']))).status, 502);
   assert.equal((await handle(req(), SECRET, async () => ({ ...fake([]), take: async () => { throw new Error('take'); } }))).status, 500);
   assert.equal((await handle(req(), SECRET, async () => fake(many(1)))).status, 200);
+});
+
+test('aynı gruptaki tek bozuk dosya ötekileri kuyrukta tutmaz', async () => {
+  const d = fake(many(100));
+  const remove = d.remove; d.remove = async (b, p) => { if (p.includes('f/7')) throw new Error('x'); return remove(b, p); };
+  assert.deepEqual(await purge(d), { removed: 99, failed: 1 });
+  assert.deepEqual(d.rows.map((r) => r.path), ['f/7']);
 });
