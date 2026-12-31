@@ -10,10 +10,10 @@ const get = (x: Record<string, unknown> = {}) => membershipMail(ev(x), NOW)!;
 
 test('başlangıç: plan, dönem, gerçek tutar, yenileme günü, iptal yolu, makbuz notu; marka üstte', () => {
   const m = get();
-  assert.equal(m.subject, 'Moyo Mercek Pro üyeliğin başladı');
-  for (const s of ['Plan: Moyo Mercek Pro', 'Dönem: Aylık', 'Tutar: 1.199,99 TL / ay', 'Sonraki yenileme: 24 Ocak 2027', 'Ayarlar\u00A0›\u00A0adın\u00A0›\u00A0Abonelikler',
+  assert.equal(m.subject, 'Leikki Uzman Pro üyeliğin başladı');
+  for (const s of ['Plan: Leikki Uzman Pro', 'Dönem: Aylık', 'Tutar: 1.199,99 TL / ay', 'Sonraki yenileme: 24 Ocak 2027', 'Ayarlar\u00A0›\u00A0adın\u00A0›\u00A0Abonelikler',
     'https://apps.apple.com/account/subscriptions', 'makbuz ya da fatura değildir']) assert.ok(m.text.includes(s), s);
-  assert.ok(m.html.includes('https://mercek.moyoapp.com.tr/assets/icon.png') && m.html.includes('>Moyo Mercek</td>'));
+  assert.ok(m.html.includes('https://leikki.com.tr/uzman/assets/icon.png') && m.html.includes('>Leikki Uzman</td>'));
 });
 
 test('tutar yoksa ya da sıfırsa satır yok (fiyat tahmin edilmez)', () => {
@@ -22,7 +22,7 @@ test('tutar yoksa ya da sıfırsa satır yok (fiyat tahmin edilmez)', () => {
 
 test('Klinik yıllık, Google Play (temel plan ekiyle)', () => {
   const m = get({ product_id: 'com.clinicapp.uzman.clinic.yearly:yillik', store: 'PLAY_STORE', price_in_purchased_currency: 39999.99 });
-  for (const s of ['Moyo Mercek Klinik', 'Yıllık', '39.999,99 TL / yıl', 'https://play.google.com/store/account/subscriptions']) assert.ok(m.text.includes(s), s);
+  for (const s of ['Leikki Uzman Klinik', 'Yıllık', '39.999,99 TL / yıl', 'https://play.google.com/store/account/subscriptions']) assert.ok(m.text.includes(s), s);
   assert.ok(!m.text.includes('App Store'));
 });
 
@@ -50,7 +50,7 @@ test('ödeme sorunu: ek süre varsa son gün; kart bilgisi istenmez', () => {
   assert.ok(!get({ type: 'BILLING_ISSUE', grace_period_expiration_at_ms: null }).text.includes('son gün'));
 });
 
-test('Moyo (ebeveyn) ürünü, bilinmeyen ürün ve mağaza dışı kaynakta e-posta yok', () => {
+test('Leikki (ebeveyn) ürünü, bilinmeyen ürün ve mağaza dışı kaynakta e-posta yok', () => {
   assert.equal(membershipMail(ev({ product_id: 'parentapp.premium.monthly' }), NOW), null);
   assert.equal(membershipMail(ev({ product_id: 'x' }), NOW), null);
   assert.equal(membershipMail(ev({ store: 'PROMOTIONAL' }), NOW), null);
@@ -61,11 +61,11 @@ test('anahtar: boşken kapalı; "1" yalnız gerçek; "test" deneme de', () => {
     [false, true, false, true, false]);
 });
 
-test('Resend isteği: gönderen adı Moyo Mercek, yanıt destek@, aynı olayda aynı anahtar', () => {
-  const o = { to: 'uzman@example.com', mailFrom: 'davet@moyoapp.com.tr', eventId: 'E1', key: 'k' };
+test('Resend isteği: gönderen adı Leikki Uzman, yanıt destek@, aynı olayda aynı anahtar', () => {
+  const o = { to: 'uzman@example.com', mailFrom: 'davet@leikki.com.tr', eventId: 'E1', key: 'k' };
   const r = mailRequest(get(), o);
-  assert.equal(r.body.from, 'Moyo Mercek <noreply@moyoapp.com.tr>');
-  assert.equal(r.body.reply_to, 'destek@moyoapp.com.tr');
+  assert.equal(r.body.from, 'Leikki Uzman <noreply@leikki.com.tr>');
+  assert.equal(r.body.reply_to, 'destek@leikki.com.tr');
   assert.equal(r.headers['Idempotency-Key'], 'uyelik-E1');
   assert.deepEqual(mailRequest(get(), o), r);
 });

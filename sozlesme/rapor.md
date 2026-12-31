@@ -79,10 +79,10 @@ Yer:
 | sıklık | Haftadaki olayların `count` toplamı (boş `count` = 1) | — |
 | yalnız ABC | Haftadaki olay sayısı | — |
 | süre | Haftadaki olayların `duration_min` ortancası (dakika) | Haftadaki olay sayısı |
-| birden çok tür | Öncelik: sıklık > süre > ABC; öteki türün değeri Ayrıntı'da | — |
+| birden çok tür | Öncelik: sıklık > ABC > süre (28 Aralık 2026; önce sıklık > süre > ABC). Süre yalnız tek başına seçiliyse ana değerdir; öteki durumda Ayrıntı'dadır. Neden: olay sayısı her türde vardır, sonradan süre eklenen davranışın grafiği geçmişini kaybetmez | Süre seçiliyse süre ortancası |
 
 - Olay sayıları (zaman dağılımı, strateji, tepki) satır başınadır; `count` yalnız sıklık dizisinde kullanılır.
-- **Rutin onay oranı** havuzlu hesaplanır: Σ onaylanan adım-gün ÷ Σ planlanan adım-gün.
+- **Rutin onay oranı** havuzlu hesaplanır: Σ onaylanan adım-gün ÷ Σ planlanan adım-gün. Kayıtsız hafta orana girmez (§18 madde 15).
   - Adım-gün, `occursOn(adım, gün)` doğru olan, çocuğa atanmış her adım ve gündür.
   - Onaylanan, o günün `completions.status = 'approved'` satırıdır. İncelemesiz adımda "Yaptım" doğrudan `approved` olur.
   - Haftalık oran aynı formülle hafta içinde hesaplanır. Dönem oranı haftalık oranların ortalaması değildir.
@@ -265,7 +265,7 @@ Her satır bir etiket ve karşısında kısa bir listedir; satır yalnız içeri
 | Etiket | Ne girer | Biçim |
 |---|---|---|
 | **Olumlu** | Sonucu olumlu hedef davranışlar (R2, yoksa R2a; R4 olumsuz olan girmez) ve onay oranı artan rutinler (R7 dönem karşılaştırması) | Adlar virgülle. Rutinde arada azalma olduysa not: "({h1}.–{h2}. haftalarda azaldı, yeniden artıyor)" |
-| **Olumsuz** | R4 olumsuz hedef davranış: "({k}. haftadan beri artıyor / azalıyor)", başlangıç haftası yoksa "(başlangıç aralığının üstünde / altında)" · R2 ya da R2a olumsuz hedef davranış: "(daha sık kaydedildi / daha uzun sürdü)" · onay oranı azalan rutin: "(onay azaldı)" · son haftaya kadar süren azalma (R7): "(onay son haftalarda azalıyor)" · "Gerileyen" adım ve en az 10 puan düşen "Desteğe ihtiyaç duyan" adım: "{adım} adımı" | Ad + parantez içinde kısa not |
+| **Olumsuz** | R4 olumsuz hedef davranış: "({k}. haftadan beri başlangıç aralığının üstünde / altında)" (28 Aralık 2026; "artıyor" yazılmaz, aralığın üstünde kalırken düşüyor olabilir), başlangıç haftası yoksa "(başlangıç aralığının üstünde / altında)" · R2 ya da R2a olumsuz hedef davranış: "(daha sık kaydedildi / daha uzun sürdü)" · onay oranı azalan rutin: "(onay azaldı)" · son haftaya kadar süren azalma (R7): "(onay son haftalarda azalıyor)" · "Gerileyen" adım ve en az 10 puan düşen "Desteğe ihtiyaç duyan" adım: "{adım} adımı" | Ad + parantez içinde kısa not |
 | **Değişmedi** | Belirgin değişim olmayan hedef davranışlar ve 10 puandan az değişen "Desteğe ihtiyaç duyan" adımlar ("{adım} adımı") | Adlar virgülle |
 | **Kayıt az** | Karşılaştırma için kaydı yetmeyen hedef davranışlar; eksik kayıt haftası ≥ N/2 ise sonuna "Haftaların yarısından çoğunda kayıt az; değerlendirmeler temkinli okunmalı." | Yalnız böyle bir durum varsa |
 | **Örüntü** | R10 yoğunlaşma: "Olaylar en çok {küme} {bölüm}." · R11 "genelin üzerinde" stratejisi: ""{strateji}" olumlu tepkiyle genelden daha sık birlikte görüldü." | Hangisi varsa; ikisi de yoksa satır yok |
@@ -601,6 +601,8 @@ Başlık "SOR · bu seansta". §4.3'ün seçtiği kartların **soru** cümleleri
 
 Konular aşağıdaki öncelikle seçilir; aynı davranış ya da adım tek konu olur.
 
+Davranışın izlenmesi önceki dönemin ilk gününden sonra başladıysa karşılaştırma yapılmaz ("az veri"; HD1 ile aynı kural, §13.5): izlenmeyen gün 0 olay değildir. Rutinin oranına dönemde en az bir gün planlı olan her adım girer. Yalnız "Bugün olmadı" işaretlenen dönem boş sayılmaz. (27 Aralık 2026)
+
 | Öncelik | Tür | Koşul | Soru şablonu | Seanstan sonra |
 |---|---|---|---|---|
 | 1 | Hedef davranış | H1 olumsuz (dönemde) ya da R1'de R4 olumsuz | "Son haftalarda "{davranış}" öncesinde evde ne değişti?" | ABC yoksa "bu davranış için ABC kaydını açın.", varsa "tetikleyiciyi aileyle birlikte yazın." |
@@ -624,8 +626,8 @@ Sütunlar: Ölçüm · Son {N} gün · Önceki {N} gün · Yön.
 | Ölçü | "Arttı / azaldı" için | "Az veri" |
 |---|---|---|
 | Oran | Fark ≥ 5 puan | Planlı gün < 5 |
-| Sayı | Fark ≥ %20 | İki dönemin toplamı 10'dan az; yön yazılmaz |
-| Süre ortancası | Fark ≥ %20 | Her dönemde en az 3 olay yoksa |
+| Sayı (sıklık, ABC) | Fark ≥ %30 ve iki yönlü binom testi p < 0,05 (§13.5 ile aynı kural) | İki dönemin toplamı 10'dan az; yön yazılmaz |
+| Süre: olay başına ortalama | Fark ≥ %30 (§13.5 ile aynı kural) | Her dönemde süresi yazılmış en az 3 olay yoksa |
 
 Oran ≥ %80 ve değişmedi ise etiket "= Değişmedi, yüksek" olur. Tablonun altında dipnot yön eşiklerini yazar.
 
@@ -957,6 +959,8 @@ Kaynak: clinic-app `docs/arastirma/rapor-kisa-donem-2026-12.md` (üç tur + "İl
 - **Varsayılan:** verisi en az 28 gün olan bir konu varsa 12 hafta, yoksa gün.
 - Bütün konular 4 haftadan gençken hafta çipleri soluk görünür; dokununca not: "Haftalık görünüm 4 haftalık veriyle açılır · {n} gün kaldı."
 - **Gün görünümü** yalnız verisi 4 haftadan az olan konuları listeler. Uzun izlenen danışanda bu kısmi görünümde bölüm 3, 4, 4b ve "Aileye gönder" yoktur; Yazdır ekrandakini basar.
+- **Gün görünümünden aileye rapor gönderilmez (27 Aralık 2026, hata düzeltmesi):** bütün konular yeniyken de. Aileye giden içerik haftalıktır ve geçen pazarda biter; uzmanın önizlemede gördüğü son günler rapora girmiyordu. Düğmenin yerinde "Aileye rapor en az 4 haftalık kayıtla gider · {n} gün kaldı." yazar.
+- **Bu hafta başlayan konu** gün görünümünde ve bütün konuları yeni olan raporda düne kadarki kayıtlarıyla görünür (önce "bu dönemde kayıt yok" yazıyordu).
 - Seçilen dönem veriden uzunsa haftalar veriyle sınırlanır (en az 4) ve not yazılır: "Veri {n} hafta: grafikler yalnız veri olan haftaları gösterir."
 - İleride (bugün yok): haftalık verisi olan bir konuyu gün gün açmak; Özet'te "Şimdi | Trend" (4 haftalık kayan onay oranı, en az 5 hafta veri, adı "onay oranı seyri", puan değildir); rutinleri plan türüne göre gruplamak.
 
@@ -993,6 +997,7 @@ Kaynak: clinic-app `docs/arastirma/rapor-kisa-donem-2026-12.md` (üç tur + "İl
 - **Raporda da HD1 sütunu (kullanıcı kararı 21 Aralık 2026, "B"; ekran ve Yazdır):** bölüm 1'de hedef davranışın günlük grafiği (gün görünümü ve haftalık görünümde haftalık değeri 2'den az olan davranış) çizgi değil, bu maddedeki gün sütunudur. Grafiğin altındaki sayım satırı (§13.6) kalır; sütunlardan yön rengi ya da etiket üretilmez (etiket yalnız yukarıdaki 28 gün kuralıyla).
   - **15–27 günlük konu:** sütunlar iki satıra bölünür: üstte "Önceki {n} gün" (izlemenin başladığı günden son 14 günün öncesine kadar), altta "Son 14 gün" (+ kesikli bugün). Böylece izlemenin bütün günleri görünür. Karşılaştırma etiketi yok (iki tam 14 günlük dönem 28 gün ister); 28. günde rapor haftalık görünüme geçer. Sayım satırı son 14 günü sayar ve bunu yazar.
   - 14 gün ve altı: tek satır (son 14 gün ya da izlemenin başladığı günden).
+  - **Gün sütunu ve günlük rutin çizgisi yalnız uzmanda (27 Aralık 2026, düzeltme):** aile görünümü ve aile baskısı aileye giden veriyle aynı haftalık grafiği çizer.
   - Aileye giden içerik (v1 / v2) değişmez. Rutin tarafı (§13.3 G1 gün şeridi) aynı iki satır kuralını izler.
 
 ### 13.6 Kısa görünümün öteki bölümleri ve ham kayıt kuralı
@@ -1150,3 +1155,42 @@ Yön hedef davranışta §2.4'ten: azaltılacakta "en çok", artırılacakta "en
 - **Gitmez:** strateji bölümü (az olayda %0 ya da %100 yanıltır) ve cümlesi olmayan zaman bölümü. Aile baskısında "az veri" etiketi de yoktur.
 - **Moyo bölümleri başlığından tanır (v2, rapor sayfası ve baskısı).** Şu başlıklar Mercek'te (`trendShare.ts`) değişirse aynı işte Moyo da (`reportLayout.ts`) değişir: "Kısaca", "Uzmanınızın notu", "Uzmanınızın yorumu", "Kaydı olmayan hedef davranışlar", "Rutin adımları", "Haftalık tamamlama oranı", "Adımlar" ile başlayanlar ve içinde "strateji" geçenler. Tanınmayan bölüm kaybolmaz, "Diğer bilgiler" altında kalır; "Zaman dağılımı" bugün oradadır.
 - **Sıra:** davranışın cümlesi (`text`, başlığı davranışın adı) kendi grafiğinin (`series`) hemen önünde gönderilir. Moyo ikisini bu sırayla eşler ve grafiği üste alır.
+
+## 18. Hesap ve metin düzeltmeleri (28 Aralık 2026; kullanıcının kontrol turu isteği, inceleme Astra 6.3, geliştirme Moyo Mercek; yukarıdaki şablonların önüne geçer)
+
+Yeni veri ve yeni ekran yoktur; aileye giden içeriğin biçimi ve bölüm adları değişmez. Testler clinic-app `tests/periodCompare`, `trendAstra`, `newTopics`, `routineInsights`.
+
+1. **İki dönem karşılaştırması tek kuraldır:** hedef davranış kartı (§13.5), Davranış menüsündeki hap ve seans hazırlığı (§4.4 H1) aynı işlevi kullanır (`src/lib/periodCompare.ts`). Karar yuvarlanmamış değerle verilir, ekrana yuvarlanmış değer yazılır.
+2. **Eşikte duran fark sayılır:** "≥ 5 puan", "≥ %80" gibi eşikler ondalık hesabın küçük hatasından etkilenmez (11 / 20 → 13 / 20 tam 10 puandır).
+3. **Kısa görünümde bütün sayımlar aynı aralıktandır:** rozet, Ayrıntı ve adım satırları izlemenin başından düne kadar sayar.
+4. **Sıklık türünde olay sayısı toplamdır:** ebeveynin yazdığı sayıların toplamı yazılır, kayıt sayısı farklıysa ayrıca söylenir ("8 olay, 2 kayıtta").
+5. **Strateji önerisi yalnız adı yazılan stratejiye verilir:** "Strateji yazılmadı" ve "Diğer (listede yok)" grupları için "sürdürmeyi konuşun" denmez.
+6. **R15 davranışın yönünü bilir:** azaltılacak davranışta olayların azı, artırılacak davranışta çoğu adımın onaylandığı akşamlardaysa "adımı sürdürün" denir. Onaysız gün için "uygulanmadı" yazılmaz (ebeveyn işaretlememiş olabilir).
+7. **"Çoğu" yalnız yarıdan fazlaysa** yazılır; değilse sayı ya da "en çok". "Haftaların yarısından çoğunda kayıt az" tam yarıda "yarısında" olur.
+8. **Artırılacak davranış aile metninde "zorlanma" değildir:** "Kayıtlar en çok …".
+9. **Süre değişmediyse** aile metni olay sayısına bakmaz: "Süresi haftadan haftaya benzer kaldı."
+10. **Grafiğin ilk haftaları boşsa** metin ve gri bant "ilk 4 kayıtlı hafta" der.
+11. **Eylem planı:** tek adımın ve verisi az tek davranışın satırı o konunun sayısal hedefine bağlanır; birden çok davranışı birleştiren satır hiçbirinin hedefini taşımaz.
+12. **Rutin analizi:** tek adıma yazılan öneri o adımın kendi "Yapamam" nedeninden gelir. Dört kartın veri süresi aynıysa etiket yalnız başlıktadır.
+13. **Grafik:** müdahale adı çizginin sağında, uygulandığı dönemin üstündedir (sağda yer yoksa solda, okla); önceki dönemin adı kendi bölümünün ortasındadır. Açıklama satırlarının her birinin başında grafikteki işaret durur. HD1 birimi sürede "ort. · 14 gün"; bugünün kesikli kutusu alçaktır.
+14. **Ekran okuyucu** bugünün rutin yüzdesini okumaz (gün bitmeden oran yanıltır).
+15. **Kayıtsız hafta (Oguz kararı, 28 Aralık 2026):** ebeveynin hiç işlem yapmadığı bitmiş hafta (pazartesi–pazar) rutinde de "kayıt yok"tur, onay oranının ne payına ne paydasına girer. İşlem §2.3'teki gibidir; o haftanın adımlarına sonradan verilen onay ya da ret de haftayı kayıtlı yapar, çocuğun yalnız kendi işareti yapmaz. Süren hafta kayıtsız sayılmaz. İşlem yapılan haftada onaysız gün paydada kalır. Kural rapor, aile sürümü, rutin kartı, rutin analizi, Hazırlık, ilerleme notu ve sayısal hedeflerde aynıdır; bütün dönem kayıtsızsa oran yerine "Kayıt yok" yazar. Ayrıntı'da kayıtsız hafta sayısı verilir.
+
+## 19. Rapor dili: ilk kayıtlar, karar uzmanda (Oguz'un kararı 28 Aralık 2026; yukarıdaki şablonların önüne geçer; clinic-app `claude/mercek-guvenlik`, yayın ayrı onay ister)
+
+İlke: rapor ölçüleni ve sorulacak soruyu yazar; müdahale kararını uzman verir. Gerekçe ve karşılaştırma clinic-app `docs/arastirma/rapor-literatur-2026-12.md` §7. Aile sürümünün metni değişmedi.
+
+| Yer | Önceki | Yeni |
+|---|---|---|
+| Veri süresi etiketi, eğilimden kısa veri | "İlk izlenim · n hafta", "Erken sinyal · n hafta", "Ön bulgu · son N gün" | "İlk kayıtlar · n hafta" (bu hafta başladıysa "İlk kayıtlar · bu hafta"), "İlk kayıtlar · son N gün"; "Eğilim · n hafta" aynı |
+| Kısa veri Bulgu cümlesi (§13 dahil) | "İlk izlenim: …", "Erken sinyal (ön bulgu): …" | "İlk kayıtlar: …" (cümlenin kalanı aynı) |
+| Öneri: R2 ya da R2a olumlu | "Müdahaleyi sürdürün.", "Bugünkü yaklaşımı sürdürün." | Ebeveyn kaydı açıkken "Kayıt aynı biçimde sürsün; düzeyin korunup korunmadığına sonraki raporda bakın."; kapalıyken "Düzeyin korunup korunmadığını görmek için ebeveyn kaydını açın." |
+| Aynı satır, değişim ölçütü karşılanmadıysa | "… sürdürün; değişimin oturduğunu görmek için kaydı 2–3 hafta daha izleyin." | "Kayıt aynı biçimde sürsün; 2–3 hafta sonra yeniden karşılaştırın."; kapalıyken "Değişimin sürüp sürmediğini görmek için ebeveyn kaydını açın." |
+| R15 eşleşmesi | "{adım} adımını sürdürün. Son 4 haftada olayların çoğu adımın …" | "Son 4 haftada olayların çoğu {adım} adımının …" |
+| Veri kiti | "Sıradaki odak {durum} durumu olsun: … bir strateji belirleyin." | "Olumlu tepki payı en düşük durum {durum}…; bu durumda ne yapıldığını seansta aileyle konuşun." |
+| Olumsuz, işaret yok | "… sürerse seansta bir müdahale belirleyin." | "… sürerse planı seansta gözden geçirin." |
+| Strateji | "{strateji} stratejisini sürdürmeyi konuşun." | "{strateji} stratejisini aileyle gözden geçirin." |
+| Özet › Seansta (yalnız olumlu konu varken) | "… için bugünkü yaklaşımı sürdürmeyi konuşun." | "… için evde neyin işe yaradığını sorun." |
+| Eylem planı (§14) | "müdahaleyi belirleyin ya da değiştirin", "Adımı küçültün … birini seçin", "… sürdürün" | "planı seansta gözden geçirin", "Adımı küçültmeyi … aileyle konuşun", "Kayıt aynı biçimde sürsün." |
+
+"Kanıt düzeyi" yalnız bu belgedeki kural adıdır; ekranda ve baskıda "Değişim ölçütü (çift ölçüt, CDC)" yazar.

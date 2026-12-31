@@ -1,4 +1,4 @@
--- Moyo Mercek 23 Kasım güncellemeleri (migrations/20261123100000_mercek_updates.sql):
+-- Leikki Mercek 23 Kasım güncellemeleri (migrations/20261123100000_mercek_updates.sql):
 --   1 seans ücreti (yazma, kapsam, geçersiz değer; aile yalnız aileye gösterilen randevuda görür: migrations/20261123200000)
 --   2 çoklu kayıt türü (log_type ↔ log_types iki yönlü; olay formu seçili her türün alanını ister; olayda türlerin kopyası)
 --   3 raporu aileye gönder (bildirim, uzman listesi, aile arşivi ve sayfa, içerik biçimi, boyut, günlük sınır, ret yolları, RLS)
@@ -302,7 +302,7 @@ select tst.check((select (title, clinician_name, family_id, child_id, link_id, s
                  'rapor yazıldı: başlık kırpıldı, uzman adı + unvan kopyası, aile, çocuk, dönem, içerik');
 select tst.check((select count(*) from public.notifications where kind = 'report_shared') = 2
              and (select bool_and(app = 'parent' and title = 'Uzmanınızdan yeni rapor'
-                                  and body = 'Uzmanınız bir rapor paylaştı. Moyo''da açabilirsiniz.'
+                                  and body = 'Uzmanınız bir rapor paylaştı. Leikki''de açabilirsiniz.'
                                   and data = jsonb_build_object('report_id', tst.id('r1'), 'link_id', tst.id('L1'))
                                   and child_id = tst.id('mira') and family_id = tst.id('famA'))
                     from public.notifications where kind = 'report_shared')
@@ -508,7 +508,7 @@ delete from public.feature_flags where key in ('nudges_server_clinic', 'parent_t
 -- L3: aile B'ye rapor; ebeveyn paylaşım bittikten sonra açar → uzman listesinde açılış görünmez
 set role authenticated;
 select tst.as_user(tst.u('d1'));
-insert into tst.kv select 'r3', public.clinic_report_share(tst.id('L3'), 'Deniz raporu', '2026-11-01', '2026-11-22', tst.content());
+insert into tst.kv select 'r3', public.clinic_report_share(tst.id('L3'), 'Deniz raporu', '2026-10-26', '2026-11-22', tst.content());
 reset role;
 update public.clinic_links set status = 'revoked', revoked_at = now(), revoked_by = tst.u('b1') where id = tst.id('L3');
 set role authenticated;

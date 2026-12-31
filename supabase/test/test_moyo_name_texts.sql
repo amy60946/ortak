@@ -1,4 +1,4 @@
--- Görünen ad Moyo (proposed/20261110120000_moyo_name_texts.sql): ebeveyne giden bildirim metinlerinde eski ad kalmaz,
+-- Görünen ad Leikki (proposed/20261110120000_moyo_name_texts.sql): ebeveyne giden bildirim metinlerinde eski ad kalmaz,
 -- işlevlerin yetkileri değişmez (anon çalıştıramaz).
 \set ON_ERROR_STOP on
 do $$
@@ -7,8 +7,8 @@ begin
   for r in select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace
            where n.nspname = 'public' and p.proname in ('redeem_guest_pass', 'referral_on_paid', 'clinic_waitlist_offer') loop
     if r.prosrc like '%ParentApp%' then raise exception 'eski ad kaldı: %', r.proname; end if;
-    if r.prosrc not like '%Moyo%' then raise exception 'Moyo yok: %', r.proname; end if;
-    raise notice 'ok: % metni Moyo', r.proname;
+    if r.prosrc not like '%Leikki%' then raise exception 'Leikki yok: %', r.proname; end if;
+    raise notice 'ok: % metni Leikki', r.proname;
   end loop;
   if (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
        where n.nspname = 'public' and p.proname in ('redeem_guest_pass', 'referral_on_paid', 'clinic_waitlist_offer')) <> 3 then

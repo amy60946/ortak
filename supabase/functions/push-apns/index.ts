@@ -82,12 +82,12 @@ function fcmData(data: Record<string, unknown>): Record<string, string> {
   return out;
 }
 
-type FcmResult = { ok: boolean; reason: string; unregistered: boolean };
+type FcmResult = { ok: boolean; status: number; reason: string; unregistered: boolean };
 
 async function sendFcm(token: string, alert: { title?: string; body: string }, data: Record<string, unknown>,
-  badge: number): Promise<FcmResult> {
+  badge: number, tag: string): Promise<FcmResult> {
   const sa = serviceAccount();
-  if (!sa) return { ok: false, reason: 'not_configured', unregistered: false };
+  if (!sa) return { ok: false, status: 0, reason: 'not_configured', unregistered: false };
   const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
     method: 'POST',
     headers: { authorization: `Bearer ${await accessToken(sa)}`, 'content-type': 'application/json' },
@@ -96,15 +96,16 @@ async function sendFcm(token: string, alert: { title?: string; body: string }, d
         token,
         notification: alert,
         data: fcmData(data),
-        android: { priority: 'HIGH', notification: { channel_id: 'default', notification_count: badge } },
+        android: { priority: 'HIGH', notification: { channel_id: 'default', notification_count: badge, tag } },
       },
     }),
   });
-  if (r.ok) return { ok: true, reason: '', unregistered: false };
+  if (r.ok) return { ok: true, status: r.status, reason: '', unregistered: false };
   const err = ((await r.json().catch(() => ({}))) as { error?: { status?: string; details?: { errorCode?: string }[] } }).error;
   const code = err?.details?.find((d) => d.errorCode)?.errorCode ?? err?.status ?? String(r.status);
-  // Uygulama kaldırılmış ya da anahtar yenilenmiş: anahtar silinir (APNs'teki Unregistered gibi)
-  return { ok: false, reason: code, unregistered: code === 'UNREGISTERED' || r.status === 404 };
+  // Uygulama kaldırılmış ya da anahtar yenilenmiş: anahtar silinir (APNs'teki Unregistered gibi). Yalnız açıkça öyle denirse: düz 404 proje
+  // ayarı hatasında da gelir, çalışan cihazların anahtarı silinmesin
+  return { ok: false, status: r.status, reason: code, unregistered: code === 'UNREGISTERED' };
 }
 // ---- Android sonu ----
 
@@ -134,18 +135,24 @@ async function providerToken() {
   return cached.jwt;
 }
 
-async function send(host: string, token: string, topic: string, payload: unknown) {
+async function send(host: string, token: string, topic: string, payload: unknown, tag: string, ttl?: number) {
   const r = await fetch(`https://${host}/3/device/${token}`, {
     method: 'POST',
     headers: {
       authorization: `bearer ${await providerToken()}`,
-      'apns-topic': topic, 'apns-push-type': 'alert', 'apns-priority': '10',
+      'apns-topic': topic, 'apns-push-type': 'alert', 'apns-priority': '10', 'apns-collapse-id': tag,
+      ...(ttl ? { 'apns-expiration': String(Math.floor(Date.now() / 1000) + ttl) } : {}),
     },
     body: JSON.stringify(payload),
   });
   const reason = r.ok ? '' : ((await r.json().catch(() => ({}))) as { reason?: string }).reason ?? String(r.status);
   return { ok: r.ok, status: r.status, reason };
 }
+
+const RETRY_MS = Number(Deno.env.get('PUSH_RETRY_MS') ?? 1500);
+
+// Metni telefona genel giden uzman bildirimleri
+const BEHAVIOR = new Set(['abc_event', 'behavior_incident']);
 
 // Sabit sürede karşılaştırma
 function same(a: string, b: string): boolean {
@@ -189,27 +196,83 @@ Deno.serve(async (req) => {
   // Hatırlatma (proposed/20261219130000_child_reminders.sql): ayar, sessiz saat ve günlük sınır child_reminders_run'da denetlendi;
   // günlük haber hakkını (child_push_claim) kullanmaz. Metin satırdan gelir ve yalnız gün bölümü + adım sayısı içerir.
   const reminder = child && n.kind === 'task_reminder';
+  // Okuma hata verirse bir kez daha denenir
+  const look = async (ask: () => PromiseLike<{ data: unknown; error?: unknown }>) => {
+    const a = await ask();
+    return a.error ? await ask() : a;
+  };
+  // Sıraya girdikten sonra ebeveyn kapatmış ya da sessiz saat başlamış olabilir. İşlev yoksa (SQL uygulanmadı) sıraya girerken yapılan denetim
+  // geçerli; ayar okunamadıysa gönderilmez
+  const closed = async (): Promise<string> => {
+    const { data: open, error } = await look(() => db.rpc('child_reminder_open', { p_user: n.user_id }));
+    if (error) return (error as { code?: string }).code === 'PGRST202' ? '' : 'hatırlatma ayarı okunamadı';
+    return open === true ? '' : 'hatırlatma kapatıldı ya da sessiz saat';
+  };
   if (child) {
     if (!tokens?.length) return Response.json({ skipped: 'çocuk cihaz anahtarı yok' });
     if (!reminder) {
       const { data: ok, error } = await db.rpc('child_push_claim', { p_user: n.user_id });
       if (error || ok !== true) return Response.json({ skipped: 'çocuk bildirimi kapalı, sessiz saat ya da bugün gönderildi' });
+    } else {
+      const why = await closed();
+      if (why) return Response.json({ skipped: why });
     }
   }
   const { count } = await db.from('notifications').select('id', { count: 'exact', head: true })
     .eq('user_id', n.user_id).eq('app', n.app).is('read_at', null);
   // Çocuğa metin genel ve sakin: görev başlığı, ad, not gibi içerik bildirimde yer almaz (Apple HIG; Radesky 2022)
-  const data = child ? { kind: n.kind, notification_id: n.id } : { ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
-  // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Moyo Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
-  const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } : { title: n.title, body: n.body };
+  // child_id sütunu da gider: telefondan dokununca uygulama listedeki gibi doğru çocuğu açar (invite_child_updated yalnız sütunda taşır)
+  const data = child ? { kind: n.kind, notification_id: n.id } :
+    { ...(n.child_id ? { child_id: n.child_id } : {}), ...(n.data ?? {}), kind: n.kind, notification_id: n.id };
+  // Çocukta başlık yok: iOS bildirimin üstünde uygulamanın adını (Leikki Oyun) zaten gösterir (Apple HIG: ad tekrarlanmaz)
+  // Uzmana giden davranış bildirimi yalnız konuyu ve çocuğun adını söyler (öteki uzman bildirimleri gibi). Davranışın adı, şiddeti ve
+  // ebeveynin adı telefona gitmez: kilit ekranında görünür, Apple ve Google üzerinden geçer (hukuk/00-olgular.md "Bildirim metinleri";
+  // Apple 4.5.4). Uygulamadaki bildirim listesi ayrıntıyı göstermeye devam eder. Ad okunamazsa ya da birden çok çocuksa adsız gider. Tek satır:
+  // başlık yok, telefon üstte uygulamanın adını gösterir.
+  const behavior = n.app === 'clinic' && BEHAVIOR.has(n.kind);
+  const kid = behavior && n.child_id
+    ? (await look(() => db.from('children').select('name').eq('id', n.child_id).maybeSingle())).data as { name?: string } | null : null;
+  const alert = child ? { body: reminder ? n.body : 'Adada yeni bir haber var!' } :
+    behavior ? { body: 'Yeni davranış kaydı' + (kid?.name ? `: ${kid.name.slice(0, 60)}` : '') } : { title: n.title, body: n.body };
   // expo-notifications veriyi "body" alanından okur; Unity için üst düzeyde de var
   // Hatırlatmada rozet alanı gönderilmez: satır okunmuş yazılır, sayı eklemez; okunmamış haberin rozetini de silmez (badge: 0 silerdi)
   const aps = reminder ? { alert, sound: 'default' } : { alert, sound: 'default', badge: child ? 1 : (count ?? 0) };
   const payload = { aps, body: data, ...data };
 
+  // Çocuk: telefon kapalı ya da internetsizse Apple bildirimi en çok 1 saat bekletir (verilmezse 30 güne kadar saklar; akşam
+  // hatırlatması gece, sessiz saatte ulaşabiliyordu). Süre child_reminders_run'daki 60 dakikayla aynı; haber oyunda zaten görünür.
+  const ttl = child ? 3600 : undefined;
   const first = Deno.env.get('APNS_SANDBOX') === '1' ? SANDBOX : PROD;
   const results: { ok: boolean; reason: string }[] = [];
-  // Bildirim yukarıda sahiplenildi, ikinci kez denenmez: bir cihazdaki ağ ya da anahtar hatası öteki cihazları (ve Android'i) durdurmaz
+  // Aynı etiketli ikinci gönderim telefonda yenisini açmaz, öncekinin yerine geçer: yeniden deneme çift bildirim yapmaz
+  const tag = `n${n.id}`;
+  // Her denemeden hemen önce (yeniden denemede de) bakılır: cihaz başka hesaba geçtiyse, paylaşım bitip bildirim silindiyse ya da
+  // hatırlatma kapandıysa gönderilmez
+  const stop = async (token: string): Promise<string> => {
+    const own = await look(() => db.from('push_tokens').select('token').eq('token', token).eq('user_id', n.user_id).eq('app', n.app).maybeSingle());
+    if (own.error) return 'cihaz kaydı okunamadı';
+    if (!own.data) return 'başka hesapta';
+    const row = await look(() => db.from('notifications').select('id').eq('id', n.id).maybeSingle());
+    if (row.error) return 'bildirim okunamadı';
+    if (!row.data) return 'bildirim silinmiş';
+    return reminder ? await closed() : '';
+  };
+  const drop = (token: string) => db.from('push_tokens').delete().eq('token', token).eq('user_id', n.user_id).eq('app', n.app);
+  // Apple ya da Google geçici hata verirse ya da ağ koparsa bir kez daha denenir
+  type Sent = { ok: boolean; status: number; reason: string; unregistered?: boolean };
+  const twice = async (token: string, send1: () => Promise<Sent>): Promise<Sent> => {
+    const one = async (): Promise<Sent> => {
+      const why = await stop(token);
+      return why ? { ok: false, status: 0, reason: why } : await send1();
+    };
+    try {
+      const r = await one();
+      if (r.ok || !(r.status === 429 || r.status >= 500)) return r;
+    } catch { /* aşağıda yeniden */ }
+    await new Promise((go) => setTimeout(go, RETRY_MS));
+    return one();
+  };
+  // Bildirim yukarıda sahiplenildi, işlev ikinci kez çalışmaz: bir cihazdaki ağ ya da anahtar hatası öteki cihazları (ve Android'i) durdurmaz
   const attempt = async (one: () => Promise<{ ok: boolean; reason: string }>) => {
     try {
       results.push(await one());
@@ -220,11 +283,11 @@ Deno.serve(async (req) => {
   };
   for (const { token } of tokens ?? []) {
     await attempt(async () => {
-      let r = await send(first, token, topic, payload);
+      let r = await twice(token, () => send(first, token, topic, payload, tag, ttl));
       // Geliştirme sürümünün anahtarı üretim sunucusunda "BadDeviceToken" verir: bir kez diğer sunucuyu dene
-      if (r.reason === 'BadDeviceToken') r = await send(first === PROD ? SANDBOX : PROD, token, topic, payload);
+      if (r.reason === 'BadDeviceToken') r = await twice(token, () => send(first === PROD ? SANDBOX : PROD, token, topic, payload, tag, ttl));
       if (r.status === 410 || r.reason === 'BadDeviceToken' || r.reason === 'Unregistered') {
-        await db.from('push_tokens').delete().eq('token', token);
+        await drop(token);
       }
       return { ok: r.ok, reason: r.reason };
     });
@@ -235,8 +298,8 @@ Deno.serve(async (req) => {
       .eq('user_id', n.user_id).eq('app', n.app).eq('platform', 'android');
     for (const { token } of android ?? []) {
       await attempt(async () => {
-        const r = await sendFcm(token, alert, data, count ?? 0);
-        if (r.unregistered) await db.from('push_tokens').delete().eq('token', token);
+          const r = await twice(token, () => sendFcm(token, alert, data, count ?? 0, tag));
+        if (r.unregistered) await drop(token);
         return { ok: r.ok, reason: r.reason };
       });
     }

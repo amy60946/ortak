@@ -172,7 +172,7 @@ select public.admin_support_edit(tst.acc(), 'behavior', tst.u(301), 'consequence
 select tst.fails_with($$select public.admin_support_edit(tst.acc(), 'behavior', tst.u(301), 'occurred_at', (public.admin_support_data(tst.acc()) #>> '{children,0,behaviors,0,occurred_at}'), (now() + interval '2 days')::text, true, 'Yazılı istek')$$, 'ileri tarihte', 'ileri zaman yazılamaz');
 reset role;
 select tst.check((select support_edited_at is not null and intensity = 2 and consequence = '' from public.abc_events where id = tst.u(301)), 'davranış kaydında destek işareti');
-select tst.check((select count(*) from public.notifications where user_id = tst.u(1) and title = 'Kaydın düzeltildi') = 2, 'ebeveyne her erişimde bir bildirim');
+select tst.check((select count(*) from public.notifications where user_id = tst.u(1) and title = 'Kaydın düzeltildi') = 0, 'düzeltme kendiliğinden bildirmez (onay kuyruğunda işaretlenirse gider)');
 select tst.check(not exists (select 1 from public.notifications where title = 'Destek ekibi kayıtlarını açtı' or body ~ 'düzeltme isteği|bakılıyor'), 'açılış aileye bildirilmez (Oguz, 26 Aralık 2026)');
 select tst.check((select count(*) from public.admin_audit where action = 'support.access_open') = 2, 'her açılış denetim kaydında');
 select tst.check(not exists (select 1 from public.admin_audit where action like 'support.%' and (coalesce(after::text, '') || coalesce(before::text, '')) ~ 'Eda|Ada|GİZLİ|Anne'), 'denetim kaydında değer yok');

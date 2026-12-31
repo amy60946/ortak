@@ -96,7 +96,7 @@ Son güncelleme: 2026-11-03 (görünen ad İnci, §0); 2026-10-24 (hoş geldin c
 |---|---|
 | İşlem kimliği `p_tx` | 8–64 karakter; oyun `Guid.NewGuid().ToString("N")` (32 karakter) üretir |
 | Tekrar gönderim | Aynı `p_tx` ikinci kez düşülmez (`ok=true`, güncel bakiye) |
-| Adet `p_quantity` | 1–20 (sunucu). Oyun dükkânı bugün hep **1** adet alır (`ShopScreen`) |
+| Adet `p_quantity` | 1–20 (sunucu). Oyun dükkânında yiyecek, temizlik ve tohumda adet seçilir, toplam tek harcamada ödenir (`ShopRules.MaxQuantity`: en çok 20 ve incinin yettiği kadar); öteki eşyalar **1** adet (26 Aralık 2026) |
 | Fiyat | `game_items.price × p_quantity` |
 | Bakiye yetmezse | `ok=false`, `error='not_enough_coins'`, düşülmez |
 | Bilinmeyen eşya / geçersiz adet | `ok=false`, `error='unknown_item'` |

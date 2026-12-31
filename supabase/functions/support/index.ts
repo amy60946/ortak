@@ -8,7 +8,7 @@
 //   tuzla özetlenir) başına saatte 5 ve 24 saatte 15; e-posta başına 24 saatte 3 (kaynak biliniyorsa aynı kaynaktan; KVKK
 //   muaf); genel saatte 300 (son çare; istenmeyen ve KVKK sayılmaz; doluyken son saatte yazmamış, geniş ağından da (/24, /48)
 //   yazılmamış kaynak 600'e kadar bir talep açar); KVKK ("privacy") ayrı paydan saatte 100 (aynı istisnayla 200'e kadar);
-//   kaynaksız talepler ayrıca saatte 30 + KVKK 10'luk ortak kovada. Sınır iletilerinin hepsi destek@moyoapp.com.tr'yi önerir.
+//   kaynaksız talepler ayrıca saatte 30 + KVKK 10'luk ortak kovada. Sınır iletilerinin hepsi destek@leikki.com.tr'yi önerir.
 // Kaynak adresi: Worker (admin-panel/worker) formu gönderenin adresini `x-moyo-client-ip` başlığıyla, paylaşılan gizli anahtarı
 //   `x-moyo-forward-key` ile iletir. Anahtar (secret SUPPORT_FORWARD_KEY) sabit sürede eşleşirse iletilen adres kullanılır;
 //   eşleşmezse ya da başlık yoksa işlevin kendi gördüğü istemci adresi (her doğrudan çağıran gibi; `cf-worker` başlığına
@@ -19,17 +19,17 @@
 // Gövde en çok 20 000 karakter (Content-Length olmasa da akış kesilir).
 // Ekip uyarısı (kullanıcı kararları 20 Kasım 2026 ve 22 Kasım 2026 "2A"): yeni talepte (form ya da e-posta) ve e-postayla
 //   yeniden açılan talepte SUPPORT_NOTIFY_TO adresine tek satırlık e-posta: talep no (formda uygulama ve konu), "Panelde aç".
-//   Kişinin e-postası, adı ve mesajı uyarıya GİRMEZ. SUPPORT_NOTIFY_TO tanımlı değilse ya da @moyoapp.com.tr (ya da alt alan
+//   Kişinin e-postası, adı ve mesajı uyarıya GİRMEZ. SUPPORT_NOTIFY_TO tanımlı değilse ya da @leikki.com.tr (ya da alt alan
 //   adı) ise uyarı GİTMEZ: destek@ artık panele düşüyor, oraya giden uyarı yeni talep açardı (döngü). Eski varsayılan
 //   (destek@) kalktı. Gönderim Resend (RESEND_API_KEY + MAIL_FROM; gönderen MAIL_FROM'un alan adında noreply@) ya da test
 //   SMTP'si (SMTP_USER + SMTP_PASS). Başarısız uyarı talebi düşürmez (en çok 4 sn beklenir, yalnız hata kodu günlüğe yazılır).
 //
 // Destek kutusu (migrations/20261122100000_support_inbox.sql; sözleşme sozlesme/veritabani.md §39):
-//   POST /support/inbound  Worker'ın email() işleyicisi (destek@moyoapp.com.tr → Cloudflare Email Routing → Worker). Başlık
+//   POST /support/inbound  Worker'ın email() işleyicisi (destek@leikki.com.tr → Cloudflare Email Routing → Worker). Başlık
 //        x-moyo-forward-key = SUPPORT_FORWARD_KEY (sabit sürede; yoksa 401). Gövde JSON en çok 256 KB:
 //        {from, fromName, subject, text, messageId, refs, attachments:[{name,size,type}], auto, auth}. RPC support_inbound_email
-//        (service_role). Yeni konuşmada otomatik "alındı" yanıtı (Resend; Kimden SUPPORT_FROM ya da Moyo Destek
-//        <destek@moyoapp.com.tr>; Auto-Submitted: auto-replied; In-Reply-To / References = gelen Message-ID) →
+//        (service_role). Yeni konuşmada otomatik "alındı" yanıtı (Resend; Kimden SUPPORT_FROM ya da Leikki Destek
+//        <destek@leikki.com.tr>; Auto-Submitted: auto-replied; In-Reply-To / References = gelen Message-ID) →
 //        support_message_sent. Yanıt: 200 {ok:true, ref} · 200 {ok:false, error:"dropped"} (sınır: Worker başka yere iletmesin)
 //        · 400 invalid · 401 unauthorized · 413 too_large · 503 server (Worker yeniden dener / yedek adrese iletir).
 //   POST /support/reply  Panel; Authorization: Bearer <yöneticinin oturumu> + apikey. Gövde {request_id, body, close}.
@@ -37,6 +37,8 @@
 //        Reply-To destek@, düz metin + basit HTML, In-Reply-To yok) → support_message_sent. Yanıt 200 {ok:true, status}
 //        · 400 invalid · 401/403 forbidden · 502/503 send_failed (talep "işlemde"ye döner). CORS yalnız panel adresleri
 //        (ADMIN_PANEL_URL ve admin-panel.amy60946.workers.dev).
+//   POST /support/export  /reply ile aynı gövde ve yetki; önce admin_approval_export (yalnız owner, onay kuyruğunda onaylanmış ve
+//        henüz gönderilmemiş veri kopyası), sonra yanıt kopya dosyaları ekiyle gider. Kopya alınamazsa yanıt da yazılmaz ve gitmez.
 //   Günlüğe yalnız hata kodu yazılır (adres, konu, gövde, ek adı yazılmaz).
 // Yayın: Supabase → Edge Functions → support, "Verify JWT" KAPALI. Secret: LEGAL_PUBLIC_URL (zaten var), SUPPORT_FORWARD_KEY,
 //   RESEND_API_KEY; isteğe bağlı ADMIN_PANEL_URL ("Panelde aç" ve CORS), SUPPORT_NOTIFY_TO (ekip uyarısı), SUPPORT_FROM.
@@ -51,13 +53,15 @@ export const MIN_FILL_MS = 3000;
 // CORS (ISO/IEC 27001 Ek A 8.26, 11 Aralık 2026): tarayıcıda yanıtı yalnız kendi adreslerimiz okuyabilir. Origin göndermeyen
 // çağrılar (iOS uygulamaları, sunucular, GitHub, zamanlanmış işler) etkilenmez; yetki yine işlevin içinde denetlenir.
 // Ek adres gerekirse secret CORS_EXTRA_ORIGINS (virgülle ayrılmış https:// kökleri). Yönetim paneli: ADMIN_PANEL_URL'nin kökü.
-const SITE_ORIGINS = ['https://moyoapp.com.tr', 'https://www.moyoapp.com.tr', 'https://ebeveyn.moyoapp.com.tr',
-  'https://mercek.moyoapp.com.tr', 'https://uzman.moyoapp.com.tr'];
+// Alan adı 28 Aralık 2026'da leikki.com.tr oldu; önceki alan adı da çalıştığı sürece listede kalır.
+const UZMAN_ORIGINS = ['https://uzman.leikki.com.tr', 'https://uzman.moyoapp.com.tr'];
+const SITE_ORIGINS = ['leikki.com.tr', 'moyoapp.com.tr'].flatMap((d) =>
+  [`https://${d}`, `https://www.${d}`, `https://ebeveyn.${d}`, `https://uzman.${d}`]).concat('https://mercek.moyoapp.com.tr');
 const PANEL_ORIGINS = ['https://admin-panel.amy60946.workers.dev'];
 export function corsAllowList(kinds: string[], env: (k: string) => string): string[] {
   const out: string[] = [];
   if (kinds.includes('site')) out.push(...SITE_ORIGINS);
-  if (kinds.includes('uzman')) out.push('https://uzman.moyoapp.com.tr');
+  if (kinds.includes('uzman')) out.push(...UZMAN_ORIGINS);
   const extra = (env('CORS_EXTRA_ORIGINS') ?? '').split(',');
   if (kinds.includes('panel')) { out.push(...PANEL_ORIGINS); extra.push(env('ADMIN_PANEL_URL') ?? ''); }
   for (const s of extra) {
@@ -86,9 +90,9 @@ const json = (body: unknown, status = 200) =>
 export const MESSAGES: Record<string, [number, string]> = {
   invalid: [400, 'Bilgiler eksik ya da hatalı: geçerli bir e-posta ve en az 10 karakterlik bir mesaj yazın.'],
   adult: [400, 'Bu form yetişkinler içindir; "18 yaşından büyüğüm" kutusunu işaretleyin. Çocuğunuz adına siz yazabilirsiniz.'],
-  too_many: [429, 'Bu e-posta adresinden bugün yeterince talep aldık; yanıtımızı bekleyin, yarın yeniden deneyin ya da destek@moyoapp.com.tr adresine yazın.'],
-  too_many_source: [429, 'Bu bağlantıdan kısa sürede çok fazla talep geldi; bir süre sonra yeniden deneyin ya da destek@moyoapp.com.tr adresine yazın.'],
-  busy: [503, 'Şu an çok fazla talep var; birkaç dakika sonra yeniden deneyin ya da destek@moyoapp.com.tr adresine yazın.'],
+  too_many: [429, 'Bu e-posta adresinden bugün yeterince talep aldık; yanıtımızı bekleyin, yarın yeniden deneyin ya da destek@leikki.com.tr adresine yazın.'],
+  too_many_source: [429, 'Bu bağlantıdan kısa sürede çok fazla talep geldi; bir süre sonra yeniden deneyin ya da destek@leikki.com.tr adresine yazın.'],
+  busy: [503, 'Şu an çok fazla talep var; birkaç dakika sonra yeniden deneyin ya da destek@leikki.com.tr adresine yazın.'],
   server: [503, 'Talep kaydedilemedi; biraz sonra yeniden deneyin.'],
 };
 
@@ -189,18 +193,18 @@ export function supportPage(publicUrl: string): string | null {
   return base ? `${base}/destek` : null;
 }
 
-export const APP_LABELS: Record<string, string> = { parent: 'Moyo', child: 'Moyo Oyun', clinic: 'Moyo Mercek', other: 'Diğer' };
+export const APP_LABELS: Record<string, string> = { parent: 'Leikki', child: 'Leikki Oyun', clinic: 'Leikki Uzman', other: 'Diğer' };
 export const TOPIC_LABELS: Record<string, string> = {
   account: 'Hesap ve giriş', subscription: 'Abonelik ve ödeme', bug: 'Hata', privacy: 'Kişisel veriler (KVKK)',
   clinic: 'Klinik ve ekip', other: 'Diğer',
 };
-export const OWN_DOMAIN = 'moyoapp.com.tr';
-export const SUPPORT_ADDRESS = 'destek@moyoapp.com.tr';
+export const OWN_DOMAINS = ['leikki.com.tr', 'moyoapp.com.tr'];   // ikincisi önceki alan adı; ona gelen ileti de aynı kutuya düşer
+export const SUPPORT_ADDRESS = 'destek@leikki.com.tr';
 
 // Adres bizim alan adımızda (ya da alt alan adında) mı: oraya otomatik yanıt ve ekip uyarısı gitmez (döngü)
 export function isOwnDomain(addr: string): boolean {
   const d = (addr ?? '').trim().toLowerCase().replace(/\.+$/, '').split('@').pop() ?? '';
-  return d === OWN_DOMAIN || d.endsWith('.' + OWN_DOMAIN);
+  return OWN_DOMAINS.some((o) => d === o || d.endsWith('.' + o));
 }
 
 // Ekip uyarısının adresi: SUPPORT_NOTIFY_TO tek ve geçerli bir adresse ve bizim alan adımızda değilse; yoksa uyarı gitmez
@@ -270,15 +274,15 @@ export async function handle(req: Request, env: (k: string) => string,
 // =====================================================================================================================
 // Destek kutusu: gelen e-posta ve panelden yanıt
 // =====================================================================================================================
-export type Route = 'form' | 'inbound' | 'reply' | null;
+export type Route = 'form' | 'inbound' | 'reply' | 'export' | null;
 
-// Yol: …/support → form (GET yönlendirme, POST form), …/support/inbound, …/support/reply; başka alt yol yok (404)
+// Yol: …/support → form (GET yönlendirme, POST form), …/support/inbound, …/support/reply, …/support/export; başka alt yol yok (404)
 export function routeOf(url: string): Route {
   let path = '/';
   try { path = new URL(url).pathname; } catch { return null; }
   const seg = path.split('/').filter(Boolean);
   const last = seg[seg.length - 1];
-  if (last === 'inbound' || last === 'reply') return last;
+  if (last === 'inbound' || last === 'reply' || last === 'export') return last;
   if (!last || last === 'support') return 'form';
   return null;
 }
@@ -361,32 +365,32 @@ export function replySubject(subject: string | null | undefined, ref: string): s
 export function ackBody(ref: string): string {
   return ['Merhaba,', '', `İletinizi aldık. Talep numaranız: ${ref}. En kısa sürede bu adresten yanıt vereceğiz.`, '',
     'Yanıtlarken konu satırındaki numarayı silmeyin; böylece yazışmanız aynı talepte kalır. Lütfen e-postayla şifre ya da kart bilgisi göndermeyin.',
-    '', 'Bu e-posta otomatik gönderildi.', '', 'Moyo Destek'].join('\n');
+    '', 'Bu e-posta otomatik gönderildi.', '', 'Leikki Destek'].join('\n');
 }
 
 // Düz metinden basit HTML (kaçışlı; bağlantı ve biçim yok)
 export function textToHtml(text: string): string {
   const paras = text.replace(/\r\n?/g, '\n').split(/\n{2,}/).map((p) => mkP(esc(p).replace(/\n/g, '<br>')));
-  return mkShell({ brand: MK_MOYO, label: 'Moyo Destek', title: 'Moyo Destek', pre: esc(oneLine(text, 140)), body: paras.join(''),
+  return mkShell({ brand: MK_MOYO, label: 'Leikki Destek', title: 'Leikki Destek', pre: esc(oneLine(text, 140)), body: paras.join(''),
                    foot: `Bu e-postayı ${SUPPORT_ADDRESS} adresine yazdığınız için aldınız. Yanıtınız doğrudan destek ekibimize gelir.` });
 }
 
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Moyo ve Moyo Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
 export type MkBrand = { name: string; icon: string; tint: string; accent: string; site: string; siteName: string };
 export const MK_MOYO: MkBrand = {
-  name: 'Moyo', icon: 'https://moyoapp.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
-  site: 'https://moyoapp.com.tr', siteName: 'moyoapp.com.tr',
+  name: 'Leikki', icon: 'https://leikki.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
+  site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 export const MK_MERCEK: MkBrand = {
-  name: 'Moyo Mercek', icon: 'https://mercek.moyoapp.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.moyoapp.com.tr', siteName: 'mercek.moyoapp.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
-export const MK_SUPPORT_URL = 'https://moyoapp.com.tr/destek';
-export const MK_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/gizlilik';
+export const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
+export const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';
 const MK_FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
 export const mkEsc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 // Parçalar: metin HTML olarak verilir (dışarıdan gelen değer önce mkEsc'ten geçer)
@@ -444,13 +448,13 @@ ${o.unsubscribe ? `${small(o.unsubscribe, 'Listeden çık')} &nbsp;·&nbsp; ` : 
 }
 // MARKA-SON
 
-// Kimden: SUPPORT_FROM ("Ad <adres>" ya da yalnız adres) geçerliyse o, yoksa Moyo Destek <destek@moyoapp.com.tr>
+// Kimden: SUPPORT_FROM ("Ad <adres>" ya da yalnız adres) geçerliyse o, yoksa Leikki Destek <destek@leikki.com.tr>
 export function fromAddress(env: (k: string) => string): string {
   const v = (env('SUPPORT_FROM') ?? '').trim();
   const named = /^([^<>"\r\n,;]{1,80})<([^<>\s@]+@[^<>\s@]+\.[^<>\s@]+)>$/.exec(v);
   if (named) return `${named[1].trim()} <${named[2]}>`;
   if (v && v.length <= 254 && EMAIL.test(v) && !/[<>",;\s]/.test(v)) return v;
-  return `Moyo Destek <${SUPPORT_ADDRESS}>`;
+  return `Leikki Destek <${SUPPORT_ADDRESS}>`;
 }
 
 // Message-ID başlığı: "<id>"; boşluk, köşeli ayraç ya da satır sonu içeren değer kullanılmaz
@@ -459,18 +463,19 @@ export function messageIdHeader(id: string): string | null {
   return v && v.length <= 500 && /^[^\s<>()"]+$/.test(v) ? `<${v}>` : null;
 }
 
-export type Mail = { from: string; to: string; replyTo?: string; subject: string; text: string; html: string; headers?: Record<string, string> };
+export type Mail = { from: string; to: string; replyTo?: string; subject: string; text: string; html: string; headers?: Record<string, string>; attachments?: Attachment[] };
+export type Attachment = { filename: string; content: string };   // content: base64
 
 export function ackMail(x: { ref: string; subject: string; body?: string | null; messageId: string; to: string }, env: (k: string) => string): Mail {
   const text = x.body && x.body.trim() ? x.body : ackBody(x.ref);
-  const mid = messageIdHeader(x.messageId);
+  const mid = x.messageId.endsWith('@no-message-id.invalid>') ? null : messageIdHeader(x.messageId);   // Worker'ın verdiği yedek kimlik başlığa girmez
   return {
     from: fromAddress(env), to: x.to, replyTo: SUPPORT_ADDRESS, subject: replySubject(x.subject, x.ref), text, html: textToHtml(text),
     headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All', ...(mid ? { 'In-Reply-To': mid, References: mid } : {}) },
   };
 }
 
-export type ReplyData = { message_id: string; to: string; subject: string; ref: string; body: string; name: string | null };
+export type ReplyData = { message_id: string; to: string; subject: string; ref: string; body: string; name: string | null; already?: boolean; status?: string };
 
 // Panelden yanıt: alıcı (ad varsa "Ad" <adres>), konu (SQL'den), gövde + numara satırı; Reply-To destek@; In-Reply-To yok
 export function replyMail(d: ReplyData, env: (k: string) => string): Mail {
@@ -481,6 +486,43 @@ export function replyMail(d: ReplyData, env: (k: string) => string): Mail {
     from: fromAddress(env), to: name ? `"${name}" <${d.to}>` : d.to, replyTo: SUPPORT_ADDRESS,
     subject: oneLine(d.subject, 200) || replySubject(null, ref), text, html: textToHtml(text),
   };
+}
+
+// Veri kopyası: okunabilir sayfa (HTML) ve aynı verinin makine biçimi (JSON). Sınırı aşarsa null.
+export const COPY_MAX_BYTES = 20 * 1024 * 1024;
+const copyLabel = (k: string) => { const t = k.replace(/_/g, ' '); return t.charAt(0).toLocaleUpperCase('tr') + t.slice(1); };
+function copyValue(v: unknown): string {
+  if (v === null || v === undefined || v === '') return '–';
+  if (typeof v === 'boolean') return v ? 'Evet' : 'Hayır';
+  if (Array.isArray(v)) return v.length ? v.map((x) => `<div class="k">${copyValue(x)}</div>`).join('') : 'Kayıt yok';
+  if (typeof v === 'object') {
+    return `<table>${Object.entries(v).map(([k, x]) => `<tr><th>${esc(copyLabel(k))}</th><td>${copyValue(x)}</td></tr>`).join('')}</table>`;
+  }
+  const t = String(v);
+  if (/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(t) && !Number.isNaN(Date.parse(t))) {
+    return esc(new Date(t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'medium', timeStyle: 'short' }));
+  }
+  return esc(t).replace(/\n/g, '<br>');
+}
+export function copyFiles(data: unknown): Attachment[] | null {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+  const html = `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">`
+    + `<title>Leikki veri kopyası</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}`
+    + `table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}`
+    + `th{width:30%;background:#f6f6f4;font-weight:600}.k{margin:0 0 8px}</style><h1>Leikki veri kopyası</h1>`
+    + Object.entries(data).map(([k, v]) => `<h2>${esc(copyLabel(k))}</h2>${copyValue(v)}`).join('') + '</html>';
+  const files: [string, string][] = [['leikki-veri-kopyasi.html', html], ['leikki-veri-kopyasi.json', JSON.stringify(data, null, 2)]];
+  const out: Attachment[] = [];
+  let size = 0;
+  for (const [filename, text] of files) {
+    const bytes = new TextEncoder().encode(text);
+    size += bytes.length;
+    if (size > COPY_MAX_BYTES) return null;
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    out.push({ filename, content: btoa(bin) });
+  }
+  return out;
 }
 
 // CORS: yalnız yönetim paneli adresleri (ADMIN_PANEL_URL'nin kökü ve workers.dev paneli)
@@ -518,12 +560,13 @@ export type InboundResult = {
   ok: boolean; error?: string; duplicate?: boolean; ref?: string; request_id?: string; new?: boolean; reopened?: boolean;
   ack?: boolean; ack_message_id?: string | null; ack_body?: string | null; notify?: boolean;
 };
-export type ReplyInput = { request_id: string; body: string; close: boolean };
+export type ReplyInput = { request_id: string; body: string; close: boolean; op?: string | null };   // op: yeniden denemede aynı kalan işlem kimliği
 export type Deps = {
   create: (x: Input, source: string | null) => Promise<{ ref?: string; error?: string } | null>;
   notify?: (ref: string, x: Input) => Promise<void>;
   inbound: (x: InboundInput) => Promise<InboundResult | null>;
   reply: (jwt: string, apikey: string, x: ReplyInput) => Promise<{ data?: ReplyData | null; error?: { code?: string } | null }>;
+  copy: (jwt: string, apikey: string, requestId: string) => Promise<{ data?: unknown; error?: { code?: string } | null }>;   // onaylanmış veri kopyası
   sent: (id: string, ok: boolean, error: string | null) => Promise<void>;
   sendMail: (m: Mail, idempotencyKey: string) => Promise<void>;   // Resend; hata fırlatır
   sendNotice?: (to: string, m: { subject: string; text: string; html: string }) => Promise<void>;
@@ -563,7 +606,8 @@ export async function handleInbound(req: Request, env: (k: string) => string, de
     if (r.error === 'dropped') return res({ ok: false, error: 'dropped' }, 200);
     return r.error === 'invalid' ? res({ ok: false, error: 'invalid' }, 400) : res({ ok: false, error: 'server' }, 503);
   }
-  if (r.duplicate || !r.ref) return res({ ok: true, ref: r.ref ?? null }, 200);
+  // Yinelenen teslim: ilk seferde gönderilemeden kalan "talebiniz alındı" varsa aynı kimlikle tamamlanır, ekip uyarısı gitmez
+  if (!r.ref || (r.duplicate && !r.ack)) return res({ ok: true, ref: r.ref ?? null }, 200);
   const jobs: Promise<unknown>[] = [];
   if (r.ack && r.ack_message_id) {
     if (isOwnDomain(x.from) || x.auto) {
@@ -584,10 +628,11 @@ export function cleanReply(b: any): ReplyInput | null {
   if (!b || typeof b !== 'object' || typeof b.request_id !== 'string' || !UUID.test(b.request_id) || typeof b.body !== 'string') return null;
   const body = txt(b.body, BODY_MAX + 1).trim();
   if (!body || body.length > BODY_MAX) return null;
-  return { request_id: b.request_id.toLowerCase(), body, close: b.close === true };
+  if (b.op !== undefined && b.op !== null && (typeof b.op !== 'string' || !UUID.test(b.op))) return null;
+  return { request_id: b.request_id.toLowerCase(), body, close: b.close === true, ...(b.op ? { op: b.op.toLowerCase() } : {}) };
 }
 
-export async function handleReply(req: Request, env: (k: string) => string, deps: Deps): Promise<Response> {
+export async function handleReply(req: Request, env: (k: string) => string, deps: Deps, withCopy = false): Promise<Response> {
   const cors = replyCors(req.headers.get('origin'), env);
   if (!cors) return res({ ok: false, error: 'forbidden' }, 403, { Vary: 'Origin' });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
@@ -601,19 +646,32 @@ export async function handleReply(req: Request, env: (k: string) => string, deps
   const x = cleanReply(body);
   if (!x) return res({ ok: false, error: 'invalid' }, 400, cors);
   const apikey = env('SUPABASE_ANON_KEY') || (req.headers.get('apikey') ?? '');
+  const refused = (e: { code?: string }) => {
+    const code = e.code ?? '';
+    const denied = code === '42501' || /^PGRST30\d$/.test(code);
+    return res({ ok: false, error: denied ? 'forbidden' : 'invalid' }, denied ? 403 : 400, cors);
+  };
+  let files: Attachment[] | null = null;
+  if (withCopy) {   // kopya hazır değilse yanıt yazılmaz
+    let c: { data?: unknown; error?: { code?: string } | null };
+    try { c = await deps.copy(jwt, apikey, x.request_id); } catch { return res({ ok: false, error: 'copy_failed' }, 503, cors); }
+    if (c.error) return refused(c.error);
+    // İşlem kimliği onay kararınındır: aynı kopya iki kez istenirse tek ileti olur
+    const { _op, ...copy } = (c.data && typeof c.data === 'object' && !Array.isArray(c.data) ? c.data : {}) as Record<string, unknown>;
+    x.op = typeof _op === 'string' && UUID.test(_op) ? _op : null;
+    files = Object.keys(copy).length ? copyFiles(copy) : null;
+    if (!files) return res({ ok: false, error: 'copy_failed' }, 422, cors);
+  }
   let r: { data?: ReplyData | null; error?: { code?: string } | null };
   // İstisnada kaydın yazılıp yazılmadığı bilinmez: 'unknown' (panel yazılan metni silmez)
   try { r = await deps.reply(jwt, apikey, x); } catch { return res({ ok: false, error: 'unknown' }, 503, cors); }
-  if (r.error) {
-    const code = r.error.code ?? '';
-    const denied = code === '42501' || /^PGRST30\d$/.test(code);
-    return res({ ok: false, error: denied ? 'forbidden' : 'invalid' }, denied ? 403 : 400, cors);
-  }
+  if (r.error) return refused(r.error);
   const d = r.data;
   if (!d || typeof d.message_id !== 'string' || typeof d.to !== 'string' || !EMAIL.test(d.to)) {
     return res({ ok: false, error: 'invalid' }, 400, cors);
   }
-  const ok = await sendAndRecord(deps, d.message_id, replyMail(d, env));
+  if (d.already) return res({ ok: true, status: d.status ?? (x.close ? 'closed' : 'answered') }, 200, cors);   // önceki deneme gitmiş; talebin gerçek durumu
+  const ok = await sendAndRecord(deps, d.message_id, { ...replyMail(d, env), ...(files ? { attachments: files } : {}) });
   return ok ? res({ ok: true, status: x.close ? 'closed' : 'answered' }, 200, cors)
             : res({ ok: false, error: 'send_failed', status: 'in_progress' }, 502, cors);
 }
@@ -622,7 +680,7 @@ export async function handleReply(req: Request, env: (k: string) => string, deps
 export async function serve(req: Request, env: (k: string) => string, deps: Deps): Promise<Response> {
   const route = routeOf(req.url);
   if (route === 'inbound') return handleInbound(req, env, deps);
-  if (route === 'reply') return handleReply(req, env, deps);   // yalnız panel (replyCors)
+  if (route === 'reply' || route === 'export') return handleReply(req, env, deps, route === 'export');   // yalnız panel (replyCors)
   if (route === 'form') return withCors(req, handle(req, env, deps.create, deps.notify), corsAllowList(['site', 'panel'], env));
   return new Response('Bulunamadı', { status: 404, headers: { 'Cache-Control': 'no-store' } });
 }
@@ -633,9 +691,11 @@ async function sendResend(key: string, m: Mail, idem?: string) {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...(idem ? { 'Idempotency-Key': idem } : {}) },
     body: JSON.stringify({ from: m.from, to: [m.to], subject: m.subject, text: m.text, html: m.html,
-                           ...(m.replyTo ? { reply_to: m.replyTo } : {}), ...(m.headers ? { headers: m.headers } : {}) }),
-    signal: AbortSignal.timeout(10000),
+                           ...(m.replyTo ? { reply_to: m.replyTo } : {}), ...(m.headers ? { headers: m.headers } : {}), ...(m.attachments ? { attachments: m.attachments } : {}) }),
+    signal: AbortSignal.timeout(m.attachments ? 30000 : 10000),
   });
+  // Aynı anahtarla farklı içerik: önceki deneme Resend'e ulaşmış demektir, ikinci e-posta gitmez
+  if (r.status === 409 && idem && (await r.json().catch(() => null))?.name === 'invalid_idempotent_request') return;
   if (!r.ok) throw new Error(`resend ${r.status}`);
 }
 
@@ -650,13 +710,13 @@ if (typeof Deno !== 'undefined') {
     try {
       if (env('RESEND_API_KEY') && env('MAIL_FROM')) {
         const from = `noreply@${env('MAIL_FROM').split('@')[1]}`;
-        await sendResend(env('RESEND_API_KEY'), { from: `Moyo Destek <${from}>`, to, subject: m.subject, text: m.text, html: m.html });
+        await sendResend(env('RESEND_API_KEY'), { from: `Leikki Destek <${from}>`, to, subject: m.subject, text: m.text, html: m.html });
       } else if (env('SMTP_USER') && env('SMTP_PASS')) {
         const nodemailer = (await import('npm:nodemailer@7.0.9')).default;
         const port = Number(env('SMTP_PORT') || 465);
         const t = nodemailer.createTransport({ host: env('SMTP_HOST') || 'smtp.gmail.com', port, secure: port === 465,
                                                auth: { user: env('SMTP_USER'), pass: env('SMTP_PASS') } });
-        await t.sendMail({ from: { name: 'Moyo Destek', address: env('SMTP_USER') }, to, subject: m.subject, text: m.text, html: m.html });
+        await t.sendMail({ from: { name: 'Leikki Destek', address: env('SMTP_USER') }, to, subject: m.subject, text: m.text, html: m.html });
       }
     } catch (e) {
       console.error('support notify', errCode(e));
@@ -686,9 +746,17 @@ if (typeof Deno !== 'undefined') {
       const { createClient } = await import('jsr:@supabase/supabase-js@2');
       const db = createClient(env('SUPABASE_URL'), apikey, {
         global: { headers: { Authorization: `Bearer ${jwt}` } }, auth: { persistSession: false, autoRefreshToken: false } });
-      const { data, error } = await db.rpc('admin_support_reply', { p_id: x.request_id, p_body: x.body, p_close: x.close });
+      const { data, error } = await db.rpc('admin_support_reply', { p_id: x.request_id, p_body: x.body, p_close: x.close, ...(x.op ? { p_op: x.op } : {}) });
       if (error) console.error('admin_support_reply', error.code);
       return { data: data as ReplyData | null, error: error ? { code: error.code } : null };
+    },
+    copy: async (jwt, apikey, requestId) => {
+      const { createClient } = await import('jsr:@supabase/supabase-js@2');
+      const db = createClient(env('SUPABASE_URL'), apikey, {
+        global: { headers: { Authorization: `Bearer ${jwt}` } }, auth: { persistSession: false, autoRefreshToken: false } });
+      const { data, error } = await db.rpc('admin_approval_export', { p_request: requestId });
+      if (error) console.error('admin_approval_export', error.code);
+      return { data, error: error ? { code: error.code } : null };
     },
     sent: async (id, ok, code) => {
       const db = await service();

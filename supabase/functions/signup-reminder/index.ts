@@ -6,21 +6,21 @@
 // şifre VERİLMEZ, böylece var olan hesabın şifresine dokunulmaz ve arada silinen hesap yeniden açılmaz (sunucu şifresiz kaydı reddeder).
 // Günlüğe adres ve kimlik yazılmaz, yalnız sayı.
 // MARKA-BAŞ (tek kaynak supabase/functions/_marka/marka.ts; başka dosyada elle değiştirme: node tools/eposta/uret.mjs)
-// E-posta kalıbı: Moyo ve Moyo Mercek aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
+// E-posta kalıbı: Leikki ve Leikki Uzman aynı iskelet, marka simgesi + adı üstte. Simge kendi sitemizdeki sabit PNG'dir (SVG'yi
 // Gmail göstermez); adreste kişiye özel bir şey yoktur, açılma izlenmez. Görsel kapalıysa marka adı yazı olarak yine görünür.
 // Renkler uygulamalardaki açık / koyu paletle aynı (parent-app ve clinic-app src/theme.ts). HTML yorumu kullanılmaz: Supabase
 // Auth şablon motoru (Go html/template) yorumları siler.
 export type MkBrand = { name: string; icon: string; tint: string; accent: string; site: string; siteName: string };
 export const MK_MOYO: MkBrand = {
-  name: 'Moyo', icon: 'https://moyoapp.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
-  site: 'https://moyoapp.com.tr', siteName: 'moyoapp.com.tr',
+  name: 'Leikki', icon: 'https://leikki.com.tr/img/apple-touch-icon.png', tint: '#EEF0FF', accent: '#4C57D9',
+  site: 'https://leikki.com.tr', siteName: 'leikki.com.tr',
 };
 export const MK_MERCEK: MkBrand = {
-  name: 'Moyo Mercek', icon: 'https://mercek.moyoapp.com.tr/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
-  site: 'https://mercek.moyoapp.com.tr', siteName: 'mercek.moyoapp.com.tr',
+  name: 'Leikki Uzman', icon: 'https://leikki.com.tr/uzman/assets/icon.png', tint: '#F4F4F6', accent: '#171717',
+  site: 'https://leikki.com.tr/uzman', siteName: 'leikki.com.tr/uzman',
 };
-export const MK_SUPPORT_URL = 'https://moyoapp.com.tr/destek';
-export const MK_PRIVACY_URL = 'https://moyoapp.com.tr/yasal/gizlilik';
+export const MK_SUPPORT_URL = 'https://leikki.com.tr/destek';
+export const MK_PRIVACY_URL = 'https://leikki.com.tr/yasal/gizlilik';
 const MK_FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
 export const mkEsc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 // Parçalar: metin HTML olarak verilir (dışarıdan gelen değer önce mkEsc'ten geçer)
@@ -87,7 +87,7 @@ export type Deps = {
   send: (mail: Mail, to: string, app: Row['app'], key: string) => Promise<Send>;
   done: (noticeId: string, sent: boolean) => Promise<void>;
 };
-const AUTH = { parent: 'https://ebeveyn.moyoapp.com.tr/auth', clinic: 'https://uzman.moyoapp.com.tr/auth' };
+const AUTH = { parent: 'https://ebeveyn.leikki.com.tr/auth', clinic: 'https://uzman.leikki.com.tr/auth' };
 
 // İçerik yalnız onay isteğidir (Oguz, 26 Aralık 2026: "sadece onay iste, ekstra detay olmasın"); iki gönderimde aynıdır.
 // Tarih, silinme, özellik övgüsü, teklif ve tanıtım eklenmez (tanıtım izni alınmadı, akislar.md 34).
@@ -104,8 +104,8 @@ export function reminderMail(r: Row, hash: string): Mail {
   };
 }
 
-export async function run(d: Deps): Promise<{ sent: number; failed: number; unknown: number }> {
-  const out = { sent: 0, failed: 0, unknown: 0 };
+export async function run(d: Deps): Promise<{ sent: number; failed: number; unknown: number; unrecorded: number }> {
+  const out = { sent: 0, failed: 0, unknown: 0, unrecorded: 0 };
   for (const r of await d.take()) {
     let result: Send = 'failed';
     try {
@@ -116,7 +116,7 @@ export async function run(d: Deps): Promise<{ sent: number; failed: number; unkn
     }
     out[result]++;
     // Belirsiz gönderim işaretlenmez: veritabanı 50 dakika sonra aynı anahtarla yeniden verir
-    if (result !== 'unknown') await d.done(r.notice_id, result === 'sent').catch(() => {});
+    if (result !== 'unknown') await d.done(r.notice_id, result === 'sent').catch(() => { out.unrecorded++; });
   }
   return out;
 }
@@ -139,7 +139,7 @@ export async function handle(req: Request, secret: string, flag: string, deps: (
     if (!d) return Response.json({ skipped: 'ayar eksik' });
     const out = await run(d);
     console.log(JSON.stringify({ signup_reminder: out }));
-    return Response.json(out, { status: out.failed || out.unknown ? 502 : 200 });
+    return Response.json(out, { status: out.failed || out.unknown || out.unrecorded ? 502 : 200 });
   } catch (e) {
     console.error('signup-reminder:', (e as Error)?.name ?? 'Error');
     return Response.json({ error: 'queue' }, { status: 500 });
@@ -151,7 +151,7 @@ export function mailRequest(m: Mail, o: { to: string; app: Row['app']; mailFrom:
   return {
     url: 'https://api.resend.com/emails',
     headers: { Authorization: `Bearer ${o.key}`, 'Content-Type': 'application/json', 'Idempotency-Key': o.idem.slice(0, 256) },
-    body: { from: `${b.name} <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@moyoapp.com.tr', subject: m.subject, text: m.text, html: m.html },
+    body: { from: `${b.name} <noreply@${o.mailFrom.split('@')[1]}>`, to: [o.to], reply_to: 'destek@leikki.com.tr', subject: m.subject, text: m.text, html: m.html },
   };
 }
 

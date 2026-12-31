@@ -20,12 +20,12 @@ function fake(rows: Row[], o: { body?: any; email?: string | null; send?: Send }
 
 test('yenileme tarihi, tutar, iptal ve değiştirme yolu yazar; tanıtım yok; bir kez işaretlenir', async () => {
   const { d, log } = fake([row()]);
-  assert.deepEqual(await run(d, NOW, false), { sent: 1, skipped: 0, failed: 0 });
+  assert.deepEqual(await run(d, NOW, false), { sent: 1, skipped: 0, failed: 0, unrecorded: 0 });
   const m = log.mails[0];
   assert.equal(m.subject, 'Yıllık üyeliğin 25 Aralık 2027 tarihinde yenilenecek');
-  for (const s of ['Plan: Moyo Mercek Pro', 'Dönem: Yıllık', 'Yenileme tarihi: 25 Aralık 2027', 'Tutar: 11.999,99 TL / yıl', 'Ödeme: App Store', 'en az bir gün önce iptal et',
+  for (const s of ['Plan: Leikki Uzman Pro', 'Dönem: Yıllık', 'Yenileme tarihi: 25 Aralık 2027', 'Tutar: 11.999,99 TL / yıl', 'Ödeme: App Store', 'en az bir gün önce iptal et',
     'İptal etmek ya da planını değiştirmek için: iPhone', 'https://apps.apple.com/account/subscriptions', 'makbuz ya da fatura değildir']) assert.ok(m.text.includes(s), s);
-  assert.ok(m.html.includes('tanıtım değildir') && m.html.includes('https://mercek.moyoapp.com.tr/assets/icon.png'));
+  assert.ok(m.html.includes('tanıtım değildir') && m.html.includes('https://leikki.com.tr/uzman/assets/icon.png'));
   assert.ok(!/indirim|avantaj|fırsat|kampanya/i.test(m.text));
   assert.equal(m.id, 'yenileme-n1');
   assert.deepEqual(log.done, [['n1', true]]);
@@ -35,7 +35,7 @@ test('Google Play: kendi adı ve yolu', async () => {
   const p = 'com.clinicapp.uzman.clinic.yearly:yillik';
   const { d, log } = fake([row({ product_id: p })], { body: body({ store: 'play_store' }, p) });
   await run(d, NOW, false);
-  assert.ok(log.mails[0].text.includes('Moyo Mercek Klinik') && log.mails[0].text.includes('play.google.com/store/account/subscriptions') && !log.mails[0].text.includes('App Store'));
+  assert.ok(log.mails[0].text.includes('Leikki Uzman Klinik') && log.mails[0].text.includes('play.google.com/store/account/subscriptions') && !log.mails[0].text.includes('App Store'));
 });
 
 test('tutar bilinmiyorsa ya da plan değişecekse tahmin yazılmaz', async () => {
@@ -50,7 +50,7 @@ test('mağazada iptal, iade, ödeme sorunu, deneme, deneme satın alması ya da 
   for (const x of [{ unsubscribe_detected_at: END }, { refunded_at: END }, { billing_issues_detected_at: END }, { period_type: 'trial' }, { is_sandbox: true },
     { expires_date: '2028-01-25T09:00:00Z' }, { expires_date: '2027-11-27T09:00:00Z' }, { expires_date: null }, { store: 'promotional' }]) {
     const { d, log } = fake([row()], { body: body(x) });
-    assert.deepEqual(await run(d, NOW, false), { sent: 0, skipped: 1, failed: 0 }, JSON.stringify(x));
+    assert.deepEqual(await run(d, NOW, false), { sent: 0, skipped: 1, failed: 0, unrecorded: 0 }, JSON.stringify(x));
     assert.equal(log.mails.length, 0);
     assert.deepEqual(log.done, [['n1', false]]);
   }
@@ -95,5 +95,13 @@ test('anahtarsız çağrı ve kapalı ayar hiçbir kayda dokunmaz', async () => 
   assert.deepEqual(await (await handle(req(), S, '1', never)).json(), { skipped: true });
   assert.deepEqual(await (await handle(req({ 'x-push-secret': '' }), '', '1', never)).json(), { skipped: true });
   for (const f of ['', '0', 'true']) assert.deepEqual(await (await handle(req({ 'x-push-secret': S }), S, f, never)).json(), { skipped: 'kapalı' });
-  assert.deepEqual(await (await handle(req({ 'x-push-secret': S }), S, '1', async () => fake([row()]).d, NOW)).json(), { sent: 1, skipped: 0, failed: 0 });
+  assert.deepEqual(await (await handle(req({ 'x-push-secret': S }), S, '1', async () => fake([row()]).d, NOW)).json(), { sent: 1, skipped: 0, failed: 0, unrecorded: 0 });
+});
+
+test('bir kaydın yazılamaması ötekileri durdurmaz; yanıt başarısız sayılır', async () => {
+  const { d, log } = fake([row(), row({ subscription_id: 's2', notice_id: 'n2', user_id: 'u2' })]);
+  const done = d.done; d.done = async (id, s) => { if (id === 'n1') throw new Error('db'); return done(id, s); };
+  assert.deepEqual(await run(d, NOW, false), { sent: 2, skipped: 0, failed: 0, unrecorded: 1 });
+  assert.deepEqual([log.mails.map((m) => m.id), log.done], [['yenileme-n1', 'yenileme-n2'], [['n2', true]]]);
+  assert.equal((await handle(new Request('https://x', { method: 'POST', headers: { 'x-push-secret': 'deneme-deneme-deneme-deneme' } }), 'deneme-deneme-deneme-deneme', '1', async () => d, NOW)).status, 502);
 });

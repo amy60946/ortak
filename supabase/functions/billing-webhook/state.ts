@@ -18,49 +18,21 @@ export type Sub = {
 const billingOf = (product: string): Sub['billing'] => (/year|annual|yillik/i.test(product) ? 'yearly' : 'monthly');
 const ms = (iso: string | null | undefined) => (iso ? Date.parse(iso) : NaN);
 
-// Webhook olayından (API anahtarı yoksa yedek yol). null = bu olay aboneliği değiştirmez.
-export function fromEvent(e: any): Sub | null {
-  const product: string = e.new_product_id ?? e.product_id ?? '';
-  if (!product.startsWith(PRODUCT_PREFIX)) return null;
-  const sub: Sub = {
-    plan: 'premium', status: 'active', billing: billingOf(product),
-    periodEnd: e.expiration_at_ms ? new Date(e.expiration_at_ms).toISOString() : null,
-    autoRenew: true, productId: product,
-    transactionId: e.original_transaction_id ?? e.transaction_id ?? null,
-  };
-  switch (e.type) {
-    case 'INITIAL_PURCHASE': case 'RENEWAL': case 'PRODUCT_CHANGE': case 'UNCANCELLATION': case 'SUBSCRIPTION_EXTENDED':
-      return sub;
-    case 'CANCELLATION':
-      // Yenileme kapandı; dönem sonuna kadar premium. İade (CUSTOMER_SUPPORT) ise hemen biter.
-      if (e.cancel_reason === 'CUSTOMER_SUPPORT') return { ...sub, plan: 'free', status: 'refunded', autoRenew: false };
-      return { ...sub, status: 'canceled', autoRenew: false };
-    case 'BILLING_ISSUE':
-      return { ...sub, status: 'grace' };
-    case 'EXPIRATION':
-      return { ...sub, plan: 'free', status: 'expired', autoRenew: false };
-    default:
-      return null;
-  }
-}
-
 // RevenueCat REST v1 `GET /subscribers/{id}` yanıtındaki tek aboneliğin güncel durumu.
 function stateOf(product: string, s: any, nowMs: number): Sub {
-  const base = { billing: billingOf(product), productId: product, transactionId: s.store_transaction_id ?? null };
+  // Ücretsiz denemede ödeme yoktur: işlem kimliği verilmez, davet ödülü ilk ödemeyi bekler (referral_on_paid)
+  const base = { billing: billingOf(product), productId: product, transactionId: s.period_type === 'trial' ? null : s.store_transaction_id ?? null };
   if (s.refunded_at) {
     return { ...base, plan: 'free', status: 'refunded', periodEnd: s.expires_date ?? null, autoRenew: false };
   }
   const exp = ms(s.expires_date);
   const grace = ms(s.grace_period_expires_date);
   const autoRenew = !s.unsubscribe_detected_at;
-  if (!Number.isFinite(exp) || exp > nowMs) {
-    // Süresi dolmamış (ya da süresiz). Yenileme kapalıysa dönem sonuna kadar premium.
-    const status = s.billing_issues_detected_at ? 'grace' : autoRenew ? 'active' : 'canceled';
-    return { ...base, plan: 'premium', status, periodEnd: s.expires_date ?? null, autoRenew };
-  }
-  if (grace > nowMs) {
-    // Ödeme sorunu: Apple ek süresi boyunca premium sürer.
-    return { ...base, plan: 'premium', status: 'grace', periodEnd: s.grace_period_expires_date, autoRenew };
+  // Erişim, dönem sonu ile Apple'ın ödeme sorunu ek süresinden geç olanına kadar sürer: ek süre dönem bitmeden bildirilir.
+  const end = grace > exp ? s.grace_period_expires_date : s.expires_date ?? null;
+  if (!Number.isFinite(exp) || ms(end) > nowMs) {
+    const status = s.billing_issues_detected_at || !(exp > nowMs || !Number.isFinite(exp)) ? 'grace' : autoRenew ? 'active' : 'canceled';
+    return { ...base, plan: 'premium', status, periodEnd: end, autoRenew };
   }
   return { ...base, plan: 'free', status: 'expired', periodEnd: s.expires_date ?? null, autoRenew: false };
 }
@@ -70,13 +42,21 @@ function subsWith(body: any, prefix: string, allowSandbox: boolean): [string, an
   return Object.entries(subs).filter(([p, s]) => p.startsWith(prefix) && (!s?.is_sandbox || allowSandbox));
 }
 
-// ParentApp: en geç biten aile aboneliği (olay sırası ve TRANSFER sorununu çözer). null = hiç abonelik yok.
+export const entitled = (s: Sub | null | undefined): boolean => s?.plan === 'premium';
+
+// RevenueCat'in kaydı okuduğu an. Yazmada "daha yeni okuma yazılmış mı" denetimi buna göre yapılır (p_as_of).
+export const snapshotMs = (body: any, fallbackMs: number): number =>
+  (Number.isFinite(body?.request_date_ms) ? body.request_date_ms : fallbackMs);
+
+// ParentApp: önce süren abonelikler, sonra en geç biteni (iade edilmiş yıllık, süren aylığın önüne geçmez). null = hiç abonelik yok.
 export function fromSubscriber(body: any, nowMs: number, allowSandbox: boolean): Sub | null {
-  let best: [string, any] | null = null;
-  for (const e of subsWith(body, PRODUCT_PREFIX, allowSandbox)) {
-    if (!best || (ms(e[1].expires_date) || 0) > (ms(best[1].expires_date) || 0)) best = e;
+  const end = (s: Sub) => (s.periodEnd ? ms(s.periodEnd) || 0 : Infinity);
+  let best: Sub | null = null;
+  for (const [product, raw] of subsWith(body, PRODUCT_PREFIX, allowSandbox)) {
+    const s = stateOf(product, raw, nowMs);
+    if (!best || (entitled(s) !== entitled(best) ? entitled(s) : end(s) > end(best))) best = s;
   }
-  return best ? stateOf(best[0], best[1], nowMs) : null;
+  return best;
 }
 
 // ClinicApp (kullanıcı kararı 22 Ekim 2026: klinik sahibi birey olarak öder): uzmanın her klinik ürünü ayrı satır;

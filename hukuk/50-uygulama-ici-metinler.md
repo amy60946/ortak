@@ -2,14 +2,11 @@
 | Anahtar | iç belge | Sürüm | v2 | Durum | TASLAK — avukat onayı bekler |
 | Nerede | Moyo Oyun (GameApp), Moyo Ebeveyn (ParentApp) ve Moyo Mercek (ClinicApp) pencereleri; ekran ekran gösterilecek kısa metinler ve bağlı belge anahtarları | Dayanak | KVKK md. 3, 5, 6, 10, 11; 6502 s. TKHK md. 5; Kurul'un Çerez Uygulamaları Hakkında Rehberi; Apple App Review 3.1.2, 5.1.1 |
 
-> İç not — 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Ekran metinlerinde ad kuralı: aile uygulaması kendinden "Moyo" diye söz eder, başka uygulamadan anılırken "Moyo Ebeveyn"; çocuğun oyunu "Moyo Oyun"; uzman ürünü her metinde "Leikki Uzman" (28 Aralık 2026; kaynakta "Moyo Mercek" yazar, seed çevirir). Tablolardaki uygulama adları yeni adlarla; "… penceresi" iç addır. Avukat dosyasının kısa metin önerileri §15'te (kullanıcı kararı bekler).
+> İç not — 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Ekran metinlerinde ad kuralı: aile uygulaması kendinden "Moyo" diye söz eder, başka uygulamadan anılırken "Moyo Ebeveyn"; çocuğun oyunu "Moyo Oyun"; uzman ürünü uzmana dönük metinde "Moyo Mercek", aileye dönük metinde "Moyo Uzman". Tablolardaki uygulama adları yeni adlarla; "… penceresi" iç addır. Avukat dosyasının kısa metin önerileri §15'te (kullanıcı kararı bekler).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo Mercek kayıtta aile bağı bilgisi (§1.2, B.8), belge yükleme kullanılmıyor (§12, §14), Moyo Ebeveyn bildirim ayarları ve tanıtım izni (§14.1, yeni; kullanıcı kararı 5a, D.16), tek iletişim adresi `destek@`.
 > 23 Kasım 2026: ebeveyn eğitimi ve kısa ebeveyn dersleri lansmanda kapalı (kullanıcı kararı; bayrak `parent_training`): her zaman görünen hesap silme metinlerinden (§5.1, §5.2) eğitim ve ders sözleri çıktı; yalnız eğitime ve derslere ait metinler (§13 ebeveyn dersleri ve kaynak kütüphanesi, §15 satır 2'deki eğitim yanıtı) bayrak açıkken gösterilir. Özgün metin `hukuk/ek-ebeveyn-egitimi.md`.
 > 7 Aralık 2026: ücretsiz planlar (`migrations/20261201120000_free_plans.sql`, uygulandı 7 Aralık 2026; `hukuk_notlari.md` U): deneme düzeni iki üründe kalktı. §5.1 alt kısım (e-posta özeti cümlesi; 8 Aralık 2026'da tümüyle çıktı, kayıt tutulmuyor: `migrations/20261208100000_trial_history_stop.sql`), §6.1 (Moyo Ebeveyn ücretsiz, üyelik ekranı yok), §6.2 (ücretsiz plan, Pro, Klinik), §7 (deneme bitişi bildirimi yerine Moyo Mercek ücretsiz plan metinleri).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
-> 28 Aralık 2026: son hizalama (rapor 2026-12-28): Moyo Mercek hesap silme uyarısı uygulamadaki yeni metne eşitlendi (T1; takip planları çıktı); Moyo Mercek belge yükleme satırı "koddan çıktı".
-> 28 Aralık 2026 (ikinci tur): uzman kayıtları aile ya da çocuk silinince 30 gün salt okunur kalır, uzmana bildirim, notların dökümü (Oguz, son rapor Karar 5); ürün değişikliği tamamlanmadan bu metin yayımlanmaz.
-> 28 Aralık 2026 (üçüncü tur): yeni 5.4 Moyo Ebeveyn aileden ayrılma ekranı (Oguz, son rapor Karar 6; parent-app `claude/aileden-ayril`, `sozlesme/aileden-ayrilma.md` §3); metinler ekrandaki sözlerle aynı. Ekran ve sunucu yayımlanmadan bu metin yayımlanmaz.
 
 ## Kısaca
 
@@ -89,7 +86,7 @@
 - *(Önceki uzun biçim: iki satır — sözleşme kutusu + ayrı aydınlatma satırı. Sözleşme Ek-3 bu kısa biçime göre güncellendi.)*
 - **Aile bağı bilgisi (kullanıcı kararı 20 Kasım 2026, B.8: "uzman kayıtlarının silineceğini uzmana en başta söylediğimizden emin ol"; Moyo Mercek penceresi uygular):** kabul satırının hemen üstünde tek küçük satır:
 
-> Aile paylaşımı bitirirse yeni kayıt göremezsin; aile hesabını ya da çocuğu silerse o aileye ait notların ve kayıtların 30 gün salt okunur kalır, sonra silinir. Saklaman gereken kayıtları raporla, ilerleme notuyla ya da notlarının dökümüyle kendin al.
+> Aile paylaşımı bitirirse yeni kayıt göremezsin; aile hesabını ya da çocuğu silerse o aileye ait notların ve kayıtların da silinir. Saklaman gereken kayıtları raporla ya da ilerleme notuyla kendin al.
 
   Karşılığı Uzman Hizmet Sözleşmesi 6.4-a ve Ek-3 kayıt satırı, Uzman Aydınlatma Metni 7. Uzman arayüzündeki sınır uyarısı değildir (3 Kasım 2026 kararı): veri akışını anlatır.
 - *Öneri (avukat dosyası, kullanıcı kararı bekler):* §15 satır 5 ("Moyo Mercek bir takip panelidir. …"); 3 Kasım 2026 kararıyla çelişebilir.
@@ -188,8 +185,6 @@ Her satır: **başlık** · sürüm · (onay isteyenlerde) "Onayladın: {tarih}"
 | Moyo Ebeveyn, Moyo Mercek | Ayarlar › KVKK başvurusu (Moyo Mercek'te Hesap (eski sürümlerde Ayarlar) › "Yasal ve gizlilik" sayfasının içinde; Moyo Ebeveyn'de Aile › Hesap › Yasal ve gizlilik › "KVKK başvurusu ve başvurularım") | `kvkk-basvuru` | `kvkk_request_create(app, kind, detail[, child])`, `my_kvkk_requests()` |
 
 **Üst metin:**
-Moyo Mercek'te bu üst metin ve alt bilgiler kalkar (Oguz kararı 24 Aralık 2026; 30 gün, ücretsizlik ve kimlik doğrulama Uzman Aydınlatma Metni'nde); Moyo Ebeveyn'de kalır.
-
 > Kişisel verilerinle ilgili taleplerini buradan iletebilirsin. En geç 30 gün içinde, ücretsiz yanıt veririz. Yanıt {e-posta} adresine gelir. <u>Başvuru usulü</u>
 
 **Alanlar:**
@@ -248,7 +243,7 @@ Moyo Mercek'te bu üst metin ve alt bilgiler kalkar (Oguz kararı 24 Aralık 202
 > - rutinler ve adımlar, onaylar, ödüller, İnci ve Güneş Taşı geçmişi,
 > - mesajlar, fotoğraflar ve sesli mesajlar,
 > - davranış kayıtları, davranış olayları ve tanışma yanıtları,
-> - uzman paylaşımları (uzmanın erişimi hemen biter); uzmanın bu çocuklar için tuttuğu notlar ve hedefler 30 gün sonra silinir,
+> - uzman paylaşımları (uzmanın erişimi hemen biter) ve uzmanın bu çocuklar için tuttuğu notlar, hedefler ve takip planı,
 > - oyun yedekleri.
 >
 > Çocuğunun cihazındaki Moyo Oyun'un aileyle bağlantısı kapanır.
@@ -277,7 +272,7 @@ Moyo Mercek'te bu üst metin ve alt bilgiler kalkar (Oguz kararı 24 Aralık 202
 **Klinik sahibinin aktif mağaza üyeliği varsa:** 5.1'deki kutu, metin "Klinik üyeliğin Apple'da devam ediyor…" (web'de: "Üyeliğini iPhone/iPad'deki App Store ayarlarından iptal et.").
 
 **Tek kişilik klinik:**
-> **Kliniğin ve içindeki her şey silinir:** danışan paylaşımları, notlar, davranış hedefleri, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, davetler ve üyelik kaydı. Ailelerin Moyo Ebeveyn'deki kendi verileri silinmez; yalnız seninle paylaşımları biter. Ailenin hedef davranışlara bildirdiği olaylar (davranışın adıyla) ailede kalır; sen ve kliniğin bunlara artık erişemezsiniz. Kayıtların, ailenin izniyle sonraki uzmana aktarımı da sona erer. Mevzuatın sana yüklediği kayıt saklama yükümlülüğü sende; saklaman gereken kayıtları silmeden önce rapordan PDF olarak kaydet ya da yazdır.
+> **Kliniğin ve içindeki her şey silinir:** danışan paylaşımları, notlar, hedefler, değerlendirmeler, rutin ve adım önerileri, hedef davranışlar, takip planları, davetler ve üyelik kaydı. Ailelerin Moyo Ebeveyn'deki kendi verileri silinmez; yalnız seninle paylaşımları biter. Ailenin hedef davranışlara bildirdiği olaylar (davranışın adıyla) ailede kalır; sen ve kliniğin bunlara artık erişemezsiniz. Kayıtların, ailenin izniyle sonraki uzmana aktarımı da sona erer. Mevzuatın sana yüklediği kayıt saklama yükümlülüğü sende; saklaman gereken kayıtları silmeden önce indir ya da yazdır.
 
 **Ekipte başka uzman varken klinik sahibi:**
 > Klinik kalır; sahiplik ekibin en eski üyesine ({ad}) geçer. Kliniğe ait kayıtlar klinikte kalır. Yalnız senin hesabın silinir.
@@ -290,33 +285,6 @@ Alt kısım, onay ve düğme 5.1 ile aynı.
 ### 5.3 Moyo Oyun
 
 Hesap silme ekranı yoktur (çocuğun hesabı yok). Ebeveyn kapısı › Bilgi ekranında cihaz bağlantısının kaldırılması ve silme yolu anlatılır (bkz. 10). Moyo Ebeveyn'de tek çocuk profilini silme ekranı bugün yok (`README.md` sorun 5); yapılınca metin "Moyo Ebeveyn › Aile › çocuk › Profili sil" olur.
-
-### 5.4 Moyo Ebeveyn — aileden ayrılma
-
-| Uygulama | Ekran | Bağlı belge | Sunucu |
-|---|---|---|---|
-| Moyo Ebeveyn | Aile › Hesap › Hesabı yönet › Aileden ayrıl (yalnız ailede başka ebeveyn varken görünür) | `kosullar-parentapp` 7.5–7.7; `aydinlatma-ebeveyn` 5.1 | `family_leave()` |
-
-Ebeveyn yalnız kendini ayırır; öteki ebeveyni çıkarma düğmesi yoktur. Ad yazdırma ya da şifre sorma yoktur: işlem yeni davet koduyla geri alınabilir. "Vazgeç" öndedir, "Aileden ayrıl" kırmızı metin düğmesidir.
-
-**Onay ekranı:**
-> **Bu aileden ayrılmak istiyor musun?**
-> Çocukların kayıtlarını, rutinlerini ve bildirimlerini artık görmezsin. Kayıtlar silinmez, ailedeki diğer ebeveynde kalır. Hesabın açık kalır.
-> Fikrini değiştirirsen diğer ebeveynin göndereceği yeni davet koduyla geri katılabilirsin.
-
-**Uzman paylaşımı varsa (ayrı kutu):**
-> Uzman paylaşımı sürer ve diğer ebeveyn yönetir. Durdurmak istersen ayrılmadan önce yap.
-> <u>Uzman paylaşımını aç</u>
-
-> [ Vazgeç ]
-> Aileden ayrıl
-
-**Ailedeki tek ebeveynse (ayrılma yerine):**
-> **Ailedeki tek ebeveyn sensin, bu yüzden ayrılamazsın.**
-> Moyo'yu bırakmak istersen hesabını silebilirsin.
-> <u>Hesabımı sil</u> (5.1'deki ekran)
-
-**Sonra:** "Aileden ayrıldın. Yeni bir başlangıç yapabilir ya da davet koduyla bir aileye katılabilirsin." Kalan ebeveyne bildirim: "… aileden ayrıldı. Çocuk kayıtları ve varsa uzman paylaşımı sende sürüyor."
 
 ## 6. Üyelik ekranı (Apple 3.1.2)
 
@@ -341,13 +309,12 @@ Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üye
 >
 > [ {seçilen_fiyat} ile {paket} al ]
 >
-> Kendiliğinden yenilenir; Apple hesabından istediğin zaman iptal edebilirsin.
+> Ödeme, satın almayı onayladığında Apple hesabından alınır. Üyelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir; yenileme ücreti dönemin son 24 saati içinde alınır. Üyeliğini iPhone/iPad Ayarlar › [adın] › Abonelikler'den ya da aşağıdaki "Aboneliği yönet" ile istediğin an iptal edebilirsin; iptal, ödenmiş dönemin sonunda geçerli olur. İade talepleri Apple'ın kurallarına göre Apple'a yapılır. Üyelik bitince ücretsiz plana dönersin: ilk bağlanan 3 aile açık kalır, öteki aileler kilitlenir; verilerin silinmez.
 >
-> <u>Kullanım Koşulları (EULA)</u> · <u>Uzman Hizmet Sözleşmesi</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
+> <u>Uzman Hizmet Sözleşmesi</u> · <u>Gizlilik Politikası</u> · <u>Satın alımları geri yükle</u> · <u>Aboneliği yönet</u>
 
 - Paketler "Pro" (1 Aralık 2026'ya kadar adı "Bireysel") ve "Klinik", her biri aylık ve yıllık; içerik listesi `billing_plans`'tan. Fiyatlar mağazanın yerel fiyatından okunur; ekranda sabit fiyat yazılmaz.
 - Paket adı, süre ve fiyat düğmeden önce ve en az düğme kadar görünür olmalı.
-- **Zorunlu olan en kısa hâl (24 Aralık 2026):** Apple İnceleme Kuralları 3.1.2 ve Schedule 2 3.8(b) paket adı, süre, fiyat, kendiliğinden yenilendiği bilgisi ve gizlilik ile kullanım koşulları (EULA) bağlantılarını ister. Ödemenin onayda alınması, 24 saat kuralı ve iade cümleleri zorunlu değildir; Apple kendi satın alma ekranında gösterir, satıcı Apple'dır. Sözleşme Ek-3 ve 10.5 ile aynı.
 - **Ekip üyesine:** fiyat gösterilmez. Metin: "Klinik üyeliğini klinik sahibi ({ad}) yönetir."
 - **Web:** satın alma yok. Metin: "Üyeliği iPhone ya da iPad'deki Moyo Mercek'ten alabilirsin. Üyelik hesabına bağlıdır; web'de de açılır."
 
@@ -430,7 +397,11 @@ Moyo Ebeveyn ücretsizdir (7 Aralık 2026); satın alma ve abonelik yoktur. Üye
 
 ## 12. Uzman ekranları (`hukuk_notlari.md` E)
 
-Not alanının altında ayrı bir bilgi satırı **yoktur** (24 Aralık 2026; Moyo Mercek PR 169). Mevzuat bu satırı ekranda istemez; bilgi Uzman Hizmet Sözleşmesi 6.5, 9.2 ve 9.3 ile Uzman Aydınlatma Metni 4.3'te.
+| Uygulama | Ekran | Bağlı belge |
+|---|---|---|
+| Moyo Mercek | Danışan › Notlar, not alanının altı | `sozlesme-uzman` (A2–A3), `aydinlatma-uzman` |
+
+> Notlarını aile görmez. Ebeveyn izin verirse notların, adın gizlenerek çocuğun sonraki uzmanına okunur olarak açılabilir. Nota kimlik bilgisi yazma.
 
 *Öneri (avukat dosyası, kullanıcı kararı bekler):* not ve hedef alanlarında §15 satır 6 ("Çalışma notu. Tanı, ilaç ve kimlik bilgisi yazmayın; …"); 3 Kasım 2026 kararıyla çelişebilir.
 
@@ -446,9 +417,7 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 |---|---|---|
 | Moyo Mercek | Aileyi davet et › "Çocuğun adı" + yaş grubu alanının altı ve "i" | `sozlesme-uzman` (A9, A13) |
 
-**Moyo Mercek'te ekrandan kalktı (Oguz kararı 24 Aralık 2026); karşılığı Uzman Hizmet Sözleşmesi 7.1. Aşağıdaki eski metin yalnız kayıt içindir.**
-
-> ~~Yalnız daveti kabul eden ebeveyn görür. Sağlık bilgisi yazma.~~
+> Yalnız daveti kabul eden ebeveyn görür. Sağlık bilgisi yazma.
 
 "i" ayrıntısı:
 > Çocuğun adını ve yaş grubunu yazarsan yalnız daveti kabul eden ebeveyn görür; kontrol edip onaylar, düzeltirse sana bildirim gelir. Mesajda görünmez, davet bitince silinir.
@@ -457,13 +426,11 @@ Danışan menüsünde gözlem grubu "İzle" 14 Kasım 2026'dan beri **"Takip"** 
 |---|---|---|
 | Moyo Mercek | Aileyi davet et › ebeveynin e-posta alanının altı | `sozlesme-uzman` (A13) |
 
-**Moyo Mercek'te ekrandan kalktı (Oguz kararı 24 Aralık 2026); karşılığı Uzman Hizmet Sözleşmesi 7.3 ve Kısaca "Davet".**
-
-> Eski: Bu adrese senin adına davet e-postası gider; çocuğun adı ve notun e-postada yer almaz. Aile yanıtlarsa yanıt senin e-posta adresine gelir. Daveti yalnız tanıdığın ve hizmet verdiğin aileye gönder.
+> Bu adrese senin adına davet e-postası gider; çocuğun adı ve notun e-postada yer almaz. Aile yanıtlarsa yanıt senin e-posta adresine gelir. Daveti yalnız tanıdığın ve hizmet verdiğin aileye gönder.
 
 | Uygulama | Ekran | Bağlı belge |
 |---|---|---|
-| Moyo Mercek | ~~Belgeni yükle (bayrak `clinician_verification` açıkken)~~ **Özellik koddan çıktı** (27 Aralık 2026; kullanıcı kararı 20 Kasım 2026: belge yükleme sistemden kaldırıldı; `clinician_verifications` tablosu durur, yeniden açılırsa önce metinler; herkese açık metinlerden belge, rozet, e-Devlet ve BACB anlatımı çıktı) | — |
+| Moyo Mercek | ~~Belgeni yükle (bayrak `clinician_verification` açıkken)~~ **Özellik kullanılmıyor** (kullanıcı kararı 20 Kasım 2026: belge yükleme sistemden kaldırıldı; `clinician_verifications` tablosu durur, yeniden açılırsa önce metinler; herkese açık metinlerden belge, rozet, e-Devlet ve BACB anlatımı çıktı) | — |
 
 > ~~Belgen yalnız inceleme için okunur, karar verilince silinir; kimlik numaran saklanmaz. Sana "Belge yüklendi: <meslek>", ailelere "Uzman diploma belgesini yükledi" görünür; Moyo bir doğrulama ya da yetki beyanı vermez.~~ (kullanılmıyor)
 
@@ -510,7 +477,7 @@ iOS sistem penceresinde görünen amaç metinleri (`Info.plist`) ve sistem pence
 | Uygulama | İzin (`Info.plist` anahtarı) | Ne zaman sorulur | Metin |
 |---|---|---|---|
 | Moyo Oyun | Kamera (`NSCameraUsageDescription`) | Giriş ekranında "QR okut"a ilk basıldığında, ebeveyn kapısından sonra | Moyo Ebeveyn'de gösterilen QR kodu okumak için kamerayı kullanırız. Görüntü kaydedilmez, gönderilmez. |
-| Moyo Oyun | Bildirim (sistem; amaç metni yok) | İlk girişte, arkadaş seçiminden sonra ve ada açılmadan önce; izni çocuk verir, ebeveyn kapısı yok (Oguz kararı 26 Aralık 2026; game-app 59, ortak 515). "Şimdi değil" denirse sınırlı sayıda yeniden sorulur; ebeveyn ayarı kapalıdan açığa alırsa, telefon izni reddedilmemiş çocuğa bir kez daha (sayı ve zaman `sozlesme/akislar.md`; yasal metne yazılmaz) | Çocuğa tek kısa soru: "Sana adadan haber gönderelim mi?" Aynı boyda iki düğme: yeşil [Evet, gönder] → cihazın kendi izni · [Şimdi değil] (açık zeminde koyu yazı). Moyo'da "Çocuğa bildirim" kapalıysa "Evet"ten sonra: "Tamam! Ailen de onaylayınca haber göndereceğiz." İzin tek başına bildirim başlatmaz: bildirim yalnız Moyo'da "Çocuğa bildirim" açıksa gelir (26 Aralık 2026'dan beri açık başlar, ebeveyn kapatabilir; `hukuk_notlari` 32 Ek); cihaz anahtarı yalnız ayar açıkken kaydedilir. Metinde rutin, macera ya da kişi adı yok. Apple Kids kategorisine geçilirse ebeveyn kapısı yeniden gerekir. |
+| Moyo Oyun | Bildirim (sistem; amaç metni yok) | İlk girişte, arkadaş seçiminden sonra ve ada açılmadan önce; izni çocuk verir, ebeveyn kapısı yok (Oguz kararı 26 Aralık 2026; game-app 59, ortak 515). "Şimdi değil" denirse ikinci ve son kez çocuk ilk "Yaptım" dediğinde (Oguz kararı 26 Aralık 2026). Çocuk isterse sonradan profil menüsü › "Haberler"den aynı soruyu kendisi açar (izin verilmemişken görünür; ebeveyn kapısı yok) | Çocuğa tek kısa soru: "Sana adadan haber gönderelim mi?" Aynı boyda iki düğme: yeşil [Evet, gönder] → cihazın kendi izni · [Şimdi değil] (açık zeminde koyu yazı). Moyo'da "Çocuğa bildirim" kapalıysa "Evet"ten sonra: "Tamam! Ailen de onaylayınca haber göndereceğiz." İzin tek başına bildirim başlatmaz: bildirim yalnız veli Moyo'da "Çocuğa bildirim"i açarsa gelir (varsayılan kapalı, yalnız ebeveyn açar); cihaz anahtarı ancak o zaman kaydedilir. Metinde rutin, macera ya da kişi adı yok. Apple Kids kategorisine geçilirse ebeveyn kapısı yeniden gerekir. |
 | Moyo Ebeveyn | Mikrofon (`NSMicrophoneUsageDescription`) | Sesli mesaj ya da davranış kaydındaki ses kaydına ilk basıldığında | Sesli mesaj ve davranış kaydındaki ses kaydı için mikrofonu yalnız sen kayda bastığında kullanırız. |
 | Moyo Ebeveyn | Fotoğraflar (`NSPhotoLibraryUsageDescription`) | Mesaja ilk fotoğraf eklenirken | Çocuğuna mesajla göndermek için seçtiğin fotoğrafa erişiriz. |
 | Moyo Ebeveyn | Kamera (`NSCameraUsageDescription`) — *yalnız mesajda fotoğraf çekme varsa* | Mesajda "Fotoğraf çek"e ilk basıldığında | Çocuğuna mesajla göndereceğin fotoğrafı çekmek için kamerayı kullanırız. |
@@ -570,7 +537,7 @@ Kaynak: avukat dosyası ("takip platformu" konumu; `sozlesme/hukuk_notlari.md` M
 3. **Moyo Oyun koşulları güncellenince oyun kilitlensin mi (2):** Veli yeni sürümü Moyo Ebeveyn'de onaylayana kadar çocuğun oyunu kilitlenmiyor (öneri: çocuğu cezalandırmamak). Bu, eski sürümle kullanımın sürmesi demek; hukuken kabul edilebilir mi?
 4. **Hesap silmede kalanlar (5):** "Ödeme kayıtları ve ekip işlem kaydı kalır" cümlesi (8 Aralık 2026: e-posta özeti cümleden çıktı, kayıt tutulmuyor) `42-saklama-imha-politikasi.md` süreleriyle birlikte onaylanmalı.
 5. **Ürün kararı / teyit gerekenler (yazılım):** Ekip sahibi silinince "kliniğe ait kayıtlar klinikte kalır" cümlesi sunucu davranışıyla teyit edilmeli. `kvkk_requests`'te çocuk alanı yok; "Kimin için?" seçimi bugün açıklamaya yazılıyor (ayrı sütun önerisi). Moyo Ebeveyn'de tek çocuk profilini silme ekranı yok (`README.md` sorun 5); 5.3 ve 10. bölüm buna göre yazıldı.
-6. **Hesap silmede uzman kayıtları (5.1):** Ebeveyne "uzmanın bu çocuklar için tuttuğu notlar da silinir" deniyor (bugünkü sistem). Kullanıcı kararı (20 Kasım 2026, B.8): sorun değil; 28 Aralık 2026'da 30 günlük salt okunur süreyle yumuşatıldı (son rapor Karar 5); uzmana kayıtta en baştan söylenir (§1.2).
+6. **Hesap silmede uzman kayıtları (5.1):** Ebeveyne "uzmanın bu çocuklar için tuttuğu notlar da silinir" deniyor (bugünkü sistem). Kullanıcı kararı (20 Kasım 2026, B.8): sorun değil; uzmana kayıtta en baştan söylenir (§1.2).
 7. **Karşılama anketi zorunlu oldu (Moyo Mercek, 28 Ekim 2026):** "Şimdilik geç" kaldırıldı. Aydınlatma metni ankete "isteğe bağlı" diyor ve dayanağı meşru menfaat (ürün geliştirme). Ürün araştırması için zorunlu veri toplamak ölçülülük ilkesiyle (KVKK md. 4) çelişebilir. Öneri: ekran kalsın ama her soruda "söylemek istemiyorum / diğer" seçeneği olsun (Joon'daki gibi, `03` J2); yoksa aydınlatma "zorunlu" olarak düzeltilip amacı (ör. meslek → şablon önerisi) somut yazılmalı.
 8. **Kısa metin önerileri (§15):** Moyo Mercek'teki iki satır (5 kayıt onayı, 6 not alanı ipucu) 3 Kasım 2026 kullanıcı kararıyla çelişebilir; kayıt onayındaki tek satırın ve alan ipucunun "sınır uyarısı" sayılıp sayılmayacağı kullanıcıya. 1'deki uzun onay satırı koruyucu maddelerin onaylandığını ispat için yeterli mi (kutu tek, metin uzuyor)?
 9. **Klinik silinince ailenin yanıtları (5.2) — karar verildi (kullanıcı, 20 Kasım 2026: 3A):** Paylaşım kaydı ya da klinik silinince (uzman hesabını siler; tek kişilik klinik ya da bireysel alan) ailenin kendi girdiği ebeveyn eğitimi yanıtları, uygulama kayıtları, yapılacak işaretleri ve davranış olayları **silinmez**: aileye açılmış eğitimin içeriğiyle (adı, modüller, uygulama görevleri, yapılacaklar) birlikte ailede salt okunur kopya olarak kalır, uzmanın ve kliniğin erişimi kapanır; taslak eğitim, uzmanın gözlem verisi, ustalık ölçütü ve hedef davranış tanımı silinir (olayda yalnız davranışın adı kalır). Aile hesabını ya da çocuğu silerse hepsi silinir. Sunucu: `supabase/migrations/20261120200000_family_keeps_records.sql` (öneri). 5.2 metni buna göre yazıldı. Avukata kalan: (a) uzmanın yazdığı eğitim içeriğinin (başlık, görev ve yapılacak metinleri) uzman hesabı silindikten sonra ailede kalması Uzman Hizmet Sözleşmesi 4.5 ve 9.6'ya eklenmeli mi; (b) paylaşım geri alınınca (satır silinmez) aile bugün bu kayıtları görmüyor, silinince görüyor: geri almada da aileye salt okunur kopya açılsın mı (ürün kararı).

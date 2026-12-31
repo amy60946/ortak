@@ -114,8 +114,8 @@ select public.family_suggestions_decided();
 reset role;
 select tst.check((select count(*) from public.care_module_logs where family_id = tst.u('F')) = 1, '1: ailenin uygulama kaydı duruyor');
 select tst.check((select count(*) from public.care_modules where link_id = tst.u('L')) = 2, '1: programlar klinikte duruyor (önceki uzman kaydı)');
-select tst.check((select count(*) from public.notifications where user_id = '00000000-0000-0000-0000-0000000000d1' and kind = 'suggestion_decided') = 1,
-  '1: bitmiş paylaşımda öneri kararı uzmana bildirilmez');
+select tst.check((select count(*) from public.notifications where user_id = '00000000-0000-0000-0000-0000000000d1' and kind = 'suggestion_decided') = 0,
+  '1: bitmiş paylaşımda öneri kararı uzmana bildirilmez, eskisi de silinir');
 -- zincirleme silme (paylaşım kaydı silinirken) engellenmez
 begin;
 delete from public.clinic_links where id = tst.u('L');
@@ -477,12 +477,13 @@ do $$ declare l uuid; begin for i in 1..10 loop
 end loop; end $$;
 reset role;
 select tst.check((select count(distinct id) from public.clinic_links where child_id = '00000000-0000-0000-0000-00000000c0df') = 10, '10: 10 tur paylaş / sonlandır');
-select tst.check((select count(*) from public.notifications where user_id = '00000000-0000-0000-0000-000000000089' and kind = 'clinic_shared'
-                    and child_id = '00000000-0000-0000-0000-00000000c0df' and push) <= 6
+select tst.check((select count(*) from public.notification_push_log where user_id = '00000000-0000-0000-0000-000000000089' and kind = 'clinic_shared') between 1 and 6
              and (select count(*) from public.notifications where user_id = '00000000-0000-0000-0000-000000000089' and kind = 'clinic_revoked'
                     and child_id = '00000000-0000-0000-0000-00000000c0df' and push) <= 6
-             and (select count(*) from public.notifications where user_id = '00000000-0000-0000-0000-000000000089' and kind = 'clinic_shared'
-                    and child_id = '00000000-0000-0000-0000-00000000c0df') = 10,
+             and (select count(*) from public.notifications where user_id = '00000000-0000-0000-0000-000000000089' and kind = 'clinic_revoked'
+                    and child_id = '00000000-0000-0000-0000-00000000c0df') = 10
+             and not exists (select 1 from public.notifications where user_id = '00000000-0000-0000-0000-000000000089' and kind = 'clinic_shared'
+                    and child_id = '00000000-0000-0000-0000-00000000c0df'),
   '10: paylaş / sonlandır döngüsü: satırlar yazılır, her türde saatte en çok 6 anlık bildirim');
 select tst.check((select count(*) from public.notification_push_log where sender_id = '00000000-0000-0000-0000-000000000081'
                     and user_id = '00000000-0000-0000-0000-000000000089' and at > now() - interval '1 hour') = 12,

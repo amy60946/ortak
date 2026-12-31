@@ -1,7 +1,7 @@
 // node --experimental-strip-types --test supabase/functions/billing-webhook/state.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { affectedUsers, clinicAttribute, clinicSubs, fromEvent, fromSubscriber } from './state.ts';
+import { affectedUsers, clinicAttribute, clinicSubs, fromSubscriber } from './state.ts';
 
 const NOW = Date.parse('2026-11-01T00:00:00Z');
 const one = (product: string, s: Record<string, unknown>) => ({ subscriber: { subscriptions: { [product]: s } } });
@@ -53,14 +53,28 @@ test('sandbox yalnız izinliyse; başka ürün sayılmaz; en geç biten seçilir
   assert.equal(fromSubscriber(null, NOW, false), null);
 });
 
-test('olay yolu (anahtarsız yedek)', () => {
-  const base = { product_id: 'parentapp.premium.monthly', expiration_at_ms: Date.parse('2026-12-01T00:00:00Z') };
-  assert.equal(fromEvent({ ...base, type: 'RENEWAL' })?.status, 'active');
-  assert.equal(fromEvent({ ...base, type: 'CANCELLATION' })?.status, 'canceled');
-  assert.equal(fromEvent({ ...base, type: 'CANCELLATION', cancel_reason: 'CUSTOMER_SUPPORT' })?.plan, 'free');
-  assert.equal(fromEvent({ ...base, type: 'EXPIRATION' })?.status, 'expired');
-  assert.equal(fromEvent({ ...base, type: 'TEST' }), null);
-  assert.equal(fromEvent({ product_id: 'baska.urun', type: 'RENEWAL' }), null);
+test('ek süre dönem bitmeden bildirildi: erişim ek sürenin sonuna kadar', () => {
+  const g = { expires_date: '2026-11-05T00:00:00Z', billing_issues_detected_at: '2026-10-31T00:00:00Z', grace_period_expires_date: '2026-11-12T00:00:00Z' };
+  const r = fromSubscriber(one('parentapp.premium.monthly', g), NOW, false);
+  assert.deepEqual([r?.plan, r?.status, r?.periodEnd], ['premium', 'grace', '2026-11-12T00:00:00Z']);
+  const [c] = clinicSubs(one('com.clinicapp.uzman.solo.monthly', g), NOW, false);
+  assert.deepEqual([c.status, c.periodEnd], ['active', '2026-11-12T00:00:00Z']);
+  // Geçmiş bir ek süre sonradan yenilenen dönemi kısaltmaz
+  assert.equal(fromSubscriber(one('parentapp.premium.monthly', { expires_date: '2026-12-05T00:00:00Z', grace_period_expires_date: '2026-10-12T00:00:00Z' }), NOW, false)?.periodEnd, '2026-12-05T00:00:00Z');
+});
+
+test('iade edilmiş ya da bitmiş ürün, süren aboneliğin önüne geçmez', () => {
+  const y = ['parentapp.premium.yearly', { expires_date: '2027-10-01T00:00:00Z', refunded_at: '2026-10-20T00:00:00Z' }] as const;
+  const m = ['parentapp.premium.monthly', { expires_date: '2026-11-15T00:00:00Z' }] as const;
+  for (const order of [[y, m], [m, y]]) {
+    const r = fromSubscriber({ subscriber: { subscriptions: Object.fromEntries(order) } }, NOW, false);
+    assert.deepEqual([r?.plan, r?.billing], ['premium', 'monthly']);
+  }
+});
+
+test('ücretsiz deneme: premium, ama işlem kimliği yok (davet ödülü ilk ödemeyi bekler)', () => {
+  const r = fromSubscriber(one('parentapp.premium.monthly', { expires_date: '2026-11-15T00:00:00Z', period_type: 'trial', store_transaction_id: 't9' }), NOW, false);
+  assert.deepEqual([r?.plan, r?.transactionId], ['premium', null]);
 });
 
 test('TRANSFER iki tarafı da etkiler', () => {
