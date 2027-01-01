@@ -1,17 +1,19 @@
 # Moyo Mercek ve Moyo Ebeveyn Web Çerez Politikası
-| Anahtar | cerez-clinicapp-web | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
-| Nerede | Moyo Mercek web sürümü (`uzman.moyoapp.com.tr`) ve Moyo Ebeveyn web sürümü (`ebeveyn.moyoapp.com.tr`); tanıtım siteleri ayrı politikadadır (`cerez-tanitim`): giriş sayfasının alt bilgisinde bağlantı; ilk açılışta bilgilendirme bandı (aşağıda öneri); giriş yapıldıktan sonra Ayarlar › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 10, 12; KVKK Kurumu "Çerez Uygulamaları Hakkında Rehber" (2022); Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ |
+| Anahtar | cerez-clinicapp-web | Sürüm | v5 | Durum | Taslak (25 Aralık 2026; hata kaydının tarayıcıdaki bekleme alanı, hukuk_notlari AD; yayımlanmadı; v4 taslağı önce yayımlanır) |
+| Nerede | Moyo Mercek web sürümü (`uzman.moyoapp.com.tr`) ve Moyo Ebeveyn web sürümü (`ebeveyn.moyoapp.com.tr`); tanıtım siteleri ayrı politikadadır (`cerez-tanitim`): giriş, kayıt ve Hesap sayfalarının alt bilgisinde "Çerez Politikası" bağlantısı (bilgilendirme bandı yok); giriş yapıldıktan sonra Ayarlar › Yasal ve gizlilik; herkese açık adres (`legal` sunucu işlevi, alan adı: `moyoapp.com.tr`) | Dayanak | KVKK md. 4, 5/2-c, 5/2-f, 10, 12; KVKK Kurumu "Çerez Uygulamaları Hakkında Rehber" (2022); Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md`. Hukuki görüş değildir.
+> 24 Aralık 2026 (v6 paketi, `hukuk_notlari` AC, kod karşılaştırması): 3.1 tablosuna dört yerel depolama anahtarı (clinic-app `countMode.ts`, `recHidden.ts`, `socialVerify.ts`; doğrulama süresi `accountKind.ts` VERIFY_MS 5 dakika).
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı).
 > 20 Kasım 2026 (ikinci tur): Moyo/Platform tanımı (1.1); iletişim adresi `destek@` (tek adres).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; Moyo Ebeveyn web için ayrı tablo (3.2), görünüm tercihleri satırı, tanıtım siteleri `cerez-tanitim`'e bağlandı; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
+> 28 Aralık 2026: son hizalama (rapor 2026-12-28): 3.1 Moyo Mercek web yerel depolama listesinden kaynak kütüphanesi favorileri (`clinic.library.fav.v1`), eğitim ipucu (`clinic.explain.v1`) ve cihazdaki hatırlatma anahtarları (`clinic.nudge…`) çıktı; özellikler koddan çıktı, anahtarlar ana dalda yok.
 
 ## Kısaca
 
 - Moyo Mercek web ve Moyo Ebeveyn web yalnız **zorunlu** tarayıcı depolaması kullanır: oturumunuzu açık tutmak ve ekranda yaptığınız seçimleri hatırlamak için.
-- **Analiz, reklam, sosyal medya ya da üçüncü taraf izleme çerezi kullanmayız**; tarayıcı parmak izi gibi başka izleme yöntemleri de kullanmayız.
+- **Analiz, reklam, sosyal medya ya da üçüncü taraf izleme çerezi kullanmayız**; tarayıcı parmak izi gibi başka izleme yöntemleri de kullanmayız. Tanıtım sitelerinde analize izin verdiyseniz, o sitelerin çerezleri aynı ana alan adı altında olduğu için tarayıcınız onları web sürümlerine giden isteklere de ekleyebilir; web sürümleri bu çerezleri okumaz, kullanmaz ve kaydetmez.
 - Kullanımı ölçmek için tuttuğumuz kayıtlar sunucumuzda, içerik barındırmadan tutulur; bunun için tarayıcınıza izleme çerezi yerleştirilmez.
 - Zorunlu depolama için onayınız istenmez (Kurul'un çerez rehberi); bu metin bilgilendirme amaçlıdır.
 - Tarayıcı ayarlarından bu depolamayı silebilir ya da engelleyebilirsiniz; engellerseniz web sürümüne giriş yapamazsınız.
@@ -22,9 +24,9 @@
 
 ## 1. Kapsam ve veri sorumlusu
 
-1.1. Bu politika, İşleten ("biz"; `[ADRES]`; Moyo'yu işleten gerçek kişi, kimlik bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Moyo Mercek'in ve Moyo Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
+1.1. Bu politika, İşleten ("biz"; Moyo'yu işleten gerçek kişi; kimlik ve adres bilgileri Gizlilik Politikası 1. bölümde) tarafından sunulan **Moyo Mercek'in ve Moyo Ebeveyn'in web sürümlerinde** kullanılan çerezleri ve benzeri tarayıcı depolama teknolojilerini anlatır. "Moyo" ya da "Platform": İşleten tarafından işletilen uygulamaların (Moyo Ebeveyn, Moyo Oyun, Moyo Mercek) tümü; tekil ve çoğul kullanım birbirinin yerine geçer.
 
-1.2. Moyo Mercek'in ve Moyo Ebeveyn'in telefon ve tablet uygulamaları tarayıcı çerezi kullanmaz; uygulama içindeki veri saklama Uzman Aydınlatma Metni'nde (`aydinlatma-uzman`) ve Moyo Ebeveyn Aydınlatma Metni'nde (`aydinlatma-ebeveyn`) anlatılmıştır. Aile davet bağlantısının açılış sayfası (ebeveynlere yönelik) bu politikanın kapsamında değildir; bugünkü hâliyle çerez ya da tarayıcı depolaması kullanmaz. Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr`, `mercek.moyoapp.com.tr`) **Tanıtım Siteleri Çerez Politikası**'ndadır (`cerez-tanitim`).
+1.2. Moyo Mercek'in ve Moyo Ebeveyn'in telefon ve tablet uygulamaları tarayıcı çerezi kullanmaz; uygulama içindeki veri saklama Uzman Aydınlatma Metni'nde (`aydinlatma-uzman`) ve Moyo Ebeveyn Aydınlatma Metni'nde (`aydinlatma-ebeveyn`) anlatılmıştır. Aile davet bağlantısının açılış sayfası (ebeveynlere yönelik) bu politikanın kapsamında değildir; bugünkü hâliyle çerez ya da tarayıcı depolaması kullanmaz. Moyo'yu tanıtan internet sitelerimiz (`moyoapp.com.tr`, `moyoapp.com.tr/uzman`) **Tanıtım Siteleri Çerez Politikası**'ndadır (`cerez-tanitim`).
 
 ## 2. Çerez ve yerel depolama nedir
 
@@ -41,9 +43,13 @@
 | Oturum bilgisi (`sb-<proje>-auth-token`): kimlik doğrulama sağlayıcısının erişim ve yenileme anahtarı ile hesabınızın e-posta adresi ve kayıtta yazdığınız bilgiler (ad, unvan) | Yerel depolama | Giriş yaptığınızı hatırlamak, isteklerinizin size ait olduğunu sunucuda doğrulamak | Oturumunuz açık kaldığı sürece; **Çıkış yap** ile silinir; anahtar kısa sürelidir ve oturum sürdükçe yenilenir | Birinci taraf (anahtar Supabase kimlik doğrulama hizmetiyle doğrulanır) | Zorunlu |
 | E-posta bağlantısı doğrulama kodu (`sb-<proje>-auth-token-code-verifier`) | Yerel depolama | Şifre yenileme ya da e-posta doğrulama bağlantısının yalnız onu isteyen tarayıcıda açılabilmesi (güvenlik) | Bağlantı kullanılınca silinir | Birinci taraf | Zorunlu |
 | İlk kullanım rehberinin gösterildiği (`clinic.onboarding.v1.<hesap kimliği>`) | Yerel depolama | Rehberi her açılışta yeniden göstermemek | Siz silene kadar | Birinci taraf | Zorunlu (sizin kapattığınız rehberin hatırlanması) |
-| Bu bilgilendirme bandının kapatıldığı (`clinicapp.cookie-notice.v1`) | Yerel depolama | Bandı bir daha göstermemek | Siz silene kadar | Birinci taraf | Zorunlu |
-| Arayüz seçimleri ve tek seferlik işaretler: seçili hesap (`clinic.workspace.v1.<hesap kimliği>`), görünüm ve menü (`clinic.layout.v2`, `clinic.menu.v1`), web takvim görünümü (`clinic.calendar.view.web.v1`), menüdeki Hızlı erişim (`clinic.drawer.quick.v1`), son açılan ve Hızlı erişimdeki danışanlar (`clinic.last.v1…`, `clinic.recent.v1…` + hesap ve klinik kimliği: yalnız paylaşım kimlikleri, ad yok), iğnelenen konular (`clinic.pin.v1.<paylaşım kimliği>`), kaynak kütüphanesi favorileri (`clinic.library.fav.v1.<hesap kimliği>`), hatırlatma ayarı, eşitleme işareti ve sayaçları (`clinic.nudge.v1`, `clinic.nudge.on.v1`, `clinic.nudge.primer.v1`, `clinic.nudge.sync.v1` + hesap kimliği), gösterilen ipuçları, örnek aile ve başlangıç adımları (`clinic.hint.v1…`, `clinic.explain.v1…`, `clinic.sample…`, `clinic.start…`), "Gördüm" işaretleri (`clinic.attention.seen.v1.<hesap kimliği>`: paylaşım kimliği ve zaman) | Yerel depolama | Ekranı sizin bıraktığınız gibi açmak; kapattığınız ipucunu ya da gördüğünüz bildirimi yeniden göstermemek | Siz silene kadar | Birinci taraf | Zorunlu (sizin yaptığınız seçimin hatırlanması) |
+| Eski sürümdeki bilgilendirme bandının kapatıldığı (`clinicapp.cookie-notice.v1`) | Yerel depolama | Bandı bir daha göstermemek; bant kalktığı için yeni sürümde kullanılmaz ve tarayıcınızdan silinir | Yeni sürüm açılana kadar | Birinci taraf | Zorunlu |
+| Arayüz seçimleri ve tek seferlik işaretler: seçili hesap (`clinic.workspace.v1.<hesap kimliği>`), görünüm ve menü (`clinic.layout.v2`, `clinic.menu.v1`), web takvim görünümü (`clinic.calendar.view.web.v1`), menüdeki Hızlı erişim (`clinic.drawer.quick.v1`), son açılan ve Hızlı erişimdeki danışanlar (`clinic.last.v1…`, `clinic.recent.v1…` + hesap ve klinik kimliği: yalnız paylaşım kimlikleri, ad yok), iğnelenen konular (`clinic.pin.v1.<paylaşım kimliği>`), gösterilen ipuçları, örnek aile ve başlangıç adımları (`clinic.hint.v1…`, `clinic.sample…`, `clinic.start…`), "Gördüm" işaretleri (`clinic.attention.seen.v1.<hesap kimliği>`: paylaşım kimliği ve zaman) | Yerel depolama | Ekranı sizin bıraktığınız gibi açmak; kapattığınız ipucunu ya da gördüğünüz bildirimi yeniden göstermemek | Siz silene kadar | Birinci taraf | Zorunlu (sizin yaptığınız seçimin hatırlanması) |
 | Görünüm tercihleri (renk görünümü, takvim görünümü, yan panelin açık ya da kapalı olması: `clinic.appearance.v1`, `clinic.calendar.view.v1`, `clinic.sidepanel.v1`) | Yerel depolama | Ekranı seçtiğiniz görünümde açmak. Bu kayıtlar kişiyi tanıtmaz ve sunucuya gitmez | Siz silene kadar | Birinci taraf | Zorunlu; onay gerekmez |
+| Sayıların gösterim biçimi (`clinic.count.v1`): yüzde ya da kesir | Yerel depolama | Sayıları seçtiğiniz biçimde göstermek; kişiyi tanıtmaz | Siz silene kadar | Birinci taraf | Zorunlu (sizin seçiminiz) |
+| Gizlenen öneriler (`clinic.rec.hidden.v1.<paylaşım kimliği>`): "Gösterme" dediğiniz önerilerin anahtarları ve tarihleri | Yerel depolama | Gizlediğiniz öneriyi yeniden göstermemek | 90 gün sonra dikkate alınmaz; siz silene kadar cihazda kalır | Birinci taraf | Zorunlu (sizin seçiminiz) |
+| Google ya da Apple ile yeniden doğrulama (`clinic.google.delete.v1`, `clinic.google.done.v1`): hesap kimliği ve zaman | Yerel depolama | Şifresiz hesapta hesabı silerken sağlayıcıya gidip dönen doğrulamayı tamamlamak (güvenlik) | 5 dakika sonra geçersiz; doğrulama penceresi kapanınca ya da hesap silinince temizlenir | Birinci taraf | Zorunlu |
+| Gönderilmeyi bekleyen hata kayıtları (`clinic.errors.v1`): hatanın türü, ekran adı, uygulama sürümü ve platform; hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yok | Yerel depolama | Bağlantı yokken oluşan hata kaydını sonra kendi sunucumuza göndermek; kişiyi tanıtmaz | Gönderilince silinir; gönderilemezse kısa süre sonra kendiliğinden silinir; hata kaydı kapatılınca silinir | Birinci taraf | Kişisel veri içermez (hata düzeltme) |
 
 Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işaretler yalnız rastgele kimlikler ve zaman bilgisi içerir. Uzman kayıtları ve aile verisi tarayıcınızda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır. Kullanım ölçümünün oturum kimliği yalnız sayfa açıkken bellekte tutulur, tarayıcıya yazılmaz.
 
@@ -54,6 +60,7 @@ Bu depolamada aile adı, not, mesaj ya da başka kişisel içerik tutulmaz; işa
 | Oturum bilgisi (`sb-<proje>-auth-token`) ve e-posta bağlantısı doğrulama kodu (`sb-<proje>-auth-token-code-verifier`) | Yerel depolama | 3.1'deki ilk iki satırla aynı | 3.1'deki ilk iki satırla aynı | Birinci taraf | Zorunlu |
 | Kayıt sırasında bekleyen bilgiler: girdiğiniz davet ya da misafir kodu (`pending-invite`, `pending-clinic-invite`, `pending-guest-code`), kayıtta onayladığınız metin sürümleri (`legal-signup`), kayıttan sonraki ilk açılış işareti (`after-signup`) | Yerel depolama | Kaydınızı ve daveti e-posta doğrulamasından sonra tamamlamak | İş bitince ya da çıkış yapınca silinir | Birinci taraf | Zorunlu |
 | Görünüm tercihi (`moyo.appearance.v1`) ve ekran işaretleri: gösterilen tanıtım ve ipuçları, kapattığınız duyuru, açık bıraktığınız bölüm (`onboarding-v1`, `intro-rewards-v2`, `hint-plus-longpress-v2`, `hint-reward-new`, `tip-review-detail`, `first-approval-seen`, `banner-dismissed`, `sessions-open` ve hesap kimliğiyle tutulan benzer işaretler) | Yerel depolama | Ekranı sizin bıraktığınız gibi açmak; kapattığınız ipucunu yeniden göstermemek. Bu kayıtlar kişisel içerik taşımaz ve sunucuya gitmez | Siz silene kadar | Birinci taraf | Zorunlu (sizin yaptığınız seçimin hatırlanması) |
+| Gönderilmeyi bekleyen hata kayıtları (`app-errors`): hatanın türü, ekran adı, uygulama sürümü ve platform; hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yok | Yerel depolama | Bağlantı yokken oluşan hata kaydını sonra kendi sunucumuza göndermek; kişiyi tanıtmaz | Gönderilince silinir; gönderilemezse kısa süre sonra kendiliğinden silinir; hata kaydı kapatılınca silinir | Birinci taraf | Kişisel veri içermez (hata düzeltme) |
 
 Moyo Ebeveyn web'de de aile verisi, mesaj ya da not tarayıcıda kalıcı olarak saklanmaz; ekranda görüntülenmek üzere sunucudan alınır.
 
@@ -69,11 +76,13 @@ Moyo Ebeveyn web'de de aile verisi, mesaj ya da not tarayıcıda kalıcı olarak
 
 4.2. **Kullanım ölçümü:** Hangi ekranın ve özelliğin kullanıldığını, sürüm ve platform bilgisini, içerik ve serbest metin yazmadan, **kendi sunucumuzda** ve hesabınıza bağlı olarak kaydederiz (Uzman Aydınlatma Metni, kullanım kayıtları). Bu ölçüm için tarayıcınıza izleme çerezi yerleştirilmez ve üçüncü taraf bir araç kullanılmaz.
 
+4.3. **Hata kaydı:** Bir ekran hata verirse hatanın türü, ekran adı, uygulama sürümü ve platform, sizinle ilişkilendirilmeden kendi sunucumuza gönderilir; bağlantı yoksa gönderilene kadar tarayıcınızın yerel deposunda kısa süre bekler (3.1 ve 3.2). Hesap ya da cihaz kimliği, IP adresi ve hatanın yazılı mesajı yazılmaz; üçüncü taraf hata izleme aracı kullanılmaz.
+
 ## 5. Hukuki sebep ve onay
 
-5.1. Kullandığımız depolamanın tamamı, açıkça talep ettiğiniz hizmetin (web sürümüne giriş yapıp çalışmanın) sunulması için zorunludur. Bu depolama yoluyla yapılan işleme KVKK md. 5/2-c (sözleşmenin ifası) ve md. 5/2-f (meşru menfaat: hesabın ve verinin güvenliği) hukuki sebeplerine dayanır.
+5.1. Kullandığımız depolamanın tamamı, açıkça talep ettiğiniz hizmetin (web sürümüne giriş yapıp çalışmanın) sunulması için zorunludur. Hata kaydının bekleme alanı (4.3) ise kişisel veri içermez; kimseyle ilişkilendirilmediği için onay gerektirmez. Bu depolama yoluyla yapılan işleme KVKK md. 5/2-c (sözleşmenin ifası) ve md. 5/2-f (meşru menfaat: hesabın ve verinin güvenliği) hukuki sebeplerine dayanır.
 
-5.2. KVKK Kurumu'nun çerez rehberine göre zorunlu çerezler için açık rıza aranmaz; ancak aydınlatma yapılır. Bu politika ve aşağıdaki bilgilendirme bandı bu amaçla sunulur.
+5.2. KVKK Kurumu'nun çerez rehberine göre zorunlu çerezler için açık rıza aranmaz; ancak aydınlatma yapılır. Bu politika bu amaçla sunulur; bağlantısı giriş, kayıt ve Hesap sayfalarının alt bilgisinde her zaman görünür.
 
 ## 6. Depolamayı nasıl yönetirsiniz
 
@@ -99,17 +108,13 @@ KVKK md. 11'deki haklarınızı ve başvuru yollarını Uzman Aydınlatma Metni'
 
 9.2. İleride zorunlu olmayan bir çerez ya da depolama (ör. analiz) eklemeye karar verirsek: önce bu politikayı güncelleriz, web sürümüne kabul ve reddin eşit kolaylıkta sunulduğu bir onay ekranı ekleriz ve **açık rızanızı almadan** o depolamayı kullanmayız. Onayınızı istediğiniz an geri alabilirsiniz.
 
-9.3. **Tanıtım siteleri.** Moyo'yu tanıttığımız internet sitelerinde (`moyoapp.com.tr`, `mercek.moyoapp.com.tr`) kullanılan çerezler, çerezsiz sayım ve ileride yalnız onayınızla yüklenebilecek ölçüm ve reklam araçları **Tanıtım Siteleri Çerez Politikası**'nda (`cerez-tanitim`) anlatılır. Uygulamaların içinde ve web sürümlerinde (Moyo Oyun, Moyo Ebeveyn, Moyo Mercek) reklam ya da izleme aracı kullanılmaz.
+9.3. **Tanıtım siteleri.** Moyo'yu tanıttığımız internet sitelerinde (`moyoapp.com.tr`, `moyoapp.com.tr/uzman`) kullanılan çerezler, çerezsiz sayım ve ileride yalnız onayınızla yüklenebilecek ölçüm ve reklam araçları **Tanıtım Siteleri Çerez Politikası**'nda (`cerez-tanitim`) anlatılır. Uygulamaların içinde ve web sürümlerinde (Moyo Oyun, Moyo Ebeveyn, Moyo Mercek) reklam ya da izleme aracı kullanılmaz.
 
 ---
 
-## Bilgilendirme bandı (öneri)
+## Politikaya nereden ulaşılır
 
-Web sürümlerinin ilk açılışında ekranın altında, içeriği kapatmayan ince bir bant. Yalnız zorunlu depolama olduğu için "Kabul et / Reddet" yerine tek düğme yeterlidir; düğmeye basınca bant bir daha gösterilmez (bu tercih de yerel depolamada tutulur).
-
-> Moyo Mercek web yalnız oturumunu açık tutmak ve seçimlerini hatırlamak için zorunlu tarayıcı depolaması kullanır. Analiz ya da reklam çerezi yok. **[Çerez Politikası]** · **[Anladım]**
-
-Moyo Mercek'te giriş yaptıktan sonra Hesap › Yasal ve gizlilik altından, her iki web sürümünde de giriş sayfasının alt bilgisindeki bağlantıdan her zaman ulaşılır.
+Yalnız zorunlu depolama kullanıldığı için web sürümlerinde onay ya da bilgilendirme bandı gösterilmez. Bu politikaya giriş, kayıt ve Hesap sayfalarının alt bilgisindeki "Çerez Politikası" bağlantısından, Moyo Mercek'te giriş yaptıktan sonra Hesap › Yasal ve gizlilik altından her zaman ulaşılır. Analiz ya da reklam amaçlı bir çerez eklenirse önce bu politika güncellenir ve onayınız istenir.
 
 ---
 

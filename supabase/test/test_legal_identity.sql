@@ -55,7 +55,7 @@ select tst.check((select count(*) from public.legal_documents where status = 'dr
                    and body_md like '%yazılı ve imzalı; KEP:%') = 0
              and (select count(*) from public.legal_documents where status = 'draft'
                    and version = public.legal_current_version(key)
-                   and body_md like '%Kadıköy / İstanbul adresine yazılı ve imzalı.%') = 1,
+                   and body_md like '%1. bölümdeki adrese yazılı ve imzalı.%') = 1,   -- adres metinde bir kez (1. bölüm); burada atıf
                  'KEP tablo satırı ve "; KEP: …" ifadesi çıktı');
 select tst.check(position('Adresimiz Örnek Mah. Test Sok. No 1, Kadıköy / İstanbul.' in tst.body('kosullar-parentapp')) > 0,
                  'koşullarda "MERSİS/VKN …" ifadesi iki noktasız da çıkar');

@@ -1,18 +1,20 @@
 # Moyo Oyun Kullanım Koşulları
-| Anahtar | kosullar-gameapp | Sürüm | v3 | Durum | Son sürüm (14 Aralık 2026) |
+| Anahtar | kosullar-gameapp | Sürüm | v4 | Durum | Taslak (24 Aralık 2026; yayımlanmadı; v3 yayında, 14 Aralık 2026) |
 | Nerede | Moyo Ebeveyn › çocuğu oyuna ilk kez bağlarken ("Giriş kodu üret" öncesi; önceden işaretli olmayan veli onay kutusu + metin bağlantısı), Moyo Ebeveyn › Aile › Hesap › Yasal ve gizlilik; Moyo Oyun › ebeveyn kapısı › Bilgi; App Store açıklamasındaki Kullanım Koşulları (EULA) bağlantısı (Android sürümünde Google Play mağaza sayfası); herkese açık adres (`legal` işlevi / `moyoapp.com.tr`) | Dayanak | TBK md. 20–25 (genel işlem koşulları), md. 115; 6502 sayılı TKHK md. 5; TMK md. 335 vd. (velayet; md. 342 temsil); KVKK md. 10 |
 
 > Taslak, 27 Ekim 2026. Olgular: `hukuk/00-olgular.md` §1, §2, §4. Ana sözleşme: `20-kullanim-kosullari-parentapp.md`. Hukuki görüş değildir.
+> 24 Aralık 2026 (v6 paketi, `hukuk_notlari` AB, kod karşılaştırması): 7.2 ve 8.2, bağlantı kapanınca oyunun cihazdaki kaydı sildiği gerçek davranışa göre yazıldı (game-app `ForgetDevice`).
 >
 > 20 Kasım 2026: 14 Kasım kararları, çekirdek maddeler, Moyo adları, deneme 14 gün (sürüm v1 kaldı). Çekirdek 3 → 2.4 (2.3'teki "tanı ya da puan değildir" oraya taşındı), çekirdek 9 → 11 (yeni; İletişim 12 oldu), çekirdek 10 → 1.1. Oyun metninde iş nesnesi "macera" (aile tarafında rutin ve adım).
 > 20 Kasım 2026 (ikinci tur, kullanıcının avukat sorularına yanıtları): Moyo/Platform tanımı 1.1; tıbbi cihaz cümlesi 2.4; çocuğun hak ve yükümlülükleri 3.4; genel ilke ve uzman–aile ilişkisi 11 (kısa biçim).
 > 10 Aralık 2026: v2 taslağı (KVKK İlke Kararı 2026/347, Apple 5.1.1, olgu denetimi; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-10/). Yayımlanmadı.
 > 12 Aralık 2026: v2 son taslak (araştırma hukuk/surumler/arastirma-2026-12-12.md; değişiklik listesi hukuk/surumler/degisiklikler-2026-12-12/). Sürüm v2 kaldı. Yayımlanmadı.
+> 28 Aralık 2026 (üçüncü tur): 11. maddede ödenen ücretle sınırlayan sorumluluk tavanı kalktı (Oguz, son rapor Karar 9, T17); avukata not 3 güncellendi.
 
 ## Kısaca
 
 - Bu koşulları **çocuğunuz değil, veli olarak siz** kabul edersiniz.
-- Moyo Oyun ücretsizdir. **Reklam yok, uygulama içi satın alma yok, üçüncü taraf izleme yok.** Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır.
+- Moyo Oyun ücretsizdir. **Reklam yok, uygulama içi satın alma yok, üçüncü taraf izleme yok.** Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez; bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez).
 - Moyo sağlık hizmeti sunmaz, tanı koymaz; oyundaki göstergeler çocuğunuz hakkında bir değerlendirme değildir. Acil durumda 112'yi arayın.
 - Çocuğunuz oyuna sizin Moyo Ebeveyn'de gösterdiğiniz 15 dakikalık tek kullanımlık kod ya da QR ile bağlanır.
 - **İnci (oyun içi puan) para değildir:** yalnız sizin onayladığınız maceralarla kazanılır, yalnız oyun içi eşyalara harcanır.
@@ -34,7 +36,7 @@
 
 2.1. Moyo Oyun, çocuğunuzun bir evcil hayvana baktığı, adayı geliştirdiği ve ailesinin verdiği maceraları takip ettiği bir oyundur. Moyo Ebeveyn'de verdiğiniz her adım, oyunda çocuğunuz için bir macera olur. Ücretsizdir.
 
-2.2. Oyunda **reklam yoktur, uygulama içi satın alma yoktur,** üçüncü taraf analiz ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez. Bildirim göndermek için yalnız Apple'ın ve (Android sürümünde) Google'ın bildirim hizmetleri kullanılır; bildirimde çocuğun adı ya da notu yazmaz. Oyunda ödeme ekranı ya da satın alma bağlantısı yoktur.
+2.2. Oyunda **reklam yoktur, uygulama içi satın alma yoktur,** üçüncü taraf analiz ya da izleme aracı yoktur. Çocuğunuzun verisi reklam, analiz ya da pazarlama için hiçbir üçüncü tarafa verilmez. Bildirim göndermek için yalnız Apple'ın bildirim hizmeti kullanılır (Android sürümünde çocuğa anlık bildirim gönderilmez); bildirimde çocuğun adı ya da notu yazmaz. Oyunda ödeme ekranı ya da satın alma bağlantısı yoktur.
 
 2.3. Oyundaki seviye, deneyim puanı (XP), yıldızlar ve evcil hayvanın göstergeleri **yalnız oyun içindir;** çocuğunuz hakkında bir değerlendirme değildir. Evcil hayvan hastalanmaz ve ölmez.
 
@@ -80,13 +82,13 @@
 
 7.1. Moyo Ebeveyn'de çocuğun "Cihaz bağlantısını kaldır" seçeneğiyle bir cihazın erişimini istediğiniz an kapatırsınız. Oyun "Bağlantın kapatıldı" der ve hesaba erişemez.
 
-7.2. Cihazdaki oyun kaydı bu işlemle silinmez. Yeniden bağlanmak için yeni bir kod üretirsiniz.
+7.2. Bağlantı kapanınca oyun bu cihazdaki kaydı ve oturumu siler; sunucudaki yedek kalır. Yeniden bağlanmak için yeni bir kod üretirsiniz; yedek varsa oyun kaldığı yerden sürer.
 
 ### 8. Hesabın ve oyun kaydının silinmesi
 
 8.1. Moyo Ebeveyn'de hesabınızı sildiğinizde, ailede başka ebeveyn yoksa çocuğunuzun sunucudaki bütün verisi (profil, maceralar, mesajlar, İnci ve Güneş Taşı hareketleri, oyun yedeği) silinir. Ailede başka ebeveyn varsa veriler onun hesabında kalır.
 
-8.2. Cihazdaki oyun kaydını silmek için oyunu cihazdan kaldırın.
+8.2. Bağlantı kapanınca cihazdaki oyun kaydı silinir; oyunu cihazdan kaldırmak da kaydı siler.
 
 8.3. Silme geri alınamaz.
 
@@ -106,7 +108,7 @@ Moyo Oyun'un yazılımı, karakterleri, görselleri, müziği, sesleri ve metinl
 
 **Uzman ile aile arasındaki ilişki.** Uzman ile aile arasındaki mesleki ilişki (hizmet, ücret, randevu, iletişim ve öneriler) yalnız onların arasındadır; Moyo bu ilişkinin tarafı, aracısı ya da güvencesi değildir. Her kullanıcı kendi girdiği kayıttan sorumludur.
 
-**Sorumluluğun sınırı.** Moyo'nun sorumluluğu, yasanın izin verdiği en geniş ölçüde, doğrudan zararlarla ve son 12 ayda ödenen ücretle sınırlıdır. Kast, ağır kusur ve tüketicinin vazgeçilemez hakları saklıdır. Sorumlulukla ilgili öteki konularda Moyo Ebeveyn Kullanım Koşulları 15. madde geçerlidir.
+**Sorumluluğun sınırı.** Sorumluluğumuz kanuna göre belirlenir. Bu Koşullar, kanunun tüketici olarak size tanıdığı hakları sınırlamaz; kast ve ağır kusurdan doğan sorumluluğumuz hiçbir durumda sınırlanmaz. Sorumlulukla ilgili öteki konularda Moyo Ebeveyn Kullanım Koşulları 15. madde geçerlidir.
 
 ### 12. İletişim
 
@@ -118,7 +120,7 @@ Yürürlük tarihi: `[TARİH]`.
 
 1. **Kabulün yeri ve kaydı:** koşullar çocuk bağlanmadan önce ParentApp'te veliye onaylatılacak; bu onayın sürümlü kaydı önerisi hazır (`legal_accept('child', …)`, `20261027200000_legal.sql`; 10 Aralık 2026 notu: göç 27 Ekim 2026'da uygulandı). Çocuk oyunu App Store'dan kendisi indirdiğinde App Store EULA bağlantısı ve "veli kabul eder" kurgusu yeterli mi?
 2. **Silme yolu** (10 Aralık 2026: v2'de 8.4 eklendi; tek çocuk profili ve oyun yedeği yalnız başvuruyla silinir, uygulamada ayrı ekran yok): olgulara göre çocuğun verisi yalnız ebeveyn hesabı silinince siliniyor; tek bir çocuk profilini ya da yalnız oyun kaydını silme yolu ve oyunun içinden silme talebi yolu yok. Apple 5.1.1(v) ve KVKK md. 7 açısından yeterli mi, yoksa ParentApp'e "Çocuk profilini sil" eklenmeli mi?
-3. **Sorumluluk ve uyuşmazlığın atıfla düzenlenmesi:** bu metin değişiklik ve uyuşmazlık için Moyo Ebeveyn koşullarına atıf yapıyor; çekirdek 3 (2.4) ve 9 (11) burada kısa biçimde tekrarlandı. Oyun ücretsiz olduğu için "son 12 ayda ödenen ücret" sınırı oyun bakımından sıfıra iner; tüketiciye karşı geçerliliği (TKHK md. 5)? Veli ParentApp koşullarını zaten kabul ettiği için atıf yeterli mi, yoksa bu maddeler burada da tekrarlanmalı mı?
+3. **Sorumluluk ve uyuşmazlığın atıfla düzenlenmesi:** bu metin değişiklik ve uyuşmazlık için Moyo Ebeveyn koşullarına atıf yapıyor; çekirdek 3 (2.4) ve 9 (11) burada kısa biçimde tekrarlandı. Ödenen ücretle sınırlayan tavan 28 Aralık 2026'da kalktı (Oguz, son rapor Karar 9): oyun ücretsiz olduğu için sıfır sorumluluk anlamına geliyordu (TKHK md. 5). Veli ParentApp koşullarını zaten kabul ettiği için atıf yeterli mi, yoksa bu maddeler burada da tekrarlanmalı mı?
 4. "Aile aboneliği bitince çocuk cezalandırılmaz (oyun ve birikimler kalır)" kuralı karar bekliyor (`CANLIYA_ALMA.md` 2.2); kabul edilirse 4. maddeye bir cümle eklenir. (10 Aralık 2026: Moyo Ebeveyn ücretsiz, satışı kapalı; soru yalnız daha önce alınmış abonelikler için geçerli.)
 5. **20 Kasım 2026 (kullanıcının avukat sorularına yanıtları):** genel ilke ve uzman–aile ilişkisi (11) Moyo Ebeveyn Kullanım Koşulları'yla aynı sözlerle kısa biçimde; çocuğun hak ve yükümlülüklerini veli kullanır ve üstlenir (3.4; TMK md. 342). Sorumsuzluk cümlelerindeki "yasanın izin verdiği en geniş ölçüde" ve "kast, ağır kusur ve tüketicinin vazgeçilemez hakları saklıdır" sınırı TBK md. 115 ve TKHK md. 5 karşısında maddeyi ayakta tutmak için korundu.
 6. **10 Aralık 2026 (v2), veli adına kabul (1.2, 3.4):** Kabul Moyo Ebeveyn'deki önceden işaretli olmayan veli kutusuyla alınıyor; çocuk oyunu App Store'dan indirirken ayrıca bir kabul görmüyor. Velinin kutuyla kabulü TMK md. 342 ve TBK md. 20–25 (genel işlem koşullarının bilgilendirilerek kabulü) bakımından yeterli mi? (12 Aralık 2026: avukata kalır, A4; önceden işaretsiz kutu yanlış değil, Türk hukukunda veli kabulünün biçimi için kaynak bulunmadı; kaynak hukuk/surumler/arastirma-2026-12-12.md.)

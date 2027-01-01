@@ -76,6 +76,15 @@ insert into tst.kv select 'linkE', id::text from public.clinic_links where child
 set role authenticated;
 select tst.as_user('00000000-0000-0000-0000-0000000000d1');
 select tst.check((select count(*) from public.clinic_clients()) = 3, 'sahip bütün danışanları görür (ekibin eklediği dahil)');
+reset role;
+update public.children set avatar = 'photo:' || family_id || '/avatars/00000000-0000-0000-0000-000000000abc.jpg' where name = 'Nazlı';
+select tst.check((select avatar from public.children where name = 'Nazlı') like 'photo:%', 'test: fotoğraf yolu yazıldı');
+set role authenticated;
+select tst.check((select avatar from public.clinic_clients() where child_name = 'Nazlı') is null, 'profil fotoğrafının yolu uzmana dönmez (20261224151000)');
+reset role;
+update public.children set avatar = 'erkek' where name = 'Nazlı';
+set role authenticated;
+select tst.check((select avatar from public.clinic_clients() where child_name = 'Nazlı') = 'erkek', 'hazır simge uzmana döner');
 select tst.check(tst.cnt('public.abc_events') = 3, 'sahip bütün zor anları görür');
 select tst.as_user('00000000-0000-0000-0000-0000000000d2');
 select tst.check((select count(*) from public.clinic_clients()) = 2, 'ekip üyesi yalnız kendi eklediği danışanları görür');

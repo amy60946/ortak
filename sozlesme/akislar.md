@@ -502,7 +502,7 @@ Karar (kullanıcı isteği 26 Ekim): akışı uzman başlatır. Uzman isterse ö
 | 8 | [S] | 3 günde kimse bağlamadıysa uzmana bir kez `invite_expired`. Zamanlayıcı (pg_cron, 15 dk) ya da ClinicApp açılışında. | `clinic_invites_expire()` / `clinic_invites_sweep()` |
 | 9 | [K] | Davetlerim: durum (gönderildi / açıldı / kayıt oldu / paylaşıldı / süresi doldu / iptal / aile reddetti; kayıt olup 30 günde paylaşmayan da "süresi doldu") + e-posta durumu (gönderildi / gönderilemedi), e-postayı yeniden gönder, iptal. Sahip bütün ekibin istatistiğini görür (reddeden aile "kayıt" sayılmaz). | `clinic_invites_list(gün)`, `clinic_invite_stats(gün)`, `clinic_invite_mark(code, null, true)` |
 
-**Uzman doğrulanmaz uyarısı (ParentApp, davet ekranında, kullanıcı kararı 26 Ekim 2026; metin sürümü `uzman-paylasim-v2`, 24 Aralık 2026'ya kadar `-v1`, `hukuk_notlari.md` 3F):**
+**Uzman doğrulanmaz uyarısı (ParentApp, davet ekranında, kullanıcı kararı 26 Ekim 2026; metin sürümü `uzman-paylasim-v4` (parent-app PR 164, 28 Aralık 2026; destek ekibi maddesiyle `-v5`, PR 157), öncesinde `-v2` (24 Aralık 2026) ve `-v1`, `hukuk_notlari.md` 3F):**
 > ☐ Bu uzmanı tanıyorum ve çocuğun velisiyim (yasal temsilcisiyim).
 > Moyo uzmanın kimliğini ve mesleki yetkisini doğrulamaz; davet edenin uzmanın olduğundan emin ol.
 
